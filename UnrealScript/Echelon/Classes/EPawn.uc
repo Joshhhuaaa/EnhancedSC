@@ -1028,6 +1028,9 @@ event GetRandomWaitAnim(out name ReturnName)
 
 function SetVolumeZone(bool bEntering, EVolume Volume)
 {
+	local Emitter Splash;
+	local int i;
+
 	// Entering volume
 	if (bEntering)
 	{
@@ -1058,11 +1061,16 @@ function SetVolumeZone(bool bEntering, EVolume Volume)
 				if (!IsPlaying(Sound'FisherFoley.Play_FisherFallSea'))
 					PlaySound(Sound'FisherFoley.Play_FisherFallSea', SLOT_SFX);
 
-				// Ugly patch to choose the right water effect
-				if (InStr(eGame.ELevel.GetLocalURL(), "VselkaInfiltration") > 0 )
-					Spawn(class'EWaterSplashInfiltration', self,,Location + CollisionHeight * Vect(0,0,1));
-				else
-					Spawn(class'EWaterSplash', self,,Location + CollisionHeight * Vect(0,0,1));
+				// Joshua - Replaced Vselka level hack with EVolume.WaterSplashTexture so designers set it per volume
+				Splash = Spawn(class'EWaterSplash', self,,Location + CollisionHeight * Vect(0,0,1));
+				if (Splash != None && Volume.WaterSplashTexture != None)
+				{
+					for (i = 0; i < Splash.Emitters.Length; i++)
+					{
+						if (Splash.Emitters[i] != None)
+							Splash.Emitters[i].Texture = Volume.WaterSplashTexture;
+					}
+				}
 			}
 
 			if (IsPlaying(Sound'FisherVoice.Play_SamFallDeath'))

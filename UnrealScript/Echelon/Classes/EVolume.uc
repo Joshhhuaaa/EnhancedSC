@@ -55,6 +55,7 @@ var(FootPrint) int		iDirtynessFactor;
 // Joshua - This is a native class. New variables must be added only after all original ones have been declared.
 // Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
 //=============================================================================
+var(Ambience) Texture WaterSplashTexture; // Joshua - Removes the Vselka level hack by letting designers set the splash texture per volume
 var() bool 			  bWaterVolume; // Joshua - NPCs can drown if unconscious in water
 var() bool			  bRumbleTrigger; // Joshua - SCPT feature: trigger vibration while in this volume
 
@@ -329,4 +330,8 @@ defaultproperties
     bAffectLastZone=True
     bDetectCarriedPawn=True
     bStatic=False
+	//=============================================================================
+	// Enhanced Variables
+	//=============================================================================
+	WaterSplashTexture=Texture'1_3_CaspianOilRefinery_TEX.1_3_FX.Oilwater'
 }
