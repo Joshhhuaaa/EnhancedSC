@@ -12524,15 +12524,6 @@ state s_ZipLine
 
 		ePawn.PlayZipLineWait(ePawn.bWantsToCrouch);
     }
-
-Begin:
-	// Joshua - Dirty hack to automatically raise legs up on Oil Rig's zipline, preventing players from falling into the water at higher FPS
-	if (GetCurrentMapName() == "1_3_2CaspianOilRefinery")
-	{
-		Sleep(0.5);
-		ePawn.bWantsToCrouch = true;
-		ePawn.PlayZipLineTransition(true);
-	}
 }
 
 state s_GrabbingPole extends s_GrabbingGE
