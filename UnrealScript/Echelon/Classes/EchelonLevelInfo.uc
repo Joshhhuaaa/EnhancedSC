@@ -137,50 +137,6 @@ function PostBeginPlay()
 	// Joshua - Apply TurnOffDistance scaling based on user settings
 	EchelonGameInfo(Level.Game).ApplyTurnOffDistanceScale(EchelonGameInfo(Level.Game).TurnOffDistanceScale);
 
-	// Joshua - Assigning new default meshes to these levels
-	switch (GetCurrentMapName())
-	{
-		case "1_3_2CaspianOilRefinery":
-        case "1_3_3CaspianOilRefinery":
-                EchelonLevelInfo(Level).SamMesh = SkeletalMesh'ESam.samCMesh';
-                break;
-
-        case "2_1_0CIA":
-        case "2_1_1CIA":
-        case "2_1_2CIA":
-                EchelonLevelInfo(Level).SamMesh = SkeletalMesh'ESam.samBMesh';
-                break;
-
-        case "4_2_1_Abattoir":
-        case "4_2_2_Abattoir":
-                EchelonLevelInfo(Level).SamMesh = SkeletalMesh'ESam.samCMesh';
-                break;
-
-        case "4_3_0ChineseEmbassy":
-        case "4_3_1ChineseEmbassy":
-		case "4_3_2ChineseEmbassy":
-				EchelonLevelInfo(Level).SamMesh = SkeletalMesh'ESam.samCMesh';
-				break;
-
-		case "1_6_1_1KolaCell":
-				EchelonLevelInfo(Level).SamMesh = SkeletalMesh'ESam.samAMesh';
-				break;
-	}
-
-	// Joshua - Disable initial pattern from this event trigger, moving it to EchelonPlayerStart
-	if (GetCurrentMapName() == "3_4_3Severonickel")
-	{
-		ForEach AllActors(class'EEventTrigger', EventTrigger)
-		{
-			if (EventTrigger.name == 'EEventTrigger10')
-			{
-				EventTrigger.SetCollision(False);
-				EventTrigger.GroupTag = '';
-				EventTrigger.JumpLabel = '';
-			}
-		}
-	}
-
     TGAME = spawn(class'ETGAME', self);
     TMENU = spawn(class'ETMENU', self);
     TICON = spawn(class'ETICON', self);

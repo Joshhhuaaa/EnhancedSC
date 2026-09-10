@@ -175,10 +175,10 @@ function DrawView(HUD Hud, ECanvas Canvas)
     if (eGame.pPlayer.bShowInventory && eGame.pPlayer.bShowHUD) // Joshua - Show Retinal Scanner info only if inventory enabled
 	{
         Canvas.BeginScene(0, 0, Canvas.ViewPortSizeX(), Canvas.ViewPortSizeY(), Canvas.ViewPortSizeX(), Canvas.ViewPortSizeY(), Canvas.E_CLEAR_ALL);
-        bHidden = TRUE;
+        bHidden = true;
 
         Canvas.DrawCameraPortal(oLoc, oRot, 90.0, Canvas.E_CLEAR_NONE);
-        bHidden = FALSE;
+        bHidden = false;
 
         Canvas.BeginScene(0, 0, Canvas.ViewPortSizeX(), Canvas.ViewPortSizeY(), 640.0f, 480.0f, Canvas.E_CLEAR_NONE);
         DrawStaticFrame(Canvas);
@@ -550,19 +550,19 @@ function DrawEffects(ECanvas Canvas)
 
     case ERSS_SCANNING:                     // Left part dynamic
         DrawScanEffect(Canvas);
-        //DrawLeftEffects(Canvas, TRUE);
+        //DrawLeftEffects(Canvas, true);
         break;
 
     case ERSS_PROCESSING:                   // Left part static; Right part dynamic
 		DrawScanEffect(Canvas);
-        //DrawLeftEffects(Canvas, FALSE);
-        //DrawRightEffects(Canvas, TRUE);
+        //DrawLeftEffects(Canvas, false);
+        //DrawRightEffects(Canvas, true);
         break;
 
     case ERSS_GRANTING:                     // Both parts static
     case ERSS_DENYING:
-        //DrawLeftEffects(Canvas, FALSE);
-        //DrawRightEffects(Canvas, FALSE);
+        //DrawLeftEffects(Canvas, false);
+        //DrawRightEffects(Canvas, false);
         break;
 
     default:
