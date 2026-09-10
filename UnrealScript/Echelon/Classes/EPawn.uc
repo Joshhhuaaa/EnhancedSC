@@ -5102,9 +5102,21 @@ state s_Unconscious extends s_Inert
 
 	function Timer()
 	{
+		local EPawn Instigator;
+
 		if (!IsAnimating())
 			PlaySpasm();
 		SetTimer(10.0 + 10.0 * Frand(), false);
+
+		// Joshua - NPCs can drown if unconscious in water
+		if (EAIController(Controller) != None && EAIController(Controller).bIsUnderwater)
+		{
+			if (EAIController(Controller).bWasKnockedOut && EchelonGameInfo(Level.Game).pPlayer != None)
+				Instigator = EchelonGameInfo(Level.Game).pPlayer.ePawn;
+
+
+			TakeDamage(20, Instigator, Location, Vect(0,0,0), Vect(0,0,0), class'EAmbientPain', 0);
+		}
 	}
 }
 

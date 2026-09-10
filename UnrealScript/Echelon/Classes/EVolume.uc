@@ -55,6 +55,7 @@ var(FootPrint) int		iDirtynessFactor;
 // Joshua - This is a native class. New variables must be added only after all original ones have been declared.
 // Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
 //=============================================================================
+var() bool 			  bWaterVolume; // Joshua - NPCs can drown if unconscious in water
 var() bool			  bRumbleTrigger; // Joshua - SCPT feature: trigger vibration while in this volume
 
 function PostBeginPlay()
@@ -248,23 +249,43 @@ function UnTouch(actor Other)
 function PawnEnteredVolume(Pawn P)
 {
 	local EPawn ePawn;
+	local EAIController AIController;
+	local EPlayerController PCController;
+
 	ePawn = EPawn(P);
+	AIController = EAIController(ePawn.Controller);
+	PCController = EPlayerController(ePawn.Controller);
 
 	Super.PawnEnteredVolume(P);
 
 	if (ePawn == None)
+	{
 		Log(self$" ERROR: Pawn entering volume is not a Pawn!"@P);
+		return;
+	}
+
+	// Joshua - NPCs can drown if unconscious in water
+	if (bWaterVolume)
+	{
+		if (AIController != None)
+		{
+			AIController.WaterVolumeCounter++;
+			AIController.bIsUnderwater = true;
+		}
+		else if (PCController != None)
+			PCController.PlayerWaterVolumeCounter++;
+	}
 
 	ePawn.SetVolumeZone(true, self);
 
-	if ((LightSwitch != None) && (EAIController(ePawn.controller) != None) && (PawnTrigger != None))
+	if ((LightSwitch != None) && (AIController != None) && (PawnTrigger != None))
 	{
 		if (PawnTrigger == ePawn)
 		{
-			if (EAIController(ePawn.controller).pattern != None)
+			if (AIController.pattern != None)
 			{
-				if (EAIController(ePawn.controller).pattern.GetStateName() == 'search')
-					EAIController(ePawn.controller).pattern.CheckSwitchAlreadyLocked(1,LightSwitch);
+				if (AIController.pattern.GetStateName() == 'search')
+					AIController.pattern.CheckSwitchAlreadyLocked(1,LightSwitch);
 			}
 		}
 	}
@@ -273,12 +294,32 @@ function PawnEnteredVolume(Pawn P)
 function PawnLeavingVolume(Pawn P)
 {
 	local EPawn ePawn;
+	local EAIController AIController;
+	local EPlayerController PCController;
+
 	ePawn = EPawn(P);
+	AIController = EAIController(ePawn.Controller);
+	PCController = EPlayerController(ePawn.Controller);
 
 	Super.PawnLeavingVolume(P);
 
 	if (ePawn == None)
+	{
 		Log(self$" ERROR: Pawn leaving volume is not a Pawn!"@P);
+		return;
+	}
+
+	// Joshua - NPCs can drown if unconscious in water
+	if (bWaterVolume)
+	{
+		if (AIController != None && AIController.WaterVolumeCounter > 0)
+		{
+			AIController.WaterVolumeCounter--;
+			AIController.bIsUnderwater = (AIController.WaterVolumeCounter > 0);
+		}
+		else if (PCController != None && PCController.PlayerWaterVolumeCounter > 0)
+			PCController.PlayerWaterVolumeCounter--;
+	}
 
 	ePawn.SetVolumeZone(false, self);
 }

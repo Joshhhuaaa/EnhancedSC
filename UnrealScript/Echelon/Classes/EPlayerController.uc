@@ -378,6 +378,8 @@ enum ECrosshairStyle
 };
 var(Enhanced) config ECrosshairStyle CrosshairStyle;
 
+var byte PlayerWaterVolumeCounter; // Joshua - NPCs can drown if unconscious in water
+
 native(1290) final function SetCameraFOV(actor Owner, float NewFOV);
 native(1291) final function SetCameraMode(actor Owner, int NewRendMap);
 native(1292) final function PopCamera(actor Owner);
