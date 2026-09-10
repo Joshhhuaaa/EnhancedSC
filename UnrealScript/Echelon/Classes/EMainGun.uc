@@ -136,7 +136,9 @@ state s_Selected
 			// let's use the secondary ammo
 			PlaySound(Sound'FisherEquipement.Play_FN2000Launch', SLOT_SFX);
 			SecondaryAmmo.Use();
-			Level.RumbleShake(0.06, 1.0);
+			//Level.RumbleShake(0.06, 1.0);
+			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 5000, false, 1.0, 0.06);
+			EchelonLevelInfo(Level).TriggerLeftImpulse(0.20);
 		}
 	}
 }

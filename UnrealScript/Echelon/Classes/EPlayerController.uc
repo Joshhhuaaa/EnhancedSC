@@ -2432,7 +2432,8 @@ function NotifyFiring()
 	if (w != None)
 	{
 		playerStats.AddStat("BulletFired");
-		Level.RumbleVibrate(0.07, 0.75);
+		//Level.RumbleVibrate(0.07, 0.75);
+		GunVibration(); // Joshua - SCPT vibration support
 		if (w.IsA('ETwoHandedWeapon'))
 			ePawn.Recoil(Vector(Rotation), w.RecoilStrength, w.RecoilAngle, w.RecoilStartAlpha, w.RecoilFadeIn, w.RecoilFadeOut);
 	}
@@ -2643,12 +2644,14 @@ exec function SwitchROF()
 			ePawn.PlaySound(Sound'FisherEquipement.Play_FisherSelectFireMode', SLOT_SFX);
 	}
 }
+
 exec function SwitchHeadset(optional float i)
 {
 	if (Level.Pauser != None || bStopInput || PlayerInput.bStopInputAlternate)
 		return;
 	ProcessHeadset(i);
 }
+
 function ProcessHeadSet(float i)
 {
 	// Quick switch goggle mode
@@ -2662,9 +2665,9 @@ exec function Jump(optional float F)
 {
 	if (Level.Pauser != None || bStopInput || PlayerInput.bStopInputAlternate)
 		return;
+
 	bPressedJump = true;
 }
-
 
 function bool ToggleCinematic(EPattern CinematicPattern, bool bStart)
 {
@@ -3525,6 +3528,9 @@ state s_Grab
 			ePawn.m_locationEnd			= EndPos;
 
 			m_AttackTarget.RandomizedAnimRate = 1.0;
+
+			// Joshua - SCPT vibration support
+			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_INTERACTION, 5000, false, 3, 0.8);
 		}
 
 		ePawn.AddSoundRequest(Sound'FisherFoley.Play_FisherGrabNpc', SLOT_SFX, 0.1f);
@@ -3696,6 +3702,9 @@ state s_Grab
 	{
 		if (m_AttackTarget != None)
 			m_AttackTarget.TakeDamage(m_AttackTarget.Health / 2.0, ePawn, m_AttackTarget.Location, ePawn.Velocity, ePawn.Velocity, class'EKnocked', EPawn.P_Head);
+
+		// Joshua - SCPT vibration support
+		KnockVibration();
 	}
 
 Falling:
@@ -4037,7 +4046,8 @@ state s_GrabTargeting
 	function NotifyFiring()
 	{
 		playerStats.AddStat("BulletFired");
-		Level.RumbleVibrate(0.07, 0.75);
+		//Level.RumbleVibrate(0.07, 0.75);
+		GunVibration(); // Joshua - SCPT vibration support
 		ePawn.BlendAnimOverCurrent('grabstspfr1', 1, ePawn.UpperBodyBoneName);
 	}
 
@@ -5660,7 +5670,8 @@ state s_FirstPersonTargeting extends s_Targeting
 		if (ePawn.WeaponStance == 1)
 		{
 			playerStats.AddStat("BulletFired");
-			Level.RumbleVibrate(0.07, 0.75);
+			//Level.RumbleVibrate(0.07, 0.75);
+			GunVibration(); // Joshua - SCPT vibration support
 			if (!ePawn.bIsCrouched)
 				ePawn.BlendAnimOverCurrent('WaitStSpFr1', 1, ePawn.UpperBodyBoneName);
 			else
@@ -6468,10 +6479,23 @@ state s_PlayerJumping
 		if (other != None)
 			other.TakeDamage(other.Health / 2, ePawn, other.Location, HitNormal, ePawn.Velocity, class'EKnocked', EPawn.P_Head);
 
-				if (ePawn.Health <= 0)
-					return true;
+		if (ePawn.Health <= 0)
+			return true;
 
 		//Log("Notify Landed");
+
+		// Joshua - SCPT vibration support
+		if (abs(ePawn.Velocity.Z) > 400)
+		{
+			if (ePawn.bWantsToCrouch)
+			{
+				EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LAND, 5000, false, 1,(abs(ePawn.Velocity.Z) - 400) / 1200.0f);
+			}
+			else
+			{
+				EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LAND, 5000, false, 1, (abs(ePawn.Velocity.Z) - 400) / 600.0f);
+			}
+		}
 
 		// Handle landing animation here to prevent losing velocity values
 		if (ShouldRoll())
@@ -8377,6 +8401,9 @@ state s_BreakObject
 		local vector HitNormal;
 		HitNormal = Vector(ePawn.Rotation);
 		m_targetObject.TakeDamage(100, ePawn, m_targetObject.Location, HitNormal, HitNormal * 500, None, 69);
+
+		// Joshua - SCPT vibration support
+		KnockVibration();
 	}
 
 Begin:
@@ -8420,6 +8447,9 @@ state s_ShortRangeAttack extends s_BreakObject
 			m_AttackTarget.TakeDamage(m_AttackTarget.InitialHealth / 2, ePawn, m_AttackTarget.Location, -normal, normal, class'EKnocked');
 		else
 			m_AttackTarget.TakeDamage(m_AttackTarget.InitialHealth / 2, ePawn, m_AttackTarget.Location, -normal, normal, class'EKnocked', EPawn.P_Head);
+
+		// Joshua - SCPT vibration support
+		KnockVibration();
 	}
 }
 
@@ -8856,7 +8886,8 @@ state s_PlayerBTWTargeting extends s_PlayerBTWBase
 	function NotifyFiring()
 	{
 		playerStats.AddStat("BulletFired");
-		Level.RumbleVibrate(0.07, 0.75);
+		//Level.RumbleVibrate(0.07, 0.75);
+		GunVibration(); // Joshua - SCPT vibration support
 		if (m_BTWSide)
 			ePawn.BlendAnimOverCurrent('BackStSpFrR', 1, ePawn.UpperBodyBoneName);
 		else
@@ -9039,6 +9070,12 @@ state s_Rappelling
 				// Check to see if under ledge
 				if (IsUnderLedge())
 				{
+					// Joshua - SCPT vibration support
+					if (FRand() > 0.8f)
+						EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_RIGHT, 3000, false, 1, DeltaTime);
+					else if (FRand() > 0.8f)
+						EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 1, DeltaTime);
+
 					// If something under his feet
 					if (HasObjectInFront())
 						ePawn.LoopAnimOnly('raplstaldn0',,0.1, true, true);
@@ -9060,7 +9097,15 @@ state s_Rappelling
 			{
 				// Make sure rappelling height is respected. m_Elongation is in World coordinate.
 				if (HasObjectInFront(true) && ePawn.Location.Z > m_Elongation)
+				{
+					// Joshua - SCPT vibration support
+					if (FRand() > 0.8f)
+						EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_RIGHT, 3000, false, 1, DeltaTime);
+					else if (FRand() > 0.8f)
+						EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 1, DeltaTime);
+
 					ePawn.LoopAnimOnly('raplstaldn0',,0.1,, true);
+				}
 				else
 				{
 					ePawn.Acceleration = Vect(0,0,0);
@@ -9409,7 +9454,8 @@ state s_RappellingTargeting
 		if (ePawn.WeaponStance == 1)
 		{
 			playerStats.AddStat("BulletFired");
-			Level.RumbleVibrate(0.07, 0.75);
+			//Level.RumbleVibrate(0.07, 0.75);
+			GunVibration(); // Joshua - SCPT vibration support
 			ePawn.BlendAnimOverCurrent('raplstspfr1', 1, ePawn.UpperBodyBoneName);
 		}
 		else
@@ -9626,6 +9672,8 @@ state s_RappellingFall
 		// Jump almost horizontal if not holding down
 		if (AForward == 0)
 			ePawn.Velocity.Z = 0;
+		else
+			SlideVibration(DeltaTime, Abs(ePawn.Velocity.Z * 1.5f)); // Joshua - SCPT vibration support
 
 		// Kill speed while doing the jump cycle
 		if (ePawn.Location.Z <= m_Elongation)
@@ -9666,6 +9714,7 @@ begin:
 	if (ePawn.Location.Z > m_Elongation)
 		ePawn.SetPhysics(PHYS_Falling);
 	ePawn.PlayAnimOnly('raplstaljc0');
+	EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_INTERACTION, 3000, false, 1, 0.5); // Joshua - SCPT vibration support
 	bInTransition = false;
 	Stop;
 
@@ -9673,6 +9722,7 @@ End:
 	bInTransition = true;
 	ePawn.SetPhysics(PHYS_None);
 	ePawn.PlayAnimOnly('raplstalje0');
+	EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 1, 0.2); // Joshua - SCPT vibration support
 	FinishAnim();
 	bInTransition = false;
 	GotoState('s_Rappelling');
@@ -9681,6 +9731,7 @@ ThroughWindow:
 	bInTransition = true;
 	ePawn.SetPhysics(PHYS_None);
 	ePawn.PlayAnimOnly('RaplStAlEw0');
+	EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 1, 0.2); // Joshua - SCPT vibration support
 	FinishAnim();
 	ePawn.SetLocation(ePawn.ToWorld(vect(100.0,0,0)));
 	ePawn.Velocity += Vect(600,0,-300);
@@ -9691,6 +9742,7 @@ Land:
 	bInTransition = true;
 	ePawn.SetPhysics(PHYS_None);
 	ePawn.PlayLanding();
+	EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 1, 0.2); // Joshua - SCPT vibration support
 	FinishAnim();
 	bInTransition = false;
 	GoToState('s_PlayerWalking');
@@ -9905,7 +9957,8 @@ state s_SplitTargeting extends s_RappellingTargeting
 		if (ePawn.WeaponStance == 1)
 		{
 			playerStats.AddStat("BulletFired");
-			Level.RumbleVibrate(0.07, 0.75);
+			//Level.RumbleVibrate(0.07, 0.75);
+			GunVibration(); // Joshua - SCPT vibration support
 			ePawn.BlendAnimOverCurrent('SpltStSpFr1', 1, ePawn.UpperBodyBoneName);
 		}
 		else
@@ -11080,7 +11133,8 @@ state s_HOHTargeting extends s_FirstPersonTargeting
 	function NotifyFiring()
 	{
 		playerStats.AddStat("BulletFired");
-		Level.RumbleVibrate(0.07, 0.75);
+		//Level.RumbleVibrate(0.07, 0.75);
+		GunVibration(); // Joshua - SCPT vibration support
 		ePawn.BlendAnimOverCurrent('piphstspfr1', 1, ePawn.UpperBodyBoneName);
 	}
 
@@ -11266,8 +11320,8 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 	function NotifyFiring()
 	{
 		playerStats.AddStat("BulletFired");
-		Level.RumbleVibrate(0.07, 0.75);
-		ePawn.BlendAnimOverCurrent('PT_piphstspfr2', 1, ePawn.UpperBodyBoneName);
+		//Level.RumbleVibrate(0.07, 0.75);
+		GunVibration(); // Joshua - SCPT vibration support
 	}
 
 PutGunBack:
@@ -11761,6 +11815,7 @@ landed:
 state s_NarrowLadderSlideDown extends s_SlideDownBase
 {
 	ignores Fire;
+
     function BeginState()
     {
 		Super.BeginState();
@@ -11772,6 +11827,9 @@ state s_NarrowLadderSlideDown extends s_SlideDownBase
     {
 		Super.EndState();
 		ePawn.StopSound(Sound'FisherFoley.Play_FisherSlideLadder');
+
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_STOP, 1000, true, 1);
     }
 
 	event bool NarrowLadder(vector locationEnd, rotator orientationEnd, int NLType)
@@ -11790,6 +11848,8 @@ state s_NarrowLadderSlideDown extends s_SlideDownBase
     function PlayerMove(float DeltaTime)
     {
 		local vector X, Y, Z, localSpeed;
+
+		SlideVibration(DeltaTime, Abs(ePawn.Velocity.Z)); // Joshua - SCPT vibration support
 
         GetAxes(ePawn.Rotation,X,Y,Z);
 		PawnLookAt();
@@ -12174,16 +12234,21 @@ native(1146) final function bool CalculatePipeDestination();
 state s_PipeSlideDown extends s_SlideDownBase
 {
 	ignores Fire;
+
     function BeginState()
     {
 		Super.BeginState();
 		ePawn.SetPipeZones();
 		ePawn.PlaySound(Sound'FisherFoley.Play_FisherSlideTube', SLOT_SFX);
     }
+
     function EndState()
     {
 		Super.EndState();
 		ePawn.StopSound(Sound'FisherFoley.Play_FisherSlideTube');
+
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_STOP, 1000, true, 1);
     }
 
 	event bool Pipe(vector locationEnd, rotator orientationEnd)
@@ -12199,6 +12264,8 @@ state s_PipeSlideDown extends s_SlideDownBase
     function PlayerMove(float DeltaTime)
     {
 		local vector X, Y, Z, localSpeed;
+
+		SlideVibration(DeltaTime, Abs(ePawn.Velocity.Z)); // Joshua - SCPT vibration support
 
         GetAxes(ePawn.Rotation,X,Y,Z);
 		PawnLookAt();
@@ -12341,6 +12408,9 @@ state s_ZipLine
         ePawn.ResetZones();
 		ePawn.StopSound(Sound'FisherFoley.Play_MLayer_FisherZipLine');
 		m_LastZipLineTime = Level.TimeSeconds;
+
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_STOP, 1000, true, 1);
     }
 
 	event NoGE()
@@ -12412,6 +12482,8 @@ state s_ZipLine
 		// Joshua - Anti-spam stance change on zipline
 		if (m_ZipLineDropTimer > 0.0)
 			m_ZipLineDropTimer -= DeltaTime;
+
+		SlideVibration(DeltaTime, VSize(ePawn.Velocity)); // Joshua - SCPT vibration support
 
 		PawnLookAt();
 		CheckForCrouch();
@@ -12690,6 +12762,9 @@ state s_PoleSlideDown extends s_SlideDownBase
 		Super.EndState();
 		m_GEgoingUp = false;
 		ePawn.StopSound(Sound'FisherFoley.Play_FisherSlideTube');
+
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_STOP, 1000, true, 1);
     }
 
 	event bool Pole(vector locationEnd, rotator orientationEnd, int RType)
@@ -12709,6 +12784,8 @@ state s_PoleSlideDown extends s_SlideDownBase
     {
 		local vector X, Y, Z, localSpeed, forwardDir;
 		local rotator turnRotator;
+
+		SlideVibration(DeltaTime, Abs(ePawn.Velocity.Z)); // Joshua - Vibration support
 
         GetAxes(ePawn.Rotation,X,Y,Z);
 		PawnLookAt();

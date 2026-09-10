@@ -50,6 +50,13 @@ var(Ambience) bool		bDyingZone;
 
 var(FootPrint) int		iDirtynessFactor;
 
+//=============================================================================
+// Enhanced Variables
+// Joshua - This is a native class. New variables must be added only after all original ones have been declared.
+// Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
+//=============================================================================
+var() bool			  bRumbleTrigger; // Joshua - SCPT feature: trigger vibration while in this volume
+
 function PostBeginPlay()
 {
 	local EAIPawn P;
@@ -208,6 +215,9 @@ function Touch(actor Other)
 			EGO.PlaySound(Sound'ThrowObject.Play_WaterImpact', SLOT_SFX);
 	}
 
+	// Joshua - SCPT vibration support
+	if ((bRumbleTrigger) && (Other.bIsPlayerPawn))
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_HEARTBEAT, 3000, true, 0.5, 1.0);
 }
 
 function UnTouch(actor Other)
@@ -229,6 +239,10 @@ function UnTouch(actor Other)
 			}
 		}
 	}
+
+	// Joshua - SCPT vibration support
+	if ((bRumbleTrigger) && (Other.bIsPlayerPawn))
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_HEARTBEAT, -1, true, 0.5, 1.0);
 }
 
 function PawnEnteredVolume(Pawn P)

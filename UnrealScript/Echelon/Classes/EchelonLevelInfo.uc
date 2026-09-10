@@ -53,6 +53,43 @@ var ETICON TICON; // Super Texture - Put here to be accessible everywhere
 // Joshua - This is a native class. New variables must be added only after all original ones have been declared.
 // Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
 //=============================================================================
+// Joshua - SCPT vibration support
+enum ERumbleType
+{
+	RUMBLE_STOP,
+	RUMBLE_LEFT,
+	RUMBLE_RIGHT,
+	RUMBLE_ALL,
+
+	RUMBLE_HURT,
+	RUMBLE_SHOOT,
+	RUMBLE_HANDGUN,
+	RUMBLE_INTERACTION,
+	RUMBLE_LAND,
+	RUMBLE_SLIDE,
+	RUMBLE_ZIPSLIDE,
+	RUMBLE_LADDERSLIDE,
+	RUMBLE_PIPESLIDE,
+	RUMBLE_POLESLIDE,
+	RUMBLE_ROLLLEFT,
+	RUMBLE_ROLLRIGHT,
+	RUMBLE_TURNCAMERA,
+	RUMBLE_ZOOMCAMERA,
+	RUMBLE_PICKLOCK,
+	RUMBLE_HEARTBEAT,
+};
+
+enum MapCountry
+{
+	MC_None,
+    MC_USA,
+    MC_China,
+    MC_Georgia,
+    MC_Russia
+};
+var(SoundMap) MapCountry Country;
+
+var(SamMesh) Mesh SamMeshAlternate; // Joshua - Alternate mesh for map event
 var(AI)	bool bOneAlarmLevel; // Joshua - New flag for one alarm levels like Defense Ministry, replaces SetAlarmStage(3) hack
 var bool bAlarmStageChanged;
 
@@ -748,7 +785,8 @@ function RumbleShake(float Duration, float Strenth)
 	eGame = EchelonGameInfo(Game);
 
 	if (eGame != None && eGame.bUseController && eGame.bEnableRumble && Rumble != None)
-		Rumble.Shake(Duration, Strenth);
+		RumbleTrigger(RUMBLE_LEFT, 3000, false, Strenth, Duration); // Joshua - SCPT vibration support
+		// Rumble.Shake(Duration, Strenth);
 }
 
 function RumbleVibrate(float Duration, float Strenth)
@@ -758,7 +796,59 @@ function RumbleVibrate(float Duration, float Strenth)
 	eGame = EchelonGameInfo(Game);
 
 	if (eGame != None && eGame.bUseController && eGame.bEnableRumble && Rumble != None)
-		Rumble.Vibrate(Duration, Strenth);
+		RumbleTrigger(RUMBLE_RIGHT, 3000, false, Strenth, Duration); // Joshua - SCPT vibration support
+		// Rumble.Vibrate(Duration, Strenth);
+}
+
+// Joshua - SCPT vibration support
+event RumbleTrigger(ERumbleType type, int TRBpriority, bool RBIsCycle, float RBStrength, optional float RBTimeScale)
+{
+	local EchelonGameInfo eGame;
+
+	eGame = EchelonGameInfo(Game);
+
+	if (eGame == None || !eGame.bUseController || !eGame.bEnableRumble || Rumble == None)
+		return;
+
+	if (RBTimeScale == 0)
+		RBTimeScale = 1.0;
+
+	Rumble.AddRemoveOneRBItem(type, TRBpriority, RBIsCycle, RBStrength, RBTimeScale);
+
+	// Joshua - Impulse trigger support
+	if (type == RUMBLE_SHOOT || type == RUMBLE_HANDGUN)
+		TriggerRightImpulse(0.20);
+}
+
+// Joshua - Impulse trigger support
+function TriggerLeftImpulse(float Strength)
+{
+    local EchelonGameInfo eGame;
+    eGame = EchelonGameInfo(Game);
+    if (eGame == None || !eGame.bUseController || !eGame.bEnableRumble)
+        return;
+    eGame.LTriggerImpulseStrength = FClamp(Strength, 0.0, 1.0);
+    eGame.LTriggerImpulseSeq++;
+}
+
+function TriggerRightImpulse(float Strength)
+{
+    local EchelonGameInfo eGame;
+    eGame = EchelonGameInfo(Game);
+    if (eGame == None || !eGame.bUseController || !eGame.bEnableRumble)
+        return;
+    eGame.RTriggerImpulseStrength = FClamp(Strength, 0.0, 1.0);
+    eGame.RTriggerImpulseSeq++;
+}
+
+function RumbleSetMode(int iMode)
+{
+	// 0: Mix, default
+	// 1: Max
+	// 2: Highest priority only, only the one with highest priority affects
+	// 3: Only latest one works
+	if (Rumble != None)
+		Rumble.SetRumbleMode(iMode);
 }
 
 // Joshua - Prevents player from dying during GameOver and prevents NPC barks
