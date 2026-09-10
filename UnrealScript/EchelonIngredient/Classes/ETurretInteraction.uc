@@ -23,6 +23,11 @@ function InitInteract(Controller Instigator)
 
 	User = Instigator;
 	Instigator.Interaction = self;
+
+	// Joshua - Default to Exit button
+	if (TurretController != None)
+		TurretController.ResetCursor();
+
 	Instigator.GotoState('s_Turret');
 }
 
