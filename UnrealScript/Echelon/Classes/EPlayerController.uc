@@ -4275,6 +4275,10 @@ state s_Carry
 		else
 			m_AttackTarget.GoTostate('s_Dying');
 
+		// Joshua - NPCs can drown if unconscious in water
+		if (EAIController(m_AttackTarget.Controller) != None && EAIController(m_AttackTarget.Controller).WaterVolumeCounter > 0)
+			EAIController(m_AttackTarget.Controller).bIsUnderwater = true;
+
 		m_AttackTarget.m_locationEnd = vect(0,0,0);
 		if (halfTurn)
 		{
