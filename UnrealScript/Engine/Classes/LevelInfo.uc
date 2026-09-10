@@ -287,7 +287,7 @@ event PostBeginPlay()
 	local string			ClassName,temp;
 	local class<EVariable>	VarObjectClassName;
 	local class<ELevelInfo>	ELevInfClassName;
-local int i;
+	local int i;
 
 	Super.PostBeginPlay();
 
@@ -304,10 +304,19 @@ local int i;
 	if (UseDefaultSoundMap)
 		SoundMapName = temp;
 
+	// Joshua - When playtesting in UnrealEd, the temp map is named "Autoplay"
+	// Temporarily hijack Author to preserve the real map name
+	if (temp == "Autoplay" && Author != "")
+		temp = Author;
+
 	ClassName = "EchelonPattern.V" $ temp;
 
 	//load the the specific variable class
 	VarObjectClassName = class<EVariable>(DynamicLoadObject(ClassName, class'Class'));
+
+	// Joshua - Custom map support to have their own EchelonPattern_<MapName> package
+	if (VarObjectClassName == None)
+		VarObjectClassName = class<EVariable>(DynamicLoadObject("EchelonPattern_" $ temp $ ".V" $ temp, class'Class'));
 
     //log("Variable ClassName : "$ClassName);
 

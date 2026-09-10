@@ -197,6 +197,7 @@ var config ESamMeshType ESam_ChineseEmbassy2;
 var config ESamMeshType ESam_PresidentialPalace;
 var config ESamMeshType ESam_KolaCell;
 var config ESamMeshType ESam_Vselka;
+var config ESamMeshType ESam_CustomMap; // Joshua - Unrecognized map is treated as a custom map
 
 // Joshua - Echelon lights use TurnOffDistance to determine when to turn off
 // This setting allows users to scale that distance up to 8x, allowing Echelon lights to stay on farther away

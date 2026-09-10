@@ -93,15 +93,11 @@ var EPCComboControl         m_TrainingSamMesh,
                             m_KolaCellSamMesh,
                             m_VselkaSamMesh,
                             m_PowerPlantSamMesh,
-                            m_SeveronickelSamMesh;
+                            m_SeveronickelSamMesh,
+                            m_CustomMapSamMesh;
 
 var bool    m_bModified;
 var bool	m_bFirstRefresh;
-
-// Original values for settings that require restart
-var bool    m_bOriginalCheckForUpdates;
-var bool    m_bOriginalSkipIntroVideos;
-var bool    m_bOriginalDisableMenuIdleTimer;
 
 // Joshua - Controller navigation
 var bool    m_bEnableArea;           // True when area is active for controller navigation
@@ -317,6 +313,10 @@ function InitEnhancedSettings()
 
     AddComboBoxItem("SeveronickelSamMesh", m_SeveronickelSamMesh);
     AddSamMeshCombo(m_SeveronickelSamMesh, 0);
+    AddCompactLineItem();
+
+    AddComboBoxItem("CustomMapSamMesh", m_CustomMapSamMesh);
+    AddSamMeshCombo(m_CustomMapSamMesh, 0);
 }
 
 function AddCheckBoxItem(string LocalizationKey, out EPCCheckBox CheckBox)
@@ -565,36 +565,8 @@ function Notify(UWindowDialogControl C, byte E)
             // General
             //=============================================================================
             case m_bCheckForUpdates:
-                if (m_bCheckForUpdates.m_bSelected != m_bOriginalCheckForUpdates)
-                {
-                    // Stop any auto-scrolling when opening restart required messagebox
-                    m_heldKey = 0;
-                    m_keyHoldTime = 0;
-                    m_nextRepeatTime = 0;
-                    EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "RestartRequired", "Localization\\Enhanced"), Localize("Common", "RestartRequiredWarning", "Localization\\Enhanced"), MB_OK, MR_OK, MR_OK, false);
-                }
-                m_bModified = true;
-                break;
             case m_bSkipIntroVideos:
-                if (m_bSkipIntroVideos.m_bSelected != m_bOriginalSkipIntroVideos)
-                {
-                    // Stop any auto-scrolling when opening restart required messagebox
-                    m_heldKey = 0;
-                    m_keyHoldTime = 0;
-                    m_nextRepeatTime = 0;
-                    EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "RestartRequired", "Localization\\Enhanced"), Localize("Common", "RestartRequiredWarning", "Localization\\Enhanced"), MB_OK, MR_OK, MR_OK, false);
-                }
-                m_bModified = true;
-                break;
             case m_bDisableMenuIdleTimer:
-                if (m_bDisableMenuIdleTimer.m_bSelected != m_bOriginalDisableMenuIdleTimer)
-                {
-                    // Stop any auto-scrolling when opening restart required messagebox
-                    m_heldKey = 0;
-                    m_keyHoldTime = 0;
-                    m_nextRepeatTime = 0;
-                    EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "RestartRequired", "Localization\\Enhanced"), Localize("Common", "RestartRequiredWarning", "Localization\\Enhanced"), MB_OK, MR_OK, MR_OK, false);
-                }
                 m_bModified = true;
                 break;
 
@@ -724,6 +696,7 @@ function Notify(UWindowDialogControl C, byte E)
             case m_VselkaSamMesh:
             case m_PowerPlantSamMesh:
             case m_SeveronickelSamMesh:
+            case m_CustomMapSamMesh:
                 m_bModified = true;
                 break;
         }
@@ -987,6 +960,7 @@ function SaveOptions()
     EPC.eGame.ESam_Vselka = GetSamMeshEnumFromIndex(m_VselkaSamMesh.GetSelectedIndex(), 1);
     EPC.eGame.ESam_PowerPlant = GetSamMeshEnumFromIndex(m_PowerPlantSamMesh.GetSelectedIndex(), 0);
     EPC.eGame.ESam_Severonickel = GetSamMeshEnumFromIndex(m_SeveronickelSamMesh.GetSelectedIndex(), 0);
+    EPC.eGame.ESam_CustomMap = GetSamMeshEnumFromIndex(m_CustomMapSamMesh.GetSelectedIndex(), 0);
 
     EPC.SaveEnhancedOptions();
     EPC.eGame.SaveEnhancedOptions();
@@ -1158,18 +1132,7 @@ function ResetToDefault()
     m_VselkaSamMesh.SetSelectedIndex(0);
     m_PowerPlantSamMesh.SetSelectedIndex(0);
     m_SeveronickelSamMesh.SetSelectedIndex(0);
-
-    // Check if any restart-required settings were changed from original
-    if (m_bCheckForUpdates.m_bSelected != m_bOriginalCheckForUpdates ||
-        m_bSkipIntroVideos.m_bSelected != m_bOriginalSkipIntroVideos ||
-        m_bDisableMenuIdleTimer.m_bSelected != m_bOriginalDisableMenuIdleTimer)
-    {
-        // Stop any auto-scrolling when opening restart required messagebox
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
-        EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "RestartRequired", "Localization\\Enhanced"), Localize("Common", "RestartRequiredWarning", "Localization\\Enhanced"), MB_OK, MR_OK, MR_OK, false);
-    }
+    m_CustomMapSamMesh.SetSelectedIndex(0);
 }
 
 function Refresh()
@@ -1191,11 +1154,6 @@ function Refresh()
 
     if (m_bDisableMenuIdleTimer != None)
         m_bDisableMenuIdleTimer.m_bSelected = EPC.eGame.bDisableMenuIdleTimer;
-
-    // Store original values for restart-required settings
-    m_bOriginalCheckForUpdates = EPC.eGame.bCheckForUpdates;
-    m_bOriginalSkipIntroVideos = EPC.eGame.bSkipIntroVideos;
-    m_bOriginalDisableMenuIdleTimer = EPC.eGame.bDisableMenuIdleTimer;
 
     if (m_LevelUnlock != None)
         m_LevelUnlock.SetSelectedIndex(Clamp(EPC.playerInfo.LevelUnlock, 0, m_LevelUnlock.List.Items.Count() - 1));
@@ -1385,6 +1343,9 @@ function Refresh()
 
     if (m_SeveronickelSamMesh != None)
         m_SeveronickelSamMesh.SetSelectedIndex(GetIndexFromSamMeshEnum(EPC.eGame.ESam_Severonickel, 0));
+
+    if (m_CustomMapSamMesh != None)
+        m_CustomMapSamMesh.SetSelectedIndex(GetIndexFromSamMeshEnum(EPC.eGame.ESam_CustomMap, 0));
 
 	m_bModified = false;
 	m_bFirstRefresh = false;

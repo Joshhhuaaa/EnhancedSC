@@ -203,38 +203,7 @@ function FillListBox()
     i = 0;
     if (PlayerInfo.LevelUnlock == LU_AllParts && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
     {
-        AllParts.Length = 31;
-        AllParts[0] = "0_0_2_Training";
-        AllParts[1] = "0_0_3_Training";
-        AllParts[2] = "1_1_0Tbilisi";
-        AllParts[3] = "1_1_1Tbilisi";
-        AllParts[4] = "1_1_2Tbilisi";
-        AllParts[5] = "1_2_1DefenseMinistry";
-        AllParts[6] = "1_2_2DefenseMinistry";
-        AllParts[7] = "1_3_2CaspianOilRefinery";
-        AllParts[8] = "1_3_3CaspianOilRefinery";
-        AllParts[9] = "2_1_0CIA";
-        AllParts[10] = "2_1_1CIA";
-        AllParts[11] = "2_1_2CIA";
-        AllParts[12] = "2_2_1_Kalinatek";
-        AllParts[13] = "2_2_2_Kalinatek";
-        AllParts[14] = "2_2_3_Kalinatek";
-        AllParts[15] = "4_1_1ChineseEmbassy";
-        AllParts[16] = "4_1_2ChineseEmbassy";
-        AllParts[17] = "4_2_1_Abattoir";
-        AllParts[18] = "4_2_2_Abattoir";
-        AllParts[19] = "4_3_0ChineseEmbassy";
-        AllParts[20] = "4_3_1ChineseEmbassy";
-        AllParts[21] = "4_3_2ChineseEmbassy";
-        AllParts[22] = "5_1_1_PresidentialPalace";
-        AllParts[23] = "5_1_2_PresidentialPalace";
-        AllParts[24] = "1_6_1_1KolaCell";
-        AllParts[25] = "1_7_1_1VselkaInfiltration";
-        AllParts[26] = "1_7_1_2Vselka";
-        AllParts[27] = "3_2_1_PowerPlant";
-        AllParts[28] = "3_2_2_PowerPlant";
-        AllParts[29] = "3_4_2Severonickel";
-        AllParts[30] = "3_4_3Severonickel";
+        GetStockMaps(AllParts);
 
         for (i = 0; i < AllParts.Length; ++i)
         {
@@ -294,8 +263,89 @@ function FillListBox()
         if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
             L.m_bLocked = false;
         else
-            L.m_bLocked = (PlayerInfo.MapCompleted < 9);
+
+    // Joshua - Dynamically append custom maps found in ..\Maps so custom maps
+    // appear without editing this list.
+    // Any .scl that isn't already listed above (excluding Auto0-9, Autoplay)
+    // is added as an unlocked entry
+    FileManager.DetailedFindFiles("..\\Maps\\*.scl");
+    for (i = 0; i < FileManager.m_pDetailedFileList.Length; i++)
+    {
+        Name = FileManager.m_pDetailedFileList[i].Filename;
+        Name = Left(Name, Len(Name) - 4);   // strip ".scl"
+        if (IsTempMapName(Name))   continue;
+        // Joshua - Skip stock maps
+        if (IsStockMap(Name))      continue;
+        if (IsMapInList(Name))     continue;
+        L = EPCListBoxItem(m_ListBox.Items.Append(class'EPCListBoxItem'));
+        L.Caption   = Name;
+        L.m_bLocked = false; // Custom maps are always available
     }
+}
+
+// Joshua - List of stock maps so they aren't recognized as custom maps.
+function GetStockMaps(out array<string> Parts)
+{
+    Parts.Length = 31;
+    Parts[0]  = "0_0_2_Training";
+    Parts[1]  = "0_0_3_Training";
+    Parts[2]  = "1_1_0Tbilisi";
+    Parts[3]  = "1_1_1Tbilisi";
+    Parts[4]  = "1_1_2Tbilisi";
+    Parts[5]  = "1_2_1DefenseMinistry";
+    Parts[6]  = "1_2_2DefenseMinistry";
+    Parts[7]  = "1_3_2CaspianOilRefinery";
+    Parts[8]  = "1_3_3CaspianOilRefinery";
+    Parts[9]  = "2_1_0CIA";
+    Parts[10] = "2_1_1CIA";
+    Parts[11] = "2_1_2CIA";
+    Parts[12] = "2_2_1_Kalinatek";
+    Parts[13] = "2_2_2_Kalinatek";
+    Parts[14] = "2_2_3_Kalinatek";
+    Parts[15] = "4_1_1ChineseEmbassy";
+    Parts[16] = "4_1_2ChineseEmbassy";
+    Parts[17] = "4_2_1_Abattoir";
+    Parts[18] = "4_2_2_Abattoir";
+    Parts[19] = "4_3_0ChineseEmbassy";
+    Parts[20] = "4_3_1ChineseEmbassy";
+    Parts[21] = "4_3_2ChineseEmbassy";
+    Parts[22] = "5_1_1_PresidentialPalace";
+    Parts[23] = "5_1_2_PresidentialPalace";
+    Parts[24] = "1_6_1_1KolaCell";
+    Parts[25] = "1_7_1_1VselkaInfiltration";
+    Parts[26] = "1_7_1_2Vselka";
+    Parts[27] = "3_2_1_PowerPlant";
+    Parts[28] = "3_2_2_PowerPlant";
+    Parts[29] = "3_4_2Severonickel";
+    Parts[30] = "3_4_3Severonickel";
+}
+
+function bool IsStockMap(string Name)
+{
+    local array<string> Parts;
+    local int j;
+
+    GetStockMaps(Parts);
+    for (j = 0; j < Parts.Length; j++)
+        if (Parts[j] ~= Name)
+            return true;
+    return false;
+}
+
+// Joshua - True for temp/system maps that must not appear in the level list.
+function bool IsTempMapName(string Name)
+{
+    return (Left(Name, 4) ~= "Auto"); // Auto0-9, Autoplay
+}
+
+// Joshua - True if a level with this name is already in the level list box.
+function bool IsMapInList(string Name)
+{
+    local EPCListBoxItem It;
+    for (It = EPCListBoxItem(m_ListBox.Items.Next); It != None; It = EPCListBoxItem(It.Next))
+        if (It.Caption ~= Name)
+            return true;
+    return false;
 }
 
 function Paint(Canvas C, float MouseX, float MouseY)

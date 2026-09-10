@@ -96,7 +96,8 @@ function PostBeginPlay()
             break;
 
 		default:
-			SetSamMesh(0);
+			// Joshua - Unrecognized map is treated as a custom map
+			SetSamMesh(EchelonGameInfo(Level.Game).ESam_CustomMap);
 			break;
     }
 
