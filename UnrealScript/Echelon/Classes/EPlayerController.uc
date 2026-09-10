@@ -6672,10 +6672,18 @@ state s_Throw
 
 		ePawn.AimAt(AAVERT, Vector(Rotation), Vector(ePawn.Rotation), 0, 0, -60, 80);
 
-		if (bAltFire != 0)
-			m_ThrowSpeed = DampVec(m_ThrowSpeed, m_ThrowMaxSpeed, m_ThrowVarSpeed, DeltaTime);
+		// Joshua - Controller support
+		if (eGame.bUseController)
+		{
+			m_ThrowSpeed = DampVec(m_ThrowSpeed, ((1.0 - aAltFire) * m_ThrowMinSpeed) + (aAltFire * m_ThrowMaxSpeed), m_ThrowVarSpeed, DeltaTime);
+		}
 		else
-			m_ThrowSpeed = DampVec(m_ThrowSpeed, m_ThrowMinSpeed, m_ThrowVarSpeed, DeltaTime);
+		{
+			if (bAltFire != 0)
+				m_ThrowSpeed = DampVec(m_ThrowSpeed, m_ThrowMaxSpeed, m_ThrowVarSpeed, DeltaTime);
+			else
+				m_ThrowSpeed = DampVec(m_ThrowSpeed, m_ThrowMinSpeed, m_ThrowVarSpeed, DeltaTime);
+		}
 
 		if (bInTransition)
 			return;
