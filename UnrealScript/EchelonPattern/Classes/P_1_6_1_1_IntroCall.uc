@@ -56,34 +56,9 @@ function InitPattern()
 
     if (!bInit)
     {
-        // Joshua - Fixing collision on some pipes that were not set correctly
-        ForEach AllActors(class'StaticMeshActor', SM)
-        {
-            if (SM.name == 'StaticMeshActor128')
-                SM.SetCollisionPrim(StaticMesh(DynamicLoadObject("6_1_1KolaMesh.Collision.pipes_sk2_COL", class'StaticMesh')));
-            if (SM.name == 'StaticMeshActor180')
-                SM.SetCollisionPrim(StaticMesh(DynamicLoadObject("6_1_1KolaMesh.Collision.pipes_sk2_COL", class'StaticMesh')));
-        }
-
-        // Joshua - Laptops should have 400 hitpoints
-        ForEach AllActors(class'ELaptop', Laptop)
-        {
-
-            if (Laptop.name == 'ELaptop0')
-            {
-                Laptop.InitialHitPoints = 400;
-                Laptop.HitPoints = 400;
-            }
-        }
+        bInit = true;
     }
-
-    if (!bInit)
-    {
-    bInit=TRUE;
-    }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 

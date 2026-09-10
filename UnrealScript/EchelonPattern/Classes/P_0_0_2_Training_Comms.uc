@@ -59,7 +59,6 @@ state Pattern
 {
 Begin:
 LookExp:
-    InventoryManager(0, true, '', 1, true, class 'EOpticCable', false); // Joshua - Optic Cable added to Training
     Log("Saving Game through Comms Pattern. Lambert asks Sam to move his head");
     PlayerMove(false);
     Sleep(0.5);

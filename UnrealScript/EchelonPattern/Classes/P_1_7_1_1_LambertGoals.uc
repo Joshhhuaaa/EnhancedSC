@@ -38,81 +38,8 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local EGameplayObject EGO;
-    local ECamera XboxCamera;
-    local Rotator RealNeutralRot;
-    local EAlarm Alarm;
-    local EAlarmLight AlarmLight;
 
     Super.InitPattern();
-
-    // Joshua - Adding the camera that is missing in the PC version
-    if (!bInit)
-    {
-        XboxCamera = Spawn(class'ECamera', , , vect(7424, -7198.5, 204), rot(0, 49152, 0)); // Y = -7192.5 / DrawScale = 1.0
-        XboxCamera.SetDrawScale(1.25f);
-        XboxCamera.AmbientPlaySound = Sound'Electronic.Play_CameraScan';
-        XboxCamera.AmbientStopSound = Sound'Electronic.Stop_CameraScan';
-        XboxCamera.PatrolAngle = 60;
-        XboxCamera.PatrolSpeed = 3;
-        XboxCamera.VisibilityMaxDistance = 500.0;
-        XboxCamera.TriggerPatternJustOnce = false;
-        XboxCamera.NeutralRotation.PitchDegreeModifier = -25;
-        XboxCamera.NeutralRotation.YawDegreeModifier = 0;
-        XboxCamera.NeutralRotation.RollDegreeModifier = 0;
-
-        // Apply NeutralRotation modifier
-        if (XboxCamera.NeutralRotation.PitchDegreeModifier != 0)
-            RealNeutralRot.Pitch = 65535 / (360 / float(XboxCamera.NeutralRotation.PitchDegreeModifier));
-
-        if (XboxCamera.NeutralRotation.YawDegreeModifier != 0)
-            RealNeutralRot.Yaw = 65535 / (360 / float(XboxCamera.NeutralRotation.YawDegreeModifier));
-
-        if (XboxCamera.NeutralRotation.RollDegreeModifier != 0)
-            RealNeutralRot.Roll = 65535 / (360 / float(XboxCamera.NeutralRotation.RollDegreeModifier));
-
-        // Keep starting rotation
-        XboxCamera.InitialRotation = XboxCamera.Rotation + RealNeutralRot;
-        XboxCamera.CurrentRotation = XboxCamera.InitialRotation;
-
-        // Place head at neutral rotation
-        XboxCamera.SetSensorRotation(XboxCamera.InitialRotation);
-
-        // Rotation from "sec for a turn" into 65535 base
-        if (XboxCamera.PatrolSpeed != 0)
-        {
-            XboxCamera.RealRotationSpeed = 65535 / XboxCamera.PatrolSpeed;
-        }
-
-        // Angle from degree to 65535 base
-        if (XboxCamera.PatrolAngle != 0)
-        {
-            XboxCamera.RealPatrolAngle = 65535 / (360 / float(XboxCamera.PatrolAngle));
-        }
-
-        // Adding a new Alarm light as the Cafeteria camera has none assigned
-        AlarmLight = Spawn(class'EAlarmLight', , , vect(9694, -3696.6, -634.5), rot(0, 0, 0));
-        AlarmLight.SetDrawScale(0.70f);
-
-        ForEach AllActors(class'EAlarm', Alarm)
-        {
-            if (Alarm.name == 'EAlarm0')
-            {
-                Alarm.AlarmObjects[0] = AlarmLight;
-                AlarmLight.Alarm = Alarm;
-            }
-        }
-
-        ForEach DynamicActors(class'EGameplayObject', EGO)
-        {
-            if (EGO.name == 'ECeilingCamera1')
-            {
-                XboxCamera.Alarm = EGO.Alarm;
-                XboxCamera.GroupAI = EGO.GroupAI;
-                XboxCamera.JumpLabel = EGO.JumpLabel;
-            }
-        }
-    }
 
     ForEach DynamicActors(class'Pawn', P)
     {

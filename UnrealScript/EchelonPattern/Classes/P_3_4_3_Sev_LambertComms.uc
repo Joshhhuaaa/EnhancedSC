@@ -41,73 +41,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local Actor A;
-    local EAnimatedObject Osprey;
-    local ETurret Turret;
-    local ETurretController TurretController;
-    local name OspreyAnimation;
-
-    if (!bInit)
-    {
-        // Joshua - Adding turret controllers for the turrets
-        // ETurret0 - Server room
-        // ETurret1 - Server room
-        // ETurret2
-        TurretController = Spawn(class'ETurretController', , , vect(-4000, 4900, 518), rot(0, 16384, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret2')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-        // ETurret3
-        TurretController = Spawn(class'ETurretController', , , vect(-4120, 4420, 518), rot(0, 49152, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret3')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-        // ETurret4
-        TurretController = Spawn(class'ETurretController', , , vect(-3200, 4800, 518), rot(0, 16384, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret4')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-        // ETurret5
-        TurretController = Spawn(class'ETurretController', , , vect(-3350, 4300, 518), rot(0, 49152, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret5')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-        // Joshua - Adding the Osprey mesh used in the final game
-        Osprey = Spawn(class'EAnimatedObject', , , vect(-6111, 590, 266), rot(0, -0, 0));
-        Osprey.SetDrawType(DT_Mesh);
-        Osprey.Mesh = SkeletalMesh'EOSP.Osprey';
-        Osprey.bLoopNeutral = true;
-
-        OspreyAnimation = '2260osp3';
-        Osprey.NeutralPoseAnim =  OspreyAnimation;
-
-        OspreyAnimation = '2260osp2';
-        Osprey.TriggeredAnimations[0] = OspreyAnimation;
-
-        OspreyAnimation = '2260osp4';
-        Osprey.TriggeredAnimations[1] = OspreyAnimation;
-
-        Osprey.AmbientPlaySound = Sound'Vehicules.Play_OspreyIdle';
-        Osprey.AmbientStopSound = Sound'Vehicules.Play_OspreyIdle';
-
-        Osprey.HeatIntensity = 1.0;
-        Osprey.SurfaceType = SURFACE_MetalHard;
-        Osprey.InitialHitPoints = 100;
-
-        Osprey.Tag = 'Osprey';
-    }
 
     Super.InitPattern();
 
@@ -121,48 +54,12 @@ function InitPattern()
 
     if (!bInit)
     {
-        // Joshua - Adding texture to several meshes, disabling a trigger that caused game to crash
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'EEventTrigger8')
-                A.SetCollision(False);
-            if (A.name == 'ESwingingDoor18')
-                A.Skins[0] = Texture(DynamicLoadObject("3_4_Severo_tex.Door07_SEV", class'Texture'));
-            if (A.name == 'StaticMeshActor946')
-                A.Skins[0] = Texture(DynamicLoadObject("3_4_Severo_tex.Door07_SEV", class'Texture'));
-            if (A.name == 'StaticMeshActor237') // Joshua - Hiding the placeholder Osprey
-                A.bHidden = true;
-            if (A.name == 'ESBPatchActor2')
-                A.Texture = Shader(DynamicLoadObject("3_4_Severo_tex.Objects.plasticshd", class'Shader'));
-            if (A.name == 'StaticMeshActor273')
-                A.Skins[0] = Texture(DynamicLoadObject("3_2PowerPlant_tex.Cleanup.classeur_pow", class'Texture'));
-            if (A.name == 'StaticMeshActor393')
-                A.Skins[0] = Texture(DynamicLoadObject("3_2PowerPlant_tex.Cleanup.classeur_pow", class'Texture'));
-            if (A.name == 'StaticMeshActor1037')
-                A.Skins[0] = Texture(DynamicLoadObject("3_2PowerPlant_tex.Cleanup.classeur_pow", class'Texture'));
-            if (A.name == 'StaticMeshActor1318')
-                A.Skins[0] = Texture(DynamicLoadObject("3_2PowerPlant_tex.Cleanup.classeur_pow", class'Texture'));
-            if (A.name == 'StaticMeshActor1319')
-                A.Skins[0] = Texture(DynamicLoadObject("3_2PowerPlant_tex.Cleanup.classeur_pow", class'Texture'));
-            if (A.name == 'StaticMeshActor1343')
-                A.Skins[0] = Texture(DynamicLoadObject("EGO_Tex.GenTexGO.GO_laptop", class'Texture'));
-            if (A.name == 'StaticMeshActor1344')
-                A.Skins[0] = Texture(DynamicLoadObject("EGO_Tex.GenTexGO.GO_laptop", class'Texture'));
-            if (A.name == 'EChair0') // Joshua - Hiding placeholder chair
-                A.bHidden = true;
-        }
+        bInit = true;
+        FinalePlayed = 0;
+        MoveEmOutPlayed = 0;
+        ServerActive = 1;
     }
-
-    if (!bInit)
-    {
-    bInit=TRUE;
-    FinalePlayed=0;
-    MoveEmOutPlayed=0;
-    ServerActive=1;
-    }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
@@ -172,15 +69,6 @@ Begin:
     Log("These are the comms received from Lambert in the level");
 InitGoals:
     Log("Sams starting state.");
-    // Joshua - Adding equipment from previous part
-    InventoryManager(0, true, 'None', 1, true, Class'EchelonIngredient.ELockpick', false);
-    InventoryManager(0, true, 'None', 1, true, Class'EchelonIngredient.EOpticCable', false);
-    InventoryManager(0, true, 'None', 5, true, Class'EchelonIngredient.EStickyCamera', false);
-    InventoryManager(0, true, 'None', 5, true, Class'EchelonIngredient.ERingAirfoilRound', false);
-    InventoryManager(0, true, 'None', 5, true, Class'EchelonIngredient.EStickyShocker', false);
-    InventoryManager(0, true, 'None', 1, true, Class'EchelonIngredient.ECameraJammer', false);
-    InventoryManager(0, true, 'None', 2, true, Class'EchelonIngredient.EDisposablePick', false);
-    // Joshua - End of equipment
     AddGoal('COOPMASSE', "", 1, "", "P_3_4_3_Sev_LambertComms", "Goal_0023L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_LambertComms", "Goal_0061L", "Localization\\P_3_4_3Severonickel");
     AddGoal('ALEKS', "", 10, "", "P_3_4_3_Sev_LambertComms", "Goal_0056L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_LambertComms", "Goal_0062L", "Localization\\P_3_4_3Severonickel");
     SendPatternEvent('TerraHaute', 'LambertGrimOrders');

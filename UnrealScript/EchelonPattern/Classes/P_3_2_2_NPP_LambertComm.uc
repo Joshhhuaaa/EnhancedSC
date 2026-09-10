@@ -47,12 +47,7 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local Actor A;
-    local Mover M;
     local EGameplayObject EGO;
-    local ETurret Turret;
-    local ETurretController TurretController;
-    local ELaptop Laptop;
 
     Super.InitPattern();
 
@@ -62,12 +57,12 @@ function InitPattern()
             Characters[1] = P.controller;
         if (P.name == 'ECIABureaucratF0')
             Characters[2] = P.controller;
-        if (P.Name == 'EMercenaryTechnician0')
+        if (P.name == 'EMercenaryTechnician0')
         {
             Characters[3] = P.controller;
             EAIController(Characters[3]).bAllowKnockout = true;
         }
-        if (P.Name == 'EMercenaryTechnician1')
+        if (P.name == 'EMercenaryTechnician1')
         {
             Characters[4] = P.controller;
             EAIController(Characters[4]).bAllowKnockout = true;
@@ -86,118 +81,21 @@ function InitPattern()
                 //EGO.DamagedMeshes[0].StaticMesh
                 //EGO.DamagedMeshes[0].CollPrimMesh = None;
             }
-
-            // Joshua - Disposable pick was assigned the incorrect mesh
-            if (EGO.name == 'EDisposablePick0')
-            {
-                EGO.SetStaticMesh(StaticMesh'EMeshIngredient.Item.DisposablePick');
-                EGO.SetLocation(EGO.Location + vect(0, 0, -13.5));
-            }
-
-            // Joshua - Fixing ammo placement
-            if (EGO.name == 'EAmmoF1')
-            {
-                EGO.SetLocation(EGO.Location + vect(0, 0, 8.5));
-            }
-
-            // Joshua - Door nametag placement fix
-            if (EGO.name == 'EGameplayObject18')
-            {
-                // This is not working properly yet location remains static instead attached to door
-                // EGO.SetLocation(vect(13971.016602, -6400.000000, 984.000000));
-                // Going to hide the object for now.
-                EGO.bHidden = true;
-                // Location = (X = 13971.016602, Y = -6315.776367, Z = 984.000000)
-            }
-
-            // Joshua - Keypad sliding door glass should not be destructible
-            if (EGO.name == 'EGameplayObject20' || EGO.name == 'EGameplayObject21')
-                EGO.bDamageable = false;
-
-            // Joshua - Laptop should not be destructible, it's a required objective
-            if (EGO.name == 'ELaptop0')
-            {
-                EGO.Skins[1] = EGlow'EGO_Tex.GenTexGO.GO_LCDscreen_OBJ_glw';
-                EGO.bDamageable = false;
-                EGO.bDestroyWhenDestructed = false;
-            }
-        }
-
-        // Joshua - Fixing some broken lighting
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ELight48' || A.name == 'ELight56')
-                A.bAffectOwnZoneOnly = true;
-
-            if (A.name == 'ELight55')
-                A.LightEffect = LE_ESpotShadow;
-
-            if (A.name == 'ELight117')
-                A.LightEffect = LE_ESpotShadowDistAtten;
-        }
-
-        // Joshua - Fixing doors that slide in the wrong direction
-        ForEach AllActors(class'Mover', M)
-        {
-            if (M.name == 'ESlidingDoor3')
-                M.KeyPos[1] = (vect(0,112,0)); // Joshua - Originally, 144, lowered to 128.
-
-            if (M.name == 'ESlidingDoor10')
-                M.KeyPos[1] = (vect(0,0,0)); //0,-144,0 // Joshua - Going to keep this mover static since it clips through wall
-        }
-
-        // Joshua - Adding turret controllers for the turrets
-        TurretController = Spawn(class'ETurretController', , , vect(12000, -6680, 430), rot(0, 16384, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret0')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-        TurretController = Spawn(class'ETurretController', , , vect(13080, -3440, 430), rot(0, 32768, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret1')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-        TurretController = Spawn(class'ETurretController', , , vect(14100, -5016, 430), rot(0, 49152, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret2')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-
-        TurretController = Spawn(class'ETurretController', , , vect(12670, -3310, 430), rot(0, 49152, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret4')
-                TurretController.LinkedTurret = ETurret(A);
-        }
-
-        TurretController = Spawn(class'ETurretController', , , vect(13360, -7180, 430), rot(0, 16384, 0));
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'ETurret5')
-                TurretController.LinkedTurret = ETurret(A);
         }
     }
 
     if (!bInit)
     {
-    bInit=TRUE;
-    CommCenterDialog=0;
-    HoboDialog=0;
-    Inventory=0;
-    LeadLiningDialog=0;
-    Relay=0;
-    SmarglDialog=0;
-    WhatWeNeedDialog=0;
+        bInit = true;
+        CommCenterDialog = 0;
+        HoboDialog = 0;
+        Inventory = 0;
+        LeadLiningDialog = 0;
+        Relay = 0;
+        SmarglDialog = 0;
+        WhatWeNeedDialog = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 

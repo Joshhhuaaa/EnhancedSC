@@ -37,11 +37,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local EPawn EP;
-    local Actor A;
-    local EGameplayObject EGO;
-    //local EAlarm Alarm;
-    //local int i;
 
     Super.InitPattern();
 
@@ -49,99 +44,15 @@ function InitPattern()
     {
         if (P.name == 'ELambert0')
             Characters[1] = P.controller;
-        if (P.Name == 'EPowerPlantEmployee14') // Joshua - Killing conflicting NPC
-        {
-            Characters[2] = P.controller;
-            EAIController(Characters[2]).bNotInStats = true;
-        }
-        if (P.Name == 'ECIABureaucratF0')
-        {
-            Characters[3] = P.controller;
-            EAIController(Characters[3]).bNotInStats = true;
-        }
     }
 
     if (!bInit)
     {
-
-        ForEach DynamicActors(class'EGameplayObject', EGO)
-        {
-            // Joshua - Disposable pick was assigned the incorrect mesh
-            if (EGO.name == 'EDisposablePick0')
-            {
-                EGO.SetStaticMesh(StaticMesh'EMeshIngredient.Item.DisposablePick');
-                EGO.SetLocation(EGO.Location + vect(0, 0, -22));
-            }
-
-            // Joshua - EGameplayObjectLight missing ObjectLight
-            if (EGO.name == 'ELgt2Flurescent0')
-            {
-                EGO.ObjectLights[2] = ELight(DynamicLoadObject("3_2_1_PowerPlant.ELight51", class'ELight'));
-            }
-
-            // Joshua - EGameplayObjectLight missing ObjectLight
-            if (EGO.name == 'ELgt2Flurescent2')
-            {
-                EGO.ObjectLights[2] = ELight(DynamicLoadObject("3_2_1_PowerPlant.ELight45", class'ELight'));
-            }
-
-            // Joshua - Keypad sliding door glass should not be destructible
-            if (EGO.name == 'EGameplayObject20' || EGO.name == 'EGameplayObject21')
-                EGO.bDamageable = false;
-
-            // Joshua - Lowered ceiling camera that was sticking in the ceiling (reverted for now, detects player while crouched under the floor)
-            //if (EGO.name == 'ECeilingCamera0')
-            //{
-            //    EGO.SetLocation(EGO.Location + vect(0, 0, -14.5));
-            //}
-        }
-
-        // Joshua - Disabling collision on these two vent frames as it was preventing the player from progressing
-        ForEach AllActors(class'Actor', A)
-        {
-            if (A.name == 'StaticMeshActor706')
-                A.SetCollision(false);
-
-            if (A.name == 'StaticMeshActor821')
-                A.SetCollision(false);
-        }
-
-        // Joshua - Removing EGroupAI20 from the PrimaryGroups (killing the NPC instead for now)
-        /*ForEach AllActors(class'EAlarm', Alarm)
-        {
-            if (Alarm.name == 'EAlarm5')
-            {
-                for (i = 0; i < Alarm.PrimaryGroups.Length; i++)
-                {
-                    if (Alarm.PrimaryGroups[i] == EGroupAI(DynamicLoadObject("3_2_1_PowerPlant.EGroupAI20", class'EGroupAI')))
-                    {
-                        Alarm.PrimaryGroups.Remove(i, 1);
-                        break;
-                    }
-                }
-            }
-        }*/
-
-        // Joshua - Destroying the hat from the NPC that we teleport / kill
-        ForEach DynamicActors(class'EPawn', EP)
-        {
-            if (EP.Name == 'EPowerPlantEmployee14')
-            {
-                EP.Hat = None;
-                EP.HatMesh = None;
-            }
-        }
-
-        if (!bInit)
-        {
-        bInit=TRUE;
-        Code=0;
-        Molestered=0;
-        }
-
+        bInit = true;
+        Code = 0;
+        Molestered = 0;
     }
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
