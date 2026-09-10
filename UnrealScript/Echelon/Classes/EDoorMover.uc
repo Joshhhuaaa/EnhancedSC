@@ -40,6 +40,14 @@ var		bool			bCloseAlreadyTriggered;
 
 var(Door)   bool        bPropagatesSound;
 
+//=============================================================================
+// Enhanced Variables
+// Joshua - This is a native class. New variables must be added only after all original ones have been declared.
+// Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
+//=============================================================================
+// Joshua - SCPT vibration support
+var(Door) int RumbleWhenOpenMode;
+
 native(1558) final function PropagateSound(Actor oOriginalWallHit);
 
 function PostBeginPlay()
@@ -240,6 +248,13 @@ function DoOpen()
 		return;
 
 	Super.DoOpen();
+
+	// Joshua - SCPT vibration support
+	if (RumbleWhenOpenMode > 0 && SavedTrigger != None && SavedTrigger.bIsPlayerPawn && GetActorSide(SavedTrigger) == ESide_Front)
+	{
+		if ((RumbleWhenOpenMode == 2) && (GetActorSide(SavedTrigger) == ESide_Front) || ( RumbleWhenOpenMode == 1) && (GetActorSide(SavedTrigger) == ESide_Back))
+			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_INTERACTION, 3000, false, 0.3, 1.5);
+	}
 
 	// Turn off interaction(s) on Openers only if it's knob
 	if (!HasSpecialOpener())
