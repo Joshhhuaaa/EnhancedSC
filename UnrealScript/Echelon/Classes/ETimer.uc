@@ -10,6 +10,7 @@ const TIMER_X_OFFSET    = 16;
 const TIMER_Y_OFFSET    = 343;
 
 var() float             TimerDelay;         // Start timer value
+var() float             TimerDelayElite;    // Joshua - Start timer value for Elite difficulty
 var() float             CriticalDelay;      // Time value when timer goes red
 var() name              GroupTag;
 var() name              JumpLabel;
@@ -25,6 +26,10 @@ function PostBeginPlay()
 {
     eGame  = EchelonGameInfo(Level.Game);
     eLevel = EchelonLevelInfo(Level);
+
+    // Joshua - Start timer value for Elite difficulty
+    if (EchelonGameInfo(Level.Game).bEliteMode && TimerDelayElite != 0.0)
+        TimerDelay = TimerDelayElite;
 }
 
 event Trigger(Actor other, Pawn EventInstigator, optional name InTag)
