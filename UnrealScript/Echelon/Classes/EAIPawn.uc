@@ -1951,16 +1951,16 @@ function name GetItemSelectAnim()
 		if (EPC.m_BTWSide)
 		{
 			if (bIsCrouched)
-				return 'PT_BackCrThBgR';
+				return 'BackCrThBgR_SCPT';
 			else
-				return 'PT_BackStThBgR';
+				return 'BackStThBgR_SCPT';
 		}
 		else
 		{
 			if (bIsCrouched)
-				return 'PT_BackCrThBgL';
+				return 'BackCrThBgL_SCPT';
 			else
-				return 'PT_BackStThBgL';
+				return 'BackStThBgL_SCPT';
 		}
 	}
 

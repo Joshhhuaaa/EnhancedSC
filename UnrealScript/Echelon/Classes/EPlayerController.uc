@@ -3414,7 +3414,7 @@ exec function Whistle()
 	if (!EPawn.IsPawnTalking() && EPawn.Health > 0 && bWhistle && Level.TimeSeconds - m_WhistleTime > 1.0)
 	{
 		// Joshua - Doesn't look the best with SC1 SkeletalMesh
-		//ePawn.BlendAnimOverCurrent('PT_Whistle', 1, 'B Head');
+		//ePawn.BlendAnimOverCurrent('Whistle_SCPT', 1, 'B Head');
 
 		ePawn.PlaySound(Sound'FisherEquipement.Play_Random_StickyCamNoise', SLOT_Interface);
 
@@ -6797,7 +6797,7 @@ state s_PlayerBTWThrow extends s_Throw
 		NormalIKFade();
 		CheckHandObject();
 		bThrowTargeting = false;
-		ePawn.PlayAnim('PT_BackStThEdR',,0.1);
+		ePawn.PlayAnim('BackStThEdR_SCPT',,0.1);
 		//--SC1--ePawn.AnimBlendToAlpha(EPawn.ACTIONCHANNEL, 0.0, 0.2);
 		bBTWThrow = false;
 	}
@@ -6837,16 +6837,16 @@ state s_PlayerBTWThrow extends s_Throw
 		if (m_BTWSide)
 		{
 			if (ePawn.bIsCrouched)
-				ePawn.LoopAnim('PT_BackCrThNtR');
+				ePawn.LoopAnim('BackCrThNtR_SCPT');
 			else
-				ePawn.LoopAnim('PT_BackStThNtR');
+				ePawn.LoopAnim('BackStThNtR_SCPT');
 		}
 		else
 		{
 			if (ePawn.bIsCrouched)
-				ePawn.LoopAnim('PT_BackCrThNtL');
+				ePawn.LoopAnim('BackCrThNtL_SCPT');
 			else
-				ePawn.LoopAnim('PT_BackStThNtL');
+				ePawn.LoopAnim('BackStThNtL_SCPT');
 		}
 
 		//log("EPawn["$EPawn.Rotation$"] EPC["$Rotation$"]");
@@ -6857,16 +6857,16 @@ Begin:
 	if (m_BTWSide)
 	{
 		if (ePawn.bIsCrouched)
-			ePawn.PlayAnimOnly('PT_BackCrThBgR', ,0.05);
+			ePawn.PlayAnimOnly('BackCrThBgR_SCPT', ,0.05);
 		else
-			ePawn.PlayAnimOnly('PT_BackStThBgR', ,0.05);
+			ePawn.PlayAnimOnly('BackStThBgR_SCPT', ,0.05);
 	}
 	else
 	{
 		if (ePawn.bIsCrouched)
-			ePawn.PlayAnimOnly('PT_BackCrThBgL', ,0.05);
+			ePawn.PlayAnimOnly('BackCrThBgL_SCPT', ,0.05);
 		else
-			ePawn.PlayAnimOnly('PT_BackStThBgL', ,0.05);
+			ePawn.PlayAnimOnly('BackStThBgL_SCPT', ,0.05);
 	}
 	FinishAnim();
 	bInTransition = false;
@@ -6875,7 +6875,7 @@ Begin:
 ToggleCrouch:
 	bIntransition = true;
 	SetBTWCamera(ECM_BTWLeftFP, ECM_BTWRightFP, ECM_BTWLeftFP, ECM_BTWRightFP);
-	ePawn.PlayBTW('PT_BackStThDnL', 'PT_BackStThDnR', 'PT_BackStThDnL', 'PT_BackStThDnR', m_BTWSide, 1.0, 0.0, true);
+	ePawn.PlayBTW('BackStThDnL_SCPT', 'BackStThDnR_SCPT', 'BackStThDnL_SCPT', 'BackStThDnR_SCPT', m_BTWSide, 1.0, 0.0, true);
 	FinishAnim();
 	bIntransition = false;
 	Stop;
@@ -6887,16 +6887,16 @@ Throw:
 	if (m_BTWSide)
 	{
 		if (ePawn.bIsCrouched)
-			ePawn.PlayAnimOnly('PT_BackCrThEdR', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
+			ePawn.PlayAnimOnly('BackCrThEdR_SCPT', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
 		else
-			ePawn.PlayAnimOnly('PT_BackStThEdR', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
+			ePawn.PlayAnimOnly('BackStThEdR_SCPT', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
 	}
 	else
 	{
 		if (ePawn.bIsCrouched)
-			ePawn.PlayAnimOnly('PT_BackCrThEdL', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
+			ePawn.PlayAnimOnly('BackCrThEdL_SCPT', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
 		else
-			ePawn.PlayAnimOnly('PT_BackStThEdL', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
+			ePawn.PlayAnimOnly('BackStThEdL_SCPT', 1.0 + 0.5 * ((VSize(m_ThrowSpeed) - VSize(m_ThrowMinSpeed)) / (VSize(m_ThrowMaxSpeed) - VSize(m_ThrowMinSpeed))),0.05);
 	}
 
 	FinishAnim();
@@ -7982,9 +7982,9 @@ JmpLockedLt:
 	}
 	else
 	{
-		ePawn.PlayAnimOnly('PT_DoorCrAlBgl');
+		ePawn.PlayAnimOnly('DoorCrAlBgl_SCPT');
 		FinishAnim();
-		ePawn.PlayAnimOnly('PT_DoorCrAlBgl',,, true);
+		ePawn.PlayAnimOnly('DoorCrAlBgl_SCPT',,, true);
 		Goto('EndState');
 	}
 
@@ -8006,10 +8006,10 @@ JmpLockedRt:
 	}
 	else
 	{
-		ePawn.PlayAnimOnly('PT_DoorCrAlBgr');
+		ePawn.PlayAnimOnly('DoorCrAlBgr_SCPT');
 		FinishAnim();
 		NotifyAction();
-		ePawn.PlayAnimOnly('PT_DoorCrAlBgr',,, true);
+		ePawn.PlayAnimOnly('DoorCrAlBgr_SCPT',,, true);
 	}
 
 	Goto('EndState');
@@ -8027,18 +8027,18 @@ JmpUnLockedLt:
 	{
 		if (!ePawn.bIsCrouched)
 		{
-			ePawn.PlayAnimOnly('PT_CaryDoorStBgL');
+			ePawn.PlayAnimOnly('CaryDoorStBgL_SCPT');
 			FinishAnim();
 			NotifyAction();
-			ePawn.PlayAnimOnly('PT_CaryDoorStEdL');
+			ePawn.PlayAnimOnly('CaryDoorStEdL_SCPT');
 			Goto('EndState');
 		}
 		else
 		{
-			ePawn.PlayAnimOnly('PT_CaryDoorCrAlBgL');
+			ePawn.PlayAnimOnly('CaryDoorCrAlBgL_SCPT');
 			FinishAnim();
 			NotifyAction();
-			ePawn.PlayAnimOnly('PT_CaryDoorCrAlEdL');
+			ePawn.PlayAnimOnly('CaryDoorCrAlEdL_SCPT');
 			Goto('EndState');
 		}
 	}
@@ -8054,10 +8054,10 @@ JmpUnLockedLt:
 		}
 		else
 		{
-			ePawn.PlayAnimOnly('PT_DoorCrAlBgl');
+			ePawn.PlayAnimOnly('DoorCrAlBgl_SCPT');
 			FinishAnim();
 			NotifyAction();
-			ePawn.PlayAnimOnly('PT_DoorCrAlEdl');
+			ePawn.PlayAnimOnly('DoorCrAlEdl_SCPT');
 			Goto('EndState');
 		}
 	}
@@ -8075,18 +8075,18 @@ JmpUnLockedRt:
 	{
 		if (!ePawn.bIsCrouched)
 		{
-			ePawn.PlayAnimOnly('PT_CaryDoorStBgR');
+			ePawn.PlayAnimOnly('CaryDoorStBgR_SCPT');
 			FinishAnim();
 			NotifyAction();
-			ePawn.PlayAnimOnly('PT_CaryDoorStEdR');
+			ePawn.PlayAnimOnly('CaryDoorStEdR_SCPT');
 			Goto('EndState');
 		}
 		else
 		{
-			ePawn.PlayAnimOnly('PT_CaryDoorCrAlBgR');
+			ePawn.PlayAnimOnly('CaryDoorCrAlBgR_SCPT');
 			FinishAnim();
 			NotifyAction();
-			ePawn.PlayAnimOnly('PT_CaryDoorCrAlEdR');
+			ePawn.PlayAnimOnly('CaryDoorCrAlEdR_SCPT');
 			Goto('EndState');
 		}
 	}
@@ -8102,10 +8102,10 @@ JmpUnLockedRt:
 		}
 		else
 		{
-			ePawn.PlayAnimOnly('PT_DoorCrAlBgr');
+			ePawn.PlayAnimOnly('DoorCrAlBgr_SCPT');
 			FinishAnim();
 			NotifyAction();
-			ePawn.PlayAnimOnly('PT_DoorCrAlEdr');
+			ePawn.PlayAnimOnly('DoorCrAlEdr_SCPT');
 			Goto('EndState');
 		}
 	}
@@ -11065,7 +11065,7 @@ FromTarget:
 	KillPawnSpeed();
 	ePawn.m_CurrentArmsZone.Z -= eGame.m_HOHFeetUpColVertOffset;
 	ePawn.PlaySound(Sound'FisherFoley.Play_Fisher_StandToCrouchGear', SLOT_SFX);
-	ePawn.LoopAnimOnly('PT_piphpralnt0', , 0.2);
+	ePawn.LoopAnimOnly('piphpralnt0_SCPT', , 0.2);
 	bInTransition = false;
 	Stop;
 }
@@ -11273,7 +11273,7 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 		local vector checkPos, extent;
 
 		if (JumpLabelPrivate != 'HOHFallDown')
-			ePawn.LoopAnim('PT_PipHStSpNt2', , 0.2);
+			ePawn.LoopAnim('PipHStSpNt2_SCPT', , 0.2);
 
 		if (!bInTransition || (!bInGunTransition && JumpLabelPrivate == 'TakeGunOut'))
 			ePawn.AimAt(AAHOH, Normal(m_targetLocation - Location), Vector(ePawn.Rotation + rot(0, 32768, 0)), -80, 50, -80, 80);
@@ -11322,6 +11322,7 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 		playerStats.AddStat("BulletFired");
 		//Level.RumbleVibrate(0.07, 0.75);
 		GunVibration(); // Joshua - SCPT vibration support
+		ePawn.BlendAnimOverCurrent('piphstspfr2_SCPT', 1, ePawn.UpperBodyBoneName);
 	}
 
 PutGunBack:
@@ -11332,9 +11333,9 @@ PutGunBack:
 	EMainHUD(myHud).NormalView();
 	ePawn.SetCollisionSize(ePawn.CollisionRadius, eGame.m_HOHFeetUpColHeight);
 	SetTimer(0.3, false);
-	SheathWeapon('PT_PipHStSpEd2',,true,true);
+	SheathWeapon('PipHStSpEd2_SCPT',,true,true);
 	FinishAnim(EPawn.ACTIONCHANNEL);
-	ePawn.LoopAnimOnly('PT_piphpralnt0');
+	ePawn.LoopAnimOnly('piphpralnt0_SCPT');
 	bInTransition = false;
 	GoToState('s_HandOverHandFeetUp', JumpLabelPrivate);
 
@@ -11364,7 +11365,7 @@ TakeGunOut:
 	JumpLabelPrivate = 'TakeGunOut';
 	ePawn.SetCollisionSize(ePawn.CollisionRadius, ePawn.default.CollisionHeight - 40);
 	SetTimer(0.6, false);
-	DrawWeapon('PT_PipHStSpBg2', true, true);
+	DrawWeapon('PipHStSpBg2_SCPT', true, true);
 	FinishAnim(EPawn.ACTIONCHANNEL);
 	EMainHUD(myHud).Slave(ActiveGun);
 	JumpLabelPrivate = '';
