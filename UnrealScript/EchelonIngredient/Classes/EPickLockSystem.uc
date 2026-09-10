@@ -157,6 +157,9 @@ function ClickNext()
 		// Get down to new pin
 		CurrentPin--;
 
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_ALL, 3000, false, 0.4, 0.3);
+
 		PlaySound(PLI.LockPick.ReleasePine, SLOT_Interface);
 
 		GotoState('s_TryLock');
@@ -178,7 +181,9 @@ state s_PickLocking
 	{
 		//Log("Valid quadrant["$CurrentPin+1$"] found ...");
 
-		Level.RumbleShake(0.05f, 1.f);
+		// Joshua - SCPT vibration support
+		//Level.RumbleShake(0.05f, 1.f);
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 0.4, 0.3);
 
 		PlaySound(PLI.LockPick.FindPine, SLOT_Interface);
 
@@ -190,6 +195,9 @@ state s_PickLocking
 	function Tick(float DeltaTime)
 	{
 		Level.RumbleShake(0.05f, FRand() / 5.f);
+		// Joshua - SCPT removed this ^
+		// Level.RumbleTrigger(RUMBLE_LEFT, 3000, false, FRand(), FRand());
+		// Level.RumbleTrigger(RUMBLE_LEFT, 3000, false, 0.7, 0.1);
 
 		fTimeElapsedInQuadrant += DeltaTime;
 
@@ -225,7 +233,12 @@ state s_PickLocking
 		}
 
 		if (!IsAnimating())
+		{
 			PlayAnim(Anim,2);
+
+			// Joshua - SCPT vibration support
+			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 0.4, 0.3);
+		}
 	}
 
 	function ChangeQuadrant(EPickLockQuadrant Q)
@@ -241,6 +254,9 @@ state s_Picked
 		//Log("SUCCESS OVER LOCK");
 		PlaySound(PLI.LockPick.OpenLock, SLOT_Interface);
 		PlayAnim('Open');
+
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_ALL, 3000, false, 0.6, 0.5);
 
  		// Joshua - Hack to prevent interrupting the animation
 		EPlayerController(PickLocker).bStopInput = true;
