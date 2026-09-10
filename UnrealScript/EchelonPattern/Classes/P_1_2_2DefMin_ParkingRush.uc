@@ -6,7 +6,6 @@ class P_1_2_2DefMin_ParkingRush extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -52,30 +51,26 @@ function InitPattern()
 
 }
 
-
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneParkingRush");
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'NearFarthestPoint',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'AttackWilkes',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Attack,7,,'EGarbageBinBB','EGarbageBinBB','AttackWilkes',,TRUE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'NearFarthestPoint', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'AttackWilkes', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Attack, 7, , 'EGarbageBinBB', 'EGarbageBinBB', 'AttackWilkes', , true, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 KillNPC:
     Log("KillNPC");
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).WilkesKikinAss,FALSE,'PlayerSeen');
-    KillNPC(1, FALSE, FALSE);
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).WilkesKikinAss, PEDOT_Equal, 0, 'PlayerSeen');
+    KillNPC(1, false, false);
     End();
 DeadFlag:
     Log("DeadFlag");
-    SetFlags(V1_2_2DefenseMinistry(Level.VarObject).LastParkingGuyState,TRUE);
-    SendPatternEvent('OutroAI','relax');
+    ChangeVariableValue(V1_2_2DefenseMinistry(Level.VarObject).LastParkingGuyState, 1, PEDVMT_SetTo);
+    SendPatternEvent('OutroAI', 'relax');
     End();
-
 }
-

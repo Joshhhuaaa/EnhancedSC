@@ -6,7 +6,6 @@ class P_1_2_2DefMin_LevelInfoOBJS extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,17 +36,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneInfo:
     Log("MilestoneInfo");
@@ -51,6 +55,4 @@ MilestoneInfo:
     AddRecon(class 'EReconPicMasse');
     AddRecon(class 'EReconFullTextMasse');
     End();
-
 }
-

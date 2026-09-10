@@ -14,7 +14,6 @@ var int Position1;
 var int Position2;
 var int Position3;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,20 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Pass1 =" @ Pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Pass2 =" @ Pass2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Pass3 =" @ Pass3 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Position1 =" @ Position1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Position2 =" @ Position2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Position3 =" @ Position3 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -48,51 +61,48 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Pass1=0;
-    Pass2=0;
-    Pass3=0;
-    Position1=0;
-    Position2=0;
-    Position3=0;
+        bInit = true;
+        Pass1 = 0;
+        Pass2 = 0;
+        Pass3 = 0;
+        Position1 = 0;
+        Position2 = 0;
+        Position3 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Pos1:
     Log("");
-    SetFlags(Position1,TRUE);
-    SetFlags(Position2,FALSE);
-    SetFlags(Position3,FALSE);
+    ChangeVariableValue(Position1, 1, PEDVMT_SetTo);
+    ChangeVariableValue(Position2, 0, PEDVMT_SetTo);
+    ChangeVariableValue(Position3, 0, PEDVMT_SetTo);
     Jump('Start');
 Pos2:
     Log("");
-    SetFlags(Position1,FALSE);
-    SetFlags(Position2,TRUE);
-    SetFlags(Position3,FALSE);
+    ChangeVariableValue(Position1, 0, PEDVMT_SetTo);
+    ChangeVariableValue(Position2, 1, PEDVMT_SetTo);
+    ChangeVariableValue(Position3, 0, PEDVMT_SetTo);
     Jump('Start');
 Pos3:
     Log("");
-    SetFlags(Position1,FALSE);
-    SetFlags(Position2,FALSE);
-    SetFlags(Position3,TRUE);
+    ChangeVariableValue(Position1, 0, PEDVMT_SetTo);
+    ChangeVariableValue(Position2, 0, PEDVMT_SetTo);
+    ChangeVariableValue(Position3, 1, PEDVMT_SetTo);
 Start:
     Log("");
-    JumpRandom('Occurrence1', 0.34, 'Occurrence2', 0.67, 'Occurrence3', 1.00, , , ,);
+    JumpRandom('Occurrence1', 0.34, 'Occurrence2', 0.67, 'Occurrence3', 1.00, , , , );
     End();
 Occurrence1:
     Log("");
-    CheckFlags(Pass1,TRUE,'Start');
-    SetFlags(Pass1,TRUE);
-    CheckFlags(Position3,TRUE,'o1p3');
-    CheckFlags(Position2,TRUE,'o1p2');
+    CheckVariables(Pass1, PEDOT_Equal, 1, 'Start');
+    ChangeVariableValue(Pass1, 1, PEDVMT_SetTo);
+    CheckVariables(Position3, PEDOT_Equal, 1, 'o1p3');
+    CheckVariables(Position2, PEDOT_Equal, 1, 'o1p2');
 o1p1:
     AddOneVoice();
 	SoundActors[0].PlaySound(Sound'S2_1_Voice.Play_21_71_01', SLOT_Voice);
@@ -107,10 +117,10 @@ o1p3:
     End();
 Occurrence2:
     Log("");
-    CheckFlags(Pass2,TRUE,'Start');
-    SetFlags(Pass2,TRUE);
-    CheckFlags(Position3,TRUE,'o2p3');
-    CheckFlags(Position2,TRUE,'o2p2');
+    CheckVariables(Pass2, PEDOT_Equal, 1, 'Start');
+    ChangeVariableValue(Pass2, 1, PEDVMT_SetTo);
+    CheckVariables(Position3, PEDOT_Equal, 1, 'o2p3');
+    CheckVariables(Position2, PEDOT_Equal, 1, 'o2p2');
 o2p1:
     AddOneVoice();
 	SoundActors[0].PlaySound(Sound'S2_1_Voice.Play_21_71_02', SLOT_Voice);
@@ -125,10 +135,10 @@ o2p3:
     End();
 Occurrence3:
     Log("");
-    CheckFlags(Pass3,TRUE,'Start');
-    SetFlags(Pass3,TRUE);
-    CheckFlags(Position3,TRUE,'o3p3');
-    CheckFlags(Position2,TRUE,'o3p2');
+    CheckVariables(Pass3, PEDOT_Equal, 1, 'Start');
+    ChangeVariableValue(Pass3, 1, PEDVMT_SetTo);
+    CheckVariables(Position3, PEDOT_Equal, 1, 'o3p3');
+    CheckVariables(Position2, PEDOT_Equal, 1, 'o3p2');
 o3p1:
     AddOneVoice();
 	SoundActors[0].PlaySound(Sound'S2_1_Voice.Play_21_71_03', SLOT_Voice);
@@ -141,6 +151,4 @@ o3p3:
     AddOneVoice();
 	SoundActors[2].PlaySound(Sound'S2_1_Voice.Play_21_71_03', SLOT_Voice);
     End();
-
 }
-

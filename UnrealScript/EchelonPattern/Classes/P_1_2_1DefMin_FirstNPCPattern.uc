@@ -6,7 +6,6 @@ class P_1_2_1DefMin_FirstNPCPattern extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -30,6 +29,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -44,30 +51,25 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneFirstNPCPattern");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNodelibrary',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_Action,8,,'BookFocusForBoth','BookFocusForBoth','PathNodelibrary','LookStNmUp0',FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_Action,7,,'BookFocusForBoth','BookFocusForBoth','PathNodelibrary','LookStNmDn0',FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,6,,,,'ClownChairZ',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Wait,5,,,,'FouelletZchair','ReadAsNmNt0',FALSE,,MOVE_Sit,,MOVE_Sit);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNodelibrary', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_Action, 8, , 'BookFocusForBoth', 'BookFocusForBoth', 'PathNodelibrary', 'LookStNmUp0', false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_Action, 7, , 'BookFocusForBoth', 'BookFocusForBoth', 'PathNodelibrary', 'LookStNmDn0', false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 6, , , , 'ClownChairZ', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Wait, 5, , , , 'FouelletZchair', 'ReadAsNmNt0', false, , MOVE_Sit, , MOVE_Sit);
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).FirstNPCAlerted,TRUE);
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).FirstNPCAlerted, 1, PEDVMT_SetTo);
     End();
-
 }
-

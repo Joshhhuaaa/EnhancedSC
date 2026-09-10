@@ -7,7 +7,6 @@ class P_1_6_1_1_NVServerSweep extends EPattern;
 
 var int SweepStarted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -37,6 +36,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "SweepStarted =" @ SweepStarted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -62,25 +70,22 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    SweepStarted=0;
+        bInit = true;
+        SweepStarted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneNVServerSweep:
     Log("MilestoneNVServerSweep");
-    ToggleGroupAI(TRUE, 'GroupServerSweep', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    ToggleGroupAI(true, 'GroupServerSweep', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     Sleep(8);
-    Goal_Set(1,GOAL_InteractWith,9,,,,'ServerSwitch',,FALSE,,,,);
-    WaitForGoal(1,GOAL_InteractWith,);
+    Goal_Set(1, GOAL_InteractWith, 9, , , , 'ServerSwitch', , false, , , , );
+    WaitForGoal(1, GOAL_InteractWith, );
     Sleep(2);
     Teleport(1, 'TelNVThree');
     Teleport(2, 'TestTelP');
@@ -89,49 +94,49 @@ MilestoneNVServerSweep:
     ResetGoals(2);
     ResetGoals(3);
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ServerPreSweepOne',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Guard,8,,'FocusForSeverStanby',,'ServerPreSweepOne',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'ServerPreSweepTwo',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(2,GOAL_Guard,8,,'FocusForSeverStanby',,'ServerPreSweepTwo',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'MiningBleh',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(3,GOAL_PlaceWallMine,8,,,,'WallMinePlace',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(3,GOAL_MoveTo,7,,,,'ServerPreSweepThree',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(3,GOAL_Guard,6,,'FocusForSeverStanby',,'ServerPreSweepThree',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ServerPreSweepOne', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Guard, 8, , 'FocusForSeverStanby', , 'ServerPreSweepOne', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'ServerPreSweepTwo', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(2, GOAL_Guard, 8, , 'FocusForSeverStanby', , 'ServerPreSweepTwo', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'MiningBleh', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(3, GOAL_PlaceWallMine, 8, , , , 'WallMinePlace', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(3, GOAL_MoveTo, 7, , , , 'ServerPreSweepThree', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(3, GOAL_Guard, 6, , 'FocusForSeverStanby', , 'ServerPreSweepThree', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 GoFalse:
     Log("GoFalse");
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed,FALSE,'SkipDoorOpen');
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed, PEDOT_Equal, 0, 'SkipDoorOpen');
     SendUnrealEvent('servertrapdoor');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed,FALSE);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed, 0, PEDVMT_SetTo);
 SkipDoorOpen:
     Log("SkipDoorOpen");
-    DisableMessages(TRUE, FALSE);
-    SetExclusivity(FALSE);
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).SweepCancel,TRUE);
+    DisableMessages(true, false);
+    SetExclusivity(false);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).SweepCancel, 1, PEDVMT_SetTo);
     End();
 SweepIt:
     Log("SweepIt");
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).SweepCancel,TRUE,'End');
-    SetFlags(SweepStarted,TRUE);
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).SweepCancel, PEDOT_Equal, 1, 'End');
+    ChangeVariableValue(SweepStarted, 1, PEDVMT_SetTo);
     SendUnrealEvent('servertrapdoor');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed,FALSE);
-    Goal_Set(3,GOAL_Action,9,,,,,'SignStAlLt0',FALSE,,,,);
-    WaitForGoal(3,GOAL_Action,);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed, 0, PEDVMT_SetTo);
+    Goal_Set(3, GOAL_Action, 9, , , , , 'SignStAlLt0', false, , , , );
+    WaitForGoal(3, GOAL_Action, );
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'LServerOne',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'LServerBOne',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(1,GOAL_Guard,7,,'FocusForSeverStanby',,'LServerBOne',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'LServerOne', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'LServerBOne', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(1, GOAL_Guard, 7, , 'FocusForSeverStanby', , 'LServerBOne', , false, , MOVE_Search, , MOVE_Search);
     Sleep(2.5);
-    Goal_Set(3,GOAL_Action,9,,,,,'SignStAlRt0',FALSE,,,,);
-    WaitForGoal(3,GOAL_Action,);
+    Goal_Set(3, GOAL_Action, 9, , , , , 'SignStAlRt0', false, , , , );
+    WaitForGoal(3, GOAL_Action, );
     ResetGoals(2);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'RServerOne',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Set(2,GOAL_MoveTo,8,,,,'RServerBOne',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(2,GOAL_Guard,7,,'FocusForSeverStanby',,'RServerBOne',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'RServerOne', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Set(2, GOAL_MoveTo, 8, , , , 'RServerBOne', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(2, GOAL_Guard, 7, , 'FocusForSeverStanby', , 'RServerBOne', , false, , MOVE_Search, , MOVE_Search);
     Sleep(4);
     ResetGoals(3);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'LastSweepPoint',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(3,GOAL_Guard,8,,'serverdirectfocus',,'LastSweepPoint',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'LastSweepPoint', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(3, GOAL_Guard, 8, , 'serverdirectfocus', , 'LastSweepPoint', , false, , MOVE_Search, , MOVE_Search);
     Sleep(22);
     ResetGoals(1);
     ResetGoals(2);
@@ -140,36 +145,31 @@ SweepIt:
     ChangeGroupState('s_investigate');
     ePawn(Characters[3].Pawn).Bark_Type = BARK_SearchFailedPlayer;
     Talk(ePawn(Characters[3].Pawn).Sounds_Barks, 3, 0, false);
-    Goal_Default(1,GOAL_Search,9,,,,'NVsrchC',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(2,GOAL_Search,9,,,,'NVsrchB',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(3,GOAL_Search,9,,,,'NVsrchA',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Default(1, GOAL_Search, 9, , , , 'NVsrchC', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(2, GOAL_Search, 9, , , , 'NVsrchB', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(3, GOAL_Search, 9, , , , 'NVsrchA', , false, , MOVE_Search, , MOVE_Search);
     End();
 IntroOn:
     Log("IntroOn");
-    Goal_Set(1,GOAL_InteractWith,9,,,,'ServerSwitch',,FALSE,,,,);
-    WaitForGoal(1,GOAL_InteractWith,);
-    ToggleGroupAI(FALSE, 'GroupServerSweep', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    Goal_Set(1, GOAL_InteractWith, 9, , , , 'ServerSwitch', , false, , , , );
+    WaitForGoal(1, GOAL_InteractWith, );
+    ToggleGroupAI(false, 'GroupServerSweep', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     End();
 Tel:
     Log("Tel");
-    CheckIfIsUnconscious(1,'TelB');
+    CheckIfIsUnconscious(1, 'TelB');
     Teleport(1, 'NVOutC');
-    KillNPC(1, FALSE, TRUE);
+    KillNPC(1, false, true);
 TelB:
     Log("TelB");
-    CheckIfIsUnconscious(2,'TelC');
+    CheckIfIsUnconscious(2, 'TelC');
     Teleport(2, 'NVOutB');
-    KillNPC(2, FALSE, TRUE);
+    KillNPC(2, false, true);
 TelC:
     Log("TelC");
-    CheckIfIsUnconscious(3,'End');
+    CheckIfIsUnconscious(3, 'End');
     Teleport(3, 'NVOutA');
-    KillNPC(3, FALSE, TRUE);
+    KillNPC(3, false, true);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

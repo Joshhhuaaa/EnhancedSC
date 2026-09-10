@@ -6,7 +6,6 @@ class P_1_7_1_2_FirstPatrol extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,28 +42,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TelFirstPatrol:
     Log("TelFirstPatrol");
-    CheckIfIsUnconscious(1,'End');
+    CheckIfIsUnconscious(1, 'End');
     Teleport(1, 'TelNodeA');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

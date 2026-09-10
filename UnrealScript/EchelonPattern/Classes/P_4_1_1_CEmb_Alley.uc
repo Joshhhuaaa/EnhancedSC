@@ -6,7 +6,6 @@ class P_4_1_1_CEmb_Alley extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,24 +42,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 AlleyGuards:
     Log("This pattern controls the 2 soldiers at the end of the map.");
 ECS020:
     Log("");
-    Goal_Default(1,GOAL_Patrol,9,,,,'ECS411020_100',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'ECS411020_100', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
-
 }
-

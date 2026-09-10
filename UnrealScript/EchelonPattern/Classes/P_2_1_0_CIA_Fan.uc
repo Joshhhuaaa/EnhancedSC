@@ -12,7 +12,6 @@ var int AlreadyRestarted;
 var int FanSuccess;
 var int TimerStarted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -25,6 +24,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "AlreadyRestarted =" @ AlreadyRestarted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FanSuccess =" @ FanSuccess $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TimerStarted =" @ TimerStarted $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -92,27 +102,25 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    AlreadyRestarted=0;
-    FanSuccess=0;
-    TimerStarted=0;
+        bInit = true;
+        AlreadyRestarted = 0;
+        FanSuccess = 0;
+        TimerStarted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-Begin: // Joshua – Moved fan logic from P_2_1_0_CIA_Comms to avoid a bug where early events could lock the dialogue box
+Begin:
     Sleep(0.1);
 FanStop:
     Log("");
-    CheckFlags(V2_1_0CIA(Level.VarObject).LambertIntroDone,FALSE,'Begin');
+    CheckVariables(V2_1_0CIA(Level.VarObject).LambertIntroDone, PEDOT_Equal, 0, 'Begin');
     Sleep(3);
 BeginFanTimer:
-    SetFlags(TimerStarted,TRUE);
+    ChangeVariableValue(TimerStarted, 1, PEDVMT_SetTo);
     SendUnrealEvent('FanStop');
     SendUnrealEvent('FanReStart');
     Sleep(1);
@@ -125,24 +133,24 @@ blam3:
     End();
 FanReStart:
     Log("");
-    CheckFlags(AlreadyRestarted,TRUE,'FanMissEnd');
-    SetFlags(AlreadyRestarted,TRUE);
+    CheckVariables(AlreadyRestarted, PEDOT_Equal, 1, 'FanMissEnd');
+    ChangeVariableValue(AlreadyRestarted, 1, PEDVMT_SetTo);
     SendUnrealEvent('VentFan1');
 	SoundActors[0].PlaySound(Sound'Machine.Play_BigFanStart', SLOT_SFX);
 	SoundActors[0].PlaySound(Sound'Machine.Play_BigFan', SLOT_SFX);
     End();
 FanSuccess:
     Log("Sam gets past the fan");
-    SetFlags(FanSuccess,TRUE);
+    ChangeVariableValue(FanSuccess, 1, PEDVMT_SetTo);
     Sleep(0.25);
-    CheckFlags(TimerStarted,FALSE,'FanSuccessEarly'); // Joshua - If player has entered before timer has started, handle differently
+    CheckVariables(TimerStarted, PEDOT_Equal, 0, 'FanSuccessEarly'); // Joshua - If player has entered before timer has started, handle differently
     SendUnrealEvent('FanStop');
     Jump('FanReStart');
     End();
 FanSuccessEarly:
     Log("Fan success before timer started");
-    CheckFlags(AlreadyRestarted,TRUE,'FanMissEnd');
-    SetFlags(AlreadyRestarted,TRUE);
+    CheckVariables(AlreadyRestarted, PEDOT_Equal, 1, 'FanMissEnd');
+    ChangeVariableValue(AlreadyRestarted, 1, PEDVMT_SetTo);
     SendUnrealEvent('VentFan1');
     SoundActors[0].PlaySound(Sound'Machine.Play_BigFanStart', SLOT_SFX);
     SoundActors[0].PlaySound(Sound'Machine.Play_BigFan', SLOT_SFX);
@@ -151,18 +159,16 @@ FanSuccessEarly:
     End();
 FanMiss:
     Log("");
-    CheckFlags(FanSuccess,TRUE,'FanMissEnd');
+    CheckVariables(FanSuccess, PEDOT_Equal, 1, 'FanMissEnd');
     Speech(Localize("P_2_1_0_CIA_Comms", "Speech_0017L", "Localization\\P_2_1_0CIA"), Sound'S2_1_0Voice.Play_21_06_01', 1, 1, TR_HEADQUARTER, 0, false);
     AddNote("", "P_2_1_0_CIA_Comms", "Note_0052L", "Localization\\P_2_1_0CIA");
     Close(); // Joshua - This Close() is okay because FanMiss speech is separate/later
 FanMissEnd:
     End();
-FanSave: // Joshua - Prevent both checkpoints from being triggered
+FanSave:
     EVolume(GetMatchingActor('FromSecond')).bSavegame = false;
     End();
-TrapSave: // Joshua - Prevent both checkpoints from being triggered
+TrapSave:
     EVolume(GetMatchingActor('FromFirst')).bSavegame = false;
     End();
-
 }
-

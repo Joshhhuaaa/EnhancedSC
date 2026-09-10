@@ -6,7 +6,6 @@ class P_4_3_0_FeirongWatching extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -47,33 +54,28 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 FeirongRunning:
     Log("FeirongRunning");
-    DisableMessages(TRUE, FALSE);
-    Goal_Set(1,GOAL_Action,9,,,,,'ReacStAlFd0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'FeirongAlarmPoint',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_InteractWith,8,,,,'FeirongPanel',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'FeirongLeavingNode01',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_Wait,6,,,,'FeirongLeavingNode01',,FALSE,,MOVE_JogAlert,,MOVE_CrouchJog);
+    DisableMessages(true, false);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'ReacStAlFd0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'FeirongAlarmPoint', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_InteractWith, 8, , , , 'FeirongPanel', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'FeirongLeavingNode01', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_Wait, 6, , , , 'FeirongLeavingNode01', , false, , MOVE_JogAlert, , MOVE_CrouchJog);
     End();
 FeirongDied:
     Log("If Feirong dies or is knocked");
-    DisableMessages(FALSE, TRUE);
-    SendPatternEvent('LambertComms','GenericFail');
+    DisableMessages(false, true);
+    SendPatternEvent('LambertComms', 'GenericFail');
     End();
-
 }
-

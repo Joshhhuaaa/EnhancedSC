@@ -8,7 +8,6 @@ class P_2_2_1_Ktech_BridgeAIDialog extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,36 +46,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 AIConversation1:
     Log("Conversation between 2 mafiosos near the bridge");
-    Goal_Default(1,GOAL_Guard,8,,'BridgeAIDialogFocus01',,'BridgeAIDialogNode01',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Guard,8,,'BridgeAIDialogFocus01',,'BridgeAIDialogNode02',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , 'BridgeAIDialogFocus01', , 'BridgeAIDialogNode01', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Guard, 8, , 'BridgeAIDialogFocus01', , 'BridgeAIDialogNode02', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(2);
-    Talk(Sound'S2_2_1Voice.Play_22_12_01', 1, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_12_02', 2, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_12_03', 1, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_12_04', 2, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_12_05', 1, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_12_06', 2, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_12_07', 1, , TRUE, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_12_01', 1, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_12_02', 2, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_12_03', 1, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_12_04', 2, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_12_05', 1, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_12_06', 2, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_12_07', 1, , true, 0);
     Close();
     End();
 SetNPCs:
     Log("Set exclusivity false.");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_3_1_1_Ship_BoringTV2 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,28 +42,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
 CallHello:
     Log("");
     Sleep(7);
-    SendPatternEvent('EGroupAI15','Hello');
+    SendPatternEvent('EGroupAI15', 'Hello');
     End();
-
-}
-
-defaultproperties
-{
 }

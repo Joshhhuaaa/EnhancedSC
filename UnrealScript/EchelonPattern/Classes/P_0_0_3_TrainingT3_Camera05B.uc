@@ -9,7 +9,6 @@ class P_0_0_3_TrainingT3_Camera05B extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -25,6 +24,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -48,41 +55,38 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("Setup - Camera05B");
     // Joshua - Send event sooner to prevent a softlock if you shoot camera before training popup
     SendUnrealEvent('SecondCamSafeWall');
-    CinCamera(0, 'Cam2Cam', 'Cam2Foc',);
+    CinCamera(0, 'Cam2Cam', 'Cam2Foc', );
     Sleep(5);
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     Sleep(1);
     PlayerMove(true);
-    //SendUnrealEvent('SecondCamSafeWall');
-    SendPatternEvent('T3DescGroup','SetSaveTrue');
-    SendPatternEvent('T3DescGroup','CameraB05');
-    SendPatternEvent('GroupTicker','Start05B');
+    // SendUnrealEvent('SecondCamSafeWall');
+    SendPatternEvent('T3DescGroup', 'SetSaveTrue');
+    SendPatternEvent('T3DescGroup', 'CameraB05');
+    SendPatternEvent('GroupTicker', 'Start05B');
     End();
 CheckIfValid:
     Log("CheckIfValid - Camera05B.");
     InventoryManager(0, false, '', 0, true, class 'EFn7', false);
-    LockDoor('Door05B05', FALSE, TRUE);
+    LockDoor('Door05B05', false, true);
     End();
 Completed:
     Log("Completed - Camera05B");
-    SendPatternEvent('GroupTicker','End05B');
-    SendPatternEvent('T3CommsGroup','Camera05');
+    SendPatternEvent('GroupTicker', 'End05B');
+    SendPatternEvent('T3CommsGroup', 'Camera05');
     End();
 CamOff:
     Log("Turning off the camera");
@@ -92,7 +96,7 @@ CamOff:
     End();
 Failed:
     Log("Failed - Camera05B");
-    SendPatternEvent('GroupTicker','End05B');
+    SendPatternEvent('GroupTicker', 'End05B');
     PlayerMove(false);
     Sleep(2);
     Speech(Localize("P_0_0_3_TrainingT3_Camera05B", "Speech_0003L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_99_13', 1, 0, TR_HEADQUARTER, 0, false);
@@ -101,12 +105,10 @@ Failed:
     Sleep(0.5);
 Reset:
     Log("Reset - Camera05B");
-    QuickSaveLoad(FALSE, TRUE);
+    QuickSaveLoad(false, true);
     End();
 GiveInv:
     Log("GiveInv");
     InventoryManager(0, true, '', 50, false, , true);
     End();
-
 }
-

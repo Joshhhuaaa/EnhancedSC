@@ -6,7 +6,6 @@ class P_3_2_2_NPP_EphemeralChimp extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,28 +36,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Timer:
     Log("Starts the 20 second timer.");
     Sleep(15);
     Log("5 seconds remaining...");
     Sleep(5);
-    SendPatternEvent('RelayBackupAI','Release');
+    SendPatternEvent('RelayBackupAI', 'Release');
     End();
-
-}
-
-defaultproperties
-{
 }

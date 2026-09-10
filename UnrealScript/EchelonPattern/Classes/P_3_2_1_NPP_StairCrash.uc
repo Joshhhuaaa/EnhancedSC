@@ -6,7 +6,6 @@ class P_3_2_1_NPP_StairCrash extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -49,37 +56,29 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 ComingDown:
     Log("Sam has passed the threshold of the stairs, send the two guys down.");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'TopOStairsNode',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'BottomOStairsNode',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'LobbyNode2',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Patrol,6,,,,'Dave_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(2,GOAL_MoveTo,7,,,,'LobbyNode1',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'TopOStairsNode',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(2,GOAL_MoveTo,8,,,,'BottomOStairsNode',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_MoveTo,6,,,,'BathroomNode1',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(2,GOAL_Patrol,5,,,,'Nate_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'TopOStairsNode', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'BottomOStairsNode', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'LobbyNode2', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Patrol, 6, , , , 'Dave_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(2, GOAL_MoveTo, 7, , , , 'LobbyNode1', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'TopOStairsNode', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(2, GOAL_MoveTo, 8, , , , 'BottomOStairsNode', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_MoveTo, 6, , , , 'BathroomNode1', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(2, GOAL_Patrol, 5, , , , 'Nate_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 Exclu:
     Log("Staircrash exclusivity reset.");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

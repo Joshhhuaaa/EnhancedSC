@@ -6,7 +6,6 @@ class P_3_3_1_Mine_FirstIntercept extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -45,17 +52,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneFirstIntercept");
@@ -67,22 +71,17 @@ Milestone:
 StartScriptSniper:
     Log("StartScriptSniper");
     ResetGoals(3);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'SniperScriptOne',,FALSE,,MOVE_CrouchJog,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Guard,8,,'EFocusPointSnipe1B','EFocusPointSnipe1B','SniperScriptOne',,FALSE,,MOVE_CrouchJog,,MOVE_JogAlert);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'SniperScriptOne', , false, , MOVE_CrouchJog, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Guard, 8, , 'EFocusPointSnipe1B', 'EFocusPointSnipe1B', 'SniperScriptOne', , false, , MOVE_CrouchJog, , MOVE_JogAlert);
     Sleep(12);
     ResetGoals(3);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'SniperScriptTwo',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Default(3,GOAL_Guard,8,,'CloserSnipePoint','CloserSnipePoint','SniperScriptTwo',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'SniperScriptTwo', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Default(3, GOAL_Guard, 8, , 'CloserSnipePoint', 'CloserSnipePoint', 'SniperScriptTwo', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
     Sleep(8);
     Jump('StartScriptSniper');
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V3_3_1MiningTown(Level.VarObject).FirstHousesAlerted,TRUE);
+    ChangeVariableValue(V3_3_1MiningTown(Level.VarObject).FirstHousesAlerted, 1, PEDVMT_SetTo);
     End();
-
-}
-
-defaultproperties
-{
 }

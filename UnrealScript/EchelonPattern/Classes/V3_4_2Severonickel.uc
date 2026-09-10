@@ -10,6 +10,19 @@ var int OkToKOVasilii;
 var int SafeAlarm;
 var int UPSOff;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "DishDone =" @ DishDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GennyOn =" @ GennyOn $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Interrogated =" @ Interrogated $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OkToKOVasilii =" @ OkToKOVasilii $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SafeAlarm =" @ SafeAlarm $ "LINE_BREAK" ;
+    strOutput = strOutput @ "UPSOff =" @ UPSOff $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -19,8 +32,4 @@ function PostBeginPlay()
     OkToKOVasilii = 0;
     SafeAlarm = 1;
     UPSOff = 0;
-}
-
-defaultproperties
-{
 }

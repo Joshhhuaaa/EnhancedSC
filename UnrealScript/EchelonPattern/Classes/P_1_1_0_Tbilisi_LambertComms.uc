@@ -12,7 +12,6 @@ var int BigCollDone;
 var int Civil01Dead;
 var int Civil02Dead;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -25,6 +24,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "BigCollDone =" @ BigCollDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Civil01Dead =" @ Civil01Dead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Civil02Dead =" @ Civil02Dead $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -43,25 +53,22 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    BigCollDone=0;
-    Civil01Dead=0;
-    Civil02Dead=0;
+        bInit = true;
+        BigCollDone = 0;
+        Civil01Dead = 0;
+        Civil02Dead = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This pattern deals with all of the Lambert Communications for the level.");
 START:
     Log("Sam gets his very first order from Lambert.");
-    SendPatternEvent('BGQBai','StartZone');
+    SendPatternEvent('BGQBai', 'StartZone');
     Sleep(1);
     AddGoal('STREETS', "", 10, "", "P_1_1_0_Tbilisi_LambertComms", "Goal_0073L", "Localization\\P_1_1_0Tbilisi", "P_1_1_0_Tbilisi_LambertComms", "Goal_0086L", "Localization\\P_1_1_0Tbilisi");
     AddGoal('CONTACT', "", 8, "", "P_1_1_0_Tbilisi_LambertComms", "Goal_0074L", "Localization\\P_1_1_0Tbilisi", "P_1_1_0_Tbilisi_LambertComms", "Goal_0087L", "Localization\\P_1_1_0Tbilisi");
@@ -74,7 +81,7 @@ START:
     Speech(Localize("P_1_1_0_Tbilisi_LambertComms", "Speech_0002L", "Localization\\P_1_1_0Tbilisi"), Sound'S1_1_0Voice.Play_11_04_02', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_1_0_Tbilisi_LambertComms", "Speech_0003L", "Localization\\P_1_1_0Tbilisi"), Sound'S1_1_0Voice.Play_11_04_03', 1, 2, TR_HEADQUARTER, 0, false);
     Close();
-    SendPatternEvent('AIAdamBG','AdamA');
+    SendPatternEvent('AIAdamBG', 'AdamA');
     End();
 ItsOnFire:
     Log("Lambert tells Sam the warehouse is on fire.");
@@ -92,7 +99,7 @@ Grim01Fire:
     Log("After the ceiling collapses, grim tells Sam to use the stairs at the far end.");
     SendUnrealEvent('Big1Collapse');
     ShakeCamera(800, 20000, 1000);
-    SetFlags(BigCollDone,TRUE);
+    ChangeVariableValue(BigCollDone, 1, PEDVMT_SetTo);
     Speech(Localize("P_1_1_0_Tbilisi_LambertComms", "Speech_0016L", "Localization\\P_1_1_0Tbilisi"), Sound'S1_1_0Voice.Play_11_17_01', 2, 0, TR_HEADQUARTER, 0, false);
     Close();
     End();
@@ -103,7 +110,7 @@ Grim04Fire:
     End();
 Grim05Fire:
     Log("Grim tells Sam hes found the contact.");
-    CheckFlags(BigCollDone,TRUE,'AlreadyCollapsed');
+    CheckVariables(BigCollDone, PEDOT_Equal, 1, 'AlreadyCollapsed');
     SendUnrealEvent('Big1Collapse');
 AlreadyCollapsed:
     Speech(Localize("P_1_1_0_Tbilisi_LambertComms", "Speech_0019L", "Localization\\P_1_1_0Tbilisi"), Sound'S1_1_0Voice.Play_11_19_01', 2, 0, TR_HEADQUARTER, 0, false);
@@ -131,8 +138,8 @@ Grim06Abort:
 SamOnStreets:
     Log("Lambert pulls the plug because Sam went down to the streets.");
     SetProfileDeletion();
-    SetExclusivity(TRUE);
-    DisableMessages(TRUE, TRUE);
+    SetExclusivity(true);
+    DisableMessages(true, true);
     PlayerMove(false);
     Speech(Localize("P_1_1_0_Tbilisi_LambertComms", "Speech_0045L", "Localization\\P_1_1_0Tbilisi"), Sound'S1_1_Voice.Play_11_99_01', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
@@ -140,16 +147,16 @@ SamOnStreets:
     End();
 BloodyMurder:
     Log("Sam is killing non-hostile civilians");
-    CheckFlags(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1,TRUE,'StrikeTwo');
-    SetFlags(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1,TRUE);
+    CheckVariables(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1, PEDOT_Equal, 1, 'StrikeTwo');
+    ChangeVariableValue(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1, 1, PEDVMT_SetTo);
     Speech(Localize("P_1_1_0_Tbilisi_LambertComms", "Speech_0083L", "Localization\\P_1_1_0Tbilisi"), Sound'S1_1_Voice.Play_11_90_01', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
     End();
 StrikeTwo:
     Log("Sam has killed 2 civilians");
     SetProfileDeletion();
-    SetExclusivity(TRUE);
-    DisableMessages(TRUE, TRUE);
+    SetExclusivity(true);
+    DisableMessages(true, true);
     PlayerMove(false);
     Speech(Localize("P_1_1_0_Tbilisi_LambertComms", "Speech_0084L", "Localization\\P_1_1_0Tbilisi"), Sound'S1_1_Voice.Play_11_90_02', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
@@ -160,9 +167,7 @@ DoNothing:
     End();
 LevelChange:
     Log("Going to 1_1_1");
-    CheckFlags(V1_1_0Tbilisi(Level.VarObject).GoalContact,FALSE,'DoNothing');
-    LevelChange("1_1_1Tbilisi.unr");
+    CheckVariables(V1_1_0Tbilisi(Level.VarObject).GoalContact, PEDOT_Equal, 0, 'DoNothing');
+    LevelChange("1_1_1Tbilisi");
     End();
-
 }
-

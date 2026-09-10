@@ -8,7 +8,6 @@ class P_1_2_1DefMin_PostElevLambert extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,25 +44,22 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestonePostElevLambert");
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).LaserMicDone,TRUE);
-    //SetAlarmStage(0); // Joshua - Using new bOneAlarmLevel flag instead
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).LaserMicDone, 1, PEDVMT_SetTo);
+    // SetAlarmStage(0); // Joshua - Using new bOneAlarmLevel flag instead
     EchelonLevelInfo(Level).bOneAlarmLevel = false;
     Sleep(1);
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).TooFastLaserMic,FALSE,'NotAlreadyInNorth');
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).TooFastLaserMic, PEDOT_Equal, 0, 'NotAlreadyInNorth');
 AlreadyInNorth:
     Log("AlreadyInNorth");
     PlayerMove(false);
@@ -66,18 +70,16 @@ NotAlreadyInNorth:
     AddGoal('1_2_6', "", 4, "", "P_1_2_1DefMin_PostElevLambert", "Goal_0012L", "Localization\\P_1_2_1DefenseMinistry", "P_1_2_1DefMin_PostElevLambert", "Goal_0013L", "Localization\\P_1_2_1DefenseMinistry");
     Speech(Localize("P_1_2_1DefMin_PostElevLambert", "Speech_0001L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_35_01', 1, 1, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_2_1DefMin_PostElevLambert", "Speech_0004L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_35_02', 0, 0, TR_CONVERSATION, 0, false);
-    SendPatternEvent('CourtyardTeam','MilestoneCourtPatrols');
+    SendPatternEvent('CourtyardTeam', 'MilestoneCourtPatrols');
     Speech(Localize("P_1_2_1DefMin_PostElevLambert", "Speech_0005L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_35_03', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_2_1DefMin_PostElevLambert", "Speech_0006L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_35_04', 0, 0, TR_CONVERSATION, 0, false);
     Speech(Localize("P_1_2_1DefMin_PostElevLambert", "Speech_0007L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_35_05', 1, 2, TR_HEADQUARTER, 0, false);
     Close();
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).LambertPostLaserSpoken,TRUE);
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).TooFastLaserMic,TRUE,'JumpEarlyNextLevelDamm');
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).LambertPostLaserSpoken, 1, PEDVMT_SetTo);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).TooFastLaserMic, PEDOT_Equal, 1, 'JumpEarlyNextLevelDamm');
     End();
 JumpEarlyNextLevelDamm:
     Log("JumpEarlyNextLevelDamm");
     LevelChange("1_2_2DefenseMinistry");
     End();
-
 }
-

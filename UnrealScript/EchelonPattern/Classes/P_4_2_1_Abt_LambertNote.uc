@@ -10,7 +10,6 @@ class P_4_2_1_Abt_LambertNote extends EPattern;
 var int LongDanPass1;
 var int pass1;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "LongDanPass1 =" @ LongDanPass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -97,23 +106,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    LongDanPass1=0;
-    pass1=0;
+        bInit = true;
+        LongDanPass1 = 0;
+        pass1 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 JumpLongDanMove:
     Log("");
-    CheckFlags(LongDanPass1,TRUE,'Fin');
+    CheckVariables(LongDanPass1, PEDOT_Equal, 1, 'Fin');
     Jump('MeetLongDan');
 LambertStart:
     Log("Lambert comm while in the van in the begining.");
@@ -129,16 +135,16 @@ LambertStart:
     End();
 LambertAntenna:
     Log("Lambert comm after Sam sabotage the antenna");
-    LockDoor('ESwingingDoor10', FALSE, TRUE);
+    LockDoor('ESwingingDoor10', false, true);
     Sleep(1);
     GoalCompleted('DestroyAntenna');
-    SendPatternEvent('RoofListeners','KillListeners');
+    SendPatternEvent('RoofListeners', 'KillListeners');
     SendUnrealEvent('EVolume9');
     AddGoal('LocateSoldier', "", 6, "", "P_4_2_1_Abt_LambertNote", "Goal_0054L", "Localization\\P_4_2_1_Abattoir", "P_4_2_1_Abt_LambertNote", "Goal_0055L", "Localization\\P_4_2_1_Abattoir");
     Speech(Localize("P_4_2_1_Abt_LambertNote", "Speech_0011L", "Localization\\P_4_2_1_Abattoir"), Sound'S4_2_1Voice.Play_42_15_01', 1, 2, TR_HEADQUARTER, 0, false);
     Close();
     Sleep(1);
-    SendPatternEvent('EGroupAI13','Start');
+    SendPatternEvent('EGroupAI13', 'Start');
     End();
 StopSoldier:
     Log("");
@@ -156,6 +162,4 @@ ChangeLevel:
     GoalCompleted('StopSoldier');
     LevelChange("4_2_2_Abattoir");
     End();
-
 }
-

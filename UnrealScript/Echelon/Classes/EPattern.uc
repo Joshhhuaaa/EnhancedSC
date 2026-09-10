@@ -109,10 +109,10 @@ var bool					WaitingForBeep;
 /////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////
-native(1408) final latent function Talk(sound SoundData,int CharacterIndex, optional float delay,optional bool blatent, optional float progression);
+native(1408) final latent function Talk(sound SoundData, int CharacterIndex, optional float delay, optional bool blatent, optional float progression);
 native(1409) final latent function WaitForCommBox();
-native(1407) final latent function Speech(string Text, sound SoundData,int CharacterIndex,optional byte Event,optional EchelonEnums.eTransmissionType Type, optional float progression, optional bool bGameOver);
-native(1410) final latent function WaitForGoal(int CharacterIndex,EchelonEnums.GoalType Type, optional name Label);
+native(1407) final latent function Speech(string Text, sound SoundData, int CharacterIndex, optional byte Event, optional EchelonEnums.eTransmissionType Type, optional float progression, optional bool bGameOver);
+native(1410) final latent function WaitForGoal(int CharacterIndex, EchelonEnums.GoalType Type, optional name Label);
 native(1416) final function ProcessAI();
 native(1420) final function CheckAttackPoint(int _CharacterIndex, name JumpLabel);
 native(1425) final function StopSpeech();
@@ -3768,15 +3768,8 @@ function CheckSwitchAlreadyLocked(int CharIndex, Actor ASwitch)
 -----------------------------------------------------------------------------*/
 function SendUnrealEvent(name EventName)
 {
-	if (EventName == 'SaveWhoAreYou' && EPlayerController(Characters[0]).bShouldTurnFast)
-	{
-		GotoState(, 'KillNikoAndPlayerBecauseMoved');
-	}
-	else
-	{
-		log("Event "$EventName$" sent...");
-		Super.TriggerEvent(EventName, self, Characters[0].Pawn);
-	}
+	log("Event "$EventName$" sent...");
+	Super.TriggerEvent(EventName, self, Characters[0].Pawn);
 }
 
 /*-----------------------------------------------------------------------------
@@ -4534,6 +4527,8 @@ function ToggleGroupAI(bool bEnable, Name GroupTag0, Name GroupTag1, Name GroupT
 
 //--------------------------------[Joshua - May 12th 2025]-----
 //
+// SetProfileDeletion
+//
 // Description
 //  Set profile deletion for permadeath mode.
 //
@@ -4567,6 +4562,8 @@ function bool IsEliteMode()
 
 
 //--------------------------------[Joshua - June 1st 2025]-----
+//
+// PlayerIdentified
 //
 // Description
 // Set when the player is identified by NPCs. For dogs, checks if their master's group
@@ -4608,6 +4605,116 @@ function PlayerIdentified()
 
     EGroupAI(Owner).bPlayerIdentifiedCounted = true;
     EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("PlayerIdentified");
+}
+
+//--------------------------------[Joshua - June 29th 2026]-----
+//
+// ChangeVariableValue
+//
+// Description
+// Enhanced feature for more advanced pattern scripting like SCCT:
+// Set/increase/decrease values and compare with full operators
+//
+//------------------------------------------------------------------------
+function ChangeVariableValue(out int Variable, int Value, EchelonEnums.PEDVarModType ModType)
+{
+	switch (ModType)
+	{
+	case PEDVMT_SetTo:       Variable  = Value; break;
+	case PEDVMT_IncreaseBy:  Variable += Value; break;
+	case PEDVMT_DecreaseBy:  Variable -= Value; break;
+	}
+}
+
+//--------------------------------[Joshua - June 29th 2026]-----
+//
+// CheckVariables
+//
+// Description
+// Enhanced feature for more advanced pattern scripting like SCCT:
+// Compares two values with full operators and jumps if true
+//
+//------------------------------------------------------------------------
+function CheckVariables(int LeftOperand, EchelonEnums.PEDOperatorType Operator, int RightOperand, name JumpLabel)
+{
+	local bool bResult;
+
+	switch (Operator)
+	{
+	case PEDOT_Equal:              bResult = (LeftOperand == RightOperand); break;
+	case PEDOT_NotEqual:           bResult = (LeftOperand != RightOperand); break;
+	case PEDOT_GreaterThen:        bResult = (LeftOperand >  RightOperand); break;
+	case PEDOT_GreaterThenOrEqual: bResult = (LeftOperand >= RightOperand); break;
+	case PEDOT_LessThen:           bResult = (LeftOperand <  RightOperand); break;
+	case PEDOT_LessThenOrEqual:    bResult = (LeftOperand <= RightOperand); break;
+	}
+
+	if (bResult)
+		GotoPatternLabel(JumpLabel);
+}
+
+//--------------------------------[Joshua - June 29th 2026]-----
+//
+// GetVariableValueStrings
+//
+// Description
+// Returns variables as "Name = Value" entries
+//
+//------------------------------------------------------------------------
+function string GetVariableValueStrings()
+{
+	return "";
+}
+
+//--------------------------------[Joshua - July 5th 2026]-----
+//
+// ChangeSamMesh
+//
+// Description
+// Swaps Sam's mesh at runtime. If NewMesh is empty, uses the level's
+// SamMeshAlternate. Clears skins so the new mesh uses its defaults.
+//
+//------------------------------------------------------------------------
+function ChangeSamMesh(optional bool bUseAlternate)
+{
+	local EPlayerController EPC;
+	local Mesh NewMesh;
+
+	EPC = EPlayerController(Characters[0]);
+
+	if (EPC == None || EPC.ePawn == None)
+		return;
+
+	if (bUseAlternate)
+		NewMesh = EchelonLevelInfo(Level).SamMeshAlternate;
+	else
+		NewMesh = EchelonLevelInfo(Level).SamMesh;
+
+	if (NewMesh == None)
+		return;
+
+	EPC.ePawn.Mesh = NewMesh;
+	EPC.ePawn.Skins.Length = 0;
+}
+
+//--------------------------------[Joshua - July 5th 2026]-----
+//
+// FadeToBlack
+//
+// Description
+// Fades the player's screen to or from black for scripted sequences.
+//
+//------------------------------------------------------------------------
+function FadeToBlack(bool bFadeToBlack, optional float Duration)
+{
+	local EPlayerController EPC;
+
+	EPC = EPlayerController(Characters[0]);
+
+	if (EPC == None || EPC.myHUD == None)
+		return;
+
+	EMainHUD(EPC.myHUD).FadeToBlack(bFadeToBlack, Duration);
 }
 
 //default state

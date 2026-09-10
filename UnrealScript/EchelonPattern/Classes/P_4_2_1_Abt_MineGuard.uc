@@ -10,7 +10,6 @@ class P_4_2_1_Abt_MineGuard extends EPattern;
 var int pass1;
 var int pass2;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -61,6 +60,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -75,43 +84,38 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
-    pass2=0;
+        bInit = true;
+        pass1 = 0;
+        pass2 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
-    CheckIfIsDead(1,'JumpFin');
-    CheckIfIsUnconscious(1,'JumpFin');
-    CheckFlags(pass1,TRUE,'JumpFin');
-    DisableMessages(FALSE, TRUE);
+    CheckIfIsDead(1, 'JumpFin');
+    CheckIfIsUnconscious(1, 'JumpFin');
+    CheckVariables(pass1, PEDOT_Equal, 1, 'JumpFin');
+    DisableMessages(false, true);
     AddNote("", "P_4_2_1_Abt_MineGuard", "Note_0005L", "Localization\\P_4_2_1_Abattoir");
-    SetFlags(pass1,TRUE);
-    Goal_Set(1,GOAL_Wait,9,,,,,'RdioStNmNt0',FALSE,,,,);
-    Goal_Default(1,GOAL_Guard,1,,'BariBaril','BariBaril','badriGa',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
+    Goal_Set(1, GOAL_Wait, 9, , , , , 'RdioStNmNt0', false, , , , );
+    Goal_Default(1, GOAL_Guard, 1, , 'BariBaril', 'BariBaril', 'badriGa', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Speech(Localize("P_4_2_1_Abt_MineGuard", "Speech_0001L", "Localization\\P_4_2_1_Abattoir"), Sound'S4_2_1Voice.Play_42_06_01', 1, 1, TR_NPCS, 0, false);
     Close();
     Sleep(1);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,'ELaptop0',,'PathNode26',,TRUE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Action,7,,'ELaptop0',,,'KbrdStNmBg0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Wait,6,,'ELaptop0',,,'KbrdStNmNt0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'ELaptop0', , 'PathNode26', , true, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Action, 7, , 'ELaptop0', , , 'KbrdStNmBg0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Wait, 6, , 'ELaptop0', , , 'KbrdStNmNt0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
 JumpFin:
     Log("");
     Close();
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
 }
-

@@ -3,12 +3,14 @@
 //=============================================================================
 class V1_7_1_2Vselka extends EVariable;
 
-
-
-function PostBeginPlay()
+function String GetVariableValueStrings()
 {
+    local String strOutput;
+
+
+    return strOutput;
 }
 
-defaultproperties
+function PostBeginPlay()
 {
 }

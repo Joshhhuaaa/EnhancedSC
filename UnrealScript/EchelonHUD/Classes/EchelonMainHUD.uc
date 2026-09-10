@@ -98,6 +98,13 @@ var(Enhanced) config bool bShowCommunicationBox;
 var(Enhanced) config bool bShowTimer;
 var(Enhanced) config bool bLetterBoxCinematics;
 
+// Joshua - Screen fade to black (backport of SCCT/SCDA FadeToBlack for scripted sequences)
+var float ScreenFadeAlpha;     // Current black overlay alpha (0-255)
+var float ScreenFadeElapsed;   // Seconds elapsed into the current fade (accumulated in Tick)
+var float ScreenFadeDuration;  // Fade length in seconds
+var bool  bScreenFadeToBlack;  // true = fading to black, false = fading back to clear
+var bool  bScreenFadeActive;   // A fade is currently animating
+
 exec function SaveEnhancedOptions()
 {
 	SaveConfig("Enhanced");
@@ -446,6 +453,15 @@ function DrawDebugInfo(ECanvas Canvas)
 		YPos = 0.0;
 
 		Epc.ShowDebugStats(Canvas, YL, YPos);
+	}
+	// Joshua - View pattern variables with command for debugging
+	if (Epc.bShowPatternStats)
+	{
+		Canvas.Font = Font'SmallFont';
+		Canvas.SetPos(0, 0);
+		YPos = 0.0;
+
+		Epc.ShowDebugPattern(Canvas, YL, YPos);
 	}
 }
 
@@ -1102,6 +1118,57 @@ function ForceExitQuickInventory()
 	}
 }
 
+// Joshua - Fades the player's screen to or from black for scripted sequences
+function FadeToBlack(bool bFadeToBlack, optional float Duration)
+{
+	if (Duration <= 0.0f)
+		Duration = 0.5f;
+
+	bScreenFadeToBlack = bFadeToBlack;
+	ScreenFadeDuration = Duration;
+	ScreenFadeElapsed  = 0.0f;
+	bScreenFadeActive  = true;
+}
+
+// Joshua - Advances the screen fade animation over time
+function Tick(float DeltaTime)
+{
+	local float Progress;
+
+	Super.Tick(DeltaTime);
+
+	if (!bScreenFadeActive)
+		return;
+
+	ScreenFadeElapsed += DeltaTime;
+
+	if (ScreenFadeDuration > 0.0f)
+		Progress = ScreenFadeElapsed / ScreenFadeDuration;
+	else
+		Progress = 1.0f;
+
+	if (Progress >= 1.0f)
+	{
+		Progress = 1.0f;
+		bScreenFadeActive = false;
+	}
+
+	if (bScreenFadeToBlack)
+		ScreenFadeAlpha = 255.0f * Progress;
+	else
+		ScreenFadeAlpha = 255.0f * (1.0f - Progress);
+}
+
+// Joshua - Draws the fullscreen fade overlay
+function DrawScreenFade(ECanvas Canvas)
+{
+	if (eLevel == None || ScreenFadeAlpha <= 0.0f)
+		return;
+
+	Canvas.Style = ERenderStyle.STY_Alpha;
+	Canvas.DrawLine(-Canvas.SizeX, -Canvas.SizeY, Canvas.SizeX * 3, Canvas.SizeY * 3, Canvas.black, int(ScreenFadeAlpha), eLevel.TMENU);
+}
+
 /*=============================================================================
  State:         MainHUD
 =============================================================================*/
@@ -1177,6 +1244,8 @@ state MainHUD
 
 		Super.PostRender(Canvas);
 
+		// Joshua - Draw screen fade last so the HUD fades to black with the world
+		DrawScreenFade(Canvas);
 	}
 }
 
@@ -1763,6 +1832,7 @@ state s_Training
 			switch (Epc.ControllerIcon)
 			{
 				case CI_Xbox:
+				case CI_None:
 					eLevel.Tmenu.DrawTileFromManager(Canvas, eLevel.TMENU.but_s_a, 22, 22, 0, 0, 22, 22);
 					break;
 

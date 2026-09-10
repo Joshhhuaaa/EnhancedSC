@@ -6,7 +6,6 @@ class P_0_0_3_TrainingT3_OpenDoor01 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,25 +42,22 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("Setup - OpenDoor01");
-    LockDoor('Door0102', FALSE, TRUE);
+    LockDoor('Door0102', false, true);
     End();
 CheckIfValid:
     Log("CheckIfValid - OpenDoor01");
-    SendPatternEvent('GroupKeypad03','Disable');
+    SendPatternEvent('GroupKeypad03', 'Disable');
     Jump('Completed');
     End();
 Completed:
@@ -62,7 +66,7 @@ Completed:
     PlayerMove(false);
     InventoryManager(0, true, '', 1, true, class 'ELockpick', false);
     PlayerMove(true);
-    SendPatternEvent('T3CommsGroup','LockPick02');
+    SendPatternEvent('T3CommsGroup', 'LockPick02');
     End();
 Failed:
     Log("Failed - OpenDoor01");
@@ -70,6 +74,4 @@ Reset:
     Log("Reset - OpenDoor01");
     Teleport(0, 'RetryDoor');
     Jump('Setup');
-
 }
-

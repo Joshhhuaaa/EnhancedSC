@@ -8,7 +8,6 @@ class P_2_2_2_Ktech_Communications extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,7 +45,6 @@ function InitPattern()
         if (P.name == 'ECIABureaucratF0')
             Characters[2] = P.controller;
     }
-
 
     if (!bInit)
     {
@@ -87,17 +93,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 HostagesRescue:
     Log("Communicator 22_25  'Hostages'");
@@ -112,7 +115,7 @@ HostageKilled:
     Log("Communicator 22_28 'Dead Hostage Failure'");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0046L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_28_01', 1, 0, TR_HEADQUARTER, 0, true);
     GameOver(false, 0);
     End();
@@ -129,7 +132,7 @@ DefuseBomb:
     End();
 DefuseBombDone:
     Log("Communicator 22_22 'Fire door breaker'");
-    SetFlags(V2_2_2_Kalinatek(Level.VarObject).DefuseBombDone,TRUE);
+    ChangeVariableValue(V2_2_2_Kalinatek(Level.VarObject).DefuseBombDone, 1, PEDVMT_SetTo);
     SendUnrealEvent('3rdFloorTimer');
     SendUnrealEvent('TimeBombSaveGame');
     Sleep(2);
@@ -137,7 +140,7 @@ DefuseBombDone:
     GoalCompleted('DefuseBomb');
     AddGoal('FuseBox', "", 4, "", "P_2_2_2_Ktech_Communications", "Goal_0041L", "Localization\\P_2_2_2_Kalinatek", "P_2_2_2_Ktech_Communications", "Goal_0062L", "Localization\\P_2_2_2_Kalinatek");
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0042L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_22_01', 1, 0, TR_HEADQUARTER, 0, false);
-    CheckFlags(V2_2_2_Kalinatek(Level.VarObject).FuseBoxDone,TRUE,'FuseBoxAlreadyDone');
+    CheckVariables(V2_2_2_Kalinatek(Level.VarObject).FuseBoxDone, PEDOT_Equal, 1, 'FuseBoxAlreadyDone');
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0039L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_22_02', 2, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0040L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_22_03', 1, 2, TR_HEADQUARTER, 0, false);
     Close();
@@ -151,7 +154,7 @@ FuseBoxAlreadyDone:
 DefuseBombFailed:
     Log("Communicator 22_32 'Time Up'");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     ShakeCamera(200, 55000, 50);
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0037L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_32_01', 1, 0, TR_HEADQUARTER, 0, true);
     GameOver(false, 0);
@@ -179,7 +182,7 @@ LeaveIvan:
     End();
 IvanSuccess:
     Log("When you get the encryption key");
-    CheckFlags(V2_2_2_Kalinatek(Level.VarObject).DefuseBombDone,FALSE,'BombNotDefused');
+    CheckVariables(V2_2_2_Kalinatek(Level.VarObject).DefuseBombDone, PEDOT_Equal, 0, 'BombNotDefused');
     SendUnrealEvent('ElevatorPowerON');
 BombNotDefused:
     Log("BombNotDefused");
@@ -195,7 +198,7 @@ IvanIsDead:
     Log("Communicator 22_52 'Dead Ivan Failure'");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0043L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_52_01', 1, 0, TR_HEADQUARTER, 0, true);
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0044L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_52_02', 0, 0, TR_HEADQUARTER, 0, true);
     Speech(Localize("P_2_2_2_Ktech_Communications", "Speech_0045L", "Localization\\P_2_2_2_Kalinatek"), Sound'S2_2_2Voice.Play_22_52_03', 1, 0, TR_HEADQUARTER, 0, true);
@@ -206,12 +209,10 @@ LevelChange:
     Log("LevelChange");
     GoalCompleted('LeaveIvan');
     GoalCompleted('HostagesAlive');
-    LevelChange("2_2_3_Kalinatek.unr");
+    LevelChange("2_2_3_Kalinatek");
     End();
 DisableEverything:
     Log("DisableEverything");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     End();
-
 }
-

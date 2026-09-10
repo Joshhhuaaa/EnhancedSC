@@ -11,7 +11,6 @@ class P_4_3_2_WarehouseTrucks extends EPattern;
 var int TruckAExploded;
 var int TruckBExploded;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "TruckAExploded =" @ TruckAExploded $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TruckBExploded =" @ TruckBExploded $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -51,37 +60,34 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    TruckAExploded=0;
-    TruckBExploded=0;
+        bInit = true;
+        TruckAExploded = 0;
+        TruckBExploded = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TruckMoving:
     Log("TruckDeparture");
-    CinCamera(0, 'TruckCinematicPosition01', 'TruckCinematicTarget01',);
+    CinCamera(0, 'TruckCinematicPosition01', 'TruckCinematicTarget01', );
     Sleep(1);
-    Talk(Sound'S4_3_2Voice.Play_43_31_01', 1, , TRUE, 0);
-    CinCamera(1, , ,);
-    CinCamera(0, 'TruckCinematicPosition02', 'TruckCinematicTarget01',);
-    Talk(Sound'S4_3_2Voice.Play_43_31_02', 1, , TRUE, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_31_01', 1, , true, 0);
+    CinCamera(1, , , );
+    CinCamera(0, 'TruckCinematicPosition02', 'TruckCinematicTarget01', );
+    Talk(Sound'S4_3_2Voice.Play_43_31_02', 1, , true, 0);
     Close();
-    Goal_Set(1,GOAL_Action,9,,,,,'PumpStNmEd0',FALSE,,,,);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PumpStNmEd0', false, , , , );
     Sleep(0.2);
     SendUnrealEvent('ThePump');
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PumpistClimbingTruckTeleport01',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PumpistClimbingTruckTeleport01', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(2);
-    CinCamera(1, , ,);
-    WaitForGoal(1,GOAL_MoveTo,);
+    CinCamera(1, , , );
+    WaitForGoal(1, GOAL_MoveTo, );
     Teleport(1, 'PumpistClimbingTruckTeleport02');
     Sleep(20);
 	SoundActors[1].PlaySound(Sound'Vehicules.Play_TruckStart', SLOT_SFX);
@@ -96,39 +102,37 @@ TruckMoving:
     Sleep(8);
     SendUnrealEvent('Truck1');
     Sleep(10);
-    SendPatternEvent('LambertComms','TruckFailed');
+    SendPatternEvent('LambertComms', 'TruckFailed');
     End();
 TruckAExplode:
     Log("TruckAExplode");
 	SoundActors[1].PlaySound(Sound'Vehicules.Stop_TruckIdle', SLOT_SFX);
-    SetFlags(TruckAExploded,TRUE);
-    CheckFlags(TruckBExploded,TRUE,'TruckABExplode');
+    ChangeVariableValue(TruckAExploded, 1, PEDVMT_SetTo);
+    CheckVariables(TruckBExploded, PEDOT_Equal, 1, 'TruckABExplode');
     SendUnrealEvent('WareHouseGate1');
     Sleep(12);
 	SoundActors[0].PlaySound(Sound'Vehicules.Play_TruckStart', SLOT_SFX);
     SendUnrealEvent('Truck1');
     Sleep(8);
-    SendPatternEvent('LambertComms','TruckFailed');
+    SendPatternEvent('LambertComms', 'TruckFailed');
     End();
 TruckBExplode:
     Log("TruckBExplode");
 	SoundActors[0].PlaySound(Sound'Vehicules.Stop_TruckIdle', SLOT_SFX);
-    SetFlags(TruckBExploded,TRUE);
-    CheckFlags(TruckAExploded,TRUE,'TruckABExplode');
+    ChangeVariableValue(TruckBExploded, 1, PEDVMT_SetTo);
+    CheckVariables(TruckAExploded, PEDOT_Equal, 1, 'TruckABExplode');
     SendUnrealEvent('WareHouseGate1');
     Sleep(12);
 	SoundActors[1].PlaySound(Sound'Vehicules.Play_TruckStart', SLOT_SFX);
     SendUnrealEvent('Truck2');
     Sleep(8);
-    SendPatternEvent('LambertComms','TruckFailed');
+    SendPatternEvent('LambertComms', 'TruckFailed');
     End();
 TruckABExplode:
     Log("TruckABExplode");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).TruckObjectiveDone,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).TruckObjectiveDone, 1, PEDVMT_SetTo);
     Sleep(2);
     SendUnrealEvent('TruckExplodeSaveGame');
-    SendPatternEvent('RebelArmyPanics','4340');
+    SendPatternEvent('RebelArmyPanics', '4340');
     End();
-
 }
-

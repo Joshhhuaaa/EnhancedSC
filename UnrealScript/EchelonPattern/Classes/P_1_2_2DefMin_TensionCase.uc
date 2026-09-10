@@ -6,7 +6,6 @@ class P_1_2_2DefMin_TensionCase extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,31 +42,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneTensionCase");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'StratSecondA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).ElevatorAlerted,FALSE,'GoingToTeleport');
-    Goal_Set(1,GOAL_MoveTo,8,,,,'ToLigSwitsh',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'StratSecondA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).ElevatorAlerted, PEDOT_Equal, 0, 'GoingToTeleport');
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'ToLigSwitsh', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
 GoingToTeleport:
     Log("GoingToTeleport");
-    Goal_Set(1,GOAL_MoveTo,7,,,,'PostGangWb',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,6,,'ChinColaMmmmm','ChinColaMmmmm','PostGangWb',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_MoveTo,);
-    ChangeState(1,'s_default');
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'PostGangWb', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 6, , 'ChinColaMmmmm', 'ChinColaMmmmm', 'PostGangWb', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_MoveTo, );
+    ChangeState(1, 's_default');
     End();
-
 }
-

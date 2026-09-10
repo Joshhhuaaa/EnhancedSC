@@ -9,7 +9,6 @@ class P_2_1_2_CIA_SE2139 extends EPattern;
 
 var int bdone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -51,6 +50,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "bdone =" @ bdone $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -71,72 +79,67 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    bdone=0;
+        bInit = true;
+        bdone = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start_SE2139:
     Log("Auditorium conversation starts");
-    CheckFlags(bdone,TRUE,'end');
-    SetFlags(bdone,TRUE);
-    Goal_Set(1,GOAL_Action,9,,,,,'SignStNmRt0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,8,,,,,'TalkStNmBB0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_39_01', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_39_02', 1, , TRUE, 0);
-    Goal_Set(1,GOAL_Action,7,,,,,'SignStNmRt0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,6,,,,,'TalkStNmAA0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,5,,,,,'SignStNmRt0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,4,,,,,'TalkStNmBB0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_39_03', 1, , TRUE, 0);
+    CheckVariables(bdone, PEDOT_Equal, 1, 'end');
+    ChangeVariableValue(bdone, 1, PEDVMT_SetTo);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'SignStNmRt0', false, , , , );
+    Goal_Set(1, GOAL_Action, 8, , , , , 'TalkStNmBB0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_39_01', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_39_02', 1, , true, 0);
+    Goal_Set(1, GOAL_Action, 7, , , , , 'SignStNmRt0', false, , , , );
+    Goal_Set(1, GOAL_Action, 6, , , , , 'TalkStNmAA0', false, , , , );
+    Goal_Set(1, GOAL_Action, 5, , , , , 'SignStNmRt0', false, , , , );
+    Goal_Set(1, GOAL_Action, 4, , , , , 'TalkStNmBB0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_39_03', 1, , true, 0);
     ResetGoals(4);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'ProgGg',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(4,GOAL_Guard,8,,'EFocusPoint17','EFocusPoint17','ProgGg',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'ProgGg', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(4, GOAL_Guard, 8, , 'EFocusPoint17', 'EFocusPoint17', 'ProgGg', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,9,,,,,'CellStNmBg0',FALSE,,,,);
-    Goal_Default(1,GOAL_Wait,8,,,,,'CellStNmBB0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_39_04', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'CellStNmBg0', false, , , , );
+    Goal_Default(1, GOAL_Wait, 8, , , , , 'CellStNmBB0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_39_04', 1, , true, 0);
     ResetGoals(3);
-    Goal_Set(3,GOAL_Action,9,,,,,'PrsoAsNmFdA',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_39_05', 1, , TRUE, 0);
+    Goal_Set(3, GOAL_Action, 9, , , , , 'PrsoAsNmFdA', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_39_05', 1, , true, 0);
     Close();
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,9,,,,,'CellStNmCC0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,8,,,,,'CellStNmAA0',FALSE,,,,);
-    Goal_Default(1,GOAL_Wait,7,,,,,'CellStNmBB0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_39_06', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_39_07', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'CellStNmCC0', false, , , , );
+    Goal_Set(1, GOAL_Action, 8, , , , , 'CellStNmAA0', false, , , , );
+    Goal_Default(1, GOAL_Wait, 7, , , , , 'CellStNmBB0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_39_06', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_39_07', 1, , true, 0);
     Close();
     ResetGoals(3);
-    Goal_Set(3,GOAL_Action,9,,,,,'WaitAsNmBgB',FALSE,-1,,,);
-    Goal_Set(3,GOAL_Action,8,,,,,'SittAsAlUp0',FALSE,,,,);
-    Goal_Set(3,GOAL_MoveTo,7,,,,'PathNode6',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(3,GOAL_MoveTo,6,,,,'PathNode33',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(3,GOAL_MoveTo,5,,,,'PathNode5',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(3,GOAL_MoveTo,4,,'EFocusPoint16',,'PathNode117',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(3,GOAL_Wait,4,,'EFocusPoint16',,'PathNode117','LeanStNmAA0',FALSE,,,,);
+    Goal_Set(3, GOAL_Action, 9, , , , , 'WaitAsNmBgB', false, -1, , , );
+    Goal_Set(3, GOAL_Action, 8, , , , , 'SittAsAlUp0', false, , , , );
+    Goal_Set(3, GOAL_MoveTo, 7, , , , 'PathNode6', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(3, GOAL_MoveTo, 6, , , , 'PathNode33', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(3, GOAL_MoveTo, 5, , , , 'PathNode5', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(3, GOAL_MoveTo, 4, , 'EFocusPoint16', , 'PathNode117', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(3, GOAL_Wait, 4, , 'EFocusPoint16', , 'PathNode117', 'LeanStNmAA0', false, , , , );
     Sleep(1);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'SittAsNmUp0',FALSE,,,,);
-    Goal_Set(2,GOAL_MoveTo,8,,,,'PathNode31',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,7,,,,'PathNode34',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,6,,'EFocusPoint15',,'PathNode118',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Wait,5,,'EFocusPoint15',,'PathNode118','LstnStNmAA0',FALSE,,,,);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'SittAsNmUp0', false, , , , );
+    Goal_Set(2, GOAL_MoveTo, 8, , , , 'PathNode31', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 7, , , , 'PathNode34', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 6, , 'EFocusPoint15', , 'PathNode118', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Wait, 5, , 'EFocusPoint15', , 'PathNode118', 'LstnStNmAA0', false, , , , );
     End();
 ProjAlert:
     Log("ProjAlert");
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
 end:
     End();
-
 }
-

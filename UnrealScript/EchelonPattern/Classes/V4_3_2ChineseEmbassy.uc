@@ -20,6 +20,29 @@ var int SamSwitch;
 var int SamSwitchC;
 var int TruckObjectiveDone;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "CanKillKeypadB =" @ CanKillKeypadB $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CanKillKeypadC =" @ CanKillKeypadC $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FeirongCanDie =" @ FeirongCanDie $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FeirongObjectiveDone =" @ FeirongObjectiveDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadBColonelSwitch =" @ KeypadBColonelSwitch $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadBDoorClosed =" @ KeypadBDoorClosed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadBExpiredToggle =" @ KeypadBExpiredToggle $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadCColonelSwitch =" @ KeypadCColonelSwitch $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadCDoorClosed =" @ KeypadCDoorClosed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadCExpiredToggle =" @ KeypadCExpiredToggle $ "LINE_BREAK" ;
+    strOutput = strOutput @ "KeypadCLastDoorCrossed =" @ KeypadCLastDoorCrossed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NPCwentInElev =" @ NPCwentInElev $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SamInElevator =" @ SamInElevator $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SamSwitch =" @ SamSwitch $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SamSwitchC =" @ SamSwitchC $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TruckObjectiveDone =" @ TruckObjectiveDone $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -40,4 +63,3 @@ function PostBeginPlay()
     SamSwitchC = 0;
     TruckObjectiveDone = 0;
 }
-

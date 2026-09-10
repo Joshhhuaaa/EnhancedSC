@@ -6,7 +6,6 @@ class P_4_1_1_CEmb_ContactLeaving extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -30,6 +29,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -44,32 +51,27 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'WaitHere',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,8,,'BarilCheckA',,'WaitHere',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'WaitHere', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , 'BarilCheckA', , 'WaitHere', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
 KnockedEtc:
     Log("DontDoIt");
-    SendPatternEvent('GameOverBogus','MissionFailed');
+    SendPatternEvent('GameOverBogus', 'MissionFailed');
     End();
 PlayerIsClose:
     Log("PlayerIsClose");
-    Goal_Default(1,GOAL_Wait,9,,'PLAYER','PLAYER',,,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Wait, 9, , 'PLAYER', 'PLAYER', , , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
-
 }
-

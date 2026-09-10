@@ -9,7 +9,6 @@ class P_2_1_1_CIA_Doorfix extends EPattern;
 
 var int Alerted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -60,6 +59,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Alerted =" @ Alerted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -76,37 +84,34 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Alerted=0;
+        bInit = true;
+        Alerted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 DoorFixStart:
     Log("waiting to start");
     Sleep(2);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'StayThereConvTechA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_Guard,8,,'EFocusPointSecDoorFix','EFocusPointSecDoorFix','StayThereConvTechA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Patrol,1,,,,'Doorfixnode',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Talk(Sound'S2_1_1Voice.Play_21_08_01', 2, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_02', 1, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_03', 2, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_04', 1, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_05', 2, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_06', 1, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_07', 2, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_08', 1, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_09', 2, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_10', 1, , TRUE, 0);
-    Talk(Sound'S2_1_1Voice.Play_21_08_11', 2, , TRUE, 0);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'StayThereConvTechA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_Guard, 8, , 'EFocusPointSecDoorFix', 'EFocusPointSecDoorFix', 'StayThereConvTechA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Patrol, 1, , , , 'Doorfixnode', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Talk(Sound'S2_1_1Voice.Play_21_08_01', 2, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_02', 1, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_03', 2, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_04', 1, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_05', 2, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_06', 1, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_07', 2, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_08', 1, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_09', 2, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_10', 1, , true, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_08_11', 2, , true, 0);
     Close();
     ResetGoals(1);
     SendUnrealEvent('DammCommy');
@@ -114,10 +119,8 @@ DoorFixStart:
 RemoveConv:
     Log("RemoveConv");
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Search,9,,,,'StayThereConvTechA',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Set(1, GOAL_Search, 9, , , , 'StayThereConvTechA', , false, , MOVE_Search, , MOVE_Search);
     End();
-
 }
-

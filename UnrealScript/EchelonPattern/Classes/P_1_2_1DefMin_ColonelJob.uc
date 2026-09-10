@@ -11,7 +11,6 @@ class P_1_2_1DefMin_ColonelJob extends EPattern;
 var int ColAlert;
 var int DoorUnlocked;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -44,6 +43,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "ColAlert =" @ ColAlert $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DoorUnlocked =" @ DoorUnlocked $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -63,19 +72,16 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    ColAlert=0;
-    DoorUnlocked=0;
+        bInit = true;
+        ColAlert = 0;
+        DoorUnlocked = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneColonelJob");
@@ -83,38 +89,38 @@ Milestone:
     SendUnrealEvent('ColVolForSafe');
     Teleport(1, 'ColoSafeTelA');
     Sleep(0.50);
-    SetExclusivity(FALSE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'CaptainHelper_500',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'NodeTochairrr',,TRUE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'ColTrone',,TRUE,,MOVE_Sit,,MOVE_Sit);
-    Goal_Default(1,GOAL_Wait,6,,,,'ColTrone','WaitAsNmFd0',FALSE,,MOVE_Sit,,MOVE_Sit);
+    SetExclusivity(false);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'CaptainHelper_500', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'NodeTochairrr', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'ColTrone', , true, , MOVE_Sit, , MOVE_Sit);
+    Goal_Default(1, GOAL_Wait, 6, , , , 'ColTrone', 'WaitAsNmFd0', false, , MOVE_Sit, , MOVE_Sit);
     End();
 DoorFlag:
     Log("DoorFlag");
-    SetFlags(DoorUnlocked,TRUE);
+    ChangeVariableValue(DoorUnlocked, 1, PEDVMT_SetTo);
     End();
 AlarmRun:
     Log("AlarmRun");
-    CheckFlags(DoorUnlocked,TRUE,'GoFalse');
-    SetFlags(ColAlert,TRUE);
-    SetExclusivity(TRUE);
+    CheckVariables(DoorUnlocked, PEDOT_Equal, 1, 'GoFalse');
+    ChangeVariableValue(ColAlert, 1, PEDVMT_SetTo);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,,TRUE,,,,);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , true, , , , );
     Sleep(1);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveAndAttack,9,,,,'VCtoAlarmBoxC',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_InteractWith,8,,,,'EAlarmPanelColonelBound',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    WaitForGoal(1,GOAL_InteractWith,);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , , , 'VCtoAlarmBoxC', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_InteractWith, 8, , , , 'EAlarmPanelColonelBound', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    WaitForGoal(1, GOAL_InteractWith, );
     ResetGoals(1);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 ColDead:
     Log("ColDead");
-    CheckFlags(DoorUnlocked,TRUE,'End');
+    CheckVariables(DoorUnlocked, PEDOT_Equal, 1, 'End');
     SetProfileDeletion();
-    SendPatternEvent('LaserDoneBogusGroup','LamTalkOff');
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    SendPatternEvent('LaserDoneBogusGroup', 'LamTalkOff');
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
     Speech(Localize("P_1_2_1DefMin_ColonelJob", "Speech_0001L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_1_Voice.Play_11_95_01', 2, 0, TR_HEADQUARTER, 0, true);
     Close();
@@ -142,8 +148,6 @@ HintRetinal:
     End();
 GoFalse:
     Log("GoFalse");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
 }
-

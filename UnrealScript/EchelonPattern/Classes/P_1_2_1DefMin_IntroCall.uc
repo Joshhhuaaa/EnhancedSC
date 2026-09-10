@@ -8,7 +8,6 @@ class P_1_2_1DefMin_IntroCall extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -58,22 +65,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneIntroCall");
-    //SetAlarmStage(3); // Joshua - Using new bOneAlarmLevel flag instead
-    EchelonLevelInfo(Level).bOneAlarmLevel = true;
+    // SetAlarmStage(3); // Joshua - Using new bOneAlarmLevel flag instead
     Sleep(0.50);
     AddRecon(class 'EReconMapMinistry');
     AddRecon(class 'EReconPicGrinko');
@@ -91,7 +94,7 @@ Milestone:
     Speech(Localize("P_1_2_1DefMin_IntroCall", "Speech_0011L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_10_06', 0, 0, TR_CONVERSATION, 0, false);
     Close();
     Sleep(1);
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).WestWingFastDone,TRUE,'FistGoalAlreadyCompleted');
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).WestWingFastDone, PEDOT_Equal, 1, 'FistGoalAlreadyCompleted');
     Sleep(0.50);
 JumpHere:
     Log("JumpHere");
@@ -108,6 +111,4 @@ FistGoalAlreadyCompleted:
     Jump('JumpHere');
 End:
     End();
-
 }
-

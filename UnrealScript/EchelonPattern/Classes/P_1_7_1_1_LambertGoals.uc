@@ -6,11 +6,11 @@ class P_1_7_1_1_LambertGoals extends EPattern;
 #exec OBJ LOAD FILE=..\Sounds\S3_1_1Voice.uax
 #exec OBJ LOAD FILE=..\Sounds\S3_1_2Voice.uax
 #exec OBJ LOAD FILE=..\Sounds\S4_3_2Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\Electronic.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 var int SurfacedDone;
-
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -24,6 +24,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "SurfacedDone =" @ SurfacedDone $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -113,21 +122,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    SurfacedDone=0;
+        bInit = true;
+        SurfacedDone = 0;
     }
-
 }
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneLambertGoals:
     Log("MilestoneLambertGoals");
-    IgnoreAlarmStage(FALSE); // Joshua - Enhanced change: Enabling alarm stages for Vselka
     Sleep(1);
     SendUnrealEvent('ControlRoomDoors');
     AddGoal('BOB', "", 10, "", "P_1_7_1_1_LambertGoals", "Goal_0001L", "Localization\\P_1_7_1_1VselkaInfiltration", "P_1_7_1_1_LambertGoals", "Goal_0002L", "Localization\\P_1_7_1_1VselkaInfiltration");
@@ -165,29 +171,29 @@ PreSurfacedLambertGoals:
     End();
 SurfacedLambertGoals:
     Log("SurfacedLambertGoals");
-    CheckFlags(V1_7_1_1VselkaInfiltration(Level.VarObject).BobDone,FALSE,'End');
-    CheckFlags(SurfacedDone,TRUE,'End');
-    SetFlags(SurfacedDone,TRUE);
-    DisableMessages(TRUE, TRUE);
+    CheckVariables(V1_7_1_1VselkaInfiltration(Level.VarObject).BobDone, PEDOT_Equal, 0, 'End');
+    CheckVariables(SurfacedDone, PEDOT_Equal, 1, 'End');
+    ChangeVariableValue(SurfacedDone, 1, PEDVMT_SetTo);
+    DisableMessages(true, true);
     Sleep(2);
     SendUnrealEvent('UpstairsTrigger');
     SendUnrealEvent('LastGameVol');
-    SendPatternEvent('WindowLone','TelWindowLone');
-    SendPatternEvent('IntroDocks','TelDocksIntro');
-    SendPatternEvent('walking','TelWalking');
-    SendPatternEvent('Downstairs','TelDownstairs');
-    SendPatternEvent('Follow','TelFollow');
-    SendPatternEvent('Captain','TelCaptain');
-    SendPatternEvent('Dormitory','TelDormitory');
-    SendPatternEvent('HellsKitchen','TelHellsKitchen');
-    SendPatternEvent('NVCRoom','CSNVCRoom');
+    SendPatternEvent('WindowLone', 'TelWindowLone');
+    SendPatternEvent('IntroDocks', 'TelDocksIntro');
+    SendPatternEvent('walking', 'TelWalking');
+    SendPatternEvent('Downstairs', 'TelDownstairs');
+    SendPatternEvent('Follow', 'TelFollow');
+    SendPatternEvent('Captain', 'TelCaptain');
+    SendPatternEvent('Dormitory', 'TelDormitory');
+    SendPatternEvent('HellsKitchen', 'TelHellsKitchen');
+    SendPatternEvent('NVCRoom', 'CSNVCRoom');
     SendUnrealEvent('DisableFirst');
-    CinCamera(0, 'CScamPos', 'CScamFoc',);
+    CinCamera(0, 'CScamPos', 'CScamFoc', );
     Sleep(10);
-    CinCamera(1, , ,);
-    SendPatternEvent('NVCRoom','MilestoneNVCRoom');
+    CinCamera(1, , , );
+    SendPatternEvent('NVCRoom', 'MilestoneNVCRoom');
     GoalCompleted('CONTROL');
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     Sleep(0.75);
     SendUnrealEvent('SaveTwo');
     Speech(Localize("P_1_7_1_1_LambertGoals", "Speech_0017L", "Localization\\P_1_7_1_1VselkaInfiltration"), Sound'S3_1_1Voice.Play_31_32_01', 1, 0, TR_NPCS, 0, false);
@@ -197,17 +203,13 @@ CompleteLambertGoals:
     Log("CompleteLambertGoals");
     Close();
     PlayerMove(false);
-    //Speech(Localize("P_1_7_1_1_LambertGoals", "Speech_0031L", "Localization\\P_1_7_1_1VselkaInfiltration"), Sound'S4_3_2Voice.Play_43_50_01', 1, 0, TR_HEADQUARTER, 0, true);
-    //Speech(Localize("P_1_7_1_1_LambertGoals", "Speech_0032L", "Localization\\P_1_7_1_1VselkaInfiltration"), Sound'S4_3_2Voice.Play_43_55_04', 0, 0, TR_NPCS, 0, true);
+    // Joshua - Vselka Infiltration now transitions into Vselka Submarine as a second part
+    // Speech(Localize("P_1_7_1_1_LambertGoals", "Speech_0031L", "Localization\\P_1_7_1_1VselkaInfiltration"), Sound'S4_3_2Voice.Play_43_50_01', 1, 0, TR_HEADQUARTER, 0, true);
+    // Speech(Localize("P_1_7_1_1_LambertGoals", "Speech_0032L", "Localization\\P_1_7_1_1VselkaInfiltration"), Sound'S4_3_2Voice.Play_43_55_04', 0, 0, TR_NPCS, 0, true);
     Close();
     GoalCompleted('SUB');
     LevelChange("1_7_1_2Vselka");
     End();
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

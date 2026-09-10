@@ -6,7 +6,6 @@ class P_3_2_1_NPP_Reinforcements2 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -47,34 +54,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Send:
     Log("Second down, reinforcement 2 incoming.");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_Stop,9,,,,,,FALSE,2.22,,,);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'ReinforceNode3',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'RunLikeHell',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Patrol,4,,,,'Sifl_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_Stop, 9, , , , , , false, 2.22, , , );
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'ReinforceNode3', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'RunLikeHell', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Patrol, 4, , , , 'Sifl_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 Exclu:
     Log("Resets exclusivity of Reinforcement 2 guard.");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

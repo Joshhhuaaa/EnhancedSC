@@ -8,7 +8,6 @@ class P_4_1_1_CEmb_StopBreak extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -47,6 +46,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -65,42 +72,37 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    Goal_Default(1,GOAL_Patrol,9,,,,'ECSExtra1_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Patrol,9,,,,'ECS411010_500',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(3,GOAL_Patrol,9,,,,'ECS411009_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Wait,9,,,,,,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_Wait,9,,,,,,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(3,GOAL_Wait,9,,,,,,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S4_1_1Voice.Play_41_14_01', 1, , TRUE, 0);
-    Talk(Sound'S4_1_1Voice.Play_41_14_02', 2, , TRUE, 0);
-    Talk(Sound'S4_1_1Voice.Play_41_14_03', 1, , TRUE, 0);
-    Talk(Sound'S4_1_1Voice.Play_41_14_04', 2, , TRUE, 0);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'ECSExtra1_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'ECS411010_500', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(3, GOAL_Patrol, 9, , , , 'ECS411009_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Wait, 9, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_Wait, 9, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(3, GOAL_Wait, 9, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S4_1_1Voice.Play_41_14_01', 1, , true, 0);
+    Talk(Sound'S4_1_1Voice.Play_41_14_02', 2, , true, 0);
+    Talk(Sound'S4_1_1Voice.Play_41_14_03', 1, , true, 0);
+    Talk(Sound'S4_1_1Voice.Play_41_14_04', 2, , true, 0);
     Close();
     ResetGroupGoals();
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 AiSeePlayer:
     Log("AiSeePlayer");
     ResetGroupGoals();
-    Goal_Default(1,GOAL_Patrol,9,,,,'ECSExtra1_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Patrol,9,,,,'ECS411010_500',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(3,GOAL_Patrol,9,,,,'ECS411009_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    SetExclusivity(FALSE);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'ECSExtra1_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'ECS411010_500', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(3, GOAL_Patrol, 9, , , , 'ECS411009_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    SetExclusivity(false);
     End();
-
 }
-

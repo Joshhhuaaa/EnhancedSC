@@ -10,7 +10,6 @@ class P_1_1_2_Tbilisi_Prisoners extends EPattern;
 var int Heard;
 var int Seen;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -40,6 +39,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Heard =" @ Heard $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Seen =" @ Seen $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -54,48 +63,43 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Heard=0;
-    Seen=0;
+        bInit = true;
+        Heard = 0;
+        Seen = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This is the pattern for the prisoners in the basement");
 HeardSomething:
     Log("One of the prisoners heard something.");
-    CheckFlags(Heard,TRUE,'DoNothing');
-    SetFlags(Heard,TRUE);
-    DisableMessages(TRUE, TRUE);
-    Goal_Default(1,GOAL_Wait,0,,'Alexei_0',,'BlaisBars','JailStNmNt0',TRUE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    DisableMessages(FALSE, FALSE);
+    CheckVariables(Heard, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(Heard, 1, PEDVMT_SetTo);
+    DisableMessages(true, true);
+    Goal_Default(1, GOAL_Wait, 0, , 'Alexei_0', , 'BlaisBars', 'JailStNmNt0', true, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    DisableMessages(false, false);
     End();
 SeenSam:
     Log("The prisoners saw sam");
-    CheckFlags(Seen,TRUE,'DoNothing');
-    SetFlags(Seen,TRUE);
-    Talk(Sound'S1_1_2Voice.Play_11_28_09', 1, , TRUE, 0);
+    CheckVariables(Seen, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(Seen, 1, PEDVMT_SetTo);
+    Talk(Sound'S1_1_2Voice.Play_11_28_09', 1, , true, 0);
     Sleep(1);
-    Talk(Sound'S1_1_2Voice.Play_11_28_10', 1, , TRUE, 0);
+    Talk(Sound'S1_1_2Voice.Play_11_28_10', 1, , true, 0);
     Sleep(1);
-    Talk(Sound'S1_1_2Voice.Play_11_28_11', 1, , TRUE, 0);
+    Talk(Sound'S1_1_2Voice.Play_11_28_11', 1, , true, 0);
     Sleep(1);
     Close();
     End();
 Exclusive:
     Log("Setting exclusivity to False");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

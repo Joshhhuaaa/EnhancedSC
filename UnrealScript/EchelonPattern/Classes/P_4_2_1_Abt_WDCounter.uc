@@ -10,7 +10,6 @@ var int U1dead;
 var int U2dead;
 var int U3dead;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,18 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "DeathCount1 =" @ DeathCount1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "U1dead =" @ U1dead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "U2dead =" @ U2dead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "U3dead =" @ U3dead $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -43,69 +54,64 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    DeathCount1=0;
-    U1dead=0;
-    U2dead=0;
-    U3dead=0;
+        bInit = true;
+        DeathCount1 = 0;
+        U1dead = 0;
+        U2dead = 0;
+        U3dead = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
 U1chek:
-    CheckIfIsDead(1,'Unit1Dead');
-    CheckIfIsUnconscious(1,'Unit1Dead');
+    CheckIfIsDead(1, 'Unit1Dead');
+    CheckIfIsUnconscious(1, 'Unit1Dead');
 U2chek:
-    CheckIfIsDead(2,'Unit2Dead');
-    CheckIfIsUnconscious(2,'Unit2Dead');
+    CheckIfIsDead(2, 'Unit2Dead');
+    CheckIfIsUnconscious(2, 'Unit2Dead');
 U3chek:
-    CheckIfIsDead(3,'Unit3Dead');
-    CheckIfIsUnconscious(3,'Unit3Dead');
+    CheckIfIsDead(3, 'Unit3Dead');
+    CheckIfIsUnconscious(3, 'Unit3Dead');
 EndPart1:
     Log("");
 Send1:
     Log("");
-    CheckFlags(U1dead,FALSE,'Send2');
-    SendPatternEvent('EGroupAI31','Start');
+    CheckVariables(U1dead, PEDOT_Equal, 0, 'Send2');
+    SendPatternEvent('EGroupAI31', 'Start');
     Sleep(0.6);
 Send2:
     Log("");
-    CheckFlags(U2dead,FALSE,'Send3');
-    SendPatternEvent('EGroupAI31','Start');
+    CheckVariables(U2dead, PEDOT_Equal, 0, 'Send3');
+    SendPatternEvent('EGroupAI31', 'Start');
     Sleep(0.6);
 Send3:
     Log("");
-    CheckFlags(U3dead,FALSE,'EndPart2');
-    SendPatternEvent('EGroupAI31','Start');
+    CheckVariables(U3dead, PEDOT_Equal, 0, 'EndPart2');
+    SendPatternEvent('EGroupAI31', 'Start');
     Sleep(0.6);
 EndPart2:
     Log("");
-    SendPatternEvent('ggCourt1','Speach');
+    SendPatternEvent('ggCourt1', 'Speach');
     End();
 Unit1Dead:
     Log("");
-    SetFlags(U1dead,TRUE);
+    ChangeVariableValue(U1dead, 1, PEDVMT_SetTo);
     Jump('U2chek');
 Unit2Dead:
     Log("");
-    SetFlags(U2dead,TRUE);
+    ChangeVariableValue(U2dead, 1, PEDVMT_SetTo);
     Jump('U3chek');
 Unit3Dead:
     Log("");
-    SetFlags(U3dead,TRUE);
+    ChangeVariableValue(U3dead, 1, PEDVMT_SetTo);
     Jump('EndPart1');
 JumpFin:
     Log("");
     End();
-
 }
-

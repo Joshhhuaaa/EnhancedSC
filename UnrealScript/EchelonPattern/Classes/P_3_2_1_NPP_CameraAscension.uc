@@ -6,7 +6,6 @@ class P_3_2_1_NPP_CameraAscension extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -38,22 +45,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Spot:
     Log("Sam has been spotted by the ascension cameras.");
     SendUnrealEvent('JammerDoor');
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_1_NPP_CameraAscension", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"), None, 1, 0, TR_NPCS, 0, false);
+    Speech(Localize("P_3_2_1_NPP_CameraAscension", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"), None, 1, 0, TR_NPCS, 0, false);
     Sleep(6);
     Close();
     End();
@@ -61,9 +65,4 @@ Reset:
     Log("Resets the jammer door.");
     SendUnrealEvent('JammerDoor');
     End();
-
-}
-
-defaultproperties
-{
 }

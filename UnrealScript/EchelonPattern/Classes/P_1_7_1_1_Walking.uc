@@ -8,7 +8,6 @@ class P_1_7_1_1_Walking extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -53,6 +52,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -74,37 +81,34 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneWalking:
     Log("MilestoneWalking");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'toiletnode',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_Guard,8,,'urinoir','urinoir','toiletnode',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Patrol,1,,,,'TurretNodeA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'toiletnode', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_Guard, 8, , 'urinoir', 'urinoir', 'toiletnode', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Patrol, 1, , , , 'TurretNodeA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
     Sleep(2.5);
-    Goal_Set(1,GOAL_Action,9,,,,,'PissStNmBg0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PissStNmBg0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
 	SoundActors[0].PlaySound(Sound'water.Play_NpcPee', SLOT_SFX);
-    Goal_Set(1,GOAL_Action,9,,,,,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,9,,,,,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,9,,,,,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
 	SoundActors[0].PlaySound(Sound'water.Stop_NpcPee', SLOT_SFX);
-    Goal_Set(1,GOAL_Action,9,,,,,'PissStNmEd0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PissStNmEd0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
     ResetGoals(1);
     End();
 KillSoundWalking:
@@ -113,14 +117,9 @@ KillSoundWalking:
     End();
 TelWalking:
     Log("TelWalking");
-    CheckIfIsUnconscious(1,'End');
+    CheckIfIsUnconscious(1, 'End');
     Teleport(1, 'TelNodeC');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

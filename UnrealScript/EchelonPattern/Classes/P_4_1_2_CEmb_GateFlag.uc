@@ -7,7 +7,6 @@ class P_4_1_2_CEmb_GateFlag extends EPattern;
 
 var int InsideGate;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "InsideGate =" @ InsideGate $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -30,23 +38,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    InsideGate=0;
+        bInit = true;
+        InsideGate = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GateClosed:
     Log("The Gate is closed");
-    CheckFlags(InsideGate,TRUE,'WentThrough');
-    SendPatternEvent('LambertBogus','GameOver');
+    CheckVariables(InsideGate, PEDOT_Equal, 1, 'WentThrough');
+    SendPatternEvent('LambertBogus', 'GameOver');
     End();
 WentThrough:
     Log("Sam is through the gate AND the gate is closed");
@@ -55,12 +60,10 @@ WentThrough:
     Log("Everything below here is added by Clint to fix bugs 2191 and 2192");
 GoingThroughTrue:
     Log("Sam has gone through the gate");
-    SetFlags(InsideGate,TRUE);
+    ChangeVariableValue(InsideGate, 1, PEDVMT_SetTo);
     End();
 GoingThroughFalse:
     Log("Sam has gone back through the gate onto the streets");
-    SetFlags(InsideGate,FALSE);
+    ChangeVariableValue(InsideGate, 0, PEDVMT_SetTo);
     End();
-
 }
-

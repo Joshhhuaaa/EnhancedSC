@@ -8,7 +8,6 @@ class P_3_1_1_Ship_DropG1backup extends EPattern;
 var int pass1;
 var int pass2;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -35,6 +34,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -49,48 +58,40 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
-    pass2=0;
+        bInit = true;
+        pass1 = 0;
+        pass2 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GoOut:
     Log("");
-    CheckFlags(pass1,TRUE,'JumpFin');
+    CheckVariables(pass1, PEDOT_Equal, 1, 'JumpFin');
     Sleep(5);
     Teleport(1, 'PathNode147');
     ResetGroupGoals();
-    Goal_Set(1,GOAL_MoveTo,9,,,,'spetsnaz4_500',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Guard,8,,'PathNode155',,'spetsnaz4_500',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    WaitForGoal(1,GOAL_MoveTo,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'spetsnaz4_500', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Guard, 8, , 'PathNode155', , 'spetsnaz4_500', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    WaitForGoal(1, GOAL_MoveTo, );
     Sleep(2);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'spetsnaz4_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Guard,6,,'EFocusPoint9',,'spetsnaz4_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'spetsnaz4_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Guard, 6, , 'EFocusPoint9', , 'spetsnaz4_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 NoTeleport:
     Log("");
-    SetFlags(pass1,TRUE);
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
 JumpFin:
     Log("");
     End();
 AlarmPpl:
     Log("");
-    CheckFlags(pass2,TRUE,'JumpFin');
-    SetFlags(pass2,TRUE);
-    SendPatternEvent('EGroupAI23','OutsideOn');
+    CheckVariables(pass2, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(pass2, 1, PEDVMT_SetTo);
+    SendPatternEvent('EGroupAI23', 'OutsideOn');
     End();
-
-}
-
-defaultproperties
-{
 }

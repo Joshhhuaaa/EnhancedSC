@@ -8,7 +8,6 @@ class P_1_7_1_2_Trapped extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,41 +46,33 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneTrapped:
     Log("MilestoneTrapped");
-    ToggleGroupAI(TRUE, 'Trapped', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    ToggleGroupAI(true, 'Trapped', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     Teleport(1, 'PreContF');
     Teleport(2, 'PreContE');
-    Goal_Set(1,GOAL_Guard,9,,,,'PreContF',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_Guard,9,,,,'PreContE',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S3_3_2Voice.Play_33_56_01', 2, , TRUE, 0);
-    Talk(Sound'S3_3_2Voice.Play_33_56_02', 1, , TRUE, 0);
-    Talk(Sound'S3_3_2Voice.Play_33_56_03', 2, , TRUE, 0);
-    Talk(Sound'S3_3_2Voice.Play_33_56_04', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Guard, 9, , , , 'PreContF', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_Guard, 9, , , , 'PreContE', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S3_3_2Voice.Play_33_56_01', 2, , true, 0);
+    Talk(Sound'S3_3_2Voice.Play_33_56_02', 1, , true, 0);
+    Talk(Sound'S3_3_2Voice.Play_33_56_03', 2, , true, 0);
+    Talk(Sound'S3_3_2Voice.Play_33_56_04', 1, , true, 0);
     Close();
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     SendUnrealEvent('ServerDoor');
     ResetGroupGoals();
-    Goal_Set(1,GOAL_MoveTo,9,,,,'SpathS',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(1,GOAL_Patrol,8,,,,'SpathS',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'SpathU',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(2,GOAL_Patrol,8,,,,'SpathU',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'SpathS', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'SpathS', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'SpathU', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(2, GOAL_Patrol, 8, , , , 'SpathU', , false, , MOVE_Search, , MOVE_Search);
     End();
-
-}
-
-defaultproperties
-{
 }

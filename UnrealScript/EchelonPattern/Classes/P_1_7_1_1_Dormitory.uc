@@ -6,7 +6,6 @@ class P_1_7_1_1_Dormitory extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,38 +46,30 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TelDormitory:
     Log("TelDormitory");
-    CheckIfIsUnconscious(1,'TelDormitoryB');
+    CheckIfIsUnconscious(1, 'TelDormitoryB');
     Teleport(1, 'TelNodeG');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 TelDormitoryB:
     Log("TelDormitoryB");
-    CheckIfIsUnconscious(2,'TelDormitoryC');
+    CheckIfIsUnconscious(2, 'TelDormitoryC');
     Teleport(2, 'TelNodeH');
-    KillNPC(2, FALSE, FALSE);
+    KillNPC(2, false, false);
 TelDormitoryC:
     Log("TelDormitoryC");
-    CheckIfIsUnconscious(3,'End');
+    CheckIfIsUnconscious(3, 'End');
     Teleport(3, 'TelNodeI');
-    KillNPC(3, FALSE, FALSE);
+    KillNPC(3, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

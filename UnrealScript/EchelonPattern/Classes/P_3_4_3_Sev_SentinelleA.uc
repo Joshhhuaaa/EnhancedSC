@@ -7,7 +7,6 @@ class P_3_4_3_Sev_SentinelleA extends EPattern;
 
 var int AlreadyStarted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -40,6 +39,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "AlreadyStarted =" @ AlreadyStarted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -54,51 +62,43 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    AlreadyStarted=0;
+        bInit = true;
+        AlreadyStarted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 xStartProjectorx:
     Log("Start the search projector");
     Log("All Labels in this pattern have been bracketted in xs to disable them.");
-    CheckFlags(AlreadyStarted,TRUE,'Fin');
-    SetFlags(AlreadyStarted,TRUE);
+    CheckVariables(AlreadyStarted, PEDOT_Equal, 1, 'Fin');
+    ChangeVariableValue(AlreadyStarted, 1, PEDVMT_SetTo);
     SendUnrealEvent('SearchSpotA');
 xFinx:
     End();
 xTakeCoverx:
     Log("Sentinelle A is taking cover");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,8,,'PLAYER','PLAYER','CoverSentA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveAndAttack,9,,'PLAYER','PLAYER','CoverSentA',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
+    Goal_Set(1, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'CoverSentA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , 'PLAYER', 'PLAYER', 'CoverSentA', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
     End();
 xStartAlarmx:
     Log("Start alarm");
-    CheckFlags(V3_4_3Severonickel(Level.VarObject).AlarmStarted,TRUE,'Fin');
-    SetFlags(V3_4_3Severonickel(Level.VarObject).AlarmStarted,TRUE);
-    SendPatternEvent('SentinelleB','AttackSam');
-    SendPatternEvent('SentinelleD','AttackSam');
+    CheckVariables(V3_4_3Severonickel(Level.VarObject).AlarmStarted, PEDOT_Equal, 1, 'Fin');
+    ChangeVariableValue(V3_4_3Severonickel(Level.VarObject).AlarmStarted, 1, PEDVMT_SetTo);
+    SendPatternEvent('SentinelleB', 'AttackSam');
+    SendPatternEvent('SentinelleD', 'AttackSam');
     Jump('StartProjector');
 xDoorOpenedx:
     Log("Door Opened");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveAndAttack,9,,'PLAYER','PLAYER','CoverSentA',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Set(1,GOAL_Attack,8,,'PLAYER','PLAYER','CoverSentA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , 'PLAYER', 'PLAYER', 'CoverSentA', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Set(1, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'CoverSentA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
-
-}
-
-defaultproperties
-{
 }

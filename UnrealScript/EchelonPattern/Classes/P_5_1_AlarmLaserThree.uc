@@ -6,7 +6,6 @@ class P_5_1_AlarmLaserThree extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,23 +36,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    LockDoor('DoorTensionnn', FALSE, TRUE);
-    StartAlarm('AlarmNearLaptop',1);
+    LockDoor('DoorTensionnn', false, true);
+    StartAlarm('AlarmNearLaptop', 1);
     End();
-
 }
-

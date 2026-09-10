@@ -6,7 +6,6 @@ class P_3_3_2_Mine_Maintenance extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -30,6 +29,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -50,42 +57,39 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneMaintenance");
     Sleep(1);
 addconversationsound:
-    Talk(None, 3, , TRUE, 0);
-    Talk(None, 2, , TRUE, 0);
+    Talk(None, 3, , true, 0);
+    Talk(None, 2, , true, 0);
     Sleep(1);
     Close();
-    Goal_Default(3,GOAL_Patrol,9,,,,'HoledMaintNodeB',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    CheckFlags(V3_3_2MiningTown(Level.VarObject).GameplayOreBottomAlerted,TRUE,'NewPositionMT');
+    Goal_Default(3, GOAL_Patrol, 9, , , , 'HoledMaintNodeB', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    CheckVariables(V3_3_2MiningTown(Level.VarObject).GameplayOreBottomAlerted, PEDOT_Equal, 1, 'NewPositionMT');
     End();
 NewPositionMT:
     Log("NewPositionMT");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PostInMaintA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,8,,,,'PostInMaintA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PostInMaintA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'PostInMaintA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 DeadZone:
     Log("DeadZone");
-    CheckIfIsDead(1,'FirstDeath');
+    CheckIfIsDead(1, 'FirstDeath');
     End();
 FirstDeath:
     Log("FirstDeath");
-    CheckFlags(V3_3_2MiningTown(Level.VarObject).NoKillOneDone,TRUE,'SecondDeath');
-    SetFlags(V3_3_2MiningTown(Level.VarObject).NoKillOneDone,TRUE);
+    CheckVariables(V3_3_2MiningTown(Level.VarObject).NoKillOneDone, PEDOT_Equal, 1, 'SecondDeath');
+    ChangeVariableValue(V3_3_2MiningTown(Level.VarObject).NoKillOneDone, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_2_Mine_Maintenance", "Speech_0005L", "Localization\\P_3_3_2MiningTown"), None, 4, 0, TR_HEADQUARTER, 0, false);
     Sleep(4);
     Close();
@@ -100,11 +104,6 @@ SecondDeath:
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V3_3_2MiningTown(Level.VarObject).GameplayMaintenanceAlerted,TRUE);
+    ChangeVariableValue(V3_3_2MiningTown(Level.VarObject).GameplayMaintenanceAlerted, 1, PEDVMT_SetTo);
     End();
-
-}
-
-defaultproperties
-{
 }

@@ -11,7 +11,6 @@ class P_4_3_1_Communications extends EPattern;
 
 var int FirstLambertComDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "FirstLambertComDone =" @ FirstLambertComDone $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -69,23 +77,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    FirstLambertComDone=0;
+        bInit = true;
+        FirstLambertComDone = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 BasementDataRetrieveSuccess:
     Log("BasementDataRetrieveSuccess");
     GoalCompleted('FeirongData');
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).BasementDataDone,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).BasementDataDone, 1, PEDVMT_SetTo);
     Speech(Localize("P_4_3_1_Communications", "Speech_0012L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'S4_3_1Voice.Play_43_25_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_4_3_1_Communications", "Speech_0013L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'S4_3_1Voice.Play_43_25_02', 2, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_4_3_1_Communications", "Speech_0014L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'S4_3_1Voice.Play_43_25_03', 1, 0, TR_HEADQUARTER, 0, false);
@@ -97,13 +102,13 @@ BasementDataRetrieveSuccess:
     Speech(Localize("P_4_3_1_Communications", "Speech_0017L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'S4_3_1Voice.Play_43_28_03', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
     Sleep(3);
-    SendPatternEvent('ICommsGroup','Icomm4307');
+    SendPatternEvent('ICommsGroup', 'Icomm4307');
     End();
 BasementDataRetrieveFailed:
     Log("BasementDataRetrieveFailed");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(FALSE, TRUE);
+    DisableMessages(false, true);
     Speech(Localize("P_4_3_1_Communications", "Speech_0011L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'S4_3_1Voice.Play_43_21_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
@@ -112,17 +117,17 @@ KeypadFailedA:
     Log("Communicator 43_53 'Thermal Murder Failure'");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_3_1_Communications", "Speech_0021L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'S4_3_Voice.Play_43_53_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
     End();
 KeypadFailedB:
     Log("Communicator 43_12");
-    CheckFlags(V4_3_1ChineseEmbassy(Level.VarObject).BothKeypadADied,TRUE,'KeypadFailedA');
+    CheckVariables(V4_3_1ChineseEmbassy(Level.VarObject).BothKeypadADied, PEDOT_Equal, 1, 'KeypadFailedA');
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_3_1_Communications", "Speech_0022L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'S4_3_Voice.Play_43_12_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
@@ -148,11 +153,9 @@ GenericFail:
     Log("Generic Fail for Sam");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(FALSE, TRUE);
+    DisableMessages(false, true);
     Speech(Localize("P_4_3_1_Communications", "Speech_0036L", "Localization\\P_4_3_1ChineseEmbassy"), Sound'Lambert.Play_41_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
     End();
-
 }
-

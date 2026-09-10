@@ -8,7 +8,6 @@ class P_1_2_1DefMin_PhoneCallNearby extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,26 +44,21 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).LambertPostLaserSpoken,FALSE,'End');
-    DisableMessages(TRUE, TRUE);
-    Talk(Sound'S1_2_1Voice.Play_12_12_01', 1, , TRUE, 0);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).LambertPostLaserSpoken, PEDOT_Equal, 0, 'End');
+    DisableMessages(true, true);
+    Talk(Sound'S1_2_1Voice.Play_12_12_01', 1, , true, 0);
     Close();
 End:
     End();
-
 }
-

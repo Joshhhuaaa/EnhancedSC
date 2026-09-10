@@ -7,7 +7,6 @@ class P_2_1_0_CIA_StairGuard extends EPattern;
 
 var int bWasAlerted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -34,6 +33,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "bWasAlerted =" @ bWasAlerted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -48,29 +56,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    bWasAlerted=0;
+        bInit = true;
+        bWasAlerted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
-    CheckFlags(bWasAlerted,TRUE,'DoNothing');
-    Goal_Default(1,GOAL_Patrol,9,,,,'Yorda_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    CheckVariables(bWasAlerted, PEDOT_Equal, 1, 'DoNothing');
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'Yorda_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
 DoNothing:
     End();
 Alerted:
     Log("Basement Security guard was alerted.");
-    SetFlags(bWasAlerted,TRUE);
+    ChangeVariableValue(bWasAlerted, 1, PEDVMT_SetTo);
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_2_2_2_Ktech_HostageAndGuards extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,26 +44,21 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 HostageGuards:
     Log("Hostage Guards");
     Sleep(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'HostageGuardPostNode01',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'HostageGuardPostNode02',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,8,,'HostageAndGuardsFocus01',,'HostageGuardPostNode01',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(2,GOAL_Guard,8,,'HostageAndGuardsFocus01',,'HostageGuardPostNode02',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'HostageGuardPostNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'HostageGuardPostNode02', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , 'HostageAndGuardsFocus01', , 'HostageGuardPostNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(2, GOAL_Guard, 8, , 'HostageAndGuardsFocus01', , 'HostageGuardPostNode02', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
-
 }
-

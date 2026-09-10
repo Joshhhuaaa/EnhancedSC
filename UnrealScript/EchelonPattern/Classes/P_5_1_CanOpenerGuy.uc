@@ -6,7 +6,6 @@ class P_5_1_CanOpenerGuy extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,30 +42,25 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneCan");
-    CheckFlags(V5_1_1_PresidentialPalace(Level.VarObject).LaptopAccessed,FALSE,'End');
-    DisableMessages(TRUE, TRUE);
-    LockDoor('ESwingingDoorKeyPadLockedA', FALSE, TRUE);
-    LockDoor('ESwingingDoorKeyPadLockedB', FALSE, TRUE);
+    CheckVariables(V5_1_1_PresidentialPalace(Level.VarObject).LaptopAccessed, PEDOT_Equal, 0, 'End');
+    DisableMessages(true, true);
+    LockDoor('ESwingingDoorKeyPadLockedA', false, true);
+    LockDoor('ESwingingDoorKeyPadLockedB', false, true);
     Sleep(0.10);
-    SetExclusivity(FALSE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'GuardStairsCanny',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,8,,'LookHereCanny','LookHereCanny','GuardStairsCanny',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    SetExclusivity(false);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'GuardStairsCanny', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 8, , 'LookHereCanny', 'LookHereCanny', 'GuardStairsCanny', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
 End:
     End();
-
 }
-

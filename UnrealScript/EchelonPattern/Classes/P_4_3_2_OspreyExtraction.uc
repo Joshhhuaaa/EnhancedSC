@@ -15,7 +15,6 @@ var int FireTrapCAlreadyTriggered;
 var int FireTrapDAlreadyTriggered;
 var int FireTrapEAlreadyTriggered;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -28,6 +27,19 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "FireTrapAAlreadyTriggered =" @ FireTrapAAlreadyTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FireTrapBAlreadyTriggered =" @ FireTrapBAlreadyTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FireTrapCAlreadyTriggered =" @ FireTrapCAlreadyTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FireTrapDAlreadyTriggered =" @ FireTrapDAlreadyTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FireTrapEAlreadyTriggered =" @ FireTrapEAlreadyTriggered $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -55,50 +67,47 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    FireTrapAAlreadyTriggered=0;
-    FireTrapBAlreadyTriggered=0;
-    FireTrapCAlreadyTriggered=0;
-    FireTrapDAlreadyTriggered=0;
-    FireTrapEAlreadyTriggered=0;
+        bInit = true;
+        FireTrapAAlreadyTriggered = 0;
+        FireTrapBAlreadyTriggered = 0;
+        FireTrapCAlreadyTriggered = 0;
+        FireTrapDAlreadyTriggered = 0;
+        FireTrapEAlreadyTriggered = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 FireTrapATrigger:
     Log("Triggers FireTrapA");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).FeirongObjectiveDone,FALSE,'DoNotTrigger');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).FeirongObjectiveDone, PEDOT_Equal, 0, 'DoNotTrigger');
     SendUnrealEvent('FireTrapA1');
     Sleep(0.5);
     SendUnrealEvent('FireTrapA2');
 	SoundActors[2].PlaySound(Sound'FireSound.Play_BigFire2', SLOT_SFX);
-    SetFlags(FireTrapAAlreadyTriggered,TRUE);
+    ChangeVariableValue(FireTrapAAlreadyTriggered, 1, PEDVMT_SetTo);
     SendUnrealEvent('FireTrapAFireVolume');
     SendUnrealEvent('AaaaaaaaaaB');
     SendUnrealEvent('AaaaaaaaaaC');
     Sleep(2);
-    SendPatternEvent('Icomms','DocumentFire');
+    SendPatternEvent('Icomms', 'DocumentFire');
 DoNotTrigger:
     End();
 FireTrapBTrigger:
     Log("Triggers FireTrapB");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).FeirongObjectiveDone,FALSE,'FeirongObjectiveNotDone');
-    CheckFlags(FireTrapBAlreadyTriggered,TRUE,'DoNotTrigger');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).FeirongObjectiveDone, PEDOT_Equal, 0, 'FeirongObjectiveNotDone');
+    CheckVariables(FireTrapBAlreadyTriggered, PEDOT_Equal, 1, 'DoNotTrigger');
     Sleep(0.5);
     SendUnrealEvent('FireTrapB');
-    SetFlags(FireTrapBAlreadyTriggered,TRUE);
+    ChangeVariableValue(FireTrapBAlreadyTriggered, 1, PEDVMT_SetTo);
     End();
 FeirongObjectiveNotDone:
     Log("FeirongObjectiveNotDone");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
 	SoundActors[1].PlaySound(Sound'Gun.Play_MAKASingleShot', SLOT_SFX);
     Sleep(1);
     GameOver(false, 6);
@@ -110,16 +119,16 @@ FireTrapCTrigger:
     End();
 FireTrapDTrigger:
     Log("Triggers FireTrapD");
-    CheckFlags(FireTrapDAlreadyTriggered,TRUE,'DoNotTrigger');
+    CheckVariables(FireTrapDAlreadyTriggered, PEDOT_Equal, 1, 'DoNotTrigger');
     SendUnrealEvent('FireTrapD');
     Sleep(0.5);
     SendUnrealEvent('Window_Plank');
-    SetFlags(FireTrapDAlreadyTriggered,TRUE);
+    ChangeVariableValue(FireTrapDAlreadyTriggered, 1, PEDVMT_SetTo);
     End();
 FireTrapETrigger:
     Log("Triggers FireTrapE");
-    CheckFlags(FireTrapEAlreadyTriggered,TRUE,'DoNotTrigger');
-    SetFlags(FireTrapEAlreadyTriggered,TRUE);
+    CheckVariables(FireTrapEAlreadyTriggered, PEDOT_Equal, 1, 'DoNotTrigger');
+    ChangeVariableValue(FireTrapEAlreadyTriggered, 1, PEDVMT_SetTo);
     SendUnrealEvent('FireTrapE');
 	SoundActors[0].PlaySound(Sound'DestroyableObjet.Play_Explosion3Wood', SLOT_SFX);
     End();
@@ -127,6 +136,4 @@ OspreyExtraction:
     Log("Osprey Extraction");
     GameOver(true, 0);
     End();
-
 }
-

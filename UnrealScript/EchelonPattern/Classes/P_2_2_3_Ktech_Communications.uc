@@ -6,7 +6,6 @@ class P_2_2_3_Ktech_Communications extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -45,17 +52,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MapStartGoals:
     Log("Set the goals, notes and recons");
@@ -79,6 +83,4 @@ MapStartGoals:
     AddRecon(class 'EReconFullTextCall911');
     AddRecon(class 'EReconMapKalinatek');
     End();
-
 }
-

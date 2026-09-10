@@ -6,7 +6,6 @@ class P_1_7_1_2_BridgeLazies extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,38 +44,30 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneBridgeLazies:
     Log("MilestoneBridgeLazies");
     Sleep(35);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'GoCheckA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'GoCheckA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
 TelBridgeLazies:
     Log("TelBridgeLazies");
-    CheckIfIsUnconscious(1,'TelABridgeLazies');
+    CheckIfIsUnconscious(1, 'TelABridgeLazies');
     Teleport(1, 'TelNodeO');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 TelABridgeLazies:
     Log("TelABridgeLazies");
-    CheckIfIsUnconscious(2,'End');
+    CheckIfIsUnconscious(2, 'End');
     Teleport(2, 'TelNodeP');
-    KillNPC(2, FALSE, FALSE);
+    KillNPC(2, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

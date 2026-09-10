@@ -8,7 +8,6 @@ class P_2_1_1_CIA_PowerTech extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,23 +44,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneNumbers:
     Log("MilestoneNumbers");
-    Talk(Sound'S2_1_1Voice.Play_21_11_01', 1, , TRUE, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_11_01', 1, , true, 0);
     Close();
     End();
-
 }
-

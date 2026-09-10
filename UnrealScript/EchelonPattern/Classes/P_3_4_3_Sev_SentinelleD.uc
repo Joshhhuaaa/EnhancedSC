@@ -6,7 +6,6 @@ class P_3_4_3_Sev_SentinelleD extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,34 +42,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 xAttackSAMx:
     Log("Attack SAM");
     Log("All Labels in this pattern have been bracketted in xs to disable them.");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER','SnipeASentD',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', 'SnipeASentD', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 xDoorOpenedx:
     Log("Door Opened");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER','SnipeBSentD',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', 'SnipeBSentD', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
-
-}
-
-defaultproperties
-{
 }

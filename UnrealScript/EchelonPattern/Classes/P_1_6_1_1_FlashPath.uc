@@ -6,7 +6,6 @@ class P_1_6_1_1_FlashPath extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -42,22 +49,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneFlashPath:
     Log("MilestoneFlashPath");
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).ServerObj,FALSE,'End');
-    CheckIfGrabbed(3,'TelThemIn');
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).ServerObj, PEDOT_Equal, 0, 'End');
+    CheckIfGrabbed(3, 'TelThemIn');
     End();
 TelThemIn:
     Log("TelThemIn");
@@ -66,39 +70,34 @@ TelThemIn:
     Teleport(2, 'PostForcedAttackBack');
     ResetGoals(1);
     ResetGoals(2);
-    Goal_Default(1,GOAL_Patrol,9,,,,'FlasherOneA',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(2,GOAL_Patrol,9,,,,'PostForcedAttackBack',,FALSE,,MOVE_Search,,MOVE_Search);
-    SetExclusivity(FALSE);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'FlasherOneA', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'PostForcedAttackBack', , false, , MOVE_Search, , MOVE_Search);
+    SetExclusivity(false);
     End();
 LightsOff:
     Log("LightsOff");
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).Lazerz,TRUE,'LazerzOffEnd');
-    ToggleGroupAI(TRUE, 'Flashers', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
-    Goal_Set(1,GOAL_InteractWith,9,,,,'BasementLights',,FALSE,,,,);
-    WaitForGoal(1,GOAL_InteractWith,);
-    ToggleGroupAI(FALSE, 'Flashers', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).Lazerz, PEDOT_Equal, 1, 'LazerzOffEnd');
+    ToggleGroupAI(true, 'Flashers', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    Goal_Set(1, GOAL_InteractWith, 9, , , , 'BasementLights', , false, , , , );
+    WaitForGoal(1, GOAL_InteractWith, );
+    ToggleGroupAI(false, 'Flashers', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     End();
 LazerzOffEnd:
     Log("LazerzOffEnd");
     SendUnrealEvent('ImpossibleLazerz');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).Lazerz,TRUE);
-    LockDoor('ambushbehinddoor', FALSE, TRUE);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).Lazerz, 1, PEDVMT_SetTo);
+    LockDoor('ambushbehinddoor', false, true);
     End();
 Tel:
     Log("Tel");
-    CheckIfIsUnconscious(1,'TelB');
+    CheckIfIsUnconscious(1, 'TelB');
     Teleport(1, 'FlashOverA');
-    KillNPC(1, FALSE, TRUE);
+    KillNPC(1, false, true);
 TelB:
     Log("TelB");
-    CheckIfIsUnconscious(2,'End');
+    CheckIfIsUnconscious(2, 'End');
     Teleport(2, 'FlashOverB');
-    KillNPC(2, FALSE, TRUE);
+    KillNPC(2, false, true);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

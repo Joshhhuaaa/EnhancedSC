@@ -9,7 +9,6 @@ class P_1_7_1_2_TorpedoDefendC extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -71,20 +70,18 @@ function InitPattern()
 
 }
 
-
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneTorpedoDefendC:
     Log("MilestoneTorpedoDefendC");
-    ToggleGroupAI(TRUE, 'TorpedoDefendC', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
-    Goal_Set(1,GOAL_MoveAndAttack,9,,,,'TorpedoNodeD',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Attack,8,,'LastGrenadesB','LastGrenadesB','TorpedoNodeD',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_MoveAndAttack,9,,,,'TorpedoNodeA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Attack,8,,'LastGrenadesB','LastGrenadesB','TorpedoNodeA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    ToggleGroupAI(true, 'TorpedoDefendC', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , , , 'TorpedoNodeD', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Attack, 8, , 'LastGrenadesB', 'LastGrenadesB', 'TorpedoNodeD', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_MoveAndAttack, 9, , , , 'TorpedoNodeA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Attack, 8, , 'LastGrenadesB', 'LastGrenadesB', 'TorpedoNodeA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 CommTorpedoDefendC:
     Log("CommTorpedoDefendC");
@@ -96,11 +93,6 @@ GoFalseTorpedoDefendC:
     Log("GoFalseTorpedoDefendC");
     ePawn(Characters[1].Pawn).Bark_Type = BARK_ShootHim;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

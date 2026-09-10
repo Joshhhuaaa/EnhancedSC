@@ -6,7 +6,6 @@ class P_4_2_1_Abt_AlarmStage extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,26 +36,21 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 AlarmStageON:
     Log("AS ON");
-    IgnoreAlarmStage(FALSE);
+    IgnoreAlarmStage(false);
     End();
 AlarmStageOFF:
     Log("AS OFF");
-    IgnoreAlarmStage(TRUE);
+    IgnoreAlarmStage(true);
     End();
-
 }
-

@@ -8,7 +8,6 @@ class P_1_3_3OilRig_BoomShakalaka extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -42,17 +49,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 BoomOne:
     Log("Background explosion one triggered.");
@@ -66,7 +70,5 @@ BoomTwo:
     End();
 Boom:
     Log("Explosion generator internal 50/50 random function.");
-    JumpRandom('BoomOne', 0.50, 'BoomTwo', 1.00, , , , , ,);
-
+    JumpRandom('BoomOne', 0.50, 'BoomTwo', 1.00, , , , , , );
 }
-

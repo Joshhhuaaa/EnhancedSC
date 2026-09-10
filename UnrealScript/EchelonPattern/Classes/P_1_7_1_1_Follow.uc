@@ -6,7 +6,6 @@ class P_1_7_1_1_Follow extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,34 +42,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneFollow:
     Log("MilestoneFollow");
-    ToggleGroupAI(TRUE, 'Follow', 'Captain', 'Dormitory', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'FollowHeadsThere',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Wait,8,,,,'OfficechairB',,FALSE,,MOVE_Sit,,MOVE_Sit);
+    ToggleGroupAI(true, 'Follow', 'Captain', 'Dormitory', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'FollowHeadsThere', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Wait, 8, , , , 'OfficechairB', , false, , MOVE_Sit, , MOVE_Sit);
     End();
 TelFollow:
     Log("TelFollow");
-    CheckIfIsUnconscious(1,'End');
+    CheckIfIsUnconscious(1, 'End');
     Teleport(1, 'TelNodeA');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

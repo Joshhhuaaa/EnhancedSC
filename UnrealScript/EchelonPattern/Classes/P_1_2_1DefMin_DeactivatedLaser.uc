@@ -8,7 +8,6 @@ class P_1_2_1DefMin_DeactivatedLaser extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,17 +44,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
@@ -55,8 +59,8 @@ Milestone:
     SendUnrealEvent('EIRSensorFirstVanish');
     SendUnrealEvent('StupidSideColli');
     SendUnrealEvent('DieRemove');
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).LaserDown,TRUE);
-    SendPatternEvent('Colonel','Milestone');
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).LaserDown, 1, PEDVMT_SetTo);
+    SendPatternEvent('Colonel', 'Milestone');
     Sleep(3);
     Speech(Localize("P_1_2_1DefMin_DeactivatedLaser", "Speech_0002L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_25_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_2_1DefMin_DeactivatedLaser", "Speech_0003L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_25_02', 0, 0, TR_CONVERSATION, 0, false);
@@ -68,6 +72,4 @@ LamTalkOff:
     Close();
 End:
     End();
-
 }
-

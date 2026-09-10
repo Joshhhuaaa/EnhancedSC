@@ -15,6 +15,24 @@ var int Room1Pass1;
 var int GrinkoObjectiveTriggered; // Joshua - Keep track if Grinko objective has been added
 var int GrinkoSpeechTriggered; // Joshua - Keep track if Grinko already did his speech
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "DeadA1 =" @ DeadA1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DeadA2 =" @ DeadA2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DeadC1 =" @ DeadC1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DeadC2 =" @ DeadC2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DeadGrinko =" @ DeadGrinko $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GDstopLambertGoal =" @ GDstopLambertGoal $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GrinkoCombatEnded =" @ GrinkoCombatEnded $ "LINE_BREAK" ;
+    strOutput = strOutput @ "HostageType =" @ HostageType $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Room1Pass1 =" @ Room1Pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GrinkoObjectiveTriggered =" @ GrinkoObjectiveTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GrinkoSpeechTriggered =" @ GrinkoSpeechTriggered $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -30,4 +48,3 @@ function PostBeginPlay()
     GrinkoObjectiveTriggered = 0;
     GrinkoSpeechTriggered = 0;
 }
-

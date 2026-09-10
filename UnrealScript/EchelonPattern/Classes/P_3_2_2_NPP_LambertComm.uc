@@ -15,7 +15,6 @@ var int Relay;
 var int SmarglDialog;
 var int WhatWeNeedDialog;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -28,6 +27,21 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "CommCenterDialog =" @ CommCenterDialog $ "LINE_BREAK" ;
+    strOutput = strOutput @ "HoboDialog =" @ HoboDialog $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Inventory =" @ Inventory $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LeadLiningDialog =" @ LeadLiningDialog $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Relay =" @ Relay $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SmarglDialog =" @ SmarglDialog $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WhatWeNeedDialog =" @ WhatWeNeedDialog $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -189,22 +203,21 @@ function InitPattern()
 
 state Pattern
 {
-
 Begin:
 FalseRelay:
     Log("Communicator 32_44 -  Lambert Comm for the Communications Center.");
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0001L", "Localization\\P_3_2_2_PowerPlant"), None, 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0001L", "Localization\\P_3_2_2_PowerPlant"), None, 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(10);
     Close();
     End();
 Radioactive:
     Log("Commmunicator 32_30 - Non-radioactive.");
-    IgnoreAlarmStage(TRUE);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0002L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_01', 1, 0, TR_CONVERSATION, 0, false);
+    IgnoreAlarmStage(true);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0002L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_01', 1, 0, TR_CONVERSATION, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0003L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_02', 2, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0003L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_02', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0004L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_03', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0004L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_03', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
     AddGoal('2', "", 5, "", "P_3_2_2_NPP_LambertComm", "Goal_0005L", "Localization\\P_3_2_2_PowerPlant", "P_3_2_2_NPP_LambertComm", "Goal_0036L", "Localization\\P_3_2_2_PowerPlant");
@@ -216,15 +229,15 @@ Radioactive:
     End();
 WayOut:
     Log("Communicator 32_33 - Another Way Out");
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0006L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_33_01', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0006L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_33_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
     End();
 Americium:
     Log("Communicator 32_40 - Americium");
-    SetFlags(Inventory,TRUE);
+    ChangeVariableValue(Inventory, 1, PEDVMT_SetTo);
     Sleep(3);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0007L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_40_01', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0007L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_40_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
     AddRecon(class 'EReconFullText3_2AF_A');
@@ -232,23 +245,23 @@ Americium:
     End();
 LeadLining:
     Log("Communicator 32_46 - Lead Lining");
-    CheckFlags(Inventory,FALSE,'Nada');
-    CheckFlags(LeadLiningDialog,TRUE,'Nada');
-    SetFlags(LeadLiningDialog,TRUE);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0008L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_01', 1, 0, TR_HEADQUARTER, 0, false);
+    CheckVariables(Inventory, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(LeadLiningDialog, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(LeadLiningDialog, 1, PEDVMT_SetTo);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0008L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0009L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_02', 0, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0009L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_02', 0, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0010L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_03', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0010L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_03', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
     End();
 CommCenter:
     Log("Communicator 32_47 - Comm Center");
-    CheckFlags(Inventory,FALSE,'Nada');
-    CheckFlags(CommCenterDialog,TRUE,'Nada');
-    SetFlags(CommCenterDialog,TRUE);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0011L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_49_01', 1, 0, TR_HEADQUARTER, 0, false);
+    CheckVariables(Inventory, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(CommCenterDialog, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(CommCenterDialog, 1, PEDVMT_SetTo);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0011L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_49_01', 1, 0, TR_HEADQUARTER, 0, false);
     AddNote("", "P_3_2_2_NPP_LambertComm", "Note_0023L", "Localization\\P_3_2_2_PowerPlant");
     Sleep(0.1);
     Close();
@@ -259,47 +272,47 @@ RelayFound:
     End();
 Relay:
     Log("THE relay cinematic.");
-    SetFlags(Relay,TRUE);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0015L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_01', 1, 0, TR_HEADQUARTER, 0, false);
+    ChangeVariableValue(Relay, 1, PEDVMT_SetTo);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0015L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0016L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_02', 2, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0016L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_02', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0017L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_03', 0, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0017L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_03', 0, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0018L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_04', 2, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0018L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_04', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0019L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_05', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0019L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_05', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     GoalCompleted('4');
-    LockDoor('FinalDoor', FALSE, TRUE);
+    LockDoor('FinalDoor', false, true);
     Close();
     End();
 Nada:
     End();
 WhatWeNeed:
     Log("Communicator 32_46 -  What we need");
-    CheckFlags(Relay,FALSE,'Nada');
-    CheckFlags(WhatWeNeedDialog,TRUE,'Nada');
-    SetFlags(WhatWeNeedDialog,TRUE);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0024L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_10', 1, 0, TR_HEADQUARTER, 0, false);
+    CheckVariables(Relay, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(WhatWeNeedDialog, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(WhatWeNeedDialog, 1, PEDVMT_SetTo);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0024L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_46_10', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
     End();
 Hobo:
     Log("Communicator 32_47 -  Hobo");
-    CheckFlags(Inventory,FALSE,'Nada');
-    CheckFlags(Relay,FALSE,'Nada');
-    CheckFlags(HoboDialog,TRUE,'Nada');
-    SetFlags(HoboDialog,TRUE);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0025L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_01', 0, 0, TR_HEADQUARTER, 0, false);
+    CheckVariables(Inventory, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(Relay, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(HoboDialog, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(HoboDialog, 1, PEDVMT_SetTo);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0025L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_01', 0, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0026L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_02', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0026L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_02', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0027L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_03', 0, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0027L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_03', 0, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0028L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_04', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0028L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_04', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0029L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_05', 2, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0029L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_47_05', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     AddGoal('5', "", 1, "", "P_3_2_2_NPP_LambertComm", "Goal_0035L", "Localization\\P_3_2_2_PowerPlant", "P_3_2_2_NPP_LambertComm", "Goal_0039L", "Localization\\P_3_2_2_PowerPlant");
     AddNote("", "P_3_2_2_NPP_LambertComm", "Note_0030L", "Localization\\P_3_2_2_PowerPlant");
@@ -307,17 +320,17 @@ Hobo:
     End();
 SimarglBound:
     Log("Communicator 32_51 -  Simargl Bound");
-    CheckFlags(Inventory,FALSE,'Nada');
-    CheckFlags(Relay,FALSE,'Nada');
-    CheckFlags(SmarglDialog,TRUE,'Nada');
-    SetFlags(SmarglDialog,TRUE);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0031L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_01', 1, 0, TR_HEADQUARTER, 0, false);
+    CheckVariables(Inventory, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(Relay, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(SmarglDialog, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(SmarglDialog, 1, PEDVMT_SetTo);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0031L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0032L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_02', 2, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0032L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_02', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0033L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_03', 0, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0033L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_03', 0, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0034L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_04', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0034L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_51_04', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
     End();
@@ -328,16 +341,11 @@ Load323:
 InventoryAcquired:
     Log("Memory stick has been read.");
     GoalCompleted('2');
-    SetFlags(Inventory,TRUE);
+    ChangeVariableValue(Inventory, 1, PEDVMT_SetTo);
     Jump('Americium');
     End();
 TheEnd:
     Log("");
     GameOver(true, 0);
     End();
-
-}
-
-defaultproperties
-{
 }

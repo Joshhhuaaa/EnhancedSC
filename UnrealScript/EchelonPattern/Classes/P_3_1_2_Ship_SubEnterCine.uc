@@ -6,7 +6,6 @@ class P_3_1_2_Ship_SubEnterCine extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,39 +42,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GoUp:
     Log("");
-    Goal_Set(1,GOAL_MoveTo,8,,,,'PathNode3',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Wait,7,,,,'PathNode3',,FALSE,,,,);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'PathNode3', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Wait, 7, , , , 'PathNode3', , false, , , , );
     Sleep(1);
-    CinCamera(0, 'EFocusPoint33', 'EFocusPoint34',);
+    CinCamera(0, 'EFocusPoint33', 'EFocusPoint34', );
     Sleep(5);
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     End();
 GoDown:
     Log("");
-    Goal_Set(1,GOAL_MoveTo,8,,,,'PathNode6',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Wait,7,,,,'PathNode6',,FALSE,,,,);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'PathNode6', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Wait, 7, , , , 'PathNode6', , false, , , , );
     Sleep(1);
-    CinCamera(0, 'EFocusPoint31', 'EFocusPoint32',);
+    CinCamera(0, 'EFocusPoint31', 'EFocusPoint32', );
     Sleep(5);
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     End();
-
-}
-
-defaultproperties
-{
 }

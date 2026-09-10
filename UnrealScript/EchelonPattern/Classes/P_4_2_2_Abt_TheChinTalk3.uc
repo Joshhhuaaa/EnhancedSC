@@ -8,7 +8,6 @@ class P_4_2_2_Abt_TheChinTalk3 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,37 +44,32 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 LongDan:
     Log("");
-    JumpRandom('talk1', 0.34, 'talk2', 0.67, 'talk3', 1.00, , , ,);
+    JumpRandom('talk1', 0.34, 'talk2', 0.67, 'talk3', 1.00, , , , );
     End();
 talk1:
     Log("");
-    Talk(Sound'S4_2_2Voice.Play_42_52_07', 1, , TRUE, 0);
+    Talk(Sound'S4_2_2Voice.Play_42_52_07', 1, , true, 0);
     Close();
     End();
 talk2:
     Log("");
-    Talk(Sound'S4_2_2Voice.Play_42_52_08', 1, , TRUE, 0);
+    Talk(Sound'S4_2_2Voice.Play_42_52_08', 1, , true, 0);
     Close();
     End();
 talk3:
     Log("");
-    Talk(Sound'S4_2_2Voice.Play_42_52_09', 1, , TRUE, 0);
+    Talk(Sound'S4_2_2Voice.Play_42_52_09', 1, , true, 0);
     Close();
     End();
-
 }
-

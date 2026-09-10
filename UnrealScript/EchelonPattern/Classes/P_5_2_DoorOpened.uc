@@ -6,7 +6,6 @@ class P_5_2_DoorOpened extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,28 +42,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    SetExclusivity(FALSE);
-    ChangeState(1,'s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'KitchenSweep5_150',,TRUE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,8,,'CameraFocOne','CameraFocOne','KitchenSweep5_150',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    SetExclusivity(false);
+    ChangeState(1, 's_alert');
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'KitchenSweep5_150', , true, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 8, , 'CameraFocOne', 'CameraFocOne', 'KitchenSweep5_150', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(2);
     ePawn(Characters[1].Pawn).Bark_Type = BARK_SendBackup;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
     End();
-
 }
-

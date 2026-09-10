@@ -6,7 +6,6 @@ class P_1_2_1DefMin_HallwayTeam extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -30,6 +29,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -44,40 +51,35 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).FirstNPCAlerted,FALSE,'End');
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).FirstNPCAlerted, PEDOT_Equal, 0, 'End');
     ChangeGroupState('s_investigate');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'FirstPatrolCarpet_300',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Patrol,8,,,,'FirstPatrolCarpet_300',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'FirstPatrolCarpet_300', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'FirstPatrolCarpet_300', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 ToCar:
     Log("ToCar");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'MilestoneTelStairRush',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'ToTelEndOne',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'ScriptToGateTwo_500',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,6,,,,'PathNodeGuardParkingA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,5,,'PissFocuss','PissFocuss','PathNodeGuardParkingA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'MilestoneTelStairRush', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'ToTelEndOne', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'ScriptToGateTwo_500', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 6, , , , 'PathNodeGuardParkingA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 5, , 'PissFocuss', 'PissFocuss', 'PathNodeGuardParkingA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).HallwayAlerted,TRUE);
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).HallwayAlerted, 1, PEDVMT_SetTo);
 End:
     End();
-
 }
-

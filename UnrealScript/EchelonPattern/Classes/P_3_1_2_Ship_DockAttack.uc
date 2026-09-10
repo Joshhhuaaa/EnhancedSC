@@ -6,7 +6,6 @@ class P_3_1_2_Ship_DockAttack extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -41,17 +48,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 AlertCall:
     Log("Comunication telling. The intruder is located on the dock area.  All unit converge on position.");
@@ -67,22 +71,17 @@ TEAMaction:
     Log("");
     Close();
     ResetGroupGoals();
-    Goal_Set(1,GOAL_MoveAndAttack,9,,,,'PathNode172',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,8,,,,'PathNode172',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_MoveAndAttack,9,,,,'PathNode156',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Guard,8,,,,'PathNode156',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , , , 'PathNode172', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'PathNode172', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_MoveAndAttack, 9, , , , 'PathNode156', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Guard, 8, , , , 'PathNode156', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(3);
-    Goal_Set(3,GOAL_MoveAndAttack,9,,,,'PathNode175',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Guard,8,,,,'PathNode175',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(4,GOAL_MoveAndAttack,9,,,,'PathNode165',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(4,GOAL_Guard,8,,,,'PathNode165',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    SendPatternEvent('ggDockB','KillSwitch');
+    Goal_Set(3, GOAL_MoveAndAttack, 9, , , , 'PathNode175', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Guard, 8, , , , 'PathNode175', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(4, GOAL_MoveAndAttack, 9, , , , 'PathNode165', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(4, GOAL_Guard, 8, , , , 'PathNode165', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    SendPatternEvent('ggDockB', 'KillSwitch');
 JumpFin:
     Log("");
     End();
-
-}
-
-defaultproperties
-{
 }

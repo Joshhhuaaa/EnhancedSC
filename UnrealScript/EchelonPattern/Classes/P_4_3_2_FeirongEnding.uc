@@ -17,7 +17,6 @@ var int FeirongTalkOver;
 var int FeirongTalksBDone;
 var int FeirongTalksCDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -38,6 +37,23 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "BarkA =" @ BarkA $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BarkB =" @ BarkB $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BarkC =" @ BarkC $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BarkD =" @ BarkD $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BarkE =" @ BarkE $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FeinrongTalksDone =" @ FeinrongTalksDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FeirongTalkOver =" @ FeirongTalkOver $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FeirongTalksBDone =" @ FeirongTalksBDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FeirongTalksCDone =" @ FeirongTalksCDone $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -52,145 +68,140 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    BarkA=0;
-    BarkB=0;
-    BarkC=0;
-    BarkD=0;
-    BarkE=0;
-    FeinrongTalksDone=0;
-    FeirongTalkOver=0;
-    FeirongTalksBDone=0;
-    FeirongTalksCDone=0;
+        bInit = true;
+        BarkA = 0;
+        BarkB = 0;
+        BarkC = 0;
+        BarkD = 0;
+        BarkE = 0;
+        FeinrongTalksDone = 0;
+        FeirongTalkOver = 0;
+        FeirongTalksBDone = 0;
+        FeirongTalksCDone = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 SamInTheHouse:
     Log("When Sam approaches Feirong");
     PlayerMove(false);
-    CinCamera(0, 'FeirongEndingPosition01', 'FeirongEndingTarget01',);
-    Talk(Sound'S4_3_2Voice.Play_43_44_01', 1, , TRUE, 0);
-    CinCamera(1, , ,);
-    CinCamera(0, 'FeirongEndingPosition02', 'FeirongEndingTarget01',);
-    Talk(Sound'S4_3_2Voice.Play_43_44_02', 0, , TRUE, 0);
-    Goal_Set(1,GOAL_Wait,9,,'PLAYER','PLAYER','FeirongChair','FeirAsNmAA0',FALSE,3.5,MOVE_WalkRelaxed,,MOVE_Sit);
-    Talk(Sound'S4_3_2Voice.Play_43_45_01', 1, , TRUE, 0);
+    CinCamera(0, 'FeirongEndingPosition01', 'FeirongEndingTarget01', );
+    Talk(Sound'S4_3_2Voice.Play_43_44_01', 1, , true, 0);
+    CinCamera(1, , , );
+    CinCamera(0, 'FeirongEndingPosition02', 'FeirongEndingTarget01', );
+    Talk(Sound'S4_3_2Voice.Play_43_44_02', 0, , true, 0);
+    Goal_Set(1, GOAL_Wait, 9, , 'PLAYER', 'PLAYER', 'FeirongChair', 'FeirAsNmAA0', false, 3.5, MOVE_WalkRelaxed, , MOVE_Sit);
+    Talk(Sound'S4_3_2Voice.Play_43_45_01', 1, , true, 0);
     ResetGoals(1);
     Close();
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     PlayerMove(true);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'FeirongEndingNode04',,TRUE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,'FeirStNmSh0',FALSE,3,,,);
-    WaitForGoal(1,GOAL_Attack,);
-    Goal_Set(1,GOAL_Action,9,,,,,'FeirStNmDk0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Default(1,GOAL_Guard,9,,'PLAYER','PLAYER','FeirongEndingNode04',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S4_3_2Voice.Play_43_45_02', 1, , TRUE, 0);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,'FeirStNmSh0',FALSE,3,,,);
-    WaitForGoal(1,GOAL_Attack,);
-    Goal_Set(1,GOAL_Action,9,,,,,'FeirStNmDk0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Talk(Sound'S4_3_2Voice.Play_43_45_03', 1, , TRUE, 0);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,'FeirStNmSh0',FALSE,3,,,);
-    WaitForGoal(1,GOAL_Attack,);
-    Goal_Set(1,GOAL_Action,9,,,,,'FeirStNmDk0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Talk(Sound'S4_3_2Voice.Play_43_45_04', 1, , TRUE, 0);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,'FeirStNmSh0',FALSE,3,,,);
-    WaitForGoal(1,GOAL_Attack,);
-    Goal_Set(1,GOAL_Action,9,,,,,'FeirStNmDk0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Talk(Sound'S4_3_2Voice.Play_43_45_05', 1, , TRUE, 0);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,'FeirStNmSh0',FALSE,3,,,);
-    WaitForGoal(1,GOAL_Attack,);
-    Goal_Set(1,GOAL_Action,9,,,,,'FeirStNmDk0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Talk(Sound'S4_3_2Voice.Play_43_45_06', 1, , TRUE, 0);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,'FeirStNmSh0',FALSE,3,,,);
-    WaitForGoal(1,GOAL_Attack,);
-    Goal_Set(1,GOAL_Action,9,,,,,'FeirStNmDk0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Talk(Sound'S4_3_2Voice.Play_43_45_07', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'FeirongEndingNode04', , true, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , 'FeirStNmSh0', false, 3, , , );
+    WaitForGoal(1, GOAL_Attack, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'FeirStNmDk0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Default(1, GOAL_Guard, 9, , 'PLAYER', 'PLAYER', 'FeirongEndingNode04', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S4_3_2Voice.Play_43_45_02', 1, , true, 0);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , 'FeirStNmSh0', false, 3, , , );
+    WaitForGoal(1, GOAL_Attack, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'FeirStNmDk0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Talk(Sound'S4_3_2Voice.Play_43_45_03', 1, , true, 0);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , 'FeirStNmSh0', false, 3, , , );
+    WaitForGoal(1, GOAL_Attack, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'FeirStNmDk0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Talk(Sound'S4_3_2Voice.Play_43_45_04', 1, , true, 0);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , 'FeirStNmSh0', false, 3, , , );
+    WaitForGoal(1, GOAL_Attack, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'FeirStNmDk0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Talk(Sound'S4_3_2Voice.Play_43_45_05', 1, , true, 0);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , 'FeirStNmSh0', false, 3, , , );
+    WaitForGoal(1, GOAL_Attack, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'FeirStNmDk0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Talk(Sound'S4_3_2Voice.Play_43_45_06', 1, , true, 0);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , 'FeirStNmSh0', false, 3, , , );
+    WaitForGoal(1, GOAL_Attack, );
+    Goal_Set(1, GOAL_Action, 9, , , , , 'FeirStNmDk0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Talk(Sound'S4_3_2Voice.Play_43_45_07', 1, , true, 0);
     Close();
     Jump('FeirongBarks');
     End();
 FeirongCycle:
     Log("Cycles a few anims after Feirong finishes talking");
-    Goal_Set(1,GOAL_Action,9,,'PLAYER','PLAYER',,'4360fei6',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,9,,,,,'4360fei5',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_Action, 9, , 'PLAYER', 'PLAYER', , '4360fei6', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 9, , , , , '4360fei5', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
     Jump('FeirongCycle');
     End();
 FeirongOnTheKeyboard:
     Log("FeirongOnTheKeyboard");
     Sleep(5);
     SendUnrealEvent('ESam');
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).FeirongObjectiveDone,TRUE);
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).FeirongCanDie,TRUE);
-    DisableMessages(TRUE, TRUE);
-    KillNPC(1, FALSE, FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).FeirongObjectiveDone, 1, PEDVMT_SetTo);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).FeirongCanDie, 1, PEDVMT_SetTo);
+    DisableMessages(true, true);
+    KillNPC(1, false, false);
     Sleep(3);
-    SendPatternEvent('LambertComms','FeirongFiles');
+    SendPatternEvent('LambertComms', 'FeirongFiles');
     End();
 FeirongBarks:
     Log("FeirongBarks");
 BarkA:
     Log("BarkA");
-    CheckFlags(BarkA,TRUE,'BarkB');
-    Talk(Sound'S4_3_2Voice.Play_43_45_08', 1, , TRUE, 0);
+    CheckVariables(BarkA, PEDOT_Equal, 1, 'BarkB');
+    Talk(Sound'S4_3_2Voice.Play_43_45_08', 1, , true, 0);
     Close();
-    SetFlags(BarkA,TRUE);
+    ChangeVariableValue(BarkA, 1, PEDVMT_SetTo);
     End();
 BarkB:
     Log("BarkB");
-    CheckFlags(BarkB,TRUE,'BarkC');
-    Talk(Sound'S4_3_2Voice.Play_43_45_09', 1, , TRUE, 0);
+    CheckVariables(BarkB, PEDOT_Equal, 1, 'BarkC');
+    Talk(Sound'S4_3_2Voice.Play_43_45_09', 1, , true, 0);
     Close();
-    SetFlags(BarkB,TRUE);
+    ChangeVariableValue(BarkB, 1, PEDVMT_SetTo);
     End();
 BarkC:
     Log("BarkC");
-    CheckFlags(BarkC,TRUE,'BarkD');
-    Talk(Sound'S4_3_2Voice.Play_43_45_10', 1, , TRUE, 0);
+    CheckVariables(BarkC, PEDOT_Equal, 1, 'BarkD');
+    Talk(Sound'S4_3_2Voice.Play_43_45_10', 1, , true, 0);
     Close();
-    SetFlags(BarkC,TRUE);
+    ChangeVariableValue(BarkC, 1, PEDVMT_SetTo);
     End();
 BarkD:
     Log("BarkD");
-    CheckFlags(BarkD,TRUE,'BarkE');
-    Talk(Sound'S4_3_2Voice.Play_43_45_11', 1, , TRUE, 0);
+    CheckVariables(BarkD, PEDOT_Equal, 1, 'BarkE');
+    Talk(Sound'S4_3_2Voice.Play_43_45_11', 1, , true, 0);
     Close();
-    SetFlags(BarkD,TRUE);
+    ChangeVariableValue(BarkD, 1, PEDVMT_SetTo);
     End();
 BarkE:
     Log("BarkE");
-    CheckFlags(BarkE,TRUE,'BarkF');
-    Talk(Sound'S4_3_2Voice.Play_43_45_12', 1, , TRUE, 0);
+    CheckVariables(BarkE, PEDOT_Equal, 1, 'BarkF');
+    Talk(Sound'S4_3_2Voice.Play_43_45_12', 1, , true, 0);
     Close();
-    SetFlags(BarkE,TRUE);
+    ChangeVariableValue(BarkE, 1, PEDVMT_SetTo);
     End();
 BarkF:
     Log("BarkF");
-    Talk(Sound'S4_3_2Voice.Play_43_45_13', 1, , TRUE, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_45_13', 1, , true, 0);
     Close();
     Jump('FeirongCycle');
     End();
 FeirongDied:
     Log("Check if Feirong can die, if not, Game over");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).FeirongCanDie,TRUE,'EndAll');
-    SendPatternEvent('LambertComms','GenericFail');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).FeirongCanDie, PEDOT_Equal, 1, 'EndAll');
+    SendPatternEvent('LambertComms', 'GenericFail');
 EndAll:
     End();
-
 }
-

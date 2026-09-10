@@ -159,3 +159,31 @@ enum eKEY_BIND
 	KEY_SWITCHROF,
 	KEY_BACK,
 };
+
+//=============================================================================
+// Enhanced Variables
+// Joshua - This is a native class. New variables must be added only after all original ones have been declared.
+// Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
+//=============================================================================
+// Joshua - Pattern Editor Variable Modification Type
+// Enhanced feature for more advanced pattern scripting like SCCT:
+// Lets a variable be set, increased, or decreased instead of just flagged true/false
+enum PEDVarModType
+{
+	PEDVMT_SetTo,
+	PEDVMT_IncreaseBy,
+	PEDVMT_DecreaseBy,
+};
+
+// Joshua - Pattern Editor Check Variable Operator Type
+// Enhanced feature for more advanced pattern scripting like SCCT:
+// Lets a variable be compared with full operators instead of just equality
+enum PEDOperatorType
+{
+	PEDOT_Equal,
+	PEDOT_NotEqual,
+	PEDOT_GreaterThen,
+	PEDOT_GreaterThenOrEqual,
+	PEDOT_LessThen,
+	PEDOT_LessThenOrEqual,
+};

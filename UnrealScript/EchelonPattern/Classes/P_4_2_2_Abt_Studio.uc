@@ -10,7 +10,6 @@ class P_4_2_2_Abt_Studio extends EPattern;
 var int GdeadPass1;
 var int OnBoard;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "GdeadPass1 =" @ GdeadPass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OnBoard =" @ OnBoard $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -55,19 +64,16 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    GdeadPass1=0;
-    OnBoard=0;
+        bInit = true;
+        GdeadPass1 = 0;
+        OnBoard = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 NikoladzeOut:
     Log("Get Nikoladze out of here");
@@ -83,8 +89,8 @@ GrinkoSpeach1:
     End();
 GrinkoSpeach2:
     Log("");
-    SetFlags(V4_2_2_Abattoir(Level.VarObject).GrinkoSpeechTriggered,TRUE); // Joshua - Keep track if Grinko already did his speech
-    CheckFlags(V4_2_2_Abattoir(Level.VarObject).GDstopLambertGoal,TRUE,'GrinkoGO');
+    ChangeVariableValue(V4_2_2_Abattoir(Level.VarObject).GrinkoSpeechTriggered, 1, PEDVMT_SetTo); // Joshua - Keep track if Grinko already did his speech
+    CheckVariables(V4_2_2_Abattoir(Level.VarObject).GDstopLambertGoal, PEDOT_Equal, 1, 'GrinkoGO');
     EVolume(GetMatchingActor('EVolume9')).SetCollision(false, false, false); // Joshua - Prevent triggering this event twice
     Speech(Localize("P_4_2_2_Abt_Studio", "Speech_0010L", "Localization\\P_4_2_2_Abattoir"), Sound'S4_2_2Voice.Play_42_60_01', 2, 0, TR_NPCS, 0, false);
     Close();
@@ -92,37 +98,35 @@ GrinkoSpeach2:
     Speech(Localize("P_4_2_2_Abt_Studio", "Speech_0011L", "Localization\\P_4_2_2_Abattoir"), Sound'S4_2_2Voice.Play_42_60_02', 2, 0, TR_NPCS, 0, false);
     Close();
 GrinkoGO:
-    SendPatternEvent('EGroupAI21','Main');
+    SendPatternEvent('EGroupAI21', 'Main');
     End();
 GrinkoDead:
     Log("");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(0.5);
-    CheckFlags(V4_2_2_Abattoir(Level.VarObject).GrinkoCombatEnded,TRUE,'GDa');
+    CheckVariables(V4_2_2_Abattoir(Level.VarObject).GrinkoCombatEnded, PEDOT_Equal, 1, 'GDa');
     Jump('GDb');
 GDa:
     Log("GDa");
-    //PlayerMove(false); // Joshua - Removing the player movement lock after completing the objective
+    // PlayerMove(false); // Joshua - Removing the player movement lock after completing the objective
 GDb:
     Log("GDb");
-    CheckFlags(GdeadPass1,TRUE,'GDc');
-    SetFlags(V4_2_2_Abattoir(Level.VarObject).GDstopLambertGoal,TRUE);
+    CheckVariables(GdeadPass1, PEDOT_Equal, 1, 'GDc');
+    ChangeVariableValue(V4_2_2_Abattoir(Level.VarObject).GDstopLambertGoal, 1, PEDVMT_SetTo);
     GoalCompleted('KillGrinko');
     // Joshua - Do not mark this speech as an Objective
     Speech(Localize("P_4_2_2_Abt_Studio", "Speech_0013L", "Localization\\P_4_2_2_Abattoir"), Sound'S4_2_2Voice.Play_42_70_01', 1, 0, TR_NPCS, 0, false);
     Speech(Localize("P_4_2_2_Abt_Studio", "Speech_0014L", "Localization\\P_4_2_2_Abattoir"), Sound'S4_2_2Voice.Play_42_70_02', 1, 0, TR_NPCS, 0, false);
     Speech(Localize("P_4_2_2_Abt_Studio", "Speech_0015L", "Localization\\P_4_2_2_Abattoir"), Sound'S4_2_2Voice.Play_42_70_03', 1, 0, TR_NPCS, 0, false);
     Close();
-    SetFlags(GdeadPass1,TRUE);
+    ChangeVariableValue(GdeadPass1, 1, PEDVMT_SetTo);
 GDc:
-    CheckFlags(V4_2_2_Abattoir(Level.VarObject).GrinkoCombatEnded,FALSE,'GDend');
-    SendPatternEvent('EGroupAI28','LambertLastCall');
+    CheckVariables(V4_2_2_Abattoir(Level.VarObject).GrinkoCombatEnded, PEDOT_Equal, 0, 'GDend');
+    SendPatternEvent('EGroupAI28', 'LambertLastCall');
     End();
 GDend:
     Log("GDend");
-    DisableMessages(FALSE, FALSE);
-    SendPatternEvent('EGroupAI2','Start');
+    DisableMessages(false, false);
+    SendPatternEvent('EGroupAI2', 'Start');
     End();
-
 }
-

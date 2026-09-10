@@ -6,7 +6,6 @@ class P_1_1_1_Tbilisi_TravelGoals extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,17 +36,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("these are the travelling goals, notes and recons from the first part.");
     AddGoal('STREETS', "", 10, "", "P_1_1_1_Tbilisi_TravelGoals", "Goal_0001L", "Localization\\P_1_1_1Tbilisi", "P_1_1_1_Tbilisi_TravelGoals", "Goal_0002L", "Localization\\P_1_1_1Tbilisi");
@@ -53,6 +57,4 @@ Begin:
     AddRecon(class 'EReconFullTextBlaust');
     AddRecon(class 'EReconMapTibilisi');
     End();
-
 }
-

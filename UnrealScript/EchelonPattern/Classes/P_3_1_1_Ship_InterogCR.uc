@@ -7,7 +7,6 @@ class P_3_1_1_Ship_InterogCR extends EPattern;
 
 var int pass1;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -20,6 +19,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -36,27 +44,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
+        bInit = true;
+        pass1 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 ElevatorCode:
     Log("Code for unlocking 4floor in elevator");
-    CheckIfGrabbed(1,'Talk1');
+    CheckIfGrabbed(1, 'Talk1');
     End();
 Talk1:
     Log("Give Elevator code");
-    CheckFlags(pass1,TRUE,'Talk2');
-    SetFlags(pass1,TRUE);
+    CheckVariables(pass1, PEDOT_Equal, 1, 'Talk2');
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_1_1_Ship_InterogCR", "Speech_0002L", "Localization\\P_3_1_1_ShipYard"), None, 1, 1, TR_CONVERSATION, 0, false);
     Sleep(6);
     Close();
@@ -68,9 +73,4 @@ Talk2:
     Sleep(4);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

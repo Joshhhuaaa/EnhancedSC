@@ -11,7 +11,6 @@ var int pass1;
 var int pass2;
 var int Pass3;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Pass3 =" @ Pass3 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -40,56 +50,51 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
-    pass2=0;
-    Pass3=0;
+        bInit = true;
+        pass1 = 0;
+        pass2 = 0;
+        Pass3 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
-    CheckIfGrabbed(1,'Talk1');
+    CheckIfGrabbed(1, 'Talk1');
     End();
 Talk1:
     Log("");
-    CheckFlags(pass1,TRUE,'Talk1b');
-    SetFlags(pass1,TRUE);
-    Talk(Sound'S4_2_1Voice.Play_42_25_01', 1, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_02', 0, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_03', 1, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_04', 0, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_05', 1, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_06', 0, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_07', 1, , TRUE, 0);
+    CheckVariables(pass1, PEDOT_Equal, 1, 'Talk1b');
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
+    Talk(Sound'S4_2_1Voice.Play_42_25_01', 1, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_02', 0, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_03', 1, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_04', 0, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_05', 1, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_06', 0, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_07', 1, , true, 0);
     Close();
     End();
 Talk1b:
     Log("");
-    CheckFlags(pass2,TRUE,'Talk2');
-    SetFlags(pass2,TRUE);
-    Talk(Sound'S4_2_1Voice.Play_42_25_08', 0, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_09', 1, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_10', 0, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_25_11', 1, , TRUE, 0);
+    CheckVariables(pass2, PEDOT_Equal, 1, 'Talk2');
+    ChangeVariableValue(pass2, 1, PEDVMT_SetTo);
+    Talk(Sound'S4_2_1Voice.Play_42_25_08', 0, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_09', 1, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_10', 0, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_25_11', 1, , true, 0);
     Close();
     End();
 Talk2:
     Log("");
-    CheckFlags(Pass3,TRUE,'JumpFin');
-    SetFlags(Pass3,TRUE);
-    Talk(Sound'S4_2_1Voice.Play_42_25_12', 1, , TRUE, 0);
+    CheckVariables(Pass3, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(Pass3, 1, PEDVMT_SetTo);
+    Talk(Sound'S4_2_1Voice.Play_42_25_12', 1, , true, 0);
     Close();
     EndConversation();
     End();
-
 }
-

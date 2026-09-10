@@ -10,7 +10,6 @@ class P_1_3_3OilRig_MachiWater extends EPattern;
 var int Active;
 var int CallGuards;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Active =" @ Active $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CallGuards =" @ CallGuards $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -40,25 +49,22 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Active=0;
-    CallGuards=0;
+        bInit = true;
+        Active = 0;
+        CallGuards = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 SpewForth:
     Log("The water's a runnin'!!");
-    CheckFlags(CallGuards,TRUE,'Nada');
-    SetFlags(CallGuards,TRUE);
-    SendPatternEvent('MachiDistractAI','Machi');
+    CheckVariables(CallGuards, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(CallGuards, 1, PEDVMT_SetTo);
+    SendPatternEvent('MachiDistractAI', 'Machi');
     SendUnrealEvent('MachiWater');
 	SoundActors[0].PlaySound(Sound'water.Play_waterPump', SLOT_SFX);
     Log("Water is on.");
@@ -72,13 +78,13 @@ SpewForth:
     ShakeCamera(20, 20000, 1);
     Jump('Nada');
 SettoFalse:
-    SetFlags(Active,FALSE);
+    ChangeVariableValue(Active, 0, PEDVMT_SetTo);
     Log("Water is off.");
 Nada:
     End();
 NoCall:
     Log("Initial time done, checking water state.");
-    CheckFlags(Active,TRUE,'Off');
+    CheckVariables(Active, PEDOT_Equal, 1, 'Off');
 On:
     Log("Turnin it on..");
     SendUnrealEvent('MachiWater');
@@ -92,13 +98,11 @@ Off:
     End();
 InteractCheck:
     Log("Performs the interaction check, returning the machine state to the MachiDistract pattern.");
-    CheckFlags(Active,FALSE,'Nada2');
-    SendPatternEvent('MachiDistractAI','TurnItOff');
+    CheckVariables(Active, PEDOT_Equal, 0, 'Nada2');
+    SendPatternEvent('MachiDistractAI', 'TurnItOff');
     End();
 Nada2:
     Log("");
-    SendPatternEvent('MachiDistractAI','MachiDefault');
+    SendPatternEvent('MachiDistractAI', 'MachiDefault');
     End();
-
 }
-

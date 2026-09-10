@@ -11,7 +11,6 @@ var int TOne;
 var int TThree;
 var int TTwo;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "TOne =" @ TOne $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TThree =" @ TThree $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TTwo =" @ TTwo $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -40,57 +50,52 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    TOne=0;
-    TThree=0;
-    TTwo=0;
+        bInit = true;
+        TOne = 0;
+        TThree = 0;
+        TTwo = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    CheckIfGrabbed(1,'Talk');
+    CheckIfGrabbed(1, 'Talk');
     End();
 Talk:
     Log("Talk");
-    CheckFlags(TOne,TRUE,'Talk2');
-    Talk(Sound'S5_1_2Voice.Play_51_52_01', 0, , TRUE, 0);
+    CheckVariables(TOne, PEDOT_Equal, 1, 'Talk2');
+    Talk(Sound'S5_1_2Voice.Play_51_52_01', 0, , true, 0);
     Sleep(0.10);
-    Talk(Sound'S5_1_2Voice.Play_51_52_02', 1, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_02', 1, , true, 0);
     Sleep(0.10);
-    Talk(Sound'S5_1_2Voice.Play_51_52_03', 0, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_03', 0, , true, 0);
     Sleep(0.10);
-    Talk(Sound'S5_1_2Voice.Play_51_52_04', 1, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_04', 1, , true, 0);
     Sleep(0.10);
     Close();
-    SetFlags(TOne,TRUE);
+    ChangeVariableValue(TOne, 1, PEDVMT_SetTo);
     End();
 Talk2:
     Log("Talk2");
-    CheckFlags(TTwo,TRUE,'Talk3');
-    Talk(Sound'S5_1_2Voice.Play_51_52_05', 0, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_52_06', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_52_07', 0, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_52_08', 1, , TRUE, 0);
+    CheckVariables(TTwo, PEDOT_Equal, 1, 'Talk3');
+    Talk(Sound'S5_1_2Voice.Play_51_52_05', 0, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_06', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_07', 0, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_08', 1, , true, 0);
     Close();
-    SetFlags(TTwo,TRUE);
+    ChangeVariableValue(TTwo, 1, PEDVMT_SetTo);
     End();
 Talk3:
     Log("Talk3");
-    Talk(Sound'S5_1_2Voice.Play_51_52_09', 0, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_52_10', 1, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_09', 0, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_52_10', 1, , true, 0);
     Close();
     EndConversation();
 End:
     End();
-
 }
-

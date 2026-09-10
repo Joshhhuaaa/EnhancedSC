@@ -6,7 +6,6 @@ class P_3_2_2_NPP_SassyPrimate extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,26 +42,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Patrol:
     Log("Starts the NPC patrolling when Sam crosses the threshhold.");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'TedTheodoreLogan_100',,FALSE,,,,);
-    Goal_Default(1,GOAL_Patrol,6,,,,'TedTheodoreLogan_100',,FALSE,,,,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'TedTheodoreLogan_100', , false, , , , );
+    Goal_Default(1, GOAL_Patrol, 6, , , , 'TedTheodoreLogan_100', , false, , , , );
     End();
-
-}
-
-defaultproperties
-{
 }

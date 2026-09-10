@@ -8,7 +8,6 @@ class P_2_1_1_CIA_BreakRoom extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -56,6 +55,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -70,37 +77,32 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 BreakRoomStart:
     Log("Three employees discuss the recent terror attack");
     Sleep(1);
-    Goal_Set(1,GOAL_Wait,9,,,,,'CellStNmAA0',FALSE,,,,);
-    Goal_Default(1,GOAL_Patrol,1,,,,'PathNodeNoNumber',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S2_1_1Voice.Play_21_12_01', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Wait, 9, , , , , 'CellStNmAA0', false, , , , );
+    Goal_Default(1, GOAL_Patrol, 1, , , , 'PathNodeNoNumber', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S2_1_1Voice.Play_21_12_01', 1, , true, 0);
     Close();
     Sleep(4);
-    Talk(Sound'S2_1_1Voice.Play_21_12_03', 1, , TRUE, 0);
+    Talk(Sound'S2_1_1Voice.Play_21_12_03', 1, , true, 0);
     Close();
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNodeNoNumber',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Patrol,8,,,,'PathNodeNoNumber',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNodeNoNumber', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'PathNodeNoNumber', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 DropAllBreaked:
     Log("DropAllBreaked");
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     End();
-
 }
-

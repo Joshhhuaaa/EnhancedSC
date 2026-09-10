@@ -6,7 +6,6 @@ class P_3_2_2_NPP_TurretMassacre extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,17 +36,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Commence:
     Log("Activates the reinforcements for the turret gameplay.");
@@ -49,14 +53,9 @@ Commence:
     Teleport(2, 'TurretTele2');
     Teleport(3, 'TurretTele3');
     Teleport(4, 'TurretTele4');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ChargePoint1',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ChargePoint2',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ChargePoint3',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ChargePoint4',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ChargePoint1', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ChargePoint2', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ChargePoint3', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ChargePoint4', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
-
-}
-
-defaultproperties
-{
 }

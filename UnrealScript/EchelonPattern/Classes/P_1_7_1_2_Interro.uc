@@ -8,7 +8,6 @@ class P_1_7_1_2_Interro extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,29 +44,21 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneInterro:
     Log("MilestoneInterro");
-    Talk(Sound'S3_1_1Voice.Play_31_27_01', 0, , TRUE, 0);
-    Talk(Sound'S3_1_1Voice.Play_31_27_02', 1, , TRUE, 0);
-    Talk(Sound'S3_1_1Voice.Play_31_27_09', 0, , TRUE, 0);
-    Talk(Sound'S3_1_1Voice.Play_31_27_12', 1, , TRUE, 0);
+    Talk(Sound'S3_1_1Voice.Play_31_27_01', 0, , true, 0);
+    Talk(Sound'S3_1_1Voice.Play_31_27_02', 1, , true, 0);
+    Talk(Sound'S3_1_1Voice.Play_31_27_09', 0, , true, 0);
+    Talk(Sound'S3_1_1Voice.Play_31_27_12', 1, , true, 0);
     EndConversation();
     End();
-
-}
-
-defaultproperties
-{
 }

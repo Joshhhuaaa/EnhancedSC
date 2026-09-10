@@ -9,7 +9,6 @@ class P_4_3_0_IntroCinematic extends EPattern;
 
 var int TriggerConversationOnce;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "TriggerConversationOnce =" @ TriggerConversationOnce $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -47,33 +55,28 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    TriggerConversationOnce=0;
+        bInit = true;
+        TriggerConversationOnce = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 IntroCinematicStart:
     Log("IntroStart");
-    Talk(Sound'S4_3_0Voice.Play_43_03_01', 1, , TRUE, 0);
-    Talk(Sound'S4_3_0Voice.Play_43_03_02', 0, , TRUE, 0);
-    Talk(Sound'S4_3_0Voice.Play_43_03_03', 1, , TRUE, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_03_01', 1, , true, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_03_02', 0, , true, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_03_03', 1, , true, 0);
     Close();
     EndConversation();
     End();
 SamKilledFrances:
     Log("If Sam Kills Frances");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(2);
-    SendPatternEvent('LambertComms','GenericFail');
+    SendPatternEvent('LambertComms', 'GenericFail');
     End();
-
 }
-

@@ -8,7 +8,6 @@ class P_1_6_1_1_Tension extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -48,53 +55,45 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneTension:
     Log("MilestoneTension");
-    CheckIfGrabbed(2,'CarryOn');
+    CheckIfGrabbed(2, 'CarryOn');
     End();
 CarryOn:
     Log("CarryOn");
-    ToggleGroupAI(TRUE, 'LoneTense', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
-    JumpRandom('CarryOnA', 0.50, 'CarryOnB', 1.00, , , , , ,);
+    ToggleGroupAI(true, 'LoneTense', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    JumpRandom('CarryOnA', 0.50, 'CarryOnB', 1.00, , , , , , );
     End();
 CarryOnA:
     Log("CarryOnA");
 	SoundActors[0].PlaySound(Sound'Door.Play_WoodDoorOpen', SLOT_SFX);
     Teleport(1, 'TensionGrabbing');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ExtPatA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Patrol,8,,,,'ExtPatA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    SetExclusivity(FALSE);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ExtPatA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'ExtPatA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    SetExclusivity(false);
     End();
 CarryOnB:
     Log("CarryOnB");
 	SoundActors[1].PlaySound(Sound'Door.Play_WoodDoorOpen', SLOT_SFX);
     Teleport(1, 'TensionRandomS');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ExtPatA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Patrol,8,,,,'ExtPatA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    SetExclusivity(FALSE);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ExtPatA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'ExtPatA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    SetExclusivity(false);
     End();
 Tel:
     Log("Tel");
-    CheckIfIsUnconscious(1,'End');
+    CheckIfIsUnconscious(1, 'End');
     Teleport(1, 'TelTensionOut');
-    KillNPC(1, FALSE, TRUE);
+    KillNPC(1, false, true);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

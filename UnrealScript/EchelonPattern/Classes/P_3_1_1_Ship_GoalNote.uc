@@ -12,7 +12,6 @@ var int BobPass4;
 var int pass1;
 var int pass2;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -25,6 +24,20 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "BobPass1 =" @ BobPass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BobPass2 =" @ BobPass2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BobPass3 =" @ BobPass3 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BobPass4 =" @ BobPass4 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -45,23 +58,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    BobPass1=0;
-    BobPass2=0;
-    BobPass3=0;
-    BobPass4=0;
-    pass1=0;
-    pass2=0;
+        bInit = true;
+        BobPass1 = 0;
+        BobPass2 = 0;
+        BobPass3 = 0;
+        BobPass4 = 0;
+        pass1 = 0;
+        pass2 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 BobTalkJump:
     Log("Jump to Bobrov talk.  Because no label in ai conversation");
@@ -80,9 +90,9 @@ FindBobRov:
     End();
 TalkBobrov:
     Log("Finding Bobrov and talking to him");
-    CheckFlags(BobPass1,TRUE,'BobTalk2');
-    SetFlags(BobPass1,TRUE);
-    CinCamera(0, 'EFocusPoint21', 'EFocusPoint30',);
+    CheckVariables(BobPass1, PEDOT_Equal, 1, 'BobTalk2');
+    ChangeVariableValue(BobPass1, 1, PEDVMT_SetTo);
+    CinCamera(0, 'EFocusPoint21', 'EFocusPoint30', );
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0012L", "Localization\\P_3_1_1_ShipYard"), None, 0, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0003L", "Localization\\P_3_1_1_ShipYard"), None, 2, 2, TR_CONVERSATION, 0, false);
@@ -121,15 +131,15 @@ TalkBobrov:
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0027L", "Localization\\P_3_1_1_ShipYard"), None, 2, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Close();
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     AddNote("", "P_3_1_1_Ship_GoalNote", "Note_0005L", "Localization\\P_3_1_1_ShipYard");
-    SetFlags(V3_1_1_ShipYard(Level.VarObject).BobrovHadTalk,TRUE);
+    ChangeVariableValue(V3_1_1_ShipYard(Level.VarObject).BobrovHadTalk, 1, PEDVMT_SetTo);
     Jump('OrderSubRadio');
     End();
 BobTalk2:
     Log("");
-    CheckFlags(BobPass2,TRUE,'BobTalk3');
-    SetFlags(BobPass2,TRUE);
+    CheckVariables(BobPass2, PEDOT_Equal, 1, 'BobTalk3');
+    ChangeVariableValue(BobPass2, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0043L", "Localization\\P_3_1_1_ShipYard"), None, 2, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0044L", "Localization\\P_3_1_1_ShipYard"), None, 0, 0, TR_CONVERSATION, 0, false);
@@ -142,16 +152,16 @@ BobTalk2:
     End();
 BobTalk3:
     Log("");
-    CheckFlags(BobPass3,TRUE,'BobTalk4');
-    SetFlags(BobPass3,TRUE);
+    CheckVariables(BobPass3, PEDOT_Equal, 1, 'BobTalk4');
+    ChangeVariableValue(BobPass3, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0047L", "Localization\\P_3_1_1_ShipYard"), None, 2, 0, TR_CONVERSATION, 0, false);
     Sleep(5);
     Close();
     End();
 BobTalk4:
     Log("");
-    CheckFlags(BobPass4,TRUE,'BobTalk5');
-    SetFlags(BobPass4,TRUE);
+    CheckVariables(BobPass4, PEDOT_Equal, 1, 'BobTalk5');
+    ChangeVariableValue(BobPass4, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0048L", "Localization\\P_3_1_1_ShipYard"), None, 2, 0, TR_CONVERSATION, 0, false);
     Sleep(6);
     Close();
@@ -188,9 +198,9 @@ RaisingSub:
 CineSub:
     Log("trigger the ingame movie of the sub raising");
     SendUnrealEvent('MoverSub');
-    CinCamera(0, 'EFocusPoint36', 'EFocusPoint37',);
+    CinCamera(0, 'EFocusPoint36', 'EFocusPoint37', );
     Sleep(9);
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     GoalCompleted('RaiseSub');
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0065L", "Localization\\P_3_1_1_ShipYard"), None, 1, 2, TR_CONSOLE, 0, false);
     Sleep(2);
@@ -198,14 +208,14 @@ LamberBlaBla:
     Log("");
 SubAlarm:
     Log("");
-    StartAlarm('EAlarm2',1);
+    StartAlarm('EAlarm2', 1);
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0063L", "Localization\\P_3_1_1_ShipYard"), None, 3, 0, TR_NPCS, 0, false);
     Sleep(6);
     Speech(Localize("P_3_1_1_Ship_GoalNote", "Speech_0064L", "Localization\\P_3_1_1_ShipYard"), None, 3, 0, TR_NPCS, 0, false);
     Sleep(2);
 CallAttack:
     Log("");
-    SendPatternEvent('EGroupAI12','Start');
+    SendPatternEvent('EGroupAI12', 'Start');
     Sleep(2);
     Close();
     End();
@@ -234,9 +244,4 @@ OrderRaiseSub:
     Sleep(9);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

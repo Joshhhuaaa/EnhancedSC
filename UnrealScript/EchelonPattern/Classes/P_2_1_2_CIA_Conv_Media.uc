@@ -8,7 +8,6 @@ class P_2_1_2_CIA_Conv_Media extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -59,6 +58,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -75,57 +82,52 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 start_media:
     Log("Start media room scripted event");
-    Talk(Sound'S2_1_2Voice.Play_21_10_01', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_02', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_03', 1, , TRUE, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_01', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_02', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_03', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'TalkStNmCC0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_10_04', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_05', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmCC0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_10_04', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_05', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'TalkStNmBB0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_10_06', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_07', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_15', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmBB0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_10_06', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_07', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_15', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'TalkStNmAA0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_10_08', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_16', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_09', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_17', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_10', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_18', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_11', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_19', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_12', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmAA0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_10_08', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_16', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_09', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_17', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_10', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_18', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_11', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_19', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_12', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'TalkStNmCC0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_10_13', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_10_14', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmCC0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_10_13', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_10_14', 1, , true, 0);
     Close();
-    Goal_Set(2,GOAL_MoveTo,9,,,,'GuardInShadowShowoffA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,8,,,,'PathNode155',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,7,,,,'officewait',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Wait,6,,'ECompSonyLcd11',,'Echair1','ReadAsNmNt0',FALSE,,MOVE_WalkNormal,,MOVE_Sit);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'GuardInShadowShowoffA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 8, , , , 'PathNode155', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 7, , , , 'officewait', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Wait, 6, , 'ECompSonyLcd11', , 'Echair1', 'ReadAsNmNt0', false, , MOVE_WalkNormal, , MOVE_Sit);
     End();
 DropIT:
     Log("DropIT");
     Close();
     End();
-
 }
-

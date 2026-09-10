@@ -6,7 +6,6 @@ class P_3_3_1_Mine_GeeksSleeping extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -42,22 +49,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 KillDone:
     Log("KillDone");
-    CheckFlags(V3_3_1MiningTown(Level.VarObject).OneNoKillDone,TRUE,'TooMuchKill');
-    SetFlags(V3_3_1MiningTown(Level.VarObject).OneNoKillDone,TRUE);
+    CheckVariables(V3_3_1MiningTown(Level.VarObject).OneNoKillDone, PEDOT_Equal, 1, 'TooMuchKill');
+    ChangeVariableValue(V3_3_1MiningTown(Level.VarObject).OneNoKillDone, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_GeeksSleeping", "Speech_0001L", "Localization\\P_3_3_1MiningTown"), None, 3, 0, TR_HEADQUARTER, 0, false);
     Sleep(4);
     Close();
@@ -70,9 +74,4 @@ TooMuchKill:
     Close();
     GameOver(false, 0);
     End();
-
-}
-
-defaultproperties
-{
 }

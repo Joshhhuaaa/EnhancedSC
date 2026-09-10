@@ -9,7 +9,6 @@ class P_5_2_GoalUpdate extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,17 +45,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 UnrealElevOff:
     Log("UnrealElevOff");
@@ -56,8 +60,8 @@ UnrealElevOff:
     End();
 NikoKillOrder:
     Log("NikoKillOrder");
-    DisableMessages(TRUE, TRUE);
-    SetFlags(V5_1_2_PresidentialPalace(Level.VarObject).ArkObtained,TRUE);
+    DisableMessages(true, true);
+    ChangeVariableValue(V5_1_2_PresidentialPalace(Level.VarObject).ArkObtained, 1, PEDVMT_SetTo);
     SendUnrealEvent('BustedDoor1');
     SendUnrealEvent('BustedDoor2');
     GoalCompleted('NoKill');
@@ -67,15 +71,15 @@ NikoKillOrder:
     Speech(Localize("P_5_2_GoalUpdate", "Speech_0010L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_60_03', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
     Sleep(1);
-    SendPatternEvent('Emi1','Milestone');
-    DisableMessages(FALSE, FALSE);
+    SendPatternEvent('Emi1', 'Milestone');
+    DisableMessages(false, false);
     End();
 PureMadness:
     Log("PureMadness");
-    CheckFlags(V5_1_2_PresidentialPalace(Level.VarObject).NikoDEAD,TRUE,'End');
+    CheckVariables(V5_1_2_PresidentialPalace(Level.VarObject).NikoDEAD, PEDOT_Equal, 1, 'End');
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
     Speech(Localize("P_5_2_GoalUpdate", "Speech_0014L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_Voice.Play_51_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
@@ -83,6 +87,4 @@ fallingMissedJump:
     GameOver(false, 0);
 End:
     End();
-
 }
-

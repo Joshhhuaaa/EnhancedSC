@@ -6,7 +6,6 @@ class P_4_1_1_CEmb_WaitECS005 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,23 +44,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 ECSWaitingA:
     Log("ECS005Waiting walking into the alley and ECSExtra02 walking down the street");
-    Goal_Default(1,GOAL_Patrol,9,,,,'ECS411005_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Patrol,9,,,,'ECSExtra2_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'ECS411005_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'ECSExtra2_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
-
 }
-

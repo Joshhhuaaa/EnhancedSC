@@ -8,7 +8,6 @@ class P_3_2_1_NPP_Reinforcements1 extends EPattern;
 var int OneSent;
 var int TwoSent;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -38,6 +37,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "OneSent =" @ OneSent $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TwoSent =" @ TwoSent $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -52,48 +61,40 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    OneSent=0;
-    TwoSent=0;
+        bInit = true;
+        OneSent = 0;
+        TwoSent = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Send:
     Log("The outside alarm has been activated, reinforcement 1 possibly incoming.");
-    CheckFlags(OneSent,TRUE,'SendTwo');
-    SetFlags(OneSent,TRUE);
-    SetExclusivity(FALSE);
+    CheckVariables(OneSent, PEDOT_Equal, 1, 'SendTwo');
+    ChangeVariableValue(OneSent, 1, PEDVMT_SetTo);
+    SetExclusivity(false);
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'RunLikeHell',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Patrol,6,,,,'Olly_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'RunLikeHell', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Patrol, 6, , , , 'Olly_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 SendTwo:
     Log("The SECOND outside alarm has been activated, reinforcements incoming.");
-    CheckFlags(TwoSent,TRUE,'Nada');
-    SetFlags(TwoSent,TRUE);
-    SendPatternEvent('Reinforcements2','Send');
+    CheckVariables(TwoSent, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(TwoSent, 1, PEDVMT_SetTo);
+    SendPatternEvent('Reinforcements2', 'Send');
     End();
 Nada:
     End();
 Exclu:
     Log("Resets exclusivity of Reinforcement 1 guard.");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 OneDown:
     Log("Link to max filter.");
-    SendPatternEvent('GasTankAI','OneDown');
+    SendPatternEvent('GasTankAI', 'OneDown');
     End();
-
-}
-
-defaultproperties
-{
 }

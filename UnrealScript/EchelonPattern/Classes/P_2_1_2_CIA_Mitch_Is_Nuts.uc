@@ -11,7 +11,6 @@ var int coladone;
 var int pass1;
 var int pass2;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -53,6 +52,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "coladone =" @ coladone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -72,144 +82,139 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    coladone=0;
-    pass1=0;
-    pass2=0;
+        bInit = true;
+        coladone = 0;
+        pass1 = 0;
+        pass2 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 start2125:
     Log("Mitch gets up and walks to printer.");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'EMitch_0',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Patrol,8,,,,'EMitch_0',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'EMitch_0', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'EMitch_0', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
 mitch_no_move:
     End();
 ChatStart:
     Log("Don and Mitch start to chit-chat");
-    CheckFlags(V2_1_2CIA(Level.VarObject).MichWentHiding,TRUE,'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).MichWentHiding, PEDOT_Equal, 1, 'JumpFin');
     ResetGoals(1);
-    Goal_Default(1,GOAL_Patrol,1,,,,'Mitch_two_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,'donwait','donwait','PathNode18',,TRUE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_Action,8,,'donwait','donwait',,'TalkStNmCC0',FALSE,,,,);
-    Goal_Default(1,GOAL_Wait,7,,,,'donwait','LstnStNmBB0',FALSE,,,,);
+    Goal_Default(1, GOAL_Patrol, 1, , , , 'Mitch_two_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'donwait', 'donwait', 'PathNode18', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_Action, 8, , 'donwait', 'donwait', , 'TalkStNmCC0', false, , , , );
+    Goal_Default(1, GOAL_Wait, 7, , , , 'donwait', 'LstnStNmBB0', false, , , , );
     ResetGoals(2);
-    Goal_Set(2,GOAL_MoveTo,9,,'PathNode18',,'donwait',,TRUE,,,,);
-    Goal_Default(2,GOAL_Wait,8,,'EMitch7','EMitch7','donwait','TalkStNmAAC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_01', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_MoveTo, 9, , 'PathNode18', , 'donwait', , true, , , , );
+    Goal_Default(2, GOAL_Wait, 8, , 'EMitch7', 'EMitch7', 'donwait', 'TalkStNmAAC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_01', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,'EMitch7','EMitch7',,'SpilStNmNtC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_02', 2, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'EMitch7', 'EMitch7', , 'SpilStNmNtC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_02', 2, , true, 0);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,9,,'donwait','donwait',,'TalkStNmCC0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_03', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , 'donwait', 'donwait', , 'TalkStNmCC0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_03', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,'EMitch7','EMitch7',,'TalkStNmBBC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_04', 2, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'EMitch7', 'EMitch7', , 'TalkStNmBBC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_04', 2, , true, 0);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,9,,'donwait','donwait',,'TalkStNmCC0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_05', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , 'donwait', 'donwait', , 'TalkStNmCC0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_05', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,'EMitch7','EMitch7',,'TalkStNmBBC',FALSE,,,,);
-    Goal_Set(2,GOAL_Action,8,,'EMitch7','EMitch7',,'SpilStNmNtC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_06', 2, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'EMitch7', 'EMitch7', , 'TalkStNmBBC', false, , , , );
+    Goal_Set(2, GOAL_Action, 8, , 'EMitch7', 'EMitch7', , 'SpilStNmNtC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_06', 2, , true, 0);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,9,,'donwait','donwait',,'TalkStNmBB0',FALSE,,,,);
+    Goal_Set(1, GOAL_Action, 9, , 'donwait', 'donwait', , 'TalkStNmBB0', false, , , , );
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,'EMitch7','EMitch7',,'DrnkStNmUpC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_07', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'EMitch7', 'EMitch7', , 'DrnkStNmUpC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_07', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,'EMitch7','EMitch7',,'TalkStNmBBC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_08', 2, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'EMitch7', 'EMitch7', , 'TalkStNmBBC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_08', 2, , true, 0);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,9,,'donwait','donwait',,'LstnStNmBB0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,8,,'donwait','donwait',,'LstnStNmBB0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,7,,'donwait','donwait',,'TalkStNmBB0',FALSE,,,,);
+    Goal_Set(1, GOAL_Action, 9, , 'donwait', 'donwait', , 'LstnStNmBB0', false, , , , );
+    Goal_Set(1, GOAL_Action, 8, , 'donwait', 'donwait', , 'LstnStNmBB0', false, , , , );
+    Goal_Set(1, GOAL_Action, 7, , 'donwait', 'donwait', , 'TalkStNmBB0', false, , , , );
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,'EMitch7','EMitch7',,'DrnkStNmUpC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_09', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_40_10', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_40_11', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'EMitch7', 'EMitch7', , 'DrnkStNmUpC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_09', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_40_10', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_40_11', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,'EMitch7','EMitch7',,'SpilStNmNtC',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_40_12', 2, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'EMitch7', 'EMitch7', , 'SpilStNmNtC', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_40_12', 2, , true, 0);
     Close();
     ResetGoals(1);
-    Goal_Default(1,GOAL_Patrol,9,,,,'Mitch_two_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'Mitch_two_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(3);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'ToiletPAtrolH',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,8,,,,'BookLookA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(2,GOAL_Wait,7,,,,'EFocusPointBooks',,FALSE,,,,);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'ToiletPAtrolH', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 8, , , , 'BookLookA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(2, GOAL_Wait, 7, , , , 'EFocusPointBooks', , false, , , , );
     End();
 Grab:
     Log("");
-    CheckIfIsDead(1,'DoughKilled');
-    CheckIfGrabbed(1,'GrabContinue');
-    CheckIfIsUnconscious(1,'GrabContinue');
+    CheckIfIsDead(1, 'DoughKilled');
+    CheckIfGrabbed(1, 'GrabContinue');
+    CheckIfIsUnconscious(1, 'GrabContinue');
     End();
 GrabContinue:
     Log("GrabContinue");
-    SetFlags(V2_1_2CIA(Level.VarObject).MichWentHiding,TRUE);
-    CheckFlags(pass2,TRUE,'JumpFin');
-    SetFlags(pass2,TRUE);
-    SendPatternEvent('Comms','MitchKO');
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).MichWentHiding, 1, PEDVMT_SetTo);
+    CheckVariables(pass2, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(pass2, 1, PEDVMT_SetTo);
+    SendPatternEvent('Comms', 'MitchKO');
     End();
 JumpFin:
     Log("");
     End();
 ColaWait:
     Log("");
-    CheckFlags(V2_1_2CIA(Level.VarObject).MichWentHiding,TRUE,'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).MichWentHiding, PEDOT_Equal, 1, 'JumpFin');
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode120',,FALSE,,,,);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'PathNode119',,FALSE,,,,);
-    Goal_Set(1,GOAL_Action,7,,,,,'DispStNmBg0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,6,,,,,'DispStNmOn0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,5,,,,,'DispStNmEd0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,4,,,,,'DispStNmAA0',FALSE,,,,);
-    Goal_Default(1,GOAL_Wait,3,,,,,'DispStNmBB0',FALSE,,,,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode120', , false, , , , );
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'PathNode119', , false, , , , );
+    Goal_Set(1, GOAL_Action, 7, , , , , 'DispStNmBg0', false, , , , );
+    Goal_Set(1, GOAL_Action, 6, , , , , 'DispStNmOn0', false, , , , );
+    Goal_Set(1, GOAL_Action, 5, , , , , 'DispStNmEd0', false, , , , );
+    Goal_Set(1, GOAL_Action, 4, , , , , 'DispStNmAA0', false, , , , );
+    Goal_Default(1, GOAL_Wait, 3, , , , , 'DispStNmBB0', false, , , , );
     End();
 ColaAction:
     Log("ColaAction");
-    CheckFlags(V2_1_2CIA(Level.VarObject).MichWentHiding,TRUE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).mitchcomp,FALSE,'JumpFin');
-    CheckFlags(coladone,TRUE,'JumpFin');
-    SetFlags(coladone,TRUE);
+    CheckVariables(V2_1_2CIA(Level.VarObject).MichWentHiding, PEDOT_Equal, 1, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).mitchcomp, PEDOT_Equal, 0, 'JumpFin');
+    CheckVariables(coladone, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(coladone, 1, PEDVMT_SetTo);
     SendUnrealEvent('DeleteVolumeCola');
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'EMitch_800',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Patrol,8,,,,'EMitch_800',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'EMitch_800', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'EMitch_800', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 WentHiding:
     Log("WentHiding");
-    CheckFlags(V2_1_2CIA(Level.VarObject).MichWentHiding,TRUE,'JumpFin');
-    SetFlags(V2_1_2CIA(Level.VarObject).MichWentHiding,TRUE);
+    CheckVariables(V2_1_2CIA(Level.VarObject).MichWentHiding, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).MichWentHiding, 1, PEDVMT_SetTo);
     End();
 DoughKilled:
     Log("DoughKilled");
-    SendPatternEvent('Comms','FromWilkesAndBaxterKO');
+    SendPatternEvent('Comms', 'FromWilkesAndBaxterKO');
     End();
 InSmokingZone:
     Log("InSmokingZone");
-    SetFlags(V2_1_2CIA(Level.VarObject).MitchReachSmoke,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).MitchReachSmoke, 1, PEDVMT_SetTo);
     End();
 EarlyFudge:
     Log("EarlyFudge");
-    CheckFlags(V2_1_2CIA(Level.VarObject).MichWentHiding,FALSE,'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).MichWentHiding, PEDOT_Equal, 0, 'JumpFin');
     ePawn(Characters[1].Pawn).Bark_Type = BARK_BegForLife;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-    SendPatternEvent('EGroupAI2','FromEarlyFudge');
-    SendPatternEvent('StorageGroup','AlsoFromEarlyFudge');
+    SendPatternEvent('EGroupAI2', 'FromEarlyFudge');
+    SendPatternEvent('StorageGroup', 'AlsoFromEarlyFudge');
     End();
-
 }
-

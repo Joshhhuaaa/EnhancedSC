@@ -6,7 +6,6 @@ class P_4_2_1_Abt_RoofListeners extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -42,36 +49,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This is the pattern for the invisible NPC's listening for Sam on the roof");
 HeardPlayer:
     Log("One of the NPC's heard something");
-    DisableMessages(TRUE, TRUE);
-    SendPatternEvent('EGroupAI18','RoofNoise');
+    DisableMessages(true, true);
+    SendPatternEvent('EGroupAI18', 'RoofNoise');
     Sleep(2);
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 KillListeners:
     Log("Killing the NPC's who are listening");
-    KillNPC(1, FALSE, TRUE);
-    KillNPC(2, FALSE, TRUE);
-    KillNPC(3, FALSE, TRUE);
+    KillNPC(1, false, true);
+    KillNPC(2, false, true);
+    KillNPC(3, false, true);
     SendUnrealEvent('RoofListenEnd');
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

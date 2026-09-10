@@ -13,7 +13,6 @@ var int TeleportDone;
 var int WindowGunfirePlayedOnce;
 var int WindowTriggered;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -26,6 +25,19 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "DaKitchen =" @ DaKitchen $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NotQuiteSassy =" @ NotQuiteSassy $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TeleportDone =" @ TeleportDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WindowGunfirePlayedOnce =" @ WindowGunfirePlayedOnce $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WindowTriggered =" @ WindowTriggered $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -51,42 +63,39 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    DaKitchen=0;
-    NotQuiteSassy=0;
-    TeleportDone=0;
-    WindowGunfirePlayedOnce=0;
-    WindowTriggered=0;
+        bInit = true;
+        DaKitchen = 0;
+        NotQuiteSassy = 0;
+        TeleportDone = 0;
+        WindowGunfirePlayedOnce = 0;
+        WindowTriggered = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 PostHub:
     Log("Rock on after the hub.");
     SendUnrealEvent('PostHubOthZoneAI');
-    SetExclusivity(TRUE);
-    SendPatternEvent('escort2v2AI','Tele');
+    SetExclusivity(true);
+    SendPatternEvent('escort2v2AI', 'Tele');
     Teleport(1, 'Maynard_3500');
-    Goal_Default(1,GOAL_Guard,0,,,,'Maynard_3500',,FALSE,,,,);
-    SetFlags(TeleportDone,TRUE);
+    Goal_Default(1, GOAL_Guard, 0, , , , 'Maynard_3500', , false, , , , );
+    ChangeVariableValue(TeleportDone, 1, PEDVMT_SetTo);
     ChangeGroupState('s_alert');
     Sleep(0.5);
-    CheckFlags(NotQuiteSassy,TRUE,'BreakWindow');
+    CheckVariables(NotQuiteSassy, PEDOT_Equal, 1, 'BreakWindow');
     End();
 SassyWindo:
     Log("Breaks the window");
-    CheckFlags(DaKitchen,FALSE,'NotQuiteSassy');
+    CheckVariables(DaKitchen, PEDOT_Equal, 0, 'NotQuiteSassy');
 BreakWindow:
     Log("Smashy-smashy.");
-    CheckFlags(WindowGunfirePlayedOnce,TRUE,'Nothingness');
-    SetFlags(WindowGunfirePlayedOnce,TRUE);
+    CheckVariables(WindowGunfirePlayedOnce, PEDOT_Equal, 1, 'Nothingness');
+    ChangeVariableValue(WindowGunfirePlayedOnce, 1, PEDVMT_SetTo);
     SendUnrealEvent('SassyWindo');
 	SoundActors[0].PlaySound(Sound'Gun.Play_AK47SingleShot', SLOT_SFX);
     Sleep(0.25);
@@ -100,58 +109,58 @@ BreakWindow:
     End();
 NotQuiteSassy:
     Log("For the window breaking AI triggered instead of EVolume triggered.");
-    SetFlags(NotQuiteSassy,TRUE);
+    ChangeVariableValue(NotQuiteSassy, 1, PEDVMT_SetTo);
     End();
 Window:
     Log("when Sam comes through the window");
-    IgnoreAlarmStage(TRUE);
-    CheckFlags(DaKitchen,FALSE,'Nothingness');
+    IgnoreAlarmStage(true);
+    CheckVariables(DaKitchen, PEDOT_Equal, 0, 'Nothingness');
     Log("DaKitchen flag must be TRUE");
-    CheckFlags(WindowTriggered,TRUE,'Nothingness');
-    SetFlags(WindowTriggered,TRUE);
-    CheckFlags(TeleportDone,FALSE,'Nothingness');
-    SendPatternEvent('escort2v2AI','MachiDestructGuys');
-    SendPatternEvent('Merctech2AI','Run');
-    SendPatternEvent('ChopperFodder','Ready');
+    CheckVariables(WindowTriggered, PEDOT_Equal, 1, 'Nothingness');
+    ChangeVariableValue(WindowTriggered, 1, PEDVMT_SetTo);
+    CheckVariables(TeleportDone, PEDOT_Equal, 0, 'Nothingness');
+    SendPatternEvent('escort2v2AI', 'MachiDestructGuys');
+    SendPatternEvent('Merctech2AI', 'Run');
+    SendPatternEvent('ChopperFodder', 'Ready');
     SendUnrealEvent('WindowCineDisable');
-    CinCamera(0, 'camerii', 'targe',);
-    SetExclusivity(TRUE);
+    CinCamera(0, 'camerii', 'targe', );
+    SetExclusivity(true);
 temp:
     Log("");
-    Goal_Set(1,GOAL_Stop,9,,'PiotrDeux','PiotrDeux',,,FALSE,2,,,);
-    WaitForGoal(1,GOAL_Stop,);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'gp2',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,2,,,,'gp2',,FALSE,,,,);
+    Goal_Set(1, GOAL_Stop, 9, , 'PiotrDeux', 'PiotrDeux', , , false, 2, , , );
+    WaitForGoal(1, GOAL_Stop, );
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'gp2', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 2, , , , 'gp2', , false, , , , );
     Sleep(2);
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     SendUnrealEvent('WindowCineEnable');
 temp2:
     Log("Are we seeing this or what?");
-    SendPatternEvent('ChopperFodder','Panic');
+    SendPatternEvent('ChopperFodder', 'Panic');
     End();
 ChopChop:
     Log("Resets exclusivity after chopper blows.");
-    ChangeState(1,'s_alert');
-    Goal_Set(1,GOAL_Action,9,,,,,'ReacStNmZZ0',FALSE,,,,);
+    ChangeState(1, 's_alert');
+    Goal_Set(1, GOAL_Action, 9, , , , , 'ReacStNmZZ0', false, , , , );
     Sleep(1);
-    WaitForGoal(1,GOAL_Action,'Patrol');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'adjunct',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_Action,8,,,,,'ReacStAlFd2',FALSE,,,,);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'ApproachNode',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    WaitForGoal(1,GOAL_MoveTo,'Patrol');
+    WaitForGoal(1, GOAL_Action, 'Patrol');
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'adjunct', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_Action, 8, , , , , 'ReacStAlFd2', false, , , , );
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'ApproachNode', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    WaitForGoal(1, GOAL_MoveTo, 'Patrol');
     Jump('Patrol');
     End();
 ChopChopTwo:
     Log("PostHubOther pattern if chopper destroyed early, which shouldn't really happen but anyway...");
-    ChangeState(1,'s_alert');
+    ChangeState(1, 's_alert');
     Teleport(1, 'adjunct');
-    Goal_Set(1,GOAL_MoveTo,7,,,,'ApproachNode',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    WaitForGoal(1,GOAL_MoveTo,'Patrol');
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'ApproachNode', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    WaitForGoal(1, GOAL_MoveTo, 'Patrol');
     Jump('Patrol');
     End();
 KitchenFlag:
     Log("Sets da kitchen flag.");
-    SetFlags(DaKitchen,TRUE);
+    ChangeVariableValue(DaKitchen, 1, PEDVMT_SetTo);
     End();
 Nothingness:
     Log("Null.");
@@ -160,12 +169,10 @@ Patrol:
     Log("Sends the last guy scurrying.");
     ePawn(Characters[1].Pawn).Bark_Type = BARK_GroupScatter;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-    SetExclusivity(FALSE);
-    Goal_Default(1,GOAL_Patrol,9,,,,'Spock_0',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
+    SetExclusivity(false);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'Spock_0', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
     End();
 Exclu:
     Log("Resets last patrol dude exclusivity (guy on roof).");
     End();
-
 }
-

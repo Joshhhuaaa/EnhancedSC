@@ -8,7 +8,6 @@ class P_2_1_0_CIA_Suspicions extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -41,45 +48,40 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 start_suspicions:
     Log("Start cops profiling");
-    Talk(Sound'S2_1_0Voice.Play_21_21_01', 2, , TRUE, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_01', 2, , true, 0);
     Close();
-    Goal_Set(1,GOAL_MoveTo,9,,,,'FouilleVictim',,TRUE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,7,,'FouillePainLook','FouillePainLook','FouilleVictim',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'FouilleVictim', , true, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 7, , 'FouillePainLook', 'FouillePainLook', 'FouilleVictim', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(4);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'FouilleCriminal',,TRUE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(2,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Action,8,,,,'FouillePainLook','SrchStNmFd0',FALSE,,,,);
-    Goal_Set(2,GOAL_Action,8,,,,'FouillePainLook','SrchStNmBk0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'FouilleCriminal', , true, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(2, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Action, 8, , , , 'FouillePainLook', 'SrchStNmFd0', false, , , , );
+    Goal_Set(2, GOAL_Action, 8, , , , 'FouillePainLook', 'SrchStNmBk0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
     ResetGoals(1);
-    Goal_Default(1,GOAL_Guard,9,,'FouilleCriminal','FouilleCriminal','FouilleVictim',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S2_1_0Voice.Play_21_21_02', 1, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_03', 3, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_04', 1, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_05', 2, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_06', 1, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_07', 3, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_08', 1, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_09', 2, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_10', 1, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_11', 3, , TRUE, 0);
-    Talk(Sound'S2_1_0Voice.Play_21_21_12', 1, , TRUE, 0);
+    Goal_Default(1, GOAL_Guard, 9, , 'FouilleCriminal', 'FouilleCriminal', 'FouilleVictim', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S2_1_0Voice.Play_21_21_02', 1, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_03', 3, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_04', 1, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_05', 2, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_06', 1, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_07', 3, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_08', 1, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_09', 2, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_10', 1, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_11', 3, , true, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_21_12', 1, , true, 0);
     Close();
     End();
-
 }
-

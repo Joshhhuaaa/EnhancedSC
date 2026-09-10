@@ -8,7 +8,6 @@ class P_4_2_1_Abt_HostageSquad extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -56,55 +63,50 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 HosSquad:
     Log("");
     ResetGroupGoals();
-    Goal_Set(1,GOAL_MoveTo,9,,'PathNode348',,'PathNode357',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Wait,8,,'PathNode348',,'PathNode357','TalkStNmCC0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,9,,'PathNode357',,'PathNode349',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Guard,8,,'PathNode357',,'PathNode349',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(3,GOAL_MoveTo,9,,'PathNode357',,'PathNode348',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(3,GOAL_Guard,8,,'PathNode357',,'PathNode348',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'PathNode348', , 'PathNode357', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Wait, 8, , 'PathNode348', , 'PathNode357', 'TalkStNmCC0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 9, , 'PathNode357', , 'PathNode349', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Guard, 8, , 'PathNode357', , 'PathNode349', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(3, GOAL_MoveTo, 9, , 'PathNode357', , 'PathNode348', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(3, GOAL_Guard, 8, , 'PathNode357', , 'PathNode348', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Jump('CheckDead');
 Speach2:
     Log("");
-    Talk(Sound'S4_2_1Voice.Play_42_31_02', 2, , FALSE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_31_03', 1, , FALSE, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_31_02', 2, , false, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_31_03', 1, , false, 0);
 CheckDead:
     Log("");
 GA:
-    CheckIfIsDead(1,'GB');
-    CheckIfIsUnconscious(1,'GB');
+    CheckIfIsDead(1, 'GB');
+    CheckIfIsUnconscious(1, 'GB');
     Sleep(1.5);
     Jump('CheckDead');
 GB:
     Log("");
-    CheckIfIsDead(2,'GC');
-    CheckIfIsUnconscious(2,'GC');
+    CheckIfIsDead(2, 'GC');
+    CheckIfIsUnconscious(2, 'GC');
     Sleep(1.5);
     Jump('CheckDead');
 GC:
     Log("");
-    CheckIfIsDead(3,'JumpFin');
-    CheckIfIsUnconscious(3,'JumpFin');
+    CheckIfIsDead(3, 'JumpFin');
+    CheckIfIsUnconscious(3, 'JumpFin');
     Sleep(1.5);
     Jump('CheckDead');
 JumpFin:
     Log("");
     GoalCompleted('StopSoldier');
     End();
-
 }
-

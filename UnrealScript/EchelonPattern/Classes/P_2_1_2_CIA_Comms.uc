@@ -12,7 +12,6 @@ var int Addedcommentplayed;
 var int chatdone;
 var int pass1;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -25,6 +24,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Addedcommentplayed =" @ Addedcommentplayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "chatdone =" @ chatdone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -46,29 +56,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Addedcommentplayed=0;
-    chatdone=0;
-    pass1=0;
+        bInit = true;
+        Addedcommentplayed = 0;
+        chatdone = 0;
+        pass1 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Hack:
     Log("Hack");
-    SetFlags(V2_1_2CIA(Level.VarObject).mitchcomp,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).mitchcomp, 1, PEDVMT_SetTo);
     SendUnrealEvent('FirstCheckP');
     SendUnrealEvent('OutCheck');
     SendUnrealEvent('DeleteVolumeCola');
-    SendPatternEvent('EGroupAI2','Start');
-    SendPatternEvent('mediagroup','DropIT');
+    SendPatternEvent('EGroupAI2', 'Start');
+    SendPatternEvent('mediagroup', 'DropIT');
     GoalCompleted('GoalPC');
     AddNote("", "P_2_1_2_CIA_Comms", "Note_0086L", "Localization\\P_2_1_2CIA");
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0001L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_30_01', 1, 2, TR_HEADQUARTER, 0, false);
@@ -76,64 +83,64 @@ Hack:
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0003L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_30_03', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
     Sleep(1);
-    SetFlags(V2_1_2CIA(Level.VarObject).ordertokidnap,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).ordertokidnap, 1, PEDVMT_SetTo);
     AddGoal('GoalKidnapA', "", 4, "", "P_2_1_2_CIA_Comms", "Goal_0083L", "Localization\\P_2_1_2CIA", "P_2_1_2_CIA_Comms", "Goal_0084L", "Localization\\P_2_1_2CIA");
     AddNote("", "P_2_1_2_CIA_Comms", "Note_0085L", "Localization\\P_2_1_2CIA");
-    SetFlags(V2_1_2CIA(Level.VarObject).LambertTalks,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).LambertTalks, 1, PEDVMT_SetTo);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0067L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_31_01', 1, 2, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0071L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_31_02', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0072L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_31_03', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    SetFlags(V2_1_2CIA(Level.VarObject).LambertTalks,FALSE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).LambertTalks, 0, PEDVMT_SetTo);
     End();
 TheBaxterGuy:
     Log("");
-    CheckFlags(Addedcommentplayed,TRUE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).MitchReachSmoke,TRUE,'ProceedBaxterGuy');
+    CheckVariables(Addedcommentplayed, PEDOT_Equal, 1, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).MitchReachSmoke, PEDOT_Equal, 1, 'ProceedBaxterGuy');
     Jump('AddedLambertComment');
     End();
 ProceedBaxterGuy:
     Log("ProceedBaxterGuy");
-    CheckIfGrabbed(2,'ProceedFurtherBaxterGuy');
-    CheckIfIsUnconscious(2,'ProceedFurtherBaxterGuy');
+    CheckIfGrabbed(2, 'ProceedFurtherBaxterGuy');
+    CheckIfIsUnconscious(2, 'ProceedFurtherBaxterGuy');
     End();
 ProceedFurtherBaxterGuy:
     Log("ProceedFurtherBaxterGuy");
-    CheckFlags(pass1,TRUE,'JumpFin');
-    SetFlags(pass1,TRUE);
+    CheckVariables(pass1, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
     AddGoal('GoalKidnapB', "", 3, "", "P_2_1_2_CIA_Comms", "Goal_0076L", "Localization\\P_2_1_2CIA", "P_2_1_2_CIA_Comms", "Goal_0077L", "Localization\\P_2_1_2CIA");
     AddRecon(class 'EReconPicJackBaxter');
     AddRecon(class 'EReconFullTextJackBaxter');
-    SendPatternEvent('Van_conversation','TelGuys');
-    DisableMessages(TRUE, TRUE);
+    SendPatternEvent('Van_conversation', 'TelGuys');
+    DisableMessages(true, true);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0080L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_32_01', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 JumpFin:
     Log("JumpFinComms");
     End();
 start_chatty_cia_cop:
     Log("Lambert tells Sam about the cop and wilkes situation ");
-    CheckFlags(V2_1_2CIA(Level.VarObject).ordertokidnap,FALSE,'JumpFin');
-    CheckIfIsUnconscious(2,'ProceedChatyy');
-    CheckIfGrabbed(2,'ProceedChatyy');
+    CheckVariables(V2_1_2CIA(Level.VarObject).ordertokidnap, PEDOT_Equal, 0, 'JumpFin');
+    CheckIfIsUnconscious(2, 'ProceedChatyy');
+    CheckIfGrabbed(2, 'ProceedChatyy');
     End();
 ProceedChatyy:
     Log("ProceedChatyy");
-    CheckFlags(chatdone,TRUE,'JumpFin');
-    SetFlags(chatdone,TRUE);
-    DisableMessages(TRUE, TRUE);
+    CheckVariables(chatdone, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(chatdone, 1, PEDVMT_SetTo);
+    DisableMessages(true, true);
     AddGoal('GoalCop', "", 2, "", "P_2_1_2_CIA_Comms", "Goal_0078L", "Localization\\P_2_1_2CIA", "P_2_1_2_CIA_Comms", "Goal_0079L", "Localization\\P_2_1_2CIA");
     SendUnrealEvent('WareHouseSave');
-    SendPatternEvent('EGroupAI1','DickTel');
+    SendPatternEvent('EGroupAI1', 'DickTel');
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0081L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_41_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0021L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_41_02', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0022L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_41_03', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0023L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_41_04', 0, 0, TR_CONVERSATION, 0, false);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0024L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_41_05', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 SetupPart2:
     Log("setup goal for part2");
@@ -148,12 +155,12 @@ SetupPart2:
     End();
 MitchKO:
     Log("sam grab mitch to early");
-    CheckFlags(V2_1_2CIA(Level.VarObject).ordertokidnap,TRUE,'TheBaxterGuy');
+    CheckVariables(V2_1_2CIA(Level.VarObject).ordertokidnap, PEDOT_Equal, 1, 'TheBaxterGuy');
 FromWilkesAndBaxterKO:
     Log("FromWilkesAndBaxterKOorKillDough");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0055L", "Localization\\P_2_1_2CIA"), Sound'S2_1_Voice.Play_21_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
@@ -161,20 +168,18 @@ FromWilkesAndBaxterKO:
     End();
 AddedLambertComment:
     Log("AddedLambertComment");
-    CheckIfIsUnconscious(2,'ProceedAddComm');
-    CheckIfGrabbed(2,'ProceedAddComm');
+    CheckIfIsUnconscious(2, 'ProceedAddComm');
+    CheckIfGrabbed(2, 'ProceedAddComm');
     End();
 ProceedAddComm:
     Log("ProceedAddComm");
-    SetFlags(Addedcommentplayed,TRUE);
+    ChangeVariableValue(Addedcommentplayed, 1, PEDVMT_SetTo);
     Speech(Localize("P_2_1_2_CIA_Comms", "Speech_0082L", "Localization\\P_2_1_2CIA"), Sound'S2_1_2Voice.Play_21_96_01', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
     End();
 StopPatternItsOver:
     Log("StopPatternItsOver");
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     End();
-
 }
-

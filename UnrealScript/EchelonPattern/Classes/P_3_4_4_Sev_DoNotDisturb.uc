@@ -9,7 +9,6 @@ class P_3_4_4_Sev_DoNotDisturb extends EPattern;
 
 var int TriggeredAlready;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "TriggeredAlready =" @ TriggeredAlready $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -40,42 +48,34 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    TriggeredAlready=0;
+        bInit = true;
+        TriggeredAlready = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This is the pattern for the Mafioso who wishes to see Alekseevich.");
 OnisimGo:
     Log("Onisim starts heading toward the spetznas");
-    CheckFlags(TriggeredAlready,TRUE,'DoNothing');
-    SetFlags(TriggeredAlready,TRUE);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'Permission',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(2,GOAL_MoveTo,);
-    Talk(Sound'S3_4_3Voice.Play_34_59_01', 2, , TRUE, 0);
+    CheckVariables(TriggeredAlready, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(TriggeredAlready, 1, PEDVMT_SetTo);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'Permission', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(2, GOAL_MoveTo, );
+    Talk(Sound'S3_4_3Voice.Play_34_59_01', 2, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_4_3Voice.Play_34_59_02', 1, , TRUE, 0);
+    Talk(Sound'S3_4_3Voice.Play_34_59_02', 1, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_4_3Voice.Play_34_59_03', 2, , TRUE, 0);
+    Talk(Sound'S3_4_3Voice.Play_34_59_03', 2, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_4_3Voice.Play_34_59_04', 1, , TRUE, 0);
+    Talk(Sound'S3_4_3Voice.Play_34_59_04', 1, , true, 0);
     Sleep(0.1);
-    Goal_Default(2,GOAL_Patrol,0,,,,'Onisim_500',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Patrol, 0, , , , 'Onisim_500', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
-}
-
-defaultproperties
-{
 }

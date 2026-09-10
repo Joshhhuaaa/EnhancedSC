@@ -6,7 +6,6 @@ class P_1_3_3OilRig_SubspaceComm extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,17 +36,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This is the submap goal assigning mojo, like a space monkey forging the final frontier.");
     AddGoal('1_3_1', "", 7, "", "P_1_3_3OilRig_SubspaceComm", "Goal_0001L", "Localization\\P_1_3_3CaspianOilRefinery", "P_1_3_3OilRig_SubspaceComm", "Goal_0002L", "Localization\\P_1_3_3CaspianOilRefinery");
@@ -47,6 +51,4 @@ Begin:
     GoalCompleted('1_3_1');
     AddNote("", "P_1_3_3OilRig_SubspaceComm", "Note_0005L", "Localization\\P_1_3_3CaspianOilRefinery");
     End();
-
 }
-

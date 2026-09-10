@@ -8,7 +8,6 @@ class P_3_2_2_NPP_RelayTech extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,27 +44,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Relay:
     Log("Mojo");
-    Talk(Sound'S3_2_2Voice.Play_32_42_01', 1, , TRUE, 0);
+    Talk(Sound'S3_2_2Voice.Play_32_42_01', 1, , true, 0);
     Sleep(8);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

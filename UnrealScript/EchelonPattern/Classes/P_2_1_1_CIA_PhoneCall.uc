@@ -9,7 +9,6 @@ class P_2_1_1_CIA_PhoneCall extends EPattern;
 
 var int Over;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -54,6 +53,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Over =" @ Over $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -75,44 +83,39 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Over=0;
+        bInit = true;
+        Over = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("PhStart");
-    Goal_Set(1,GOAL_Wait,9,,,,,'CellStNmAA0',FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,1,,'elecmachinA','elecmachinA','MachinaL',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Talk(Sound'S2_1_1Voice.Play_21_15_01', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Wait, 9, , , , , 'CellStNmAA0', false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 1, , 'elecmachinA', 'elecmachinA', 'MachinaL', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Talk(Sound'S2_1_1Voice.Play_21_15_01', 1, , true, 0);
     Close();
     ResetGoals(1);
-    SetFlags(Over,TRUE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'CCwait',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_Guard,8,,'chicolA','chicolA','CCwait',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    ChangeVariableValue(Over, 1, PEDVMT_SetTo);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'CCwait', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_Guard, 8, , 'chicolA', 'chicolA', 'CCwait', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(13);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'MachinaL',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,8,,'elecmachinA','elecmachinA','MachinaL',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'MachinaL', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , 'elecmachinA', 'elecmachinA', 'MachinaL', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
 Hello:
     Log("Hello");
-    CheckFlags(Over,TRUE,'End');
+    CheckVariables(Over, PEDOT_Equal, 1, 'End');
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
 playit:
     AddOneVoice();
 	SoundActors[0].PlaySound(Sound'S2_1_1Voice.Play_21_16_01', SLOT_Voice);
 End:
     End();
-
 }
-

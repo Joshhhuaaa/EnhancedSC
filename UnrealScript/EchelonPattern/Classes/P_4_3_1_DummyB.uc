@@ -6,7 +6,6 @@ class P_4_3_1_DummyB extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,94 +42,89 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 SoldierTriggerOFF:
     Log("SoldierTriggerOFF");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).RetinalSoldierSwitch,FALSE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).RetinalSoldierSwitch, 0, PEDVMT_SetTo);
     End();
 SoldierTriggerON:
     Log("SoldierTriggerON");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).RetinalSoldierSwitch,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).RetinalSoldierSwitch, 1, PEDVMT_SetTo);
     End();
 ColonelTriggerOFF:
     Log("ColonelTriggerOFF");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).RetinalColonelSwitch,FALSE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).RetinalColonelSwitch, 0, PEDVMT_SetTo);
     End();
 DoorOK:
     Log("DoorOK");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).DoorPassed,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).DoorPassed, 1, PEDVMT_SetTo);
     End();
 DoorNotOK:
     Log("DoorNotOK");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).DoorPassed,FALSE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).DoorPassed, 0, PEDVMT_SetTo);
     End();
 ColonelTriggerON:
     Log("ColonelTriggerON");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).RetinalColonelSwitch,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).RetinalColonelSwitch, 1, PEDVMT_SetTo);
     End();
 ColonelRetinalForced:
     Log("ColonelRetinalForced");
-    CheckIfGrabbed(1,'ReallyTheColonel');
+    CheckIfGrabbed(1, 'ReallyTheColonel');
     End();
 ReallyTheColonel:
     Log("It's really the colonel who is forced into using the scanner and not a simple soldier.");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).ColonelOnRetinal,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).ColonelOnRetinal, 1, PEDVMT_SetTo);
     End();
 SamTriggerON:
     Log("SamTriggerON");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).SamSwitch,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).SamSwitch, 1, PEDVMT_SetTo);
     End();
 SamTriggerOFF:
     Log("SamTriggerOFF");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).SamSwitch,FALSE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).SamSwitch, 0, PEDVMT_SetTo);
     End();
 KeypadExpired:
     Log("KeypadExpired");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).KeypadExpiredToggle,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).KeypadExpiredToggle, 1, PEDVMT_SetTo);
     End();
 DoorOpen:
     Log("DoorOpen");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).ThermalKeypadADoorClosed,FALSE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).ThermalKeypadADoorClosed, 0, PEDVMT_SetTo);
     End();
 DoorClosed:
     Log("DoorClosed");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).ThermalKeypadADoorClosed,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).ThermalKeypadADoorClosed, 1, PEDVMT_SetTo);
     End();
 KeypadAColonelTriggerOFF:
     Log("KeypadAColonelTriggerOFF");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).KeypadAColonelSwitch,FALSE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).KeypadAColonelSwitch, 0, PEDVMT_SetTo);
     End();
 KeypadAColonelTriggerON:
     Log("KeypadAColonelTriggerON");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).KeypadAColonelSwitch,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).KeypadAColonelSwitch, 1, PEDVMT_SetTo);
     End();
 KeypadASoldierTriggerOFF:
     Log("KeypadASoldierTriggerOFF");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).KeypadASoldierSwitch,FALSE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).KeypadASoldierSwitch, 0, PEDVMT_SetTo);
     End();
 KeypadASoldierTriggerON:
     Log("KeypadASoldierTriggerON");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).KeypadASoldierSwitch,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).KeypadASoldierSwitch, 1, PEDVMT_SetTo);
     End();
 DisableLoop:
     Log("DissableLoop");
-    SendPatternEvent('SwitchDummyC','EndLoop');
+    SendPatternEvent('SwitchDummyC', 'EndLoop');
     End();
 KeypadUsed:
     Log("KeypadUsed");
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).KeypadWasUsed,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).KeypadWasUsed, 1, PEDVMT_SetTo);
     End();
-
 }
-

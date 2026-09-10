@@ -10,7 +10,6 @@ class P_4_3_2_Communications extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -74,23 +81,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TruckFailed:
     Log("Communicator 43_32");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_3_2_Communications", "Speech_0001L", "Localization\\P_4_3_2ChineseEmbassy"), Sound'S4_3_2Voice.Play_43_32_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
@@ -124,7 +128,7 @@ KeypadFailedA:
     Log("Communicator 43_53 'Thermal Murder Failure'");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_3_2_Communications", "Speech_0014L", "Localization\\P_4_3_2ChineseEmbassy"), Sound'S4_3_Voice.Play_43_53_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
@@ -133,7 +137,7 @@ KeypadFailedB:
     Log("Communicator 43_12");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_3_2_Communications", "Speech_0015L", "Localization\\P_4_3_2ChineseEmbassy"), Sound'S4_3_Voice.Play_43_12_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
@@ -142,11 +146,9 @@ GenericFail:
     Log("If Sam fails something");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_3_2_Communications", "Speech_0026L", "Localization\\P_4_3_2ChineseEmbassy"), Sound'Lambert.Play_41_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 6);
     End();
-
 }
-

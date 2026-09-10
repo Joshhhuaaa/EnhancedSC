@@ -6,7 +6,6 @@ class P_3_1_1_Ship_BarSP extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,30 +44,27 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 BarSP:
     Log("Barrack swich Patrol in beginin");
-    CinCamera(0, 'EFocusPoint24', 'EFocusPoint65',);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'BarTwo',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Guard,8,,'spetsnaz32',,,,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'BarOne',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,8,,'spetsnaz35',,,,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(2,GOAL_MoveTo,);
-    CinCamera(1, , ,);
+    CinCamera(0, 'EFocusPoint24', 'EFocusPoint65', );
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'BarTwo', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Guard, 8, , 'spetsnaz32', , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'BarOne', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , 'spetsnaz35', , , , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(2, GOAL_MoveTo, );
+    CinCamera(1, , , );
     ResetGroupGoals();
-    Goal_Default(1,GOAL_Guard,9,,'spetsnaz35',,'BarOne',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(2,GOAL_Guard,9,,'spetsnaz32',,'BarTwo',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 9, , 'spetsnaz35', , 'BarOne', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(2, GOAL_Guard, 9, , 'spetsnaz32', , 'BarTwo', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(1);
     Speech(Localize("P_3_1_1_Ship_BarSP", "Speech_0001L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
@@ -85,13 +89,8 @@ BarSP:
 note:
     Log("");
     ResetGroupGoals();
-    Goal_Set(1,GOAL_MoveTo,9,,,,'LoneSentry',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,8,,,,'LoneSentry',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Patrol,8,,,,'spetsnaz35_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'LoneSentry', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'LoneSentry', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Patrol, 8, , , , 'spetsnaz35_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
-
-}
-
-defaultproperties
-{
 }

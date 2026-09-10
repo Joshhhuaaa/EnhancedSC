@@ -8,6 +8,16 @@ var int LambertIntroDone;
 var int LambertKeypadReady;
 var int LambertKeypadStarted;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "LambertIntroDone =" @ LambertIntroDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LambertKeypadReady =" @ LambertKeypadReady $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LambertKeypadStarted =" @ LambertKeypadStarted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -15,4 +25,3 @@ function PostBeginPlay()
     LambertKeypadReady = 0;
     LambertKeypadStarted = 0;
 }
-

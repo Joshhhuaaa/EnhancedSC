@@ -9,6 +9,18 @@ var int ShootGenActive;
 var int ShootNormalActive;
 var int ShootSnipeActive;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "ShootBurstActive =" @ ShootBurstActive $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ShootFinished =" @ ShootFinished $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ShootGenActive =" @ ShootGenActive $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ShootNormalActive =" @ ShootNormalActive $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ShootSnipeActive =" @ ShootSnipeActive $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -18,4 +30,3 @@ function PostBeginPlay()
     ShootNormalActive = 0;
     ShootSnipeActive = 0;
 }
-

@@ -10,7 +10,6 @@ var int Visit2;
 var int Visit3;
 var int Visit4;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,18 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Visit1 =" @ Visit1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit2 =" @ Visit2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit3 =" @ Visit3 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit4 =" @ Visit4 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,30 +50,27 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Visit1=0;
-    Visit2=0;
-    Visit3=0;
-    Visit4=0;
+        bInit = true;
+        Visit1 = 0;
+        Visit2 = 0;
+        Visit3 = 0;
+        Visit4 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 StartConversation:
     Log("StartConversationTechInterro");
-    CheckIfGrabbed(1,'Visit1');
+    CheckIfGrabbed(1, 'Visit1');
     End();
 Visit1:
     Log("Visit1TechInterro");
-    CheckFlags(Visit1,TRUE,'Visit2');
-    SetFlags(Visit1,TRUE);
+    CheckVariables(Visit1, PEDOT_Equal, 1, 'Visit2');
+    ChangeVariableValue(Visit1, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_TechInterro", "Speech_0001L", "Localization\\P_3_3_1MiningTown"), None, 0, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Speech(Localize("P_3_3_1_Mine_TechInterro", "Speech_0002L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
@@ -87,29 +95,29 @@ Visit1:
     Sleep(1);
     Close();
     SendUnrealEvent('InvisiElevBlock');
-    SetFlags(V3_3_1MiningTown(Level.VarObject).LeadTechDone,TRUE);
-    SendPatternEvent('BogusStartComm','AfterInterro');
+    ChangeVariableValue(V3_3_1MiningTown(Level.VarObject).LeadTechDone, 1, PEDVMT_SetTo);
+    SendPatternEvent('BogusStartComm', 'AfterInterro');
     End();
 Visit2:
     Log("visit2");
-    CheckFlags(Visit2,TRUE,'Visit3');
-    SetFlags(Visit2,TRUE);
+    CheckVariables(Visit2, PEDOT_Equal, 1, 'Visit3');
+    ChangeVariableValue(Visit2, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_TechInterro", "Speech_0014L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Close();
     End();
 Visit3:
     Log("Visit3TechInterro");
-    CheckFlags(Visit3,TRUE,'Visit4');
-    SetFlags(Visit3,TRUE);
+    CheckVariables(Visit3, PEDOT_Equal, 1, 'Visit4');
+    ChangeVariableValue(Visit3, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_TechInterro", "Speech_0015L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Close();
     End();
 Visit4:
     Log("Visit4TechInterro");
-    CheckFlags(Visit4,TRUE,'Visit5');
-    SetFlags(Visit4,TRUE);
+    CheckVariables(Visit4, PEDOT_Equal, 1, 'Visit5');
+    ChangeVariableValue(Visit4, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_TechInterro", "Speech_0016L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Close();
@@ -117,12 +125,7 @@ Visit4:
 Visit5:
     Log("Visit5TechInterro");
 addconversationsound:
-    Talk(None, 1, , TRUE, 0);
+    Talk(None, 1, , true, 0);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

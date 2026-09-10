@@ -7,7 +7,6 @@ class P_3_1_2_Ship_GoalNote extends EPattern;
 
 var int DebutDouble;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -20,6 +19,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "DebutDouble =" @ DebutDouble $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -44,18 +52,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    DebutDouble=0;
+        bInit = true;
+        DebutDouble = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Part1Goal:
     Log("Goal completed from part1");
@@ -73,15 +78,15 @@ JumpFin:
     End();
 UsingSissix:
     Log("SAm operate the Sissix comunication system");
-    SetFlags(V3_1_2_ShipYard(Level.VarObject).HNGpsrlPass1,TRUE);
-    CinCamera(0, 'EFocusPoint12', 'EFocusPoint11',);
+    ChangeVariableValue(V3_1_2_ShipYard(Level.VarObject).HNGpsrlPass1, 1, PEDVMT_SetTo);
+    CinCamera(0, 'EFocusPoint12', 'EFocusPoint11', );
     Teleport(0, 'SamReal');
     Teleport(5, 'PathNode13');
     ResetGoals(5);
-    Goal_Set(5,GOAL_Action,8,,,,'PathNode13','KbrdStAlBg0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(5,GOAL_Wait,7,,,,'PathNode13','KbrdStAlNt0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(5, GOAL_Action, 8, , , , 'PathNode13', 'KbrdStAlBg0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(5, GOAL_Wait, 7, , , , 'PathNode13', 'KbrdStAlNt0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(5);
-    CinCamera(0, 'EFocusPoint10', 'EFocusPoint9',);
+    CinCamera(0, 'EFocusPoint10', 'EFocusPoint9', );
     Speech(Localize("P_3_1_2_Ship_GoalNote", "Speech_0012L", "Localization\\P_3_1_2_ShipYard"), None, 1, 2, TR_HEADQUARTER, 0, false);
     GoalCompleted('UseSissix');
     Sleep(4);
@@ -97,11 +102,6 @@ UsingSissix:
     Close();
     Teleport(5, 'SamFake');
     Teleport(0, 'PathNode13');
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     End();
-
-}
-
-defaultproperties
-{
 }

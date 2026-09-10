@@ -8,7 +8,6 @@ class P_1_1_2_Tbilisi_DownstairsCops extends EPattern;
 var int OneDown;
 var int TwoDown;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -29,6 +28,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "OneDown =" @ OneDown $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TwoDown =" @ TwoDown $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -43,46 +52,41 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    OneDown=0;
-    TwoDown=0;
+        bInit = true;
+        OneDown = 0;
+        TwoDown = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 DownAlarmSound:
     Log("The Downstairs cops respond to an alarm.");
     ChangeGroupState('s_alert');
-    Goal_Default(1,GOAL_Guard,0,,'PLAYER','PLAYER','DenisDefend',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 0, , 'PLAYER', 'PLAYER', 'DenisDefend', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(1);
     End();
 OpenArgh:
     Log("Player has opened the door to the broom closet");
     ChangeGroupState('s_alert');
-    Goal_Default(1,GOAL_Guard,0,,,,'DenisDefend',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 0, , , , 'DenisDefend', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(1);
     End();
 MEMCHECKDOWN:
     Log("Checking if members are dead so Alexei can be freed from his post");
-    CheckFlags(OneDown,TRUE,'DoNothing');
-    CheckIfIsUnconscious(1,'OneDown');
-    CheckIfIsDead(1,'OneDown');
+    CheckVariables(OneDown, PEDOT_Equal, 1, 'DoNothing');
+    CheckIfIsUnconscious(1, 'OneDown');
+    CheckIfIsDead(1, 'OneDown');
     End();
 OneDown:
     Log("member one is dead or unconscious");
-    SetFlags(OneDown,TRUE);
-    SendPatternEvent('Basement','FreeAlex');
+    ChangeVariableValue(OneDown, 1, PEDVMT_SetTo);
+    SendPatternEvent('Basement', 'FreeAlex');
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

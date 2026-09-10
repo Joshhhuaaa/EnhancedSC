@@ -6,7 +6,6 @@ class P_3_4_4_Sev_SentinelleB extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -36,6 +35,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -50,47 +57,39 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 xAttackSamx:
     Log("Attack SAM");
     Log("All Labels in this pattern have been bracketted in xs to disable them.");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER','SentinelleB',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', 'SentinelleB', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 xDoorOpenedx:
     Log("Door Opened");
-    CheckFlags(V3_4_4Severonickel(Level.VarObject).AlarmStarted,TRUE,'Fin');
-    SetFlags(V3_4_4Severonickel(Level.VarObject).AlarmStarted,TRUE);
-    SetExclusivity(TRUE);
+    CheckVariables(V3_4_4Severonickel(Level.VarObject).AlarmStarted, PEDOT_Equal, 1, 'Fin');
+    ChangeVariableValue(V3_4_4Severonickel(Level.VarObject).AlarmStarted, 1, PEDVMT_SetTo);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER','SentinelleB',,TRUE,,MOVE_JogAlert,,MOVE_JogAlert);
-    SendPatternEvent('SentinelleC','DoorOpened');
-    SendPatternEvent('SentinelleA','DoorOpened');
-    SendPatternEvent('SentinelleD','DoorOpened');
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', 'SentinelleB', , true, , MOVE_JogAlert, , MOVE_JogAlert);
+    SendPatternEvent('SentinelleC', 'DoorOpened');
+    SendPatternEvent('SentinelleA', 'DoorOpened');
+    SendPatternEvent('SentinelleD', 'DoorOpened');
     Sleep(3);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER','SentinelleB',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', 'SentinelleB', , false, , MOVE_JogAlert, , MOVE_JogAlert);
 xFinx:
     End();
 xDeadx:
     Log("Dead ");
-    SendPatternEvent('SentinelleA','StartAlarm');
+    SendPatternEvent('SentinelleA', 'StartAlarm');
     End();
-
-}
-
-defaultproperties
-{
 }

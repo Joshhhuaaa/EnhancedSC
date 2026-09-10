@@ -8,7 +8,6 @@ class P_2_2_3_Ktech_RoofAmbushA extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -41,36 +48,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 KtechRoofGroup1:
     Log("Talk Over A Barrel");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'SEvent2Path01',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,8,,,,'SEvent2Path01',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Talk(Sound'S2_2_3Voice.Play_22_56_01', 1, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_02', 2, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_03', 1, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_04', 3, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_05', 1, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_06', 2, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_07', 1, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_08', 3, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_09', 1, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_10', 2, , TRUE, 0);
-    Talk(Sound'S2_2_3Voice.Play_22_56_11', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'SEvent2Path01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'SEvent2Path01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Talk(Sound'S2_2_3Voice.Play_22_56_01', 1, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_02', 2, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_03', 1, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_04', 3, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_05', 1, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_06', 2, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_07', 1, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_08', 3, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_09', 1, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_10', 2, , true, 0);
+    Talk(Sound'S2_2_3Voice.Play_22_56_11', 1, , true, 0);
     Close();
     End();
-
 }
-

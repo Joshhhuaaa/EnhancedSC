@@ -7,7 +7,6 @@ class P_4_2_1_Abt_WDCounter2 extends EPattern;
 
 var int pass1;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -30,29 +38,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
+        bInit = true;
+        pass1 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
-    CheckFlags(pass1,TRUE,'NoSpeach');
-    SetFlags(pass1,TRUE);
+    CheckVariables(pass1, PEDOT_Equal, 1, 'NoSpeach');
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
     End();
 NoSpeach:
     Log("");
-    SendPatternEvent('EGroupAI30','JumpFin');
-    SendPatternEvent('ggCourt1','JustCine');
+    SendPatternEvent('EGroupAI30', 'JumpFin');
+    SendPatternEvent('ggCourt1', 'JustCine');
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_1_6_1_1_LoneWanderer extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,33 +42,25 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneLoneWanderer:
     Log("MilestoneLoneWanderer");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'Closet',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,8,,,,'Closet',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'Closet', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'Closet', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 Tel:
     Log("Tel");
-    CheckIfIsUnconscious(1,'End');
+    CheckIfIsUnconscious(1, 'End');
     Teleport(1, 'TelOOTWlone');
-    KillNPC(1, FALSE, TRUE);
+    KillNPC(1, false, true);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

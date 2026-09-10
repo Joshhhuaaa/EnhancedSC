@@ -9,7 +9,6 @@ class P_1_7_1_2_TorpedoGizmo extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,23 +45,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 InTorpedoGizmo:
     Log("InTorpedoGizmo");
     SendUnrealEvent('TorpedoCriticalHatch');
     SendUnrealEvent('TorpedoLaunch');
-    SendPatternEvent('LambertGoals','CompleteLambertGoals');
+    SendPatternEvent('LambertGoals', 'CompleteLambertGoals');
     End();
 DoorEventTorpedoGizmo:
     Log("DoorEventTorpedoGizmo");
@@ -63,7 +67,7 @@ DoorEventTorpedoGizmo:
 SpeechTorpedoGizmo:
     Log("SpeechTorpedoGizmo");
     SendUnrealEvent('TorpedoLaunch');
-    SendPatternEvent('BreachTeam','MilestoneBreachTeam');
+    SendPatternEvent('BreachTeam', 'MilestoneBreachTeam');
     Speech(Localize("P_1_7_1_2_TorpedoGizmo", "Speech_0001L", "Localization\\P_1_7_1_2Vselka"), Sound'S3_4_3Voice.Play_34_61_11', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_7_1_2_TorpedoGizmo", "Speech_0002L", "Localization\\P_1_7_1_2Vselka"), Sound'S5_1_2Voice.Play_51_85_02', 0, 0, TR_CONVERSATION, 0, false);
     Close();
@@ -77,9 +81,4 @@ GoalOneTorpedoGizmo:
     GoalCompleted('LOCK');
     SendUnrealEvent('LowerDecksDoor');
     End();
-
-}
-
-defaultproperties
-{
 }

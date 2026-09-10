@@ -9,7 +9,6 @@ class P_0_0_3_TrainingT3_Sound07 extends EPattern;
 
 var int IgnoreSounds;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -28,6 +27,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "IgnoreSounds =" @ IgnoreSounds $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -50,43 +58,40 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    IgnoreSounds=0;
+        bInit = true;
+        IgnoreSounds = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("Setup - Sound07");
     End();
 CheckIfValid:
     Log("CheckIfValid - Sound07");
-    CheckFlags(IgnoreSounds,FALSE,'Failed');
+    CheckVariables(IgnoreSounds, PEDOT_Equal, 0, 'Failed');
     End();
 Complete:
     Log("Complete - Sound07");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
-    SetFlags(IgnoreSounds,TRUE);
+    ChangeVariableValue(IgnoreSounds, 1, PEDVMT_SetTo);
     GoalCompleted('Sound07');
     Speech(Localize("P_0_0_3_TrainingT3_Sound07", "Speech_0003L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_29_02', 4, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
     PlayerMove(true);
     Teleport(4, 'Lambert07');
-    SendPatternEvent('GroupHideBody06','FinaleTeleport');
-    DisableMessages(FALSE, FALSE);
+    SendPatternEvent('GroupHideBody06', 'FinaleTeleport');
+    DisableMessages(false, false);
     End();
 Failed:
     Log("Failed - Sound 07");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
     Speech(Localize("P_0_0_3_TrainingT3_Sound07", "Speech_0001L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_29_04', 4, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
@@ -94,7 +99,7 @@ Failed:
     Sleep(2);
 Reset:
     Log("Reset - Sound07");
-    QuickSaveLoad(FALSE, FALSE);
+    QuickSaveLoad(false, false);
     End();
     Log("if the load works, delete everything between this RED comment tag and the next RED comment tag.");
     PlayerMove(false);
@@ -102,13 +107,11 @@ Reset:
     Teleport(0, 'StartSound07');
     Sleep(1.5);
     PlayerMove(true);
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
     Log("if the load works, delete everything between this RED comment tag and the previous RED comment tag.");
 WentPastDoor:
     Log("WentPastDoor - Sound07");
-    SendPatternEvent('T3CommsGroup','Shooting08');
+    SendPatternEvent('T3CommsGroup', 'Shooting08');
     End();
-
 }
-

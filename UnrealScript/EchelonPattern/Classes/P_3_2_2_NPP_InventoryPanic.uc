@@ -6,7 +6,6 @@ class P_3_2_2_NPP_InventoryPanic extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -48,6 +47,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -62,26 +69,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 OhNo:
     Log("The mercenary technician is shitting a baby.");
-    Goal_Set(1,GOAL_MoveTo,9,,'InvTechFocus','InvTechFocus','InventoryTechCowerPoint',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_Stop,7,,'InvTechFocus','InvTechFocus',,'PrsoCrAlBB0',FALSE,9999999,,,);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'InvTechFocus', 'InvTechFocus', 'InventoryTechCowerPoint', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_Stop, 7, , 'InvTechFocus', 'InvTechFocus', , 'PrsoCrAlBB0', false, 9999999, , , );
     End();
-
-}
-
-defaultproperties
-{
 }

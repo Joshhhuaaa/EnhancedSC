@@ -6,7 +6,6 @@ class P_4_1_2_CEmb_FeirongGuards extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -78,22 +77,18 @@ function InitPattern()
 
 }
 
-
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 FeirongGuards:
     Log("FeirongGuards");
-    CheckFlags(V4_1_2ChineseEmbassy(Level.VarObject).LastMikDone,TRUE,'LaserMicDone');
+    CheckVariables(V4_1_2ChineseEmbassy(Level.VarObject).LastMikDone, PEDOT_Equal, 1, 'LaserMicDone');
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
-    SendPatternEvent('LambertBogus','LaserMicFailureB');
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
+    SendPatternEvent('LambertBogus', 'LaserMicFailureB');
 LaserMicDone:
     End();
-
 }
-

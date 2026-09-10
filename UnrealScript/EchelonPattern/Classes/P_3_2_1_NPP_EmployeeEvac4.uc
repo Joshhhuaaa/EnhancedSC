@@ -6,7 +6,6 @@ class P_3_2_1_NPP_EmployeeEvac4 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -38,11 +45,9 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
@@ -51,17 +56,13 @@ state Pattern
 Begin:
 Evacuate:
     Log("Beam out pattern 4.");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
     Teleport(1, 'TeleOut4');
-    Goal_Set(1,GOAL_Wait,9,,,,,,FALSE,,,,);
+    Goal_Set(1, GOAL_Wait, 9, , , , , , false, , , , );
     End();
 Damage:
     Log("Power plant employee killed or messed with.");
-    SendPatternEvent('LambertAI','EmployeeHurt');
+    SendPatternEvent('LambertAI', 'EmployeeHurt');
     End();
-}
-
-defaultproperties
-{
 }

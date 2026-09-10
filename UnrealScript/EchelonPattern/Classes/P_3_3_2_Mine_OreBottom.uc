@@ -6,7 +6,6 @@ class P_3_3_2_Mine_OreBottom extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -45,30 +52,22 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'NonePathnode',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Patrol,8,,,,'NonePathnode',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'NonePathnode', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'NonePathnode', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V3_3_2MiningTown(Level.VarObject).GameplayOreBottomAlerted,TRUE);
+    ChangeVariableValue(V3_3_2MiningTown(Level.VarObject).GameplayOreBottomAlerted, 1, PEDVMT_SetTo);
     End();
-
-}
-
-defaultproperties
-{
 }

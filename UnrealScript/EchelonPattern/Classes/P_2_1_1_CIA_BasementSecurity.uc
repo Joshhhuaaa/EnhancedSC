@@ -6,7 +6,6 @@ class P_2_1_1_CIA_BasementSecurity extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,22 +42,17 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 StartBasementSecurity:
     Log("Start Basement Secuirty Patrol");
-    Goal_Default(1,GOAL_Patrol,9,,,,'Joechin_900',,FALSE,,,,);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'Joechin_900', , false, , , , );
     End();
-
 }
-

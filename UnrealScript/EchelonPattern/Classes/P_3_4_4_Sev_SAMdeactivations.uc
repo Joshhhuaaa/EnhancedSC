@@ -6,7 +6,6 @@ class P_3_4_4_Sev_SAMdeactivations extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,44 +42,36 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This pattern tracks the states of the three SAM units, and ultimately destroys them.");
 aSAMisDown:
     Log("One of the three SAMs is switched off.");
-    CheckFlags(V3_4_4Severonickel(Level.VarObject).AllSAMActive,TRUE,'FirstSAMDown');
-    CheckFlags(V3_4_4Severonickel(Level.VarObject).TwoSAMActive,TRUE,'SecondSAMDown');
-    CheckFlags(V3_4_4Severonickel(Level.VarObject).OneSAMActive,TRUE,'ThirdSAMDown');
+    CheckVariables(V3_4_4Severonickel(Level.VarObject).AllSAMActive, PEDOT_Equal, 1, 'FirstSAMDown');
+    CheckVariables(V3_4_4Severonickel(Level.VarObject).TwoSAMActive, PEDOT_Equal, 1, 'SecondSAMDown');
+    CheckVariables(V3_4_4Severonickel(Level.VarObject).OneSAMActive, PEDOT_Equal, 1, 'ThirdSAMDown');
     End();
 FirstSAMDown:
     Log("The first of the SAMs in deactivated.");
-    SetFlags(V3_4_4Severonickel(Level.VarObject).AllSAMActive,FALSE);
-    SendPatternEvent('LambertAI','SAMA');
+    ChangeVariableValue(V3_4_4Severonickel(Level.VarObject).AllSAMActive, 0, PEDVMT_SetTo);
+    SendPatternEvent('LambertAI', 'SAMA');
     End();
 SecondSAMDown:
     Log("The second SAM is deactivated");
-    SetFlags(V3_4_4Severonickel(Level.VarObject).TwoSAMActive,FALSE);
-    SendPatternEvent('LambertAI','SAMB');
+    ChangeVariableValue(V3_4_4Severonickel(Level.VarObject).TwoSAMActive, 0, PEDVMT_SetTo);
+    SendPatternEvent('LambertAI', 'SAMB');
     End();
 ThirdSAMDown:
     Log("The third SAM is deactivated.");
-    SetFlags(V3_4_4Severonickel(Level.VarObject).OneSAMActive,FALSE);
-    SendPatternEvent('LambertAI','SAMC');
+    ChangeVariableValue(V3_4_4Severonickel(Level.VarObject).OneSAMActive, 0, PEDVMT_SetTo);
+    SendPatternEvent('LambertAI', 'SAMC');
     GoalCompleted('SAMS');
     End();
-
-}
-
-defaultproperties
-{
 }

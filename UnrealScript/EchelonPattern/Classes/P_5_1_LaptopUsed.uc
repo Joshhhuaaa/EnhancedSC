@@ -8,7 +8,6 @@ class P_5_1_LaptopUsed extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,21 +44,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    SetFlags(V5_1_1_PresidentialPalace(Level.VarObject).LaptopAccessed,TRUE);
+    ChangeVariableValue(V5_1_1_PresidentialPalace(Level.VarObject).LaptopAccessed, 1, PEDVMT_SetTo);
     GoalCompleted('5_1_1');
     AddRecon(class 'EReconFullText5_1AF_B');
     Speech(Localize("P_5_1_LaptopUsed", "Speech_0006L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_30_01', 1, 0, TR_HEADQUARTER, 0, false);
@@ -64,7 +68,7 @@ Milestone:
     Speech(Localize("P_5_1_LaptopUsed", "Speech_0013L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_30_08', 0, 0, TR_CONVERSATION, 0, false);
     Speech(Localize("P_5_1_LaptopUsed", "Speech_0014L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_30_09', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(8);
     Speech(Localize("P_5_1_LaptopUsed", "Speech_0015L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_32_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_5_1_LaptopUsed", "Speech_0016L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_32_02', 0, 0, TR_CONVERSATION, 0, false);
@@ -74,6 +78,4 @@ Milestone:
     AddGoal('Ark', "", 7, "", "P_5_1_LaptopUsed", "Goal_0004L", "Localization\\P_5_1_1_PresidentialPalace", "P_5_1_LaptopUsed", "Goal_0021L", "Localization\\P_5_1_1_PresidentialPalace");
     AddGoal('NoKill', "", 9, "", "P_5_1_LaptopUsed", "Goal_0018L", "Localization\\P_5_1_1_PresidentialPalace", "P_5_1_LaptopUsed", "Goal_0022L", "Localization\\P_5_1_1_PresidentialPalace");
     End();
-
 }
-

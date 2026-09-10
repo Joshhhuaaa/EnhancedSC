@@ -11,7 +11,6 @@ var int FinalePlayed;
 var int MoveEmOutPlayed;
 var int ServerActive;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "FinalePlayed =" @ FinalePlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "MoveEmOutPlayed =" @ MoveEmOutPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ServerActive =" @ ServerActive $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -42,27 +52,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    FinalePlayed=0;
-    MoveEmOutPlayed=0;
-    ServerActive=1;
+        bInit = true;
+        FinalePlayed = 0;
+        MoveEmOutPlayed = 0;
+        ServerActive = 1;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("These are the comms received from Lambert in the level");
 InitGoals:
     Log("Sams starting state.");
     AddGoal('COOPMASSE', "", 1, "", "P_3_4_4_Sev_LambertComms", "Goal_0023L", "Localization\\P_3_4_4Severonickel", "P_3_4_4_Sev_LambertComms", "Goal_0061L", "Localization\\P_3_4_4Severonickel");
     AddGoal('ALEKS', "", 10, "", "P_3_4_4_Sev_LambertComms", "Goal_0056L", "Localization\\P_3_4_4Severonickel", "P_3_4_4_Sev_LambertComms", "Goal_0062L", "Localization\\P_3_4_4Severonickel");
-    SendPatternEvent('TerraHaute','LambertGrimOrders');
+    SendPatternEvent('TerraHaute', 'LambertGrimOrders');
     End();
 SabotageSAMs:
     Log("Lambert tells Sam he'll need to sabotage the SAM launchers");
@@ -94,11 +101,11 @@ SAMB:
     End();
 SAMC:
     Log("All three SAM's have been sabotaged checking to see if the server is deactivated yet.");
-    CheckFlags(V3_4_4Severonickel(Level.VarObject).ServerActive,TRUE,'ServerStillRemains');
+    CheckVariables(V3_4_4Severonickel(Level.VarObject).ServerActive, PEDOT_Equal, 1, 'ServerStillRemains');
     Speech(Localize("P_3_4_4_Sev_LambertComms", "Speech_0059L", "Localization\\P_3_4_4Severonickel"), Sound'S3_4_3Voice.Play_34_67_02', 1, 2, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
-    SendPatternEvent('GrandFinale','IsOspreySafe');
+    SendPatternEvent('GrandFinale', 'IsOspreySafe');
     End();
 SkippedSAM:
     Log("Sam has skipped a SAM, this label might get cut.");
@@ -125,7 +132,7 @@ NearDisaster:
 AlgoSuccess:
     Log("Sam has deactivated the server");
     GoalCompleted('SERVER');
-    SetFlags(V3_4_4Severonickel(Level.VarObject).ServerActive,FALSE);
+    ChangeVariableValue(V3_4_4Severonickel(Level.VarObject).ServerActive, 0, PEDVMT_SetTo);
     Speech(Localize("P_3_4_4_Sev_LambertComms", "Speech_0038L", "Localization\\P_3_4_4Severonickel"), Sound'S3_4_3Voice.Play_34_58_01', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Speech(Localize("P_3_4_4_Sev_LambertComms", "Speech_0039L", "Localization\\P_3_4_4Severonickel"), Sound'S3_4_3Voice.Play_34_58_02', 1, 0, TR_HEADQUARTER, 0, false);
@@ -137,7 +144,7 @@ AlgoSuccess:
     Speech(Localize("P_3_4_4_Sev_LambertComms", "Speech_0042L", "Localization\\P_3_4_4Severonickel"), Sound'S3_4_3Voice.Play_34_58_05', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Log("Checking to see if a SAM is active.");
-    CheckFlags(V3_4_4Severonickel(Level.VarObject).OneSAMActive,TRUE,'GoBackForSAM');
+    CheckVariables(V3_4_4Severonickel(Level.VarObject).OneSAMActive, PEDOT_Equal, 1, 'GoBackForSAM');
     Jump('DontGoBack');
     End();
 GoBackForSAM:
@@ -150,7 +157,7 @@ DontGoBack:
     Sleep(0.1);
     AddGoal('RENDEZVOUS', "", 4, "", "P_3_4_4_Sev_LambertComms", "Goal_0045L", "Localization\\P_3_4_4Severonickel", "P_3_4_4_Sev_LambertComms", "Goal_0064L", "Localization\\P_3_4_4Severonickel");
     Close();
-    SendPatternEvent('GrandFinale','IsOspreySafe');
+    SendPatternEvent('GrandFinale', 'IsOspreySafe');
     End();
 EitherWay:
     Log("Either way we still have to close the camera.");
@@ -168,14 +175,14 @@ AlgoFail:
     End();
 TimerFailed:
     Log("Sam failed to get to Masse in time. Game Over.");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(2);
     Speech(Localize("P_3_4_4_Sev_LambertComms", "Speech_0048L", "Localization\\P_3_4_4Severonickel"), Sound'S3_4_3Voice.Play_34_62_01', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
 Executed:
     Log("Sam killed Masse, game over.");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(2);
     Speech(Localize("P_3_4_4_Sev_LambertComms", "Speech_0025L", "Localization\\P_3_4_4Severonickel"), Sound'S3_4_3Voice.Play_34_62_02', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
@@ -194,9 +201,4 @@ TimerWarning:
     End();
 DoNothing:
     End();
-
-}
-
-defaultproperties
-{
 }

@@ -6,7 +6,6 @@ class P_2_1_1_CIA_CpuRoomBackup extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -39,6 +38,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -58,36 +65,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
     Teleport(1, 'Ico_800');
     Teleport(2, 'PathNode171');
     Sleep(0.50);
-    Goal_Set(1,GOAL_MoveAndAttack,9,,,,'LookServerCC',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Attack,8,,'ChairServerA','PLAYER','LookServerCC',,FALSE,,MOVE_JogAlert,,MOVE_CrouchJog);
-    Goal_Set(2,GOAL_MoveAndAttack,9,,,,'Rodney_400',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Attack,8,,'elecUnitOnea','PLAYER','Rodney_400',,FALSE,,MOVE_JogAlert,,MOVE_CrouchJog);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , , , 'LookServerCC', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Attack, 8, , 'ChairServerA', 'PLAYER', 'LookServerCC', , false, , MOVE_JogAlert, , MOVE_CrouchJog);
+    Goal_Set(2, GOAL_MoveAndAttack, 9, , , , 'Rodney_400', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Attack, 8, , 'elecUnitOnea', 'PLAYER', 'Rodney_400', , false, , MOVE_JogAlert, , MOVE_CrouchJog);
     ePawn(Characters[1].Pawn).Bark_Type = BARK_CombArea;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
     End();
 DropIt:
     Log("DropIt");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(3);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_5_2_CourtyardAfterShot extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -41,17 +48,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 NoExtra:
     Log("NoExtra");
@@ -62,15 +66,13 @@ NoExtra:
     ChangeGroupState('s_alert');
     ePawn(Characters[1].Pawn).Bark_Type = BARK_CombArea;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PostPatrolUpZ',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Search,8,,,,'PostPatrolUpZ',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'UnnamedA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Search,8,,,,'UnnamedA',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'PostPatrolUpA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Search,8,,,,'PostPatrolUpA',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'GuradEntry',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(4,GOAL_Search,8,,,,'GuradEntry',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PostPatrolUpZ', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Search, 8, , , , 'PostPatrolUpZ', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'UnnamedA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Search, 8, , , , 'UnnamedA', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'PostPatrolUpA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Search, 8, , , , 'PostPatrolUpA', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'GuradEntry', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(4, GOAL_Search, 8, , , , 'GuradEntry', , false, , MOVE_Search, , MOVE_Search);
     End();
-
 }
-

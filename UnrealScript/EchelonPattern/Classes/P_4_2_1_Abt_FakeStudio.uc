@@ -8,7 +8,6 @@ class P_4_2_1_Abt_FakeStudio extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -38,6 +37,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -61,77 +68,72 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Position1:
     Log("");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,'EFocusPoint40',,'PathNode59',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Wait,8,,,,'EFocusPoint40',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'EFocusPoint40', , 'PathNode59', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Wait, 8, , , , 'EFocusPoint40', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     ResetGoals(2);
-    Goal_Set(2,GOAL_MoveTo,9,,'EFocusPoint39',,'PathNode70',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Wait,8,,,,'EFocusPoint39','TalkStNmBB0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 9, , 'EFocusPoint39', , 'PathNode70', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Wait, 8, , , , 'EFocusPoint39', 'TalkStNmBB0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 Position2:
     Log("");
     ResetGoals(2);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'PathNode84',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,8,,,,'PathNode54',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,7,,'StaticMeshActor1173',,'PathNode63',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Wait,6,,'StaticMeshActor1173','PathNode63',,,TRUE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'PathNode84', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 8, , , , 'PathNode54', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 7, , 'StaticMeshActor1173', , 'PathNode63', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Wait, 6, , 'StaticMeshActor1173', 'PathNode63', , , true, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(3);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode68',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,8,,'EFocusPoint42',,'PathNode67',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Wait,7,,'EFocusPoint42','PathNode67',,,TRUE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode68', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 8, , 'EFocusPoint42', , 'PathNode67', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Wait, 7, , 'EFocusPoint42', 'PathNode67', , , true, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 BeamOut:
     Log("BeamOut");
-    SetExclusivity(TRUE);
-    DisableMessages(TRUE, TRUE);
+    SetExclusivity(true);
+    DisableMessages(true, true);
     ResetGoals(1);
     ResetGoals(2);
     Teleport(1, 'PathNode214');
     Teleport(2, 'PathNode215');
-    KillNPC(1, FALSE, FALSE);
-    KillNPC(2, FALSE, FALSE);
+    KillNPC(1, false, false);
+    KillNPC(2, false, false);
     End();
 GrinkoBackTalk:
     Log("");
-    SendPatternEvent('EGroupAI18','GrinkoTalk');
+    SendPatternEvent('EGroupAI18', 'GrinkoTalk');
     End();
 GoDefaut:
     Log("GoDefaut");
 	SoundActors[0].PlaySound(Sound'S4_2_1Voice.Stop_42_35_01', SLOT_Barks);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 JumpFin:
     Log("");
     End();
 MoveOut:
     Log("MoveOut");
-    SetExclusivity(TRUE);
-    DisableMessages(TRUE, TRUE);
-    SendPatternEvent('EGroupAI18','AlarmINstudio');
+    SetExclusivity(true);
+    DisableMessages(true, true);
+    SendPatternEvent('EGroupAI18', 'AlarmINstudio');
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode296',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Wait,8,,,,'PathNode296',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    WaitForGoal(1,GOAL_MoveTo,'BeamOut');
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode296', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Wait, 8, , , , 'PathNode296', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    WaitForGoal(1, GOAL_MoveTo, 'BeamOut');
     ResetGoals(2);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'PathNode297',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Wait,8,,,,'PathNode297',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    WaitForGoal(2,GOAL_MoveTo,'BeamOut');
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'PathNode297', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Wait, 8, , , , 'PathNode297', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    WaitForGoal(2, GOAL_MoveTo, 'BeamOut');
     Jump('BeamOut');
-
 }
-

@@ -6,7 +6,6 @@ class P_3_1_2_Ship_HangarSniperB extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,35 +42,27 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode41',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_ThrowGrenade,8,,'EMovableFocusPoint1','EMovableFocusPoint1',,,FALSE,0.8,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode41', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_ThrowGrenade, 8, , 'EMovableFocusPoint1', 'EMovableFocusPoint1', , , false, 0.8, MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 move:
     Log("");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode41',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Attack,8,,'EMovableFocusPoint0','PLAYER','PathNode41',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode41', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Attack, 8, , 'EMovableFocusPoint0', 'PLAYER', 'PathNode41', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Sleep(8);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

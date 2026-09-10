@@ -6,7 +6,6 @@ class P_2_2_2_Ktech_MapStartGoals extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,17 +36,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GoalsUpdates:
     Log("Update the goals and notes for 2.2.2");
@@ -53,6 +57,4 @@ GoalsUpdates:
     AddRecon(class 'EReconFullTextCall911');
     AddRecon(class 'EReconMapKalinatek');
     End();
-
 }
-

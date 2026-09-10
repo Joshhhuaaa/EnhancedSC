@@ -6,7 +6,6 @@ class P_1_3_3OilRig_DasBoot extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,46 +46,41 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Boat:
     Log("Un keiner eier.");
     SendUnrealEvent('Boat');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'Hoser1',,FALSE,,,,);
-    CinCamera(0, 'SassyCamera', 'SassyTarget',);
-    Goal_Default(1,GOAL_Guard,1,,,,'Hoser1',,FALSE,,,,);
-    Goal_Set(2,GOAL_Stop,9,,,,,,FALSE,1.25,,,);
-    Goal_Default(2,GOAL_Guard,0,,,,'Hoser2',,FALSE,,,,);
-    Goal_Set(2,GOAL_MoveTo,8,,,,'Hoser2',,FALSE,,,,);
-    Goal_Set(3,GOAL_Stop,8,,,,,,FALSE,1.5,,,);
-    Goal_Set(3,GOAL_MoveTo,7,,,,'goheresecond',,FALSE,,,,);
-    Goal_Set(3,GOAL_Action,6,,,,,'ReacStNmFd0',FALSE,,,,);
-    Goal_Default(3,GOAL_Guard,0,,,,'Hoser3',,FALSE,,,,);
-    Goal_Set(3,GOAL_MoveTo,5,,,,'Hoser3',,FALSE,,,,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'Hoser1', , false, , , , );
+    CinCamera(0, 'SassyCamera', 'SassyTarget', );
+    Goal_Default(1, GOAL_Guard, 1, , , , 'Hoser1', , false, , , , );
+    Goal_Set(2, GOAL_Stop, 9, , , , , , false, 1.25, , , );
+    Goal_Default(2, GOAL_Guard, 0, , , , 'Hoser2', , false, , , , );
+    Goal_Set(2, GOAL_MoveTo, 8, , , , 'Hoser2', , false, , , , );
+    Goal_Set(3, GOAL_Stop, 8, , , , , , false, 1.5, , , );
+    Goal_Set(3, GOAL_MoveTo, 7, , , , 'goheresecond', , false, , , , );
+    Goal_Set(3, GOAL_Action, 6, , , , , 'ReacStNmFd0', false, , , , );
+    Goal_Default(3, GOAL_Guard, 0, , , , 'Hoser3', , false, , , , );
+    Goal_Set(3, GOAL_MoveTo, 5, , , , 'Hoser3', , false, , , , );
     Sleep(12);
-    CinCamera(1, , ,);
-    KillNPC(1, FALSE, FALSE);
-    KillNPC(2, FALSE, FALSE);
-    KillNPC(3, FALSE, FALSE);
+    CinCamera(1, , , );
+    KillNPC(1, false, false);
+    KillNPC(2, false, false);
+    KillNPC(3, false, false);
     End();
 EscortTimer:
     Log("This is the independent timer for the escort hearing something.");
     SendUnrealEvent('OnAndOffSave');
     Sleep(5);
-    SendPatternEvent('JedediahAI','CancelStop');
+    SendPatternEvent('JedediahAI', 'CancelStop');
     SendUnrealEvent('OnAndOffSave');
-    SendPatternEvent('DispatcherHackerAI','CheckPointRouter');
+    SendPatternEvent('DispatcherHackerAI', 'CheckPointRouter');
     End();
-
 }
-

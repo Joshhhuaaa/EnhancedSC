@@ -8,7 +8,6 @@ class P_1_6_1_1_Last extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -46,38 +53,30 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneLast:
     Log("MilestoneLast");
-    ToggleGroupAI(TRUE, 'Last', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    ToggleGroupAI(true, 'Last', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     Sleep(0.50);
     Teleport(1, 'LastNodeA');
     Teleport(2, 'PAfirstguyA');
     ResetGoals(1);
     ResetGoals(2);
     ChangeGroupState('s_alert');
-    Goal_Default(1,GOAL_Patrol,9,,,,'LastNodeA',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(2,GOAL_Patrol,9,,,,'PAfirstguyA',,FALSE,,MOVE_Search,,MOVE_Search);
-    SetExclusivity(FALSE);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'LastNodeA', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'PAfirstguyA', , false, , MOVE_Search, , MOVE_Search);
+    SetExclusivity(false);
     End();
 BigDoorInSound:
     Log("BigDoorInSound");
 	SoundActors[0].PlaySound(Sound'Door.Play_GlassDoorLaboratoryOpen', SLOT_SFX);
     End();
-
-}
-
-defaultproperties
-{
 }

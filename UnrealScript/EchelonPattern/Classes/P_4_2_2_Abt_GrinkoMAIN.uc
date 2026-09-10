@@ -8,7 +8,6 @@ class P_4_2_2_Abt_GrinkoMAIN extends EPattern;
 var int GrinkoAttackPass1;
 var int GrinkoAttackPass2;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "GrinkoAttackPass1 =" @ GrinkoAttackPass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GrinkoAttackPass2 =" @ GrinkoAttackPass2 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -46,19 +55,16 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    GrinkoAttackPass1=0;
-    GrinkoAttackPass2=0;
+        bInit = true;
+        GrinkoAttackPass1 = 0;
+        GrinkoAttackPass2 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("MP Setup");
@@ -66,43 +72,41 @@ Main:
     Log("");
 GrinkoSpeach1:
     Log("");
-    SendPatternEvent('EGroupAI27','GrinkoSpeach1');
+    SendPatternEvent('EGroupAI27', 'GrinkoSpeach1');
 HostageCover:
     Log("");
 FirstTeams:
     Log("FIRST TEAMS");
-    SendPatternEvent('EGroupAI11','Main');
-    SendPatternEvent('EGroupAI14','Main');
+    SendPatternEvent('EGroupAI11', 'Main');
+    SendPatternEvent('EGroupAI14', 'Main');
     Log("Start ending combat chek pattern.  GrinkoDeadChek");
-    SendPatternEvent('EGroupAI2','Start');
+    SendPatternEvent('EGroupAI2', 'Start');
     Log("Start spawning pattern.  SpawnOrder");
-    SendPatternEvent('EGroupAI3','Start');
+    SendPatternEvent('EGroupAI3', 'Start');
 HostageCrouch:
     Log("");
     Sleep(2);
-    SendPatternEvent('EGroupAI22','GetCover');
+    SendPatternEvent('EGroupAI22', 'GetCover');
     End();
 Fin:
     Log("");
     End();
 SquadCount:
     Log("");
-    CheckFlags(GrinkoAttackPass2,TRUE,'Fin');
+    CheckVariables(GrinkoAttackPass2, PEDOT_Equal, 1, 'Fin');
 SC1:
     Log("");
-    CheckFlags(GrinkoAttackPass1,TRUE,'SC2');
-    SetFlags(GrinkoAttackPass1,TRUE);
+    CheckVariables(GrinkoAttackPass1, PEDOT_Equal, 1, 'SC2');
+    ChangeVariableValue(GrinkoAttackPass1, 1, PEDVMT_SetTo);
     End();
 SC2:
     Log("");
-    SetFlags(GrinkoAttackPass2,TRUE);
-    //SendPatternEvent('EGroupAI27','GrinkoSpeach2'); // Joshua - Colonel Bagrat fix
+    ChangeVariableValue(GrinkoAttackPass2, 1, PEDVMT_SetTo);
+    // SendPatternEvent('EGroupAI27', 'GrinkoSpeach2'); // Joshua - Colonel Bagrat fix
     End();
 OrderLeft:
     Log("A1 - C1");
 OrderMiddleRight:
     Log("A2 - C2");
     End();
-
 }
-

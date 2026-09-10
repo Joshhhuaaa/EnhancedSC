@@ -6,7 +6,6 @@ class P_3_1_1_Ship_Bobrov extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,23 +44,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
 loop:
     Log("");
-    CheckIfIsDead(1,'GameOverMan');
+    CheckIfIsDead(1, 'GameOverMan');
     Sleep(1.5);
     Jump('loop');
 Out:
@@ -61,9 +65,9 @@ Out:
     End();
 GameOverMan:
     Log("");
-    CheckFlags(V3_1_1_ShipYard(Level.VarObject).BobrovHadTalk,TRUE,'NotOver');
+    CheckVariables(V3_1_1_ShipYard(Level.VarObject).BobrovHadTalk, PEDOT_Equal, 1, 'NotOver');
     SetProfileDeletion();
-    SendPatternEvent('LambertComm','nothing');
+    SendPatternEvent('LambertComm', 'nothing');
     Speech(Localize("P_3_1_1_Ship_Bobrov", "Speech_0001L", "Localization\\P_3_1_1_ShipYard"), None, 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(5);
     Close();
@@ -83,9 +87,4 @@ NotOver:
     Sleep(7);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

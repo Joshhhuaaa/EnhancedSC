@@ -8,7 +8,6 @@ class P_1_2_1DefMin_CookSecond extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -56,6 +55,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -72,30 +79,27 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneCookSecond");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).CookOneDead,TRUE,'BothDead');
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).CookTwoDead,TRUE);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).CookOneDead, PEDOT_Equal, 1, 'BothDead');
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).CookTwoDead, 1, PEDVMT_SetTo);
     Speech(Localize("P_1_2_1DefMin_CookSecond", "Speech_0001L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_1_Voice.Play_11_90_01', 2, 0, TR_HEADQUARTER, 0, false);
     Close();
     End();
 BothDead:
     Log("BothDeadCookSecond");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
     Speech(Localize("P_1_2_1DefMin_CookSecond", "Speech_0002L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_1_Voice.Play_11_90_02', 2, 0, TR_HEADQUARTER, 0, true);
     Close();
@@ -103,8 +107,6 @@ BothDead:
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted,TRUE);
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted, 1, PEDVMT_SetTo);
     End();
-
 }
-

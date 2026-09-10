@@ -6,7 +6,6 @@ class P_3_1_1_Ship_TeleSniper extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -49,28 +56,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TeleSniper:
     Log("teleport new guard near the snipper guard");
-    DisableMessages(TRUE, FALSE);
+    DisableMessages(true, false);
     Teleport(2, 'PathNode');
-    Goal_Set(2,GOAL_MoveTo,9,,,,'spetsnaz1_275',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    SetExclusivity(FALSE);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'spetsnaz1_275', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

@@ -9,7 +9,6 @@ var int pass1;
 var int pass2;
 var int pass3;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass3 =" @ pass3 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,29 +48,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
-    pass2=0;
-    pass3=0;
+        bInit = true;
+        pass1 = 0;
+        pass2 = 0;
+        pass3 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 CodeFreezer:
     Log("Interogation of officer in barrack section.  give freezer code");
-    CheckIfGrabbed(1,'talk1');
+    CheckIfGrabbed(1, 'talk1');
     End();
 talk1:
     Log("give freezer code");
-    CheckFlags(pass1,TRUE,'talk2');
-    SetFlags(pass1,TRUE);
+    CheckVariables(pass1, PEDOT_Equal, 1, 'talk2');
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0004L", "Localization\\P_3_1_1_ShipYard"), None, 0, 0, TR_CONVERSATION, 0, false);
     Sleep(3);
     Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0001L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
@@ -93,20 +100,20 @@ talk1:
     Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0017L", "Localization\\P_3_1_1_ShipYard"), None, 0, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Close();
-    SendPatternEvent('EGroupAI21','Start');
+    SendPatternEvent('EGroupAI21', 'Start');
     End();
 talk2:
     Log("thats all I know");
-    CheckFlags(pass2,TRUE,'talk3');
-    SetFlags(pass2,TRUE);
+    CheckVariables(pass2, PEDOT_Equal, 1, 'talk3');
+    ChangeVariableValue(pass2, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0004L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(6);
     Close();
     End();
 talk3:
     Log("");
-    CheckFlags(pass3,TRUE,'talk4');
-    SetFlags(pass3,TRUE);
+    CheckVariables(pass3, PEDOT_Equal, 1, 'talk4');
+    ChangeVariableValue(pass3, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0018L", "Localization\\P_3_1_1_ShipYard"), None, 0, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0019L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
@@ -119,9 +126,4 @@ talk4:
     Sleep(4);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

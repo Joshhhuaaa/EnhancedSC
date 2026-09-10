@@ -8,7 +8,6 @@ class P_4_2_1_Abt_RoofLight extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,21 +45,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("Start");
-    SendPatternEvent('EGroupAI5','RemoveLiveOnes');
+    SendPatternEvent('EGroupAI5', 'RemoveLiveOnes');
 	SoundActors[0].PlaySound(Sound'Machine.Play_parkingLightBuzz', SLOT_SFX);
 LoopA:
     Log("LoopA");
@@ -60,15 +64,15 @@ LoopA:
     Sleep(0.5);
     SendUnrealEvent('ELightSwitch0');
     Sleep(2.5);
-    CheckFlags(V4_2_1_Abattoir(Level.VarObject).RoofLightPass,TRUE,'SetON');
+    CheckVariables(V4_2_1_Abattoir(Level.VarObject).RoofLightPass, PEDOT_Equal, 1, 'SetON');
     Sleep(2.5);
-    CheckFlags(V4_2_1_Abattoir(Level.VarObject).RoofLightPass,TRUE,'SetON');
+    CheckVariables(V4_2_1_Abattoir(Level.VarObject).RoofLightPass, PEDOT_Equal, 1, 'SetON');
     Sleep(2.5);
-    CheckFlags(V4_2_1_Abattoir(Level.VarObject).RoofLightPass,TRUE,'SetON');
+    CheckVariables(V4_2_1_Abattoir(Level.VarObject).RoofLightPass, PEDOT_Equal, 1, 'SetON');
     SendUnrealEvent('ELightSwitch0');
 	SoundActors[0].PlaySound(Sound'Machine.Play_parkingLightBuzz', SLOT_SFX);
     Sleep(5);
-    CheckFlags(V4_2_1_Abattoir(Level.VarObject).RoofLightPass,TRUE,'SetNormalAfterDeath');
+    CheckVariables(V4_2_1_Abattoir(Level.VarObject).RoofLightPass, PEDOT_Equal, 1, 'SetNormalAfterDeath');
     Jump('LoopA');
 JumpFin:
     Log("JumpFin");
@@ -77,12 +81,10 @@ SetON:
     Log("SetON");
     SendUnrealEvent('ELightSwitch0');
 	SoundActors[0].PlaySound(Sound'Machine.Play_parkingLightBuzz', SLOT_SFX);
-    CheckFlags(V4_2_1_Abattoir(Level.VarObject).SpetzOnRoof,TRUE,'JumpFin');
+    CheckVariables(V4_2_1_Abattoir(Level.VarObject).SpetzOnRoof, PEDOT_Equal, 1, 'JumpFin');
 SetNormalAfterDeath:
     Log("SetNormalAfterDeath");
-    CheckFlags(V4_2_1_Abattoir(Level.VarObject).RoofLightPass,FALSE,'Start');
+    CheckVariables(V4_2_1_Abattoir(Level.VarObject).RoofLightPass, PEDOT_Equal, 0, 'Start');
     Sleep(4);
     Jump('SetNormalAfterDeath');
-
 }
-

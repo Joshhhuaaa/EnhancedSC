@@ -10,7 +10,6 @@ class P_4_1_2_CEmb_WTF extends EPattern;
 
 var int DogAlreadyDead;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -102,33 +101,31 @@ function InitPattern()
 
 }
 
-
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 WTF:
-    CheckIfIsDead(3,'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
-    CheckIfIsDead(4,'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
-    CheckIfIsDead(5,'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
-    CheckIfIsDead(6,'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
+    CheckIfIsDead(3, 'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
+    CheckIfIsDead(4, 'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
+    CheckIfIsDead(5, 'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
+    CheckIfIsDead(6, 'End'); // Joshua - Fix Lambert bug when killing FeirongGroup
     Log("Play this event when Fisher acts like an ass and shoots someone or gets shot.");
-    CheckFlags(DogAlreadyDead,TRUE,'ImportantMemberDied');
-    CheckIfIsDead(2,'SetDogDead');
+    CheckVariables(DogAlreadyDead, PEDOT_Equal, 1, 'ImportantMemberDied');
+    CheckIfIsDead(2, 'SetDogDead');
     Jump('ImportantMemberDied');
     End();
 SetDogDead:
     Log("SetDogDead");
-    SetFlags(DogAlreadyDead,TRUE);
+    ChangeVariableValue(DogAlreadyDead, 1, PEDVMT_SetTo);
     End();
 ImportantMemberDied:
     Log("ImportantMemberDied");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0001L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'Lambert.Play_41_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
@@ -172,15 +169,15 @@ FeirongSecondLamCall:
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0022L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'S4_1_2Voice.Play_41_40_06', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0023L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'S4_1_2Voice.Play_41_40_07', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    IgnoreAlarmStage(TRUE);
+    IgnoreAlarmStage(true);
     End();
 LaserMicFailure:
     Log("LaserMicFailure");
-    CheckFlags(V4_1_2ChineseEmbassy(Level.VarObject).LastMikDone,TRUE,'End');
+    CheckVariables(V4_1_2ChineseEmbassy(Level.VarObject).LastMikDone, PEDOT_Equal, 1, 'End');
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0025L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'S4_1_2Voice.Play_41_96_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
@@ -190,7 +187,7 @@ LaserMicFailureB:
     Log("LaserMicFailureB");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0038L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'S4_1_2Voice.Play_41_38_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 6);
@@ -199,7 +196,7 @@ GameOver:
     Log("Game Over   -  Follow truck");
     SetProfileDeletion();
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0044L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'S4_1_2Voice.Play_41_19_01', 1, 0, TR_HEADQUARTER, 0, true);
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0045L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'S4_1_2Voice.Play_41_19_02', 0, 0, TR_HEADQUARTER, 0, true);
     Speech(Localize("P_4_1_2_CEmb_WTF", "Speech_0046L", "Localization\\P_4_1_2ChineseEmbassy"), Sound'S4_1_2Voice.Play_41_19_03', 1, 0, TR_HEADQUARTER, 0, true);
@@ -208,12 +205,10 @@ GameOver:
     End();
 PositionIn:
     Log("PositionIn");
-    SetFlags(V4_1_2ChineseEmbassy(Level.VarObject).GatePosition,TRUE);
+    ChangeVariableValue(V4_1_2ChineseEmbassy(Level.VarObject).GatePosition, 1, PEDVMT_SetTo);
     End();
 PositionOut:
     Log("PositionOut");
-    SetFlags(V4_1_2ChineseEmbassy(Level.VarObject).GatePosition,FALSE);
+    ChangeVariableValue(V4_1_2ChineseEmbassy(Level.VarObject).GatePosition, 0, PEDVMT_SetTo);
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_4_1_2_CEmb_FrancesCasualty extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -30,6 +29,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -44,28 +51,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 DeadRinger:
     Log("DeadRinger");
-    SendPatternEvent('LambertBogus','ImportantMemberDied');
+    SendPatternEvent('LambertBogus', 'ImportantMemberDied');
     End();
 FrancesSpawn:
     Log("Makes Frances Spawn after the objective is completed");
     Teleport(1, 'Frances');
     ResetGoals(1);
-    Goal_Default(1,GOAL_Guard,9,,'FrancesFocus',,'FrancesSpawn',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 9, , 'FrancesFocus', , 'FrancesSpawn', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
-
 }
-

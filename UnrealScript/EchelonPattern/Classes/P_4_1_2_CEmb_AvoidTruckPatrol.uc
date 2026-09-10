@@ -6,7 +6,6 @@ class P_4_1_2_CEmb_AvoidTruckPatrol extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,22 +44,17 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone - Avoid truck patrol");
-    Goal_Default(1,GOAL_Patrol,9,,,,'ECS412012_0',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'ECS412012_0', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
-
 }
-

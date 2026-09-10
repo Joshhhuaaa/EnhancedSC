@@ -7,7 +7,6 @@ class P_4_2_1_Abt_RoofBackMain extends EPattern;
 
 var int pass1;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -30,46 +38,41 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
+        bInit = true;
+        pass1 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 RoofNoise:
     Log("");
-    CheckFlags(pass1,TRUE,'JumpFin');
+    CheckVariables(pass1, PEDOT_Equal, 1, 'JumpFin');
 jump1:
-    SendPatternEvent('EGroupAI1','RoofNoise');
-    SetFlags(pass1,TRUE);
+    SendPatternEvent('EGroupAI1', 'RoofNoise');
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
     End();
 ResetPass1:
     Log("");
-    SetFlags(pass1,FALSE);
+    ChangeVariableValue(pass1, 0, PEDVMT_SetTo);
     End();
 AlarmINstudio:
     Log("");
-    SendPatternEvent('EGroupAI1','AlarmINstudio');
+    SendPatternEvent('EGroupAI1', 'AlarmINstudio');
     End();
 JumpFin:
     Log("");
     End();
 GrinkoTalk:
     Log("");
-    SendPatternEvent('EGroupAI1','GrinkoTalk');
+    SendPatternEvent('EGroupAI1', 'GrinkoTalk');
     End();
 StopTalk:
     Log("");
-    CheckFlags(pass1,TRUE,'JumpFin');
-    SendPatternEvent('EGroupAI1','StopTalk');
+    CheckVariables(pass1, PEDOT_Equal, 1, 'JumpFin');
+    SendPatternEvent('EGroupAI1', 'StopTalk');
     End();
-
 }
-

@@ -16,6 +16,25 @@ var int LaserMicDone;
 var int TooFastLaserMic;
 var int WestWingFastDone;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "CookOneDead =" @ CookOneDead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CooksAlerted =" @ CooksAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CookTwoDead =" @ CookTwoDead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstNPCAlerted =" @ FirstNPCAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "HallwayAlerted =" @ HallwayAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "HamletAlerted =" @ HamletAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "InterroDone =" @ InterroDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LambertPostLaserSpoken =" @ LambertPostLaserSpoken $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LaserDown =" @ LaserDown $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LaserMicDone =" @ LaserMicDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TooFastLaserMic =" @ TooFastLaserMic $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WestWingFastDone =" @ WestWingFastDone $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -32,4 +51,3 @@ function PostBeginPlay()
     TooFastLaserMic = 0;
     WestWingFastDone = 0;
 }
-

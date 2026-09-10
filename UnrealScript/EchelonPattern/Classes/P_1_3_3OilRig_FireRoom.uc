@@ -16,7 +16,6 @@ var int Ignition;
 var int Set;
 var int Shot;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -29,6 +28,21 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Fire1Out =" @ Fire1Out $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Fire2Out =" @ Fire2Out $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Flame2 =" @ Flame2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FootDoor =" @ FootDoor $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Ignition =" @ Ignition $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Set =" @ Set $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Shot =" @ Shot $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -50,32 +64,29 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Fire1Out=0;
-    Fire2Out=0;
-    Flame2=0;
-    FootDoor=0;
-    Ignition=0;
-    Set=0;
-    Shot=0;
+        bInit = true;
+        Fire1Out = 0;
+        Fire2Out = 0;
+        Flame2 = 0;
+        FootDoor = 0;
+        Ignition = 0;
+        Set = 0;
+        Shot = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 FlameOn:
     Log("We didn't start this fire.");
-    CheckFlags(Set,FALSE,'Nada');
-    CheckFlags(Ignition,TRUE,'Nada');
-    SetFlags(Ignition,TRUE);
-    SendPatternEvent('Merctech2AI','FireComplete');
-    JumpRandom('SOne', 0.33, 'STwo', 0.67, 'SThree', 1.00, , , ,);
+    CheckVariables(Set, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(Ignition, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(Ignition, 1, PEDVMT_SetTo);
+    SendPatternEvent('Merctech2AI', 'FireComplete');
+    JumpRandom('SOne', 0.33, 'STwo', 0.67, 'SThree', 1.00, , , , );
 SOne:
     Sleep(0.1667);
     Jump('SleepDone');
@@ -85,25 +96,25 @@ STwo:
 SThree:
     Sleep(0.5);
 SleepDone:
-    SendPatternEvent('Fire2AI','FlameOn');
+    SendPatternEvent('Fire2AI', 'FlameOn');
     ShakeCamera(1400, 13000, 3000);
     SendUnrealEvent('Fire1');
 	SoundActors[0].PlaySound(Sound'FireSound.Play_BigFire2', SLOT_SFX);
 	SoundActors[1].PlaySound(Sound'FireSound.Play_BigFire1', SLOT_SFX);
     SendUnrealEvent('FP1');
     SendUnrealEvent('FP2');
-    SendPatternEvent('TopDudes','JerkOff');
-    SendPatternEvent('escort2v2AI','JerkOff');
-    SendPatternEvent('LastHurdleAI','JerkOff');
-    CheckFlags(Shot,TRUE,'PutItOut');
+    SendPatternEvent('TopDudes', 'JerkOff');
+    SendPatternEvent('escort2v2AI', 'JerkOff');
+    SendPatternEvent('LastHurdleAI', 'JerkOff');
+    CheckVariables(Shot, PEDOT_Equal, 1, 'PutItOut');
     End();
 Faucet1:
     Log("Seeing this?");
-    CheckFlags(Shot,TRUE,'Nada');
-    SetFlags(Shot,TRUE);
+    CheckVariables(Shot, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(Shot, 1, PEDVMT_SetTo);
     SendUnrealEvent('SupahSpray');
 	SoundActors[2].PlaySound(Sound'water.Play_waterPump', SLOT_SFX);
-    CheckFlags(Ignition,TRUE,'PutItOut');
+    CheckVariables(Ignition, PEDOT_Equal, 1, 'PutItOut');
     End();
 PutItOut:
     SendUnrealEvent('Smoke1');
@@ -114,14 +125,14 @@ PutItOut:
     End();
 Flame2:
     Log("");
-    CheckFlags(Flame2,TRUE,'Nada');
-    SetFlags(Flame2,TRUE);
+    CheckVariables(Flame2, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(Flame2, 1, PEDVMT_SetTo);
     SendUnrealEvent('Fire3');
-    SetFlags(Set,TRUE);
+    ChangeVariableValue(Set, 1, PEDVMT_SetTo);
     End();
 Faucet3:
     Log("");
-    CheckFlags(Flame2,FALSE,'Nada');
+    CheckVariables(Flame2, PEDOT_Equal, 0, 'Nada');
     SendUnrealEvent('Smoke3');
     Sleep(3.3);
     SendUnrealEvent('Fire3');
@@ -130,21 +141,19 @@ Nada:
     End();
 ActivateFireRoom:
     Log("Um, fire room activated.");
-    SetFlags(Set,TRUE);
+    ChangeVariableValue(Set, 1, PEDVMT_SetTo);
     End();
 OpenSesame:
     Log("Magically opens the door when Sam hits this trigger, provided the chopper has exploded.");
-    CheckFlags(Set,FALSE,'Nada');
-    CheckFlags(FootDoor,TRUE,'Nada');
-    SetFlags(FootDoor,TRUE);
+    CheckVariables(Set, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(FootDoor, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(FootDoor, 1, PEDVMT_SetTo);
     SendUnrealEvent('FP1');
-    SendPatternEvent('Merctech2AI','Tease');
+    SendPatternEvent('Merctech2AI', 'Tease');
     End();
 LeetDoor:
     Log("Door");
-    CheckFlags(Ignition,FALSE,'Nada');
-    SendPatternEvent('Merctech2AI','LeetDoor');
+    CheckVariables(Ignition, PEDOT_Equal, 0, 'Nada');
+    SendPatternEvent('Merctech2AI', 'LeetDoor');
     End();
-
 }
-

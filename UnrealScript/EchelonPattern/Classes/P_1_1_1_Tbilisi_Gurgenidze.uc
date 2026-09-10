@@ -8,7 +8,6 @@ class P_1_1_1_Tbilisi_Gurgenidze extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,43 +44,38 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This is Gurgenidze's conversation pattern.");
     GoalCompleted('CONTACT');
-    SetFlags(V1_1_0Tbilisi(Level.VarObject).GoalContact,TRUE);
-    SetFlags(V1_1_0Tbilisi(Level.VarObject).GurgCanDie,TRUE);
-    Talk(Sound'S1_1_0Voice.Play_11_09_01', 0, , TRUE, 0);
-    Goal_Default(1,GOAL_Wait,1,,'PLAYER',,'ContactEnd','TalkDnAlNt0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S1_1_0Voice.Play_11_09_02', 1, , TRUE, 0);
-    Talk(Sound'S1_1_0Voice.Play_11_09_03', 0, , TRUE, 0);
-    Talk(Sound'S1_1_0Voice.Play_11_09_04', 1, , TRUE, 0);
-    Talk(Sound'S1_1_0Voice.Play_11_09_05', 0, , TRUE, 0);
-    Talk(Sound'S1_1_0Voice.Play_11_09_06', 1, , TRUE, 0);
-    Talk(Sound'S1_1_0Voice.Play_11_09_07', 0, , TRUE, 0);
-    Talk(Sound'S1_1_0Voice.Play_11_09_08', 1, , TRUE, 0);
+    ChangeVariableValue(V1_1_0Tbilisi(Level.VarObject).GoalContact, 1, PEDVMT_SetTo);
+    ChangeVariableValue(V1_1_0Tbilisi(Level.VarObject).GurgCanDie, 1, PEDVMT_SetTo);
+    Talk(Sound'S1_1_0Voice.Play_11_09_01', 0, , true, 0);
+    Goal_Default(1, GOAL_Wait, 1, , 'PLAYER', , 'ContactEnd', 'TalkDnAlNt0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S1_1_0Voice.Play_11_09_02', 1, , true, 0);
+    Talk(Sound'S1_1_0Voice.Play_11_09_03', 0, , true, 0);
+    Talk(Sound'S1_1_0Voice.Play_11_09_04', 1, , true, 0);
+    Talk(Sound'S1_1_0Voice.Play_11_09_05', 0, , true, 0);
+    Talk(Sound'S1_1_0Voice.Play_11_09_06', 1, , true, 0);
+    Talk(Sound'S1_1_0Voice.Play_11_09_07', 0, , true, 0);
+    Talk(Sound'S1_1_0Voice.Play_11_09_08', 1, , true, 0);
     AddGoal('BLACKBOX', "", 7, "", "P_1_1_1_Tbilisi_Gurgenidze", "Goal_0012L", "Localization\\P_1_1_0Tbilisi", "P_1_1_1_Tbilisi_Gurgenidze", "Goal_0013L", "Localization\\P_1_1_0Tbilisi");
     AddNote("", "P_1_1_1_Tbilisi_Gurgenidze", "Note_0009L", "Localization\\P_1_1_0Tbilisi");
-    Talk(Sound'S1_1_0Voice.Play_11_09_09', 0, , TRUE, 0);
-    Talk(Sound'S1_1_0Voice.Play_11_09_10', 1, , TRUE, 0);
-    SetFlags(V1_1_0Tbilisi(Level.VarObject).GurgCanDie,TRUE);
-    KillNPC(1, FALSE, FALSE);
+    Talk(Sound'S1_1_0Voice.Play_11_09_09', 0, , true, 0);
+    Talk(Sound'S1_1_0Voice.Play_11_09_10', 1, , true, 0);
+    ChangeVariableValue(V1_1_0Tbilisi(Level.VarObject).GurgCanDie, 1, PEDVMT_SetTo);
+    KillNPC(1, false, false);
     Close();
     EndConversation();
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

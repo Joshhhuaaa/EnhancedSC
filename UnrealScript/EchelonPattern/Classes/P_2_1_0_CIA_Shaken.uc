@@ -10,7 +10,6 @@ class P_2_1_0_CIA_Shaken extends EPattern;
 var int Alert;
 var int PlayerIn;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -61,6 +60,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Alert =" @ Alert $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PlayerIn =" @ PlayerIn $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -75,77 +84,72 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Alert=0;
-    PlayerIn=0;
+        bInit = true;
+        Alert = 0;
+        PlayerIn = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("Start Crisi_Shaken scripted event");
-    Goal_Set(1,GOAL_Wait,9,,,,,'CellStNmBB0',FALSE,,,,);
-    Goal_Default(1,GOAL_Patrol,1,,,,'PatrDuoTwoA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S2_1_0Voice.Play_21_07_01', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Wait, 9, , , , , 'CellStNmBB0', false, , , , );
+    Goal_Default(1, GOAL_Patrol, 1, , , , 'PatrDuoTwoA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S2_1_0Voice.Play_21_07_01', 1, , true, 0);
     Close();
     Sleep(2);
-    Talk(Sound'S2_1_0Voice.Play_21_07_03', 1, , FALSE, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_07_03', 1, , false, 0);
     Close();
     Sleep(2);
-    Talk(Sound'S2_1_0Voice.Play_21_07_05', 1, , TRUE, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_07_05', 1, , true, 0);
     Close();
     Sleep(3);
-    Goal_Set(1,GOAL_Action,9,,,,,'CellStNmAA0',FALSE,,,,);
-    Talk(Sound'S2_1_0Voice.Play_21_07_07', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'CellStNmAA0', false, , , , );
+    Talk(Sound'S2_1_0Voice.Play_21_07_07', 1, , true, 0);
     Close();
     Sleep(2);
-    Talk(Sound'S2_1_0Voice.Play_21_07_09', 1, , TRUE, 0);
+    Talk(Sound'S2_1_0Voice.Play_21_07_09', 1, , true, 0);
     Close();
     ResetGoals(1);
-    Goal_Set(1,GOAL_InteractWith,9,,,,'EElevatorButton7',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_InteractWith,);
+    Goal_Set(1, GOAL_InteractWith, 9, , , , 'EElevatorButton7', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_InteractWith, );
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode275',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,8,,'EFocusPoint49','EFocusPoint49','PathNode283',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,7,,'EFocusPoint49','EFocusPoint49','PathNode283',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode275', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 8, , 'EFocusPoint49', 'EFocusPoint49', 'PathNode283', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 7, , 'EFocusPoint49', 'EFocusPoint49', 'PathNode283', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(1);
     SendUnrealEvent('EElevatorButton4');
     End();
 TelElevGuy:
     Log("TelElevGuy");
-    CheckFlags(Alert,TRUE,'TestPlayer');
+    CheckVariables(Alert, PEDOT_Equal, 1, 'TestPlayer');
 TelNPC:
     Teleport(1, 'TelHereA');
-    KillNPC(1, TRUE, FALSE);
+    KillNPC(1, true, false);
     End();
 TestPlayer:
     Log("Testing to see if the player is in the elevator...");
-    CheckFlags(PlayerIn,FALSE,'TelNPC');
+    CheckVariables(PlayerIn, PEDOT_Equal, 0, 'TelNPC');
     End();
 Alerted:
     Log("Alerted");
     Close();
-    SetFlags(Alert,TRUE);
-    SetExclusivity(FALSE);
+    ChangeVariableValue(Alert, 1, PEDVMT_SetTo);
+    SetExclusivity(false);
     End();
 End:
     Log("End");
     End();
 PlayerIn:
     Log("Player is in the elevator");
-    SetFlags(PlayerIn,TRUE);
+    ChangeVariableValue(PlayerIn, 1, PEDVMT_SetTo);
     End();
 PlayerOut:
     Log("Player is out of the elevator.");
-    SetFlags(PlayerIn,FALSE);
+    ChangeVariableValue(PlayerIn, 0, PEDVMT_SetTo);
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_3_4_3_Sev_SentinelleC extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -38,40 +45,32 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 xAttackSAMx:
     Log("Attack sam");
     Log("All Labels in this pattern have been bracketted in xs to disable them.");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Attack,8,,'PLAYER','PLAYER','RovingKillHere',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_MoveAndAttack,9,,'PLAYER','PLAYER','RovingKillHere',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'RovingKillHere', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , 'PLAYER', 'PLAYER', 'RovingKillHere', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 xDoorOpenedx:
     Log("Door Opened");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveAndAttack,9,,'PLAYER','PLAYER','CoverASentC',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Set(1,GOAL_Attack,8,,'PLAYER','PLAYER','CoverASentC',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , 'PLAYER', 'PLAYER', 'CoverASentC', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Set(1, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'CoverASentC', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
     End();
 xDeadx:
     Log("Dead");
-    SendPatternEvent('SentinelleA','StartAlarm');
+    SendPatternEvent('SentinelleA', 'StartAlarm');
     End();
-
-}
-
-defaultproperties
-{
 }

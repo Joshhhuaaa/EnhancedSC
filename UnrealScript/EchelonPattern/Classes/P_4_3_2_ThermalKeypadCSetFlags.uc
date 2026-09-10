@@ -6,7 +6,6 @@ class P_4_3_2_ThermalKeypadCSetFlags extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,66 +36,61 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 KeypadCDoorOpen:
     Log("KeypadCDoorOpen");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBDoorClosed,FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBDoorClosed, 0, PEDVMT_SetTo);
     End();
 KeypadCDoorClosed:
     Log("KeypadCDoorClosed");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCDoorClosed,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCDoorClosed, 1, PEDVMT_SetTo);
     End();
 SamTriggerON:
     Log("SamTriggerON");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitchC,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitchC, 1, PEDVMT_SetTo);
     End();
 SamTriggerOFF:
     Log("SamTriggerOFF");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitchC,FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitchC, 0, PEDVMT_SetTo);
     End();
 KeypadCExpiredToggle:
     Log("KeypadCExpiredToggle");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCExpiredToggle,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCExpiredToggle, 1, PEDVMT_SetTo);
     End();
 KeypadCColonelTriggerON:
     Log("KeypadCColonelTriggerON");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCColonelSwitch,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCColonelSwitch, 1, PEDVMT_SetTo);
     End();
 KeypadCColonelTriggerOFF:
     Log("KeypadCColonelTriggerOFF");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCColonelSwitch,FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCColonelSwitch, 0, PEDVMT_SetTo);
     End();
 DisableLoop:
     Log("DisableLoop");
     End();
 SamInElevator:
     Log("SamInElevator");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).SamInElevator,TRUE);
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).NPCwentInElev,FALSE,'JumpEarlyRanPast');
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).SamInElevator, 1, PEDVMT_SetTo);
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).NPCwentInElev, PEDOT_Equal, 0, 'JumpEarlyRanPast');
     End();
 KeypadCLastDoorOK:
     Log("KeypadCLastDoorPassed");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCLastDoorCrossed,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCLastDoorCrossed, 1, PEDVMT_SetTo);
     End();
 KeypadCLastDoorNOTOK:
     Log("KeypadCLastDoorNOTOK");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCLastDoorCrossed,FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCLastDoorCrossed, 0, PEDVMT_SetTo);
     End();
 JumpEarlyRanPast:
     Log("JumpEarlyRanPast");
-    SendPatternEvent('LambertComms','KeypadFailedA');
+    SendPatternEvent('LambertComms', 'KeypadFailedA');
     End();
-
 }
-

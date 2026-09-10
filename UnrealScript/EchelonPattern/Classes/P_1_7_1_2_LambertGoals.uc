@@ -13,7 +13,6 @@ class P_1_7_1_2_LambertGoals extends EPattern;
 var int SubWentDown;
 var int TorpedoDoorOpen;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -28,11 +27,20 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "SubWentDown =" @ SubWentDown $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TorpedoDoorOpen =" @ TorpedoDoorOpen $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
     local Actor A;
-    local ETimer Timer; // Joshua - Adjusting timer for Elite mode
 
     Super.InitPattern();
 
@@ -80,7 +88,6 @@ function InitPattern()
 
 state Pattern
 {
-
 Begin:
 SubEnteredLambertGoals:
     Log("SubEnteredLambertGoals");
@@ -106,19 +113,19 @@ LightsOneLambertGoals:
 HackedLambertGoals:
     Log("HackedLambertGoals");
     Sleep(1);
-    IgnoreAlarmStage(TRUE);
+    IgnoreAlarmStage(true);
     SendUnrealEvent('DisableFirstPart');
     SendUnrealEvent('ServerDoor');
-    SendPatternEvent('FirstPatrol','TelFirstPatrol');
-    SendPatternEvent('GoodDorms','TelGoodDorms');
-    SendPatternEvent('Flashers','TelFlashers');
-    SendPatternEvent('BeforeCargo','TelBeforeCargo');
-    SendPatternEvent('CargoGuys','TelCargoGuys');
-    SendPatternEvent('Kitchen','TelKitchen');
-    SendPatternEvent('DormsTeam','TelDormsTeam');
-    SendPatternEvent('BottomThree','TelBottomThree');
-    SendPatternEvent('PreControl','TelPreControl');
-    SendPatternEvent('BridgeLazies','TelBridgeLazies');
+    SendPatternEvent('FirstPatrol', 'TelFirstPatrol');
+    SendPatternEvent('GoodDorms', 'TelGoodDorms');
+    SendPatternEvent('Flashers', 'TelFlashers');
+    SendPatternEvent('BeforeCargo', 'TelBeforeCargo');
+    SendPatternEvent('CargoGuys', 'TelCargoGuys');
+    SendPatternEvent('Kitchen', 'TelKitchen');
+    SendPatternEvent('DormsTeam', 'TelDormsTeam');
+    SendPatternEvent('BottomThree', 'TelBottomThree');
+    SendPatternEvent('PreControl', 'TelPreControl');
+    SendPatternEvent('BridgeLazies', 'TelBridgeLazies');
     GoalCompleted('TRACE');
     Speech(Localize("P_1_7_1_2_LambertGoals", "Speech_0037L", "Localization\\P_1_7_1_2Vselka"), Sound'S3_1_2Voice.Play_31_35_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_7_1_2_LambertGoals", "Speech_0038L", "Localization\\P_1_7_1_2Vselka"), Sound'S3_1_2Voice.Play_31_35_02', 1, 0, TR_HEADQUARTER, 0, false);
@@ -133,33 +140,33 @@ HackedLambertGoals:
     AddNote("", "P_1_7_1_2_LambertGoals", "Note_0032L", "Localization\\P_1_7_1_2Vselka");
     AddGoal('TORPEDO', "", 1, "", "P_1_7_1_2_LambertGoals", "Goal_0033L", "Localization\\P_1_7_1_2Vselka", "P_1_7_1_2_LambertGoals", "Goal_0034L", "Localization\\P_1_7_1_2Vselka");
     AddGoal('RUN', "", 2, "", "P_1_7_1_2_LambertGoals", "Goal_0035L", "Localization\\P_1_7_1_2Vselka", "P_1_7_1_2_LambertGoals", "Goal_0036L", "Localization\\P_1_7_1_2Vselka");
-    SetFlags(SubWentDown,TRUE);
-    SendPatternEvent('Trapped','MilestoneTrapped');
+    ChangeVariableValue(SubWentDown, 1, PEDVMT_SetTo);
+    SendPatternEvent('Trapped', 'MilestoneTrapped');
     End();
 TorpedoDoorLambertGoals:
     Log("TorpedoDoorLambertGoals");
     Sleep(2.0); // Joshua - Add a delay before the cinematic to let Sam finish typing
-    CheckFlags(SubWentDown,FALSE,'End');
-    CheckFlags(TorpedoDoorOpen,TRUE,'End');
-    CinCamera(0, 'GameOverCSpos', 'GameOverCSfoc',);
+    CheckVariables(SubWentDown, PEDOT_Equal, 0, 'End');
+    CheckVariables(TorpedoDoorOpen, PEDOT_Equal, 1, 'End');
+    CinCamera(0, 'GameOverCSpos', 'GameOverCSfoc', );
     Sleep(1);
 	SoundActors[1].PlaySound(Sound'Door.Play_SubDoorOpen', SLOT_SFX);
     SendUnrealEvent('TorpedoDoor');
     Sleep(4);
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     SendUnrealEvent('TorpedoDoorZX');
     GoalCompleted('TORPEDO');
-    SetFlags(TorpedoDoorOpen,TRUE);
+    ChangeVariableValue(TorpedoDoorOpen, 1, PEDVMT_SetTo);
     SendUnrealEvent('AllLightsOff');
     SendUnrealEvent('AlarmLightsOn');
-    SendPatternEvent('TorpedoDefendA','MilestoneTorpedoDefendA');
-    SendPatternEvent('TorpedoDefendB','MilestoneTorpedoDefendB');
-    SendPatternEvent('TorpedoDefendC','MilestoneTorpedoDefendC');
-    SendPatternEvent('TorpedoGizmo','SpeechTorpedoGizmo');
+    SendPatternEvent('TorpedoDefendA', 'MilestoneTorpedoDefendA');
+    SendPatternEvent('TorpedoDefendB', 'MilestoneTorpedoDefendB');
+    SendPatternEvent('TorpedoDefendC', 'MilestoneTorpedoDefendC');
+    SendPatternEvent('TorpedoGizmo', 'SpeechTorpedoGizmo');
     End();
 ClosingTorpedoLambertGoals:
     Log("ClosingTorpedoLambertGoals");
-    CinCamera(0, 'GameOverCSpos', 'GameOverCSfoc',);
+    CinCamera(0, 'GameOverCSpos', 'GameOverCSfoc', );
     Sleep(1.5);
     SendUnrealEvent('TorpedoCriticalHatch');
 MissedTorpedoLambertGoals:
@@ -173,9 +180,4 @@ CompleteLambertGoals:
     GameOver(true, 0);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

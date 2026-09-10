@@ -6,7 +6,6 @@ class P_3_4_2_Sev_AlekseevichExit extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,22 +42,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("[NEiL] Once again, I have co-opted this pattern for the well being and ultimate cultural supremecy of Mother Russia.  It shall control the light, and the shadow, in which Sam is able to hide. Yeah... hide.");
 HitTheLights:
     Log("Activates or deactivates the elaborate lighting system.");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     JumpRandom('LightCascadeOne', 0.20, 'LightCascadeTwo', 0.40, 'LightCascadeThree', 0.60, 'LightCascadeFour', 0.80, 'LightCascadeFive', 1.00);
 LightCascadeOne:
     Log("First light cascade configuration.");
@@ -114,11 +118,11 @@ LightCascadeFive:
     Jump('CascadeDone');
 CascadeDone:
     Log("Reactivating the switch, the cascade is finished.");
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 HitTheTechLights:
     Log("Activates or deactivates the elaborate lighting system in the Tech room.");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     JumpRandom('TechCascadeOne', 0.20, 'TechCascadeTwo', 0.40, 'TechCascadeThree', 0.60, 'TechCascadeFour', 0.80, 'TechCascadeFive', 1.00);
 TechCascadeOne:
     Log("");
@@ -182,11 +186,11 @@ TechCascadeFive:
     Jump('TechCascadeDone');
 TechCascadeDone:
     Log("Reactivating the switch, the Tech cascade is finished.");
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 HittheTroisLights:
     Log("");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     JumpRandom('TroisCascadeOne', 0.20, 'TroisCascadeTwo', 0.40, 'TroisCascadeThree', 0.60, 'TroisCascadeFour', 0.80, 'TroisCascadeFive', 1.00);
 TroisCascadeOne:
     Log("");
@@ -230,11 +234,6 @@ TroisCascadeFive:
     Jump('TroisCascadeDone');
 TroisCascadeDone:
     Log("");
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
-
-}
-
-defaultproperties
-{
 }

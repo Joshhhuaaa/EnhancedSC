@@ -7,7 +7,6 @@ class P_1_1_1_Tbilisi_MainStreet extends EPattern;
 
 var int PatLoop;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "PatLoop =" @ PatLoop $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -41,20 +49,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    PatLoop=0;
+        bInit = true;
+        PatLoop = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("Delete This Pattern");
-
 }
-

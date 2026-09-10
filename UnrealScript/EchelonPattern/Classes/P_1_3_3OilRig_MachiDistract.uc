@@ -9,7 +9,6 @@ class P_1_3_3OilRig_MachiDistract extends EPattern;
 
 var int InPosition;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -54,6 +53,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "InPosition =" @ InPosition $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -70,48 +78,45 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    InPosition=1;
+        bInit = true;
+        InPosition = 1;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Machi:
     Log("Heeere machi machi!");
-    CheckFlags(InPosition,FALSE,'Skip');
+    CheckVariables(InPosition, PEDOT_Equal, 0, 'Skip');
     ChangeGroupState('s_investigate');
-    SetFlags(InPosition,FALSE);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'Abbott_0',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    WaitForGoal(2,GOAL_MoveTo,);
-    Goal_Default(2,GOAL_Wait,2,,,,,,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Action,8,,'Abbott','Abbott',,'TalkStNmBB0',FALSE,,,,);
-    Goal_Set(1,GOAL_Stop,4,,'Abbott','Abbott',,,FALSE,10,,,);
-    Talk(Sound'S1_3_3Voice.Play_13_29_01', 1, , TRUE, 0);
-    Goal_Set(2,GOAL_Action,9,,'Costello','Costello','Abbott_0','TalkStNmAA0',FALSE,,,,);
-    Goal_Set(2,GOAL_Stop,4,,'Costello','Costello','Abbott_0',,FALSE,7,,,);
-    Talk(Sound'S1_3_3Voice.Play_13_29_02', 2, , TRUE, 0);
-    Goal_Set(1,GOAL_Action,9,,'Abbott','Abbott',,'TalkStNmCC0',FALSE,,,,);
-    Talk(Sound'S1_3_3Voice.Play_13_29_03', 1, , TRUE, 0);
-    Goal_Set(2,GOAL_Action,9,,'Costello','Costello',,'ReacStNmAA0',FALSE,,,,);
-    Talk(Sound'S1_3_3Voice.Play_13_29_04', 2, , TRUE, 0);
+    ChangeVariableValue(InPosition, 0, PEDVMT_SetTo);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'Abbott_0', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    WaitForGoal(2, GOAL_MoveTo, );
+    Goal_Default(2, GOAL_Wait, 2, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Action, 8, , 'Abbott', 'Abbott', , 'TalkStNmBB0', false, , , , );
+    Goal_Set(1, GOAL_Stop, 4, , 'Abbott', 'Abbott', , , false, 10, , , );
+    Talk(Sound'S1_3_3Voice.Play_13_29_01', 1, , true, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'Costello', 'Costello', 'Abbott_0', 'TalkStNmAA0', false, , , , );
+    Goal_Set(2, GOAL_Stop, 4, , 'Costello', 'Costello', 'Abbott_0', , false, 7, , , );
+    Talk(Sound'S1_3_3Voice.Play_13_29_02', 2, , true, 0);
+    Goal_Set(1, GOAL_Action, 9, , 'Abbott', 'Abbott', , 'TalkStNmCC0', false, , , , );
+    Talk(Sound'S1_3_3Voice.Play_13_29_03', 1, , true, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'Costello', 'Costello', , 'ReacStNmAA0', false, , , , );
+    Talk(Sound'S1_3_3Voice.Play_13_29_04', 2, , true, 0);
     Sleep(1);
     Close();
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'wha',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(1,GOAL_Stop,8,,'AnotherFocus','AnotherFocus',,,FALSE,8,,,);
-    Goal_Set(1,GOAL_Stop,7,,'Abbott','Abbott',,,FALSE,2,,,);
-    Goal_Set(2,GOAL_MoveTo,8,,'Costello','Costello','Poopeynode',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    WaitForGoal(2,GOAL_MoveTo,);
-    Goal_Set(2,GOAL_MoveTo,6,,'Costello','Costello','whawhawha',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    WaitForGoal(2,GOAL_MoveTo,);
-    Goal_Set(2,GOAL_Stop,5,,'AnotherFocus','AnotherFocus',,,FALSE,6.9,,,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'wha', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(1, GOAL_Stop, 8, , 'AnotherFocus', 'AnotherFocus', , , false, 8, , , );
+    Goal_Set(1, GOAL_Stop, 7, , 'Abbott', 'Abbott', , , false, 2, , , );
+    Goal_Set(2, GOAL_MoveTo, 8, , 'Costello', 'Costello', 'Poopeynode', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    WaitForGoal(2, GOAL_MoveTo, );
+    Goal_Set(2, GOAL_MoveTo, 6, , 'Costello', 'Costello', 'whawhawha', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    WaitForGoal(2, GOAL_MoveTo, );
+    Goal_Set(2, GOAL_Stop, 5, , 'AnotherFocus', 'AnotherFocus', , , false, 6.9, , , );
     ChangeGroupState('s_default');
     ePawn(Characters[1].Pawn).Bark_Type = BARK_SearchFailedOther;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
@@ -119,8 +124,8 @@ Skip:
     End();
 Character:
     Log("Show some character dammit!");
-    Goal_Set(1,GOAL_Action,9,,,,,'PrsoStNmCC2',FALSE,,,,);
-    Goal_Set(2,GOAL_Action,9,,,,,'PrsoStNmDD2',FALSE,,,,);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PrsoStNmCC2', false, , , , );
+    Goal_Set(2, GOAL_Action, 9, , , , , 'PrsoStNmDD2', false, , , , );
     End();
 MachiAlert:
     Log("Switches MachiDistract guards to alert.");
@@ -132,27 +137,25 @@ MachiDefault:
     End();
 Ditch:
     Log("InPosition has been compromised, ditching the whole pattern.");
-    SendPatternEvent('USCorpse','DistanceCheck');
+    SendPatternEvent('USCorpse', 'DistanceCheck');
     End();
 MojoJojo:
-    SetFlags(InPosition,FALSE);
+    ChangeVariableValue(InPosition, 0, PEDVMT_SetTo);
     Jump('Exclu');
     End();
 TurnItOff:
     Log("Turns the machine off.");
-    Goal_Set(2,GOAL_InteractWith,5,,'MachiSwitch','MachiSwitch','MachiSwitch',,FALSE,,,,);
-    Goal_Default(2,GOAL_Patrol,1,,,,'Abbott_0',,FALSE,,,,);
+    Goal_Set(2, GOAL_InteractWith, 5, , 'MachiSwitch', 'MachiSwitch', 'MachiSwitch', , false, , , , );
+    Goal_Default(2, GOAL_Patrol, 1, , , , 'Abbott_0', , false, , , , );
     End();
 Exclu:
     Log("Abandons exclusivity.");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 Bogus:
     Log("Evil robots from the future have killed you!!");
-    SendPatternEvent('JedediahAI','GameOverMan');
-    SetExclusivity(FALSE);
+    SendPatternEvent('JedediahAI', 'GameOverMan');
+    SetExclusivity(false);
 Null:
     End();
-
 }
-

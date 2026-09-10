@@ -7,7 +7,6 @@ class P_3_3_1_Mine_TechInfoUpdate extends EPattern;
 
 var int MovingAlready;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -31,6 +30,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "MovingAlready =" @ MovingAlready $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -49,18 +57,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    MovingAlready=0;
+        bInit = true;
+        MovingAlready = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneTechInfoUpdate");
@@ -78,22 +83,22 @@ Milestone:
     End();
 TensionMove:
     Log("TensionMove");
-    CheckFlags(MovingAlready,TRUE,'End');
-    SetFlags(MovingAlready,TRUE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'testingcommgeeks',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Default(1,GOAL_Guard,8,,'EFocusPointConvGeeksOne','EFocusPointConvGeeksOne','testingcommgeeks',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    CheckVariables(MovingAlready, PEDOT_Equal, 1, 'End');
+    ChangeVariableValue(MovingAlready, 1, PEDVMT_SetTo);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'testingcommgeeks', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Default(1, GOAL_Guard, 8, , 'EFocusPointConvGeeksOne', 'EFocusPointConvGeeksOne', 'testingcommgeeks', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(2);
     ResetGoals(1);
 talking:
-    Goal_Set(1,GOAL_Action,7,,'EFocusPointConvGeeksOne','EFocusPointConvGeeksOne','testingcommgeeks','TalkStNmCC0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_Action, 7, , 'EFocusPointConvGeeksOne', 'EFocusPointConvGeeksOne', 'testingcommgeeks', 'TalkStNmCC0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_Action, );
     Jump('talking');
     End();
 OneKillDone:
     Log("OneKillDone");
-    CheckFlags(V3_3_1MiningTown(Level.VarObject).OneNoKillDone,TRUE,'TooMuchKillDone');
-    SetFlags(V3_3_1MiningTown(Level.VarObject).OneNoKillDone,TRUE);
+    CheckVariables(V3_3_1MiningTown(Level.VarObject).OneNoKillDone, PEDOT_Equal, 1, 'TooMuchKillDone');
+    ChangeVariableValue(V3_3_1MiningTown(Level.VarObject).OneNoKillDone, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_TechInfoUpdate", "Speech_0015L", "Localization\\P_3_3_1MiningTown"), None, 3, 0, TR_HEADQUARTER, 0, false);
     Sleep(4);
     Close();
@@ -108,11 +113,6 @@ TooMuchKillDone:
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V3_3_1MiningTown(Level.VarObject).InsideHQAlerted,TRUE);
+    ChangeVariableValue(V3_3_1MiningTown(Level.VarObject).InsideHQAlerted, 1, PEDVMT_SetTo);
     End();
-
-}
-
-defaultproperties
-{
 }

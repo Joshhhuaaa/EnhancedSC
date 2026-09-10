@@ -9,7 +9,6 @@ class P_0_0_3_TrainingT3_Camera05 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -25,6 +24,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -48,27 +55,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("Setup - Camera05");
-    CinCamera(0, 'Cam3Cam', 'Cam3Foc',);
+    CinCamera(0, 'Cam3Cam', 'Cam3Foc', );
     Sleep(5);
-    CinCamera(1, , ,);
+    CinCamera(1, , , );
     Sleep(0.05);
     SendUnrealEvent('ThirdCamSafeWall');
-    SendPatternEvent('T3DescGroup','SetSaveTrue');
-    SendPatternEvent('T3DescGroup','Camera05');
+    SendPatternEvent('T3DescGroup', 'SetSaveTrue');
+    SendPatternEvent('T3DescGroup', 'Camera05');
     End();
 CheckIfValid:
     Log("CheckIfValid - Camera05");
@@ -78,7 +82,7 @@ Completed:
     Log("Completed - Camera05");
     PlayerMove(false);
     GoalCompleted('Camera05');
-    SendPatternEvent('T3CommsGroup','HideBody06');
+    SendPatternEvent('T3CommsGroup', 'HideBody06');
     End();
 Failed:
     Log("Failed - Camera05");
@@ -90,8 +94,6 @@ Failed:
     Sleep(2);
 Reset:
     Log("Reset - Camera05");
-    QuickSaveLoad(FALSE, TRUE);
+    QuickSaveLoad(false, true);
     End();
-
 }
-

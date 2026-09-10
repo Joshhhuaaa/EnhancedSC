@@ -9,7 +9,6 @@ class P_2_1_2_CIA_EndingP2 extends EPattern;
 
 var int HearAlerted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "HearAlerted =" @ HearAlerted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -54,182 +62,178 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    HearAlerted=0;
+        bInit = true;
+        HearAlerted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 PlayDum:
     Log("PlayDum");
     ResetGroupGoals();
-    Goal_Default(1,GOAL_Wait,9,,,,,,FALSE,,,,);
-    Goal_Default(2,GOAL_Wait,9,,,,,,FALSE,,,,);
+    Goal_Default(1, GOAL_Wait, 9, , , , , , false, , , , );
+    Goal_Default(2, GOAL_Wait, 9, , , , , , false, , , , );
     End();
 ShootAt:
     Log("ShootAt");
     Close();
-    SendPatternEvent('Comms','FromWilkesAndBaxterKO');
-    SetExclusivity(FALSE);
+    SendPatternEvent('Comms', 'FromWilkesAndBaxterKO');
+    SetExclusivity(false);
     ResetGoals(1);
     ResetGoals(2);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'baxterpanikA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Guard,8,,,,'baxterpanikA',,FALSE,,,,);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'wilkespanikA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,8,,,,'wilkespanikA',,FALSE,,,,);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'baxterpanikA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Guard, 8, , , , 'baxterpanikA', , false, , , , );
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'wilkespanikA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'wilkespanikA', , false, , , , );
     End();
 SamThere:
     Log("SamThere");
-    CheckFlags(V2_1_2CIA(Level.VarObject).CopOut,FALSE,'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).CopOut, PEDOT_Equal, 0, 'JumpFin');
 CopGrabbed:
     Log("CopGrabbed");
-    CheckFlags(V2_1_2CIA(Level.VarObject).WelcomeDone,TRUE,'JumpFin');
-    SetFlags(V2_1_2CIA(Level.VarObject).WelcomeDone,TRUE);
-    CheckFlags(V2_1_2CIA(Level.VarObject).MitchThere,TRUE,'with');
+    CheckVariables(V2_1_2CIA(Level.VarObject).WelcomeDone, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).WelcomeDone, 1, PEDVMT_SetTo);
+    CheckVariables(V2_1_2CIA(Level.VarObject).MitchThere, PEDOT_Equal, 1, 'with');
 without:
     Log("Flag  without Dough");
-    SetFlags(V2_1_2CIA(Level.VarObject).InWelcome,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).InWelcome, 1, PEDVMT_SetTo);
     ResetGoals(1);
-    ChangeState(1,'s_default');
-    Goal_Set(1,GOAL_Action,9,,,,,'OpenStNmUp0',FALSE,,,,);
+    ChangeState(1, 's_default');
+    Goal_Set(1, GOAL_Action, 9, , , , , 'OpenStNmUp0', false, , , , );
     SendUnrealEvent('UPS1');
-    Goal_Set(1,GOAL_MoveTo,8,,,,'PathNode65',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,7,,'PLAYER','PLAYER','PathNode65',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S2_1_2Voice.Play_21_45_20', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_21', 2, , TRUE, 0);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'PathNode65', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 7, , 'PLAYER', 'PLAYER', 'PathNode65', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S2_1_2Voice.Play_21_45_20', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_21', 2, , true, 0);
     ResetGoals(2);
-    ChangeState(2,'s_default');
-    Goal_Set(2,GOAL_MoveTo,9,,'EFocusPoint4',,'PathNode64',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Guard,8,,'PLAYER',,'PathNode64',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S2_1_2Voice.Play_21_45_22', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_23', 0, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_24', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_25', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_26', 0, , TRUE, 0);
+    ChangeState(2, 's_default');
+    Goal_Set(2, GOAL_MoveTo, 9, , 'EFocusPoint4', , 'PathNode64', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Guard, 8, , 'PLAYER', , 'PathNode64', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S2_1_2Voice.Play_21_45_22', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_23', 0, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_24', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_25', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_26', 0, , true, 0);
     Close();
-    Goal_Default(1,GOAL_Wait,5,,,,,,FALSE,,,,);
-    SetFlags(V2_1_2CIA(Level.VarObject).InWelcome,FALSE);
-    CheckFlags(V2_1_2CIA(Level.VarObject).PutINafterWelcome,TRUE,'DropMitch');
+    Goal_Default(1, GOAL_Wait, 5, , , , , , false, , , , );
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).InWelcome, 0, PEDVMT_SetTo);
+    CheckVariables(V2_1_2CIA(Level.VarObject).PutINafterWelcome, PEDOT_Equal, 1, 'DropMitch');
     End();
 with:
     Log("flag with Dough");
-    SetFlags(V2_1_2CIA(Level.VarObject).InWelcome,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).InWelcome, 1, PEDVMT_SetTo);
     ResetGoals(1);
-    ChangeState(1,'s_default');
-    Goal_Set(1,GOAL_Action,9,,,,,'OpenStNmUp0',FALSE,,,,);
+    ChangeState(1, 's_default');
+    Goal_Set(1, GOAL_Action, 9, , , , , 'OpenStNmUp0', false, , , , );
     SendUnrealEvent('UPS1');
-    Goal_Set(1,GOAL_MoveTo,8,,,,'PathNode65',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Guard,7,,'PLAYER','PLAYER','PathNode65',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S2_1_2Voice.Play_21_45_27', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_28', 2, , TRUE, 0);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'PathNode65', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Guard, 7, , 'PLAYER', 'PLAYER', 'PathNode65', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S2_1_2Voice.Play_21_45_27', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_28', 2, , true, 0);
     ResetGoals(2);
-    ChangeState(2,'s_default');
-    Goal_Set(2,GOAL_MoveTo,9,,'EFocusPoint4',,'PathNode64',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Guard,8,,'PLAYER',,'PathNode64',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Talk(Sound'S2_1_2Voice.Play_21_45_29', 1, , TRUE, 0);
+    ChangeState(2, 's_default');
+    Goal_Set(2, GOAL_MoveTo, 9, , 'EFocusPoint4', , 'PathNode64', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Guard, 8, , 'PLAYER', , 'PathNode64', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Talk(Sound'S2_1_2Voice.Play_21_45_29', 1, , true, 0);
     SendUnrealEvent('UPS1');
-    Talk(Sound'S2_1_2Voice.Play_21_45_30', 0, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_31', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_32', 0, , TRUE, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_30', 0, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_31', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_32', 0, , true, 0);
     Close();
-    SetFlags(V2_1_2CIA(Level.VarObject).InWelcome,FALSE);
-    CheckFlags(V2_1_2CIA(Level.VarObject).PutINafterWelcome,TRUE,'DropMitch');
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).InWelcome, 0, PEDVMT_SetTo);
+    CheckVariables(V2_1_2CIA(Level.VarObject).PutINafterWelcome, PEDOT_Equal, 1, 'DropMitch');
     End();
 JumpFin:
     Log("JumpFin");
     End();
 ChatChat:
     Log("ChatChat");
-    CheckFlags(V2_1_2CIA(Level.VarObject).DickIsTeled,FALSE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).DickIsAlert,TRUE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).CopOut,TRUE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).ConversationOver,TRUE,'JumpFin');
-    Talk(Sound'S2_1_2Voice.Play_21_45_01', 1, , TRUE, 0);
+    CheckVariables(V2_1_2CIA(Level.VarObject).DickIsTeled, PEDOT_Equal, 0, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).DickIsAlert, PEDOT_Equal, 1, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).CopOut, PEDOT_Equal, 1, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).ConversationOver, PEDOT_Equal, 1, 'JumpFin');
+    Talk(Sound'S2_1_2Voice.Play_21_45_01', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'TalkStNmCC0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_45_02', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmCC0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_45_02', 1, , true, 0);
     ResetGoals(3);
-    Goal_Set(3,GOAL_Action,9,,,,,'TalkStNmDD0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_45_03', 3, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_04', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_05', 3, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_06', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_07', 1, , TRUE, 0);
+    Goal_Set(3, GOAL_Action, 9, , , , , 'TalkStNmDD0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_45_03', 3, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_04', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_05', 3, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_06', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_07', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'LstnStNmAA0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_45_08', 3, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_09', 2, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_10', 1, , TRUE, 0);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'LstnStNmAA0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_45_08', 3, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_09', 2, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_10', 1, , true, 0);
     ResetGoals(2);
-    Goal_Set(2,GOAL_Action,9,,,,,'TalkStNmBB0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,8,,,,,'TalkStNmCC0',FALSE,,,,);
+    Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmBB0', false, , , , );
+    Goal_Set(1, GOAL_Action, 8, , , , , 'TalkStNmCC0', false, , , , );
     ResetGoals(3);
-    Goal_Default(3,GOAL_Wait,9,,,,,'LstnStNmBB0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_45_11', 2, , TRUE, 0);
+    Goal_Default(3, GOAL_Wait, 9, , , , , 'LstnStNmBB0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_45_11', 2, , true, 0);
     ResetGoals(3);
-    Goal_Set(3,GOAL_Action,9,,,,,'TalkStNmAA0',FALSE,,,,);
-    Talk(Sound'S2_1_2Voice.Play_21_45_12', 3, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_13', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_45_14', 2, , TRUE, 0);
-    SetFlags(V2_1_2CIA(Level.VarObject).ConversationOver,TRUE);
+    Goal_Set(3, GOAL_Action, 9, , , , , 'TalkStNmAA0', false, , , , );
+    Talk(Sound'S2_1_2Voice.Play_21_45_12', 3, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_13', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_45_14', 2, , true, 0);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).ConversationOver, 1, PEDVMT_SetTo);
     Close();
     End();
 CopAlerted:
     Log("CopAlerted");
     Close();
-    SetFlags(V2_1_2CIA(Level.VarObject).ConversationOver,TRUE);
-    CheckFlags(HearAlerted,TRUE,'DoNothing');
-    SetFlags(HearAlerted,TRUE);
-    Talk(Sound'S2_1_2Voice.Play_21_44_01', 3, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_44_02', 1, , TRUE, 0);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).ConversationOver, 1, PEDVMT_SetTo);
+    CheckVariables(HearAlerted, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(HearAlerted, 1, PEDVMT_SetTo);
+    Talk(Sound'S2_1_2Voice.Play_21_44_01', 3, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_44_02', 1, , true, 0);
     Close();
 IfHearBefore:
     Log("IfHearBefore");
-    DisableMessages(FALSE, TRUE);
+    DisableMessages(false, true);
     Close();
-    SendPatternEvent('EGroupAI1','RunToIT');
-    Goal_Set(1,GOAL_Wait,9,,,,,'PrsoCrAlCC0',FALSE,,,,);
-    Goal_Set(2,GOAL_Wait,9,,,,,'PrsoCrAlBB0',FALSE,,,,);
+    SendPatternEvent('EGroupAI1', 'RunToIT');
+    Goal_Set(1, GOAL_Wait, 9, , , , , 'PrsoCrAlCC0', false, , , , );
+    Goal_Set(2, GOAL_Wait, 9, , , , , 'PrsoCrAlBB0', false, , , , );
     Sleep(1);
-    Talk(Sound'S2_1_2Voice.Play_21_44_04', 1, , TRUE, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_44_04', 1, , true, 0);
     Close();
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 DoNothing:
     Log("Do Nothing");
     End();
 FinalFin:
     Log("FinalFin");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
     ResetGoals(1);
-    Goal_Default(1,GOAL_Wait,9,,'PLAYER','PLAYER',,'LstnStNmAA0',FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Talk(Sound'S2_1_2Voice.Play_21_60_01', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_60_02', 0, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_60_03', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_60_04', 0, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_60_05', 1, , TRUE, 0);
-    Talk(Sound'S2_1_2Voice.Play_21_60_06', 0, , TRUE, 0);
+    Goal_Default(1, GOAL_Wait, 9, , 'PLAYER', 'PLAYER', , 'LstnStNmAA0', false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Talk(Sound'S2_1_2Voice.Play_21_60_01', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_60_02', 0, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_60_03', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_60_04', 0, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_60_05', 1, , true, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_60_06', 0, , true, 0);
     Close();
-    CheckIfPlayerDead('JumpFin'); // Joshua - If player dies during this dialogue, fail the mission
     GameOver(true, 0);
     End();
 DropMitch:
     Log("DropMitch");
-    Talk(Sound'S2_1_2Voice.Play_21_46_01', 2, , TRUE, 0);
+    Talk(Sound'S2_1_2Voice.Play_21_46_01', 2, , true, 0);
     Close();
     End();
 StopPatternItsOver:
     Log("StopPatternItsOver");
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     End();
 TelGuys:
     Log("TelGuys");
@@ -237,14 +241,12 @@ TelGuys:
     Teleport(2, 'Baxterway');
     ResetGoals(1);
     ResetGoals(2);
-    Goal_Default(1,GOAL_Wait,9,,,,'CIAdickPos','LeanStNmAA0',FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(2,GOAL_Guard,9,,'CIAdickPos','CIAdickPos','Baxterway',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Wait, 9, , , , 'CIAdickPos', 'LeanStNmAA0', false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(2, GOAL_Guard, 9, , 'CIAdickPos', 'CIAdickPos', 'Baxterway', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
 OnlyGrabbed:
     Log("OnlyGrabbed");
     ePawn(Characters[2].Pawn).Bark_Type = BARK_NormalGreeting;
     Talk(ePawn(Characters[2].Pawn).Sounds_Barks, 2, 0, false);
     End();
-
 }
-

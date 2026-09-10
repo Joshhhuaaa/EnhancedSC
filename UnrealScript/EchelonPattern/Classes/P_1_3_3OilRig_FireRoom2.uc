@@ -7,7 +7,6 @@ class P_1_3_3OilRig_FireRoom2 extends EPattern;
 
 var int Fire2Out;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Fire2Out =" @ Fire2Out $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -30,18 +38,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Fire2Out=0;
+        bInit = true;
+        Fire2Out = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 FlameOn:
     Log("Seriously, we didn't do it.");
@@ -49,8 +54,8 @@ FlameOn:
     End();
 Faucet2:
     Log("");
-    CheckFlags(Fire2Out,TRUE,'Nada');
-    SetFlags(Fire2Out,TRUE);
+    CheckVariables(Fire2Out, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(Fire2Out, 1, PEDVMT_SetTo);
     SendUnrealEvent('Smoke2');
     Sleep(3.3);
     SendUnrealEvent('Fire2');
@@ -69,6 +74,4 @@ OilCircTwoFire:
     End();
 Nada:
     End();
-
 }
-

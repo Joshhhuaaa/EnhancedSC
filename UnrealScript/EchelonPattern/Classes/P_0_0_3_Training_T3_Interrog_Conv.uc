@@ -11,7 +11,6 @@ class P_0_0_3_Training_T3_Interrog_Conv extends EPattern;
 var int bFirstTimeConv;
 var int bInterrogate;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -32,6 +31,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "bFirstTimeConv =" @ bFirstTimeConv $ "LINE_BREAK" ;
+    strOutput = strOutput @ "bInterrogate =" @ bInterrogate $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -49,43 +58,40 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    bFirstTimeConv=1;
-    bInterrogate=0;
+        bInit = true;
+        bFirstTimeConv = 1;
+        bInterrogate = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 BeginConversation:
     Log("BeginConversation");
-    CheckFlags(bInterrogate,TRUE,'AfterInterrogateConv');
-    CheckIfGrabbed(1,'GrabbedConv');
+    CheckVariables(bInterrogate, PEDOT_Equal, 1, 'AfterInterrogateConv');
+    CheckIfGrabbed(1, 'GrabbedConv');
     End();
 GrabbedConv:
     Log("GrabbedConv");
-    Talk(Sound'S0_0_Voice.Play_00_25_01', 0, , TRUE, 0);
-    Talk(Sound'S0_0_3Voice.Play_00_25_02', 1, , TRUE, 0);
-    Talk(Sound'S0_0_3Voice.Play_00_25_03', 0, , TRUE, 0);
-    Talk(Sound'S0_0_3Voice.Play_00_25_04', 1, , TRUE, 0);
-    Talk(Sound'S0_0_3Voice.Play_00_25_05', 0, , TRUE, 0);
-    Talk(Sound'S0_0_3Voice.Play_00_25_06', 1, , TRUE, 0);
-    SendPatternEvent('GroupKeypad03','GotCode');
+    Talk(Sound'S0_0_Voice.Play_00_25_01', 0, , true, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_02', 1, , true, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_03', 0, , true, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_04', 1, , true, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_05', 0, , true, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_06', 1, , true, 0);
+    SendPatternEvent('GroupKeypad03', 'GotCode');
     AddNote("", "P_0_0_3_Training_T3_Interrog_Conv", "Note_0017L", "Localization\\P_0_0_3_Training");
-    SetFlags(bInterrogate,TRUE);
-    Talk(Sound'S0_0_3Voice.Play_00_25_07', 0, , TRUE, 0);
-    Talk(Sound'S0_0_3Voice.Play_00_25_08', 1, , TRUE, 0);
+    ChangeVariableValue(bInterrogate, 1, PEDVMT_SetTo);
+    Talk(Sound'S0_0_3Voice.Play_00_25_07', 0, , true, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_08', 1, , true, 0);
     Close();
     End();
 AfterInterrogateConv:
     Log("AfterInterrogateConv");
-    Talk(Sound'S0_0_3Voice.Play_00_25_06', 1, , TRUE, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_06', 1, , true, 0);
     Close();
     End();
 BreakConv:
@@ -94,13 +100,11 @@ BreakConv:
     End();
 ManDown:
     Log("Sam killed the NPC. Telling Lambert.");
-    CheckIfIsDead(1,'Murder');
+    CheckIfIsDead(1, 'Murder');
     End();
 Murder:
-    SendPatternEvent('T3CommsGroup','BloodyMurder');
+    SendPatternEvent('T3CommsGroup', 'BloodyMurder');
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

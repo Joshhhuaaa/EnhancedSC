@@ -10,7 +10,6 @@ class P_1_3_2OilRig_BridgeDudes extends EPattern;
 
 var int bMoveDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -46,6 +45,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "bMoveDone =" @ bMoveDone $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -65,29 +73,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    bMoveDone=0;
+        bInit = true;
+        bMoveDone = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 C4Plant:
     Log("Pattern for Georgians under bridge planting explosives.");
-    CheckFlags(bMoveDone,TRUE,'Nothing');
-    SetFlags(bMoveDone,TRUE);
-    ChangeState(1,'s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'BridgeGoal1',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_Stop,9,,,,,'KbrdCrNmNt0',TRUE,10.5,,,);
-    Goal_Default(2,GOAL_MoveTo,7,,,,'BridgeGoal0',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,7,,,,'BridgeGoal1',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Guard,6,,,,'BridgeGoal0',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    CheckVariables(bMoveDone, PEDOT_Equal, 1, 'Nothing');
+    ChangeVariableValue(bMoveDone, 1, PEDVMT_SetTo);
+    ChangeState(1, 's_alert');
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'BridgeGoal1', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_Stop, 9, , , , , 'KbrdCrNmNt0', true, 10.5, , , );
+    Goal_Default(2, GOAL_MoveTo, 7, , , , 'BridgeGoal0', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 7, , , , 'BridgeGoal1', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Guard, 6, , , , 'BridgeGoal0', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Speech(Localize("P_1_3_2OilRig_BridgeDudes", "Speech_0005L", "Localization\\P_1_3_2CaspianOilRefinery"), Sound'S1_3_2Voice.Play_13_11_01', 1, 0, TR_NPCS, 0, false);
     Close();
 Nothing:
@@ -103,6 +108,4 @@ Poop:
     Speech(Localize("P_1_3_2OilRig_BridgeDudes", "Speech_0003L", "Localization\\P_1_3_2CaspianOilRefinery"), Sound'S1_3_3Voice.Play_13_21_01', 1, 0, TR_NPCS, 0, false);
     Close();
     End();
-
 }
-

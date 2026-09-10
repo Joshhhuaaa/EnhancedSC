@@ -6,7 +6,6 @@ class P_2_1_1_CIA_PowerTechBackup extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -38,25 +45,20 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
-    DisableMessages(TRUE, FALSE);
+    DisableMessages(true, false);
     Teleport(1, 'PathNode189');
     ePawn(Characters[1].Pawn).Bark_Type = BARK_LookingForYou;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
     End();
-
 }
-

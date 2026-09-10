@@ -6,7 +6,6 @@ class P_3_2_1_NPP_PistonHostiles extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -40,31 +47,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Activate:
     Log("The Piston alarm has been triggered, activating the 2 catwalk guards.");
-    IgnoreAlarmStage(TRUE);
-    StartAlarm('HallAlarm',1);
-    IgnoreAlarmStage(FALSE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'JCDenton_0',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Patrol,8,,,,'JCDenton_0',,FALSE,,,,);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'JRDenton_0',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Patrol,8,,,,'JRDenton_0',,FALSE,,,,);
+    IgnoreAlarmStage(true);
+    StartAlarm('HallAlarm', 1);
+    IgnoreAlarmStage(false);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'JCDenton_0', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'JCDenton_0', , false, , , , );
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'JRDenton_0', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Patrol, 8, , , , 'JRDenton_0', , false, , , , );
     End();
-
-}
-
-defaultproperties
-{
 }

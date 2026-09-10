@@ -9,7 +9,6 @@ class P_1_2_1DefMin_CookFirst extends EPattern;
 
 var int Smoking;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -57,6 +56,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Smoking =" @ Smoking $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -73,31 +81,28 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Smoking=0;
+        bInit = true;
+        Smoking = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneCookFirst");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).CookTwoDead,TRUE,'BothDead');
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).CookOneDead,TRUE);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).CookTwoDead, PEDOT_Equal, 1, 'BothDead');
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).CookOneDead, 1, PEDVMT_SetTo);
     Speech(Localize("P_1_2_1DefMin_CookFirst", "Speech_0001L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_1_Voice.Play_11_90_01', 2, 0, TR_HEADQUARTER, 0, false);
     Close();
     End();
 BothDead:
     Log("BothDeadCookFirst");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
     Speech(Localize("P_1_2_1DefMin_CookFirst", "Speech_0002L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_1_Voice.Play_11_90_02', 2, 0, TR_HEADQUARTER, 0, true);
     Close();
@@ -105,39 +110,37 @@ BothDead:
     End();
 WindowPuffing:
     Log("WindowPuffing");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).InterroDone,FALSE,'End');
-    DisableMessages(FALSE, TRUE);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).InterroDone, PEDOT_Equal, 0, 'End');
+    DisableMessages(false, true);
     SendUnrealEvent('WindowVolumePreventsBug');
     SendUnrealEvent('KitchenAeration');
-    Goal_Default(1,GOAL_Wait,1,,'EFocusPointForFirstCook','EFocusPointForFirstCook','CookInitialPositionA','1220cook2',FALSE,,,,);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'SniperOptMovesHereA',,TRUE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    CinCamera(0, 'WindowShortCS', 'WindowShortCSFok',);
-    Goal_Set(1,GOAL_Guard,8,,'CigaretteFocus','CigaretteFocus','SniperOptMovesHereA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Wait, 1, , 'EFocusPointForFirstCook', 'EFocusPointForFirstCook', 'CookInitialPositionA', '1220cook2', false, , , , );
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'SniperOptMovesHereA', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    CinCamera(0, 'WindowShortCS', 'WindowShortCSFok', );
+    Goal_Set(1, GOAL_Guard, 8, , 'CigaretteFocus', 'CigaretteFocus', 'SniperOptMovesHereA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(2);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,9,,'CigaretteFocus','CigaretteFocus',,'CiggStNmBg0',FALSE,,,,);
-    Goal_Set(1,GOAL_Action,8,,'CigaretteFocus','CigaretteFocus',,'CiggStNmPf0',FALSE,,,,);
+    Goal_Set(1, GOAL_Action, 9, , 'CigaretteFocus', 'CigaretteFocus', , 'CiggStNmBg0', false, , , , );
+    Goal_Set(1, GOAL_Action, 8, , 'CigaretteFocus', 'CigaretteFocus', , 'CiggStNmPf0', false, , , , );
     Sleep(3);
-    CinCamera(1, , ,);
-    SetExclusivity(FALSE);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,7,,'CigaretteFocus','CigaretteFocus',,'CiggStNmEd0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    CinCamera(1, , , );
+    SetExclusivity(false);
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 7, , 'CigaretteFocus', 'CigaretteFocus', , 'CiggStNmEd0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'CookInitialPositionA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Guard,8,,'EFocusPointForFirstCook','EFocusPointForFirstCook','CookInitialPositionA',,FALSE,,,,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'CookInitialPositionA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Guard, 8, , 'EFocusPointForFirstCook', 'EFocusPointForFirstCook', 'CookInitialPositionA', , false, , , , );
     Sleep(1);
     ResetGoals(1);
-    Goal_Default(1,GOAL_Wait,9,,'EFocusPointForFirstCook','EFocusPointForFirstCook',,'CookStNmAA0',FALSE,,,,);
-    SetExclusivity(FALSE);
+    Goal_Default(1, GOAL_Wait, 9, , 'EFocusPointForFirstCook', 'EFocusPointForFirstCook', , 'CookStNmAA0', false, , , , );
+    SetExclusivity(false);
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted,TRUE);
-    SetExclusivity(FALSE);
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted, 1, PEDVMT_SetTo);
+    SetExclusivity(false);
 End:
     End();
-
 }
-

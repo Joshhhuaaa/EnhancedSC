@@ -9,7 +9,6 @@ class P_3_4_1_Sev_LambertOrders extends EPattern;
 
 var int UPSPlanPlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "UPSPlanPlayed =" @ UPSPlanPlayed $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -40,18 +48,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    UPSPlanPlayed=0;
+        bInit = true;
+        UPSPlanPlayed = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This pattern controls all of Sam's orders for the level.");
 TempWilkes:
@@ -67,7 +72,7 @@ TempWilkes:
     End();
 InitGoals:
     Log("These are Sam's intital goals");
-    SendPatternEvent('SatelliteTech','StartState');
+    SendPatternEvent('SatelliteTech', 'StartState');
     AddGoal('INTTECH', "", 7, "", "P_3_4_1_Sev_LambertOrders", "Goal_0037L", "Localization\\P_3_4_1Severonickel", "P_3_4_1_Sev_LambertOrders", "Goal_0049L", "Localization\\P_3_4_1Severonickel");
     AddGoal('ALARM', "", 1, "", "P_3_4_1_Sev_LambertOrders", "Goal_0033L", "Localization\\P_3_4_1Severonickel", "P_3_4_1_Sev_LambertOrders", "Goal_0050L", "Localization\\P_3_4_1Severonickel");
     AddGoal('MASSE', "", 2, "", "P_3_4_1_Sev_LambertOrders", "Goal_0034L", "Localization\\P_3_4_1Severonickel", "P_3_4_1_Sev_LambertOrders", "Goal_0051L", "Localization\\P_3_4_1Severonickel");
@@ -78,8 +83,8 @@ InitGoals:
     End();
 SatelliteMethod:
     Log("");
-    CheckFlags(UPSPlanPlayed,TRUE,'DoNothing');
-    SetFlags(UPSPlanPlayed,TRUE);
+    CheckVariables(UPSPlanPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(UPSPlanPlayed, 1, PEDVMT_SetTo);
     AddGoal('UPS', "", 8, "", "P_3_4_1_Sev_LambertOrders", "Goal_0035L", "Localization\\P_3_4_1Severonickel", "P_3_4_1_Sev_LambertOrders", "Goal_0052L", "Localization\\P_3_4_1Severonickel");
     AddGoal('GENNY', "", 9, "", "P_3_4_1_Sev_LambertOrders", "Goal_0036L", "Localization\\P_3_4_1Severonickel", "P_3_4_1_Sev_LambertOrders", "Goal_0053L", "Localization\\P_3_4_1Severonickel");
     Speech(Localize("P_3_4_1_Sev_LambertOrders", "Speech_0026L", "Localization\\P_3_4_1Severonickel"), Sound'S3_4_2Voice.Play_34_18_01', 1, 0, TR_HEADQUARTER, 0, false);
@@ -116,7 +121,7 @@ JointChiefsA:
     Speech(Localize("P_3_4_1_Sev_LambertOrders", "Speech_0060L", "Localization\\P_3_4_1Severonickel"), Sound'S3_4_2Voice.Play_34_09_05', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_3_4_1_Sev_LambertOrders", "Speech_0061L", "Localization\\P_3_4_1Severonickel"), Sound'S3_4_2Voice.Play_34_09_06', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    SendPatternEvent('MercLife','MercLifeStart');
+    SendPatternEvent('MercLife', 'MercLifeStart');
     End();
 AlexDeathFail:
     Log("Sam killed Alekseevich, this is a Game Over Condition");
@@ -130,17 +135,12 @@ MasseDeathFail:
     End();
 LevelEnd:
     Log("Checking if its okay to go to 343");
-    CheckFlags(V3_4_1Severonickel(Level.VarObject).DishDone,FALSE,'DoNothing');
+    CheckVariables(V3_4_1Severonickel(Level.VarObject).DishDone, PEDOT_Equal, 0, 'DoNothing');
     Speech(Localize("P_3_4_1_Sev_LambertOrders", "Speech_0069L", "Localization\\P_3_4_1Severonickel"), Sound'S3_4_2Voice.Play_34_42_01', 1, 0, TR_NPCS, 0, false);
     Close();
-    LevelChange("3_4_3Severonickel.unr");
+    LevelChange("3_4_3Severonickel");
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
-}
-
-defaultproperties
-{
 }

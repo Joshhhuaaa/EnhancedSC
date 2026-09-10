@@ -6,7 +6,6 @@ class P_3_3_1_Mine_BackUpsTalk extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,39 +44,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneBackUpsTalk");
-    CheckFlags(V3_3_1MiningTown(Level.VarObject).InterroAlerted,TRUE,'StartPatrol');
+    CheckVariables(V3_3_1MiningTown(Level.VarObject).InterroAlerted, PEDOT_Equal, 1, 'StartPatrol');
     Sleep(1);
 addconversationsound:
-    Talk(None, 1, , TRUE, 0);
-    Talk(None, 2, , TRUE, 0);
-    Talk(None, 1, , TRUE, 0);
+    Talk(None, 1, , true, 0);
+    Talk(None, 2, , true, 0);
+    Talk(None, 1, , true, 0);
     Sleep(1);
     Close();
     End();
 StartPatrol:
     Log("StartPatrol");
-    Goal_Set(2,GOAL_MoveTo,9,,,,'SleepHideB',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Guard,8,,'PostCaveGuA','PostCaveGuA','SleepHideB',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PostCaveGuA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Patrol,8,,,,'PostCaveGuA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'SleepHideB', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Guard, 8, , 'PostCaveGuA', 'PostCaveGuA', 'SleepHideB', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PostCaveGuA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'PostCaveGuA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
-
-}
-
-defaultproperties
-{
 }

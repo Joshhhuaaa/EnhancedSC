@@ -7,7 +7,6 @@ class P_4_3_1_EntraceFight extends EPattern;
 
 var int AlreadyTriggered;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "AlreadyTriggered =" @ AlreadyTriggered $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -41,33 +49,28 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    AlreadyTriggered=0;
+        bInit = true;
+        AlreadyTriggered = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 EntraceFight:
     Log("EntraceFight");
-    CheckFlags(AlreadyTriggered,TRUE,'NoTrigger');
-    SetFlags(AlreadyTriggered,TRUE);
+    CheckVariables(AlreadyTriggered, PEDOT_Equal, 1, 'NoTrigger');
+    ChangeVariableValue(AlreadyTriggered, 1, PEDVMT_SetTo);
     Teleport(1, 'EntraceSoldiersBackupASpawnA');
     Teleport(2, 'EntraceSoldiersBackupASpawnB');
     ResetGroupGoals();
-    Goal_Default(1,GOAL_Guard,9,,'EntraceFightPostAttackFocus',,'EntraceSquadPostAttackA',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(2,GOAL_Guard,9,,'EntraceFightPostAttackFocus',,'EntraceSquadPostAttackB',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'EntraceSquadPostAttackA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'EntraceSquadPostAttackB',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    SetExclusivity(FALSE);
+    Goal_Default(1, GOAL_Guard, 9, , 'EntraceFightPostAttackFocus', , 'EntraceSquadPostAttackA', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(2, GOAL_Guard, 9, , 'EntraceFightPostAttackFocus', , 'EntraceSquadPostAttackB', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'EntraceSquadPostAttackA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'EntraceSquadPostAttackB', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    SetExclusivity(false);
 NoTrigger:
     End();
-
 }
-

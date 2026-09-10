@@ -6,7 +6,6 @@ class P_4_2_1_Abt_Lvl1Room1b extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -47,44 +54,39 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
-    SetFlags(V4_2_1_Abattoir(Level.VarObject).Room1Pass1,TRUE);
+    ChangeVariableValue(V4_2_1_Abattoir(Level.VarObject).Room1Pass1, 1, PEDVMT_SetTo);
     Teleport(1, 'PathNode471');
     ResetGroupGoals();
-    Goal_Set(1,GOAL_MoveAndAttack,9,,,,'PathNode101',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Attack,8,,'PathNode99','PathNode99','PathNode101',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , , , 'PathNode101', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Attack, 8, , 'PathNode99', 'PathNode99', 'PathNode101', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 GoOut:
     Log("");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 patrol:
     Log("");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     Sleep(5);
-    SetFlags(V4_2_1_Abattoir(Level.VarObject).Room1Pass1,TRUE);
+    ChangeVariableValue(V4_2_1_Abattoir(Level.VarObject).Room1Pass1, 1, PEDVMT_SetTo);
     Teleport(1, 'PathNode471');
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode93',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Wait,8,,,,'EGameplayObject',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode93', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Wait, 8, , , , 'EGameplayObject', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
     Sleep(4);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'PathNode471',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,6,,'EFocusPoint14',,'PathNode471',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'PathNode471', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 6, , 'EFocusPoint14', , 'PathNode471', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
-
 }
-

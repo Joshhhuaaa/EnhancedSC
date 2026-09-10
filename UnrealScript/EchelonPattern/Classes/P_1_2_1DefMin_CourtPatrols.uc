@@ -6,7 +6,6 @@ class P_1_2_1DefMin_CourtPatrols extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,34 +46,29 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneCourtPatrols:
     Log("MilestoneCourtPatrols");
-    DisableMessages(TRUE, FALSE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'CenterCourtyard_300',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Patrol,8,,,,'CenterCourtyard_300',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'NECourtyard_300',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Patrol,8,,,,'NECourtyard_300',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(3,GOAL_InteractWith,9,,,,'ELightSwitchCourtyardLights',,FALSE,,,,);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'CourPatOne_500',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(3,GOAL_Patrol,7,,,,'CourPatOne_500',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    SetExclusivity(FALSE);
+    DisableMessages(true, false);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'CenterCourtyard_300', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'CenterCourtyard_300', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'NECourtyard_300', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Patrol, 8, , , , 'NECourtyard_300', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(3, GOAL_InteractWith, 9, , , , 'ELightSwitchCourtyardLights', , false, , , , );
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'CourPatOne_500', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(3, GOAL_Patrol, 7, , , , 'CourPatOne_500', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    SetExclusivity(false);
     End();
 BustsIn:
     Log("BustsIn");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
 }
-

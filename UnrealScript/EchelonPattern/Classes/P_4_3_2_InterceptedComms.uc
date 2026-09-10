@@ -9,7 +9,6 @@ class P_4_3_2_InterceptedComms extends EPattern;
 
 var int DocFireSpoken;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "DocFireSpoken =" @ DocFireSpoken $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,18 +46,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    DocFireSpoken=0;
+        bInit = true;
+        DocFireSpoken = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 AlarmTrucks:
     Log("Intercepted Enemy Communication 43_34 'Alarm Trucks'");
@@ -66,14 +71,12 @@ TruckRollout:
     End();
 DocumentFire:
     Log("");
-    CheckFlags(DocFireSpoken,TRUE,'DoNothing');
-    SetFlags(DocFireSpoken,TRUE);
+    CheckVariables(DocFireSpoken, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(DocFireSpoken, 1, PEDVMT_SetTo);
     Speech(Localize("P_4_3_2_InterceptedComms", "Speech_0004L", "Localization\\P_4_3_2ChineseEmbassy"), Sound'S4_3_2Voice.Play_43_42_01', 1, 0, TR_NPCS, 0, false);
     Close();
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

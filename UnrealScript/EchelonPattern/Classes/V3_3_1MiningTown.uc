@@ -15,6 +15,24 @@ var int OutsideHQAlerted;
 var int PowerHouseAlerted;
 var int SecondPlazaAlerted;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "BridgeAlerted =" @ BridgeAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DormitoryAlerted =" @ DormitoryAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstHousesAlerted =" @ FirstHousesAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GhettoAlerted =" @ GhettoAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "InsideHQAlerted =" @ InsideHQAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "InterroAlerted =" @ InterroAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LeadTechDone =" @ LeadTechDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OneNoKillDone =" @ OneNoKillDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OutsideHQAlerted =" @ OutsideHQAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PowerHouseAlerted =" @ PowerHouseAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SecondPlazaAlerted =" @ SecondPlazaAlerted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -29,8 +47,4 @@ function PostBeginPlay()
     OutsideHQAlerted = 0;
     PowerHouseAlerted = 0;
     SecondPlazaAlerted = 0;
-}
-
-defaultproperties
-{
 }

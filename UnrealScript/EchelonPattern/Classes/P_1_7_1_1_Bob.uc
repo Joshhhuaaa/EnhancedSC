@@ -8,7 +8,6 @@ class P_1_7_1_1_Bob extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -49,21 +56,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 KOorKillBob:
     Log("KOorKillBob");
-    CheckFlags(V1_7_1_1VselkaInfiltration(Level.VarObject).BobDone,TRUE,'End');
+    CheckVariables(V1_7_1_1VselkaInfiltration(Level.VarObject).BobDone, PEDOT_Equal, 1, 'End');
 LambertCallsItOffBob:
     Log("LambertCallsItOffBob");
     SetProfileDeletion();
@@ -73,9 +77,4 @@ LambertCallsItOffBob:
     GameOver(false, 0);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

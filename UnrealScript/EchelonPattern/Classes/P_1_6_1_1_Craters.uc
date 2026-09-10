@@ -6,7 +6,6 @@ class P_1_6_1_1_Craters extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,33 +44,25 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TelOut:
     Log("TelOut");
-    CheckIfIsUnconscious(1,'TelOutB');
+    CheckIfIsUnconscious(1, 'TelOutB');
     Teleport(1, 'LockOutB');
-    KillNPC(1, FALSE, TRUE);
+    KillNPC(1, false, true);
 TelOutB:
     Log("TelOutB");
-    CheckIfIsUnconscious(2,'End');
+    CheckIfIsUnconscious(2, 'End');
     Teleport(2, 'LockOutA');
-    KillNPC(2, FALSE, TRUE);
+    KillNPC(2, false, true);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

@@ -18,7 +18,6 @@ var int SplitJumpPlayed;
 var int WallJumpPlayed;
 var int ZipLinePlayed;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,74 +32,92 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "BackToWallPlayed =" @ BackToWallPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CrouchPlayed =" @ CrouchPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FenceClimbingPlayed =" @ FenceClimbingPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "JumpAndLedgePlayed =" @ JumpAndLedgePlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LadderPlayed =" @ LadderPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PipeHangCrouchPlayed =" @ PipeHangCrouchPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PipeHangPlayed =" @ PipeHangPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PipePlayed =" @ PipePlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "speedplayed =" @ speedplayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SplitJumpPlayed =" @ SplitJumpPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WallJumpPlayed =" @ WallJumpPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ZipLinePlayed =" @ ZipLinePlayed $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
 
     Super.InitPattern();
 
+    SetPatternAlwaysTick();
+
     if (!bInit)
     {
-    bInit=TRUE;
-    BackToWallPlayed=0;
-    CrouchPlayed=0;
-    FenceClimbingPlayed=0;
-    JumpAndLedgePlayed=0;
-    LadderPlayed=0;
-    PipeHangCrouchPlayed=0;
-    PipeHangPlayed=0;
-    PipePlayed=0;
-    speedplayed=0;
-    SplitJumpPlayed=0;
-    WallJumpPlayed=0;
-    ZipLinePlayed=0;
+        bInit = true;
+        BackToWallPlayed = 0;
+        CrouchPlayed = 0;
+        FenceClimbingPlayed = 0;
+        JumpAndLedgePlayed = 0;
+        LadderPlayed = 0;
+        PipeHangCrouchPlayed = 0;
+        PipeHangPlayed = 0;
+        PipePlayed = 0;
+        speedplayed = 0;
+        SplitJumpPlayed = 0;
+        WallJumpPlayed = 0;
+        ZipLinePlayed = 0;
     }
-
-    SetPatternAlwaysTick();
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 PlayerLook:
     Log("");
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0033L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_LOOK_UP_MASK | KEY_LOOK_DOWN_MASK | KEY_LOOK_LEFT_MASK | KEY_LOOK_RIGHT_MASK, FALSE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0035L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_RESETCAMERA_MASK, FALSE);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0033L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_LOOK_UP_MASK | KEY_LOOK_DOWN_MASK | KEY_LOOK_LEFT_MASK | KEY_LOOK_RIGHT_MASK, false);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0035L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_RESETCAMERA_MASK, false);
     End();
 PlayerMove:
     Log("");
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0036L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, FALSE);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0036L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, false);
     End();
 JumpAndLedge:
     Log("");
-    CheckFlags(JumpAndLedgePlayed,TRUE,'DoNothing');
-    SetFlags(JumpAndLedgePlayed,FALSE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0001L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK | KEY_JUMP_MASK, FALSE);
+    CheckVariables(JumpAndLedgePlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(JumpAndLedgePlayed, 0, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0001L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK | KEY_JUMP_MASK, false);
     End();
 speed:
     // Joshua - Unused tip for keyboard variable speeds
     Log("");
-    CheckFlags(speedplayed,TRUE,'DoNothing');
-    SetFlags(speedplayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0041L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+    CheckVariables(speedplayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(speedplayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0041L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     End();
 Ladder:
     Log("");
-    CheckFlags(LadderPlayed,TRUE,'DoNothing');
-    SetFlags(LadderPlayed,TRUE);
+    CheckVariables(LadderPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(LadderPlayed, 1, PEDVMT_SetTo);
     if (EPlayerController(Characters[0]).bCrouchDrop)
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0005L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0005L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     else
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0006L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0006L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     End();
 ZipLine:
     Log("");
-    CheckFlags(ZipLinePlayed,TRUE,'DoNothing');
-    SetFlags(ZipLinePlayed,TRUE);
+    CheckVariables(ZipLinePlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(ZipLinePlayed, 1, PEDVMT_SetTo);
     if (EPlayerController(Characters[0]).bCrouchDrop)
     {
         AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0009L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, FALSE);
@@ -114,147 +131,145 @@ ZipLine:
     End();
 Pipe:
     Log("");
-    CheckFlags(PipePlayed,TRUE,'DoNothing');
-    SetFlags(PipePlayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0012L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+    CheckVariables(PipePlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(PipePlayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0012L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     End();
 SplitJump:
     Log("");
-    CheckFlags(SplitJumpPlayed,TRUE,'DoNothing');
-    SetFlags(SplitJumpPlayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0039L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0040L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+    CheckVariables(SplitJumpPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(SplitJumpPlayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0039L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0040L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     End();
 PipeHang:
     Log("");
-    CheckFlags(PipeHangPlayed,TRUE,'DoNothing');
-    SetFlags(PipeHangPlayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0014L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, FALSE);
+    CheckVariables(PipeHangPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(PipeHangPlayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0014L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, false);
     End();
 Crouch:
     Log("");
-    CheckFlags(CrouchPlayed,TRUE,'DoNothing');
-    SetFlags(CrouchPlayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0025L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_DUCK_MASK, FALSE);
+    CheckVariables(CrouchPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(CrouchPlayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0025L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_DUCK_MASK, false);
     End();
 PipeHangCrouch:
     Log("");
-    CheckFlags(PipeHangCrouchPlayed,TRUE,'DoNothing');
-    SetFlags(PipeHangCrouchPlayed,TRUE);
+    CheckVariables(PipeHangCrouchPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(PipeHangCrouchPlayed, 1, PEDVMT_SetTo);
     if (EPlayerController(Characters[0]).bCrouchDrop)
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0017L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_DUCK_MASK, FALSE);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0017L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_DUCK_MASK, false);
     else
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0018L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_DUCK_MASK, FALSE);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0018L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_DUCK_MASK, false);
     End();
 BackToWall:
     Log("");
-    CheckFlags(BackToWallPlayed,TRUE,'DoNothing');
-    SetFlags(BackToWallPlayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0032L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+    CheckVariables(BackToWallPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(BackToWallPlayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0032L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     End();
 WallJump:
     Log("");
-    CheckFlags(WallJumpPlayed,TRUE,'DoNothing');
-    SetFlags(WallJumpPlayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0023L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0024L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, FALSE);
+    CheckVariables(WallJumpPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(WallJumpPlayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0023L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0024L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, false);
     End();
 FenceClimbing:
     Log("");
-    CheckFlags(FenceClimbingPlayed,TRUE,'DoNothing');
-    SetFlags(FenceClimbingPlayed,TRUE);
-    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0028L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+    CheckVariables(FenceClimbingPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(FenceClimbingPlayed, 1, PEDVMT_SetTo);
+    AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0028L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     End();
 SwitchJumpAndLedge:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoJumpAndLedge');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoJumpAndLedge');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoJumpAndLedge:
-    SetFlags(JumpAndLedgePlayed,FALSE);
+    ChangeVariableValue(JumpAndLedgePlayed, 0, PEDVMT_SetTo);
     Jump('JumpAndLedge');
     End();
 SwitchLadder:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoLadder');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoLadder');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoLadder:
-    SetFlags(LadderPlayed,FALSE);
+    ChangeVariableValue(LadderPlayed, 0, PEDVMT_SetTo);
     Jump('Ladder');
     End();
 SwitchZipLine:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoZipLine');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoZipLine');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoZipLine:
-    SetFlags(ZipLinePlayed,FALSE);
+    ChangeVariableValue(ZipLinePlayed, 0, PEDVMT_SetTo);
     Jump('ZipLine');
     End();
 SwitchPipe:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoPipe');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoPipe');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoPipe:
-    SetFlags(PipePlayed,FALSE);
+    ChangeVariableValue(PipePlayed, 0, PEDVMT_SetTo);
     Jump('Pipe');
     End();
 SwitchSplitJump:
     Log("testing split jump trigger.");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoSplitJump');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoSplitJump');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoSplitJump:
-    SetFlags(SplitJumpPlayed,FALSE);
+    ChangeVariableValue(SplitJumpPlayed, 0, PEDVMT_SetTo);
     Jump('SplitJump');
     End();
 SwitchPipeHang:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoPipeHang');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoPipeHang');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoPipeHang:
-    SetFlags(PipeHangPlayed,FALSE);
+    ChangeVariableValue(PipeHangPlayed, 0, PEDVMT_SetTo);
     Jump('PipeHang');
     End();
 SwitchCrouch:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoCrouch');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoCrouch');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoCrouch:
-    SetFlags(CrouchPlayed,FALSE);
+    ChangeVariableValue(CrouchPlayed, 0, PEDVMT_SetTo);
     Jump('Crouch');
     End();
 SwitchPipeHangCrouch:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoPipeHangCrouch');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoPipeHangCrouch');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoPipeHangCrouch:
-    SetFlags(PipeHangCrouchPlayed,FALSE);
+    ChangeVariableValue(PipeHangCrouchPlayed, 0, PEDVMT_SetTo);
     Jump('PipeHangCrouch');
     End();
 SwitchBackToWall:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoBackToWall');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoBackToWall');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoBackToWall:
-    SetFlags(BackToWallPlayed,FALSE);
+    ChangeVariableValue(BackToWallPlayed, 0, PEDVMT_SetTo);
     Jump('BackToWall');
     End();
 SwitchWallJump:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoWallJump');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoWallJump');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoWallJump:
-    SetFlags(WallJumpPlayed,FALSE);
+    ChangeVariableValue(WallJumpPlayed, 0, PEDVMT_SetTo);
     Jump('WallJump');
     End();
 SwitchFenceClimbing:
     Log("");
-    CheckFlags(V0_0_2_Training(Level.VarObject).BoxTipPlayed,TRUE,'GoFenceClimbing');
-    SendPatternEvent('DescLatent','LatentDesc');
+    CheckVariables(V0_0_2_Training(Level.VarObject).BoxTipPlayed, PEDOT_Equal, 1, 'GoFenceClimbing');
+    SendPatternEvent('DescLatent', 'LatentDesc');
 GoFenceClimbing:
-    SetFlags(FenceClimbingPlayed,FALSE);
+    ChangeVariableValue(FenceClimbingPlayed, 0, PEDVMT_SetTo);
     Jump('FenceClimbing');
     End();
 DoNothing:
     End();
-
 }
-

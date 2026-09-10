@@ -10,7 +10,6 @@ class P_4_2_1_Abt_RoofNoise extends EPattern;
 var int OkayToTelep;
 var int Pass2;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -29,6 +28,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "OkayToTelep =" @ OkayToTelep $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Pass2 =" @ Pass2 $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -56,78 +65,75 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    OkayToTelep=1;
-    Pass2=0;
+        bInit = true;
+        OkayToTelep = 1;
+        Pass2 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 RoofNoise:
     Log("noise of Sam when walking on the roof");
-    CheckFlags(Pass2,TRUE,'TimeAfter');
+    CheckVariables(Pass2, PEDOT_Equal, 1, 'TimeAfter');
 FirstTime:
     Log("First time that Sam walk on the roof");
-    SetFlags(Pass2,TRUE);
+    ChangeVariableValue(Pass2, 1, PEDVMT_SetTo);
 	SoundActors[0].PlaySound(Sound'S4_2_1Voice.Stop_42_35_01', SLOT_Barks);
-    Talk(Sound'S4_2_1Voice.Play_42_07_01', 3, , TRUE, 0);
-    Talk(Sound'S4_2_1Voice.Play_42_07_02', 3, , FALSE, 0);
-    SendPatternEvent('EGroupAI18','ResetPass1');
+    Talk(Sound'S4_2_1Voice.Play_42_07_01', 3, , true, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_07_02', 3, , false, 0);
+    SendPatternEvent('EGroupAI18', 'ResetPass1');
     End();
 AlarmINstudio:
     Log("");
-    DisableMessages(FALSE, TRUE);
-    SetExclusivity(TRUE);
+    DisableMessages(false, true);
+    SetExclusivity(true);
     Jump('jumpA');
 TimeAfter:
     Log("when Sam make too mucch noise on the roof.");
-    DisableMessages(FALSE, TRUE);
+    DisableMessages(false, true);
 	SoundActors[0].PlaySound(Sound'S4_2_1Voice.Stop_42_35_01', SLOT_Barks);
 	SoundActors[0].PlaySound(Sound'S4_2_1Voice.Stop_42_07_02', SLOT_Barks);
-    Talk(Sound'S4_2_1Voice.Play_42_08_01', 3, , FALSE, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_08_01', 3, , false, 0);
 jumpA:
     Log("The two guards are being sent to investigate the antenna, so they will not be teleported later.");
-    SetFlags(OkayToTelep,FALSE);
-    DisableMessages(FALSE, TRUE);
-    SetExclusivity(TRUE);
-    SetFlags(V4_2_1_Abattoir(Level.VarObject).RoofLightPass,TRUE);
-    SendPatternEvent('AntennaSwitch','DISABLEswitch');
+    ChangeVariableValue(OkayToTelep, 0, PEDVMT_SetTo);
+    DisableMessages(false, true);
+    SetExclusivity(true);
+    ChangeVariableValue(V4_2_1_Abattoir(Level.VarObject).RoofLightPass, 1, PEDVMT_SetTo);
+    SendPatternEvent('AntennaSwitch', 'DISABLEswitch');
     ResetGoals(1);
     ResetGoals(2);
-    ChangeState(1,'s_alert');
-    ChangeState(2,'s_alert');
-    Goal_Default(1,GOAL_Guard,0,,'EFocusPoint30',,'PathNode228',,FALSE,,MOVE_JogAlert,,MOVE_CrouchJog);
-    Goal_Set(2,GOAL_MoveTo,9,,'PLAYER','PLAYER','PathNode41',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Guard,0,,'EFocusPoint20',,'PathNode308',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    SetExclusivity(FALSE);
+    ChangeState(1, 's_alert');
+    ChangeState(2, 's_alert');
+    Goal_Default(1, GOAL_Guard, 0, , 'EFocusPoint30', , 'PathNode228', , false, , MOVE_JogAlert, , MOVE_CrouchJog);
+    Goal_Set(2, GOAL_MoveTo, 9, , 'PLAYER', 'PLAYER', 'PathNode41', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Guard, 0, , 'EFocusPoint20', , 'PathNode308', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    SetExclusivity(false);
     End();
 JumpFin:
     Log("");
     End();
 AntennaSAFEflag:
     Log("checking if its safe to reenable antenna switch");
-    CheckIfIsDead(1,'IsDeadBoth');
-    CheckIfIsUnconscious(1,'IsDeadBoth');
+    CheckIfIsDead(1, 'IsDeadBoth');
+    CheckIfIsUnconscious(1, 'IsDeadBoth');
     End();
 IsDeadBoth:
     Log("");
-    CheckIfIsDead(2,'FlagAntennaSAFE');
-    CheckIfIsUnconscious(2,'FlagAntennaSAFE');
+    CheckIfIsDead(2, 'FlagAntennaSAFE');
+    CheckIfIsUnconscious(2, 'FlagAntennaSAFE');
     End();
 FlagAntennaSAFE:
     Log("it is safe to reenable antenna switch");
-    SendPatternEvent('AntennaSwitch','ENABLEswitch');
+    SendPatternEvent('AntennaSwitch', 'ENABLEswitch');
     End();
 GrinkoTalk:
     Log("GrinkoTalk");
-    Talk(Sound'S4_2_1Voice.Play_42_35_01', 3, , TRUE, 0);
+    Talk(Sound'S4_2_1Voice.Play_42_35_01', 3, , true, 0);
     End();
 StopTalk:
     Log("");
@@ -136,19 +142,17 @@ StopTalk:
     End();
 TeleportSafe:
     Log("The antenna has been switched without Sam being detected first, teleporting out the 2 guards.");
-    DisableMessages(TRUE, TRUE);
-    SetExclusivity(TRUE);
-    CheckFlags(OkayToTelep,FALSE,'DoNothing');
+    DisableMessages(true, true);
+    SetExclusivity(true);
+    CheckVariables(OkayToTelep, PEDOT_Equal, 0, 'DoNothing');
     Teleport(1, 'SoundSafeOutOne');
     Teleport(2, 'SoundSafeOutTwo');
-    KillNPC(1, FALSE, TRUE);
-    KillNPC(2, FALSE, TRUE);
-    DisableMessages(FALSE, FALSE);
-    SetExclusivity(FALSE);
+    KillNPC(1, false, true);
+    KillNPC(2, false, true);
+    DisableMessages(false, false);
+    SetExclusivity(false);
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

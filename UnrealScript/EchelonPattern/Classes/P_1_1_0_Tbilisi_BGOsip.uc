@@ -6,7 +6,6 @@ class P_1_1_0_Tbilisi_BGOsip extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -38,17 +45,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This is the pattern for Background NPC Osip.");
     Log("FIRST AREA.");
@@ -58,22 +62,20 @@ AOsip:
     ChangeGroupState('s_default');
     Teleport(1, 'Osip20FakePatrol');
 OALoop:
-    Goal_Default(1,GOAL_Guard,9,,'OFocB',,'Osip10FakePatrol',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 9, , 'OFocB', , 'Osip10FakePatrol', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(35);
-    Goal_Default(1,GOAL_Guard,9,,'OFocA',,'Osip20FakePatrol',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 9, , 'OFocA', , 'Osip20FakePatrol', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(12);
     Jump('OALoop');
     End();
 ManDown:
     Log("Checking if Osip is dead");
-    CheckIfIsDead(1,'DeadOsip');
+    CheckIfIsDead(1, 'DeadOsip');
     End();
 DeadOsip:
-    SendPatternEvent('LambertAI','BloodyMurder');
+    SendPatternEvent('LambertAI', 'BloodyMurder');
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

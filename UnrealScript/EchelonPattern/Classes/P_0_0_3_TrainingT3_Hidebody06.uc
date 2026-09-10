@@ -11,7 +11,6 @@ var int CongratsPlayed;
 var int PatrolStarted;
 var int ReachedMidPoint;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -79,30 +78,28 @@ function InitPattern()
 
 }
 
-
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("Startup - Hidebody06");
-    ResetNPC(1,FALSE);
-    ResetNPC(2,FALSE);
-    DisableMessages(FALSE, FALSE);
+    ResetNPC(1, false);
+    ResetNPC(2, false);
+    DisableMessages(false, false);
     End();
 CheckIfValid:
     Log("CheckIfValid - HideBody06");
-    CheckIfIsUnconscious(1,'OffDamage');
+    CheckIfIsUnconscious(1, 'OffDamage');
     End();
 Completed:
     Log("Completed - HideBody06");
     GoalCompleted('Hide06B');
     SendUnrealEvent('HideBodyRoomLights');
-    DisableMessages(TRUE, FALSE);
+    DisableMessages(true, false);
     ResetGoals(1);
-    Goal_Default(1,GOAL_Guard,1,,'LookyEnd','LookyEnd','StartNPCHideBody06',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 1, , 'LookyEnd', 'LookyEnd', 'StartNPCHideBody06', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     PlayerMove(false);
     Speech(Localize("P_0_0_3_TrainingT3_Hidebody06", "Speech_0009L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_99_23', 3, 0, TR_HEADQUARTER, 0, false);
     Close();
@@ -110,34 +107,34 @@ Completed:
     End();
 OffHeard:
     Log("OffHeard - Hidebody06");
-    DisableMessages(TRUE, TRUE);
-    Talk(Sound'S0_0_3Voice.Play_00_25_11', 1, , TRUE, 0);
+    DisableMessages(true, true);
+    Talk(Sound'S0_0_3Voice.Play_00_25_11', 1, , true, 0);
     Jump('Failed');
 OffSaw:
     Log("OffSaw - Hidebody06");
-    DisableMessages(TRUE, TRUE);
-    Talk(Sound'S0_0_3Voice.Play_00_25_12', 1, , TRUE, 0);
+    DisableMessages(true, true);
+    Talk(Sound'S0_0_3Voice.Play_00_25_12', 1, , true, 0);
     Jump('Failed');
 OffSawBody:
     Log("");
-    DisableMessages(TRUE, TRUE);
-    Talk(Sound'S0_0_3Voice.Play_00_25_13', 1, , TRUE, 0);
+    DisableMessages(true, true);
+    Talk(Sound'S0_0_3Voice.Play_00_25_13', 1, , true, 0);
     Jump('Failed');
 OffDamage:
     Log("OffDamage - Hidebody06");
-    CheckIfIsUnconscious(1,'OffDamage2');
+    CheckIfIsUnconscious(1, 'OffDamage2');
     End();
 OffDamage2:
     Log("OffDamage2");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_0_0_3_TrainingT3_Hidebody06", "Speech_0006L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_99_14', 3, 0, TR_HEADQUARTER, 0, false);
     Jump('Failed');
-OffGrabbed: // Joshua - Fail for grabbing the CIA security
+OffGrabbed:
     Log("OffGrabbed");
     // Joshua - Do not fail if you grab the opponent
     if (EchelonGameInfo(Level.Game).pPlayer.m_AttackTarget == Characters[2].Pawn)
         Jump('End');
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(1);
     Speech(Localize("P_0_0_3_TrainingT3_Hidebody06", "Speech_0006L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_99_14', 3, 0, TR_HEADQUARTER, 0, false);
     Jump('Failed');
@@ -146,18 +143,18 @@ Failed:
     Close();
 Reset:
     Log("Reset - HideBody06");
-    QuickSaveLoad(FALSE, TRUE);
+    QuickSaveLoad(false, true);
     End();
 StartPatrol:
     Log("StartPatrol - HideBody06");
-    CheckFlags(PatrolStarted,TRUE,'DoNothing');
-    CheckIfIsUnconscious(2,'StartPatrol2');
-    CheckIfGrabbed(2,'HoldEmTicker');
+    CheckVariables(PatrolStarted, PEDOT_Equal, 1, 'DoNothing');
+    CheckIfIsUnconscious(2, 'StartPatrol2');
+    CheckIfGrabbed(2, 'HoldEmTicker');
     End();
 HoldEmTicker:
     Log("Ticking every two seconds to see if the guard has been knocked out after being taken conscious into the nook.");
-    DisableMessages(TRUE, TRUE);
-    CheckIfIsUnconscious(2,'StartPatrol2');
+    DisableMessages(true, true);
+    CheckIfIsUnconscious(2, 'StartPatrol2');
     Sleep(2);
     Jump('HoldEmTicker');
     End();
@@ -165,23 +162,23 @@ StartPatrol2:
     Log("StartPatrol2");
     GoalCompleted('HideBody06');
     AddGoal('Hide06B', "", 4, "", "P_0_0_3_TrainingT3_Hidebody06", "Goal_0010L", "Localization\\P_0_0_3_Training", "P_0_0_3_TrainingT3_Hidebody06", "Goal_0011L", "Localization\\P_0_0_3_Training");
-    CheckFlags(PatrolStarted,TRUE,'End');
-    DisableMessages(FALSE, TRUE);
-    SetFlags(PatrolStarted,TRUE);
+    CheckVariables(PatrolStarted, PEDOT_Equal, 1, 'End');
+    DisableMessages(false, true);
+    ChangeVariableValue(PatrolStarted, 1, PEDVMT_SetTo);
     Speech(Localize("P_0_0_3_TrainingT3_Hidebody06", "Speech_0007L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_99_15', 3, 0, TR_HEADQUARTER, 0, false);
     Close();
-    Goal_Default(1,GOAL_Patrol,0,,,,'BodySeeker_50',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    DisableMessages(FALSE, FALSE);
+    Goal_Default(1, GOAL_Patrol, 0, , , , 'BodySeeker_50', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    DisableMessages(false, false);
     End();
 ReachedMidPoint:
     Log("ReachedMidPoint - HideBody06");
-    CheckFlags(PatrolStarted,FALSE,'End');
-    SetFlags(ReachedMidPoint,TRUE);
+    CheckVariables(PatrolStarted, PEDOT_Equal, 0, 'End');
+    ChangeVariableValue(ReachedMidPoint, 1, PEDVMT_SetTo);
     SendUnrealEvent('HideBodyDoor');
     End();
 ReachedEndPoint:
     Log("ReachedEndPoint - HideBody06");
-    CheckFlags(ReachedMidPoint,TRUE,'Completed');
+    CheckVariables(ReachedMidPoint, PEDOT_Equal, 1, 'Completed');
     End();
 WentPastDoor:
     Log("WentPastDoor - HideBody06");
@@ -190,70 +187,68 @@ End:
 Cleanup:
     Log("Cleanup - HideBody06");
     Teleport(1, 'NPCTeleport07');
-    ResetNPC(1,FALSE);
-    Goal_Default(1,GOAL_Guard,9,,,,'NPCTeleport07',,FALSE,,,,);
+    ResetNPC(1, false);
+    Goal_Default(1, GOAL_Guard, 9, , , , 'NPCTeleport07', , false, , , , );
     Teleport(2, 'NPC2Teleport07');
-    ResetNPC(2,FALSE);
-    Goal_Default(1,GOAL_Guard,9,,,,'NPC2Teleport07',,FALSE,,,,);
+    ResetNPC(2, false);
+    Goal_Default(1, GOAL_Guard, 9, , , , 'NPC2Teleport07', , false, , , , );
     Teleport(3, 'Lambert07');
-    ResetNPC(3,FALSE);
-    Goal_Default(3,GOAL_Guard,9,,'PLAYER','PLAYER','Lambert07',,FALSE,,,,);
+    ResetNPC(3, false);
+    Goal_Default(3, GOAL_Guard, 9, , 'PLAYER', 'PLAYER', 'Lambert07', , false, , , , );
     End();
 Disable:
     Log("Disable - HideBody06");
-    DisableMessages(TRUE, FALSE);
+    DisableMessages(true, false);
     End();
 FinaleTeleport:
     Log("Sending Security Guard to finale position");
     Teleport(1, 'SecurityInTeleport');
     ResetGoals(1);
-    ChangeState(1,'s_default');
-    JumpRandom('ASpot', 0.33, 'BSpot', 0.66, 'CSpot', 1.00, , , ,);
+    ChangeState(1, 's_default');
+    JumpRandom('ASpot', 0.33, 'BSpot', 0.66, 'CSpot', 1.00, , , , );
     End();
 ASpot:
     Log("Security guard A Spot behaviour");
     ResetGoals(1);
-    Goal_Default(1,GOAL_Guard,0,,'ClipboardFocus',,'BodySeekAFinal',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,'ClipboardFocus',,'BodySeekAFinal',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Action,8,,'ClipboardFocus',,'ClipboardFocus','PrsoStNmDD0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_Action,);
-    JumpRandom('BSpot', 0.50, 'CSpot', 1.00, , , , , ,);
+    Goal_Default(1, GOAL_Guard, 0, , 'ClipboardFocus', , 'BodySeekAFinal', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'ClipboardFocus', , 'BodySeekAFinal', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Action, 8, , 'ClipboardFocus', , 'ClipboardFocus', 'PrsoStNmDD0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_Action, );
+    JumpRandom('BSpot', 0.50, 'CSpot', 1.00, , , , , , );
     End();
 BSpot:
     Log("Security guard B Spot behaviour");
     ResetGoals(1);
-    Goal_Default(1,GOAL_Guard,0,,'CompFocus',,'BodySeekBFinal',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,'CompFocus',,'BodySeekBFinal',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Action,8,,'RackFocus','RackFocus','RackFocus','MineStNmBg0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Wait,7,,'RackFocus','RackFocus','RackFocus','MineStNmNt0',FALSE,8,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Action,6,,'RackFocus','RackFocus','RackFocus','MineStNmEd0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_Action,);
-    JumpRandom('ASpot', 0.50, 'CSpot', 1.00, , , , , ,);
+    Goal_Default(1, GOAL_Guard, 0, , 'CompFocus', , 'BodySeekBFinal', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'CompFocus', , 'BodySeekBFinal', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Action, 8, , 'RackFocus', 'RackFocus', 'RackFocus', 'MineStNmBg0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Wait, 7, , 'RackFocus', 'RackFocus', 'RackFocus', 'MineStNmNt0', false, 8, MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Action, 6, , 'RackFocus', 'RackFocus', 'RackFocus', 'MineStNmEd0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_Action, );
+    JumpRandom('ASpot', 0.50, 'CSpot', 1.00, , , , , , );
     End();
 CSpot:
     Log("Security guard C Spot behaviour");
     ResetGoals(1);
-    Goal_Default(1,GOAL_Guard,0,,'CompFocus',,'BodySeekCFinal',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,'CompFocus',,'BodySeekCFinal',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Action,8,,'CompFocus','CompFocus','CompFocus','KbrdStNmBg0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Wait,7,,'CompFocus','CompFocus','CompFocus','KbrdStNmNt0',FALSE,6,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_Action,6,,'CompFocus','CompFocus','CompFocus','KbrdStNmBg0',FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    WaitForGoal(1,GOAL_Action,);
-    JumpRandom('ASpot', 0.50, 'BSpot', 1.00, , , , , ,);
+    Goal_Default(1, GOAL_Guard, 0, , 'CompFocus', , 'BodySeekCFinal', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'CompFocus', , 'BodySeekCFinal', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Action, 8, , 'CompFocus', 'CompFocus', 'CompFocus', 'KbrdStNmBg0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Wait, 7, , 'CompFocus', 'CompFocus', 'CompFocus', 'KbrdStNmNt0', false, 6, MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Action, 6, , 'CompFocus', 'CompFocus', 'CompFocus', 'KbrdStNmBg0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    WaitForGoal(1, GOAL_Action, );
+    JumpRandom('ASpot', 0.50, 'BSpot', 1.00, , , , , , );
     End();
 ManDown:
     Log("");
-    CheckIfIsDead(1,'Murder');
-    CheckIfIsDead(2,'Murder');
+    CheckIfIsDead(1, 'Murder');
+    CheckIfIsDead(2, 'Murder');
     End();
 Murder:
-    SendPatternEvent('T3CommsGroup','BloodyMurder');
+    SendPatternEvent('T3CommsGroup', 'BloodyMurder');
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

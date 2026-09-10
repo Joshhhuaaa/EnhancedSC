@@ -6,7 +6,6 @@ class P_4_1_2_CEmb_LimoSetFlags extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,26 +36,21 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GuardInBoothON:
     Log("GuardInBoothON");
-    SetFlags(V4_1_2ChineseEmbassy(Level.VarObject).GateGuardInPosition,TRUE);
+    ChangeVariableValue(V4_1_2ChineseEmbassy(Level.VarObject).GateGuardInPosition, 1, PEDVMT_SetTo);
     End();
 GuardInBoothOFF:
     Log("GuardInBoothOFF");
-    SetFlags(V4_1_2ChineseEmbassy(Level.VarObject).GateGuardInPosition,FALSE);
+    ChangeVariableValue(V4_1_2ChineseEmbassy(Level.VarObject).GateGuardInPosition, 0, PEDVMT_SetTo);
     End();
-
 }
-

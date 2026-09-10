@@ -6,7 +6,6 @@ class P_2_1_0_CIA_BasementTech extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,22 +42,17 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 StartBasementTech:
     Log("Tech goes to check panel in corridor");
-    Goal_Set(1,GOAL_Patrol,9,,,,'Rammy_100',,FALSE,,,,);
+    Goal_Set(1, GOAL_Patrol, 9, , , , 'Rammy_100', , false, , , , );
     End();
-
 }
-

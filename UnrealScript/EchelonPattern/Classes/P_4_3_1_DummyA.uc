@@ -6,7 +6,6 @@ class P_4_3_1_DummyA extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,26 +36,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 DestroyFeirongComputer:
-    SetFlags(V4_3_1ChineseEmbassy(Level.VarObject).DestroyFeirongComputer,TRUE);
+    ChangeVariableValue(V4_3_1ChineseEmbassy(Level.VarObject).DestroyFeirongComputer, 1, PEDVMT_SetTo);
     End();
 CheckTriggers:
     Log("CheckTriggers");
-    CheckFlags(V4_3_1ChineseEmbassy(Level.VarObject).RetinalSoldierSwitch,FALSE,'JumpBack');
-    CheckFlags(V4_3_1ChineseEmbassy(Level.VarObject).RetinalColonelSwitch,FALSE,'JumpBack');
-    SendPatternEvent('HallRetinalScanner','TriggerRetinalScanner');
+    CheckVariables(V4_3_1ChineseEmbassy(Level.VarObject).RetinalSoldierSwitch, PEDOT_Equal, 0, 'JumpBack');
+    CheckVariables(V4_3_1ChineseEmbassy(Level.VarObject).RetinalColonelSwitch, PEDOT_Equal, 0, 'JumpBack');
+    SendPatternEvent('HallRetinalScanner', 'TriggerRetinalScanner');
     Jump('JumpBackB');
     End();
 JumpBack:
@@ -61,6 +65,4 @@ JumpBackB:
     Sleep(2);
     Jump('JumpBack');
     End();
-
 }
-

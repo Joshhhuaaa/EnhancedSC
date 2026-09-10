@@ -9,7 +9,6 @@ var int MitchThere;
 var int Pass1;
 var int RunningToIt;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -51,6 +50,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "MitchThere =" @ MitchThere $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Pass1 =" @ Pass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "RunningToIt =" @ RunningToIt $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -73,107 +83,102 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    MitchThere=0;
-    Pass1=0;
-    RunningToIt=0;
+        bInit = true;
+        MitchThere = 0;
+        Pass1 = 0;
+        RunningToIt = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Grabbed:
     Log("Grabbed");
-    CheckFlags(V2_1_2CIA(Level.VarObject).SamThere,FALSE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).InWelcome,TRUE,'JumpFin');
-    SendPatternEvent('Van_conversation','CopGrabbed');
+    CheckVariables(V2_1_2CIA(Level.VarObject).SamThere, PEDOT_Equal, 0, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).InWelcome, PEDOT_Equal, 1, 'JumpFin');
+    SendPatternEvent('Van_conversation', 'CopGrabbed');
     End();
 CopDown:
     Log("CopDown");
     GoalCompleted('GoalCop');
-    SetFlags(V2_1_2CIA(Level.VarObject).CopOut,TRUE);
-    CheckFlags(V2_1_2CIA(Level.VarObject).SamThere,FALSE,'StopConv');
-    CheckFlags(V2_1_2CIA(Level.VarObject).InWelcome,TRUE,'StopConv');
-    SendPatternEvent('Van_conversation','CopGrabbed');
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).CopOut, 1, PEDVMT_SetTo);
+    CheckVariables(V2_1_2CIA(Level.VarObject).SamThere, PEDOT_Equal, 0, 'StopConv');
+    CheckVariables(V2_1_2CIA(Level.VarObject).InWelcome, PEDOT_Equal, 1, 'StopConv');
+    SendPatternEvent('Van_conversation', 'CopGrabbed');
     End();
 StopConv:
     Log("Be sure to stop the conversation with the COP.");
-    SendPatternEvent('Van_Conversation','JumpFin');
+    SendPatternEvent('Van_Conversation', 'JumpFin');
     Jump('JumpFin');
     End();
 Alerted:
     Log("Alerted");
-    CheckFlags(RunningToIt,TRUE,'JumpFin');
-    SetFlags(V2_1_2CIA(Level.VarObject).DickIsAlert,TRUE);
-    SetExclusivity(TRUE);
-    SendPatternEvent('Van_conversation','IfHearBefore');
+    CheckVariables(RunningToIt, PEDOT_Equal, 1, 'JumpFin');
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).DickIsAlert, 1, PEDVMT_SetTo);
+    SetExclusivity(true);
+    SendPatternEvent('Van_conversation', 'IfHearBefore');
 RunToIT:
     Log("RunToIT");
-    SetFlags(RunningToIt,TRUE);
+    ChangeVariableValue(RunningToIt, 1, PEDVMT_SetTo);
     ResetGoals(1);
-    ChangeState(1,'s_alert');
-    Goal_Set(1,GOAL_MoveAndAttack,9,,,,'PathNode67',,TRUE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(1,GOAL_InteractWith,8,,,,'EAlarmPanel2',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Attack,7,,'targetfordick','PLAYER',,,FALSE,,,,);
+    ChangeState(1, 's_alert');
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , , , 'PathNode67', , true, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(1, GOAL_InteractWith, 8, , , , 'EAlarmPanel2', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Attack, 7, , 'targetfordick', 'PLAYER', , , false, , , , );
     End();
 StopConveration:
     Log("StopConveration");
-    CheckFlags(RunningToIt,TRUE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).CopOut,TRUE,'JumpFin');
-    SendPatternEvent('Van_conversation','CopAlerted');
+    CheckVariables(RunningToIt, PEDOT_Equal, 1, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).CopOut, PEDOT_Equal, 1, 'JumpFin');
+    SendPatternEvent('Van_conversation', 'CopAlerted');
     End();
 SamNotThere:
     Log("SamNotThere");
-    SetFlags(V2_1_2CIA(Level.VarObject).SamThere,FALSE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).SamThere, 0, PEDVMT_SetTo);
     End();
 SamBehind:
     Log("SamBehind");
-    SetFlags(V2_1_2CIA(Level.VarObject).SamThere,TRUE);
-    CheckFlags(V2_1_2CIA(Level.VarObject).WelcomeDone,TRUE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).InWelcome,TRUE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).CopOut,TRUE,'with');
-    CheckFlags(V2_1_2CIA(Level.VarObject).ConversationOver,FALSE,'JumpFin');
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).SamThere, 1, PEDVMT_SetTo);
+    CheckVariables(V2_1_2CIA(Level.VarObject).WelcomeDone, PEDOT_Equal, 1, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).InWelcome, PEDOT_Equal, 1, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).CopOut, PEDOT_Equal, 1, 'with');
+    CheckVariables(V2_1_2CIA(Level.VarObject).ConversationOver, PEDOT_Equal, 0, 'JumpFin');
 with:
     Log("with");
-    SendPatternEvent('Van_conversation','SamThere');
+    SendPatternEvent('Van_conversation', 'SamThere');
     End();
 JumpFin:
     Log("JumpFin");
     End();
 MitchThere:
     Log("MitchThere");
-    SetFlags(V2_1_2CIA(Level.VarObject).MitchThere,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).MitchThere, 1, PEDVMT_SetTo);
     End();
 MitchIN:
     Log("MitchIN");
-    CheckFlags(V2_1_2CIA(Level.VarObject).CopOut,FALSE,'JumpFin');
-    SendPatternEvent('Van_conversation','FinalFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).CopOut, PEDOT_Equal, 0, 'JumpFin');
+    SendPatternEvent('Van_conversation', 'FinalFin');
     End();
 SamIN:
     Log("SamIN");
-    CheckFlags(V2_1_2CIA(Level.VarObject).CopOut,FALSE,'JumpFin');
-    CheckFlags(V2_1_2CIA(Level.VarObject).InWelcome,TRUE,'INafterWELCOME');
-    SendPatternEvent('Van_conversation','DropMitch');
+    CheckVariables(V2_1_2CIA(Level.VarObject).CopOut, PEDOT_Equal, 0, 'JumpFin');
+    CheckVariables(V2_1_2CIA(Level.VarObject).InWelcome, PEDOT_Equal, 1, 'INafterWELCOME');
+    SendPatternEvent('Van_conversation', 'DropMitch');
     End();
 INafterWELCOME:
     Log("INafterWELCOME");
-    SetFlags(V2_1_2CIA(Level.VarObject).PutINafterWelcome,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).PutINafterWelcome, 1, PEDVMT_SetTo);
     End();
 DickTel:
     Log("DickTel");
     Teleport(1, 'CIAdickPos');
-    SetFlags(V2_1_2CIA(Level.VarObject).DickIsTeled,TRUE);
+    ChangeVariableValue(V2_1_2CIA(Level.VarObject).DickIsTeled, 1, PEDVMT_SetTo);
     End();
 GrabbedBarks:
     Log("GrabbedBarks");
-    SendPatternEvent('Van_conversation','OnlyGrabbed');
+    SendPatternEvent('Van_conversation', 'OnlyGrabbed');
     End();
-
 }
-

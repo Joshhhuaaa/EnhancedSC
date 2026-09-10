@@ -8,7 +8,6 @@ class P_4_1_2_CEmb_Frances1 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,27 +44,22 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    DisableMessages(TRUE, TRUE);
-    Talk(Sound'S4_1_2Voice.Play_41_46_01', 1, , TRUE, 0);
-    Talk(Sound'S4_1_2Voice.Play_41_46_03', 1, , TRUE, 0);
+    DisableMessages(true, true);
+    Talk(Sound'S4_1_2Voice.Play_41_46_01', 1, , true, 0);
+    Talk(Sound'S4_1_2Voice.Play_41_46_03', 1, , true, 0);
     Close();
     EndConversation();
     GameOver(true, 0);
     End();
-
 }
-

@@ -7,7 +7,6 @@ class P_3_2_1_NPP_HallwayAlarm extends EPattern;
 
 var int Meltdown;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -37,6 +36,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Meltdown =" @ Meltdown $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -57,42 +65,34 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Meltdown=0;
+        bInit = true;
+        Meltdown = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Intruder:
     Log("Walk away and taste the pain, come again some other day.");
-    CheckFlags(Meltdown,TRUE,'Nada');
+    CheckVariables(Meltdown, PEDOT_Equal, 1, 'Nada');
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_Stop,9,,,,,,FALSE,4,,,);
-    Goal_Default(1,GOAL_Patrol,8,,,,'Cavalry1_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(2,GOAL_Patrol,9,,,,'Cavalry2_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(3,GOAL_Patrol,9,,,,'Cavalry3_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(4,GOAL_Stop,9,,,,,,FALSE,4,,,);
-    Goal_Default(4,GOAL_Patrol,8,,,,'Cavalry4_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_Stop, 9, , , , , , false, 4, , , );
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'Cavalry1_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'Cavalry2_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(3, GOAL_Patrol, 9, , , , 'Cavalry3_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(4, GOAL_Stop, 9, , , , , , false, 4, , , );
+    Goal_Default(4, GOAL_Patrol, 8, , , , 'Cavalry4_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 Exclu:
     Log("Exclusivity false.");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
 Nada:
     End();
 Meltdown:
     Log("Sets the meltdown flag.");
-    SetFlags(Meltdown,TRUE);
+    ChangeVariableValue(Meltdown, 1, PEDVMT_SetTo);
     End();
-
-}
-
-defaultproperties
-{
 }

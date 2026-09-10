@@ -8,7 +8,6 @@ class P_4_1_1_CEmb_GameOver extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -26,6 +25,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -40,29 +47,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MissionFailed:
     Log("MissionFailed");
     SetProfileDeletion();
     PlayerMove(false);
-    IgnoreAlarmStage(TRUE);
-    DisableMessages(TRUE, TRUE);
+    IgnoreAlarmStage(true);
+    DisableMessages(true, true);
     Speech(Localize("P_4_1_1_CEmb_GameOver", "Speech_0001L", "Localization\\P_4_1_1ChineseEmbassy"), Sound'Lambert.Play_41_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
 AlreadyTriggered:
     End();
-
 }
-

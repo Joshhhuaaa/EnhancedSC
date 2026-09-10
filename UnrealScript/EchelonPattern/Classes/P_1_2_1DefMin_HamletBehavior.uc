@@ -10,7 +10,6 @@ class P_1_2_1DefMin_HamletBehavior extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -64,6 +63,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -90,57 +97,54 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'Pissnode',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Action,8,,'PissFocuss','PissFocuss',,'PissStNmBg0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'Pissnode', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Action, 8, , 'PissFocuss', 'PissFocuss', , 'PissStNmBg0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
 	SoundActors[0].PlaySound(Sound'water.Play_NpcPee', SLOT_SFX);
-    Goal_Set(1,GOAL_Action,7,,'PissFocuss','PissFocuss',,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,6,,'PissFocuss','PissFocuss',,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,5,,'PissFocuss','PissFocuss',,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,4,,'PissFocuss','PissFocuss',,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,3,,'PissFocuss','PissFocuss',,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,2,,'PissFocuss','PissFocuss',,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Action,1,,'PissFocuss','PissFocuss',,'PissStNmNt0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_Action, 7, , 'PissFocuss', 'PissFocuss', , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 6, , 'PissFocuss', 'PissFocuss', , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 5, , 'PissFocuss', 'PissFocuss', , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 4, , 'PissFocuss', 'PissFocuss', , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 3, , 'PissFocuss', 'PissFocuss', , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 2, , 'PissFocuss', 'PissFocuss', , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Action, 1, , 'PissFocuss', 'PissFocuss', , 'PissStNmNt0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
 	SoundActors[0].PlaySound(Sound'water.Stop_NpcPee', SLOT_SFX);
-    Goal_Set(1,GOAL_Action,0,,'PissFocuss','PissFocuss',,'PissStNmEd0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
+    Goal_Set(1, GOAL_Action, 0, , 'PissFocuss', 'PissFocuss', , 'PissStNmEd0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'CarNodee',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Guard,6,,'CarNodeF','CarNodeF','CarNodee',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'CarNodee', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Guard, 6, , 'CarNodeF', 'CarNodeF', 'CarNodee', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(1);
     ResetGoals(1);
-    Goal_Set(1,GOAL_Action,8,,,,,'CiggStNmBg0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Default(1,GOAL_Wait,9,,,,,'CiggStNmPf0',FALSE,,,,);
+    Goal_Set(1, GOAL_Action, 8, , , , , 'CiggStNmBg0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Default(1, GOAL_Wait, 9, , , , , 'CiggStNmPf0', false, , , , );
     End();
 Death:
     Log("Death");
 	SoundActors[0].PlaySound(Sound'water.Stop_NpcPee', SLOT_SFX);
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).InterroDone,FALSE,'KillBeforeInt');
-    CheckIfIsUnconscious(1,'End');
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).InterroDone, PEDOT_Equal, 0, 'KillBeforeInt');
+    CheckIfIsUnconscious(1, 'End');
     Sleep(3);
     Speech(Localize("P_1_2_1DefMin_HamletBehavior", "Speech_0001L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_16_01', 2, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_2_1DefMin_HamletBehavior", "Speech_0002L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_2_1Voice.Play_12_16_02', 0, 0, TR_CONVERSATION, 0, false);
@@ -150,25 +154,23 @@ Death:
 KillBeforeInt:
     Log("KillBeforeInt");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     Speech(Localize("P_1_2_1DefMin_HamletBehavior", "Speech_0004L", "Localization\\P_1_2_1DefenseMinistry"), Sound'S1_1_Voice.Play_11_95_01', 2, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 6);
     End();
 FreeNow:
     Log("FreeNow");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).InterroDone,FALSE,'End');
-    SendPatternEvent('LambertLaser','Milestone');
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).InterroDone, PEDOT_Equal, 0, 'End');
+    SendPatternEvent('LambertLaser', 'Milestone');
     End();
 Alerted:
     Log("Alerted");
 	SoundActors[0].PlaySound(Sound'water.Stop_NpcPee', SLOT_SFX);
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).HamletAlerted,TRUE);
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).HamletAlerted, 1, PEDVMT_SetTo);
 End:
     End();
-
 }
-

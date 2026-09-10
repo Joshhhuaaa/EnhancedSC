@@ -11,7 +11,6 @@ var int bDisturbed;
 var int CookAlreadyPatrolling;
 var int PatternAlreadyStarted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -47,6 +46,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "bDisturbed =" @ bDisturbed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CookAlreadyPatrolling =" @ CookAlreadyPatrolling $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PatternAlreadyStarted =" @ PatternAlreadyStarted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -67,20 +77,17 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    bDisturbed=0;
-    CookAlreadyPatrolling=0;
-    PatternAlreadyStarted=0;
+        bInit = true;
+        bDisturbed = 0;
+        CookAlreadyPatrolling = 0;
+        PatternAlreadyStarted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 ComingFromFrontDoor:
     Log("ComingFromFrontDoor");
@@ -92,36 +99,34 @@ ComingFromBackDoor:
     Jump('CookAndSoldiers');
 CookAndSoldiers:
     Log("CookAndSoldiers");
-    CheckIfIsDead(2,'AlreadyStarted');
-    CheckIfIsDead(3,'AlreadyStarted');
-    CheckFlags(PatternAlreadyStarted,TRUE,'AlreadyStarted');
-    CheckFlags(bDisturbed,TRUE,'AlreadyStarted');
-    Talk(Sound'S4_3_0Voice.Play_43_06_01', 2, , TRUE, 0);
-    Talk(Sound'S4_3_0Voice.Play_43_06_02', 3, , TRUE, 0);
-    Talk(Sound'S4_3_0Voice.Play_43_06_03', 2, , TRUE, 0);
-    Talk(Sound'S4_3_0Voice.Play_43_06_04', 3, , TRUE, 0);
-    Talk(Sound'S4_3_0Voice.Play_43_06_05', 2, , TRUE, 0);
-    Talk(Sound'S4_3_0Voice.Play_43_06_06', 3, , TRUE, 0);
+    CheckIfIsDead(2, 'AlreadyStarted');
+    CheckIfIsDead(3, 'AlreadyStarted');
+    CheckVariables(PatternAlreadyStarted, PEDOT_Equal, 1, 'AlreadyStarted');
+    CheckVariables(bDisturbed, PEDOT_Equal, 1, 'AlreadyStarted');
+    Talk(Sound'S4_3_0Voice.Play_43_06_01', 2, , true, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_06_02', 3, , true, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_06_03', 2, , true, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_06_04', 3, , true, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_06_05', 2, , true, 0);
+    Talk(Sound'S4_3_0Voice.Play_43_06_06', 3, , true, 0);
     Close();
 AlreadyStarted:
     End();
 CookPatrol:
     Log("CookPatrol");
-    CheckFlags(CookAlreadyPatrolling,TRUE,'AlreadyStarted');
-    SetFlags(CookAlreadyPatrolling,TRUE);
-    Goal_Default(1,GOAL_Patrol,9,,,,'Cook_0',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    CheckVariables(CookAlreadyPatrolling, PEDOT_Equal, 1, 'AlreadyStarted');
+    ChangeVariableValue(CookAlreadyPatrolling, 1, PEDVMT_SetTo);
+    Goal_Default(1, GOAL_Patrol, 9, , , , 'Cook_0', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
 AppartmentSoldierPatrol:
     Log("AppartmentSoldierPatrol");
-    Goal_Default(4,GOAL_Patrol,9,,,,'AppartmentPatrol_100',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(4, GOAL_Patrol, 9, , , , 'AppartmentPatrol_100', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 Disturbed:
     Log("Guards were disturbed.");
-    SetFlags(bDisturbed,TRUE);
+    ChangeVariableValue(bDisturbed, 1, PEDVMT_SetTo);
     End();
 ReachedRooftop:
-    SetFlags(V4_3_0ChineseEmbassy(Level.VarObject).LambertKeypadReady,TRUE); // Joshua - Notify LambertComms that the keypad is ready for dialogue
+    ChangeVariableValue(V4_3_0ChineseEmbassy(Level.VarObject).LambertKeypadReady, 1, PEDVMT_SetTo); // Joshua - Notify LambertComms that the keypad is ready for dialogue
     End();
-
 }
-

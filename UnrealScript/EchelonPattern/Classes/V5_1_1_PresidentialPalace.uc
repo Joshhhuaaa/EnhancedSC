@@ -8,6 +8,17 @@ var int AlarmThreeActivated;
 var int AlarmTwoActivated;
 var int LaptopAccessed;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "AlarmOneActivated =" @ AlarmOneActivated $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlarmThreeActivated =" @ AlarmThreeActivated $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlarmTwoActivated =" @ AlarmTwoActivated $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LaptopAccessed =" @ LaptopAccessed $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -16,4 +27,3 @@ function PostBeginPlay()
     AlarmTwoActivated = 0;
     LaptopAccessed = 0;
 }
-

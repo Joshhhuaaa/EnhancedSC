@@ -6,7 +6,6 @@ class P_1_2_1DefMin_ZoNextLeavel extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,28 +36,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    SetFlags(V1_2_1DefenseMinistry(Level.VarObject).TooFastLaserMic,TRUE);
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).LaserMicDone,FALSE,'TooSoonToLevChange');
+    ChangeVariableValue(V1_2_1DefenseMinistry(Level.VarObject).TooFastLaserMic, 1, PEDVMT_SetTo);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).LaserMicDone, PEDOT_Equal, 0, 'TooSoonToLevChange');
     LevelChange("1_2_2DefenseMinistry");
     End();
 TooSoonToLevChange:
     Log("TooSoonToLevChange");
-    SendPatternEvent('GrinkoMasse','JumpHereLaserMicFuck');
+    SendPatternEvent('GrinkoMasse', 'JumpHereLaserMicFuck');
     End();
-
 }
-

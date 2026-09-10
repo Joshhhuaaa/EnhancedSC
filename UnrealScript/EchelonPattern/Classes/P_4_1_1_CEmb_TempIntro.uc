@@ -3,8 +3,9 @@
 //=============================================================================
 class P_4_1_1_CEmb_TempIntro extends EPattern;
 
-// FLAGS ///////////////////////////////////////////////////////////////////////
+#exec OBJ LOAD FILE=..\Sounds\S4_1_1Voice.uax
 
+// FLAGS ///////////////////////////////////////////////////////////////////////
 
 
 // EVENTS //////////////////////////////////////////////////////////////////////
@@ -50,16 +51,14 @@ function InitPattern()
 
 }
 
-
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 DeadRinger:
     Log("DeadRinger");
-    SendPatternEvent('GameOverBogus','MissionFailed');
+    SendPatternEvent('GameOverBogus', 'MissionFailed');
     End();
 Teleport:
     Log("Teleport France.");
@@ -80,6 +79,4 @@ Teleport:
     Speech(Localize("P_4_1_1_CEmb_Lambert1", "Speech_0018L", "Localization\\P_4_1_1ChineseEmbassy"), Sound'S4_1_1Voice.Play_41_15_03', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
     End();
-
 }
-

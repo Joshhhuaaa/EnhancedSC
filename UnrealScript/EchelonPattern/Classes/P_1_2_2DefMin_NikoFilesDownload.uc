@@ -11,7 +11,6 @@ var int One;
 var int Three;
 var int Two;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "One =" @ One $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Three =" @ Three $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Two =" @ Two $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -40,37 +50,34 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    One=0;
-    Three=0;
-    Two=0;
+        bInit = true;
+        One = 0;
+        Three = 0;
+        Two = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneNikoFilesDownload");
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).FilesDownloadDone,TRUE,'End');
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).CPUbeingAccessedFirst,TRUE,'End');
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).CPUaccessOnce,TRUE,'SecondHack');
-    SendPatternEvent('GoalUpdateTemp','LambertCommFiles');
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).FilesDownloadDone, PEDOT_Equal, 1, 'End');
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).CPUbeingAccessedFirst, PEDOT_Equal, 1, 'End');
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).CPUaccessOnce, PEDOT_Equal, 1, 'SecondHack');
+    SendPatternEvent('GoalUpdateTemp', 'LambertCommFiles');
     End();
 SecondHack:
     Log("SecondHack");
-    SetFlags(V1_2_2DefenseMinistry(Level.VarObject).FilesDownloadDone,TRUE);
-    DisableMessages(TRUE, TRUE);
-    LockDoor('ESwingingDoorToGangway', FALSE, TRUE);
+    ChangeVariableValue(V1_2_2DefenseMinistry(Level.VarObject).FilesDownloadDone, 1, PEDVMT_SetTo);
+    DisableMessages(true, true);
+    LockDoor('ESwingingDoorToGangway', false, true);
     SendUnrealEvent('ExitNiko');
     // Joshua - Complete goal and disable alarms before first speech
     GoalCompleted('1_2_8');
-    IgnoreAlarmStage(TRUE);
+    IgnoreAlarmStage(true);
     // Joshua - Add Extraction goal before speech so goals aren't empty
     AddGoal('1_2_7', "", 1, "", "P_1_2_2DefMin_NikoFilesDownload", "Goal_0022L", "Localization\\P_1_2_2DefenseMinistry", "P_1_2_2DefMin_NikoFilesDownload", "Goal_0023L", "Localization\\P_1_2_2DefenseMinistry");
     Speech(Localize("P_1_2_2DefMin_NikoFilesDownload", "Speech_0006L", "Localization\\P_1_2_2DefenseMinistry"), Sound'S1_2_2Voice.Play_12_55_01', 1, 0, TR_HEADQUARTER, 0, false);
@@ -83,6 +90,4 @@ SecondHack:
     Close();
 End:
     End();
-
 }
-

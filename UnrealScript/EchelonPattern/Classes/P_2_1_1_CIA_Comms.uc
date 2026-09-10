@@ -9,7 +9,6 @@ class P_2_1_1_CIA_Comms extends EPattern;
 
 var int FanSuccess;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "FanSuccess =" @ FanSuccess $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -63,18 +71,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    FanSuccess=0;
+        bInit = true;
+        FanSuccess = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     // Joshua - Enhanced change: CIA HQ is a one alarm level until accessing the central server (Elite difficulty)
@@ -92,16 +97,16 @@ FGun:
     End();
 CloseToServer:
     Log("CloseToServer");
-    SendPatternEvent('Breakroom','DropAllBreaked');
+    SendPatternEvent('Breakroom', 'DropAllBreaked');
     Sleep(2);
     Speech(Localize("P_2_1_1_CIA_Comms", "Speech_0058L", "Localization\\P_2_1_1CIA"), Sound'S2_1_1Voice.Play_21_17_01', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
     End();
 comm2120:
     Log("CPUaccessed");
-    SetFlags(V2_1_1CIA(Level.VarObject).ServerDone,TRUE);
+    ChangeVariableValue(V2_1_1CIA(Level.VarObject).ServerDone, 1, PEDVMT_SetTo);
     GoalCompleted('GoalServer');
-    // Joshua - Enhanced change: Removing the one alarm limit, player has accessed CIA central server
+    // Joshua - Enhanced change: In Elite difficulty, alarms cannot be triggered until the player accesses the CIA central server
     if (IsEliteMode())
     {
         GoalCompleted('GoalAlarm');
@@ -114,17 +119,15 @@ comm2120:
     Speech(Localize("P_2_1_1_CIA_Comms", "Speech_0063L", "Localization\\P_2_1_1CIA"), Sound'S2_1_1Voice.Play_21_20_03', 2, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_1_1_CIA_Comms", "Speech_0064L", "Localization\\P_2_1_1CIA"), Sound'S2_1_1Voice.Play_21_20_04', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    CheckFlags(V2_1_1CIA(Level.VarObject).F2000get,FALSE,'End');
+    CheckVariables(V2_1_1CIA(Level.VarObject).F2000get, PEDOT_Equal, 0, 'End');
     SendUnrealEvent('PanelToNextStage');
     End();
 GunGet:
     Log("GunGet");
-    SetFlags(V2_1_1CIA(Level.VarObject).F2000get,TRUE);
+    ChangeVariableValue(V2_1_1CIA(Level.VarObject).F2000get, 1, PEDVMT_SetTo);
     GoalCompleted('GoalF2000');
-    CheckFlags(V2_1_1CIA(Level.VarObject).ServerDone,FALSE,'End');
+    CheckVariables(V2_1_1CIA(Level.VarObject).ServerDone, PEDOT_Equal, 0, 'End');
     SendUnrealEvent('PanelToNextStage');
 End:
     End();
-
 }
-

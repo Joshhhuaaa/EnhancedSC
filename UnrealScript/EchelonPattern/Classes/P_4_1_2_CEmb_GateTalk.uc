@@ -9,7 +9,6 @@ class P_4_1_2_CEmb_GateTalk extends EPattern;
 
 var int closing;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -51,6 +50,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "closing =" @ closing $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -67,43 +75,38 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    closing=0;
+        bInit = true;
+        closing = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    Talk(Sound'S4_1_2Voice.Play_41_18_01', 1, , TRUE, 0);
-    Talk(Sound'S4_1_2Voice.Play_41_18_02', 1, , TRUE, 0);
-    Talk(Sound'S4_1_2Voice.Play_41_18_03', 1, , TRUE, 0);
-    Talk(Sound'S4_1_2Voice.Play_41_18_04', 1, , TRUE, 0);
-    Talk(Sound'S4_1_2Voice.Play_41_18_05', 1, , TRUE, 0);
+    Talk(Sound'S4_1_2Voice.Play_41_18_01', 1, , true, 0);
+    Talk(Sound'S4_1_2Voice.Play_41_18_02', 1, , true, 0);
+    Talk(Sound'S4_1_2Voice.Play_41_18_03', 1, , true, 0);
+    Talk(Sound'S4_1_2Voice.Play_41_18_04', 1, , true, 0);
+    Talk(Sound'S4_1_2Voice.Play_41_18_05', 1, , true, 0);
     Close();
-    Goal_Set(1,GOAL_MoveTo,9,,,,'GateGuard',,TRUE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,8,,'ECS13B',,'GateGuard',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'GateGuard', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 8, , 'ECS13B', , 'GateGuard', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(10);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'GateGuard2',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Guard,9,,'ECS13',,'GateGuard2',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'GateGuard2', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 9, , 'ECS13', , 'GateGuard2', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(2);
-    Talk(Sound'S4_1_2Voice.Play_41_18_06', 1, , TRUE, 0);
+    Talk(Sound'S4_1_2Voice.Play_41_18_06', 1, , true, 0);
     Close();
-    SendPatternEvent('BogusTruckPass','ClosingGate');
+    SendPatternEvent('BogusTruckPass', 'ClosingGate');
     End();
 SamDetected:
     Log("SamDetected");
-    SendPatternEvent('BogusTruckPass','ClosingGate');
-    SetExclusivity(FALSE);
+    SendPatternEvent('BogusTruckPass', 'ClosingGate');
+    SetExclusivity(false);
     End();
-
 }
-

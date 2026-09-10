@@ -6,7 +6,6 @@ class P_3_1_2_Ship_GuardiNsubB extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,31 +42,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode27',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'PathNode30',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(1,GOAL_MoveAndAttack,7,,,,'PathNode7',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_MoveTo,6,,,,'PathNode277',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(1,GOAL_MoveAndAttack,5,,,,'PathNode276',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Guard,4,,,,'PathNode276',,FALSE,,MOVE_WalkAlert,,MOVE_CrouchJog);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode27', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'PathNode30', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveAndAttack, 7, , , , 'PathNode7', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_MoveTo, 6, , , , 'PathNode277', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveAndAttack, 5, , , , 'PathNode276', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Guard, 4, , , , 'PathNode276', , false, , MOVE_WalkAlert, , MOVE_CrouchJog);
     End();
-
-}
-
-defaultproperties
-{
 }

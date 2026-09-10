@@ -8,7 +8,6 @@ class P_2_2_2_Ktech_GuardPee extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,59 +46,54 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GuardGoingPee:
     Log("Guard going to pee");
-    Goal_Default(1,GOAL_Guard,9,,'GuardPeeWaitFocus01',,'GuardPeeNode02',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(2,GOAL_Guard,9,,'GuardPeeWaitFocus01',,'GuardPeeNode01',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'GuardPeeNode01',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(2,GOAL_InteractWith,8,,,,'KitchenLightSwitch',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Talk(Sound'S2_2_2Voice.Play_22_46_01', 1, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_02', 2, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_03', 1, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_04', 2, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_05', 1, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_06', 2, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_07', 1, , TRUE, 0);
+    Goal_Default(1, GOAL_Guard, 9, , 'GuardPeeWaitFocus01', , 'GuardPeeNode02', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(2, GOAL_Guard, 9, , 'GuardPeeWaitFocus01', , 'GuardPeeNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'GuardPeeNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(2, GOAL_InteractWith, 8, , , , 'KitchenLightSwitch', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Talk(Sound'S2_2_2Voice.Play_22_46_01', 1, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_02', 2, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_03', 1, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_04', 2, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_05', 1, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_06', 2, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_07', 1, , true, 0);
     Close();
     Sleep(2);
-    Talk(Sound'S2_2_2Voice.Play_22_46_08', 1, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_09', 2, , TRUE, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_08', 1, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_09', 2, , true, 0);
     Close();
     ResetGroupGoals();
-    Goal_Default(2,GOAL_Guard,9,,'GuardPeeFocus01',,'GuardPeeNode04',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'GuardPeeNode03',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(1,GOAL_Action,9,,'GuardPeeingFocus01',,'GuardPeeingFocus01','PissStNmBg0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Goal_Set(1,GOAL_Wait,9,,'GuardPeeingFocus01',,'GuardPeeingFocus01','PissStNmNt0',FALSE,120,,,);
+    Goal_Default(2, GOAL_Guard, 9, , 'GuardPeeFocus01', , 'GuardPeeNode04', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'GuardPeeNode03', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(1, GOAL_Action, 9, , 'GuardPeeingFocus01', , 'GuardPeeingFocus01', 'PissStNmBg0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Goal_Set(1, GOAL_Wait, 9, , 'GuardPeeingFocus01', , 'GuardPeeingFocus01', 'PissStNmNt0', false, 120, , , );
     Sleep(120);
-    Goal_Set(1,GOAL_Action,9,,'GuardPeeingFocus01',,'GuardPeeingFocus01','PissStNmEd0',FALSE,,,,);
+    Goal_Set(1, GOAL_Action, 9, , 'GuardPeeingFocus01', , 'GuardPeeingFocus01', 'PissStNmEd0', false, , , , );
     ResetGroupGoals();
-    Goal_Set(1,GOAL_MoveTo,9,,,,'GuardPeeNode01',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'GuardPeeNode04',,TRUE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'GuardPeeNode05',,TRUE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    Goal_Default(1,GOAL_Guard,7,,'GuardPeeFocus02',,'GuardPeeNode05',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(2,GOAL_Guard,9,,'GuardPeeFocus02',,'GuardPeeNode04',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    CheckIfIsDead(2,'NoSpeech');
-    Talk(Sound'S2_2_2Voice.Play_22_46_10', 2, , TRUE, 0);
-    Talk(Sound'S2_2_2Voice.Play_22_46_11', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'GuardPeeNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'GuardPeeNode04', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'GuardPeeNode05', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    Goal_Default(1, GOAL_Guard, 7, , 'GuardPeeFocus02', , 'GuardPeeNode05', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(2, GOAL_Guard, 9, , 'GuardPeeFocus02', , 'GuardPeeNode04', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    CheckIfIsDead(2, 'NoSpeech');
+    Talk(Sound'S2_2_2Voice.Play_22_46_10', 2, , true, 0);
+    Talk(Sound'S2_2_2Voice.Play_22_46_11', 1, , true, 0);
     Close();
 NoSpeech:
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_3_3_1_Mine_PowerHouseOut extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -43,47 +50,39 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestonePowerHouseOut");
     ChangeGroupState('s_alert');
-    SetFlashLight(1, TRUE);
-    SetFlashLight(2, TRUE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'SpKefka_0',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(1,GOAL_Patrol,8,,,,'SpKefka_0',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'AFBlackout1',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(2,GOAL_Patrol,8,,,,'AFBlackout1',,FALSE,,MOVE_Search,,MOVE_Search);
+    SetFlashLight(1, true);
+    SetFlashLight(2, true);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'SpKefka_0', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'SpKefka_0', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'AFBlackout1', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(2, GOAL_Patrol, 8, , , , 'AFBlackout1', , false, , MOVE_Search, , MOVE_Search);
     End();
 StressIfAlerted:
     Log("StressIfAlerted");
-    CheckFlags(V3_3_1MiningTown(Level.VarObject).GhettoAlerted,TRUE,'EasyPatrol');
+    CheckVariables(V3_3_1MiningTown(Level.VarObject).GhettoAlerted, PEDOT_Equal, 1, 'EasyPatrol');
     End();
 EasyPatrol:
     Log("EasyPatrol");
     ResetGoals(2);
-    SetFlashLight(2, TRUE);
-    ChangeState(2,'s_alert');
-    Goal_Set(2,GOAL_MoveTo,9,,,,'WestSearch',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(2,GOAL_Patrol,8,,,,'WestSearch',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    SetFlashLight(2, true);
+    ChangeState(2, 's_alert');
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'WestSearch', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Patrol, 8, , , , 'WestSearch', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V3_3_1MiningTown(Level.VarObject).PowerHouseAlerted,TRUE);
+    ChangeVariableValue(V3_3_1MiningTown(Level.VarObject).PowerHouseAlerted, 1, PEDVMT_SetTo);
     End();
-
-}
-
-defaultproperties
-{
 }

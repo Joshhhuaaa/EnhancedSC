@@ -6,7 +6,6 @@ class P_1_7_1_2_BottomThree extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,43 +46,35 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneBottomThree:
     Log("MilestoneBottomThree");
-    ToggleGroupAI(TRUE, 'BottomThree', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
-    SetExclusivity(FALSE);
+    ToggleGroupAI(true, 'BottomThree', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    SetExclusivity(false);
     End();
 TelBottomThree:
     Log("TelBottomThree");
-    CheckIfIsUnconscious(1,'TelBBottomThree');
+    CheckIfIsUnconscious(1, 'TelBBottomThree');
     Teleport(1, 'TelNodeR');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 TelBBottomThree:
     Log("TelBBottomThree");
-    CheckIfIsUnconscious(2,'TelCBottomThree');
+    CheckIfIsUnconscious(2, 'TelCBottomThree');
     Teleport(2, 'TelNodeS');
-    KillNPC(2, FALSE, FALSE);
+    KillNPC(2, false, false);
 TelCBottomThree:
     Log("TelCBottomThree");
-    CheckIfIsUnconscious(3,'End');
+    CheckIfIsUnconscious(3, 'End');
     Teleport(3, 'TelNodeT');
-    KillNPC(3, FALSE, FALSE);
+    KillNPC(3, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

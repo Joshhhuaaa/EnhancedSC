@@ -8,7 +8,6 @@ class P_1_6_1_1_IntroCall extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -36,8 +43,8 @@ function InitPattern()
         if (P.name == 'EMasse0')
         {
             Characters[1] = P.controller;
-            EAIController(Characters[1]).bAllowKill = true;
             EAIController(Characters[1]).bAllowKnockout = true;
+            EAIController(Characters[1]).bAllowKill = true;
             EAIController(Characters[1]).bWasFound = true;
         }
         if (P.name == 'EAleksee0')
@@ -82,7 +89,6 @@ function InitPattern()
 
 state Pattern
 {
-
 Begin:
 MilestoneIntroCall:
     Log("MilestoneIntroCall");
@@ -97,7 +103,7 @@ MilestoneIntroCall:
     AddGoal('Kill', "", 7, "", "P_1_6_1_1_IntroCall", "Goal_0012L", "Localization\\P_1_6_1_1KolaCell", "P_1_6_1_1_IntroCall", "Goal_0013L", "Localization\\P_1_6_1_1KolaCell");
     AddNote("", "P_1_6_1_1_IntroCall", "Note_0014L", "Localization\\P_1_6_1_1KolaCell");
     Sleep(5);
-    SendPatternEvent('GroupServerSweep','IntroOn');
+    SendPatternEvent('GroupServerSweep', 'IntroOn');
     End();
 FunkLights:
     Log("FunkLights");
@@ -120,11 +126,11 @@ FunkLights:
 RetinalDone:
     Log("RetinalDone");
     GoalCompleted('Retinal');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).RetinalObj,TRUE);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).RetinalObj, 1, PEDVMT_SetTo);
     End();
 CodeDone:
     Log("CodeDone");
-    CheckIfGrabbed(1,'CodeReallyDone');
+    CheckIfGrabbed(1, 'CodeReallyDone');
 nobugthere:
     Log("nobugthere");
     Sleep(2);
@@ -132,22 +138,22 @@ nobugthere:
     End();
 CodeReallyDone:
     Log("CodeReallyDone");
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).PCObj,TRUE,'nobugthere');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).PCObj,TRUE);
-    SendPatternEvent('MasseGroup','Bark');
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).PCObj, PEDOT_Equal, 1, 'nobugthere');
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).PCObj, 1, PEDVMT_SetTo);
+    SendPatternEvent('MasseGroup', 'Bark');
     GoalCompleted('PC');
-    SendPatternEvent('BallroomFight','MilestoneBallroom');
+    SendPatternEvent('BallroomFight', 'MilestoneBallroom');
     Sleep(2);
-    SendPatternEvent('MasseGroup','NikolaiAttack');
+    SendPatternEvent('MasseGroup', 'NikolaiAttack');
     SendUnrealEvent('ESam');
     End();
 ExtractionGoal:
     Log("ExtractionGoal");
     AddGoal('Exit', "", 1, "", "P_1_6_1_1_IntroCall", "Goal_0005L", "Localization\\P_1_6_1_1KolaCell", "P_1_6_1_1_IntroCall", "Goal_0006L", "Localization\\P_1_6_1_1KolaCell");
-    IgnoreAlarmStage(TRUE);
+    IgnoreAlarmStage(true);
     SendUnrealEvent('extractmover');
-    SendPatternEvent('Last','MilestoneLast');
-    SendPatternEvent('BeforeLast','MilestoneBeforeLast');
+    SendPatternEvent('Last', 'MilestoneLast');
+    SendPatternEvent('BeforeLast', 'MilestoneBeforeLast');
     End();
 YouMadeIt:
     Log("YouMadeIt");
@@ -156,47 +162,42 @@ YouMadeIt:
 PreServerAlarmFromLaser:
     Log("PreServerAlarmFromLaser");
     SendUnrealEvent('Vanish');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).PreServerLazer,FALSE);
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).ServerObj,TRUE,'End');
-    StartAlarm('thealarm',1);
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed,TRUE,'End');
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).PreServerLazer, 0, PEDVMT_SetTo);
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).ServerObj, PEDOT_Equal, 1, 'End');
+    StartAlarm('thealarm', 1);
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed, PEDOT_Equal, 1, 'End');
     SendUnrealEvent('servertrapdoor');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed,TRUE);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed, 1, PEDVMT_SetTo);
     End();
 LazerzDoor:
     Log("LazerzDoor");
     SendUnrealEvent('FirstLazerz');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).FirstLazer,FALSE);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).FirstLazer, 0, PEDVMT_SetTo);
     Sleep(1);
     SendUnrealEvent('BigDoorsTest');
     SendUnrealEvent('InDoorLight');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).BigDoorInOpen,FALSE);
-    SendPatternEvent('Last','BigDoorInSound');
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).BigDoorInOpen, 0, PEDVMT_SetTo);
+    SendPatternEvent('Last', 'BigDoorInSound');
     End();
 Lazerz:
     Log("Lazerz");
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).Lazerz,FALSE);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).Lazerz, 0, PEDVMT_SetTo);
     SendUnrealEvent('ImpossibleLazerz');
-    SendPatternEvent('GroupBasementAmbush','MilestoneBasementAmbush');
+    SendPatternEvent('GroupBasementAmbush', 'MilestoneBasementAmbush');
     End();
 OutDoorKbrd:
     Log("OutDoorKbrd");
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).BigDoorOutOpen,TRUE,'End');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).BigDoorOutOpen,TRUE);
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).BigDoorOutOpen, PEDOT_Equal, 1, 'End');
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).BigDoorOutOpen, 1, PEDVMT_SetTo);
     SendUnrealEvent('BigDoorsTestOut');
     SendUnrealEvent('OutDoorLight');
-    SendPatternEvent('BeforeLast','BigDoorOutSound');
+    SendPatternEvent('BeforeLast', 'BigDoorOutSound');
     End();
 PreServerAlarm:
     Log("PreServerAlarm");
-    CheckFlags(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed,TRUE,'End');
+    CheckVariables(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed, PEDOT_Equal, 1, 'End');
     SendUnrealEvent('servertrapdoor');
-    SetFlags(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed,TRUE);
+    ChangeVariableValue(V1_6_1_1KolaCell(Level.VarObject).ServerDoorClosed, 1, PEDVMT_SetTo);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

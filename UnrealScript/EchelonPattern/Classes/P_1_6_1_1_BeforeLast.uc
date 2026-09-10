@@ -8,7 +8,6 @@ class P_1_6_1_1_BeforeLast extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -44,36 +51,28 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneBeforeLast:
     Log("MilestoneBeforeLast");
-    ToggleGroupAI(TRUE, 'BeforeLast', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    ToggleGroupAI(true, 'BeforeLast', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     Sleep(0.50);
     Teleport(1, 'HereBetter');
     ResetGoals(1);
-    ChangeState(1,'s_alert');
-    Goal_Default(1,GOAL_Guard,9,,'BasePAttC','BasePAttC','HereBetter',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    SetExclusivity(FALSE);
+    ChangeState(1, 's_alert');
+    Goal_Default(1, GOAL_Guard, 9, , 'BasePAttC', 'BasePAttC', 'HereBetter', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    SetExclusivity(false);
     End();
 BigDoorOutSound:
     Log("BigDoorOutSound");
-    ToggleGroupAI(TRUE, 'GroupExtincteur', 'GroupLoneForSplit', 'Lockerz', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    ToggleGroupAI(true, 'GroupExtincteur', 'GroupLoneForSplit', 'Lockerz', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
 	SoundActors[0].PlaySound(Sound'Door.Play_GlassDoorLaboratoryOpen', SLOT_SFX);
     End();
-
-}
-
-defaultproperties
-{
 }

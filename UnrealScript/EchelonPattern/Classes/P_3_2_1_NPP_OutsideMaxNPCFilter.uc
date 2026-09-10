@@ -9,7 +9,6 @@ var int Alarm;
 var int OneDown;
 var int TwoDown;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -30,6 +29,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Alarm =" @ Alarm $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OneDown =" @ OneDown $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TwoDown =" @ TwoDown $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -48,52 +58,44 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Alarm=0;
-    OneDown=0;
-    TwoDown=0;
+        bInit = true;
+        Alarm = 0;
+        OneDown = 0;
+        TwoDown = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 DeathInTheFamily:
     Log("Alarm has been triggered or NPC killed, checking for dead NPCs.");
-    CheckFlags(Alarm,FALSE,'Nada');
-    CheckFlags(OneDown,FALSE,'Nada');
+    CheckVariables(Alarm, PEDOT_Equal, 0, 'Nada');
+    CheckVariables(OneDown, PEDOT_Equal, 0, 'Nada');
     Log("Sending call to Reinforce 1");
-    SendPatternEvent('Reinforcements1','Send');
-    CheckFlags(TwoDown,FALSE,'Nada');
-    SendPatternEvent('Reinforcements1','Send');
+    SendPatternEvent('Reinforcements1', 'Send');
+    CheckVariables(TwoDown, PEDOT_Equal, 0, 'Nada');
+    SendPatternEvent('Reinforcements1', 'Send');
     End();
 Nada:
     Log("Nothingness lasts forever (NPCMaxFilter Null).");
     End();
 OneDown:
     Log("One guard is dead.  Flag it so.");
-    CheckFlags(OneDown,TRUE,'TwoDown');
-    SetFlags(OneDown,TRUE);
-    CheckFlags(Alarm,TRUE,'DeathInTheFamily');
+    CheckVariables(OneDown, PEDOT_Equal, 1, 'TwoDown');
+    ChangeVariableValue(OneDown, 1, PEDVMT_SetTo);
+    CheckVariables(Alarm, PEDOT_Equal, 1, 'DeathInTheFamily');
     End();
 TwoDown:
     Log("Two guards are dead.  Flag it so.");
-    SetFlags(TwoDown,TRUE);
+    ChangeVariableValue(TwoDown, 1, PEDVMT_SetTo);
     Jump('DeathInTheFamily');
     End();
 Alarm:
     Log("Sets the Alarm flag TRUE.");
-    SetFlags(Alarm,TRUE);
+    ChangeVariableValue(Alarm, 1, PEDVMT_SetTo);
     Jump('DeathInTheFamily');
     End();
-
-}
-
-defaultproperties
-{
 }

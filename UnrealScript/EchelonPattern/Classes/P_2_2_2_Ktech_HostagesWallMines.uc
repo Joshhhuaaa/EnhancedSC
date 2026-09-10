@@ -6,7 +6,6 @@ class P_2_2_2_Ktech_HostagesWallMines extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,31 +36,28 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 FirstWallMine:
     Log("FirstWallMine");
-    SetFlags(V2_2_2_Kalinatek(Level.VarObject).FirstWallMine,TRUE);
-    CheckFlags(V2_2_2_Kalinatek(Level.VarObject).SecondWallMine,TRUE,'WallMinesOff');
+    ChangeVariableValue(V2_2_2_Kalinatek(Level.VarObject).FirstWallMine, 1, PEDVMT_SetTo);
+    CheckVariables(V2_2_2_Kalinatek(Level.VarObject).SecondWallMine, PEDOT_Equal, 1, 'WallMinesOff');
     End();
 SecondWallMine:
     Log("SecondWallMine");
-    SetFlags(V2_2_2_Kalinatek(Level.VarObject).SecondWallMine,TRUE);
-    CheckFlags(V2_2_2_Kalinatek(Level.VarObject).FirstWallMine,TRUE,'WallMinesOff');
+    ChangeVariableValue(V2_2_2_Kalinatek(Level.VarObject).SecondWallMine, 1, PEDVMT_SetTo);
+    CheckVariables(V2_2_2_Kalinatek(Level.VarObject).FirstWallMine, PEDOT_Equal, 1, 'WallMinesOff');
     End();
 WallMinesOff:
     Log("WallMinesOff");
-    SetFlags(V2_2_2_Kalinatek(Level.VarObject).WallMinesOff,TRUE);
+    ChangeVariableValue(V2_2_2_Kalinatek(Level.VarObject).WallMinesOff, 1, PEDVMT_SetTo);
     PlayerMove(false);
     Sleep(1.5); // Joshua - Reduced from 5, seem unnecessarily long
     SendUnrealEvent('HostagesSaveGame');
@@ -63,8 +67,6 @@ WallMinesOff:
     End();
 AbortComms:
     Log("AbortComms");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     End();
-
 }
-

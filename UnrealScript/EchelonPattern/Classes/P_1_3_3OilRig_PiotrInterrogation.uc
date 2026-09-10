@@ -11,7 +11,6 @@ var int FirstSpoken;
 var int SpokenSecond;
 var int ThirdSpokenMonkey;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "FirstSpoken =" @ FirstSpoken $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SpokenSecond =" @ SpokenSecond $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ThirdSpokenMonkey =" @ ThirdSpokenMonkey $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -43,60 +53,55 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    FirstSpoken=0;
-    SpokenSecond=0;
-    ThirdSpokenMonkey=0;
+        bInit = true;
+        FirstSpoken = 0;
+        SpokenSecond = 0;
+        ThirdSpokenMonkey = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Piotr:
     Log("Piotr's interrogation dialog.");
-    CheckFlags(FirstSpoken,TRUE,'Two');
-    SetFlags(FirstSpoken,TRUE);
-    Talk(Sound'S1_3_3Voice.Play_13_51_01', 0, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_02', 1, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_03', 0, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_04', 1, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_05', 0, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_06', 1, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_07', 0, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_08', 1, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_09', 0, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_10', 1, , TRUE, 0);
+    CheckVariables(FirstSpoken, PEDOT_Equal, 1, 'Two');
+    ChangeVariableValue(FirstSpoken, 1, PEDVMT_SetTo);
+    Talk(Sound'S1_3_3Voice.Play_13_51_01', 0, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_02', 1, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_03', 0, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_04', 1, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_05', 0, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_06', 1, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_07', 0, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_08', 1, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_09', 0, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_10', 1, , true, 0);
     Close();
     End();
 Two:
     Log("Two times.");
-    CheckFlags(SpokenSecond,TRUE,'Three');
-    SetFlags(SpokenSecond,TRUE);
-    Talk(Sound'S1_3_3Voice.Play_13_51_11', 0, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_12', 1, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_13', 0, , TRUE, 0);
-    Talk(Sound'S1_3_3Voice.Play_13_51_14', 1, , TRUE, 0);
+    CheckVariables(SpokenSecond, PEDOT_Equal, 1, 'Three');
+    ChangeVariableValue(SpokenSecond, 1, PEDVMT_SetTo);
+    Talk(Sound'S1_3_3Voice.Play_13_51_11', 0, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_12', 1, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_13', 0, , true, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_14', 1, , true, 0);
     Close();
     End();
 Three:
     Log("Three times.");
-    CheckFlags(ThirdSpokenMonkey,TRUE,'Four');
-    SetFlags(ThirdSpokenMonkey,TRUE);
-    Talk(Sound'S1_3_3Voice.Play_13_51_15', 1, , TRUE, 0);
+    CheckVariables(ThirdSpokenMonkey, PEDOT_Equal, 1, 'Four');
+    ChangeVariableValue(ThirdSpokenMonkey, 1, PEDVMT_SetTo);
+    Talk(Sound'S1_3_3Voice.Play_13_51_15', 1, , true, 0);
     Close();
     End();
 Four:
     Log("Four times.");
-    Talk(Sound'S1_3_3Voice.Play_13_51_16', 1, , TRUE, 0);
+    Talk(Sound'S1_3_3Voice.Play_13_51_16', 1, , true, 0);
     Close();
     EndConversation();
     End();
-
 }
-

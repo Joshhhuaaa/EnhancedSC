@@ -3,10 +3,9 @@
 //=============================================================================
 class P_3_2_1_NPP_MeltdownHalfway extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S3_2_1_PowerPlant_Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
-
 
 
 // EVENTS //////////////////////////////////////////////////////////////////////
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,36 +46,28 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Half:
     Log("The cooling system is at 50%, send in 2 guards to investigate.");
     Jump('HoppityHop');
     Teleport(1, 'MeltHalf1');
     Teleport(2, 'MeltHalf2');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'midmidway',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'Midway',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Patrol,8,,,,'Max_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(2,GOAL_Patrol,8,,,,'Sam_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'midmidway', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'Midway', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'Max_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(2, GOAL_Patrol, 8, , , , 'Sam_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 HoppityHop:
-    //Joshua - Temporarily removed until audio is restored: Speech(Localize("P_3_2_1_NPP_MeltdownHalfway", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_28_01', 1, 0, TR_NPCS, 0, false);
+    Speech(Localize("P_3_2_1_NPP_MeltdownHalfway", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_28_01', 1, 0, TR_NPCS, 0, false);
     Sleep(0.1);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

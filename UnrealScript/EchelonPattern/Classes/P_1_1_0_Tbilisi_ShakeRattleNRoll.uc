@@ -9,7 +9,6 @@ class P_1_1_0_Tbilisi_ShakeRattleNRoll extends EPattern;
 
 var int Blocked;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Blocked =" @ Blocked $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -32,18 +40,15 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Blocked=0;
+        bInit = true;
+        Blocked = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This pattern controls the ambient camera shake and creaking and cracking effects for the burning building");
 Shake:
@@ -63,18 +68,16 @@ Roll:
     End();
 BlockadeRunner:
     Log("");
-    CheckFlags(Blocked,TRUE,'DoNothing');
+    CheckVariables(Blocked, PEDOT_Equal, 1, 'DoNothing');
     SendUnrealEvent('BlockPath');
     ShakeCamera(1000, 17000, 4000);
-    SetFlags(Blocked,TRUE);
+    ChangeVariableValue(Blocked, 1, PEDVMT_SetTo);
     End();
 FreezeGameOver:
     Log("This section of this pattern is used to freeze Sam if he goes down on the streets because the Lambert Pattern may still be running.");
     PlayerMove(false);
-    SendPatternEvent('LambertAI','SamOnStreets');
+    SendPatternEvent('LambertAI', 'SamOnStreets');
     End();
 DoNothing:
     Log("Doing nothing");
-
 }
-

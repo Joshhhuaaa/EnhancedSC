@@ -12,7 +12,6 @@ var int Check4;
 var int Check5;
 var int Check6;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,20 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Check1 =" @ Check1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Check2 =" @ Check2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Check3 =" @ Check3 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Check4 =" @ Check4 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Check5 =" @ Check5 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Check6 =" @ Check6 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -35,34 +48,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Check1=0;
-    Check2=0;
-    Check3=0;
-    Check4=0;
-    Check5=0;
-    Check6=0;
+        bInit = true;
+        Check1 = 0;
+        Check2 = 0;
+        Check3 = 0;
+        Check4 = 0;
+        Check5 = 0;
+        Check6 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This pattern is designed to stop the Dispatcher bug.");
 CheckPointRouter:
     Log("Routes to the appropriate checkpoint.");
     Sleep(0.5);
-    CheckFlags(Check6,TRUE,'Routed6');
-    CheckFlags(Check5,TRUE,'Routed5');
-    CheckFlags(Check4,TRUE,'Routed4');
-    CheckFlags(Check3,TRUE,'Routed3');
-    CheckFlags(Check2,TRUE,'Routed2');
-    CheckFlags(Check1,TRUE,'Routed1');
+    CheckVariables(Check6, PEDOT_Equal, 1, 'Routed6');
+    CheckVariables(Check5, PEDOT_Equal, 1, 'Routed5');
+    CheckVariables(Check4, PEDOT_Equal, 1, 'Routed4');
+    CheckVariables(Check3, PEDOT_Equal, 1, 'Routed3');
+    CheckVariables(Check2, PEDOT_Equal, 1, 'Routed2');
+    CheckVariables(Check1, PEDOT_Equal, 1, 'Routed1');
     End();
 Routed1:
     Log("Dispatcher hacker- only NPC checkpoint 1 completed.");
@@ -92,28 +102,26 @@ Nada:
     End();
 Check1:
     Log("NPC checkpoint 1 reached.");
-    SetFlags(Check1,TRUE);
+    ChangeVariableValue(Check1, 1, PEDVMT_SetTo);
     End();
 Check2:
     Log("NPC checkpoint 2 reached.");
-    SetFlags(Check2,TRUE);
+    ChangeVariableValue(Check2, 1, PEDVMT_SetTo);
     End();
 Check3:
     Log("NPC checkpoint 3 reached.");
-    SetFlags(Check3,TRUE);
+    ChangeVariableValue(Check3, 1, PEDVMT_SetTo);
     End();
 Check4:
     Log("NPC checkpoint 4 reached.");
-    SetFlags(Check4,TRUE);
+    ChangeVariableValue(Check4, 1, PEDVMT_SetTo);
     End();
 Check5:
     Log("NPC checkpoint 5 reached.");
-    SetFlags(Check5,TRUE);
+    ChangeVariableValue(Check5, 1, PEDVMT_SetTo);
     End();
 Check6:
     Log("NPC checkpoint 6 reached.");
-    SetFlags(Check6,TRUE);
+    ChangeVariableValue(Check6, 1, PEDVMT_SetTo);
     End();
-
 }
-

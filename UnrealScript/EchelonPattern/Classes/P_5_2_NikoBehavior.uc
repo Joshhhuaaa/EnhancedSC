@@ -14,7 +14,6 @@ var int GuysAreHere;
 var int LambertHasSpoken;
 var int NikoIsTeleported;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -119,58 +118,65 @@ function InitPattern()
 
 }
 
+// Joshua - Moved out of the global EPattern.SendUnrealEvent so the hack only applies to this pattern
+function SendUnrealEvent(name EventName)
+{
+    if (EventName == 'SaveWhoAreYou' && EPlayerController(Characters[0]).bShouldTurnFast)
+        GotoState(, 'KillNikoAndPlayerBecauseMoved');
+    else
+        Super.SendUnrealEvent(EventName);
+}
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    Goal_Set(1,GOAL_Wait,9,,,,,'TalkStNmCC0',FALSE,,,,);
-    Goal_Default(1,GOAL_Wait,1,,,,,'ReacStNmFd0',FALSE,,,,);
-    Talk(Sound'S5_1_2Voice.Play_51_50_01', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Wait, 9, , , , , 'TalkStNmCC0', false, , , , );
+    Goal_Default(1, GOAL_Wait, 1, , , , , 'ReacStNmFd0', false, , , , );
+    Talk(Sound'S5_1_2Voice.Play_51_50_01', 1, , true, 0);
     Close();
     Sleep(3);
-    Goal_Set(1,GOAL_Action,9,,'Nbac','Nbac',,'TalkStNmBB0',FALSE,,,,);
-    Talk(Sound'S5_1_2Voice.Play_51_50_02', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , 'Nbac', 'Nbac', , 'TalkStNmBB0', false, , , , );
+    Talk(Sound'S5_1_2Voice.Play_51_50_02', 1, , true, 0);
     Close();
     Sleep(2);
-    Goal_Set(1,GOAL_Action,9,,'NikoCrazyTwo','NikoCrazyTwo',,'TalkStNmCC0',FALSE,,,,);
-    Talk(Sound'S5_1_2Voice.Play_51_51_01', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , 'NikoCrazyTwo', 'NikoCrazyTwo', , 'TalkStNmCC0', false, , , , );
+    Talk(Sound'S5_1_2Voice.Play_51_51_01', 1, , true, 0);
     Close();
     Sleep(1);
-    Talk(Sound'S5_1_2Voice.Play_51_51_02', 1, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_51_02', 1, , true, 0);
     Close();
     Sleep(2);
-    Goal_Set(1,GOAL_Action,9,,'NA','NA',,'ReacStNmFd0',FALSE,,,,);
-    Talk(Sound'S5_1_2Voice.Play_51_51_03', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , 'NA', 'NA', , 'ReacStNmFd0', false, , , , );
+    Talk(Sound'S5_1_2Voice.Play_51_51_03', 1, , true, 0);
     Close();
     Sleep(3);
-    Talk(Sound'S5_1_2Voice.Play_51_51_04', 1, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_51_04', 1, , true, 0);
     Close();
     Sleep(4);
-    Goal_Set(1,GOAL_Action,9,,'Nbac','Nbac',,'TalkStNmAA0',FALSE,,,,);
-    Talk(Sound'S5_1_2Voice.Play_51_51_05', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , 'Nbac', 'Nbac', , 'TalkStNmAA0', false, , , , );
+    Talk(Sound'S5_1_2Voice.Play_51_51_05', 1, , true, 0);
     Close();
     ResetGoals(1);
-    Goal_Default(1,GOAL_Wait,9,,,,,'ReacStNmFd0',FALSE,,,,);
+    Goal_Default(1, GOAL_Wait, 9, , , , , 'ReacStNmFd0', false, , , , );
     End();
 DeadCheck:
     Log("DeadCheck");
-    CheckIfIsDead(1,'NikoHasBeenKilledOrKnocked');
-    CheckIfIsUnconscious(1,'NikoHasBeenKilledOrKnocked');
-    CheckFlags(V5_1_2_PresidentialPalace(Level.VarObject).DarknessVault,TRUE,'End');
-    CheckFlags(GuysAreHere,TRUE,'KillNikoAndPlayerBecauseMoved');
+    CheckIfIsDead(1, 'NikoHasBeenKilledOrKnocked');
+    CheckIfIsUnconscious(1, 'NikoHasBeenKilledOrKnocked');
+    CheckVariables(V5_1_2_PresidentialPalace(Level.VarObject).DarknessVault, PEDOT_Equal, 1, 'End');
+    CheckVariables(GuysAreHere, PEDOT_Equal, 1, 'KillNikoAndPlayerBecauseMoved');
     End();
 NikoHasBeenKilledOrKnocked:
     Log("NikoHasBeenKilledOrKnocked");
-    CheckFlags(NikoIsTeleported,TRUE,'End');
-    CheckFlags(GuysAreHere,TRUE,'makeplayerkillhere');
+    CheckVariables(NikoIsTeleported, PEDOT_Equal, 1, 'End');
+    CheckVariables(GuysAreHere, PEDOT_Equal, 1, 'makeplayerkillhere');
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
     Speech(Localize("P_5_2_NikoBehavior", "Speech_0003L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_91_01', 2, 0, TR_HEADQUARTER, 0, true);
     Speech(Localize("P_5_2_NikoBehavior", "Speech_0004L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_91_02', 0, 0, TR_CONVERSATION, 0, true);
@@ -181,13 +187,13 @@ NikoHasBeenKilledOrKnocked:
 RetinalWOWSequence:
     Log("RetinalWOWSequence");
     Close();
-    SendPatternEvent('testinterroBad','StopTalkInt');
-    SendPatternEvent('LibraryMassacre','FakeEliteCrisAttack');
-    SendPatternEvent('BeAsIce','Cycle');
+    SendPatternEvent('testinterroBad', 'StopTalkInt');
+    SendPatternEvent('LibraryMassacre', 'FakeEliteCrisAttack');
+    SendPatternEvent('BeAsIce', 'Cycle');
     GoalCompleted('Retinal');
     GoalCompleted('Ark');
-    SetExclusivity(TRUE);
-    SetFlags(GuysAreHere,TRUE);
+    SetExclusivity(true);
+    ChangeVariableValue(GuysAreHere, 1, PEDVMT_SetTo);
     ResetGoals(3);
     ResetGoals(6);
     ResetGoals(5);
@@ -202,96 +208,96 @@ RetinalWOWSequence:
     Teleport(7, 'BasementBloodbathStart3');
     Teleport(8, 'BasementBloodbathStart2');
     Teleport(9, 'BasementBloodbathStart1');
-    Goal_Set(3,GOAL_MoveTo,9,,,,'NikoPosition',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Guard,8,,'NikoAfterReleaseAA','NikoAfterReleaseAA','NikoPosition',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(6,GOAL_MoveTo,9,,,,'EscortPosition',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(6,GOAL_Guard,8,,'PLAYER','PLAYER','EscortPosition',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(5,GOAL_MoveTo,9,,,,'NewTelForSecMeat',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(5,GOAL_Guard,8,,'PLAYER','PLAYER','NewTelForSecMeat',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'NewPositionForSix',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(4,GOAL_Guard,8,,'PLAYER','PLAYER','NewPositionForSix',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(7,GOAL_MoveTo,9,,,,'EscortPositionfrooo',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(7,GOAL_Guard,8,,'PLAYER','PLAYER','EscortPositionfrooo',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(8,GOAL_MoveTo,9,,,,'CoverSyandBy',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(8,GOAL_Guard,8,,'PLAYER','PLAYER','CoverSyandBy',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(9,GOAL_MoveTo,9,,,,'BetterPosichionA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(9,GOAL_Guard,8,,'PLAYER','PLAYER','BetterPosichionA',,FALSE,,MOVE_JogAlert,,MOVE_CrouchJog);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'NikoPosition', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Guard, 8, , 'NikoAfterReleaseAA', 'NikoAfterReleaseAA', 'NikoPosition', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(6, GOAL_MoveTo, 9, , , , 'EscortPosition', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(6, GOAL_Guard, 8, , 'PLAYER', 'PLAYER', 'EscortPosition', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(5, GOAL_MoveTo, 9, , , , 'NewTelForSecMeat', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(5, GOAL_Guard, 8, , 'PLAYER', 'PLAYER', 'NewTelForSecMeat', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'NewPositionForSix', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(4, GOAL_Guard, 8, , 'PLAYER', 'PLAYER', 'NewPositionForSix', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(7, GOAL_MoveTo, 9, , , , 'EscortPositionfrooo', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(7, GOAL_Guard, 8, , 'PLAYER', 'PLAYER', 'EscortPositionfrooo', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(8, GOAL_MoveTo, 9, , , , 'CoverSyandBy', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(8, GOAL_Guard, 8, , 'PLAYER', 'PLAYER', 'CoverSyandBy', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(9, GOAL_MoveTo, 9, , , , 'BetterPosichionA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(9, GOAL_Guard, 8, , 'PLAYER', 'PLAYER', 'BetterPosichionA', , false, , MOVE_JogAlert, , MOVE_CrouchJog);
     Sleep(1);
-    Talk(Sound'S5_1_2Voice.Play_51_55_01', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_02', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_03', 3, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_01', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_02', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_03', 3, , true, 0);
     Close();
     End();
 Released:
     Log("Released");
     AddNote("", "P_5_2_NikoBehavior", "Note_0033L", "Localization\\P_5_1_2_PresidentialPalace");
 	PlaySound(Sound'FisherVoice.Play_Sq_FisherHeartBeat', SLOT_Ambient);
-    CheckFlags(GuysAreHere,FALSE,'End');
+    CheckVariables(GuysAreHere, PEDOT_Equal, 0, 'End');
     EchelonGameInfo(Level.Game).pPlayer.bDisableWhistle = true; // Joshua - Prevent the whistle while surrounded
-    SetFlags(V5_1_2_PresidentialPalace(Level.VarObject).NowSurrounded,TRUE);
+    ChangeVariableValue(V5_1_2_PresidentialPalace(Level.VarObject).NowSurrounded, 1, PEDVMT_SetTo);
     ResetGoals(1);
-    ChangeState(1,'s_default');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'NikoAfterReleaseAA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Wait,8,,,,'BasementBloodbathElite1',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    ChangeState(1, 's_default');
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'NikoAfterReleaseAA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Wait, 8, , , , 'BasementBloodbathElite1', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(2);
-    Talk(Sound'S5_1_2Voice.Play_51_55_04', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_05', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_06', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_07', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_08', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_09', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_10', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_11', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_12', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_13', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_14', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_15', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_16', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_17', 1, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_55_18', 3, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_04', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_05', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_06', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_07', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_08', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_09', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_10', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_11', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_12', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_13', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_14', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_15', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_16', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_17', 1, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_55_18', 3, , true, 0);
     Close();
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'NikoTalking',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,8,,,,'EscortServA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'OhMickeyYouSoFineA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,6,,,,'OhMickeyYouSoFineA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'NikoTalking', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'EscortServA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'OhMickeyYouSoFineA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 6, , , , 'OhMickeyYouSoFineA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(3);
     ResetGoals(3);
-    Goal_Default(3,GOAL_Guard,9,,'PLAYER','PLAYER','NikoPosition',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Talk(Sound'S5_1_2Voice.Play_51_55_19', 3, , TRUE, 0);
+    Goal_Default(3, GOAL_Guard, 9, , 'PLAYER', 'PLAYER', 'NikoPosition', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Talk(Sound'S5_1_2Voice.Play_51_55_19', 3, , true, 0);
     ResetGoals(6);
-    Goal_Set(6,GOAL_MoveTo,9,,,,'EscortServA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(6,GOAL_MoveTo,8,,,,'OhMickeyYouSoFineA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(6,GOAL_Guard,7,,,,'OhMickeyYouSoFineA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(6, GOAL_MoveTo, 9, , , , 'EscortServA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(6, GOAL_MoveTo, 8, , , , 'OhMickeyYouSoFineA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(6, GOAL_Guard, 7, , , , 'OhMickeyYouSoFineA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Close();
     ResetGoals(8);
-    Goal_Set(8,GOAL_MoveTo,9,,,,'EscortServA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(8,GOAL_MoveTo,8,,,,'OhMickeyYouSoFineA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(8,GOAL_Guard,7,,,,'OhMickeyYouSoFineA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(8, GOAL_MoveTo, 9, , , , 'EscortServA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(8, GOAL_MoveTo, 8, , , , 'OhMickeyYouSoFineA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(8, GOAL_Guard, 7, , , , 'OhMickeyYouSoFineA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Sleep(2);
     SendUnrealEvent('SaveWhoAreYou');
     Sleep(1);
     Speech(Localize("P_5_2_NikoBehavior", "Speech_0007L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_56_01', 2, 0, TR_HEADQUARTER, 0, false);
     Close();
     Sleep(2);
-    Talk(Sound'S5_1_2Voice.Play_51_57_01', 3, , TRUE, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_57_01', 3, , true, 0);
     Close();
 lightsOFF:
     Log("lightsOFF");
     SendUnrealEvent('DARKNESS');
     SendUnrealEvent('ESam');
-    SendPatternEvent('BeAsIce','End');
-    SetFlags(DontMove,FALSE);
-    SetFlags(V5_1_2_PresidentialPalace(Level.VarObject).DarknessVault,TRUE);
+    SendPatternEvent('BeAsIce', 'End');
+    ChangeVariableValue(DontMove, 0, PEDVMT_SetTo);
+    ChangeVariableValue(V5_1_2_PresidentialPalace(Level.VarObject).DarknessVault, 1, PEDVMT_SetTo);
     EchelonGameInfo(Level.Game).pPlayer.bDisableWhistle = false; // Joshua - Prevent the whistle while surrounded
-    DisableMessages(TRUE, FALSE);
+    DisableMessages(true, false);
     ePawn(Characters[3].Pawn).Bark_Type = BARK_LightsOut;
     Talk(ePawn(Characters[3].Pawn).Sounds_Barks, 3, 0, false);
-    Goal_Set(3,GOAL_Action,9,,,,,'ReacStAlFd0',FALSE,,,,);
-    Goal_Set(5,GOAL_Action,9,,,,,'ReacStAlFd0',FALSE,,,,);
-    Goal_Set(4,GOAL_Action,9,,,,,'ReacStNmFd0',FALSE,,,,);
-    Goal_Set(7,GOAL_Action,9,,,,,'ReacStAlFd0',FALSE,,,,);
-    Goal_Set(9,GOAL_Action,9,,,,,'ReacStNmFd0',FALSE,,,,);
+    Goal_Set(3, GOAL_Action, 9, , , , , 'ReacStAlFd0', false, , , , );
+    Goal_Set(5, GOAL_Action, 9, , , , , 'ReacStAlFd0', false, , , , );
+    Goal_Set(4, GOAL_Action, 9, , , , , 'ReacStNmFd0', false, , , , );
+    Goal_Set(7, GOAL_Action, 9, , , , , 'ReacStAlFd0', false, , , , );
+    Goal_Set(9, GOAL_Action, 9, , , , , 'ReacStNmFd0', false, , , , );
     Sleep(4);
 	PlaySound(Sound'FisherVoice.Stop_Sq_FisherHeartBeat', SLOT_Ambient);
 	SoundActors[0].PlaySound(Sound'FisherEquipement.Play_GoggleRun', SLOT_SFX);
@@ -300,43 +306,43 @@ lightsOFF:
     ResetGoals(4);
     ResetGoals(7);
     ResetGoals(9);
-    ChangeState(3,'s_alert');
-    ChangeState(5,'s_alert');
-    ChangeState(4,'s_alert');
-    ChangeState(7,'s_alert');
-    ChangeState(9,'s_alert');
-    Goal_Set(3,GOAL_MoveAndAttack,9,,,,'CornerVaultCaas',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Attack,8,,'PLAYER','PLAYER','CornerVaultCaas',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(5,GOAL_MoveAndAttack,9,,'PLAYER','PLAYER','CornerVaultCaas',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Default(5,GOAL_Attack,8,,'PLAYER','PLAYER','CornerVaultCaas',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Set(4,GOAL_MoveAndAttack,9,,,,'CoverSyandBy',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Default(4,GOAL_Attack,8,,'PLAYER','PLAYER','CoverSyandBy',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Set(7,GOAL_MoveAndAttack,9,,,,'CoverExitaassw',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Set(7,GOAL_MoveAndAttack,8,,,,'WayToLibThree',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(7,GOAL_Attack,7,,'PLAYER','PLAYER','WayToLibThree',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(9,GOAL_MoveAndAttack,9,,'PLAYER','PLAYER','NikoTalking',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(9,GOAL_Attack,8,,'PLAYER','PLAYER','NikoTalking',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    ChangeState(3, 's_alert');
+    ChangeState(5, 's_alert');
+    ChangeState(4, 's_alert');
+    ChangeState(7, 's_alert');
+    ChangeState(9, 's_alert');
+    Goal_Set(3, GOAL_MoveAndAttack, 9, , , , 'CornerVaultCaas', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'CornerVaultCaas', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(5, GOAL_MoveAndAttack, 9, , 'PLAYER', 'PLAYER', 'CornerVaultCaas', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Default(5, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'CornerVaultCaas', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Set(4, GOAL_MoveAndAttack, 9, , , , 'CoverSyandBy', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Default(4, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'CoverSyandBy', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Set(7, GOAL_MoveAndAttack, 9, , , , 'CoverExitaassw', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Set(7, GOAL_MoveAndAttack, 8, , , , 'WayToLibThree', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(7, GOAL_Attack, 7, , 'PLAYER', 'PLAYER', 'WayToLibThree', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(9, GOAL_MoveAndAttack, 9, , 'PLAYER', 'PLAYER', 'NikoTalking', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(9, GOAL_Attack, 8, , 'PLAYER', 'PLAYER', 'NikoTalking', , false, , MOVE_JogAlert, , MOVE_JogAlert);
 JumpFromThreeStooges:
     Log("JumpFromThreeStooges");
     Teleport(1, 'TelNPCOFFa');
-    SetFlags(NikoIsTeleported,TRUE);
+    ChangeVariableValue(NikoIsTeleported, 1, PEDVMT_SetTo);
     Teleport(6, 'TelNPCOFFb');
     Teleport(8, 'TelNPCOFFc');
-    KillNPC(6, FALSE, FALSE);
-    KillNPC(8, FALSE, FALSE);
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(6, false, false);
+    KillNPC(8, false, false);
+    KillNPC(1, false, false);
     End();
 KillNikoAndPlayerBecauseMoved:
     Log("KillNikoAndPlayerBecauseMoved");
-    CheckFlags(V5_1_2_PresidentialPalace(Level.VarObject).DarknessVault,TRUE,'End');
-    CheckFlags(GuysAreHere,FALSE,'End');
+    CheckVariables(V5_1_2_PresidentialPalace(Level.VarObject).DarknessVault, PEDOT_Equal, 1, 'End');
+    CheckVariables(GuysAreHere, PEDOT_Equal, 0, 'End');
 makeplayerkillhere:
     Log("makeplayerkillhere");
     Close();
     ePawn(Characters[3].Pawn).Bark_Type = BARK_ShootHim;
     Talk(ePawn(Characters[3].Pawn).Sounds_Barks, 3, 0, false);
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     ResetGoals(9);
     ResetGoals(8);
     ResetGoals(7);
@@ -345,14 +351,14 @@ makeplayerkillhere:
     ResetGoals(6);
     ResetGoals(3);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'WayToLibOne',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Attack,9,,'PLAYER','PLAYER',,,TRUE,,,,);
-    Goal_Default(8,GOAL_Attack,9,,'PLAYER','PLAYER',,,FALSE,,,,);
-    Goal_Default(6,GOAL_Attack,9,,'PLAYER','PLAYER',,,TRUE,,,,);
-    Goal_Default(5,GOAL_Attack,9,,'PLAYER','PLAYER',,,TRUE,,,,);
-    Goal_Default(4,GOAL_Attack,9,,'PLAYER','PLAYER',,,TRUE,,,,);
-    Goal_Default(7,GOAL_Attack,9,,'PLAYER','PLAYER',,,TRUE,,,,);
-    Goal_Default(9,GOAL_Attack,9,,'PLAYER','PLAYER',,,TRUE,,,,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'WayToLibOne', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , true, , , , );
+    Goal_Default(8, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , false, , , , );
+    Goal_Default(6, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , true, , , , );
+    Goal_Default(5, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , true, , , , );
+    Goal_Default(4, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , true, , , , );
+    Goal_Default(7, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , true, , , , );
+    Goal_Default(9, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , true, , , , );
     Sleep(1);
     ResetGoals(9);
     ResetGoals(8);
@@ -361,45 +367,43 @@ makeplayerkillhere:
     ResetGoals(5);
     ResetGoals(6);
     ResetGoals(3);
-    Goal_Default(9,GOAL_Attack,9,,'NikoSucks','NikoSucks',,,FALSE,,,,);
-    Goal_Default(8,GOAL_Attack,9,,'NikoSucks','NikoSucks',,,FALSE,,,,);
-    Goal_Default(7,GOAL_Attack,9,,'NikoSucks','NikoSucks',,,FALSE,,,,);
-    Goal_Default(4,GOAL_Attack,9,,'NikoSucks','NikoSucks',,,FALSE,,,,);
-    Goal_Default(5,GOAL_Attack,9,,'NikoSucks','NikoSucks',,,FALSE,,,,);
-    Goal_Default(6,GOAL_Attack,9,,'NikoSucks','NikoSucks',,,FALSE,,,,);
-    Goal_Default(3,GOAL_Attack,9,,'NikoSucks','NikoSucks',,,FALSE,,,,);
+    Goal_Default(9, GOAL_Attack, 9, , 'NikoSucks', 'NikoSucks', , , false, , , , );
+    Goal_Default(8, GOAL_Attack, 9, , 'NikoSucks', 'NikoSucks', , , false, , , , );
+    Goal_Default(7, GOAL_Attack, 9, , 'NikoSucks', 'NikoSucks', , , false, , , , );
+    Goal_Default(4, GOAL_Attack, 9, , 'NikoSucks', 'NikoSucks', , , false, , , , );
+    Goal_Default(5, GOAL_Attack, 9, , 'NikoSucks', 'NikoSucks', , , false, , , , );
+    Goal_Default(6, GOAL_Attack, 9, , 'NikoSucks', 'NikoSucks', , , false, , , , );
+    Goal_Default(3, GOAL_Attack, 9, , 'NikoSucks', 'NikoSucks', , , false, , , , );
     Sleep(0.25);
-    KillNPC(0, FALSE, FALSE);
+    KillNPC(0, false, false);
     Sleep(0.50);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 TeleportThreeStooges:
     Log("TeleportThreeStooges");
-    DisableMessages(TRUE, TRUE);
-    SetExclusivity(TRUE);
+    DisableMessages(true, true);
+    SetExclusivity(true);
     ResetGoals(3);
     ResetGoals(5);
     ResetGoals(4);
     ResetGoals(7);
     ResetGoals(9);
     ChangeGroupState('s_default');
-    Goal_Default(3,GOAL_Search,9,,,,'CornerVaultCaas',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(5,GOAL_Search,9,,,,'SearchTestLas',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(4,GOAL_Search,9,,,,'OtherVaultSeercha',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(7,GOAL_Search,9,,,,'NearVaultExcar',,FALSE,,MOVE_Search,,MOVE_Search);
-    Goal_Default(9,GOAL_Search,9,,,,'BasementBloodbathStart5',,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Default(3, GOAL_Search, 9, , , , 'CornerVaultCaas', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(5, GOAL_Search, 9, , , , 'SearchTestLas', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(4, GOAL_Search, 9, , , , 'OtherVaultSeercha', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(7, GOAL_Search, 9, , , , 'NearVaultExcar', , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(9, GOAL_Search, 9, , , , 'BasementBloodbathStart5', , false, , MOVE_Search, , MOVE_Search);
     Sleep(0.50);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 LambertWantsNikoDead:
     Log("LambertWantsNikoDead");
-    CheckFlags(DontMove,TRUE,'End');
-    CheckFlags(LambertHasSpoken,TRUE,'End');
-    SetFlags(LambertHasSpoken,TRUE);
-    SendPatternEvent('GoalBogus','NikoKillOrder');
+    CheckVariables(DontMove, PEDOT_Equal, 1, 'End');
+    CheckVariables(LambertHasSpoken, PEDOT_Equal, 1, 'End');
+    ChangeVariableValue(LambertHasSpoken, 1, PEDVMT_SetTo);
+    SendPatternEvent('GoalBogus', 'NikoKillOrder');
     Jump('TeleportThreeStooges');
 End:
     End();
-
 }
-

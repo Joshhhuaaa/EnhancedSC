@@ -9,7 +9,6 @@ class P_1_2_2DefMin_PostWooRapel extends EPattern;
 
 var int WentTrough;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "WentTrough =" @ WentTrough $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -42,26 +50,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    WentTrough=0;
+        bInit = true;
+        WentTrough = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 ToGun:
     Log("ToGun");
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).AlarmSentByWindow,TRUE,'End');
-    SetFlags(V1_2_2DefenseMinistry(Level.VarObject).AlarmSentByWindow,TRUE);
-    SendPatternEvent('SecondPossibleAlarm','AlarmEndLevel');
-    SendPatternEvent('ThirdPossibleAlarm','AlarmEndLevel');
-    Goal_Default(2,GOAL_Patrol,9,,,,'WindowPanicA',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).AlarmSentByWindow, PEDOT_Equal, 1, 'End');
+    ChangeVariableValue(V1_2_2DefenseMinistry(Level.VarObject).AlarmSentByWindow, 1, PEDVMT_SetTo);
+    SendPatternEvent('SecondPossibleAlarm', 'AlarmEndLevel');
+    SendPatternEvent('ThirdPossibleAlarm', 'AlarmEndLevel');
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'WindowPanicA', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 GrinkoCallParking:
     Log("GrinkoCallParking");
@@ -74,6 +79,4 @@ NoPlayIntComm:
     Close();
 End:
     End();
-
 }
-

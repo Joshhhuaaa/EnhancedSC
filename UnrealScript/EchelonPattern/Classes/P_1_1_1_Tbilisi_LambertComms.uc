@@ -13,7 +13,6 @@ var int Civil02Dead;
 var int Civil03Dead;
 var int WindowBroken;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -26,6 +25,18 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Civil01Dead =" @ Civil01Dead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Civil02Dead =" @ Civil02Dead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Civil03Dead =" @ Civil03Dead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WindowBroken =" @ WindowBroken $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -69,21 +80,18 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Civil01Dead=0;
-    Civil02Dead=0;
-    Civil03Dead=0;
-    WindowBroken=0;
+        bInit = true;
+        Civil01Dead = 0;
+        Civil02Dead = 0;
+        Civil03Dead = 0;
+        WindowBroken = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This pattern deals with all of the Lambert Communications for the level.");
 FindBox:
@@ -97,9 +105,9 @@ BoxFound:
     Log("Sam finds Blausteins black box");
     Sleep(3);
     // Joshua - No longer necessary to jam this door, will fail mission when reaching streets without black box instead
-    //LockDoor('BlausteinsBalcony', FALSE, TRUE);
+    // LockDoor('BlausteinsBalcony', false, true);
     GoalCompleted('BLACKBOX');
-    SetFlags(V1_1_1Tbilisi(Level.VarObject).GoalBlackBox,TRUE);
+    ChangeVariableValue(V1_1_1Tbilisi(Level.VarObject).GoalBlackBox, 1, PEDVMT_SetTo);
     AddGoal('DEADDROP', "", 6, "", "P_1_1_1_Tbilisi_LambertComms", "Goal_0079L", "Localization\\P_1_1_1Tbilisi", "P_1_1_1_Tbilisi_LambertComms", "Goal_0092L", "Localization\\P_1_1_1Tbilisi");
     Speech(Localize("P_1_1_1_Tbilisi_LambertComms", "Speech_0036L", "Localization\\P_1_1_1Tbilisi"), Sound'S1_1_1Voice.Play_11_25_01', 1, 2, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_1_1_1_Tbilisi_LambertComms", "Speech_0038L", "Localization\\P_1_1_1Tbilisi"), Sound'S1_1_1Voice.Play_11_25_02', 0, 0, TR_HEADQUARTER, 0, false);
@@ -113,8 +121,8 @@ BoxFound:
 SafeStreets:
     Log("Lambert tells Sam its okay to go down to street level.");
     // Joshua - Player hasn't gotten black box, so the streets are still restricted
-    CheckFlags(V1_1_1Tbilisi(Level.VarObject).GoalBlackBox,FALSE,'SamOnStreets');
-    SetFlags(V1_1_1Tbilisi(Level.VarObject).GoalStreets,TRUE);
+    CheckVariables(V1_1_1Tbilisi(Level.VarObject).GoalBlackBox, PEDOT_Equal, 0, 'SamOnStreets');
+    ChangeVariableValue(V1_1_1Tbilisi(Level.VarObject).GoalStreets, 1, PEDVMT_SetTo);
     GoalCompleted('STREETS');
     SendUnrealEvent('BackStreetColWall');
     Speech(Localize("P_1_1_1_Tbilisi_LambertComms", "Speech_0040L", "Localization\\P_1_1_1Tbilisi"), Sound'S1_1_1Voice.Play_11_12_01', 1, 0, TR_HEADQUARTER, 0, false);
@@ -123,10 +131,10 @@ SafeStreets:
     End();
 SamOnStreets:
     Log("Lambert pulls the plug because Sam went down to the streets.");
-    CheckFlags(V1_1_1Tbilisi(Level.VarObject).GoalStreets,TRUE,'DoNothing');
+    CheckVariables(V1_1_1Tbilisi(Level.VarObject).GoalStreets, PEDOT_Equal, 1, 'DoNothing');
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    SetExclusivity(TRUE);
+    DisableMessages(true, true);
+    SetExclusivity(true);
     PlayerMove(false);
     Speech(Localize("P_1_1_1_Tbilisi_LambertComms", "Speech_0045L", "Localization\\P_1_1_1Tbilisi"), Sound'S1_1_Voice.Play_11_99_01', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
@@ -139,18 +147,18 @@ DeadDrop:
     End();
 BloodyMurder:
     Log("Sam is killing non-hostile civilians");
-    SetExclusivity(TRUE);
-    CheckFlags(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1,TRUE,'StrikeTwo');
-    SetFlags(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1,TRUE);
+    SetExclusivity(true);
+    CheckVariables(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1, PEDOT_Equal, 1, 'StrikeTwo');
+    ChangeVariableValue(VGame(EchelonGameInfo(Level.Game).VarObject).GameVar1, 1, PEDVMT_SetTo);
     Speech(Localize("P_1_1_1_Tbilisi_LambertComms", "Speech_0083L", "Localization\\P_1_1_1Tbilisi"), Sound'S1_1_Voice.Play_11_90_01', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 StrikeTwo:
     Log("Sam has killed two civilians. Launching Game Over");
     SetProfileDeletion();
-    SetExclusivity(TRUE);
-    DisableMessages(TRUE, TRUE);
+    SetExclusivity(true);
+    DisableMessages(true, true);
     PlayerMove(false);
     Speech(Localize("P_1_1_1_Tbilisi_LambertComms", "Speech_0084L", "Localization\\P_1_1_1Tbilisi"), Sound'S1_1_Voice.Play_11_90_02', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
@@ -161,10 +169,8 @@ DoNothing:
     End();
 LevelChange:
     Log("Going to 1_1_2");
-    CheckFlags(V1_1_1Tbilisi(Level.VarObject).GoalBlackBox,FALSE,'DoNothing');
-    CheckFlags(V1_1_1Tbilisi(Level.VarObject).GoalStreets,FALSE,'DoNothing');
-    LevelChange("1_1_2Tbilisi.unr");
+    CheckVariables(V1_1_1Tbilisi(Level.VarObject).GoalBlackBox, PEDOT_Equal, 0, 'DoNothing');
+    CheckVariables(V1_1_1Tbilisi(Level.VarObject).GoalStreets, PEDOT_Equal, 0, 'DoNothing');
+    LevelChange("1_1_2Tbilisi");
     End();
-
 }
-

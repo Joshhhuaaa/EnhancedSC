@@ -8,7 +8,6 @@ class P_1_1_1_Tbilisi_DrunkTicker extends EPattern;
 var int AlreadyDown;
 var int DrunkCounted;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -29,6 +28,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "AlreadyDown =" @ AlreadyDown $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DrunkCounted =" @ DrunkCounted $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -40,55 +49,49 @@ function InitPattern()
         if (P.name == 'ERussianCivilian1')
         {
             Characters[1] = P.controller;
-             // Joshua - Blocking this drunk to prevent an additional "intruder" stat if the cops see you
-            EAIController(Characters[1]).bBlockDetection = true;
+            EAIController(Characters[1]).bBlockDetection = true; // Joshua - Blocking this drunk to prevent an additional "intruder" stat if the cops see you
         }
     }
 
     if (!bInit)
     {
-    bInit=TRUE;
-    AlreadyDown=0;
-    DrunkCounted=0;
+        bInit = true;
+        AlreadyDown = 0;
+        DrunkCounted = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This is the pattern that kills or knocks out the drunk and determines the police repsonse");
 Knocked:
     Log("The drunk is Unconscious.");
-    CheckFlags(AlreadyDown,TRUE,'DoNothing');
-    SetFlags(AlreadyDown,TRUE);
+    CheckVariables(AlreadyDown, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(AlreadyDown, 1, PEDVMT_SetTo);
     ResetGoals(1);
-    CheckFlags(V1_1_1Tbilisi(Level.VarObject).OKtoKODrunk,TRUE,'LiquoredUp');
-    KillNPC(1, TRUE, FALSE);
+    CheckVariables(V1_1_1Tbilisi(Level.VarObject).OKtoKODrunk, PEDOT_Equal, 1, 'LiquoredUp');
+    KillNPC(1, true, false);
     End();
 LiquoredUp:
     Log("He's been knocked by the liquor");
-    SendPatternEvent('CopsAndDrunk','CopsReportDrunk');
-    KillNPC(1, TRUE, TRUE);
+    SendPatternEvent('CopsAndDrunk', 'CopsReportDrunk');
+    KillNPC(1, true, true);
     End();
 Killed:
     Log("The drunk is going down because Sam attacked him.");
-    CheckFlags(AlreadyDown,TRUE,'Murder');
-    SetFlags(AlreadyDown,TRUE);
+    CheckVariables(AlreadyDown, PEDOT_Equal, 1, 'Murder');
+    ChangeVariableValue(AlreadyDown, 1, PEDVMT_SetTo);
     ResetGoals(1);
 Murder:
     Log("The drunk is dead because of Sam, informing Lambert AI");
-    CheckFlags(DrunkCounted,TRUE,'DoNothing');
-    SetFlags(DrunkCounted,TRUE);
-    SendPatternEvent('LambertAI','BloodyMurder');
+    CheckVariables(DrunkCounted, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(DrunkCounted, 1, PEDVMT_SetTo);
+    SendPatternEvent('LambertAI', 'BloodyMurder');
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

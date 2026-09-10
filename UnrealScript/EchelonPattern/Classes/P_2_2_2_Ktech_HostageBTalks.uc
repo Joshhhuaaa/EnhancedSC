@@ -9,7 +9,6 @@ class P_2_2_2_Ktech_HostageBTalks extends EPattern;
 
 var int FirstTalkDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "FirstTalkDone =" @ FirstTalkDone $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,35 +46,30 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    FirstTalkDone=0;
+        bInit = true;
+        FirstTalkDone = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 HostageB:
     Log("When you talk to hostages B");
-    CheckFlags(FirstTalkDone,TRUE,'HostageBBark');
-    SetFlags(FirstTalkDone,TRUE);
-    Goal_Set(1,GOAL_Action,9,,,,,'PrsoCrAlAA0',FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Talk(Sound'S2_2_2Voice.Play_22_34_05', 1, , TRUE, 0);
+    CheckVariables(FirstTalkDone, PEDOT_Equal, 1, 'HostageBBark');
+    ChangeVariableValue(FirstTalkDone, 1, PEDVMT_SetTo);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PrsoCrAlAA0', false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Talk(Sound'S2_2_2Voice.Play_22_34_05', 1, , true, 0);
     Close();
     End();
 HostageBBark:
     Log("HostageBBark");
-    Goal_Set(1,GOAL_Action,9,,,,,'PrsoCrAlBB0',FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Default(1,GOAL_Wait,8,,,,,'WaitCrAlFd0',FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Talk(Sound'S2_2_2Voice.Play_22_34_06', 1, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'PrsoCrAlBB0', false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Default(1, GOAL_Wait, 8, , , , , 'WaitCrAlFd0', false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Talk(Sound'S2_2_2Voice.Play_22_34_06', 1, , true, 0);
     Close();
     EndConversation();
     End();
-
 }
-

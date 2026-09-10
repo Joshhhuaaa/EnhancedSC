@@ -6,7 +6,6 @@ class P_4_3_2_ThermalKeypadB extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -41,28 +48,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 ThermalKeypadB:
     Log("ThermalKeypadB");
-    Goal_Default(1,GOAL_Guard,9,,'Warehousepatrolfocus01',,'ThermalKeypadBNode02',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Guard, 9, , 'Warehousepatrolfocus01', , 'ThermalKeypadBNode02', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     End();
 KeypadBKillNPC:
     Log("Check If Sam has killed the NPC AFTER the keypad");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).CanKillKeypadB,TRUE,'KillOK');
-    SendPatternEvent('LambertComms','KeypadFailedA');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).CanKillKeypadB, PEDOT_Equal, 1, 'KillOK');
+    SendPatternEvent('LambertComms', 'KeypadFailedA');
 KillOK:
     End();
-
 }
-

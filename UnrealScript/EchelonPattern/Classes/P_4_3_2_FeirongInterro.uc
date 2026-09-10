@@ -10,7 +10,6 @@ class P_4_3_2_FeirongInterro extends EPattern;
 var int Once;
 var int Twice;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -23,6 +22,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Once =" @ Once $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Twice =" @ Twice $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,57 +48,52 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Once=0;
-    Twice=0;
+        bInit = true;
+        Once = 0;
+        Twice = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 FeirongIntelA:
     Log("FeirongIntelA");
-    CheckFlags(Once,TRUE,'FeirongIntelB');
-    SetFlags(Once,TRUE);
-    Talk(Sound'S4_3_2Voice.Play_43_46_01', 0, , TRUE, 0);
-    Talk(Sound'S4_3_2Voice.Play_43_46_02', 1, , TRUE, 0);
-    Talk(Sound'S4_3_2Voice.Play_43_46_03', 0, , TRUE, 0);
-    Talk(Sound'S4_3_2Voice.Play_43_46_04', 1, , TRUE, 0);
-    Talk(Sound'S4_3_2Voice.Play_43_46_05', 0, , TRUE, 0);
+    CheckVariables(Once, PEDOT_Equal, 1, 'FeirongIntelB');
+    ChangeVariableValue(Once, 1, PEDVMT_SetTo);
+    Talk(Sound'S4_3_2Voice.Play_43_46_01', 0, , true, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_02', 1, , true, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_03', 0, , true, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_04', 1, , true, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_05', 0, , true, 0);
     Close();
     End();
 FeirongIntelB:
     Log("FeirongIntelB");
-    CheckFlags(Twice,TRUE,'RandomCalisse');
-    SetFlags(Twice,TRUE);
-    Talk(Sound'S4_3_2Voice.Play_43_46_06', 0, , TRUE, 0);
-    Talk(Sound'S4_3_2Voice.Play_43_46_07', 1, , TRUE, 0);
-    Talk(Sound'S4_3_2Voice.Play_43_46_08', 0, , TRUE, 0);
-    Talk(Sound'S4_3_2Voice.Play_43_46_09', 1, , TRUE, 0);
+    CheckVariables(Twice, PEDOT_Equal, 1, 'RandomCalisse');
+    ChangeVariableValue(Twice, 1, PEDVMT_SetTo);
+    Talk(Sound'S4_3_2Voice.Play_43_46_06', 0, , true, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_07', 1, , true, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_08', 0, , true, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_09', 1, , true, 0);
     Close();
     End();
 RandomCalisse:
     Log("RandomCalisse");
     Log("These two RED commands should solve PC Bug 377. If it doesn't, talk to Clint");
     EndConversation();
-    JumpRandom('FeirongIntelC', 0.50, 'FeirongIntelD', 1.00, , , , , ,);
+    JumpRandom('FeirongIntelC', 0.50, 'FeirongIntelD', 1.00, , , , , , );
     End();
 FeirongIntelC:
     Log("FeirongIntelC");
-    Talk(Sound'S4_3_2Voice.Play_43_46_10', 1, , TRUE, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_10', 1, , true, 0);
     Close();
     End();
 FeirongIntelD:
     Log("FeirongIntelD");
-    Talk(Sound'S4_3_2Voice.Play_43_46_11', 1, , TRUE, 0);
+    Talk(Sound'S4_3_2Voice.Play_43_46_11', 1, , true, 0);
     Close();
     End();
-
 }
-

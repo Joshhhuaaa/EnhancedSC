@@ -8,7 +8,6 @@ class P_4_2_2_Abt_TheHosTalk1 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,36 +44,31 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 UShostage0:
     Log("");
-    JumpRandom('Talk1', 0.34, 'Talk2', 0.67, 'Talk3', 1.00, , , ,);
+    JumpRandom('Talk1', 0.34, 'Talk2', 0.67, 'Talk3', 1.00, , , , );
 Talk1:
     Log("");
-    Talk(Sound'S4_2_2Voice.Play_42_51_01', 1, , TRUE, 0);
+    Talk(Sound'S4_2_2Voice.Play_42_51_01', 1, , true, 0);
     Close();
     End();
 Talk2:
     Log("");
-    Talk(Sound'S4_2_2Voice.Play_42_51_02', 1, , TRUE, 0);
+    Talk(Sound'S4_2_2Voice.Play_42_51_02', 1, , true, 0);
     Close();
     End();
 Talk3:
     Log("");
-    Talk(Sound'S4_2_2Voice.Play_42_51_03', 1, , TRUE, 0);
+    Talk(Sound'S4_2_2Voice.Play_42_51_03', 1, , true, 0);
     Close();
     End();
-
 }
-

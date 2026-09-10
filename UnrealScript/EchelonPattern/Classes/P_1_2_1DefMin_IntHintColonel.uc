@@ -8,7 +8,6 @@ class P_1_2_1DefMin_IntHintColonel extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -39,58 +46,53 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TurnOn:
     Log("TurnOn");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted,TRUE,'GoTurnOn');
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).HallwayAlerted,TRUE,'GoTurnOn');
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted, PEDOT_Equal, 1, 'GoTurnOn');
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).HallwayAlerted, PEDOT_Equal, 1, 'GoTurnOn');
     End();
 GoTurnOn:
     Log("GoTurnOn");
-    Goal_Set(1,GOAL_MoveTo,9,,,,'InConfRoom',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_InteractWith,8,,,,'LonerTurnOn',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,7,,,,'Joey_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Patrol,6,,,,'Joey_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'InConfRoom', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_InteractWith, 8, , , , 'LonerTurnOn', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'Joey_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 6, , , , 'Joey_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 SpiterStart:
     Log("SpiterStart");
     ResetGoals(1);
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted,TRUE,'SkipSpitConv');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'SpitSpot',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Set(1,GOAL_Guard,8,,'SpitThis','SpitThis','SpitSpot',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Patrol,1,,,,'Joey_150',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted,TRUE,'SkipSpitConv');
-    Talk(Sound'S1_2_1Voice.Play_12_22_01', 1, , TRUE, 0);
-    Talk(Sound'S1_2_1Voice.Play_12_22_02', 2, , TRUE, 0);
-    Talk(Sound'S1_2_1Voice.Play_12_22_03', 1, , TRUE, 0);
-    Talk(Sound'S1_2_1Voice.Play_12_22_04', 2, , TRUE, 0);
-    Talk(Sound'S1_2_1Voice.Play_12_22_05', 1, , FALSE, 0);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted, PEDOT_Equal, 1, 'SkipSpitConv');
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'SpitSpot', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_Guard, 8, , 'SpitThis', 'SpitThis', 'SpitSpot', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Patrol, 1, , , , 'Joey_150', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).CooksAlerted, PEDOT_Equal, 1, 'SkipSpitConv');
+    Talk(Sound'S1_2_1Voice.Play_12_22_01', 1, , true, 0);
+    Talk(Sound'S1_2_1Voice.Play_12_22_02', 2, , true, 0);
+    Talk(Sound'S1_2_1Voice.Play_12_22_03', 1, , true, 0);
+    Talk(Sound'S1_2_1Voice.Play_12_22_04', 2, , true, 0);
+    Talk(Sound'S1_2_1Voice.Play_12_22_05', 1, , false, 0);
     Sleep(0.15);
-    Goal_Set(1,GOAL_Action,9,,,,,'CookStNmBB0',FALSE,,,,);
-    WaitForGoal(1,GOAL_Action,);
-    Talk(Sound'S1_2_1Voice.Play_12_22_06', 1, , TRUE, 0);
-    Talk(Sound'S1_2_1Voice.Play_12_22_07', 2, , TRUE, 0);
+    Goal_Set(1, GOAL_Action, 9, , , , , 'CookStNmBB0', false, , , , );
+    WaitForGoal(1, GOAL_Action, );
+    Talk(Sound'S1_2_1Voice.Play_12_22_06', 1, , true, 0);
+    Talk(Sound'S1_2_1Voice.Play_12_22_07', 2, , true, 0);
     Close();
     ResetGoals(1);
 SkipSpitConv:
     Log("SkipSpitConv");
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'Joey_0',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    Goal_Default(1,GOAL_Patrol,8,,,,'Joey_0',,FALSE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'Joey_0', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'Joey_0', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
 End:
     End();
-
 }
-

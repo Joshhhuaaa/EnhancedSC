@@ -6,7 +6,6 @@ class P_2_1_2_CIA_EndingP1 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,17 +36,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 LevOBJnoTravel:
     Log("LevOBJnoTravel");
@@ -48,6 +52,4 @@ LevOBJnoTravel:
     AddRecon(class 'EReconMapCIA2');
     AddGoal('GoalFatality', "", 10, "", "P_2_1_2_CIA_EndingP1", "Goal_0003L", "Localization\\P_2_1_2CIA", "P_2_1_2_CIA_EndingP1", "Goal_0004L", "Localization\\P_2_1_2CIA");
     End();
-
 }
-

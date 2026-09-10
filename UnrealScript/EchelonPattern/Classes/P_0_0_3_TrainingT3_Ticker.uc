@@ -6,7 +6,6 @@ class P_0_0_3_TrainingT3_Ticker extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,41 +20,45 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
 
     Super.InitPattern();
 
+    SetPatternAlwaysTick();
+
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
-    SetPatternAlwaysTick();
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start05A:
     Log("Start05A");
-    SendPatternEvent('GroupCamera05A','GiveInv');
+    SendPatternEvent('GroupCamera05A', 'GiveInv');
     Sleep(5);
     Jump('Start05A');
 End05A:
     End();
 Start05B:
     Log("Start05B");
-    SendPatternEvent('GroupCamera05B','GiveInv');
+    SendPatternEvent('GroupCamera05B', 'GiveInv');
     Sleep(5);
     Jump('Start05B');
 End05B:
     End();
-
 }
-

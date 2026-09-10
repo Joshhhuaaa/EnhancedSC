@@ -9,7 +9,6 @@ class P_0_0_3_TrainingT3_Retinal04 extends EPattern;
 
 var int ReachedDoor;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -45,6 +44,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "ReachedDoor =" @ ReachedDoor $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -64,55 +72,52 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    ReachedDoor=0;
+        bInit = true;
+        ReachedDoor = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("Setup - Retinal04");
-    ResetNPC(1,FALSE);
-    DisableMessages(FALSE, FALSE);
+    ResetNPC(1, false);
+    DisableMessages(false, false);
     End();
 CheckIfValid:
     Log("CheckIfValid - Retinal04");
-    CheckFlags(ReachedDoor,FALSE,'OffDamage');
+    CheckVariables(ReachedDoor, PEDOT_Equal, 0, 'OffDamage');
     End();
 Completed:
     Log("Completed - Retinal04");
-    SetFlags(ReachedDoor,TRUE);
+    ChangeVariableValue(ReachedDoor, 1, PEDVMT_SetTo);
     GoalCompleted('Retinal04');
     End();
 OffHeard:
     Log("Off - Retinal04");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
-    Talk(Sound'S0_0_3Voice.Play_00_25_09', 1, , TRUE, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_09', 1, , true, 0);
     Sleep(3);
     Jump('Failed');
 OffSaw:
     Log("");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
-    Talk(Sound'S0_0_3Voice.Play_00_25_10', 1, , TRUE, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_10', 1, , true, 0);
     Sleep(3);
     Jump('Failed');
 OffDamage:
     Log("");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
     Jump('Failed');
 Failed:
     Log("Failed - Retinal04");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Sleep(2);
     Speech(Localize("P_0_0_3_TrainingT3_Retinal04", "Speech_0001L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_99_14', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(3);
@@ -120,21 +125,19 @@ Failed:
     Sleep(2);
 Reset:
     Log("Reset - Retinal04");
-    QuickSaveLoad(FALSE, TRUE);
+    QuickSaveLoad(false, true);
     End();
 Disable:
     Log("Disable - Retinal04");
-    DisableMessages(TRUE, FALSE);
+    DisableMessages(true, false);
     End();
 ManDown:
     Log("A member has been killed");
-    CheckIfIsDead(1,'Murder');
+    CheckIfIsDead(1, 'Murder');
     End();
 Murder:
-    SendPatternEvent('T3CommsGroup','BloodyMurder');
+    SendPatternEvent('T3CommsGroup', 'BloodyMurder');
 DoNothing:
     Log("Doing nothing");
     End();
-
 }
-

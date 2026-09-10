@@ -6,7 +6,6 @@ class P_4_3_2_ThermalKeypadCCheckFlags extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,37 +36,34 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 LoopKeypad:
     Log("LoopKeypad");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCExpiredToggle,TRUE,'CheckDoor');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCExpiredToggle, PEDOT_Equal, 1, 'CheckDoor');
     Jump('Wait');
 CheckDoor:
     Log("CheckDoor");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCDoorClosed,TRUE,'CheckPlayerSide');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCDoorClosed, PEDOT_Equal, 1, 'CheckPlayerSide');
     Jump('Wait');
 CheckPlayerSide:
     Log("CheckPlayerSide");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitchC,FALSE,'CheckColonel');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitchC, PEDOT_Equal, 0, 'CheckColonel');
     Jump('Wait');
 CheckColonel:
     Log("CheckColonel");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCColonelSwitch,TRUE,'GameOver');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCColonelSwitch, PEDOT_Equal, 1, 'GameOver');
     Jump('Wait');
 GameOver:
     Log("GameOver");
-    SendPatternEvent('LambertComms','KeypadFailedB');
+    SendPatternEvent('LambertComms', 'KeypadFailedB');
     End();
 Wait:
     Log("Wait");
@@ -70,9 +74,7 @@ EndLoop:
     End();
 KeypadCLastDoorCheck:
     Log("KeypadCLastDoorCheck");
-    CheckFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCLastDoorCrossed,TRUE,'EndLoop');
-    SendPatternEvent('LambertComms','KeypadFailedB');
+    CheckVariables(V4_3_2ChineseEmbassy(Level.VarObject).KeypadCLastDoorCrossed, PEDOT_Equal, 1, 'EndLoop');
+    SendPatternEvent('LambertComms', 'KeypadFailedB');
     End();
-
 }
-

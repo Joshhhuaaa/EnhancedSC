@@ -9,7 +9,6 @@ class P_0_0_3_TrainingT3_Keypad03 extends EPattern;
 
 var int GotCode;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -45,6 +44,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "GotCode =" @ GotCode $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -64,71 +72,66 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    GotCode=0;
+        bInit = true;
+        GotCode = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Setup:
     Log("Setup - Keypad03");
-    ResetNPC(2,FALSE);
-    DisableMessages(FALSE, FALSE);
+    ResetNPC(2, false);
+    DisableMessages(false, false);
     End();
 CheckIfValid:
     Log("CheckIfValid - Keypad03");
-    CheckFlags(GotCode,FALSE,'OffDamage');
+    CheckVariables(GotCode, PEDOT_Equal, 0, 'OffDamage');
     End();
 Completed:
     Log("Completed - Keypad03");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
     GoalCompleted('Keypad03');
-    SendPatternEvent('T3CommsGroup','Retinal04');
+    SendPatternEvent('T3CommsGroup', 'Retinal04');
     End();
 OffHeard:
     Log("Off - Keypad03");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     PlayerMove(false);
-    Talk(Sound'S0_0_3Voice.Play_00_25_09', 2, , TRUE, 0);
+    Talk(Sound'S0_0_3Voice.Play_00_25_09', 2, , true, 0);
     Sleep(3);
     Jump('Failed');
 OffSaw:
     Log("");
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
-    Talk(Sound'S0_0_3Voice.Play_00_25_10', 2, , TRUE, 0);
+    DisableMessages(true, true);
+    Talk(Sound'S0_0_3Voice.Play_00_25_10', 2, , true, 0);
     Sleep(3);
     Jump('Failed');
 OffDamage:
     Log("");
     PlayerMove(false);
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_0_0_3_TrainingT3_Keypad03", "Speech_0005L", "Localization\\P_0_0_3_Training"), Sound'S0_0_3Voice.Play_00_99_14', 1, 0, TR_HEADQUARTER, 0, false);
     Jump('Failed');
 Failed:
     Log("Failed - KeyPad03");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
 Reset:
     Log("Reset - Keypad03");
-    QuickSaveLoad(FALSE, TRUE);
+    QuickSaveLoad(false, true);
     End();
 GotCode:
     Log("Got Code - Keypad03");
-    SetFlags(GotCode,TRUE);
+    ChangeVariableValue(GotCode, 1, PEDVMT_SetTo);
 End:
     End();
 Disable:
     Log("Disable - Keypad03");
-    DisableMessages(TRUE, FALSE);
+    DisableMessages(true, false);
     End();
-
 }
-

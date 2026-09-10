@@ -6,7 +6,6 @@ class P_1_1_2_BreakWindow extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,28 +42,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GateOpen:
     Log("This is the pattern to bring in the guard after the gate opens.");
-    SendPatternEvent('LambertAI','DeadDrop');
+    SendPatternEvent('LambertAI', 'DeadDrop');
     SendUnrealEvent('MoreviGates');
     ResetGroupGoals();
-    ChangeState(1,'s_default');
+    ChangeState(1, 's_default');
     Teleport(1, 'IgnatEnterPoint');
-    Goal_Default(1,GOAL_Patrol,0,,,,'Ignat_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'Ignat10Pattern',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 0, , , , 'Ignat_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'Ignat10Pattern', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
-
 }
-

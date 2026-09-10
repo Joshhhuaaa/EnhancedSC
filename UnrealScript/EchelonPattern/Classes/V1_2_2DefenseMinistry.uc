@@ -15,6 +15,24 @@ var int NikoLight;
 var int ThreesomeAlerted;
 var int WilkesKikinAss;
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "AlarmSentByWindow =" @ AlarmSentByWindow $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CPUaccessOnce =" @ CPUaccessOnce $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CPUbeingAccessedFirst =" @ CPUbeingAccessedFirst $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ElevatorAlerted =" @ ElevatorAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FilesDownloadDone =" @ FilesDownloadDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GangWayAlerted =" @ GangWayAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LastAlarmFlag =" @ LastAlarmFlag $ "LINE_BREAK" ;
+    strOutput = strOutput @ "LastParkingGuyState =" @ LastParkingGuyState $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NikoLight =" @ NikoLight $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ThreesomeAlerted =" @ ThreesomeAlerted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WilkesKikinAss =" @ WilkesKikinAss $ "LINE_BREAK" ;
+
+    return strOutput;
+}
 
 function PostBeginPlay()
 {
@@ -30,4 +48,3 @@ function PostBeginPlay()
     ThreesomeAlerted = 0;
     WilkesKikinAss = 0;
 }
-

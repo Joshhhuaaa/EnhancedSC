@@ -9,7 +9,6 @@ class P_5_2_KitchenSweep extends EPattern;
 
 var int Started;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -57,6 +56,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Started =" @ Started $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -75,30 +83,27 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Started=0;
+        bInit = true;
+        Started = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    SetFlags(Started,TRUE);
-    SetExclusivity(FALSE);
+    ChangeVariableValue(Started, 1, PEDVMT_SetTo);
+    SetExclusivity(false);
     ChangeGroupState('s_alert');
-    Goal_Default(2,GOAL_Patrol,9,,,,'KitchenSweep2_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Default(2, GOAL_Patrol, 9, , , , 'KitchenSweep2_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Teleport(1, 'PostPatrolUpK');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'KitchenSweep5_200',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Patrol,8,,,,'KitchenSweep5_200',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'KitchenSweep3_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(3,GOAL_Patrol,8,,,,'KitchenSweep3_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'KitchenSweep5_200', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'KitchenSweep5_200', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'KitchenSweep3_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(3, GOAL_Patrol, 8, , , , 'KitchenSweep3_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Sleep(5);
     ePawn(Characters[2].Pawn).Bark_Type = BARK_CombArea;
     Talk(ePawn(Characters[2].Pawn).Sounds_Barks, 2, 0, false);
@@ -109,24 +114,22 @@ KitchenSweepEnd:
     ResetGoals(2);
     ResetGoals(3);
     ChangeGroupState('s_default');
-    Goal_Set(3,GOAL_MoveTo,9,,,,'KitchenSweep4end',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(3,GOAL_Guard,8,,,,'KitchenSweep4end',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'PostKitOne',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(2,GOAL_Guard,8,,,,'PostKitOne',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Wait,9,,,,,'RdioStNmNt0',FALSE,,,,);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'KitchenSweep4end', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(3, GOAL_Guard, 8, , , , 'KitchenSweep4end', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'PostKitOne', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(2, GOAL_Guard, 8, , , , 'PostKitOne', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Wait, 9, , , , , 'RdioStNmNt0', false, , , , );
     Speech(Localize("P_5_2_KitchenSweep", "Speech_0002L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_82_01', 1, 0, TR_NPCS, 0, false);
     Close();
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'KitchenSweep4_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
-    Goal_Default(1,GOAL_Guard,8,,,,'KitchenSweep4_0',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'KitchenSweep4_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'KitchenSweep4_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
 DropKit:
     Log("DropKit");
-    CheckFlags(Started,FALSE,'End');
+    CheckVariables(Started, PEDOT_Equal, 0, 'End');
     SendUnrealEvent('NoKitIntVol');
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
 End:
     End();
-
 }
-

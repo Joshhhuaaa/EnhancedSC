@@ -4,12 +4,12 @@
 class P_5_2_NikoCrisCurtain extends EPattern;
 
 #exec OBJ LOAD FILE=..\Sounds\S5_1_2Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S5_1_Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 var int CutSceneDone;
 var int NikoDeadNow;
-
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -37,6 +37,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "CutSceneDone =" @ CutSceneDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NikoDeadNow =" @ NikoDeadNow $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -54,98 +64,95 @@ function InitPattern()
         if (P.name == 'ENikoladze2')
         {
             Characters[4] = P.controller;
-            EAIController(Characters[4]).bAllowKill = true;
             EAIController(Characters[4]).bAllowKnockout = true;
+            EAIController(Characters[4]).bAllowKill = true;
             EAIController(Characters[4]).bWasFound = true;
         }
     }
 
     if (!bInit)
     {
-    bInit=TRUE;
-    CutSceneDone=0;
-    NikoDeadNow=0;
+        bInit = true;
+        CutSceneDone = 0;
+        NikoDeadNow = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    Goal_Set(3,GOAL_MoveTo,9,,,,'CrisPreChairAa',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(3,GOAL_Wait,8,,'NikoToMorgue','NikoToMorgue','ChaiseHauteCris','TalkAsNmBB0',FALSE,,MOVE_Sit,,MOVE_Sit);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'NikoLastNodee',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(4,GOAL_Wait,8,,'Cristavi','Cristavi','ChaiseHauteNiko','TalkAsNmAA0',FALSE,,MOVE_Sit,,MOVE_Sit);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'CrisPreChairAa', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(3, GOAL_Wait, 8, , 'NikoToMorgue', 'NikoToMorgue', 'ChaiseHauteCris', 'TalkAsNmBB0', false, , MOVE_Sit, , MOVE_Sit);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'NikoLastNodee', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(4, GOAL_Wait, 8, , 'Cristavi', 'Cristavi', 'ChaiseHauteNiko', 'TalkAsNmAA0', false, , MOVE_Sit, , MOVE_Sit);
     Sleep(0.50);
-    CinCamera(0, 'CameraPosOne', 'CameraFocOne',);
+    CinCamera(0, 'CameraPosOne', 'CameraFocOne', );
     Sleep(3);
-    CinCamera(0, 'segonneCAMcsnik', 'CameraFocOne',);
+    CinCamera(0, 'segonneCAMcsnik', 'CameraFocOne', );
     Sleep(8);
-    CinCamera(1, , ,);
-    SetFlags(CutSceneDone,TRUE);
+    CinCamera(1, , , );
+    ChangeVariableValue(CutSceneDone, 1, PEDVMT_SetTo);
     Sleep(1);
     Speech(Localize("P_5_2_NikoCrisCurtain", "Speech_0023L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_61_01', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(4);
     Close();
     Sleep(1);
-    LaserMicSession(0,'MikWin',0,'');
-    Talk(Sound'S5_1_2Voice.Play_51_69_01', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_69_02', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_69_03', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_69_04', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_69_05', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_01', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_02', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_03', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_04', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_05', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_06', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_07', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_08', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_09', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_10', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_11', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_12', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_13', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_14', 4, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_15', 3, , TRUE, 0);
-    Talk(Sound'S5_1_2Voice.Play_51_70_16', 4, , TRUE, 0);
-    LaserMicSession(1,,100,'SlowLeaving');
+    LaserMicSession(0, 'MikWin', 0, '');
+    Talk(Sound'S5_1_2Voice.Play_51_69_01', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_69_02', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_69_03', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_69_04', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_69_05', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_01', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_02', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_03', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_04', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_05', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_06', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_07', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_08', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_09', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_10', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_11', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_12', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_13', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_14', 4, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_15', 3, , true, 0);
+    Talk(Sound'S5_1_2Voice.Play_51_70_16', 4, , true, 0);
+    LaserMicSession(1, , 100, 'SlowLeaving');
     Jump('SlowLeaving');
     End();
 DeadBase:
     Log("DeadBase");
-    CheckFlags(NikoDeadNow,TRUE,'IsCrisDead');
-    CheckIfIsDead(4,'NikoFinallyDead');
+    CheckVariables(NikoDeadNow, PEDOT_Equal, 1, 'IsCrisDead');
+    CheckIfIsDead(4, 'NikoFinallyDead');
 IsCrisDead:
-    CheckIfIsDead(3,'CrisDied');
+    CheckIfIsDead(3, 'CrisDied');
     Jump('NikoOnlyKnockedOrRiccochet');
     End();
 NikoFinallyDead:
     Log("NikoFinallyDead");
-    LaserMicSession(1,,100,'SlowLeaving');
+    LaserMicSession(1, , 100, 'SlowLeaving');
     Close();
     GoalCompleted('5_1_6');
-    IgnoreAlarmStage(TRUE);
-    DisableMessages(TRUE, FALSE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,8,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Guard,8,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    LockDoor('KitDoorToExtr', FALSE, TRUE);
-    SetFlags(NikoDeadNow,TRUE);
-    SetFlags(V5_1_2_PresidentialPalace(Level.VarObject).NikoDEAD,TRUE);
-    SendPatternEvent('DoorOpener','Milestone');
+    IgnoreAlarmStage(true);
+    DisableMessages(true, false);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Guard, 8, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    LockDoor('KitDoorToExtr', false, true);
+    ChangeVariableValue(NikoDeadNow, 1, PEDVMT_SetTo);
+    ChangeVariableValue(V5_1_2_PresidentialPalace(Level.VarObject).NikoDEAD, 1, PEDVMT_SetTo);
+    SendPatternEvent('DoorOpener', 'Milestone');
     Sleep(1);
     Speech(Localize("P_5_2_NikoCrisCurtain", "Speech_0001L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_80_01', 2, 0, TR_HEADQUARTER, 0, false);
-    CheckIfIsDead(3,'CrisDiedAfter'); // Joshua - Check one more time if Cristavi is dead
-    SendPatternEvent('Courtyard','NoExtra');
+    CheckIfIsDead(3, 'CrisDiedAfter'); // Joshua - Check one more time if Cristavi is dead
+    SendPatternEvent('Courtyard', 'NoExtra');
     Speech(Localize("P_5_2_NikoCrisCurtain", "Speech_0008L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_80_02', 0, 0, TR_CONVERSATION, 0, false);
     Speech(Localize("P_5_2_NikoCrisCurtain", "Speech_0009L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_80_03', 2, 2, TR_HEADQUARTER, 0, false);
     AddGoal('5_1_7', "", 1, "", "P_5_2_NikoCrisCurtain", "Goal_0002L", "Localization\\P_5_1_2_PresidentialPalace", "P_5_2_NikoCrisCurtain", "Goal_0022L", "Localization\\P_5_1_2_PresidentialPalace");
@@ -153,7 +160,7 @@ NikoFinallyDead:
     Sleep(2);
 firstset:
     Log("firstset");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_5_2_NikoCrisCurtain", "Speech_0010L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_81_01', 1, 0, TR_NPCS, 0, false);
     Sleep(3);
     Speech(Localize("P_5_2_NikoCrisCurtain", "Speech_0011L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_81_02', 1, 0, TR_NPCS, 0, false);
@@ -183,45 +190,45 @@ firstset:
     End();
 NikoOnlyKnockedOrRiccochet:
     Log("NikoOnlyKnockedOrRiccochet");
-    CheckFlags(CutSceneDone,FALSE,'End');
-    LaserMicSession(1,,100,'SlowLeaving');
+    CheckVariables(CutSceneDone, PEDOT_Equal, 0, 'End');
+    LaserMicSession(1, , 100, 'SlowLeaving');
     Close();
     ResetGroupGoals();
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 SlowLeaving:
     Log("SlowLeaving");
     Close();
     ResetGroupGoals();
     ChangeGroupState('s_investigate');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 CrisDied:
     Log("CrisDied");
-    LaserMicSession(1,,100,'SlowLeaving');
+    LaserMicSession(1, , 100, 'SlowLeaving');
     Close();
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,8,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(4,GOAL_Guard,8,,,,'ShotInCrisWinHidHereA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 8, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(4, GOAL_Guard, 8, , , , 'ShotInCrisWinHidHereA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     PlayerMove(false);
     Speech(Localize("P_5_2_NikoCrisCurtain", "Speech_0005L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_72_01', 2, 0, TR_HEADQUARTER, 0, true);
     Close();
     GameOver(false, 0);
     End();
-CrisDiedAfter: // Joshua - Check one more time if Cristavi is dead
+CrisDiedAfter:
     Log("CrisDiedAfter");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
-    IgnoreAlarmStage(TRUE);
+    DisableMessages(true, true);
+    IgnoreAlarmStage(true);
     PlayerMove(false);
     Speech(Localize("P_5_2_GoalUpdate", "Speech_0014L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_Voice.Play_51_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     Close();
@@ -229,6 +236,4 @@ CrisDiedAfter: // Joshua - Check one more time if Cristavi is dead
     End();
 End:
     End();
-
 }
-

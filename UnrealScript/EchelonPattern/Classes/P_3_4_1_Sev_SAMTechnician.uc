@@ -9,7 +9,6 @@ class P_3_4_1_Sev_SAMTechnician extends EPattern;
 
 var int TheyveTalked;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "TheyveTalked =" @ TheyveTalked $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -38,53 +46,45 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    TheyveTalked=0;
+        bInit = true;
+        TheyveTalked = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TalkTech:
     Log("This is the interrogation pattern for the tech in the foundry.");
-    CheckIfGrabbed(1,'talk');
+    CheckIfGrabbed(1, 'talk');
     End();
 talk:
-    CheckFlags(TheyveTalked,TRUE,'Already');
-    SetFlags(TheyveTalked,TRUE);
-    Talk(Sound'S3_4_2Voice.Play_34_33_01', 0, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_02', 1, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_03', 1, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_04', 0, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_05', 1, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_06', 0, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_07', 1, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_08', 0, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_09', 1, , TRUE, 0);
-    Talk(Sound'S3_4_2Voice.Play_34_33_10', 0, , TRUE, 0);
+    CheckVariables(TheyveTalked, PEDOT_Equal, 1, 'Already');
+    ChangeVariableValue(TheyveTalked, 1, PEDVMT_SetTo);
+    Talk(Sound'S3_4_2Voice.Play_34_33_01', 0, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_02', 1, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_03', 1, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_04', 0, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_05', 1, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_06', 0, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_07', 1, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_08', 0, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_09', 1, , true, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_10', 0, , true, 0);
     AddNote("", "P_3_4_1_Sev_SAMTechnician", "Note_0005L", "Localization\\P_3_4_1Severonickel");
     Close();
     End();
 Already:
     Log("Theyve already talked.");
-    JumpRandom('FirstPoss', 0.50, 'SecondPoss', 1.00, , , , , ,);
+    JumpRandom('FirstPoss', 0.50, 'SecondPoss', 1.00, , , , , , );
 FirstPoss:
-    Talk(Sound'S3_4_2Voice.Play_34_33_11', 1, , TRUE, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_11', 1, , true, 0);
     Close();
     End();
 SecondPoss:
-    Talk(Sound'S3_4_2Voice.Play_34_33_12', 1, , TRUE, 0);
+    Talk(Sound'S3_4_2Voice.Play_34_33_12', 1, , true, 0);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

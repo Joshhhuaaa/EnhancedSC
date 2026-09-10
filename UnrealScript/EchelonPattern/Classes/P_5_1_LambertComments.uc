@@ -8,7 +8,6 @@ class P_5_1_LambertComments extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -42,31 +49,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    DisableMessages(TRUE, TRUE);
-    SendPatternEvent('Lounge','PatrolNow');
+    DisableMessages(true, true);
+    SendPatternEvent('Lounge', 'PatrolNow');
     Sleep(1.25);
     Speech(Localize("P_5_1_LambertComments", "Speech_0001L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_10_01', 0, 0, TR_CONVERSATION, 0, false);
     Speech(Localize("P_5_1_LambertComments", "Speech_0002L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_10_02', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_5_1_LambertComments", "Speech_0003L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_10_03', 0, 0, TR_CONVERSATION, 0, false);
     Speech(Localize("P_5_1_LambertComments", "Speech_0004L", "Localization\\P_5_1_1_PresidentialPalace"), Sound'S5_1_1Voice.Play_51_10_04', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
-    SendPatternEvent('Lounge','Milestone'); // Joshua - Begin guard dialogue instead of using EEventTrigger5
+    SendPatternEvent('Lounge', 'Milestone'); // Joshua - Begin guard dialogue instead of using EEventTrigger5
 End:
     End();
-
 }
-

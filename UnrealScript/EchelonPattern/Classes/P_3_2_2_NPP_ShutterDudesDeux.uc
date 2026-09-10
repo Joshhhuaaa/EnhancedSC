@@ -6,7 +6,6 @@ class P_3_2_2_NPP_ShutterDudesDeux extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,32 +42,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Frogger:
     Log("Croak croak.");
-    Goal_Set(1,GOAL_Wait,9,,,,,,FALSE,,MOVE_CrouchWalk,,MOVE_CrouchWalk);
+    Goal_Set(1, GOAL_Wait, 9, , , , , , false, , MOVE_CrouchWalk, , MOVE_CrouchWalk);
     End();
 Pezuzu:
     Log("Summons the dark lord of the Pit of Desecration.");
     ResetGroupGoals();
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,,FALSE,,,,);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , false, , , , );
     Sleep(40);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

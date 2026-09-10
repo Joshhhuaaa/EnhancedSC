@@ -6,7 +6,6 @@ class P_4_3_2_ThermalKeypadBSetFlags extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,54 +36,49 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 KeypadBDoorOpen:
     Log("KeypadBDoorOpen");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBDoorClosed,FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBDoorClosed, 0, PEDVMT_SetTo);
     End();
 KeypadBDoorClosed:
     Log("KeypadBDoorClosed");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBDoorClosed,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBDoorClosed, 1, PEDVMT_SetTo);
     End();
 SamSwitchON:
     Log("SamTriggerON");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitch,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitch, 1, PEDVMT_SetTo);
     End();
 SamSwitchOFF:
     Log("SamTriggerOFF");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitch,FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).SamSwitch, 0, PEDVMT_SetTo);
     End();
 KeypadBExpiredToggle:
     Log("KeypadBExpiredToggle");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBExpiredToggle,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBExpiredToggle, 1, PEDVMT_SetTo);
     End();
 KeypadBColonelTriggerON:
     Log("KeypadBColonelTriggerON");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBColonelSwitch,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBColonelSwitch, 1, PEDVMT_SetTo);
     End();
 KeypadBColonelTriggerOFF:
     Log("KeypadBColonelTriggerOFF");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBColonelSwitch,FALSE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBColonelSwitch, 0, PEDVMT_SetTo);
     End();
 DisableLoop:
     Log("DisableLoop");
     End();
 KeypadBCanKillColonel:
     Log("KeypadBCanKillColonel");
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBColonelSwitch,TRUE);
-    SetFlags(V4_3_2ChineseEmbassy(Level.VarObject).CanKillKeypadB,TRUE);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).KeypadBColonelSwitch, 1, PEDVMT_SetTo);
+    ChangeVariableValue(V4_3_2ChineseEmbassy(Level.VarObject).CanKillKeypadB, 1, PEDVMT_SetTo);
     End();
-
 }
-

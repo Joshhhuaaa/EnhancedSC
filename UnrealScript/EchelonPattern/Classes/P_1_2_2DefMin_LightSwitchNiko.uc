@@ -6,7 +6,6 @@ class P_1_2_2DefMin_LightSwitchNiko extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,29 +36,24 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).NikoLight,TRUE,'WasOn');
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).NikoLight, PEDOT_Equal, 1, 'WasOn');
 WasOff:
     Log("WasOff");
-    SetFlags(V1_2_2DefenseMinistry(Level.VarObject).NikoLight,TRUE);
+    ChangeVariableValue(V1_2_2DefenseMinistry(Level.VarObject).NikoLight, 1, PEDVMT_SetTo);
     End();
 WasOn:
     Log("WasOn");
-    SetFlags(V1_2_2DefenseMinistry(Level.VarObject).NikoLight,FALSE);
+    ChangeVariableValue(V1_2_2DefenseMinistry(Level.VarObject).NikoLight, 0, PEDVMT_SetTo);
     End();
-
 }
-

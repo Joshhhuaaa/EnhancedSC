@@ -4,12 +4,10 @@
 class P_2_2_1_Ktech_IntroCinematic extends EPattern;
 
 #exec OBJ LOAD FILE=..\Sounds\S2_2_1Voice.uax
-#exec OBJ LOAD FILE=..\Sounds\Lambert.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 var int PlayIntroOnce;
-
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -32,6 +30,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "PlayIntroOnce =" @ PlayIntroOnce $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -75,32 +82,29 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    PlayIntroOnce=0;
+        bInit = true;
+        PlayIntroOnce = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 IntroConversation:
     Log("IntroConversation");
-    CheckFlags(PlayIntroOnce,TRUE,'DontPlayIntro');
-    Talk(Sound'S2_2_1Voice.Play_22_02_01', 1, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_02_02', 0, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_02_03', 1, , TRUE, 0);
-    Talk(Sound'S2_2_1Voice.Play_22_02_04', 0, , TRUE, 0);
+    CheckVariables(PlayIntroOnce, PEDOT_Equal, 1, 'DontPlayIntro');
+    Talk(Sound'S2_2_1Voice.Play_22_02_01', 1, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_02_02', 0, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_02_03', 1, , true, 0);
+    Talk(Sound'S2_2_1Voice.Play_22_02_04', 0, , true, 0);
     Close();
-    SetFlags(PlayIntroOnce,TRUE);
+    ChangeVariableValue(PlayIntroOnce, 1, PEDVMT_SetTo);
     EndConversation(); // Joshua - EndConversation added to remove the NPC conversation interaction
 WilkesTeleport:
-    Goal_Set(1,GOAL_MoveTo,9,,,,'WilkesLeavingTeleport',,TRUE,,MOVE_WalkRelaxed,,MOVE_WalkRelaxed);
-    WaitForGoal(1,GOAL_MoveTo,);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'WilkesLeavingTeleport', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    WaitForGoal(1, GOAL_MoveTo, );
     CheckIfIsDead(1, 'DontPlayIntro'); // Joshua - Don't teleport Wilkes if he's dead
     CheckIfIsUnconscious(1, 'DontPlayIntro'); // Joshua - Don't teleport Wilkes if he's unconscious
     Teleport(1, 'WilkesTeleport');
@@ -110,9 +114,7 @@ DontPlayIntro:
     End();
 SamKilledWilkes:
     Log("If Sam Kills Wilkes");
-    DisableMessages(TRUE, TRUE);
-    SendPatternEvent('LambertComms','WilkesDied');
+    DisableMessages(true, true);
+    SendPatternEvent('LambertComms', 'WilkesDied');
     End();
-
 }
-

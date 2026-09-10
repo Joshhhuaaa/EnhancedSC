@@ -8,7 +8,6 @@ class P_5_2_EmissionThree extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -43,17 +50,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneEmi:
     Log("MilestoneEmi");
@@ -62,14 +66,14 @@ MilestoneEmi:
     ResetGoals(3);
     ResetGoals(4);
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'KitchenSweep2end',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Default(1,GOAL_Guard,8,,'OtherWaitDoorA','PLAYER','KitchenSweep2end',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'pathgydrfe',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Guard,8,,'OtherWaitDoorA','PLAYER','pathgydrfe',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'Pathgygygyg',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Default(3,GOAL_Guard,8,,'ESwingingDoorToLongeA','PLAYER','Pathgygygyg',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
-    Goal_Set(4,GOAL_MoveTo,9,,,,'WaitForHimA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(4,GOAL_Guard,8,,'ESwingingDoorToLongeA','PLAYER','WaitForHimA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'KitchenSweep2end', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Default(1, GOAL_Guard, 8, , 'OtherWaitDoorA', 'PLAYER', 'KitchenSweep2end', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'pathgydrfe', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Guard, 8, , 'OtherWaitDoorA', 'PLAYER', 'pathgydrfe', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'Pathgygygyg', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Default(3, GOAL_Guard, 8, , 'ESwingingDoorToLongeA', 'PLAYER', 'Pathgygygyg', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Goal_Set(4, GOAL_MoveTo, 9, , , , 'WaitForHimA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(4, GOAL_Guard, 8, , 'ESwingingDoorToLongeA', 'PLAYER', 'WaitForHimA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Speech(Localize("P_5_2_EmissionThree", "Speech_0002L", "Localization\\P_5_1_2_PresidentialPalace"), Sound'S5_1_2Voice.Play_51_65_03', 1, 0, TR_NPCS, 0, false);
     Close();
     End();
@@ -82,6 +86,4 @@ BarkTenseIt:
     ePawn(Characters[3].Pawn).Bark_Type = BARK_LookingForYou;
     Talk(ePawn(Characters[3].Pawn).Sounds_Barks, 3, 0, false);
     End();
-
 }
-

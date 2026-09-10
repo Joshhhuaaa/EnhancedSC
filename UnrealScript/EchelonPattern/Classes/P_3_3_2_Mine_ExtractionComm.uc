@@ -6,7 +6,6 @@ class P_3_3_2_Mine_ExtractionComm extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,17 +44,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
@@ -65,7 +69,7 @@ Milestone:
     Close();
     AddGoal('3_3_5', "", 10, "", "P_3_3_2_Mine_ExtractionComm", "Goal_0007L", "Localization\\P_3_3_2MiningTown", "P_3_3_2_Mine_ExtractionComm", "Goal_0012L", "Localization\\P_3_3_2MiningTown");
     SendUnrealEvent('LastDoorStanding');
-    SendPatternEvent('QuarryGuys','Milestone');
+    SendPatternEvent('QuarryGuys', 'Milestone');
     Sleep(5);
     Speech(Localize("P_3_3_2_Mine_ExtractionComm", "Speech_0009L", "Localization\\P_3_3_2MiningTown"), None, 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(3);
@@ -75,9 +79,4 @@ Milestone:
     Sleep(2);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

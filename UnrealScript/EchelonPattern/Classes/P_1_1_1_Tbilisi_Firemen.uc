@@ -11,7 +11,6 @@ var int FadeiDone;
 var int FedotDone;
 var int FinogenDone;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -32,6 +31,17 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "FadeiDone =" @ FadeiDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FedotDone =" @ FedotDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FinogenDone =" @ FinogenDone $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -50,89 +60,86 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    FadeiDone=0;
-    FedotDone=0;
-    FinogenDone=0;
+        bInit = true;
+        FadeiDone = 0;
+        FedotDone = 0;
+        FinogenDone = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Firehehehe:
     Log("This is the pattern for the mafiosos fleeing the fire.");
-    Goal_Default(1,GOAL_MoveTo,0,,'Mafioso1TeleportExit',,'Mafioso1TeleportExit',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Default(1, GOAL_MoveTo, 0, , 'Mafioso1TeleportExit', , 'Mafioso1TeleportExit', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(0.25);
-    Goal_Default(2,GOAL_MoveTo,0,,'Mafioso2TeleportExit',,'Mafioso2TeleportExit',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Default(2, GOAL_MoveTo, 0, , 'Mafioso2TeleportExit', , 'Mafioso2TeleportExit', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(0.25);
-    Goal_Default(3,GOAL_MoveTo,0,,'Mafioso3TeleportExit',,'Mafioso3TeleportExit',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    SendPatternEvent('LambertAI','ItsOnFire');
+    Goal_Default(3, GOAL_MoveTo, 0, , 'Mafioso3TeleportExit', , 'Mafioso3TeleportExit', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    SendPatternEvent('LambertAI', 'ItsOnFire');
     End();
 FinogenAtVan:
     Log("Finogen has reached his point");
     Teleport(1, 'FinogenOut');
-    SetFlags(FinogenDone,TRUE);
+    ChangeVariableValue(FinogenDone, 1, PEDVMT_SetTo);
     ResetGoals(1);
-    Goal_Default(1,GOAL_Guard,0,,,,'FinogenOut',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 0, , , , 'FinogenOut', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Jump('AllAboard');
     End();
 FedotAtVan:
     Log("Fedot has reached his point");
     Teleport(2, 'FadeiOut');
-    SetFlags(FedotDone,TRUE);
+    ChangeVariableValue(FedotDone, 1, PEDVMT_SetTo);
     ResetGoals(2);
-    Goal_Default(2,GOAL_Guard,0,,,,'FedotOut',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(2, GOAL_Guard, 0, , , , 'FedotOut', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Jump('AllAboard');
     End();
 FadeiAtVan:
     Log("Fadei has reached his point");
     Teleport(3, 'FedotOut');
-    SetFlags(FadeiDone,TRUE);
+    ChangeVariableValue(FadeiDone, 1, PEDVMT_SetTo);
     ResetGoals(3);
-    Goal_Default(3,GOAL_Guard,0,,,,'FadeiOut',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Default(3, GOAL_Guard, 0, , , , 'FadeiOut', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Jump('AllAboard');
     End();
 TakingFire:
     Log("This is the jump label if they are attacked");
-    CheckIfIsDead(1,'FinogenEnd');
-    CheckIfIsUnconscious(1,'FinogenEnd');
-    CheckIfIsDead(2,'FedotEnd');
-    CheckIfIsUnconscious(2,'FedotEnd');
-    CheckIfIsDead(3,'FadeiEnd');
-    CheckIfIsUnconscious(3,'FadeiEnd');
+    CheckIfIsDead(1, 'FinogenEnd');
+    CheckIfIsUnconscious(1, 'FinogenEnd');
+    CheckIfIsDead(2, 'FedotEnd');
+    CheckIfIsUnconscious(2, 'FedotEnd');
+    CheckIfIsDead(3, 'FadeiEnd');
+    CheckIfIsUnconscious(3, 'FadeiEnd');
     End();
 FinogenEnd:
     Log("Finogen is either in the van, dead or unconcious.");
-    SetFlags(FinogenDone,TRUE);
+    ChangeVariableValue(FinogenDone, 1, PEDVMT_SetTo);
     Jump('AllAboard');
     End();
 FedotEnd:
     Log("Fedot is either in the van, dead or unconcious.");
-    SetFlags(FedotDone,TRUE);
+    ChangeVariableValue(FedotDone, 1, PEDVMT_SetTo);
     Jump('AllAboard');
     End();
 FadeiEnd:
     Log("Fadei is either in the van, dead or unconcious.");
-    SetFlags(FadeiDone,TRUE);
+    ChangeVariableValue(FadeiDone, 1, PEDVMT_SetTo);
     Jump('AllAboard');
     End();
 AllAboard:
     Log("Checking to see if all members are dead or in the van so it can leave.");
-    CheckFlags(FinogenDone,TRUE,'FedotCheck');
+    CheckVariables(FinogenDone, PEDOT_Equal, 1, 'FedotCheck');
     End();
 FedotCheck:
     Log("Finogen is done, checking Fedot.");
-    CheckFlags(FedotDone,TRUE,'FadeiCheck');
+    CheckVariables(FedotDone, PEDOT_Equal, 1, 'FadeiCheck');
     End();
 FadeiCheck:
     Log("Fedot is done, checking Fadei.");
-    CheckFlags(FadeiDone,TRUE,'ReadyToRoll');
+    CheckVariables(FadeiDone, PEDOT_Equal, 1, 'ReadyToRoll');
     End();
 ReadyToRoll:
     Log("All three flags are set, sending Unreal Event now.");
@@ -141,6 +148,4 @@ ReadyToRoll:
     Sleep(0.5);
     SendUnrealEvent('VanBlocker');
     End();
-
 }
-

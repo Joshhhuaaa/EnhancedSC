@@ -11,7 +11,6 @@ class P_1_3_3OilRig_LambertComm extends EPattern;
 var int Over;
 var int WackyOccasion;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,16 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Over =" @ Over $ "LINE_BREAK" ;
+    strOutput = strOutput @ "WackyOccasion =" @ WackyOccasion $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -53,22 +62,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Over=0;
-    WackyOccasion=0;
+        bInit = true;
+        Over = 0;
+        WackyOccasion = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("Lamberto speaketh prophecy.");
-    IgnoreAlarmStage(TRUE); // Joshua - Level has no alarms, added to hide alarm HUD icon
+    IgnoreAlarmStage(true); // Joshua - Level has no alarms, added to hide alarm HUD icon
 Hurry:
     Log("If Sam is dilly-dallying.");
     Speech(Localize("P_1_3_3OilRig_LambertComm", "Speech_0015L", "Localization\\P_1_3_3CaspianOilRefinery"), Sound'S1_3_3Voice.Play_13_26_01', 1, 0, TR_NPCS, 0, false);
@@ -89,7 +95,7 @@ Attack:
     AddRecon(class 'EReconInfCrudeOilRegulator');
     AddRecon(class 'EReconInfPetrolRes');
     Sleep(4);
-    SendPatternEvent('TopDudes','AttackDeux');
+    SendPatternEvent('TopDudes', 'AttackDeux');
     End();
 GroundTroops:
     Log("Communicator 13_38 - Ground Troops");
@@ -111,7 +117,7 @@ TechniCase:
 Over:
     Log("This is the end.  My only friend, the end.  Strange scenes inside the goldmine..");
     SetProfileDeletion();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     Speech(Localize("P_1_3_3OilRig_LambertComm", "Speech_0014L", "Localization\\P_1_3_3CaspianOilRefinery"), Sound'S1_1_Voice.Play_11_95_01', 1, 0, TR_HEADQUARTER, 0, true);
     GameOver(false, 0);
     End();
@@ -127,7 +133,7 @@ TimeOut:
     End();
 Wack:
     Log("Wig wig wig wack.");
-    SetFlags(WackyOccasion,TRUE);
+    ChangeVariableValue(WackyOccasion, 1, PEDVMT_SetTo);
     End();
 GetOut:
     Log("Communicator 13_60 -  Get out of there");
@@ -137,6 +143,4 @@ GetOut:
     GameOver(true, 0);
 Nada:
     End();
-
 }
-

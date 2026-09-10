@@ -6,7 +6,6 @@ class P_2_1_1CIA_Walkby1 extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,24 +42,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 startwalkby1:
     Log("NPC walks in front of Sam");
-    UpdateGoal(1,'PWalkby1',FALSE,MOVE_WalkNormal);
-    Goal_Set(1,GOAL_MoveTo,9,,'EFocusPoint51',,'PathNode285',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Guard,8,,'EFocusPoint51','EFocusPoint51','PathNode285',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    UpdateGoal(1, 'PWalkby1', false, MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , 'EFocusPoint51', , 'PathNode285', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 8, , 'EFocusPoint51', 'EFocusPoint51', 'PathNode285', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
-
 }
-

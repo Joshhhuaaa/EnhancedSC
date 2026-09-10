@@ -10,7 +10,6 @@ class P_1_7_1_1_Captain extends EPattern;
 
 var int Interrogated;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -28,6 +27,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "Interrogated =" @ Interrogated $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -42,43 +50,35 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    Interrogated=0;
+        bInit = true;
+        Interrogated = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 SayMonkey:
     Log("SayMonkey");
-    SetFlags(Interrogated,TRUE);
-    Talk(Sound'S3_2_2Voice.Play_32_35_19', 0, , TRUE, 0);
-    Talk(Sound'S3_2_2Voice.Play_32_35_20', 1, , TRUE, 0);
+    ChangeVariableValue(Interrogated, 1, PEDVMT_SetTo);
+    Talk(Sound'S3_2_2Voice.Play_32_35_19', 0, , true, 0);
+    Talk(Sound'S3_2_2Voice.Play_32_35_20', 1, , true, 0);
     Close();
     End();
 SayThanks:
     Log("SayThanks");
-    CheckFlags(Interrogated,FALSE,'NoThanks');
-    Talk(Sound'S4_3_2Voice.Play_43_55_04', 0, , TRUE, 0);
+    CheckVariables(Interrogated, PEDOT_Equal, 0, 'NoThanks');
+    Talk(Sound'S4_3_2Voice.Play_43_55_04', 0, , true, 0);
     Close();
 NoThanks:
     End();
 TelCaptain:
     Log("TelCaptain");
-    CheckIfIsUnconscious(1,'End');
+    CheckIfIsUnconscious(1, 'End');
     Teleport(1, 'TelNodeB');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

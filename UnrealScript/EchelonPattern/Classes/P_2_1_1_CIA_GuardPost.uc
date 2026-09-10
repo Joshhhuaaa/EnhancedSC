@@ -6,7 +6,6 @@ class P_2_1_1_CIA_GuardPost extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -47,30 +54,25 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode82',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode82', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(3);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 Out:
     Log("");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
 }
-

@@ -6,7 +6,6 @@ class P_3_4_1_Sev_AlekseevichExit extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,17 +42,14 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("[NEiL] I have enlisted this formerly defunct pattern for the well being of the collective.  Not only will it change the map when requested, but it shall control the funk lights.");
 LevelChange:
@@ -54,7 +58,7 @@ LevelChange:
     End();
 FirstGeneratorLights:
     Log("Lighting system for the first generator.");
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     JumpRandom('FirstGeneratorLightOne', 0.20, 'FirstGeneratorLightTwo', 0.40, 'FirstGeneratorLightThree', 0.60, 'FirstGeneratorLightFour', 0.80, 'FirstGeneratorLightFive', 1.00);
 FirstGeneratorLightOne:
     Log("First light cascade configuration.");
@@ -118,11 +122,6 @@ FirstGeneratorLightFive:
     Jump('FirstGeneratorCascadeDone');
 FirstGeneratorCascadeDone:
     Log("The first generator cascade is complete, reactivating the switch.");
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
-
-}
-
-defaultproperties
-{
 }

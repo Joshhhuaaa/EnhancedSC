@@ -6,7 +6,6 @@ class P_3_1_2_Ship_Bridge extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -51,55 +58,47 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 TakePosition:
     Log("");
     ResetGoals(2);
-    Goal_Default(2,GOAL_Attack,9,,'EFocusPoint35','PLAYER','PathNode22',,TRUE,,MOVE_WalkAlert,,MOVE_CrouchJog);
+    Goal_Default(2, GOAL_Attack, 9, , 'EFocusPoint35', 'PLAYER', 'PathNode22', , true, , MOVE_WalkAlert, , MOVE_CrouchJog);
     Speech(Localize("P_3_1_2_Ship_Bridge", "Speech_0001L", "Localization\\P_3_1_2_ShipYard"), None, 2, 0, TR_CONVERSATION, 0, false);
     Sleep(0.5);
     ResetGoals(1);
-    Goal_Set(1,GOAL_MoveTo,9,,,,'PathNode26',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Attack,8,,'EFocusPoint35','PLAYER','PathNode26',,FALSE,,MOVE_WalkAlert,,MOVE_WalkAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode26', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Attack, 8, , 'EFocusPoint35', 'PLAYER', 'PathNode26', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     ResetGoals(3);
-    Goal_Set(3,GOAL_MoveTo,9,,,,'PathNode21',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(3,GOAL_MoveAndAttack,8,,,,'PathNode9',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(3,GOAL_Attack,7,,'EFocusPoint35','PLAYER','PathNode9',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(3, GOAL_MoveTo, 9, , , , 'PathNode21', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(3, GOAL_MoveAndAttack, 8, , , , 'PathNode9', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(3, GOAL_Attack, 7, , 'EFocusPoint35', 'PLAYER', 'PathNode9', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(0.5);
     Speech(Localize("P_3_1_2_Ship_Bridge", "Speech_0002L", "Localization\\P_3_1_2_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
-    WaitForGoal(3,GOAL_MoveTo,);
+    WaitForGoal(3, GOAL_MoveTo, );
     ResetGoals(2);
-    Goal_Set(2,GOAL_MoveTo,9,,,,'PathNode14',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Attack,8,,'EFocusPoint35','PLAYER','PathNode14',,FALSE,,MOVE_CrouchJog,,MOVE_CrouchJog);
+    Goal_Set(2, GOAL_MoveTo, 9, , , , 'PathNode14', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Attack, 8, , 'EFocusPoint35', 'PLAYER', 'PathNode14', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
     Sleep(1);
     ResetGoals(1);
-    Goal_Default(1,GOAL_Attack,9,,'EFocusPoint35','PLAYER','PathNode26',,FALSE,,MOVE_JogAlert,,MOVE_CrouchJog);
+    Goal_Default(1, GOAL_Attack, 9, , 'EFocusPoint35', 'PLAYER', 'PathNode26', , false, , MOVE_JogAlert, , MOVE_CrouchJog);
     Sleep(0.5);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 Go2:
     Log("");
     Speech(Localize("P_3_1_2_Ship_Bridge", "Speech_0001L", "Localization\\P_3_1_2_ShipYard"), None, 2, 0, TR_CONVERSATION, 0, false);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     Sleep(1);
     Speech(Localize("P_3_1_2_Ship_Bridge", "Speech_0002L", "Localization\\P_3_1_2_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Close();
     End();
-
-}
-
-defaultproperties
-{
 }

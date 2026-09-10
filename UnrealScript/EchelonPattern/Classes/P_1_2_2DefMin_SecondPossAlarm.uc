@@ -6,7 +6,6 @@ class P_1_2_2DefMin_SecondPossAlarm extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -38,40 +45,35 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneSecondPossibleAlarm");
-    CheckFlags(V1_2_2DefenseMinistry(Level.VarObject).AlarmSentByWindow,TRUE,'End');
-    SetExclusivity(TRUE);
+    CheckVariables(V1_2_2DefenseMinistry(Level.VarObject).AlarmSentByWindow, PEDOT_Equal, 1, 'End');
+    SetExclusivity(true);
     ResetGroupGoals();
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'NodeInCPUroom',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Search,8,,,,,,FALSE,,MOVE_Search,,MOVE_Search);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'NodeInCPUroom', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Search, 8, , , , , , false, , MOVE_Search, , MOVE_Search);
     Sleep(0);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
 AlarmEndLevel:
     Log("AlarmEndLevel");
-    SetExclusivity(TRUE);
+    SetExclusivity(true);
     ResetGroupGoals();
     ChangeGroupState('s_alert');
-    Goal_Set(1,GOAL_MoveTo,9,,,,'BackFirstTelThree',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Guard,8,,'ESlidingDoorElevLastFaaaa','ESlidingDoorElevLastFaaaa','BackFirstTelThree',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'BackFirstTelThree', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Guard, 8, , 'ESlidingDoorElevLastFaaaa', 'ESlidingDoorElevLastFaaaa', 'BackFirstTelThree', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(0);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
 End:
     End();
-
 }
-

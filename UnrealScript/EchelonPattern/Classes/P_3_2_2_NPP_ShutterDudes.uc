@@ -6,7 +6,6 @@ class P_3_2_2_NPP_ShutterDudes extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -35,34 +42,26 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Froggie:
     Log("Ribbit ribbit.");
-    SendPatternEvent('RelayRoomAITwo','Frogger');
-    Goal_Set(1,GOAL_Wait,9,,,,,,FALSE,,MOVE_CrouchWalk,,MOVE_CrouchWalk);
+    SendPatternEvent('RelayRoomAITwo', 'Frogger');
+    Goal_Set(1, GOAL_Wait, 9, , , , , , false, , MOVE_CrouchWalk, , MOVE_CrouchWalk);
     End();
 Anubis:
     Log("Summons the dark lord of the Nephilim.");
-    SendPatternEvent('RelayRoomAITwo','Pezuzu');
+    SendPatternEvent('RelayRoomAITwo', 'Pezuzu');
     ResetGroupGoals();
-    Goal_Set(1,GOAL_Attack,9,,'PLAYER','PLAYER',,,FALSE,,,,);
+    Goal_Set(1, GOAL_Attack, 9, , 'PLAYER', 'PLAYER', , , false, , , , );
     Sleep(30);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

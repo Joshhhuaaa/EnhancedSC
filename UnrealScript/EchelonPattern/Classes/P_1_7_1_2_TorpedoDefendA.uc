@@ -6,7 +6,6 @@ class P_1_7_1_2_TorpedoDefendA extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -39,6 +38,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -55,38 +62,30 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneTorpedoDefendA:
     Log("MilestoneTorpedoDefendA");
-    ToggleGroupAI(TRUE, 'TorpedoDefendA', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    ToggleGroupAI(true, 'TorpedoDefendA', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     End();
 ChargeTorpedoDefendA:
     Log("ChargeTorpedoDefendA");
     Sleep(1.5);
-    SendPatternEvent('TorpedoDefendC','CommTorpedoDefendC');
-    Goal_Set(1,GOAL_MoveAndAttack,9,,,,'GreNodeA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(1,GOAL_Attack,8,,'GreT','GreT','GreNodeA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Set(2,GOAL_MoveAndAttack,9,,,,'BreachTeamTelA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
-    Goal_Default(2,GOAL_Attack,8,,'GreT','GreT','BreachTeamTelA',,FALSE,,MOVE_JogAlert,,MOVE_JogAlert);
+    SendPatternEvent('TorpedoDefendC', 'CommTorpedoDefendC');
+    Goal_Set(1, GOAL_MoveAndAttack, 9, , , , 'GreNodeA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(1, GOAL_Attack, 8, , 'GreT', 'GreT', 'GreNodeA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Set(2, GOAL_MoveAndAttack, 9, , , , 'BreachTeamTelA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Goal_Default(2, GOAL_Attack, 8, , 'GreT', 'GreT', 'BreachTeamTelA', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     End();
 GoFalseTorpedoDefendA:
     Log("GoFalseTorpedoDefendA");
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
-}
-
-defaultproperties
-{
 }

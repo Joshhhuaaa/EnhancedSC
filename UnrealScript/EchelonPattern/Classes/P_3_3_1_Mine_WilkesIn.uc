@@ -12,7 +12,6 @@ var int Visit3;
 var int Visit5;
 var int Visit6;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -33,6 +32,20 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "PreVisit =" @ PreVisit $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit1 =" @ Visit1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit2 =" @ Visit2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit3 =" @ Visit3 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit5 =" @ Visit5 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Visit6 =" @ Visit6 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -49,28 +62,25 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    PreVisit=0;
-    Visit1=0;
-    Visit2=0;
-    Visit3=0;
-    Visit5=0;
-    Visit6=0;
+        bInit = true;
+        PreVisit = 0;
+        Visit1 = 0;
+        Visit2 = 0;
+        Visit3 = 0;
+        Visit5 = 0;
+        Visit6 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneWilkesIn");
-    CheckFlags(PreVisit,TRUE,'Visit1');
-    SetFlags(PreVisit,TRUE);
+    CheckVariables(PreVisit, PEDOT_Equal, 1, 'Visit1');
+    ChangeVariableValue(PreVisit, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0001L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0002L", "Localization\\P_3_3_1MiningTown"), None, 0, 0, TR_CONVERSATION, 0, false);
@@ -89,8 +99,8 @@ Milestone:
     End();
 Visit1:
     Log("Visit1");
-    CheckFlags(Visit1,TRUE,'Visit2');
-    SetFlags(Visit1,TRUE);
+    CheckVariables(Visit1, PEDOT_Equal, 1, 'Visit2');
+    ChangeVariableValue(Visit1, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0014L", "Localization\\P_3_3_1MiningTown"), None, 0, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0015L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
@@ -103,40 +113,35 @@ Visit1:
     End();
 Visit2:
     Log("Visit2WilkesIn");
-    CheckFlags(Visit2,TRUE,'Visit3');
-    SetFlags(Visit2,TRUE);
+    CheckVariables(Visit2, PEDOT_Equal, 1, 'Visit3');
+    ChangeVariableValue(Visit2, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0005L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Close();
     End();
 Visit3:
     Log("Visit3WilkesIn");
-    CheckFlags(Visit3,TRUE,'Visit5');
-    SetFlags(Visit3,TRUE);
+    CheckVariables(Visit3, PEDOT_Equal, 1, 'Visit5');
+    ChangeVariableValue(Visit3, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0006L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Close();
     End();
 Visit5:
     Log("Visit5WilkesIn");
-    CheckFlags(Visit5,TRUE,'Visit6');
-    SetFlags(Visit5,TRUE);
+    CheckVariables(Visit5, PEDOT_Equal, 1, 'Visit6');
+    ChangeVariableValue(Visit5, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0008L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Close();
     End();
 Visit6:
     Log("Visit6WilkesIn");
-    CheckFlags(Visit6,TRUE,'End');
-    SetFlags(Visit6,TRUE);
+    CheckVariables(Visit6, PEDOT_Equal, 1, 'End');
+    ChangeVariableValue(Visit6, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_3_1_Mine_WilkesIn", "Speech_0009L", "Localization\\P_3_3_1MiningTown"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(2);
     Close();
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

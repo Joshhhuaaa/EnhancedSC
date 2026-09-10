@@ -7,7 +7,6 @@ class P_4_2_2_Abt_SpawnOrder extends EPattern;
 
 var int pass1;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -22,6 +21,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -30,43 +38,38 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    pass1=0;
+        bInit = true;
+        pass1 = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
     Log("");
     Sleep(4);
     Log("Spawn the colonel");
-    SendPatternEvent('EGroupAI12','SpawnC');
-    SendPatternEvent('EGroupAI19','SpawnC');
+    SendPatternEvent('EGroupAI12', 'SpawnC');
+    SendPatternEvent('EGroupAI19', 'SpawnC');
     Sleep(1);
     Log("Spawn Grinko");
-    SendPatternEvent('EGroupAI21','SpawnG');
-    SetFlags(pass1,TRUE);
+    SendPatternEvent('EGroupAI21', 'SpawnG');
+    ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
     End();
 ColonelToDefault:
     Log("");
-    CheckFlags(pass1,FALSE,'JumpFin');
-    SendPatternEvent('EGroupAI12','GetToDefaut');
-    SendPatternEvent('EGroupAI19','GetToDefaut');
+    CheckVariables(pass1, PEDOT_Equal, 0, 'JumpFin');
+    SendPatternEvent('EGroupAI12', 'GetToDefaut');
+    SendPatternEvent('EGroupAI19', 'GetToDefaut');
 JumpFin:
     Log("");
     End();
 GrinkoStart:
     Log("");
-    CheckFlags(pass1,FALSE,'JumpFin');
-    SendPatternEvent('EGroupAI21','Main');
+    CheckVariables(pass1, PEDOT_Equal, 0, 'JumpFin');
+    SendPatternEvent('EGroupAI21', 'Main');
     End();
-
 }
-

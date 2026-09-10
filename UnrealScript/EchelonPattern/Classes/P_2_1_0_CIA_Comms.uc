@@ -8,7 +8,6 @@ class P_2_1_0_CIA_Comms extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -48,20 +55,17 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Start:
-    // Joshua - Enhanced change: CIA HQ is a one alarm level until accessing the central server (Elite difficulty)
+    // Joshua - Enhanced change: In Elite difficulty, alarms cannot be triggered until the player accesses the CIA central server
     if (IsEliteMode())
         EchelonLevelInfo(Level).bOneAlarmLevel = true;
     Log("");
@@ -72,7 +76,7 @@ Start:
     Speech(Localize("P_2_1_0_CIA_Comms", "Speech_0045L", "Localization\\P_2_1_0CIA"), Sound'S2_1_0Voice.Play_21_05_01', 1, 2, TR_HEADQUARTER, 0, false);
     AddGoal('GoalServer', "", 8, "", "P_2_1_0_CIA_Comms", "Goal_0046L", "Localization\\P_2_1_0CIA", "P_2_1_0_CIA_Comms", "Goal_0047L", "Localization\\P_2_1_0CIA");
     AddGoal('GoalFatality', "", 10, "", "P_2_1_0_CIA_Comms", "Goal_0048L", "Localization\\P_2_1_0CIA", "P_2_1_0_CIA_Comms", "Goal_0049L", "Localization\\P_2_1_0CIA");
-    if (IsEliteMode()) // Joshua - Enhanced change: Removing the one alarm limit, player has accessed CIA central server
+    if (IsEliteMode()) // Joshua - Enhanced change: In Elite difficulty, alarms cannot be triggered until the player accesses the CIA central server
         AddGoal('GoalAlarm', "", 6, "", "P_2_1_0_CIA_Comms", "Goal_0050L", "Localization\\P_2_1_0CIA", "P_2_1_0_CIA_Comms", "Goal_0051L", "Localization\\P_2_1_0CIA");
     AddNote("", "P_2_1_0_CIA_Comms", "Note_0050L", "Localization\\P_2_1_0CIA");
     AddNote("", "P_2_1_0_CIA_Comms", "Note_0068L", "Localization\\P_2_1_0CIA"); // Joshua - Thermal vision note (PC version only)
@@ -80,13 +84,12 @@ Start:
     Speech(Localize("P_2_1_0_CIA_Comms", "Speech_0002L", "Localization\\P_2_1_0CIA"), Sound'S2_1_0Voice.Play_21_05_02', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_1_0_CIA_Comms", "Speech_0003L", "Localization\\P_2_1_0CIA"), Sound'S2_1_0Voice.Play_21_05_03', 1, 1, TR_HEADQUARTER, 0, false);
     Close();
-    // Joshua – Moved fan logic to P_2_1_0_CIA_Fan to avoid a bug where early events could lock the dialogue box
-    SetFlags(V2_1_0CIA(Level.VarObject).LambertIntroDone,TRUE);
+    // Joshua - Moved fan logic to P_2_1_0_CIA_Fan to avoid a bug where early events could lock the dialogue box
+    ChangeVariableValue(V2_1_0CIA(Level.VarObject).LambertIntroDone, 1, PEDVMT_SetTo);
     End();
 StopItsOver:
     Log("StopItsOver");
     Close();
-    DisableMessages(TRUE, TRUE);
+    DisableMessages(true, true);
     End();
 }
-

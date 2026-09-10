@@ -12,7 +12,6 @@ var int SamCheckFlagA;
 var int SamCheckFlagB;
 var int SamCheckFlagC;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -34,6 +33,18 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "AlreadyHeard =" @ AlreadyHeard $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SamCheckFlagA =" @ SamCheckFlagA $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SamCheckFlagB =" @ SamCheckFlagB $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SamCheckFlagC =" @ SamCheckFlagC $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -61,28 +72,23 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    AlreadyHeard=0;
-    SamCheckFlagA=0;
-    SamCheckFlagB=0;
-    SamCheckFlagC=0;
+        bInit = true;
+        AlreadyHeard = 0;
+        SamCheckFlagA = 0;
+        SamCheckFlagB = 0;
+        SamCheckFlagC = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 GuardWakeUp:
     Log("GuardWakeUp");
 	SoundActors[0].PlaySound(Sound'SoundEvent.Stop_Sq_HumanSnore', SLOT_SFX);
 	SoundActors[1].PlaySound(Sound'SoundEvent.Stop_Sq_HumanSnore', SLOT_SFX);
-    SetExclusivity(FALSE);
+    SetExclusivity(false);
     End();
-
 }
-

@@ -7,7 +7,6 @@ class P_1_3_3OilRig_ColonialMarine extends EPattern;
 
 var int EscortNear;
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -20,6 +19,15 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+    strOutput = strOutput @ "EscortNear =" @ EscortNear $ "LINE_BREAK" ;
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -36,43 +44,40 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    EscortNear=0;
+        bInit = true;
+        EscortNear = 0;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 DieGorman:
     Log("Die Gorman, die die die!!!");
     SendUnrealEvent('KillGorman');
     Teleport(1, 'GormanDeathNode');
     Sleep(0.35);
-    KillNPC(1, FALSE, TRUE);
+    KillNPC(1, false, true);
     End();
 EscortNear:
     Log("The escort is now near the MachiDistract Group.");
-    SetFlags(EscortNear,TRUE);
+    ChangeVariableValue(EscortNear, 1, PEDVMT_SetTo);
     End();
 EscortFar:
     Log("Near...  Escort is out of MachiDistract range...  far!!");
-    SetFlags(EscortNear,FALSE);
+    ChangeVariableValue(EscortNear, 0, PEDVMT_SetTo);
     End();
 DistanceCheck:
     Log("Checks MachiDistract group for escort distance.");
-    CheckFlags(EscortNear,TRUE,'DistanceNear');
-    SendPatternEvent('MachiDistractAI','MojoJojo');
+    CheckVariables(EscortNear, PEDOT_Equal, 1, 'DistanceNear');
+    SendPatternEvent('MachiDistractAI', 'MojoJojo');
     End();
 DistanceNear:
     Log("The check has returned that the group is near.");
-    SendPatternEvent('JedediahAI','GameOverMan');
-    SendPatternEvent('MachiDistractAI','Exclu');
+    SendPatternEvent('JedediahAI', 'GameOverMan');
+    SendPatternEvent('MachiDistractAI', 'Exclu');
     End();
 FirstExplosion:
     Log("EDispatcher functionality for FirstExplosion rolled into a pattern.");
@@ -93,6 +98,4 @@ FirstExplosion:
     Sleep(1.69);
     SendUnrealEvent('FirstExplosion8');
     End();
-
 }
-

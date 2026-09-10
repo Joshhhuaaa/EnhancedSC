@@ -6,7 +6,6 @@ class P_3_4_2_Sev_UPSandGenny extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -24,6 +23,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -32,49 +39,41 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
     Log("This pattern tracks the generator and UPS states");
 GennySwitch:
     Log("The generator switch has been flipped");
-    SetFlags(V3_4_2Severonickel(Level.VarObject).GennyOn,TRUE);
+    ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).GennyOn, 1, PEDVMT_SetTo);
     GoalCompleted('GENNY');
-    CheckFlags(V3_4_2Severonickel(Level.VarObject).UPSOff,TRUE,'DishCriteriaMet');
+    CheckVariables(V3_4_2Severonickel(Level.VarObject).UPSOff, PEDOT_Equal, 1, 'DishCriteriaMet');
     End();
 UPSSwitch:
     Log("The UPS has been disabled");
-    SetFlags(V3_4_2Severonickel(Level.VarObject).UPSOff,TRUE);
+    ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).UPSOff, 1, PEDVMT_SetTo);
     GoalCompleted('UPS');
-    CheckFlags(V3_4_2Severonickel(Level.VarObject).GennyOn,TRUE,'DishCriteriaMet');
+    CheckVariables(V3_4_2Severonickel(Level.VarObject).GennyOn, PEDOT_Equal, 1, 'DishCriteriaMet');
     End();
 DishCriteriaMet:
     Log("The criteria for disabling the dish have been met.");
     GoalCompleted('ALARM');
-    SetFlags(V3_4_2Severonickel(Level.VarObject).DishDone,TRUE);
-    SetFlags(V3_4_2Severonickel(Level.VarObject).SafeAlarm,TRUE);
+    ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).DishDone, 1, PEDVMT_SetTo);
+    ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).SafeAlarm, 1, PEDVMT_SetTo);
     End();
 AlarmCheck:
     Log("Checking to see if it is safe to have an alarm go off.");
-    CheckFlags(V3_4_2Severonickel(Level.VarObject).SafeAlarm,TRUE,'DoNothing');
+    CheckVariables(V3_4_2Severonickel(Level.VarObject).SafeAlarm, PEDOT_Equal, 1, 'DoNothing');
     SetProfileDeletion();
     GameOver(false, 0);
     End();
 DoNothing:
     Log("Doing nothing");
     End();
-
-}
-
-defaultproperties
-{
 }

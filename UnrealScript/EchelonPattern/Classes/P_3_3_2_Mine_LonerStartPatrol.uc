@@ -6,7 +6,6 @@ class P_3_3_2_Mine_LonerStartPatrol extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -27,6 +26,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -41,35 +48,27 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("Milestone");
 addconversationsound:
-    Talk(None, 1, , TRUE, 0);
+    Talk(None, 1, , true, 0);
     Sleep(1);
     Close();
-    Goal_Set(1,GOAL_MoveTo,9,,,,'spetsnazloner_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
-    Goal_Default(1,GOAL_Patrol,8,,,,'spetsnazloner_0',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'spetsnazloner_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Patrol, 8, , , , 'spetsnazloner_0', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 Alerted:
     Log("Alerted");
-    SetFlags(V3_3_2MiningTown(Level.VarObject).GameplayServersAlerted,TRUE);
-    SendPatternEvent('Ore','Milestone');
+    ChangeVariableValue(V3_3_2MiningTown(Level.VarObject).GameplayServersAlerted, 1, PEDVMT_SetTo);
+    SendPatternEvent('Ore', 'Milestone');
     End();
-
-}
-
-defaultproperties
-{
 }

@@ -6,7 +6,6 @@ class P_1_7_1_2_DormsTeam extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -19,6 +18,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
             break;
         }
     }
+}
+
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
 }
 
 function InitPattern()
@@ -37,38 +44,30 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 MilestoneDormsTeam:
     Log("MilestoneDormsTeam");
     Sleep(3);
-    Goal_Set(1,GOAL_InteractWith,9,,'TDormsLSa','TDormsLSa','TDormsLSa',,FALSE,,MOVE_WalkNormal,,MOVE_WalkNormal);
+    Goal_Set(1, GOAL_InteractWith, 9, , 'TDormsLSa', 'TDormsLSa', 'TDormsLSa', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 TelDormsTeam:
     Log("TelDormsTeam");
-    CheckIfIsUnconscious(1,'TelBDormsTeam');
+    CheckIfIsUnconscious(1, 'TelBDormsTeam');
     Teleport(1, 'TelNodeM');
-    KillNPC(1, FALSE, FALSE);
+    KillNPC(1, false, false);
 TelBDormsTeam:
     Log("TelBDormsTeam");
-    CheckIfIsUnconscious(2,'End');
+    CheckIfIsUnconscious(2, 'End');
     Teleport(2, 'TelNodeN');
-    KillNPC(2, FALSE, FALSE);
+    KillNPC(2, false, false);
 End:
     End();
-
-}
-
-defaultproperties
-{
 }

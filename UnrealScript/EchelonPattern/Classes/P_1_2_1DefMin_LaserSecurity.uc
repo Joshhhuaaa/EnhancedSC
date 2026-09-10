@@ -6,7 +6,6 @@ class P_1_2_1DefMin_LaserSecurity extends EPattern;
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
-
 // EVENTS //////////////////////////////////////////////////////////////////////
 
 function EventCallBack(EAIEvent Event,Actor TriggerActor)
@@ -21,6 +20,14 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     }
 }
 
+function String GetVariableValueStrings()
+{
+    local String strOutput;
+
+
+    return strOutput;
+}
+
 function InitPattern()
 {
     local Pawn P;
@@ -29,24 +36,19 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+        bInit = true;
     }
-
 }
-
 
 // PATTERN /////////////////////////////////////////////////////////////////////
 
 state Pattern
 {
-
 Begin:
 Milestone:
     Log("MilestoneTHEALARM");
-    CheckFlags(V1_2_1DefenseMinistry(Level.VarObject).LaserDown,TRUE,'End');
-    StartAlarm('Newalarm',1);
+    CheckVariables(V1_2_1DefenseMinistry(Level.VarObject).LaserDown, PEDOT_Equal, 1, 'End');
+    StartAlarm('Newalarm', 1);
 End:
     End();
-
 }
-
