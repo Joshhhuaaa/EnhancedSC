@@ -24,14 +24,18 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 			Key == IK_Joy5  || Key == IK_Joy6  || Key == IK_Joy7  || Key == IK_Joy8  ||
 			Key == IK_Joy9  || Key == IK_Joy10 || Key == IK_Joy11 || Key == IK_Joy12 ||
 			Key == IK_Joy13 || Key == IK_Joy14 || Key == IK_Joy15 || Key == IK_Joy16 ||
-			Key == IK_JoyX  || Key == IK_JoyY  || Key == IK_JoyZ  || Key == IK_JoyR  ||
-			Key == IK_JoyU  || Key == IK_JoyV  || Key == IK_AnalogUp || Key == IK_AnalogDown ||
-			Key == IK_AnalogLeft || Key == IK_AnalogRight)
+			Key == IK_AnalogUp || Key == IK_AnalogDown || Key == IK_AnalogLeft || Key == IK_AnalogRight)
 		{
 			if (!Epc.eGame.bUseController)
 			{
 				Epc.eGame.bUseController = true;
 			}
+		}
+		else if (Key == IK_JoyX || Key == IK_JoyY || Key == IK_JoyZ ||
+				Key == IK_JoyR || Key == IK_JoyU || Key == IK_JoyV)
+		{
+			if (Abs(Delta) > 0.2)
+				Epc.eGame.bUseController = true;
 		}
 		else if (Key != IK_MouseX && Key != IK_MouseY)
 		{
@@ -47,7 +51,7 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 		Epc.eGame.bUseController = true;
 
 	// Joshua - Block all input when in mission failed state, only allow specific keys
-	if (Epc.bMissionFailedQuickMenu && !Epc.eGame.bPermaDeathMode && Epc.myHUD.IsPlayerGameOver())
+	if (Epc.bMissionFailedQuickMenu && !Epc.eGame.bPermadeathMode && Epc.myHUD.IsPlayerGameOver())
 	{
 		// Joshua - Allow camera movement
 		if (Key == IK_MouseX || Key == IK_MouseY || Key == IK_JoyZ || Key == IK_JoyV)
@@ -297,14 +301,16 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 			Epc.SetKey("Joy14 DPadDown", "");
 			Epc.SetKey("Joy15 DPadLeft", "");
 			Epc.SetKey("Joy16 DPadRight", "");
-			Epc.SetKey("AnalogUp MoveForward", "");
-			Epc.SetKey("AnalogDown MoveBackward", "");
-			Epc.SetKey("AnalogLeft StrafeLeft", "");
-			Epc.SetKey("AnalogRight StrafeRight", "");
+			Epc.SetKey("AnalogUp AnalogUp", "");
+			Epc.SetKey("AnalogDown AnalogDown", "");
+			Epc.SetKey("AnalogLeft AnalogLeft", "");
+			Epc.SetKey("AnalogRight AnalogRight", "");
 			Epc.SetKey("JoyX \"Axis aStrafe DeadZone=0.3\"", "");
 			Epc.SetKey("JoyY \"Axis aForward DeadZone=0.3\"", "");
 			Epc.SetKey("JoyZ \"Axis aTurn DeadZone=0.3\"", "");
 			Epc.SetKey("JoyV \"Axis aLookUp DeadZone=0.3\"", "");
+			Epc.SetKey("JoyR \"Axis aAltFire DeadZone=0.0\"", "");
+			Epc.SetKey("JoyU \"Axis aFire DeadZone=0.0\"", "");
 
 			if (Epc.GetStateName() == 's_PlayerBTWTargeting')
 			{
@@ -356,14 +362,16 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 			Epc.SetKey("Joy14 DPadDown", "");
 			Epc.SetKey("Joy15 DPadLeft", "");
 			Epc.SetKey("Joy16 DPadRight", "");
-			Epc.SetKey("AnalogUp MoveForward", "");
-			Epc.SetKey("AnalogDown MoveBackward", "");
-			Epc.SetKey("AnalogLeft StrafeLeft", "");
-			Epc.SetKey("AnalogRight StrafeRight", "");
+			Epc.SetKey("AnalogUp AnalogUp", "");
+			Epc.SetKey("AnalogDown AnalogDown", "");
+			Epc.SetKey("AnalogLeft AnalogLeft", "");
+			Epc.SetKey("AnalogRight AnalogRight", "");
 			Epc.SetKey("JoyX \"Axis aStrafe DeadZone=0.3\"", "");
 			Epc.SetKey("JoyY \"Axis aForward DeadZone=0.3\"", "");
 			Epc.SetKey("JoyZ \"Axis aTurn DeadZone=0.3\"", "");
 			Epc.SetKey("JoyV \"Axis aLookUp DeadZone=0.3\"", "");
+			Epc.SetKey("JoyR \"Axis aAltFire DeadZone=0.0\"", "");
+			Epc.SetKey("JoyU \"Axis aFire DeadZone=0.0\"", "");
 
 			if (Epc.GetStateName() == 's_PlayerBTWTargeting')
 			{
@@ -428,14 +436,16 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 			Epc.SetKey("Joy14 DPadDown", "");
 			Epc.SetKey("Joy15 DPadLeft", "");
 			Epc.SetKey("Joy16 DPadRight", "");
-			Epc.SetKey("AnalogUp MoveForward", "");
-			Epc.SetKey("AnalogDown MoveBackward", "");
-			Epc.SetKey("AnalogLeft StrafeLeft", "");
-			Epc.SetKey("AnalogRight StrafeRight", "");
+			Epc.SetKey("AnalogUp AnalogUp", "");
+			Epc.SetKey("AnalogDown AnalogDown", "");
+			Epc.SetKey("AnalogLeft AnalogLeft", "");
+			Epc.SetKey("AnalogRight AnalogRight", "");
 			Epc.SetKey("JoyX \"Axis aStrafe DeadZone=0.3\"", "");
 			Epc.SetKey("JoyY \"Axis aForward DeadZone=0.3\"", "");
 			Epc.SetKey("JoyZ \"Axis aTurn DeadZone=0.3\"", "");
 			Epc.SetKey("JoyV \"Axis aLookUp DeadZone=0.3\"", "");
+			Epc.SetKey("JoyR \"Axis aAltFire DeadZone=0.0\"", "");
+			Epc.SetKey("JoyU \"Axis aFire DeadZone=0.0\"", "");
 
 			if (Epc.GetStateName() == 's_PlayerBTWTargeting')
 			{
