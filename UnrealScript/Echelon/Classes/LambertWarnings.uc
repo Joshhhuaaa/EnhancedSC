@@ -55,7 +55,7 @@ AlarmStageA:
     ClearNPCTransmissions(); // Joshua - Clear NPC transmissions before Lambert speaks to prevent visual bug
     Speech(Localize("LambertWarnings", "Speech_0001L", "Localization\\Hint"), Sound'Lambert.Play_AlarmStage1Opt1', 1, 0, TR_MENUSPEECH, 0, false);
 	Close();
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 AlarmStageB:
     Log("Second Alarm Stage");
@@ -64,7 +64,7 @@ AlarmStageB:
     ClearNPCTransmissions(); // Joshua - Clear NPC transmissions before Lambert speaks to prevent visual bug
     Speech(Localize("LambertWarnings", "Speech_0002L", "Localization\\Hint"), Sound'Lambert.Play_AlarmStage1Opt1', 1, 0, TR_MENUSPEECH, 0, false);
 	Close();
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 AlarmStageC:
     Log("Third Alarm Stage");
@@ -73,7 +73,7 @@ AlarmStageC:
     ClearNPCTransmissions(); // Joshua - Clear NPC transmissions before Lambert speaks to prevent visual bug
     Speech(Localize("LambertWarnings", "Speech_0003L", "Localization\\Hint"), Sound'Lambert.Play_AlarmStage1Opt2', 1, 0, TR_MENUSPEECH, 0, false);
 	Close();
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 AlarmStageD:
     Log("Last Alarm Stage");
@@ -85,7 +85,7 @@ AlarmStageD:
 	Close();
     Sleep(1);
     GameOver(false, 1);
-    DisableMessages(FALSE, FALSE);
+    DisableMessages(false, false);
     End();
 
 }

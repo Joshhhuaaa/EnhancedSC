@@ -1,4 +1,4 @@
-class EAk_47 extends ETwoHandedWeapon;
+class EAK_47 extends ETwoHandedWeapon;
 
 #exec OBJ LOAD FILE=..\Sounds\Gun.uax
 

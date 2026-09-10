@@ -397,7 +397,7 @@ function DrawAlarmBox(ECanvas Canvas)
 	}
 	else
 	{
-		// No alarm change – always show the icon
+		// No alarm change - always show the icon
 		Canvas.DrawColor.A = AlarmAlpha;
 		Canvas.SetPos(xPos + 2, yPos + 8);
 		Canvas.DrawTile(Texture'HUD_Enhanced.HUD.Alarm', 16, 16, 0, 0, 16, 16);
