@@ -15,6 +15,10 @@ class NavigationPoint extends Actor
 // not used currently
 #exec Texture Import File=Textures\SiteLite.pcx Name=S_Alarm Mips=Off MASKED=1 NOCONSOLE
 
+// Joshua - Textures for UnrealEd
+#exec Texture Import File=..\Engine\Textures\Enhanced\S_AI_Patrol.pcx Name=S_AI_Patrol Mips=Off MASKED=1 NOCONSOLE
+#exec Texture Import File=..\Engine\Textures\Enhanced\S_AI_Search.pcx Name=S_AI_Search Mips=Off MASKED=1 NOCONSOLE
+
 //------------------------------------------------------------------------------
 // NavigationPoint variables
 var const array<ReachSpec> PathList; //index of reachspecs (used by C++ Navigation code)

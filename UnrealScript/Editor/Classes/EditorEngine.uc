@@ -17,6 +17,11 @@ class EditorEngine extends Engine
 #exec NEW StaticMesh File="models\TexPropCube.Ase" Name="TexPropCube"
 #exec NEW StaticMesh File="models\TexPropSphere.Ase" Name="TexPropSphere"
 
+// Joshua - Fonts for UnrealEd
+#exec new TrueTypeFontFactory PACKAGE="Editor" Name="UnrealEdLargeFont" FontName="Arial" Height=16 AntiAlias=1 CharactersPerPage=128
+#exec new TrueTypeFontFactory PACKAGE="Editor" Name="UnrealEdMediumFont" FontName="Arial" Height=14 AntiAlias=1 CharactersPerPage=128
+#exec new TrueTypeFontFactory PACKAGE="Editor" Name="UnrealEdSmallFont" FontName="Arial" Height=12 AntiAlias=1 CharactersPerPage=128
+
 // Objects.
 var const int         NotifyVtbl;
 var const level       Level;
