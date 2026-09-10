@@ -350,6 +350,11 @@ enum EPlayerStatsMode
 };
 var(Enhanced) config EPlayerStatsMode PlayerStatsMode;
 
+// Joshua - View pattern variables with command for debugging
+var bool bShowPatternStats;
+var int  StatPatternIndex;                       // Which entry the cycle is currently on
+var(Enhanced) config bool bStatPatternHideEmpty; // Skip patterns that have no variables
+
 // Joshua - Global HUD variables
 var(Enhanced) config bool bHorizontalLifeBar;
 var(Enhanced) config bool bShowHUD;
@@ -1419,26 +1424,10 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 {
 	Super.DisplayDebug(Canvas, YL, YPos);
 
-	if (bDebugMode)
-	{
-		Canvas.SetDrawColor(255, 0, 255);
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("Debug 1:" @ sDebugString1);
-
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("Debug 2:" @ sDebugString2);
-
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("Debug 3:" @ sDebugString3);
-	}
-	else
-	{
-		Canvas.SetDrawColor(255, 0, 255);
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("JumpLabel:" @ JumpLabel @
-			"JumpLabelPrivate:" @ JumpLabelPrivate);
+	Canvas.SetDrawColor(255, 0, 255);
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText("JumpLabel:" @ JumpLabel @
+		"JumpLabelPrivate:" @ JumpLabelPrivate);
 
 		YPos += YL;
 		Canvas.SetPos(4, YPos);
@@ -1448,37 +1437,36 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 		Canvas.SetPos(4, YPos);
 		Canvas.DrawText("HUD State:" @ myHUD.GetStateName());
 
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		if (Pawn(m_TargetActor) != None)
-			Canvas.DrawText("Target:" @ m_TargetActor @ "GroupTag:" @ Pawn(m_TargetActor).m_GroupTag);
-		else if (StaticMeshActor(m_TargetActor) != None)
-			Canvas.DrawText("Target:" @ m_TargetActor @ "StaticMesh:" @ StaticMeshActor(m_TargetActor).StaticMesh);
-		else if (EGameplayObject(m_TargetActor) != None)
-			Canvas.DrawText("Target:" @ m_TargetActor @ "StaticMesh:" @ EGameplayObject(m_TargetActor).StaticMesh);
-		else
-			Canvas.DrawText("Target:" @ m_TargetActor);
+	YPos += YL;
+	Canvas.SetPos(4, YPos);
+	if (Pawn(m_TargetActor) != None)
+		Canvas.DrawText("Target:" @ m_TargetActor @ "GroupTag:" @ Pawn(m_TargetActor).m_GroupTag);
+	else if (StaticMeshActor(m_TargetActor) != None)
+		Canvas.DrawText("Target:" @ m_TargetActor @ "StaticMesh:" @ StaticMeshActor(m_TargetActor).StaticMesh);
+	else if (EGameplayObject(m_TargetActor) != None)
+		Canvas.DrawText("Target:" @ m_TargetActor @ "StaticMesh:" @ EGameplayObject(m_TargetActor).StaticMesh);
+	else
+		Canvas.DrawText("Target:" @ m_TargetActor);
 
-		//YPos += YL;
-		//Canvas.SetPos(4, YPos);
-		//Canvas.DrawText("Location:" @ Location @ "Diff:" @ Location - EPawn.Location);
+	//YPos += YL;
+	//Canvas.SetPos(4, YPos);
+	//Canvas.DrawText("Location:" @ Location @ "Diff:" @ Location - EPawn.Location);
 
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("LastSaveName=" $ LastSaveName);
+	YPos += YL;
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText("LastSaveName=" $ LastSaveName);
 
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("bInTransition:" @ bInTransition @
-			"bInGunTransition:" @ bInGunTransition @
-			"Interaction:" @ Interaction);
+	YPos += YL;
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText("bInTransition:" @ bInTransition @
+		"bInGunTransition:" @ bInGunTransition @
+		"Interaction:" @ Interaction);
 
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("MainGun:" @ MainGun @
-						"HandGun:" @ HandGun @
-						"ActiveGun:" @ ActiveGun);
-	}
+	YPos += YL;
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText("MainGun:" @ MainGun @
+					"HandGun:" @ HandGun @
+					"ActiveGun:" @ ActiveGun);
 }
 
 // Joshua - Refactored for clearer formatting
@@ -2176,104 +2164,115 @@ exec function SaveEnhancedOptions()
 	SaveConfig("Enhanced");
 }
 
-// Joshua - Temporary PlayerStats debug
-exec function Stat(string Stat)
+
+// Joshua - View pattern variables with command for debugging
+exec function Pattern()
 {
-	switch (Stat)
+	if (!bShowPatternStats)
 	{
-	case "A": playerStats.AddStat("PlayerIdentified"); break;
-	case "B": playerStats.AddStat("BodyFound"); break;
-	case "C": playerStats.AddStat("AlarmTriggered"); break;
-
-	case "D": playerStats.AddStat("EnemyKnockedOut"); break;
-	case "E": playerStats.AddStat("EnemyKnockedOutRequired"); break;
-	case "F": playerStats.AddStat("EnemyInjured"); break;
-	case "G": playerStats.AddStat("EnemyKilled"); break;
-	case "H": playerStats.AddStat("EnemyKilledRequired"); break;
-
-	case "I": playerStats.AddStat("CivilianKnockedOut"); break;
-	case "J": playerStats.AddStat("CivilianKnockedOutRequired"); break;
-	case "K": playerStats.AddStat("CivilianInjured"); break;
-	case "L": playerStats.AddStat("CivilianKilled"); break;
-	case "M": playerStats.AddStat("CivilianKilledRequired"); break;
-
-	case "N": playerStats.AddStat("BulletFired"); break;
-	case "O": playerStats.AddStat("LightDestroyed"); break;
-	case "P": playerStats.AddStat("ObjectDestroyed"); break;
-	case "Q": playerStats.AddStat("LockPicked"); break;
-	case "R": playerStats.AddStat("LockDestroyed"); break;
-	case "S": playerStats.AddStat("MedkitUsed"); break;
-	case "T": playerStats.AddStat("NPCsInterrogated"); break;
-
-	case "U": playerStats.bCheatsActive = !playerStats.bCheatsActive; break;
-
-	default: break;
+		bShowPatternStats = true;
+		StatPatternIndex  = 0;
+	}
+	else
+	{
+		StatPatternIndex++;
 	}
 }
 
-exec function RandStat()
+function DrawStatPatternLines(Canvas Canvas, string Info, out float YL, out float YPos)
 {
-    playerStats.PlayerIdentified = 0;
-    playerStats.AddStat("PlayerIdentified", 1 + rand(9999));
+	local int i;
+	local string Line;
+	local int DelimLen;
 
-    playerStats.BodyFound = 0;
-    playerStats.AddStat("BodyFound", 1 + rand(9999));
+	DelimLen = Len("LINE_BREAK");
 
-    playerStats.AlarmTriggered = 0;
-    playerStats.AddStat("AlarmTriggered", 1 + rand(9999));
+	while (Info != "")
+	{
+		i = InStr(Info, "LINE_BREAK");
 
-    playerStats.EnemyKnockedOut = 0;
-    playerStats.AddStat("EnemyKnockedOut", 1 + rand(9999));
+		if (i == -1)
+		{
+			Line = Info;
+			Info = "";
+		}
+		else
+		{
+			Line = Left(Info, i);
+			Info = Mid(Info, i + DelimLen);
+		}
 
-    playerStats.EnemyKnockedOutRequired = 0;
-    playerStats.AddStat("EnemyKnockedOutRequired", 1 + rand(9999));
+		// Skip empty segments
+		if (Line != "")
+		{
+			Canvas.DrawText(Line);
+			YPos += YL;
+			Canvas.SetPos(4, YPos);
+		}
+	}
+}
 
-    playerStats.EnemyInjured = 0;
-    playerStats.AddStat("EnemyInjured", 1 + rand(9999));
+// Joshua - Strips the package prefix from a class name (e.g."EchelonPattern.P_1_1_2_Tbilisi_Prisoners" -> "P_1_1_2_Tbilisi_Prisoners")
+function string StripPackage(string ClassName)
+{
+	if (InStr(ClassName, ".") != -1)
+		return Mid(ClassName, InStr(ClassName, ".") + 1);
 
-    playerStats.EnemyKilled = 0;
-    playerStats.AddStat("EnemyKilled", 1 + rand(9999));
+	return ClassName;
+}
 
-    playerStats.EnemyKilledRequired = 0;
-    playerStats.AddStat("EnemyKilledRequired", 1 + rand(9999));
+function ShowDebugPattern(Canvas Canvas, out float YL, out float YPos)
+{
+	local EPattern P;
+	local array<Actor> Items;
+	local Actor Sel;
+	local string Name, Info;
+	local float XL;
 
-    playerStats.CivilianKnockedOut = 0;
-    playerStats.AddStat("CivilianKnockedOut", 1 + rand(9999));
+	// Sort the list with V<MapName>, then P_<PatternName>
+	if (Level.VarObject != None
+		&& (!bStatPatternHideEmpty || Level.VarObject.GetVariableValueStrings() != ""))
+	{
+		Items[Items.Length] = Level.VarObject;
+	}
 
-    playerStats.CivilianKnockedOutRequired = 0;
-    playerStats.AddStat("CivilianKnockedOutRequired", 1 + rand(9999));
+	foreach AllActors(class'EPattern', P)
+	{
+		if (Left(StripPackage(string(P.Class)), 2) != "P_")
+			continue;
 
-    playerStats.CivilianInjured = 0;
-    playerStats.AddStat("CivilianInjured", 1 + rand(9999));
+		if (bStatPatternHideEmpty && P.GetVariableValueStrings() == "")
+			continue;
 
-    playerStats.CivilianKilled = 0;
-    playerStats.AddStat("CivilianKilled", 1 + rand(9999));
+		Items[Items.Length] = P;
+	}
 
-    playerStats.CivilianKilledRequired = 0;
-    playerStats.AddStat("CivilianKilledRequired", 1 + rand(9999));
+	// Turn display off after last entry
+	if (StatPatternIndex >= Items.Length)
+	{
+		bShowPatternStats = false;
+		return;
+	}
 
-    playerStats.BulletFired = 0;
-    playerStats.AddStat("BulletFired", 1 + rand(9999));
+	Sel  = Items[StatPatternIndex];
+	Name = StripPackage(string(Sel.Class));
 
-    playerStats.LightDestroyed = 0;
-    playerStats.AddStat("LightDestroyed", 1 + rand(9999));
+	if (EPattern(Sel) != None)
+		Info = EPattern(Sel).GetVariableValueStrings();
+	else if (EVariable(Sel) != None)
+		Info = EVariable(Sel).GetVariableValueStrings();
 
-    playerStats.ObjectDestroyed = 0;
-    playerStats.AddStat("ObjectDestroyed", 1 + rand(9999));
+	Canvas.Style = ERenderStyle.STY_Normal;
+	Canvas.StrLen("TEST", XL, YL);
+	Canvas.SetDrawColor(255, 50, 50);
 
-    playerStats.LockPicked = 0;
-    playerStats.AddStat("LockPicked", 1 + rand(9999));
+	YPos = 4;
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText("["$Name$"]");
+	YPos += YL;
+	Canvas.SetPos(4, YPos);
 
-    playerStats.LockDestroyed = 0;
-    playerStats.AddStat("LockDestroyed", 1 + rand(9999));
-
-    playerStats.MedkitUsed = 0;
-    playerStats.AddStat("MedkitUsed", 1 + rand(9999));
-
-    playerStats.NPCsInterrogated = 0;
-    playerStats.AddStat("NPCsInterrogated", 1 + rand(9999));
-
-	playerStats.bCheatsActive = !playerStats.bCheatsActive;
+	DrawStatPatternLines(Canvas, Info, YL, YPos);
 }
 
 exec function ShowStat()
@@ -2936,7 +2935,7 @@ event MayFall()
 
 //-------------------------------[Francois Schelling - 14 June 2001]-----
 //
-//	Call this function to Add Transmission to communication boxe
+//	Call this function to Add Transmission to communication box
 //-----------------------------------------------------------------------
 function SendTransmissionMessage(string TextData, EchelonEnums.eTransmissionType eType)
 {
