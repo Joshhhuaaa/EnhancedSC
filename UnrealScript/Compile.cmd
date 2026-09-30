@@ -23,6 +23,7 @@ del ".\System\EchelonGameObject.u"
 del ".\System\EchelonHUD.u"
 del ".\System\EchelonPattern.u"
 del ".\System\EchelonMenus.u"
+del ".\System\Editor.u"
 del ".\System\Engine.u"
 del ".\System\UWindow.u"
 del ".\System\Enhanced.u"
@@ -30,7 +31,6 @@ del ".\System\Enhanced.u"
 :: Not needed yet, currently using v1.3
 :: del ".\System\Core.u"
 :: del ".\System\EchelonEffect.u"
-:: del ".\System\Editor.u"
 :: del ".\System\UDebugMenu.u"
 
 echo Compiling scripts for Enhanced SC

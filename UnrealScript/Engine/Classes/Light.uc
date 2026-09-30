@@ -8,7 +8,8 @@ class Light extends Actor
 #exec Texture Import File=Textures\S_Light.pcx  Name=S_Light Mips=Off MASKED=1 NOCONSOLE
 
 // Joshua - Textures for UnrealEd
-#exec Texture Import File=Textures\Enhanced\S_EchelonLight.pcx Name=S_EchelonLight Mips=Off MASKED=1 NOCONSOLE
+#exec Texture Import File=Textures\Enhanced\S_SLight.pcx Name=S_SLight Mips=Off MASKED=1 NOCONSOLE
+#exec Texture Import File=Textures\Enhanced\S_ELight.pcx Name=S_ELight Mips=Off MASKED=1 NOCONSOLE
 
 defaultproperties
 {
