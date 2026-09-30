@@ -3,7 +3,7 @@
 //=============================================================================
 class P_3_2_1_NPP_RoofTop extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1_PowerPlant_Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
@@ -62,13 +62,13 @@ RoofTop:
     Log("Begins the pattern when Sam reaches the roof.");
     CheckVariables(Triggered, PEDOT_Equal, 1, 'Nada');
     ChangeVariableValue(Triggered, 1, PEDVMT_SetTo);
-    Speech(Localize("P_3_2_1_NPP_RoofTop", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_23_01', 1, 0, TR_CONVERSATION, 0, false);
+    Talk(Sound'S3_2_1Voice.Play_32_23_01', 1, , true, 0);
     Sleep(0.1);
-    Speech(Localize("P_3_2_1_NPP_RoofTop", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_23_02', 2, 0, TR_CONVERSATION, 0, false);
+    Talk(Sound'S3_2_1Voice.Play_32_23_02', 2, , true, 0);
     Sleep(0.1);
-    Speech(Localize("P_3_2_1_NPP_RoofTop", "Speech_0003L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_23_03', 1, 0, TR_CONVERSATION, 0, false);
+    Talk(Sound'S3_2_1Voice.Play_32_23_03', 1, , true, 0);
     Sleep(0.1);
-    Speech(Localize("P_3_2_1_NPP_RoofTop", "Speech_0004L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_23_04', 2, 0, TR_CONVERSATION, 0, false);
+    Talk(Sound'S3_2_1Voice.Play_32_23_04', 2, , true, 0);
     Sleep(0.1);
     Close();
     Goal_Default(1, GOAL_Patrol, 9, , , , 'GeddyLee_0', , false, , , , );

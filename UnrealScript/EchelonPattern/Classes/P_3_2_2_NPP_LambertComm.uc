@@ -9,6 +9,7 @@ class P_3_2_2_NPP_LambertComm extends EPattern;
 
 var int CommCenterDialog;
 var int HoboDialog;
+var int HoboVolume; // Joshua
 var int Inventory;
 var int LeadLiningDialog;
 var int Relay;
@@ -35,6 +36,7 @@ function String GetVariableValueStrings()
 
     strOutput = strOutput @ "CommCenterDialog =" @ CommCenterDialog $ "LINE_BREAK" ;
     strOutput = strOutput @ "HoboDialog =" @ HoboDialog $ "LINE_BREAK" ;
+    strOutput = strOutput @ "HoboVolume =" @ HoboVolume $ "LINE_BREAK" ;
     strOutput = strOutput @ "Inventory =" @ Inventory $ "LINE_BREAK" ;
     strOutput = strOutput @ "LeadLiningDialog =" @ LeadLiningDialog $ "LINE_BREAK" ;
     strOutput = strOutput @ "Relay =" @ Relay $ "LINE_BREAK" ;
@@ -71,24 +73,10 @@ function InitPattern()
 
     if (!bInit)
     {
-        // Joshua - Glass collision fix so player can go through broken windows
-        ForEach DynamicActors(class'EGamePlayObject', EGO)
-        {
-            if (EGO.CollisionPrimitive == StaticMesh(DynamicLoadObject("EGO_OBJ.GenObjGO.General_GlasseB00", class'StaticMesh')))
-            {
-                EGO.Hitpoints = 1;
-                EGO.DamagedMeshes[0].Percent = 0.0;
-                //EGO.DamagedMeshes[0].StaticMesh
-                //EGO.DamagedMeshes[0].CollPrimMesh = None;
-            }
-        }
-    }
-
-    if (!bInit)
-    {
         bInit = true;
         CommCenterDialog = 0;
         HoboDialog = 0;
+        HoboVolume = 0;
         Inventory = 0;
         LeadLiningDialog = 0;
         Relay = 0;
@@ -111,7 +99,7 @@ FalseRelay:
 Radioactive:
     Log("Commmunicator 32_30 - Non-radioactive.");
     IgnoreAlarmStage(true);
-    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0002L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_01', 1, 0, TR_CONVERSATION, 0, false);
+    Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0002L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0003L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_30_02', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
@@ -133,13 +121,18 @@ WayOut:
     End();
 Americium:
     Log("Communicator 32_40 - Americium");
+    // Joshua - Everything that must not be lost goes before the comms: an EVolume
+    // trigger jumps the pattern immediately and discards the rest of this block.
     ChangeVariableValue(Inventory, 1, PEDVMT_SetTo);
+    AddRecon(class 'EReconFullText3_2AF_A');
+    GoalCompleted('2');
+    SendUnrealEvent('LeadLining_Volume'); // Joshua - Activate the EVolume for LeadLining
+    CheckVariables(Relay, PEDOT_Equal, 1, 'HoboVolumeFromAmericium'); // Joshua - Activate Hobo_Volume if Relay is also done
+AmericiumComms:
     Sleep(3);
     Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0007L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_40_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
-    AddRecon(class 'EReconFullText3_2AF_A');
-    GoalCompleted('2');
     End();
 LeadLining:
     Log("Communicator 32_46 - Lead Lining");
@@ -170,7 +163,13 @@ RelayFound:
     End();
 Relay:
     Log("THE relay cinematic.");
+    // Joshua - Change state before the comms, see the note in Americium
     ChangeVariableValue(Relay, 1, PEDVMT_SetTo);
+    GoalCompleted('4');
+    LockDoor('FinalDoor', false, true);
+    SendUnrealEvent('WhatWeNeed_Volume'); // Joshua - Activate the EVolume for WhatWeNeed
+    CheckVariables(Inventory, PEDOT_Equal, 1, 'HoboVolumeFromRelay'); // Joshua - Activate Hobo_Volume if Inventory is also done
+RelayComms:
     Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0015L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0016L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_02', 2, 0, TR_HEADQUARTER, 0, false);
@@ -181,11 +180,23 @@ Relay:
     Sleep(0.1);
     Speech(Localize("P_3_2_2_NPP_LambertComm", "Speech_0019L", "Localization\\P_3_2_2_PowerPlant"), Sound'S3_2_2Voice.Play_32_45_05', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
-    GoalCompleted('4');
-    LockDoor('FinalDoor', false, true);
     Close();
     End();
 Nada:
+    End();
+HoboVolumeFromAmericium:
+    Log("Joshua - Inventory and Relay done, activating Hobo_Volume");
+    CheckVariables(HoboVolume, PEDOT_Equal, 1, 'AmericiumComms');
+    ChangeVariableValue(HoboVolume, 1, PEDVMT_SetTo);
+    SendUnrealEvent('Hobo_Volume'); // Joshua - Activate the EVolume for Hobo
+    Jump('AmericiumComms');
+    End();
+HoboVolumeFromRelay:
+    Log("Joshua - Inventory and Relay done, activating Hobo_Volume");
+    CheckVariables(HoboVolume, PEDOT_Equal, 1, 'RelayComms');
+    ChangeVariableValue(HoboVolume, 1, PEDVMT_SetTo);
+    SendUnrealEvent('Hobo_Volume'); // Joshua - Activate the EVolume for Hobo
+    Jump('RelayComms');
     End();
 WhatWeNeed:
     Log("Communicator 32_46 -  What we need");

@@ -3,7 +3,7 @@
 //=============================================================================
 class P_3_2_1_NPP_PistonEmployee extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1_PowerPlant_Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
@@ -69,13 +69,13 @@ S2:
     Goal_Default(1, GOAL_Wait, 8, , 'WayneCampbell', 'WayneCampbell', 'DoorwaySynch1b', , false, , , , );
     Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
     Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_24_01', 1, , false, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_24_01', 1, , false, 0);
     Sleep(5);
     SendPatternEvent('PistonTech', 'TechDiaOne');
     End();
 EmpDiaOne:
     Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmBB0', false, , , , );
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_24_03', 1, , false, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_24_03', 1, , false, 0);
     Sleep(3.5);
     SendPatternEvent('PistonTech', 'TechDiaTwo');
     End();

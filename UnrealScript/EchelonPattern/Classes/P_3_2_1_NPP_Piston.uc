@@ -3,7 +3,7 @@
 //=============================================================================
 class P_3_2_1_NPP_Piston extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1_PowerPlant_Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
@@ -93,14 +93,14 @@ Synch:
     End();
 TechDiaOne:
     Goal_Set(1, GOAL_Action, 9, , 'GarthAlgar', 'GarthAlgar', , 'TalkStNmCC0', false, , , , );
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_24_02', 1, , false, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_24_02', 1, , false, 0);
     Sleep(3);
     SendPatternEvent('PistonEmployee', 'EmpDiaOne');
     CinCamera(1, , , );
     End();
 TechDiaTwo:
     Goal_Set(1, GOAL_Action, 9, , 'GarthAlgar', 'GarthAlgar', , 'ReacStNmAA0', false, , , , );
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_24_04', 1, , false, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_24_04', 1, , false, 0);
     Sleep(1.25);
     SendPatternEvent('PistonEmployee', 'EmpDiaTwo');
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'BythePistons', , false, , , , );

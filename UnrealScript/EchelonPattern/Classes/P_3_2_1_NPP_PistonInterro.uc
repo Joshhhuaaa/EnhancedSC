@@ -3,7 +3,7 @@
 //=============================================================================
 class P_3_2_1_NPP_PistonInterro extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1_PowerPlant_Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
@@ -70,23 +70,23 @@ Interrogate:
     Log("Sam has grabbed Esfir.");
     CheckVariables(Once, PEDOT_Equal, 1, 'Twice');
     ChangeVariableValue(Once, 1, PEDVMT_SetTo);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_01', 0, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_01', 0, , true, 0);
     Sleep(0.1);
-    Speech(Localize("P_3_2_1_NPP_PistonInterro", "Speech_0008L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_29_02', 1, 0, TR_CONVERSATION, 0, false);
+    Talk(Sound'S3_2_1Voice.Play_32_29_02', 1, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_03', 0, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_03', 0, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_04', 1, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_04', 1, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_05', 0, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_05', 0, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_06', 1, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_06', 1, , true, 0);
     SendPatternEvent('PistonTech', 'CodeAcquired');
     Sleep(0.1);
     GoalCompleted('5');
     AddNote("", "P_3_2_1_NPP_PistonInterro", "Note_0023L", "Localization\\P_3_2_1_PowerPlant");
     SendPatternEvent('LambertAI', 'Coded');
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_07', 0, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_07', 0, , true, 0);
     Sleep(0.1);
     Close();
     End();
@@ -94,13 +94,13 @@ Twice:
     Log("Sam has prodded Esfir twice.");
     CheckVariables(Twice, PEDOT_Equal, 1, 'Thrice');
     ChangeVariableValue(Twice, 1, PEDVMT_SetTo);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_08', 0, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_08', 0, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_09', 1, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_09', 1, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_10', 0, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_10', 0, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_11', 1, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_11', 1, , true, 0);
     Sleep(0.1);
     Close();
     End();
@@ -108,9 +108,9 @@ Thrice:
     Log("Sam has prodded Esfir 3 times.");
     CheckVariables(Thrice, PEDOT_Equal, 1, 'Four');
     ChangeVariableValue(Thrice, 1, PEDVMT_SetTo);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_12', 0, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_12', 0, , true, 0);
     Sleep(0.1);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_13', 1, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_13', 1, , true, 0);
     Sleep(0.1);
     Close();
     End();
@@ -118,14 +118,14 @@ Four:
     Log("Sam has prodded Esfir 4+ times.");
     CheckVariables(Foursies, PEDOT_Equal, 1, 'Five');
     ChangeVariableValue(Foursies, 1, PEDVMT_SetTo);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_14', 1, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_14', 1, , true, 0);
     Sleep(0.1);
     Close();
     End();
 Five:
     Log("Sam has prodded Esfir 5+ times.");
     ChangeVariableValue(Foursies, 0, PEDVMT_SetTo);
-    Talk(Sound'S3_2_1_PowerPlant_Voice.Play_32_29_15', 1, , true, 0);
+    Talk(Sound'S3_2_1Voice.Play_32_29_15', 1, , true, 0);
     Sleep(0.1);
     Close();
     End();
