@@ -52,6 +52,7 @@
 #include "unlock_guard.hpp"
 #include "clean_exit.hpp"
 #include "mouse_look_coast.hpp"
+#include "laser_mic_session.hpp"
 #include "vision_grain.hpp"
 #include "thermal_backdrop.hpp"
 #include "local_directsound.hpp"
@@ -71,6 +72,7 @@ void InitDareAudio() //g_GameDLLs.DareAudio
 {
     MapSoundFolders::InitDareAudioHooks();
     AudioVolumeCurve::Initialize();
+    LaserMicSession::InitDareAudioHooks();
 }
 void Initeax() //g_GameDLLs.eax
 {
