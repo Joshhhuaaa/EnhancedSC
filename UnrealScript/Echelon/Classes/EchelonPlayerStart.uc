@@ -20,23 +20,7 @@ function PostBeginPlay()
 	if (EchelonGameInfo(Level.Game).bThermalOverride && !EchelonGameInfo(Level.Game).bEliteMode && bNoThermalAvailable)
 		bNoThermalAvailable = false;
 
-	// Joshua - Dirty fix to move Vselka Infiltration spawn point to Xbox version
-	if (GetCurrentMapName() == "1_7_1_1VselkaInfiltration")
-	{
-		SetLocation(vect(12801.27, 4688.78, -1214.32));
-		SetRotation(rot(0, 38088, 0));
-	}
-
-	if (GetCurrentMapName() == "3_4_3Severonickel")
-	{
-		// Joshua - Severonickel Part 2 spawn point lowered so Sam doesn't fall in air at start
-		SetLocation(vect(3528.004150, 1708.404541, 592.0));
-		// Joshua - Moving the initial pattern to the PlayerStart, it was initially an EEventTrigger
-		GroupTag = 'LambertAI';
-		JumpLabel = 'InitGoals';
-	}
-
-	super.PostBeginPlay();
+	Super.PostBeginPlay();
 }
 
 auto state s_initial
