@@ -38,6 +38,7 @@
 #include "dlc_map_sequence.hpp"
 #include "dare_file_overload.hpp"
 #include "custom_map_sequence.hpp"
+#include "cut_map_entries.hpp"
 #include "map_sound_folders.hpp"
 #include "audio_volume_curve.hpp"
 #include "custom_map_names.hpp"
@@ -129,6 +130,7 @@ void InitializeSubsystems()
         INITIALIZE(g_IntroSkip.Initialize());
         INITIALIZE(DLCMapSequence::Initialize());
         INITIALIZE(CustomMapSequence::Initialize());
+        INITIALIZE(CutMapEntries::Initialize());
         INITIALIZE(MapSoundFolders::Initialize());
         INITIALIZE(EnhancedProfile::Initialize());
         INITIALIZE(RestoreEAX::Initialize());

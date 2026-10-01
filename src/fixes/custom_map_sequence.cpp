@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "custom_map_sequence.hpp"
+#include "cut_map_entries.hpp"
 
 #include "helper.hpp"
 #include "hook_dlls.hpp"
@@ -16,7 +17,6 @@ namespace
     static uint8_t*  g_pGGameMapsArr  = nullptr;
 
     volatile bool   g_curMapIsCustom = false;
-    const wchar_t*  g_nextMapOverride = nullptr;
 
     // The engine FString copy-ctor only reads Data/ArrayNum, so a static fake source is safe
     struct FakeFString
@@ -27,12 +27,6 @@ namespace
     };
     static wchar_t     g_customMapName[96] = { 0 };
     static FakeFString g_FakeFStr_custom   = { g_customMapName, 0, 0 };
-
-    struct MapChain { const wchar_t* from; const wchar_t* to; };
-    static const MapChain g_chains[] =
-    {
-        { L"3_2_2_PowerPlant", L"3_4_2Severonickel" },
-    };
 
     bool NormalizeMapName(const wchar_t* url, wchar_t* out, size_t outCch)
     {
@@ -88,14 +82,6 @@ namespace
         return false;
     }
 
-    const wchar_t* LookupChain(const wchar_t* name)
-    {
-        for (const auto& c : g_chains)
-            if (_wcsicmp(c.from, name) == 0)
-                return c.to;
-        return nullptr;
-    }
-
     void SetCustomName(const wchar_t* bareName)
     {
         wcsncpy_s(g_customMapName, bareName, _TRUNCATE);
@@ -135,7 +121,6 @@ namespace
         const uintptr_t eng = reinterpret_cast<uintptr_t>(engineThis);
 
         bool           isCustom = false;
-        const wchar_t* chainTo  = nullptr;
 
         const int      urlNum  = *reinterpret_cast<const int*>(eng + 0x168);
         const wchar_t* urlData = (urlNum > 0)
@@ -147,12 +132,10 @@ namespace
             !IsExcludedName(name) && !IsMapInGGameMaps(name))
         {
             isCustom = true;
-            chainTo  = LookupChain(name);
             SetCustomName(name);
         }
 
         g_curMapIsCustom  = isCustom;
-        g_nextMapOverride = chainTo;
 
         // Index 0 (coming from the main menu) makes the original skip the start splash,
         // any valid non-last index takes the start-splash branch
@@ -163,8 +146,7 @@ namespace
         }
 
         if (isCustom)
-            spdlog::info("CustomMapSequence [1]: loading custom map '{}' (chain={})",
-                         Util::WideToUTF8(name), chainTo ? "yes" : "menu");
+            spdlog::info("CustomMapSequence [1]: loading custom map '{}'", Util::WideToUTF8(name));
 
         g_hookDetectMap.unsafe_fastcall<void>(engineThis, nullptr);
     }
@@ -195,18 +177,6 @@ namespace
         }
     }
 
-    // EAX = ServerTravel destination URL
-    static SafetyHookMid g_hookServerTravel{};
-
-    static void HookServerTravel(SafetyHookContext& ctx)
-    {
-        if (g_nextMapOverride)
-        {
-            ctx.eax = reinterpret_cast<uintptr_t>(g_nextMapOverride);
-            spdlog::info("CustomMapSequence [3]: ServerTravel URL redirected to chain target");
-        }
-    }
-
     // AddMap never finds a custom map in GGameMaps, so m_vMapEndGameflowInit never runs and the game hangs
     static SafetyHookInline g_hookAddMap{};
 
@@ -217,7 +187,13 @@ namespace
         g_hookAddMap.unsafe_fastcall<void>(hudThis, nullptr, nameData, nameNum, nameAllocMax);
 
         if (!g_curMapIsCustom)
+        {
+            // The map that was last before the cut maps were appended still ends at the menu (and Vselka's credits)
+            const int originalCount = CutMapEntries::OriginalMapCount();
+            if (originalCount > 0 && g_pCurrentMapIdx && g_pMapCount && *g_pCurrentMapIdx == originalCount - 1)
+                *g_pCurrentMapIdx = *g_pMapCount - 1;
             return;
+        }
 
         spdlog::info("CustomMapSequence [2]: mission complete on custom map '{}'", Util::WideToUTF8(g_customMapName));
 
@@ -250,13 +226,8 @@ namespace
             *statePtr = 3;
         }
 
-        // After the splash, index 0 takes the ServerTravel path (redirected by HookServerTravel)
-        // and the last index takes the last-map path back to menu/menu
-        if (g_nextMapOverride)
-        {
-            spdlog::info("CustomMapSequence [2]: -> chain (ServerTravel) after _complete.tga");
-        }
-        else if (g_pCurrentMapIdx && g_pMapCount && *g_pMapCount > 0)
+        // After the splash, the last index takes the last-map path back to menu/menu
+        if (g_pCurrentMapIdx && g_pMapCount && *g_pMapCount > 0)
         {
             *g_pCurrentMapIdx = *g_pMapCount - 1;
             spdlog::info("CustomMapSequence [2]: -> main menu after _complete.tga");
@@ -321,19 +292,6 @@ void CustomMapSequence::Initialize()
     else
     {
         spdlog::warn("CustomMapSequence: Hook 5 pattern not found — _complete.tga fix inactive.");
-    }
-
-    // FUN_103dfd70 state 3 ServerTravel, PUSH EAX at +22
-    if (uint8_t* p3 = Memory::PatternScan(g_GameDLLs.Engine,
-            "85 C9 74 04 8B 00 EB 05 B8 ?? ?? ?? ?? 6A 00 6A 01 6A 00 8B 55 00 50",
-            "CustomMapSequence: Hook 3 pattern"))
-    {
-        g_hookServerTravel = safetyhook::create_mid(p3 + 22, HookServerTravel);
-        LOG_HOOK(g_hookServerTravel, "CustomMapSequence: Hook 3 (ServerTravel redirect)");
-    }
-    else
-    {
-        spdlog::warn("CustomMapSequence: Hook 3 pattern not found — chain travel redirect inactive.");
     }
 }
 

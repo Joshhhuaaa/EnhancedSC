@@ -103,6 +103,7 @@
     <ClCompile Include="src\fixes\dlc_map_sequence.cpp" />
     <ClCompile Include="src\fixes\dare_file_overload.cpp" />
     <ClCompile Include="src\fixes\custom_map_sequence.cpp" />
+    <ClCompile Include="src\fixes\cut_map_entries.cpp" />
     <ClCompile Include="src\fixes\map_sound_folders.cpp" />
     <ClCompile Include="src\fixes\custom_map_names.cpp" />
     <ClCompile Include="src\resources\hook_dlls.cpp" />
@@ -157,6 +158,7 @@
     <ClInclude Include="src\fixes\dlc_map_sequence.hpp" />
     <ClInclude Include="src\fixes\dare_file_overload.hpp" />
     <ClInclude Include="src\fixes\custom_map_sequence.hpp" />
+    <ClInclude Include="src\fixes\cut_map_entries.hpp" />
     <ClInclude Include="src\fixes\map_sound_folders.hpp" />
     <ClInclude Include="src\fixes\audio_volume_curve.hpp" />
     <ClInclude Include="src\fixes\custom_map_names.hpp" />
