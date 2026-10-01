@@ -111,7 +111,8 @@ function Created()
     // Joshua - Check if we should start in controller mode (quit from in-game menu via controller)
     CheckStartInControllerMode();
 
-    if (EPCConsole(Console).HideMenusAtStart || IsTimeDemo())
+    if (EPCConsole(Console).HideMenusAtStart || IsTimeDemo()
+		|| !EPCConsole(Console).ViewportOwner.Actor.Level.bIsStartMenu) // Joshua - Launch Game if not main menu map
         EPCConsole(Console).LaunchGame();
     else
         ChangeCurrentWidget(WidgetID_MainMenu);
