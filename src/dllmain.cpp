@@ -32,7 +32,11 @@
 #include "distance_culling.hpp"
 #include "idle_timers.hpp"
 #include "mission_complete_timer.hpp"
+#include "dlc_map_sequence.hpp"
 #include "dare_file_overload.hpp"
+#include "custom_map_sequence.hpp"
+#include "map_sound_folders.hpp"
+#include "custom_map_names.hpp"
 #include "mouse_xbuttons_support.hpp"
 
 //Warnings
@@ -49,6 +53,7 @@ void Initbinw32() //g_GameDLLs.binkw32
 
 void InitDareAudio() //g_GameDLLs.DareAudio
 {
+    MapSoundFolders::InitDareAudioHooks();
 }
 void Initeax() //g_GameDLLs.eax
 {
@@ -61,12 +66,14 @@ void InitEchelonHUD() //g_GameDLLs.EchelonHUD
 {
     IdleTimers::Initialize();
     MissionCompleteTimer::Initialize();
+    CustomMapSequence::InitEchelonHUDHooks();
 }
 void InitEchelonIngredient() //g_GameDLLs.EchelonIngredient
 {
 }
 void InitEchelonMenus() //g_GameDLLs.EchelonMenus
 {
+    CustomMapNames::Initialize();
 }
 void InitEditor() //g_GameDLLs.Editor
 {
@@ -76,6 +83,7 @@ void InitSNDdbgV() //g_GameDLLs.SNDdbgV
 }
 void InitSNDDSound3DDLL_VBR() //g_GameDLLs.SNDDSound3DDLL_VBR
 {
+    LanguageSoundFolders::InitSNDHooks();
 }
 void InitSNDext_VBR() //g_GameDLLs.SNDext_VBR
 {
@@ -107,11 +115,15 @@ void InitializeSubsystems()
         need to be hooked via the above Init functions, as they're loaded after ASI loader finishes everything. */
 
         INITIALIZE(g_GameVars.Initialize());
-        INITIALIZE(Config::Read()); 
+        INITIALIZE(Config::Read());
         INITIALIZE(CustomSaves::Initialize());
         INITIALIZE(g_CheckpointQuickload.Initialize());
         INITIALIZE(g_DistanceCulling.Initialize());
         INITIALIZE(g_IntroSkip.Initialize());
+        INITIALIZE(DLCMapSequence::Initialize());
+        INITIALIZE(CustomMapSequence::Initialize());
+        INITIALIZE(MapSoundFolders::Initialize());
+        INITIALIZE(EnhancedProfile::Initialize());
         INITIALIZE(RestoreEAX::Initialize());
         INITIALIZE(DPadKeybinds::Initialize());
         INITIALIZE(ControllerRumble::Fix());
@@ -135,9 +147,11 @@ bool mainThreadFinished = false;
 
 DWORD __stdcall Main(void*)
 {
-    g_Logging.initStartTime = std::chrono::high_resolution_clock::now();
+    auto start = std::chrono::steady_clock::now();
     Logging::Initialize();
-    INITIALIZE(InitializeSubsystems());
+    InitializeSubsystems();
+    spdlog::info("---- Startup finished in {} ms",
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start).count());
 
     // Signal any threads (e.g., the GetStartupInfoA hook) that are waiting for initialization to finish.
     {
