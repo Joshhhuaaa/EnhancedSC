@@ -359,7 +359,7 @@ function OnControllerModeChanged(bool bControllerMode)
 // This is used when quitting to main menu via controller - the flag is set in Player.Console (Interaction)
 function CheckStartInControllerMode()
 {
-	if (GetPlayerOwner().Player.Console.bStartInControllerMode)
+	if (Console(GetPlayerOwner().Player.Console).bStartInControllerMode)
 	{
 		m_bControllerModeActive = true;
 		bDisableMouseDisplay = true;

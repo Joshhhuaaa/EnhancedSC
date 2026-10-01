@@ -234,7 +234,7 @@ function DrawItem(Canvas C, UWindowList Item, float X, float Y, float W, float H
         }
         else
         {
-            DrawColor = TextColor;
+            DrawColor = listBoxItem.m_TextColor; // Joshua - Per-item color so titles draw darker
         }
         C.DrawColor = DrawColor;
 

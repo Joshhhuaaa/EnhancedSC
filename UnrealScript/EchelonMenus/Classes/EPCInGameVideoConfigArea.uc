@@ -15,7 +15,6 @@ function Created()
     SetAcceptsFocus();
 
     // Joshua - Initialize controller navigation
-    m_totalItems = 8;
     m_bEnableArea = false;
     m_selectedItemIndex = 0;
     m_bSliderFocused = false;
@@ -31,6 +30,7 @@ function Created()
     m_ListBox.m_ITitleLineItemHeight = m_ITitleLineItemHeight;
 
     InitVideoOptions();
+    m_totalItems = GetTotalItemCount(); // Joshua - Derive count from the list so it stays in sync as settings are added/removed
     m_ListBox.TitleFont = F_Normal;
 
     m_ResetToDefault = EPCTextButton(CreateControl(class'EPCTextButton', m_IResetToDefaultXPos, m_IResetToDefaultYPos, m_IResetToDefaultWidth, m_IResetToDefaultHeight, self));

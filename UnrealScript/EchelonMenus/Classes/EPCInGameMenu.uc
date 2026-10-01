@@ -37,6 +37,7 @@ var BOOL                 m_bAskExitToMenu;
 // Joshua - Display profile name and difficulty on pause screen
 var UWindowLabelControl m_ProfileLabel, m_DifficultyLabel;
 var INT                 m_IProfileLabelXPos, m_IProfileLabelYPos, m_IDifficultyLabelXPos;
+var INT                 m_IProfileLabelWidth, m_IDifficultyLabelWidth;
 
 // Joshua - Controller navigation for section selection
 var int  m_selectedSection;  // 0=Inventory, 1=MissionInfo, 2=Settings, 3=SaveLoad
@@ -87,34 +88,38 @@ function Created()
     m_SectionInfoArea = EPCInGameSectionInfoArea(CreateWindow(class'EPCInGameSectionInfoArea', m_IAreaXPos - 8, m_IAreaYPos, m_IAreaWidth, m_IAreaHeight, self));
 
     // Joshua - Display profile name and difficulty on pause screen
-    m_ProfileLabel = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IProfileLabelXPos, m_IProfileLabelYPos, 200, 18, self));
-    m_DifficultyLabel = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IDifficultyLabelXPos, m_IProfileLabelYPos, 200, 18, self));
-    m_ProfileLabel.SetLabelText(GetPlayerOwner().playerInfo.PlayerName, TXT_LEFT);
-    m_DifficultyLabel.SetLabelText(string(GetPlayerOwner().playerInfo.Difficulty), TXT_RIGHT);
+    m_ProfileLabel = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IProfileLabelXPos, m_IProfileLabelYPos, m_IProfileLabelWidth, 18, self));
+    m_DifficultyLabel = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IDifficultyLabelXPos, m_IProfileLabelYPos, m_IDifficultyLabelWidth, 18, self));
+
     m_ProfileLabel.Font = F_Normal;
     m_DifficultyLabel.Font = F_Normal;
 
     PlayerName = GetPlayerOwner().playerInfo.PlayerName;
 
-    switch (GetPlayerOwner().playerInfo.Difficulty)
+    if (EPlayerController(GetPlayerOwner()).eGame.bEliteMode)
     {
-        case 0:
-            DifficultyString = Localize("HUD","Normal","Localization\\HUD");
-            break;
-        case 1:
-            DifficultyString = Localize("HUD","Hard","Localization\\HUD");
-            break;
-        case 2:
-            DifficultyString = Localize("Common","Elite","Localization\\Enhanced");
-            break;
-        case 3:
-            DifficultyString = Localize("Common","HardPermadeath","Localization\\Enhanced");
-            break;
-        case 4:
-            DifficultyString = Localize("Common","ElitePermadeath","Localization\\Enhanced");
-            break;
-        default:
-            DifficultyString = "";
+        if (EPlayerController(GetPlayerOwner()).eGame.bPermadeathMode)
+            DifficultyString = Localize("Common", "ElitePermadeath", "Localization\\Enhanced");
+        else
+            DifficultyString = Localize("Common", "Elite", "Localization\\Enhanced");
+    }
+    else if (EPlayerController(GetPlayerOwner()).eGame.bPermadeathMode)
+    {
+        if (EPlayerController(GetPlayerOwner()).eGame.bEasyDifficulty)
+            DifficultyString = Localize("HUD", "Easy", "Localization\\HUD");
+        else if (GetPlayerOwner().playerInfo.Difficulty == 0)
+            DifficultyString = Localize("Common", "NormalPermadeath", "Localization\\Enhanced");
+        else
+            DifficultyString = Localize("Common", "HardPermadeath", "Localization\\Enhanced");
+    }
+    else
+    {
+        if (EPlayerController(GetPlayerOwner()).eGame.bEasyDifficulty)
+            DifficultyString = Localize("HUD", "Easy", "Localization\\HUD");
+        else if (GetPlayerOwner().playerInfo.Difficulty == 0)
+            DifficultyString = Localize("HUD", "Normal", "Localization\\HUD");
+        else
+            DifficultyString = Localize("HUD", "Hard", "Localization\\HUD");
     }
 
     m_ProfileLabel.SetLabelText(Localize("PlayerStats","Profile","Localization\\Enhanced") @ PlayerName, TXT_LEFT);
@@ -526,8 +531,6 @@ function GameLoaded(bool success)
 function Reset()
 {
     local EPlayerController EPC;
-    local EPCFileManager FileManager;
-    local String ProfilePath;
 
     EPC = EPlayerController(GetPlayerOwner());
 
@@ -1008,7 +1011,9 @@ defaultproperties
 	//=============================================================================
     m_IProfileLabelXPos=60
     m_IProfileLabelYPos=393
-    m_IDifficultyLabelXPos=381
+    m_IProfileLabelWidth=220
+    m_IDifficultyLabelXPos=375
+    m_IDifficultyLabelWidth=206
     m_initialDelay=0.5
     m_repeatRate=0.1
 }

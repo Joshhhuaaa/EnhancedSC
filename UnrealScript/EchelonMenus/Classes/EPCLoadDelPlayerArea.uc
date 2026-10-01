@@ -131,17 +131,31 @@ function FillListBox()
         {
             L = EPCListBoxItem(m_ListBox.Items.Append(class'EPCListBoxItem'));
             L.Caption = FileManager.m_pFileList[i];
-            if (GetPlayerOwner().playerInfo.Difficulty == 0)
-                L.HelpText = Localize("HUD","Normal","Localization\\HUD");
-            else if (GetPlayerOwner().playerInfo.Difficulty == 1)
-                L.HelpText = Localize("HUD","Hard","Localization\\HUD");
-            // Joshua - Adding Elite difficulty and permadeath mode
-            else if (GetPlayerOwner().playerInfo.Difficulty == 2)
-                L.HelpText = Localize("Common","Elite","Localization\\Enhanced");
-            else if (GetPlayerOwner().playerInfo.Difficulty == 3)
-                L.HelpText = Localize("Common","HardPermadeath","Localization\\Enhanced");
-            else if (GetPlayerOwner().playerInfo.Difficulty == 4)
-                L.HelpText = Localize("Common","ElitePermadeath","Localization\\Enhanced");
+            if (EPlayerController(GetPlayerOwner()).eGame.bEliteMode)
+            {
+                if (EPlayerController(GetPlayerOwner()).eGame.bPermadeathMode)
+                    L.HelpText = Localize("Common", "ElitePermadeath", "Localization\\Enhanced");
+                else
+                    L.HelpText = Localize("Common", "Elite", "Localization\\Enhanced");
+            }
+            else if (EPlayerController(GetPlayerOwner()).eGame.bPermadeathMode)
+            {
+                if (EPlayerController(GetPlayerOwner()).eGame.bEasyDifficulty)
+                    L.HelpText = Localize("Common", "EasyPermadeath", "Localization\\Enhanced");
+                else if (GetPlayerOwner().playerInfo.Difficulty == 0)
+                    L.HelpText = Localize("Common", "NormalPermadeath", "Localization\\Enhanced");
+                else
+                    L.HelpText = Localize("Common", "HardPermadeath", "Localization\\Enhanced");
+            }
+            else
+            {
+                if (EPlayerController(GetPlayerOwner()).eGame.bEasyDifficulty)
+                    L.HelpText = Localize("HUD", "Easy", "Localization\\HUD");
+                else if (GetPlayerOwner().playerInfo.Difficulty == 0)
+                    L.HelpText = Localize("HUD", "Normal", "Localization\\HUD");
+                else
+                    L.HelpText = Localize("HUD", "Hard", "Localization\\HUD");
+            }
         }
         //else this is not a valid profile
         else

@@ -191,7 +191,6 @@ function InitEnhancedSettings()
     AddCheckBoxItemWithInfo("QuickDataView", m_bQuickDataView);
     AddCheckBoxItem("EnableCheckpoints", m_bEnableCheckpoints);
     AddCheckBoxItemWithInfo("MissionFailedQuickMenu", m_bMissionFailedQuickMenu);
-    AddCheckBoxItemWithInfo("XboxDifficulty", m_bXboxDifficulty);
 
     AddCompactLineItem();
     AddComboBoxItemWithInfo("PlayerStatsMode", m_PlayerStatsMode);
@@ -760,7 +759,6 @@ function SaveOptions()
     EPC.bQuickDataView = m_bQuickDataView.m_bSelected;
     EPC.eGame.bEnableCheckpoints = m_bEnableCheckpoints.m_bSelected;
     EPC.bMissionFailedQuickMenu = m_bMissionFailedQuickMenu.m_bSelected;
-    EPC.eGame.bXboxDifficulty = m_bXboxDifficulty.m_bSelected;
 
     switch (m_PlayerStatsMode.GetSelectedIndex())
     {
@@ -1066,7 +1064,6 @@ function ResetToDefault()
     m_bQuickDataView.m_bSelected = true;
     m_bEnableCheckpoints.m_bSelected = true;
     m_bMissionFailedQuickMenu.m_bSelected = true;
-    m_bXboxDifficulty.m_bSelected = false;
     m_PlayerStatsMode.SetSelectedIndex(1); // Default to Ghost
 
     //=============================================================================
@@ -1178,9 +1175,6 @@ function Refresh()
 
     if (m_bMissionFailedQuickMenu != None)
         m_bMissionFailedQuickMenu.m_bSelected = EPC.bMissionFailedQuickMenu;
-
-    if (m_bXboxDifficulty != None)
-        m_bXboxDifficulty.m_bSelected = EPC.eGame.bXboxDifficulty;
 
     if (m_PlayerStatsMode != None && EPC != None)
         m_PlayerStatsMode.SetSelectedIndex(Clamp(EPC.PlayerStatsMode, 0, m_PlayerStatsMode.List.Items.Count() - 1));

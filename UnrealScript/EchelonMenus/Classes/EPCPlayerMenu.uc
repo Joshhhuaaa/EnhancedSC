@@ -444,20 +444,13 @@ function ConfirmButtonPressed()
 			//Saving desired difficulty level
 			GetPlayerOwner().playerInfo.Difficulty = m_CreateArea.GetDifficulty();
 
+            // Joshua - Saving desired Easy / Elite / Permadeath settings
+            EPlayerController(GetPlayerOwner()).eGame.bEasyDifficulty = m_CreateArea.m_DifficultyEasy.m_bSelected;
+            EPlayerController(GetPlayerOwner()).eGame.bEliteMode = m_CreateArea.m_DifficultyElite.m_bSelected;
+            EPlayerController(GetPlayerOwner()).eGame.bPermadeathMode = m_CreateArea.m_PermadeathMode.m_bSelected;
+
 			// No map completed yet, we just created a profile.
 			GetPlayerOwner().playerInfo.MapCompleted = 0;
-
-            if (EPC.playerInfo.Difficulty == 2 || EPC.playerInfo.Difficulty == 4) // Elite or Elite Permadeath
-                EPC.eGame.bEliteMode = true;
-            else
-                EPC.eGame.bEliteMode = false;
-
-            if (EPC.playerInfo.Difficulty > 2) // Permadeath toggle
-                EPC.eGame.bPermadeathMode = true;
-            else
-                EPC.eGame.bPermadeathMode = false;
-
-            EPC.eGame.SaveEnhancedOptions();
 
 			Error = GetPlayerOwner().ConsoleCommand("SAVEPROFILE NAME="$m_CreateArea.GetProfileName());
 
@@ -488,17 +481,6 @@ function ConfirmButtonPressed()
         {
             //We should only have valid profiles listed so we can't load a wrong profile
             GetPlayerOwner().ConsoleCommand("LOADPROFILE NAME="$EPCListBoxItem(m_LoadDelArea.m_ListBox.SelectedItem).Caption);
-            if (EPC.playerInfo.Difficulty == 2 || EPC.playerInfo.Difficulty == 4) // Elite or Elite Permadeath
-                EPC.eGame.bEliteMode = true;
-            else
-                EPC.eGame.bEliteMode = false;
-
-            if (EPC.playerInfo.Difficulty > 2) // Permadeath toggle
-                EPC.eGame.bPermadeathMode = true;
-            else
-                EPC.eGame.bPermadeathMode = false;
-
-            EPC.eGame.SaveEnhancedOptions();
             Root.ChangeCurrentWidget(WidgetID_SaveGames);
         }
     }

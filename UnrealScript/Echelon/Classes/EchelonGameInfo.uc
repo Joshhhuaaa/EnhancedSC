@@ -153,9 +153,6 @@ enum EFontType
 
 var(Enhanced) config EFontType FontType; // Joshua - Font type selection for different console platforms
 var(Enhanced) config bool bEnableCheckpoints; // Joshua - Restores the checkpoints from the Xbox version
-var(Enhanced) config bool bXboxDifficulty; // Joshua - Xbox difficulty, Sam has more health on Xbox
-var(Enhanced) config bool bEliteMode; // Joshua - Elite mode, no starting ammo, lower health, no saving, 3 alarms
-var(Enhanced) config bool bPermadeathMode; // Joshua - Permadeath mode, profile deletion upon mission failure
 
 var(Enhanced) config bool bThermalOverride; // Joshua - Enables thermal vision to be available for all levels, regardless of their original settings
 var(Enhanced) config bool bScaleGadgetDamage; // Joshua - Scales gadget damage on Hard difficulty (Pandora Tomorrow applied this fix: NPCs have 1.5x health on Hard, so 1.5x damage)
@@ -211,7 +208,11 @@ enum ETurnOffDistanceScale
 var(Enhanced) config ETurnOffDistanceScale TurnOffDistanceScale;
 
 var(Enhanced) config bool bDisableAlertSound; // Joshua - Option to disable alert sound that plays before Stress and Combat music
+
 // Profile Variables
+var(Enhanced) bool bEasyDifficulty; // Joshua - Easy difficulty, 200 HP -> 300 HP (Xbox's Normal difficulty)
+var(Enhanced) bool bEliteMode; // Joshua - Elite mode, no starting ammo, lower health, no saving, 3 alarms
+var(Enhanced) bool bPermadeathMode; // Joshua - Permadeath mode, restarts progression upon mission failure
 var bool bProgressionResetRequested;
 var bool bProfileModeChangeRequested;
 var bool bProgressionResetPending;
@@ -345,11 +346,9 @@ event PlayerController Login(string Portal,
     }
     else // Not Elite Mode
     {
-        // Joshua - Xbox difficulty
-        if (bXboxDifficulty)
+        // Joshua - Easy difficulty
+        if (bEasyDifficulty)
         {
-            // Xbox = 300 HP, PC = 200 HP [Normal]
-            // Xbox = 198 HP, PC = 132 HP [Hard]
             pPlayer.ePawn.InitialHealth = 300;
             pPlayer.ePawn.Health = pPlayer.ePawn.InitialHealth;
         }

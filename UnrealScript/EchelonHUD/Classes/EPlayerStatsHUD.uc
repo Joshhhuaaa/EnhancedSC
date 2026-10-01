@@ -297,35 +297,44 @@ function DrawPlayerStats(ECanvas Canvas)
     yPos += spacing;
 
     // Difficulty
-    switch (Epc.playerInfo.Difficulty)
+    if (Epc.eGame.bEliteMode)
     {
-        case 0:
-            if (Epc.ePawn.InitialHealth <= 200)
-                DifficultyText = Localize("PlayerStats", "Normal", "Localization\\Enhanced");
-            else
-                DifficultyText = Localize("PlayerStats", "NormalXbox", "Localization\\Enhanced");
-            break;
-        case 1:
-            if (Epc.ePawn.InitialHealth <= 132)
-                DifficultyText = Localize("PlayerStats", "Hard", "Localization\\Enhanced");
-            else
-                DifficultyText = Localize("PlayerStats", "HardXbox", "Localization\\Enhanced");
-            break;
-        case 2:
-            DifficultyText = Localize("PlayerStats", "Elite", "Localization\\Enhanced");
-            break;
-        case 3:
-            if (Epc.ePawn.InitialHealth <= 132)
-                DifficultyText = Localize("PlayerStats", "HardPermadeath", "Localization\\Enhanced");
-            else
-                DifficultyText = Localize("PlayerStats", "HardPermadeathXbox", "Localization\\Enhanced");
-            break;
-        case 4:
+        if (Epc.eGame.bPermadeathMode)
+        {
             DifficultyText = Localize("PlayerStats", "ElitePermadeath", "Localization\\Enhanced");
-            break;
-        default:
-            DifficultyText = "Unknown (" $ Epc.playerInfo.Difficulty $ ")";
-            break;
+        }
+        else
+        {
+            DifficultyText = Localize("PlayerStats", "Elite", "Localization\\Enhanced");
+        }
+    }
+    else if (Epc.playerInfo.Difficulty == 1) // Hard
+    {
+        if (Epc.eGame.bPermadeathMode)
+            DifficultyText = Localize("PlayerStats", "HardPermadeath", "Localization\\Enhanced");
+        else
+            DifficultyText = Localize("PlayerStats", "Hard", "Localization\\Enhanced");
+    }
+    else if (Epc.playerInfo.Difficulty == 0) // Normal
+    {
+        if (Epc.eGame.bPermadeathMode)
+        {
+            if (Epc.eGame.bEasyDifficulty)
+                DifficultyText = Localize("PlayerStats", "EasyPermadeath", "Localization\\Enhanced");
+            else
+                DifficultyText = Localize("PlayerStats", "NormalPermadeath", "Localization\\Enhanced");
+        }
+        else
+        {
+            if (Epc.eGame.bEasyDifficulty)
+                DifficultyText = Localize("PlayerStats", "Easy", "Localization\\Enhanced");
+            else
+                DifficultyText = Localize("PlayerStats", "Normal", "Localization\\Enhanced");
+        }
+    }
+    else
+    {
+        DifficultyText = "Unknown (" $ Epc.playerInfo.Difficulty $ ")";
     }
 
     // Difficulty
