@@ -36,6 +36,7 @@ var float StealthRating;
 var bool bMissionComplete;
 var bool bCheatsActive;
 var bool bStatsInitialized;
+var bool bHackedTurretFire; // Joshua - Set while an IFF-disabled turret applies damage
 
 // Achievement-specific
 var bool bUsedMainGunFire;

@@ -268,6 +268,12 @@ function RotateIntoValidRange(float DeltaTime)
 
 function SpawnShellCase();
 
+// Joshua - Overridden by ETurret
+function bool ScanForTarget()
+{
+	return FrustumScanning(Target, SensorType, SensorThreshold, SensorDetectionType);
+}
+
 //---------------------------------------[ Alain Turcotte @ 6 avr. 2001 ]-
 //
 // Description
@@ -282,7 +288,6 @@ function CheckLineTrace(float DeltaTime)
 	local EWallHit	Spark;
 	local Rotator	projRot;
 	local vector	X, Y, Z;
-	local Pawn		Instigator;  // Joshua - Added for PlayerStats
 
 	// Do nothing if can't pawn bullet
 	if (fBulletElapsedTime < (60.0f / BulletsPerMinute))
@@ -325,14 +330,14 @@ function CheckLineTrace(float DeltaTime)
 
 		if (!Other.bWorldGeometry)
 		{
-			// Joshua - Pass player as instigator if using SCAN_AllPawnsAndChangedActors (IFF disabled)
+			// Joshua - IFF disabled credits player stats, the player as instigator would give Sam's location to the AI
 			if (SensorDetectionType == SCAN_AllPawnsAndChangedActors)
-				Instigator = EchelonGameInfo(Level.Game).pPlayer.ePawn;
-			else
-				Instigator = None;
+				EchelonGameInfo(Level.Game).pPlayer.playerStats.bHackedTurretFire = true;
 
 			// momentum almost null to prevent flares and change object to be pushed ayway by turret firing
-			Other.TakeDamage(BulletDamage, Instigator, HitLocation, HitNormal, Normal(HitLocation - BonePos) /** 300.f*/, None, PillTag);
+			Other.TakeDamage(BulletDamage, None, HitLocation, HitNormal, Normal(HitLocation - BonePos) /** 300.f*/, None, PillTag);
+
+			EchelonGameInfo(Level.Game).pPlayer.playerStats.bHackedTurretFire = false;
 		}
     }
 	else
@@ -422,7 +427,7 @@ state() s_Idle
 
     function Tick(float DeltaTime)
     {
-        if (FollowUponDetection && FrustumScanning(Target,SensorType,SensorThreshold,SensorDetectionType))
+        if (FollowUponDetection && ScanForTarget())
             GoToState('s_Alert');
     }
 }
@@ -455,7 +460,7 @@ auto state() s_Patrol
 		RotateIntoValidRange(DeltaTime);
 
 		// find target
-        if (FollowUponDetection && FrustumScanning(Target,SensorType,SensorThreshold,SensorDetectionType))
+        if (FollowUponDetection && ScanForTarget())
         {
 			//Log("Actor found"@Target@);
 

@@ -3056,23 +3056,23 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 			Controller.damageAttitudeTo(instigatedBy, Damage, backUpdamageType,PillTag);
 		}
 
-		if (instigatedBy != Self && Controller != None && !bIsPlayerPawn && instigatedBy != None && instigatedBy.bIsPlayerPawn && !EAIController(Controller).bWasInjured && !EAIController(Controller).bNotInStats)
+		if (instigatedBy != Self && Controller != None && !bIsPlayerPawn && ((instigatedBy != None && instigatedBy.bIsPlayerPawn) || EchelonGameInfo(Level.Game).pPlayer.playerStats.bHackedTurretFire) && !EAIController(Controller).bWasInjured && !EAIController(Controller).bNotInStats)
 		{
 			if (!EAIController(Controller).bWasKnockedOut)
 			{
 				if (bIsDog)
 				{
-					EPlayerController(instigatedBy.Controller).playerStats.AddStat("EnemyInjured");
+					EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("EnemyInjured");
 					EAIController(Controller).bWasInjured = true;
 				}
 				else if (bHostile)
 				{
-					EPlayerController(instigatedBy.Controller).playerStats.AddStat("EnemyInjured");
+					EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("EnemyInjured");
 					EAIController(Controller).bWasInjured = true;
 				}
 				else
 				{
-					EPlayerController(instigatedBy.Controller).playerStats.AddStat("CivilianInjured");
+					EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("CivilianInjured");
 					EAIController(Controller).bWasInjured = true;
 				}
 			}
@@ -4673,23 +4673,23 @@ state s_Sitting
 				Controller.damageAttitudeTo(instigatedBy, Damage, damageType);
 			}
 
-			if (instigatedBy != Self && Controller != None && !bIsPlayerPawn && instigatedBy != None && instigatedBy.bIsPlayerPawn && !EAIController(Controller).bWasInjured && !EAIController(Controller).bNotInStats)
+			if (instigatedBy != Self && Controller != None && !bIsPlayerPawn && ((instigatedBy != None && instigatedBy.bIsPlayerPawn) || EchelonGameInfo(Level.Game).pPlayer.playerStats.bHackedTurretFire) && !EAIController(Controller).bWasInjured && !EAIController(Controller).bNotInStats)
 			{
 				if (!EAIController(Controller).bWasKnockedOut)
 				{
 					if (bIsDog)
 					{
-						EPlayerController(instigatedBy.Controller).playerStats.AddStat("EnemyInjured");
+						EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("EnemyInjured");
 						EAIController(Controller).bWasInjured = true;
 					}
 					else if (bHostile)
 					{
-						EPlayerController(instigatedBy.Controller).playerStats.AddStat("EnemyInjured");
+						EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("EnemyInjured");
 						EAIController(Controller).bWasInjured = true;
 					}
 					else
 					{
-						EPlayerController(instigatedBy.Controller).playerStats.AddStat("CivilianInjured");
+						EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("CivilianInjured");
 						EAIController(Controller).bWasInjured = true;
 					}
 				}

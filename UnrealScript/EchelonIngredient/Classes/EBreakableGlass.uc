@@ -123,7 +123,7 @@ function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector
 	Level.AddChange(self, CHANGE_BrokenObject);
 
 	// Track stats if the player destroyed the glass
-	if (EventInstigator != None && EventInstigator.bIsPlayerPawn)
+	if ((EventInstigator != None && EventInstigator.bIsPlayerPawn) || EchelonGameInfo(Level.Game).pPlayer.playerStats.bHackedTurretFire)
 	{
 		EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("ObjectDestroyed");
 	}

@@ -14,6 +14,48 @@ function bool ProcessDetectedPawn()
 	return EPawn(Target).Health <= 0;
 }
 
+// Joshua - The native scan returns its first hit, player first, so hide targets we can't engage and rescan
+function bool ScanForTarget()
+{
+	local array<Actor> Masked;
+	local array<float> Heat;
+	local bool bFound;
+	local int i;
+
+	bFound = Super.ScanForTarget();
+
+	if (SensorType == DETECT_Heat)
+	{
+		while (bFound && !IsEngageable(Target) && Masked.Length < 8)
+		{
+			Masked[Masked.Length] = Target;
+			Heat[Heat.Length] = Target.HeatIntensity;
+			Target.HeatIntensity = 0;
+			bFound = Super.ScanForTarget();
+		}
+
+		for (i = 0; i < Masked.Length; i++)
+			Masked[i].HeatIntensity = Heat[i];
+
+		if (bFound && !IsEngageable(Target))
+		{
+			Target = None;
+			bFound = false;
+		}
+	}
+
+	return bFound;
+}
+
+// Joshua - Dead pawns and anything outside the patrol arc
+function bool IsEngageable(Actor A)
+{
+	if (A.bIsPawn && Pawn(A).Health <= 0)
+		return false;
+
+	return IsWithinRotationRange(Rotator(A.Location - GetSensorPosition()));
+}
+
 function SpawnShellCase()
 {
 	local Projectile s;
