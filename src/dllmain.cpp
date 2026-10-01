@@ -40,11 +40,6 @@
 #include "version_checker.hpp"
 #include "ini_read_state.hpp"
 
-///WIP
-//#include "msaa.hpp"
-//#include "pause_on_focus_loss.hpp"
-//#include "wireframe.hpp"
-
 void Initbinw32() //g_GameDLLs.binkw32
 {
 }

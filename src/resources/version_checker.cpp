@@ -109,7 +109,7 @@ bool LatestVersionChecker::checkForUpdates()
     if (!didCheck)
     {
         RepoInfo repoInfo = parseRepoUrl(FALLBACK_REPO_URL);
-        spdlog::info("Version Check: Primary API failed or missing. Trying fallback {}.", repoInfo.displayName);
+        spdlog::warn("Version Check: Primary API failed or missing. Trying fallback {}.", repoInfo.displayName);
         attemptedProviders.push_back(repoInfo.displayName);
 
         if (queryLatestVersion(repoInfo, cachedLatest))
@@ -120,7 +120,7 @@ bool LatestVersionChecker::checkForUpdates()
 #endif
     if (!didCheck)
     {
-        spdlog::info("Version Check: Unable to contact Repo API. Skipping version check.");
+        spdlog::warn("Version Check: Unable to contact Repo API. Skipping version check.");
         ShowUpdateContactFailure(attemptedProviders);
         return false;
     }
@@ -149,7 +149,7 @@ bool LatestVersionChecker::checkForUpdates()
         if (!didCheck)
         {
             RepoInfo fallbackRepoInfo = parseRepoUrl(FALLBACK_REPO_URL);
-            spdlog::info("Version Check: Primary API failed or missing on stale cache. Trying fallback {}.", fallbackRepoInfo.displayName);
+            spdlog::warn("Version Check: Primary API failed or missing on stale cache. Trying fallback {}.", fallbackRepoInfo.displayName);
             attemptedProviders.push_back(fallbackRepoInfo.displayName);
 
             std::string latestFromFallback;
@@ -164,7 +164,7 @@ bool LatestVersionChecker::checkForUpdates()
 
         if (!didCheck)
         {
-            spdlog::info("Version Check: Unable to contact Repo API on stale cache. Skipping version check.");
+            spdlog::warn("Version Check: Unable to contact Repo API on stale cache. Skipping version check.");
             ShowUpdateContactFailure(attemptedProviders);
             return false;
         }

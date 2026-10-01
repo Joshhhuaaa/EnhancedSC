@@ -1,280 +1,328 @@
 #include "stdafx.h"
 #include "common.hpp"
 #include "logging.hpp"
-
-#include <spdlog/sinks/base_sink.h>
-
 #include "version.h"
 
+#include <cstdlib>
+#include <cstring>
+#include <format>
+#include <intrin.h>
 
-// Spdlog sink (truncate on startup, single file)
-template<typename Mutex>
-class size_limited_sink : public spdlog::sinks::base_sink<Mutex>
+#include <spdlog/details/os.h>
+#include <spdlog/sinks/base_sink.h>
+#ifdef SC_DEBUG
+#include <spdlog/sinks/stdout_sinks.h>
+#endif
+
+namespace
 {
-public:
-    explicit size_limited_sink(const std::string& filename, size_t max_size)
-        : _filename(filename), _max_size(max_size)
-    {
-        truncate_log_file();
+    constexpr size_t MaxLogSize = 10 * 1024 * 1024;
 
-        _file.open(_filename, std::ios::app);
-        if (!_file.is_open())
+    template<typename Mutex>
+    class size_limited_sink : public spdlog::sinks::base_sink<Mutex>
+    {
+    public:
+        size_limited_sink(const std::filesystem::path& filename, size_t maxSize)
+            : _maxSize(maxSize)
         {
-            throw spdlog::spdlog_ex("Failed to open log file " + filename);
+            // Binary: spdlog already emits \r\n, text mode would expand it to \r\r\n
+            _file.open(filename, std::ios::out | std::ios::trunc | std::ios::binary);
+            if (!_file.is_open())
+                throw spdlog::spdlog_ex("Failed to open log file " + filename.string());
         }
+
+    protected:
+        void sink_it_(const spdlog::details::log_msg& msg) override
+        {
+            if (_written >= _maxSize)
+                return;
+
+            spdlog::memory_buf_t formatted;
+            this->formatter_->format(msg, formatted);
+            _file.write(formatted.data(), formatted.size());
+            _written += formatted.size();
+
+            if (_written >= _maxSize)
+                _file << "Log size limit reached, further output dropped." SPDLOG_EOL;
+        }
+
+        void flush_() override
+        {
+            _file.flush();
+        }
+
+    private:
+        std::ofstream _file;
+        size_t _maxSize;
+        size_t _written = 0;
+    };
+
+    HMODULE AsiModule()
+    {
+        HMODULE module = nullptr;
+        GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+            reinterpret_cast<LPCWSTR>(&AsiModule), &module);
+        return module;
     }
 
-protected:
-    void sink_it_(const spdlog::details::log_msg& msg) override
+    std::string Trim(std::string text)
     {
-        if (std::filesystem::exists(_filename) && std::filesystem::file_size(_filename) >= _max_size)
+        auto first = text.find_first_not_of(' ');
+        auto last = text.find_last_not_of(' ');
+        return first == std::string::npos ? std::string() : text.substr(first, last - first + 1);
+    }
+
+    std::string RegString(HKEY key, const char* name)
+    {
+        char buffer[256]{};
+        DWORD size = sizeof(buffer) - 1;
+
+        if (RegQueryValueExA(key, name, nullptr, nullptr, reinterpret_cast<LPBYTE>(buffer), &size) != ERROR_SUCCESS)
+            return {};
+
+        return buffer;
+    }
+
+    std::string FileVersion(const std::filesystem::path& file)
+    {
+        DWORD ignored = 0;
+        auto size = GetFileVersionInfoSizeW(file.c_str(), &ignored);
+        if (!size)
+            return {};
+
+        std::vector<uint8_t> data(size);
+        VS_FIXEDFILEINFO* fixed = nullptr;
+        UINT length = 0;
+
+        if (!GetFileVersionInfoW(file.c_str(), 0, size, data.data()) ||
+            !VerQueryValueW(data.data(), L"\\", reinterpret_cast<void**>(&fixed), &length) || !fixed)
+            return {};
+
+        return std::format("{}.{}.{}.{}",
+            HIWORD(fixed->dwFileVersionMS), LOWORD(fixed->dwFileVersionMS),
+            HIWORD(fixed->dwFileVersionLS), LOWORD(fixed->dwFileVersionLS));
+    }
+
+    std::string OSVersion()
+    {
+        std::string name, display, build;
+        DWORD ubr = 0;
+
+        HKEY key = nullptr;
+        if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+                          0, KEY_READ | KEY_WOW64_64KEY, &key) == ERROR_SUCCESS)
         {
+            name = RegString(key, "ProductName");
+            display = RegString(key, "DisplayVersion");
+            build = RegString(key, "CurrentBuildNumber");
+
+            DWORD size = sizeof(ubr);
+            RegQueryValueExA(key, "UBR", nullptr, nullptr, reinterpret_cast<LPBYTE>(&ubr), &size);
+            RegCloseKey(key);
+        }
+
+        if (name.empty())
+            return "unknown";
+
+        // ProductName still reads "Windows 10" on 11, the build number is the only tell.
+        if (std::atoi(build.c_str()) >= 22000)
+        {
+            auto ten = name.find("Windows 10");
+            if (ten != std::string::npos)
+                name.replace(ten, 10, "Windows 11");
+        }
+
+        if (!display.empty())
+            name += " " + display;
+        if (!build.empty())
+            name += std::format(" (build {}.{})", build, ubr);
+
+        return name;
+    }
+
+    // A compatibility mode lies to RtlGetVersion, which is why the build above comes from the registry
+    void LogShimmedVersion()
+    {
+        RTL_OSVERSIONINFOW info{ sizeof(info) };
+        auto rtlGetVersion = reinterpret_cast<LONG(WINAPI*)(PRTL_OSVERSIONINFOW)>(
+            GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "RtlGetVersion"));
+
+        if (!rtlGetVersion || rtlGetVersion(&info) != 0)
             return;
-        }
 
-        spdlog::memory_buf_t formatted;
-        this->formatter_->format(msg, formatted);
+        HKEY key = nullptr;
+        if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
+                          0, KEY_READ | KEY_WOW64_64KEY, &key) != ERROR_SUCCESS)
+            return;
 
-        _file.write(formatted.data(), formatted.size());
-        _file.flush();
+        auto real = std::atoi(RegString(key, "CurrentBuildNumber").c_str());
+        RegCloseKey(key);
+
+        if (real && info.dwBuildNumber != static_cast<DWORD>(real))
+            spdlog::warn("OS: Compatibility mode is on, the game sees {}.{} build {}",
+                info.dwMajorVersion, info.dwMinorVersion, info.dwBuildNumber);
     }
 
-    void flush_() override
+    std::string HostVersion()
     {
-        _file.flush();
-    }
+        auto ntdll = GetModuleHandleW(L"ntdll.dll");
 
-private:
-    std::ofstream _file;
-    std::string _filename;
-    size_t _max_size;
+        auto wineVersion = reinterpret_cast<const char*(__cdecl*)()>(GetProcAddress(ntdll, "wine_get_version"));
+        if (!wineVersion)
+            return {};
 
-    void truncate_log_file()
-    {
-        if (std::filesystem::exists(_filename))
+        auto host = std::format("Wine {}", wineVersion());
+
+        auto wineHost = reinterpret_cast<void(__cdecl*)(const char**, const char**)>(
+            GetProcAddress(ntdll, "wine_get_host_version"));
+
+        const char* sysname = nullptr;
+        const char* release = nullptr;
+
+        if (wineHost)
         {
-            std::ofstream ofs(_filename, std::ofstream::out | std::ofstream::trunc);
-            ofs.close();
+            wineHost(&sysname, &release);
+            if (sysname && release)
+                host += std::format(" on {} {}", sysname, release);
         }
+
+        return host;
     }
-};
+
+    std::string CPUName()
+    {
+        int regs[4]{};
+        __cpuid(regs, 0x80000000);
+
+        if (static_cast<uint32_t>(regs[0]) < 0x80000004)
+            return "unknown";
+
+        char brand[49]{};
+        for (int i = 0; i < 3; ++i)
+        {
+            __cpuid(regs, 0x80000002 + i);
+            memcpy(brand + i * sizeof(regs), regs, sizeof(regs));
+        }
+
+        return Trim(brand);
+    }
+
+    void LogAdapters()
+    {
+        std::vector<std::string> seen;
+
+        for (DWORD i = 0;; ++i)
+        {
+            DISPLAY_DEVICEA device{ sizeof(device) };
+            if (!EnumDisplayDevicesA(nullptr, i, &device, 0))
+                break;
+
+            // Each monitor reports its adapter, so track every adapter seen to remove duplicates
+            if (std::find(seen.begin(), seen.end(), device.DeviceString) != seen.end())
+                continue;
+
+            seen.emplace_back(device.DeviceString);
+            spdlog::info("GPU {}: {}{}", seen.size(), device.DeviceString,
+                (device.StateFlags & DISPLAY_DEVICE_PRIMARY_DEVICE) ? " (primary)" : "");
+        }
+
+        if (seen.empty())
+            spdlog::warn("GPU: EnumDisplayDevices returned nothing");
+    }
+}
 
 void Logging::ShowConsole()
 {
     if (g_Logging.bConsoleShown)
-    {
         return;
-    }
+
     g_Logging.bConsoleShown = true;
     AllocConsole();
+    SetConsoleTitleW(L"" FIX_NAME " Log");
     FILE* dummy;
     freopen_s(&dummy, "CONOUT$", "w", stdout);
 }
 
-
 void Logging::Initialize()
 {
-    // Get game name and exe path
-    WCHAR exePath[_MAX_PATH] = { 0 };
+    wchar_t exePath[MAX_PATH]{};
     GetModuleFileNameW(baseModule, exePath, MAX_PATH);
     sExePath = exePath;
     sExeName = sExePath.filename().string();
     sExePath = sExePath.remove_filename();
 
-    // spdlog initialisation
+    auto asiModule = AsiModule();
+    wchar_t asiFile[MAX_PATH]{};
+    GetModuleFileNameW(asiModule, asiFile, MAX_PATH);
+    std::filesystem::path asiPath = asiFile;
+    auto logPath = asiPath.parent_path() / (sFixName + ".log");
+
+    try
     {
-        try
-        {
-            bool logDirExists = std::filesystem::is_directory(sExePath / "logs");
-            if (!logDirExists)
-            {
-                std::filesystem::create_directory(sExePath / "logs"); //create a "logs" subdirectory in the game folder to keep the main directory tidy.
-            }
-            // Create 10MB truncated logger
-            std::filesystem::path sLogFile = sFixName + ".log";
-            std::shared_ptr<spdlog::logger> logger = std::make_shared<spdlog::logger>(sLogFile.string(), std::make_shared<size_limited_sink<std::mutex>>((sExePath / "logs" / sLogFile).string(), 10 * 1024 * 1024));
-            spdlog::set_default_logger(logger);
+#ifdef SC_DEBUG
+        // Replay the previous log before it is truncated, so the console has history
+        ShowConsole();
+        std::ifstream old(logPath, std::ios::binary);
+        if (old)
+            std::cout << old.rdbuf() << std::flush;
+#endif
 
-            spdlog::flush_on(spdlog::level::debug);
-            spdlog::set_pattern("[%Y-%m-%d %H:%M:%S.%e] [%l] %v");
-            spdlog::info("---------- Logging initialization started ----------");
-            if (!logDirExists)
-            {
-                spdlog::info("New log subdirectory created.");
-            }
-            spdlog::info("Checking for duplicate intallations of {}.", sFixName);
-            Util::CheckForASIFiles(sFixName, true, true, nullptr); //Sets sFixPath. Exit thread & warn the user if multiple copies of EnhancedSC are trying to initialize.
-            spdlog::info("{} v{} loaded.", sFixName, sFixVersion);
-            spdlog::info("ASI plugin location: {}", (sExePath / sFixPath / (sFixName + ".asi")).string());
-            spdlog::info("----------");
-            spdlog::info("Log file: {}", (sExePath / "logs" / sLogFile).string());
-            spdlog::info("----------");
+        std::vector<spdlog::sink_ptr> sinks{
+            std::make_shared<size_limited_sink<std::mutex>>(logPath, MaxLogSize)
+        };
+#ifdef SC_DEBUG
+        sinks.push_back(std::make_shared<spdlog::sinks::stdout_sink_mt>());
+#endif
 
-            // Log module details
-            spdlog::info("Module Name: {0:s}", sExeName.c_str());
-            spdlog::info("Module Path: {0:s}", sExePath.string());
-            spdlog::info("Module Address: 0x{0:X}", (uintptr_t)baseModule);
-            spdlog::info("Module First Segment: 0x{0:X}", (uintptr_t)baseModule+0x1000);
-            spdlog::info("Module Version: {}", Memory::GetModuleVersion(baseModule));
-        }
-        catch (const spdlog::spdlog_ex& ex)
-        {
-            ShowConsole();
-            std::cout << "Log initialisation failed: " << ex.what() << std::endl;
-            return FreeLibraryAndExitThread(baseModule, 1);
-        }
+        auto logger = std::make_shared<spdlog::logger>(sFixName, sinks.begin(), sinks.end());
+        spdlog::set_default_logger(logger);
+        spdlog::set_pattern("[%H:%M:%S.%e] [%l] %v");
+        spdlog::flush_on(spdlog::level::info);
     }
-    auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::high_resolution_clock::now() - g_Logging.initStartTime).count();
-    spdlog::info("---------- Logging loaded in: {} ms ----------", duration);
+    catch (const spdlog::spdlog_ex& ex)
+    {
+        ShowConsole();
+        std::cout << "Log initialisation failed: " << ex.what() << std::endl;
+        return FreeLibraryAndExitThread(baseModule, 1);
+    }
+
+    SYSTEMTIME now{};
+    GetLocalTime(&now);
+    spdlog::info("Starting {} v{} at {:04}-{:02}-{:02} {:02}:{:02}:{:02}", sFixName, sFixVersion,
+        now.wYear, now.wMonth, now.wDay, now.wHour, now.wMinute, now.wSecond);
+
+    Util::CheckForASIFiles(sFixName, true, true, nullptr); // Sets sFixPath, exits on duplicate installs
+
+    spdlog::info("ASI: {} (base 0x{:08X})", asiPath.lexically_proximate(sExePath).string(),
+        reinterpret_cast<uintptr_t>(asiModule));
+
+    auto game = FileVersion(sExePath / sExeName);
+    spdlog::info("Game: {}{} built {} (base 0x{:08X})", sExeName, game.empty() ? std::string() : " " + game,
+        Memory::GetModuleVersion(baseModule), reinterpret_cast<uintptr_t>(baseModule));
+
+    spdlog::info("Path: {}", sExePath.string());
 }
 
-std::string Logging::GetSteamOSVersion()
-{
-    std::ifstream os_release("/etc/os-release");
-    std::string line;
-    while (std::getline(os_release, line))
-    {
-        if (line.find("PRETTY_NAME=") == 0)
-        {
-            // Remove quotes if present
-            size_t first_quote = line.find('"');
-            size_t last_quote = line.rfind('"');
-            if (first_quote != std::string::npos && last_quote != std::string::npos && last_quote > first_quote)
-            {
-                return line.substr(first_quote + 1, last_quote - first_quote - 1);
-            }
-            return line.substr(13); // fallback
-        }
-    }
-    return "SteamOS (Unknown Version)";
-}
-
-///Prints CPU, GPU, and RAM info to the log to expedite common troubleshooting.
 void Logging::LogSysInfo()
 {
-    std::array<int, 4> integerBuffer = {};
-    constexpr size_t sizeofIntegerBuffer = sizeof(int) * integerBuffer.size();
-    std::array<char, 64> charBuffer = {};
-    std::array<std::uint32_t, 3> functionIds = {
-        0x8000'0002, // Manufacturer  
-        0x8000'0003, // Model 
-        0x8000'0004  // Clock-speed
-    };
+    BOOL wow64 = FALSE;
+    IsWow64Process(GetCurrentProcess(), &wow64);
 
-    std::string cpu;
-    for (int id : functionIds)
-    {
-        __cpuid(integerBuffer.data(), id);
-        std::memcpy(charBuffer.data(), integerBuffer.data(), sizeofIntegerBuffer);
-        cpu += std::string(charBuffer.data());
-    }
-
-    spdlog::info("System Details - CPU: {}", cpu);
+    auto host = HostVersion();
+    spdlog::info("OS: {} {}{}", OSVersion(), wow64 ? "64-bit" : "32-bit",
+        host.empty() ? std::string() : " - " + host);
+    LogShimmedVersion();
 
     if (Util::IsSteamOS())
-    {
-        spdlog::info("System Details - Detected Steam Deck (SteamOS / Proton).");
-    }
-    else
-    {
-        std::string deviceString;
-        int gpuIndex = 1;
-        for (int i = 0; ; i++)
-        {
-            DISPLAY_DEVICE dd = { sizeof(dd), 0 };
-            BOOL f = EnumDisplayDevices(NULL, i, &dd, EDD_GET_DEVICE_INTERFACE_NAME);
-            if (!f)
-            {
-                break; //that's all, folks.
-            }
-            char deviceStringBuffer[128];
-            WideCharToMultiByte(CP_UTF8, 0, dd.DeviceString, -1, deviceStringBuffer, sizeof(deviceStringBuffer), NULL, NULL);
-            if (deviceString == deviceStringBuffer) //each monitor reports what gpu is driving it, lets just double check in case we're looking at a laptop with mixed usage.
-            {
-                continue;
-            }
-            deviceString = deviceStringBuffer;
-            spdlog::info("System Details - GPU #{}: {}", gpuIndex, deviceString);
-            gpuIndex++;
-        }
-    }
+        spdlog::info("OS: Steam compatibility environment detected (Proton / Steam Deck)");
 
+    SYSTEM_INFO system{};
+    GetNativeSystemInfo(&system);
+    spdlog::info("CPU: {} ({} threads)", CPUName(), system.dwNumberOfProcessors);
 
-    MEMORYSTATUSEX status;
-    status.dwLength = sizeof(status);
-    GlobalMemoryStatusEx(&status);
-    double totalMemory = static_cast<double>(status.ullTotalPhys) / 1024.0 / 1024.0;
-    spdlog::info("System Details - RAM: {} GB ({:.0f} MB)", ceil((totalMemory / 1024) * 100) / 100, totalMemory);
+    MEMORYSTATUSEX memory{ sizeof(memory) };
+    GlobalMemoryStatusEx(&memory);
+    spdlog::info("RAM: {:.1f} GB", memory.ullTotalPhys / 1073741824.0);
 
-
-    std::string os;
-
-    if (Util::IsSteamOS())
-    {
-        os = GetSteamOSVersion();
-    }
-    else
-    {
-        HKEY key;
-        LSTATUS versionResult = RegOpenKeyExA(
-            HKEY_LOCAL_MACHINE,
-            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
-            0, KEY_READ | KEY_WOW64_64KEY, &key
-        );
-
-        if (versionResult == ERROR_SUCCESS)
-        {
-            char buffer[256]; DWORD size = sizeof(buffer);
-            LSTATUS nameResult = RegQueryValueExA(
-                key, "ProductName",
-                nullptr, nullptr,
-                reinterpret_cast<LPBYTE>(buffer), &size
-            );
-            if (nameResult == ERROR_SUCCESS)
-            {
-                os = buffer;
-            }
-        }
-
-        // Read UBR (Update Build Revision) value from registry
-        DWORD ubr = 0;
-        if (key != nullptr)
-        {
-            DWORD ubrSize = sizeof(ubr);
-            RegQueryValueExA(key, "UBR", nullptr, nullptr, reinterpret_cast<LPBYTE>(&ubr), &ubrSize);
-        }
-
-        RegCloseKey(key);
-
-        HMODULE ntdll = GetModuleHandleA("ntdll.dll");
-        if (ntdll)
-        {
-            typedef LONG(WINAPI* RtlGetVersion_t)(PRTL_OSVERSIONINFOW);
-            RtlGetVersion_t RtlGetVersion =
-                reinterpret_cast<RtlGetVersion_t>(GetProcAddress(ntdll, "RtlGetVersion"));
-            if (RtlGetVersion)
-            {
-                RTL_OSVERSIONINFOW info = {};
-                info.dwOSVersionInfoSize = sizeof(RTL_OSVERSIONINFOW);
-
-                if (RtlGetVersion(&info) == 0)
-                {
-                    // Append build number and UBR (e.g. " (26100.4652)")
-                    os += " (" + std::to_string(info.dwBuildNumber) + "." + std::to_string(ubr) + ")";
-
-                    // Replace "Windows 10" with "Windows 11" if build number is 22000 or greater
-                    if (info.dwBuildNumber >= 22000)
-                    {
-                        std::size_t pos = os.find("Windows 10");
-                        if (pos != std::string::npos)
-                        {
-                            os.replace(pos, 10, "Windows 11");
-                        }
-                    }
-                }
-            }
-        }
-    }
-    if (!os.empty()) spdlog::info("System Details - OS:  {}", os);
-
+    LogAdapters();
 }

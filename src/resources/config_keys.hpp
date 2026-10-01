@@ -8,9 +8,6 @@ namespace ConfigKeys
     constexpr const char* DistanceCulling_Section = "Graphics";
     constexpr const char* DistanceCulling_Setting = "Fix LOD Distance";
 
-    constexpr const char* EnablePauseOnFocusLoss_Section = "Various";
-    constexpr const char* EnablePauseOnFocusLoss_Setting = "Pause On Focus Loss";
-
     // Tweaks
     constexpr const char* SkipIntroLogos_Section = "Various";
     constexpr const char* SkipIntroLogos_Setting = "Skip Intro Videos";

@@ -14,7 +14,6 @@
 #include "idle_timers.hpp"
 #include "controller_rumble.hpp"
 #include "ini_read_state.hpp"
-#include "suppress_error_dialogs.hpp"
 
 // -----------------------------------------------------------------------------
 // ConfigHelper: A type-safe, case-insensitive, error-checked INI config reader.
@@ -38,7 +37,7 @@ namespace ConfigLogger
 
     void Flush()
     {
-        spdlog::info("---------- Config Parse Results ----------");
+        spdlog::info("---- Config Parse Results");
         for (auto& sec : cache)
         {
             spdlog::info("[{}]", sec.first);
@@ -47,7 +46,7 @@ namespace ConfigLogger
                 spdlog::info("    {} = {}", kv.first, kv.second);
             }
         }
-        spdlog::info("---------- End Config Parse ----------");
+        spdlog::info("---- End Config Parse");
     }
 }
 
@@ -289,14 +288,8 @@ void Config::Read()
     ConfigHelper::getValue(ini, "Echelon.EchelonGameInfo", "bSkipIntroVideos", g_IntroSkip.isEnabled, false);
     LOG_CONFIG(ConfigKeys::SkipIntroLogos_Section, ConfigKeys::SkipIntroLogos_Setting, g_IntroSkip.isEnabled);
 
-    /*ConfigHelper::getValue(ini, "Echelon.EchelonGameInfo", "bPauseOnFocusLoss", g_PauseOnFocusLoss.shouldPause);
-    LOG_CONFIG(ConfigKeys::EnablePauseOnFocusLoss_Section, ConfigKeys::EnablePauseOnFocusLoss_Setting, g_PauseOnFocusLoss.shouldPause);*/
-
     ConfigHelper::getValue(ini, "Echelon.EchelonGameInfo", "bEnableRumble", g_ControllerRumble.bEnabled, true);
     LOG_CONFIG(ConfigKeys::EnableRumble_Section, ConfigKeys::EnableRumble_Setting, g_ControllerRumble.bEnabled);
-
-    ConfigHelper::getValue(ini, "Echelon.EchelonGameInfo", "bShowErrors", SuppressErrorDialogs::bShowErrors, false);
-    LOG_CONFIG(ConfigKeys::ShowErrors_Section, ConfigKeys::ShowErrors_Setting, SuppressErrorDialogs::bShowErrors);
 
     ConfigHelper::getValue(ini, "Echelon.EchelonGameInfo", "bCheckForUpdates", bShouldCheckForUpdates, true);
     LOG_CONFIG(ConfigKeys::CheckForUpdates_Section, ConfigKeys::CheckForUpdates_Setting, bShouldCheckForUpdates);
