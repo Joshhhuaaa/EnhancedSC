@@ -6,6 +6,7 @@
 #include "enhanced_profile.hpp"
 #include "hook_dlls.hpp"
 #include "logging.hpp"
+#include "resolution.hpp"
 #include "script_bool_reader.hpp"
 #include "sdl_controller.hpp"
 #include "wrapper_link.hpp"
@@ -210,6 +211,11 @@ namespace
     template <typename F>
     void Counted(IDirect3DDevice9* dev, F&& op)
     {
+        if (dev == nullptr) // Orphaned device, our objects may hold its last references
+        {
+            op();
+            return;
+        }
         const ULONG before = DeviceRefs(dev);
         op();
         const ULONG after = DeviceRefs(dev);
@@ -1096,7 +1102,8 @@ namespace
     // Wrapper callbacks run on the game thread
     void WINAPI OnPresent(IDirect3DDevice9* dev)
     {
-        if (dev == nullptr || !Enabled())
+        // The clear SetRes presents on the device it is about to reset and release: not a frame to draw on
+        if (dev == nullptr || Resolution::InSetRes() || !Enabled())
             return;
 
         RefreshSnapshot();
@@ -1123,8 +1130,13 @@ namespace
 
         if (g_imguiInitialized && dev != g_device)
         {
-            ReleaseIcons(g_device);
+            // Replaced without OnDeviceDestroy, using it after our releases would touch a freed device
+            spdlog::warn("[Achievements] device 0x{:08x} replaced without a destroy notification ({} refs counted)",
+                         reinterpret_cast<uintptr_t>(g_device), g_refs);
+            g_device = nullptr;
+            ReleaseIcons(nullptr);
             ShutdownImGui();
+            g_refs = 0;
         }
         else if (g_imguiInitialized && g_pendingScale > 0.0f && std::fabs(g_pendingScale - g_uiScale) > 0.01f)
         {
@@ -1218,6 +1230,8 @@ namespace
 
     void WINAPI OnDeviceDestroy()
     {
+        spdlog::info("[Achievements] device 0x{:08x} destroy notification ({} refs counted)",
+                     reinterpret_cast<uintptr_t>(g_device), g_refs);
         if (g_device != nullptr)
             ReleaseIcons(g_device);
         ShutdownImGui();

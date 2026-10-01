@@ -6,4 +6,5 @@ class DisplayMode
 {
 public:
     static void Initialize();
+    static int Current();
 };

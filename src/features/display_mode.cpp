@@ -2,7 +2,6 @@
 #include "display_mode.hpp"
 
 #include "script_bool_reader.hpp"
-#include "script_enum_reader.hpp"
 #include "hook_dlls.hpp"
 #include "helper.hpp"
 #include "logging.hpp"
@@ -11,10 +10,11 @@
 namespace
 {
     constexpr const wchar_t* kPropMode   = L"DisplayMode";
-    constexpr const wchar_t* kPropPlayer = L"Player"; // Controller.Player, the local UWindowsViewport
 
     enum { DM_Fullscreen = 0, DM_Windowed = 1, DM_Borderless = 2 };
 
+    constexpr unsigned kEngineClient      = 0x48;  // UGameEngine::Client
+    constexpr unsigned kClientViewports   = 0x30;  // UClient::Viewports, Num at +0x34
     constexpr unsigned kViewportBlitFlags = 0x194; // bit 0 = BLIT_Fullscreen
     // Viewport size == D3D backbuffer size
     constexpr unsigned kViewportWidth  = 0x7C;
@@ -29,6 +29,18 @@ namespace
     int  g_pendingMode  = -1;
     int  g_pendingDelay = 0; // frames for the mode-switch device rebuild to settle
     HWND g_gameWindow   = nullptr;
+    void* g_engine      = nullptr;
+
+    // Not Controller.Player, the reader's cached PlayerController is freed memory for a while after a level change
+    void* LocalViewport()
+    {
+        if (g_engine == nullptr)
+            return nullptr;
+        char* client = *reinterpret_cast<char**>(static_cast<char*>(g_engine) + kEngineClient);
+        if (client == nullptr || *reinterpret_cast<int*>(client + kClientViewports + 4) <= 0)
+            return nullptr;
+        return (*reinterpret_cast<void***>(client + kClientViewports))[0];
+    }
 
     // Lets styling apply during the intro videos, before the property resolves
     int ReadIniBootMode()
@@ -133,9 +145,14 @@ namespace
     WNDPROC g_origFrameProc = nullptr;
     HWND    g_subclassedWnd = nullptr;
     bool    g_frameUnicode  = true;
+    bool    g_frameActive   = false;
 
     LRESULT CALLBACK FrameProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
     {
+        if (!g_frameActive)
+            return g_frameUnicode ? CallWindowProcW(g_origFrameProc, hwnd, msg, wParam, lParam)
+                                  : CallWindowProcA(g_origFrameProc, hwnd, msg, wParam, lParam);
+
         // The game grabs the mouse whenever it's active, so a caption click must not activate
         if (msg == WM_MOUSEACTIVATE && LOWORD(lParam) == HTCAPTION)
             return MA_NOACTIVATE;
@@ -190,8 +207,19 @@ namespace
 
     void UnsubclassFrame()
     {
-        if (g_subclassedWnd != nullptr && g_origFrameProc != nullptr && IsWindow(g_subclassedWnd))
+        g_frameActive = false;
+        if (g_subclassedWnd == nullptr)
+            return;
+        if (IsWindow(g_subclassedWnd))
         {
+            // Restoring under a later subclass (D3D9's exclusive-mode hook, raw input) would cut it out of the chain
+            const LONG_PTR current = g_frameUnicode ? GetWindowLongPtrW(g_subclassedWnd, GWLP_WNDPROC)
+                                                    : GetWindowLongPtrA(g_subclassedWnd, GWLP_WNDPROC);
+            if (current != reinterpret_cast<LONG_PTR>(&FrameProc))
+            {
+                spdlog::info("[Display] frame subclass left in place, inactive (another window proc above it)");
+                return;
+            }
             if (g_frameUnicode)
                 SetWindowLongPtrW(g_subclassedWnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(g_origFrameProc));
             else
@@ -204,7 +232,10 @@ namespace
     void SubclassFrame(HWND hwnd)
     {
         if (g_subclassedWnd == hwnd)
+        {
+            g_frameActive = true;
             return;
+        }
         if (g_subclassedWnd != nullptr)
             UnsubclassFrame();
         g_frameUnicode = (IsWindowUnicode(hwnd) != FALSE);
@@ -213,6 +244,7 @@ namespace
                 ? SetWindowLongPtrW(hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&FrameProc))
                 : SetWindowLongPtrA(hwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(&FrameProc)));
         g_subclassedWnd = hwnd;
+        g_frameActive   = true;
     }
 
     void ApplyWindowStyle(int mode)
@@ -236,7 +268,7 @@ namespace
             // Window == backbuffer: a larger window leaves stale draws in the uncovered area.
             // The client rect is still short of the backbuffer right after leaving fullscreen.
             int cw = 0, ch = 0;
-            void* vp = ScriptEnumReader::ReadPtr(kPropPlayer);
+            void* vp = LocalViewport();
             if (vp != nullptr)
             {
                 cw = *reinterpret_cast<int*>(reinterpret_cast<char*>(vp) + kViewportWidth);
@@ -330,7 +362,7 @@ namespace
 
     void OnFrame(void* /*playerController*/)
     {
-        void* viewport = ScriptEnumReader::ReadPtr(kPropPlayer);
+        void* viewport = LocalViewport();
         const bool resolved = ScriptBoolReader::IsResolved(kPropMode);
         const int mode = resolved ? ScriptBoolReader::ReadByte(kPropMode) : g_bootMode;
 
@@ -368,16 +400,21 @@ namespace
     safetyhook::InlineHook g_TickHook{};
     void __fastcall UGameEngineTick_Hook(void* self, void* /*edx*/, float deltaTime)
     {
+        g_engine = self;
         OnFrame(nullptr);
         MaxFPS::Tick();
         g_TickHook.thiscall<void>(self, deltaTime);
     }
 }
 
+int DisplayMode::Current()
+{
+    return ScriptBoolReader::IsResolved(kPropMode) ? ScriptBoolReader::ReadByte(kPropMode) : g_bootMode;
+}
+
 void DisplayMode::Initialize()
 {
     ScriptBoolReader::RegisterByte(kPropMode, DM_Fullscreen);
-    ScriptEnumReader::RegisterPtr(kPropPlayer);
 
     g_bootMode = ReadIniBootMode();
 

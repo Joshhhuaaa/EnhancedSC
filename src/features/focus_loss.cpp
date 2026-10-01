@@ -7,6 +7,7 @@
 
 #include <mmdeviceapi.h>
 #include <audiopolicy.h>
+#include <audioclient.h>
 #include <intrin.h>
 #pragma intrinsic(_ReturnAddress)
 
@@ -14,7 +15,7 @@ namespace
 {
     constexpr DWORD kPollMs = 100;
 
-    bool          g_muted        = false;
+    bool          g_focusLost     = false;
     HWND volatile g_viewportWnd   = nullptr; // WinDrv's window, learned from its first hooked call
     volatile bool g_wasForeground = false;   // set once that window has been foreground
 
@@ -28,49 +29,130 @@ namespace
         return pid == GetCurrentProcessId();
     }
 
-    // The process session covers DARE, Bink and EAX. Opened per call to follow default-device changes.
-    bool ApplyMute(bool mute)
+    // Silences the process session (DARE, Bink and EAX) through its channel volumes, which the
+    // Volume Mixer doesn't show, so the mixer mute and slider are never touched.
+    // Channel volumes are only accessible through a client in the same session. An unstarted shared client
+    // on the default endpoint joins the default session. Only touched from the poll thread.
+    class SessionSilencer
     {
-        IMMDeviceEnumerator* enumerator = nullptr;
-        IMMDevice*           device     = nullptr;
-        IAudioSessionManager* manager   = nullptr;
-        ISimpleAudioVolume*  volume     = nullptr;
+    public:
+        void Silence()
+        {
+            UINT32 count = 0;
+            HRESULT hr = Open(count);
+            if (SUCCEEDED(hr) && count > 0)
+            {
+                m_saved.assign(count, 1.0f);
+                if (FAILED(m_channels->GetAllVolumes(count, m_saved.data())))
+                    m_saved.assign(count, 1.0f);
+                const std::vector<float> silent(count, 0.0f);
+                hr = m_channels->SetAllVolumes(count, silent.data(), nullptr);
+            }
+            if (FAILED(hr) || count == 0)
+            {
+                spdlog::warn("[FocusLoss] silencing the session failed: 0x{:08x}", static_cast<unsigned long>(hr));
+                Release();
+            }
+        }
 
-        HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL,
-                                      __uuidof(IMMDeviceEnumerator), reinterpret_cast<void**>(&enumerator));
-        if (SUCCEEDED(hr))
-            hr = enumerator->GetDefaultAudioEndpoint(eRender, eConsole, &device);
-        if (SUCCEEDED(hr))
-            hr = device->Activate(__uuidof(IAudioSessionManager), CLSCTX_ALL, nullptr,
-                                  reinterpret_cast<void**>(&manager));
-        if (SUCCEEDED(hr))
-            hr = manager->GetSimpleAudioVolume(nullptr, FALSE, &volume);
-        if (SUCCEEDED(hr))
-            hr = volume->SetMute(mute ? TRUE : FALSE, nullptr);
+        void Restore()
+        {
+            if (m_channels != nullptr && !m_saved.empty())
+            {
+                const HRESULT hr = m_channels->SetAllVolumes(static_cast<UINT32>(m_saved.size()), m_saved.data(), nullptr);
+                if (FAILED(hr))
+                    spdlog::warn("[FocusLoss] restoring the session failed: 0x{:08x}", static_cast<unsigned long>(hr));
+            }
+            Release();
+        }
 
-        if (volume)     volume->Release();
-        if (manager)    manager->Release();
-        if (device)     device->Release();
-        if (enumerator) enumerator->Release();
+        // A crash while tabbed out could leave the session silent if Windows keeps the channel volumes
+        void RepairSilent()
+        {
+            UINT32 count = 0;
+            if (SUCCEEDED(Open(count)) && count > 0)
+            {
+                std::vector<float> volumes(count, 1.0f);
+                if (SUCCEEDED(m_channels->GetAllVolumes(count, volumes.data()))
+                    && std::all_of(volumes.begin(), volumes.end(), [](float v) { return v <= 0.0f; }))
+                {
+                    const std::vector<float> full(count, 1.0f);
+                    m_channels->SetAllVolumes(count, full.data(), nullptr);
+                    spdlog::warn("[FocusLoss] session channels were silent at startup, restored");
+                }
+            }
+            Release();
+        }
 
-        if (FAILED(hr))
-            spdlog::warn("[FocusLoss] SetMute({}) failed: 0x{:08x}", mute, static_cast<unsigned long>(hr));
-        return SUCCEEDED(hr);
-    }
+        bool Active() const { return m_channels != nullptr; }
+
+    private:
+        HRESULT Open(UINT32& count)
+        {
+            Release();
+            count = 0;
+            IMMDeviceEnumerator* enumerator = nullptr;
+            IMMDevice*           device     = nullptr;
+            WAVEFORMATEX*        format     = nullptr;
+
+            HRESULT hr = CoCreateInstance(__uuidof(MMDeviceEnumerator), nullptr, CLSCTX_ALL,
+                                          __uuidof(IMMDeviceEnumerator), reinterpret_cast<void**>(&enumerator));
+            if (SUCCEEDED(hr))
+                hr = enumerator->GetDefaultAudioEndpoint(eRender, eConsole, &device);
+            if (SUCCEEDED(hr))
+                hr = device->Activate(__uuidof(IAudioClient), CLSCTX_ALL, nullptr, reinterpret_cast<void**>(&m_client));
+            if (SUCCEEDED(hr))
+                hr = m_client->GetMixFormat(&format);
+            if (SUCCEEDED(hr))
+                hr = m_client->Initialize(AUDCLNT_SHAREMODE_SHARED, 0, 10000000, 0, format, nullptr);
+            if (SUCCEEDED(hr))
+                hr = m_client->GetService(__uuidof(IChannelAudioVolume), reinterpret_cast<void**>(&m_channels));
+            if (SUCCEEDED(hr))
+                hr = m_channels->GetChannelCount(&count);
+
+            if (format)     CoTaskMemFree(format);
+            if (device)     device->Release();
+            if (enumerator) enumerator->Release();
+            return hr;
+        }
+
+        void Release()
+        {
+            if (m_channels) m_channels->Release();
+            if (m_client)   m_client->Release();
+            m_channels = nullptr;
+            m_client   = nullptr;
+            m_saved.clear();
+        }
+
+        IAudioClient*        m_client   = nullptr;
+        IChannelAudioVolume* m_channels = nullptr;
+        std::vector<float>   m_saved;
+    };
 
     DWORD WINAPI PollThread(void*)
     {
         CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+        SessionSilencer silencer;
+        silencer.RepairSilent();
         for (;;)
         {
             const bool focused = GameIsForeground();
             if (focused && g_viewportWnd != nullptr && GetForegroundWindow() == g_viewportWnd)
                 g_wasForeground = true;
-            if (focused == g_muted)
+            if (focused == g_focusLost)
             {
-                spdlog::info("[FocusLoss] {}", focused ? "focus gained - unmuting" : "focus lost - muting");
-                if (ApplyMute(!focused))
-                    g_muted = !focused;
+                g_focusLost = !focused;
+                if (!focused)
+                {
+                    silencer.Silence();
+                    spdlog::info("[FocusLoss] focus lost - {}", silencer.Active() ? "silenced" : "silencing failed");
+                }
+                else if (silencer.Active())
+                {
+                    silencer.Restore();
+                    spdlog::info("[FocusLoss] focus gained - restored");
+                }
             }
             Sleep(kPollMs);
         }
@@ -120,7 +202,7 @@ void FocusLoss::Initialize()
     if (thread != nullptr)
         CloseHandle(thread);
     spdlog::log(thread ? spdlog::level::info : spdlog::level::warn,
-        "[FocusLoss] Initialized (mute on focus loss, poll thread {})", thread ? "started" : "FAILED");
+        "[FocusLoss] Initialized (silence on focus loss, poll thread {})", thread ? "started" : "FAILED");
 }
 
 void FocusLoss::InitWinDrvHooks()
