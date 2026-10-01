@@ -304,6 +304,33 @@ function DrawControllerPrompts(Canvas C)
         C.SetPos(PromptX, PromptY + 3);
         PromptText = Caps(Localize("HUD", "MAINMENU", "Localization\\HUD"));
         C.DrawText(PromptText);
+        C.TextSize(PromptText, TextWidth, TextHeight);
+        PromptX += TextWidth + 15;
+
+        // Joshua - (Y) Achievements
+        if (EPC.eGame != None && EPC.eGame.bAchievementSupport)
+        {
+            C.DrawColor = IconColor;
+            C.SetPos(PromptX, PromptY);
+            switch (EPC.ControllerIcon)
+            {
+                case CI_PlayStation:
+                    C.DrawTile(Texture'HUD_Enhanced.ControllerIcons.PS2_Triangle', IconSize, IconSize, 3, 3, 26, 26);
+                    break;
+                case CI_GameCube:
+                    C.SetPos(PromptX, PromptY + 3);
+                    C.DrawTile(Texture'HUD_Enhanced.ControllerIcons.GameCube_Y', IconSize, 15, 14, 4, 37, 26);
+                    break;
+                default: // CI_Xbox or CI_None
+                    C.DrawTile(Texture'HUD.HUD.ETMENU', IconSize, IconSize, 115, 1, 22, 22);
+                    break;
+            }
+            PromptX += IconSize + 8;
+            C.DrawColor = TextColor;
+            C.SetPos(PromptX, PromptY + 3);
+            PromptText = Caps(Localize("Common", "Achievements", "Localization\\Enhanced"));
+            C.DrawText(PromptText);
+        }
     }
 }
 
@@ -431,7 +458,7 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
         if (Result == MR_Yes)
         {
             // Joshua - Remember controller mode for main menu (use Player.Console which persists across levels)
-            GetPlayerOwner().Player.Console.bStartInControllerMode = EPCMainMenuRootWindow(Root).m_bControllerModeActive;
+            Console(GetPlayerOwner().Player.Console).bStartInControllerMode = EPCMainMenuRootWindow(Root).m_bControllerModeActive;
 			GetLevel().ConsoleCommand("Open menu\\menu");
         }
     }
@@ -504,17 +531,11 @@ function Reset()
 
     EPC = EPlayerController(GetPlayerOwner());
 
+    // Joshua - Permadeath failure sends to main menu, reset runs on next profile load
     if (EPC.eGame.bPermadeathMode && EPC.bProfileDeletionPending)
     {
-        FileManager = EPCMainMenuRootWindow(Root).m_FileManager;
-        if (FileManager != None)
-        {
-            ProfilePath = "..\\Save\\"$EPC.playerInfo.PlayerName;
-            FileManager.DeleteDirectory(ProfilePath, true);
-
-            GetLevel().ConsoleCommand("Open menu\\menu");
-            return;
-        }
+        GetLevel().ConsoleCommand("Open menu\\menu");
+        return;
     }
 
     m_MissionInfoArea.Reset();
@@ -650,6 +671,7 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     // Check if keybind message box is open before calling Super
     // This prevents Super from closing the box, which would cause the check to fail
     local bool bMessageBoxOpen;
+    local EPlayerController EPC; // Joshua - Y button opens the achievement list
     bMessageBoxOpen = (m_SettingsArea != None && m_SettingsArea.m_ControlsArea != None && m_SettingsArea.m_ControlsArea.m_MessageBox != None);
 
     // Check if any message box is open
@@ -702,6 +724,16 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             case 202:
                 Root.PlayClickSound();
                 Notify(m_MainMenu, DE_Click);
+                break;
+
+            // Y Button - Achievement list
+            case 203:
+                EPC = EPlayerController(GetPlayerOwner());
+                if (EPC != None && EPC.eGame != None && EPC.eGame.bAchievementSupport)
+                {
+                    Root.PlayClickSound();
+                    EPC.eGame.ShowAchievementList();
+                }
                 break;
 
             // Up - Previous section

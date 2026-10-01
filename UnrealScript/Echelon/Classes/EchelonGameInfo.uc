@@ -211,9 +211,28 @@ enum ETurnOffDistanceScale
 var(Enhanced) config ETurnOffDistanceScale TurnOffDistanceScale;
 
 var(Enhanced) config bool bDisableAlertSound; // Joshua - Option to disable alert sound that plays before Stress and Combat music
+// Profile Variables
+var bool bProgressionResetRequested;
+var bool bProfileModeChangeRequested;
+var bool bProgressionResetPending;
+var bool bMapResetPending;
+var bool bPresidentialPalaceCompleted;
+var bool bKolaCellCompleted;
+var bool bVselkaCompleted;
+var(Enhanced) float MissionGhostRatings[14];
+var(Enhanced) float MissionStealthRatings[14];
+var(Enhanced) float MissionBestTimes[14];
+var(Achievement) byte AchievementStatus[59];
+var(Achievement) byte AchievementProgress[59];
+var bool bAchievementDirty;
+var int StealthOperativeMask;   // bit i = mission i completed, no alarms
+var int PassiveAggressionMask;  // bit i = mission i completed, less than 3 kills
+var int ImmuneMask; // bit i = mission i completed, no medkits
+var int FiveSeveNMask; // bit i = mission i completed, no SC-20K bullets
 
 // Native Variables
 var(Enhanced) config bool bEnableRumble; // Joshua - UseRumble in Engine.GameInfo is now deprecated, this setting will now toggle rumble
+var(Enhanced) config bool bAchievementSupport;
 var(Enhanced) config bool bSkipIntroVideos;
 var(Enhanced) config bool bDisableMenuIdleTimer; // Joshua - Disables inactivity videos
 var(Enhanced) config bool bLODDistance;
@@ -396,6 +415,9 @@ function ApplyTurnOffDistanceScale(ETurnOffDistanceScale Scale)
 
 native(2345) final function string GetStringBinding(EchelonEnums.eKEY_BIND Key);
 native(2346) final function EchelonEnums.eKEY_BIND GetKeyBinding(string Key);
+native(2340) final function int GetAchievementGoal(int Index); // Joshua - Goal table owned by EnhancedSC
+native(2341) final function ShowAchievementList(); // Joshua - Opens the achievement list overlay
+native(2342) final function SaveActiveProfile(); // Joshua - Saves the loaded profile
 
 defaultproperties
 {
@@ -525,6 +547,7 @@ defaultproperties
     TurnOffDistanceScale=TurnOffDistance_4x
     bLODDistance=True
     bPauseOnFocusLoss=True
+    bAchievementSupport=True
     bCheckForUpdates=True
     bWarnReadOnlyInis=True
     bWarnReadOnlySaveFiles=True

@@ -122,6 +122,7 @@ function InitInteract(Controller Instigator)
 	local ELockpick LockpickItem; // Joshua - Add lockpick interaction
 	local EDisposablePick DisposablePickItem; // Joshua - Add disposable pick interaction
 	local EOpticCable OpticCableItem; // Joshua - Add optical cable interaction
+	local EAchievement AchObj; // Joshua - Achievement support
 
 	// set controller's interaction
 	Instigator.Interaction = self;
@@ -134,10 +135,25 @@ function InitInteract(Controller Instigator)
 	//	if (Instigator.bIsPlayer && Instigator.GetStateName() == 's_FirstPersonTargeting')
 	//		EPlayerController(Instigator).JumpLabel = 'BackToFirstPerson';
 
+	// Joshua - Achievement support
+	if (MyDoor.bUsedNormalVision && MyDoor.bUsedNightVision && MyDoor.bUsedThermalVision && !MyDoor.bSafeandSecure && MyDoor.Usable)
+	{
+		MyDoor.bSafeandSecure = true;
+		MyDoor.LinkedDoor.bSafeandSecure = true;
+
+		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_SafeAndSecure))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_SafeAndSecure);
+			if (AchObj.GetCount(Achievement_Bronze_SafeAndSecure) >= 13)
+				AchObj.UnlockAchievement(Achievement_Bronze_SafeAndSecure);
+		}
+	}
+
 	// Joshua - Add lockpick interaction
 	if (EchelonGameInfo(Level.Game).bNewDoorInteraction)
 	{
-		if (Instigator.bIsPlayer &&  MyDoor.Locked)
+		if (Instigator.bIsPlayer && MyDoor.Locked)
 		{
 			EPlayerController(Instigator).GotoState('s_PlayerWalking');
 

@@ -346,6 +346,7 @@ event Destructed()
 {
 	local int	i;
 	local bool	bHasDestroyedMesh;
+	local EAchievement AchObj; // Joshua - Achievement support
 
 	DestroyTime = Level.TimeSeconds;
 
@@ -385,10 +386,30 @@ event Destructed()
 		GroupAI.SendJumpEvent(DestroyedJumpLabel, false, false);
 
 	// Joshua - Only track stats if the player destroyed the object and it's not an EGameplayObjectPattern
-	if (Instigator != None && Instigator.bIsPlayerPawn && !IsA('EGameplayObjectPattern'))
+	if (((Instigator != None && Instigator.bIsPlayerPawn) || EchelonGameInfo(Level.Game).pPlayer.playerStats.bHackedTurretFire) && !IsA('EGameplayObjectPattern'))
 	{
 		if (ObjectLights.Length > 0) // If object has lights, consider it light destroyed
+		{
 			EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("LightDestroyed");
+
+			// Joshua - Achievement support
+			AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+			if (!AchObj.IsUnlocked(Achievement_Bronze_Nightlife))
+			{
+				AchObj.StepUpCountQuiet(Achievement_Bronze_Nightlife);
+
+				if (AchObj.GetCount(Achievement_Bronze_Nightlife) >= 25)
+					AchObj.UnlockAchievement(Achievement_Bronze_Nightlife);
+			}
+
+			if (!AchObj.IsUnlocked(Achievement_Bronze_DarkInstance))
+			{
+				AchObj.StepUpCountQuiet(Achievement_Bronze_DarkInstance);
+
+				if (AchObj.GetCount(Achievement_Bronze_DarkInstance) >= 50)
+					AchObj.UnlockAchievement(Achievement_Bronze_DarkInstance);
+			}
+		}
 		else
 			EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("ObjectDestroyed");
 	}

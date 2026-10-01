@@ -44,6 +44,7 @@ function PostInteract(Controller Instigator)
 {
 	local array<EMemoryStick>	FoundMems;
 	local int					i;
+	local EAchievement			AchObj;
 
 	// Retreive information
 	if (EchelonLevelInfo(Level).GetMemoryStick(FoundMems, Owner))
@@ -61,6 +62,23 @@ function PostInteract(Controller Instigator)
 			// Joshua - Show quick data view prompt if enabled
 			if (EPlayerController(Instigator).bQuickDataView)
 				EPlayerController(Instigator).SendTransmissionMessage(EPlayerController(Instigator).Player.Console.ProcessKeyBindingText(Localize("Transmission", "QuickDataViewPrompt", "Localization\\Enhanced")), TR_CONSOLE);
+		}
+
+		// Joshua - Achievement support
+		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+		
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_CyberWarfare))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_CyberWarfare);
+			if (AchObj.GetCount(Achievement_Bronze_CyberWarfare) >= 47)
+				AchObj.UnlockAchievement(Achievement_Bronze_CyberWarfare);
+		}
+
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_DataHacker))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_DataHacker);
+			if (AchObj.GetCount(Achievement_Bronze_DataHacker) >= 50)
+				AchObj.UnlockAchievement(Achievement_Bronze_DataHacker);
 		}
 	}
 

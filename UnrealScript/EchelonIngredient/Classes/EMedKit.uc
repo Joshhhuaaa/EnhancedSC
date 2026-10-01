@@ -44,12 +44,30 @@ function Select(EInventory Inv)
 		Epc.SendTransmissionMessage(Localize("Transmission", "MedKitUsed", "Localization\\HUD"), TR_CONSOLE);
 		Epc.Pawn.Health = Epc.ePawn.InitialHealth;
 		Epc.playerStats.AddStat("MedkitUsed");
+
+		// Joshua - Achievement support
+		if (!Epc.AchievementObj.IsUnlocked(Achievement_Bronze_InhouseMedic))
+		{
+			Epc.AchievementObj.StepUpCountQuiet(Achievement_Bronze_InhouseMedic);
+
+			if (Epc.AchievementObj.GetCount(Achievement_Bronze_InhouseMedic) >= 10)
+				Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_InhouseMedic);
+		}
 	}
 	else
 	{
 		Epc.SendTransmissionMessage(Localize("Transmission", "MedKitUsed", "Localization\\HUD"), TR_CONSOLE);
 		Epc.Pawn.Health += HealthPoint;
 		Epc.playerStats.AddStat("MedkitUsed");
+
+		// Joshua - Achievement support
+		if (!Epc.AchievementObj.IsUnlocked(Achievement_Bronze_InhouseMedic))
+		{
+			Epc.AchievementObj.StepUpCountQuiet(Achievement_Bronze_InhouseMedic);
+
+			if (Epc.AchievementObj.GetCount(Achievement_Bronze_InhouseMedic) >= 10)
+				Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_InhouseMedic);
+		}
 	}
 
 	// Remove it from inventory

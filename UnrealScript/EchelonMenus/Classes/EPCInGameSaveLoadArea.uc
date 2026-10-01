@@ -192,6 +192,10 @@ function FillListBox()
 
     m_ListBox.Clear();
 
+    // Joshua - Reset level progression
+    if (EPC.eGame.bMapResetPending)
+        PlayerInfo.MapCompleted = 0;
+
     //Filling Unlocked Levels
     i = 0;
     if (PlayerInfo.LevelUnlock == LU_AllParts && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
@@ -233,12 +237,19 @@ function FillListBox()
                L.m_bLocked = false;
             }
             // Joshua - Downloadable maps require Presidential Palace to be unlocked in Enhanced
-            else if (i >= 10 && i <= 12) // Kola Cell, Vselka
+            else if (i == 10) // Kola Cell
             {
                 if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode) // Joshua - Unlocks all levels, bypassing profile progression
                     L.m_bLocked = false;
                 else
-                    L.m_bLocked = (PlayerInfo.MapCompleted < 9);
+                    L.m_bLocked = !EPC.eGame.bPresidentialPalaceCompleted;
+            }
+            else if (i == 11 || i == 12) // Vselka
+            {
+                if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode) // Joshua - Unlocks all levels, bypassing profile progression
+                    L.m_bLocked = false;
+                else
+                    L.m_bLocked = !EPC.eGame.bKolaCellCompleted;
             }
 
             i++;
@@ -249,13 +260,15 @@ function FillListBox()
         if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
             L.m_bLocked = false;
         else
-            L.m_bLocked = (PlayerInfo.MapCompleted < 9);
+            L.m_bLocked = !EPC.eGame.bVselkaCompleted;
 
         L = EPCListBoxItem(m_ListBox.Items.Append(class'EPCListBoxItem'));
         L.Caption = "3_4_2Severonickel";
         if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
             L.m_bLocked = false;
         else
+            L.m_bLocked = !EPC.eGame.bVselkaCompleted;
+    }
 
     // Joshua - Dynamically append custom maps found in ..\Maps so custom maps
     // appear without editing this list
@@ -644,22 +657,14 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
 function Reset()
 {
     local EPlayerController EPC;
-    local EPCFileManager FileManager;
-    local String ProfilePath;
 
     EPC = EPlayerController(GetPlayerOwner());
 
+    // Joshua - Permadeath failure sends to main menu; reset runs on next profile load
     if (EPC.eGame.bPermadeathMode && EPC.bProfileDeletionPending)
     {
-        FileManager = EPCMainMenuRootWindow(Root).m_FileManager;
-        if (FileManager != None)
-        {
-            ProfilePath = "..\\Save\\" $ EPC.playerInfo.PlayerName;
-            FileManager.DeleteDirectory(ProfilePath, true);
-
-            GetLevel().ConsoleCommand("Open menu\\menu");
-            return;
-        }
+        GetLevel().ConsoleCommand("Open menu\\menu");
+        return;
     }
 
     // Hide save dialog if it was left open

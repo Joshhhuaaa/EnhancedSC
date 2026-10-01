@@ -86,6 +86,9 @@ function Defuse(Controller Instigator)
 function Interact(Controller Instigator)
 {
 	local EAIController AI;
+	local EAchievement AchObj; // Joshua - Achievement support
+
+	AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
 
 	// AI does not call PostInteract directly
 	AI = EAIController(Instigator);
@@ -113,6 +116,13 @@ function Interact(Controller Instigator)
 	{
 		EPlayerController(Instigator).ChangeHandObject(WallMine);
 		Instigator.GotoState(,'SheathMine');
+
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Collector))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_Collector);
+			if (AchObj.GetCount(Achievement_Bronze_Collector) >= 15)
+				AchObj.UnlockAchievement(Achievement_Bronze_Collector);
+		}
 	}
 	// Player can't pickup wall mine
 	else
@@ -121,6 +131,13 @@ function Interact(Controller Instigator)
 		WallMine.Interaction = None;	// Remove link to this interaction
 		WallMine.StoppedMoving();		// bPickable = true and Interaction = None will spawn a pickup interaction
 		Instigator.GotoState(,'Aborted');
+
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Collector))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_Collector);
+			if (AchObj.GetCount(Achievement_Bronze_Collector) >= 15)
+				AchObj.UnlockAchievement(Achievement_Bronze_Collector);
+		}
 	}
 }
 

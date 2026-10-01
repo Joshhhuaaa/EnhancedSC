@@ -21,6 +21,16 @@ var INT             m_IDeleteXPos, m_IDeleteButtonHeight, m_IDeleteButtonWidth, 
 
 var EPCMessageBox        m_MessageBox;
 
+ // Joshua - Restart Progression
+var EPCTextButton   m_RestartButton;
+var EPCRestartPopUp m_RestartCW;
+var EPCRestartBox   m_RestartDialog;
+var INT             m_IRestartXPos, m_IRestartYPos, m_IRestartWidth, m_IRestartHeight;
+var bool            m_bRestartOpen;
+var int             m_restartIndex;      // 0 = Difficulty, 1 = Permadeath
+var int             m_restartDifficulty; // 0 Easy, 1 Normal, 2 Hard, 3 Elite
+var bool            m_bRestartPermadeath;
+
 // Joshua - Controller navigation
 var bool    m_bEnableArea;       // True when area is active for controller navigation
 var int     m_selectedIndex;     // Index of currently selected profile in the list
@@ -56,6 +66,8 @@ function Created()
     m_DeleteButton.SetButtonText(Caps(Localize("HUD","DELETEPROFILE","Localization\\HUD")) ,TXT_CENTER);
     m_DeleteButton.Font             = F_Normal;
 
+    CreateRestartControls();
+
     // Joshua - Initialize controller navigation
     m_bEnableArea = false;
     m_selectedIndex = 0;
@@ -70,6 +82,18 @@ function Created()
 function BeforePaint(Canvas C, float X, float Y)
 {
     Super.BeforePaint(C, X, Y);
+
+    // Joshua - // Restart follows Delete Profile visibility
+    if (!m_bRestartOpen && m_RestartButton.bWindowVisible != m_DeleteButton.bWindowVisible)
+    {
+        if (m_DeleteButton.bWindowVisible)
+            m_RestartButton.ShowWindow();
+        else
+            m_RestartButton.HideWindow();
+    }
+
+    if (m_bRestartOpen)
+        return;
 
     // If we switched to mouse mode and no profile is selected, select the first one
     if (!Root.bDisableMouseDisplay && m_ListBox.SelectedItem == None && m_ListBox.Items.Count() > 0)
@@ -170,12 +194,11 @@ function Notify(UWindowDialogControl C, byte E)
             m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS","DELETEPROFILE","Localization\\HUD"), Localize("OPTIONS","DELETEPROFILEMESSAGE","Localization\\HUD"), MB_YesNo, MR_No, MR_No);
 
             break;
-
+        case m_RestartButton:
+            OpenRestartMode();
+            break;
         }
-
     }
-
-
 }
 
 function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
@@ -184,6 +207,27 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
     local String Path;
     local int OldIndex;
     local int NewCount;
+    local EPlayerController EPC;
+    local String ProfileName;
+    local EPCRestartBox Dialog;
+
+    if (m_RestartDialog == W)
+    {
+        Dialog = m_RestartDialog;
+        m_RestartDialog = None;
+        m_bRestartOpen = false;
+        m_heldKey = 0;
+        m_keyHoldTime = 0;
+
+        if (Result == MR_OK)
+        {
+            m_restartDifficulty  = Dialog.m_difficulty;
+            m_bRestartPermadeath = Dialog.m_bPermadeath;
+            DoRestartProgression();
+        }
+
+        return;
+    }
 
     if (m_MessageBox == W)
     {
@@ -228,15 +272,17 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
                 }
             }
         }
-
     }
-
 }
 
 // Joshua - Enable/disable this area for controller navigation
 function EnableArea(bool bEnable)
 {
     m_bEnableArea = bEnable;
+
+    // Joshua - Leaving the area would strand the edit controls over the page
+    if (!bEnable && m_bRestartOpen)
+        CloseRestartMode();
 
     if (bEnable)
     {
@@ -325,6 +371,10 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     if (!m_bEnableArea)
         return;
 
+    // Restart dialog handles input while open.
+    if (m_bRestartOpen)
+        return;
+
     if (Msg == WM_KeyDown)
     {
         ProfileCount = GetProfileCount();
@@ -381,6 +431,17 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
                 Notify(m_DeleteButton, DE_Click);
             }
         }
+        // Y button - restart progression / change difficulty (203)
+        else if (Key == 203)
+        {
+            if (m_ListBox.SelectedItem != None)
+            {
+                m_heldKey = 0;
+                m_keyHoldTime = 0;
+                Root.PlayClickSound();
+                OpenRestartMode();
+            }
+        }
         // B button - exit area back to tab selection (201)
         else if (Key == 201)
         {
@@ -403,6 +464,131 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     }
 }
 
+// Joshua - Restart progression / change difficulty
+function CreateRestartControls()
+{
+    m_RestartButton = EPCTextButton(CreateControl(class'EPCTextButton', m_IRestartXPos, m_IRestartYPos, m_IRestartWidth, m_IRestartHeight, self));
+    m_RestartButton.SetButtonText(Caps(Localize("Common","RestartProgression","Localization\\Enhanced")), TXT_CENTER);
+    m_RestartButton.Font = F_Normal;
+
+}
+
+function OpenRestartMode()
+{
+    local EPlayerController EPC;
+    local string Name;
+
+    if (m_bRestartOpen || m_ListBox.SelectedItem == None)
+        return;
+
+    // Create the dialog on Root so it isn't clipped by the area
+    if (m_RestartCW == None)
+    {
+        m_RestartCW = EPCRestartPopUp(Root.CreateWindow(class'EPCRestartPopUp', 0, 0, Root.WinWidth, Root.WinHeight, Root));
+        if (m_RestartCW == None)
+            return;
+    }
+
+    EPC = EPlayerController(GetPlayerOwner());
+    Name = EPCListBoxItem(m_ListBox.SelectedItem).Caption;
+
+    // Load the selected profile so its modes are current
+    EPC.ConsoleCommand("LOADPROFILE NAME=" $ Name);
+
+    if (EPC.eGame.bEliteMode)
+        m_restartDifficulty = 3;
+    else if (EPC.eGame.bEasyDifficulty)
+        m_restartDifficulty = 0;
+    else if (GetPlayerOwner().playerInfo.Difficulty == 0)
+        m_restartDifficulty = 1;
+    else
+        m_restartDifficulty = 2;
+
+    m_bRestartPermadeath = EPC.eGame.bPermadeathMode;
+
+    m_heldKey = 0;
+    m_keyHoldTime = 0;
+    m_bRestartOpen = true;
+
+     // MR_Cancel gives the dialog focus and makes Enter harmless.
+    m_RestartDialog = EPCRestartBox(m_RestartCW.CreateMessageBox(Self,
+        Localize("Common","RestartProgression","Localization\\Enhanced"),
+        Localize("Common","RestartProgressionMessage","Localization\\Enhanced"),
+        MB_OKCancel, MR_Cancel, MR_Cancel));
+
+    m_RestartDialog.SetupRestart(Name, m_restartDifficulty, m_bRestartPermadeath);
+}
+
+// Joshua - Close the dialog when leaving the area
+function CloseRestartMode()
+{
+    if (!m_bRestartOpen)
+        return;
+
+    m_bRestartOpen = false;
+    m_heldKey = 0;
+    m_keyHoldTime = 0;
+
+    if (m_RestartDialog != None)
+    {
+        // Cleared first, so the Close below is not read back as an answer
+        m_RestartDialog = None;
+        m_RestartCW.Result = MR_Cancel;
+        m_RestartCW.Close();
+    }
+}
+
+// Apply the selected modes before resetting progression
+function DoRestartProgression()
+{
+    local EPlayerController EPC;
+    local string Name;
+    local int OldIndex;
+
+    if (m_ListBox.SelectedItem == None)
+    {
+        CloseRestartMode();
+        return;
+    }
+
+    EPC = EPlayerController(GetPlayerOwner());
+    Name = EPCListBoxItem(m_ListBox.SelectedItem).Caption;
+    OldIndex = m_selectedIndex;
+
+// Refreshing the list changes the active profile, so reload the selected one
+    EPC.ConsoleCommand("LOADPROFILE NAME=" $ Name);
+
+    // Joshua - Easy and Normal are base difficulty 0, Hard and Elite are 1
+    // (EPCCreatePlayerArea.GetDifficulty)
+    if (m_restartDifficulty <= 1)
+        GetPlayerOwner().playerInfo.Difficulty = 0;
+    else
+        GetPlayerOwner().playerInfo.Difficulty = 1;
+
+    EPC.eGame.bEasyDifficulty = (m_restartDifficulty == 0);
+    EPC.eGame.bEliteMode      = (m_restartDifficulty == 3);
+    EPC.eGame.bPermadeathMode = m_bRestartPermadeath;
+
+    EPC.eGame.bProfileModeChangeRequested = true; // Allow this save to update the profile mode flags
+
+    // Native save for the active profile, avoids SAVEPROFILE's ALREADY_EXIST error
+    EPC.eGame.SaveActiveProfile();
+
+    EPC.eGame.bProgressionResetRequested = true;
+    EPC.ConsoleCommand("LOADPROFILE NAME=" $ Name);
+
+    CloseRestartMode();
+    FillListBox();
+
+    if (m_bEnableArea && GetProfileCount() > 0)
+    {
+        if (OldIndex >= GetProfileCount())
+            OldIndex = GetProfileCount() - 1;
+        m_selectedIndex = OldIndex;
+        SelectProfileAtIndex(m_selectedIndex);
+    }
+}
+
 // Joshua - Tick function for auto-repeat navigation
 function Tick(float DeltaTime)
 {
@@ -410,7 +596,7 @@ function Tick(float DeltaTime)
 
     Super.Tick(DeltaTime);
 
-    if (!m_bEnableArea || m_heldKey == 0)
+    if (!m_bEnableArea || m_bRestartOpen || m_heldKey == 0)
         return;
 
     m_keyHoldTime += DeltaTime;
@@ -456,10 +642,14 @@ defaultproperties
     m_IListBoxYPos=20
     m_IListBoxWidth=215
     m_IListBoxHeight=86
-    m_IDeleteXPos=130
+    m_IDeleteXPos=239 //Joshua - Originally 130, reduced for Restart Progression
     m_IDeleteButtonHeight=18
-    m_IDeleteButtonWidth=240
+    m_IDeleteButtonWidth=228 // Originaly 240, reduced for Restart Progression
     m_IDeleteButtonYPos=136
+    m_IRestartXPos=8 // Joshua - Restart Progression
+    m_IRestartYPos=136 // Joshua - Restart Progression
+    m_IRestartWidth=228 // Joshua - Restart Progression
+    m_IRestartHeight=18 // Joshua - Restart Progression
     m_initialDelay=0.5
     m_repeatRate=0.1
 }

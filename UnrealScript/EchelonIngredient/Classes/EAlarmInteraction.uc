@@ -39,6 +39,8 @@ function SetInteractLocation(Pawn InteractPawn)
 
 	InteractEPawn = EPawn(InteractPawn);
 
+	EAIController(InteractEPawn.Controller).bRunningToAlarm = true; // Joshua - Achievement support
+
 	if (InteractEPawn != none)
 	{
 		// Find position for pawn to kick properly

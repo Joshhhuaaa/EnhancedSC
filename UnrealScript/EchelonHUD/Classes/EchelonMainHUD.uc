@@ -454,6 +454,7 @@ function DrawDebugInfo(ECanvas Canvas)
 
 		Epc.ShowDebugStats(Canvas, YL, YPos);
 	}
+	
 	// Joshua - View pattern variables with command for debugging
 	if (Epc.bShowPatternStats)
 	{
@@ -1970,11 +1971,8 @@ Complete:
 	GameMenuHUD.GotoState('s_MissionComplete');
 	Sleep(5);
 	// Joshua - Player stats
-	if (Epc.PlayerStatsMode != SM_Disabled)
-	{
-		Sleep(1);
-		PlayerStatsHUD.GoToState('s_MissionComplete');
-	}
+	Sleep(1);
+	PlayerStatsHUD.GoToState('s_MissionComplete');
 	Stop;
 
 // Joshua - Load last save from mission failed

@@ -199,6 +199,10 @@ function FillListBox()
 
     m_ListBox.Clear();
 
+    // Joshua - Reset level progression
+    if (EPC.eGame.bMapResetPending)
+        PlayerInfo.MapCompleted = 0;
+
     //Filling Unlocked Levels
     i = 0;
     if (PlayerInfo.LevelUnlock == LU_AllParts && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
@@ -240,12 +244,19 @@ function FillListBox()
                L.m_bLocked = false;
             }
             // Joshua - Downloadable maps require Presidential Palace to be unlocked in Enhanced
-            else if (i >= 10 && i <= 12) // Kola Cell, Vselka
+            else if (i == 10) // Kola Cell
             {
                 if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode) // Joshua - Unlocks all levels, bypassing profile progression
                     L.m_bLocked = false;
                 else
-                    L.m_bLocked = (PlayerInfo.MapCompleted < 9);
+                    L.m_bLocked = !EPC.eGame.bPresidentialPalaceCompleted;
+            }
+            else if (i == 11 || i == 12) // Vselka
+            {
+                if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode) // Joshua - Unlocks all levels, bypassing profile progression
+                    L.m_bLocked = false;
+                else
+                    L.m_bLocked = !EPC.eGame.bKolaCellCompleted;
             }
 
             i++;
@@ -256,13 +267,15 @@ function FillListBox()
         if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
             L.m_bLocked = false;
         else
-            L.m_bLocked = (PlayerInfo.MapCompleted < 9);
+            L.m_bLocked = !EPC.eGame.bVselkaCompleted;
 
         L = EPCListBoxItem(m_ListBox.Items.Append(class'EPCListBoxItem'));
         L.Caption = "3_4_2Severonickel";
         if (PlayerInfo.LevelUnlock == LU_Enabled && !EPC.eGame.bEliteMode && !EPC.eGame.bPermadeathMode)
             L.m_bLocked = false;
         else
+            L.m_bLocked = !EPC.eGame.bVselkaCompleted;
+    }
 
     // Joshua - Dynamically append custom maps found in ..\Maps so custom maps
     // appear without editing this list.
@@ -444,6 +457,36 @@ function DrawControllerPrompts(Canvas C)
     C.SetPos(PromptX, PromptY + 3);
     PromptText = Caps(Localize("HUD", "Back", "Localization\\HUD"));
     C.DrawText(PromptText);
+
+    // Joshua - (Y) Achievements
+    if (EPC.eGame != None && EPC.eGame.bAchievementSupport)
+    {
+        PromptX = 330; // Same position as Y button in settings page
+        C.DrawColor = IconColor;
+        C.SetPos(PromptX, PromptY);
+        switch (EPC.ControllerIcon)
+        {
+            case CI_PlayStation:
+                C.DrawTile(Texture'HUD_Enhanced.ControllerIcons.PS2_Triangle', IconSize, IconSize, 3, 3, 26, 26);
+                break;
+            case CI_GameCube:
+                C.SetPos(PromptX, PromptY + 3);
+                C.DrawTile(Texture'HUD_Enhanced.ControllerIcons.GameCube_Y', IconSize, 15, 14, 4, 37, 26);
+                break;
+            default: // CI_Xbox or CI_None
+                C.DrawTile(eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].TextureOwner, IconSize, IconSize,
+                    eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Origin.X,
+                    eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Origin.Y,
+                    eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Size.X,
+                    eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Size.Y);
+                break;
+        }
+        PromptX += IconSize + 8;
+        C.DrawColor = TextColor;
+        C.SetPos(PromptX, PromptY + 3);
+        PromptText = Caps(Localize("Common", "Achievements", "Localization\\Enhanced"));
+        C.DrawText(PromptText);
+    }
 }
 
 function Notify(UWindowDialogControl C, byte E)
@@ -808,6 +851,7 @@ function ResetAreas()
 function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 {
     local int ItemCount;
+    local EPlayerController EPC; // Joshua - Y button opens the achievement list
 
     Super.WindowEvent(Msg, C, X, Y, Key);
 
@@ -828,6 +872,18 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         if (m_bJustExitedArea)
         {
             m_bJustExitedArea = false;
+            return;
+        }
+
+        // Joshua - Y opens the achievement list, from the tabs row or the list
+        if (Key == 203)
+        {
+            EPC = EPlayerController(GetPlayerOwner());
+            if (EPC != None && EPC.eGame != None && EPC.eGame.bAchievementSupport)
+            {
+                Root.PlayClickSound();
+                EPC.eGame.ShowAchievementList();
+            }
             return;
         }
 

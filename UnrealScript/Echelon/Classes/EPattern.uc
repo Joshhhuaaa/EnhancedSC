@@ -3381,8 +3381,8 @@ function LevelChange(string URL)
 		if (EchelonLevelInfo(Level).bIgnoreAlarmStage || EchelonLevelInfo(Level).AlarmStage != 4 ||
 		  (EchelonGameInfo(Level.Game).bEliteMode && EchelonLevelInfo(Level).AlarmStage != 3))
 		{
-			ConsoleCommand("TRAVEL MAPNAME="$URL@"ITEMS=TRUE");
 			EPlayerController(Characters[0]).playerStats.OnLevelChange(); // Joshua - For player statistics, saves the mission time from the previous part
+			ConsoleCommand("TRAVEL MAPNAME="$URL@"ITEMS=TRUE");
 		}
 	}
 }
@@ -4274,17 +4274,19 @@ function QuickSaveLoad(bool bSave, bool bFade)
     }
     else
     {
+		EPC.AchievementObj.AddProgress(Achievement_Bronze_PassingThrough, 1); // Joshua - bypasses bEnabled so it fires even on 0_0_3_Training
+
 		if (EPC != None)
 		{
 			EPC.bAutoSaveLoad = true;
 			EPC.bLoadingTraining = true;
 			SetTimer(0.1f,false);
 		}
-    else
-    {
-        ConsoleCommand("LOADGAME FILENAME=TEMP");
-    }
-}
+		else
+		{
+			ConsoleCommand("LOADGAME FILENAME=TEMP");
+		}
+	}
 }
 
 //--------------------------------[Matthew Clarke - August 29th 2002]-----
@@ -4541,10 +4543,15 @@ function SetProfileDeletion()
     EPC = EPlayerController(Characters[0]);
 
 	if (EPC.eGame.bPermadeathMode)
+	{
 		EPC.bProfileDeletionPending = true;
+		EPC.eGame.bProgressionResetRequested = true; // Joshua - Mark for reset on next load
+	}
 }
 
 //--------------------------------[Joshua - May 21st 2025]-----
+//
+// IsEliteMode
 //
 // Description
 //  Check if the profile is on Elite difficulty.

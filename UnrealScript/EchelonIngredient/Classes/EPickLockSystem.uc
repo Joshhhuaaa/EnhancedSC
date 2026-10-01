@@ -263,6 +263,15 @@ state s_Picked
 
 		EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("LockPicked");
 
+		// Joshua - Achievement support
+		if (!(EPlayerController(PickLocker).AchievementObj.IsUnlocked(Achievement_Bronze_FieldAgent)))
+		{
+			EPlayerController(PickLocker).AchievementObj.StepUpCountQuiet(Achievement_Bronze_FieldAgent);
+
+			if (EPlayerController(PickLocker).AchievementObj.GetCount(Achievement_Bronze_FieldAgent) >= 25)
+				EPlayerController(PickLocker).AchievementObj.UnlockAchievement(Achievement_Bronze_FieldAgent);
+		}
+
 		// Unlock door as soon as picked
 		PLI.Interact(PickLocker);
 	}

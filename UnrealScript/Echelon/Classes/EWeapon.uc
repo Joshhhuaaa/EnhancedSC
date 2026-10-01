@@ -255,6 +255,7 @@ final function FireWeapon()
 	local EAIController AI;
 	local Sound			SoundName;
 	local Rotator		ViewRotation;
+	local EAchievement  AchObj; // Joshua - Achievement support
 
 	// reduce bullets to shoot
 	BulletsToFire--;
@@ -292,6 +293,13 @@ final function FireWeapon()
 	// Reduce ammo
 	if (ClipAmmo > 0)
 	{
+		if(!IsA('EFn7') && Controller.bIsPlayer)
+		{
+			AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+			if (AchObj != None && !AchObj.IsUnlocked(Achievement_Silver_FiveSeveN))
+				AchObj.StepUpCountQuiet(Achievement_Silver_FiveSeveN);
+		}
+
 		ClipAmmo--;
 		Ammo--;
 		if ((Controller != none) && (Controller.bIsPlayer))

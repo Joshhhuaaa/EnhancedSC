@@ -285,6 +285,34 @@ function DrawControllerPrompts(Canvas C)
             C.SetPos(PromptX, PromptY + 3);
             PromptText = Caps(Localize("HUD", "DELETEPROFILE", "Localization\\HUD"));
             C.DrawText(PromptText);
+            C.TextSize(PromptText, TextWidth, TextHeight);
+            PromptX += TextWidth + 15;
+
+            // Joshua - (Y) Restart Progression
+            C.DrawColor = IconColor;
+            C.SetPos(PromptX, PromptY);
+            switch (EPC.ControllerIcon)
+            {
+                case CI_PlayStation:
+                    C.DrawTile(Texture'HUD_Enhanced.ControllerIcons.PS2_Triangle', IconSize, IconSize, 3, 3, 26, 26);
+                    break;
+                case CI_GameCube:
+                    C.SetPos(PromptX, PromptY + 3); // Center the 15-tall icon in 22-tall space
+                    C.DrawTile(Texture'HUD_Enhanced.ControllerIcons.GameCube_Y', IconSize, 15, 14, 4, 37, 26);
+                    break;
+                default: // CI_Xbox or CI_None
+                    C.DrawTile(eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].TextureOwner, IconSize, IconSize,
+                        eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Origin.X,
+                        eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Origin.Y,
+                        eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Size.X,
+                        eLevel.TMENU.ArrayTexture[eLevel.TMENU.but_s_y].Size.Y);
+                    break;
+            }
+            PromptX += IconSize + 8;
+            C.DrawColor = TextColor;
+            C.SetPos(PromptX, PromptY + 3);
+            PromptText = Caps(Localize("Common", "RestartProfile", "Localization\\Enhanced"));
+            C.DrawText(PromptText);
         }
         else
         {

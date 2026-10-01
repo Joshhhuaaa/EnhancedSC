@@ -18,8 +18,8 @@ function Touch(actor Other)
 		if (EchelonLevelInfo(Level).bIgnoreAlarmStage || EchelonLevelInfo(Level).AlarmStage != 4 ||
 		  (EchelonGameInfo(Level.Game).bEliteMode && EchelonLevelInfo(Level).AlarmStage != 3))
 		{
-			ConsoleCommand("TRAVEL MAPNAME="$URL@"ITEMS="$bTravel);
 			EPlayerController(EPawn(Other).Controller).playerStats.OnLevelChange(); // Joshua - For player statistics, saves the mission time from the previous part
+			ConsoleCommand("TRAVEL MAPNAME="$URL@"ITEMS="$bTravel);
 		}
 	}
 }

@@ -37,8 +37,18 @@ var bool bMissionComplete;
 var bool bCheatsActive;
 var bool bStatsInitialized;
 
+// Achievement-specific
+var bool bUsedMainGunFire;
+var bool bUsedMainGunAltFire;
+var bool bSkippedParts;
+
+// Pending achievement counts, not committed until mission complete
+var byte AchPending[59];
+
 function ResetSessionStats()
 {
+    local int idx;
+
     MissionTime = 0;
 
     PlayerIdentified = 0;
@@ -71,6 +81,12 @@ function ResetSessionStats()
     StealthRating = 100.0;
     bMissionComplete = false;
     bCheatsActive = false;
+
+    bUsedMainGunFire = false;
+    bUsedMainGunAltFire = false;
+
+    for (idx = 0; idx < 59; idx++)
+        AchPending[idx] = 0;
 }
 
 function PostBeginPlay()
@@ -81,6 +97,11 @@ function PostBeginPlay()
     // Joshua - Reset stats initially, will load from console once Player is ready
     ResetSessionStats();
     MissionName = GetCurrentMapName();
+
+	if (GetCurrentMapName() == "0_0_2_Training")
+	{
+		Epc.AchievementObj.ResetCount(Achievement_Bronze_PassingThrough);
+	}
 
     Enable('Tick');
 }
@@ -106,16 +127,18 @@ function InitializeStats()
 
     CurrentMap = GetCurrentMapName();
     bReset = false;
+    bSkippedParts = false;
 
     // Joshua - Only reset stats if we're moving to a new mission
-    if (Epc.Player.Console.StatsMissionName != "")
+    if (Console(Epc.Player.Console).StatsMissionName != "")
     {
-        bReset = ShouldResetStats(Epc.Player.Console.StatsMissionName, CurrentMap);
+        bReset = ShouldResetStats(Console(Epc.Player.Console).StatsMissionName, CurrentMap);
     }
 
-    if (bReset || Epc.Player.Console.StatsMissionName == "")
+    if (bReset || Console(Epc.Player.Console).StatsMissionName == "")
     {
         ResetSessionStats();
+        bSkippedParts = IsNonFirstPart(CurrentMap); // Joshua - Check if they skipped parts for achievements
     }
     else
     {
@@ -242,6 +265,42 @@ function bool ShouldResetStats(string PreviousMap, string NextMap)
     return true;
 }
 
+function bool IsNonFirstPart(string MapName)
+{
+    return MapName == "0_0_3_Training"
+        || MapName == "1_1_1Tbilisi"     || MapName == "1_1_2Tbilisi"
+        || MapName == "1_2_2DefenseMinistry"
+        || MapName == "1_3_3CaspianOilRefinery"
+        || MapName == "1_7_1_2Vselka"
+        || MapName == "2_1_1CIA"         || MapName == "2_1_2CIA"
+        || MapName == "2_2_2_Kalinatek"  || MapName == "2_2_3_Kalinatek"
+        || MapName == "3_2_2_PowerPlant"
+        || MapName == "3_4_3Severonickel"
+        || MapName == "4_1_2ChineseEmbassy"
+        || MapName == "4_2_2_Abattoir"
+        || MapName == "4_3_1ChineseEmbassy" || MapName == "4_3_2ChineseEmbassy"
+        || MapName == "5_1_2_PresidentialPalace";
+}
+
+function int GetMissionIndex(string MapName)
+{
+    if (MapName == "0_0_3_Training")           return 0;
+    if (MapName == "1_1_2Tbilisi")             return 1;
+    if (MapName == "1_2_2DefenseMinistry")     return 2;
+    if (MapName == "1_3_3CaspianOilRefinery")  return 3;
+    if (MapName == "2_1_2CIA")                 return 4;
+    if (MapName == "2_2_3_Kalinatek")          return 5;
+    if (MapName == "4_1_2ChineseEmbassy")      return 6;
+    if (MapName == "4_2_2_Abattoir")           return 7;
+    if (MapName == "4_3_2ChineseEmbassy")      return 8;
+    if (MapName == "5_1_2_PresidentialPalace") return 9;
+    if (MapName == "1_6_1_1KolaCell")          return 10;
+    if (MapName == "1_7_1_2Vselka")            return 11;
+    if (MapName == "3_2_2_PowerPlant")         return 12;
+    if (MapName == "3_4_3Severonickel")        return 13;
+    return -1;
+}
+
 function CalculateGhostRating()
 {
     local float rating;
@@ -315,7 +374,103 @@ function string GetFormattedPlayTime(float TimeInSeconds)
 
 function OnMissionComplete()
 {
+    local int i;
+    local bool bIsTraining;
+
     bMissionComplete = true;
+
+    //if (/*bCheatsActive ||*/ bSkippedParts)
+    //    return;
+
+    Epc.AchievementObj.CommitPending();
+
+    i = GetMissionIndex(MissionName);
+
+    bIsTraining = GetCurrentMapName() == "0_0_2_Training" || GetCurrentMapName() == "0_0_3_Training";
+
+    if (i < 0)
+        return;
+
+    // Store best mission ratings
+    if (GhostRating > Epc.eGame.MissionGhostRatings[i])
+        Epc.eGame.MissionGhostRatings[i] = GhostRating;
+
+    if (StealthRating > Epc.eGame.MissionStealthRatings[i])
+        Epc.eGame.MissionStealthRatings[i] = StealthRating;
+
+    // Store best mission time
+    if (MissionTime > 0.0 &&
+        (Epc.eGame.MissionBestTimes[i] == 0.0 || MissionTime < Epc.eGame.MissionBestTimes[i]))
+        Epc.eGame.MissionBestTimes[i] = MissionTime;
+
+    // Complete the <> mission
+    // Complete the game on Normal, Hard, Elite, Elite and Permadeath
+    Epc.AchievementObj.UnlockMissionAchievement(i);
+
+    // Check if all missions now have 100% Stealth Rating
+    Epc.AchievementObj.CheckMissionStealthAchievement();
+
+    // Check if all missions now have 100% Ghost Rating
+    Epc.AchievementObj.CheckMissionGhostAchievement();
+
+    // Complete the game using only the 5.7mm Pistol and the SC-20K's alternate fire
+    if (!bUsedMainGunFire && !bUsedMainGunAltFire)
+        Epc.eGame.FiveSeveNMask = Epc.eGame.FiveSeveNMask | (1 << i);
+
+    if (Epc.AchievementObj.CountBits(Epc.eGame.FiveSeveNMask) == 12)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Silver_FiveSeveN);
+
+    // Complete all missions without raising an alarm even once
+    if (AlarmTriggered == 0)
+        Epc.eGame.StealthOperativeMask = Epc.eGame.StealthOperativeMask | (1 << i);
+
+    if (Epc.AchievementObj.CountBits(Epc.eGame.StealthOperativeMask) == 12)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Gold_StealthOperative);
+
+    // Complete the game without having more than 3 fatal casualties per level
+    if ((EnemyKilled + CivilianKilled) <= 3)
+        Epc.eGame.PassiveAggressionMask = Epc.eGame.PassiveAggressionMask | (1 << i);
+
+    if (Epc.AchievementObj.CountBits(Epc.eGame.PassiveAggressionMask) == 12)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Gold_PassiveAggression);
+
+    // Complete the game without using any medkits
+    if (MedkitUsed == 0)
+        Epc.eGame.ImmuneMask = Epc.eGame.ImmuneMask | (1 << i);
+
+    if (Epc.AchievementObj.CountBits(Epc.eGame.ImmuneMask) == 12)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Gold_Immune);
+
+    // Trigger 3 alarms (2 on Elite) and then complete the mission objective without compromising the mission
+    if ((!Epc.eGame.bEliteMode && AlarmTriggered == 3)
+    || (Epc.eGame.bEliteMode && AlarmTriggered == 2))
+    {
+        Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_LiveOnTheEdge);
+    }
+
+    // Do not be detected throughout a mission
+    if (PlayerIdentified == 0 && !bIsTraining)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_ArtofUnseen);
+
+    // Complete a mission without any incapacitated enemies being discovered
+    if (BodyFound == 0 && (EnemyKnockedOut > 0 || EnemyKnockedOutRequired > 0 || EnemyKilled > 0 || EnemyKilledRequired > 0) && !bIsTraining)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_SleepOvers);
+
+    // Complete the Training mission without failing
+    if (MissionName == "0_0_3_Training" && Epc.AchievementObj.GetCount(Achievement_Bronze_PassingThrough) == 0)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_PassingThrough);
+
+    // Complete the Police Station mission without firing a bullet
+    if (MissionName == "1_1_2Tbilisi" && BulletFired == 0)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_PeaceStalker);
+
+    // Complete the Oil Refinery mission without losing health
+    if (MissionName == "1_3_3CaspianOilRefinery" && MedkitUsed == 0 && Epc.EPawn.Health == Epc.EPawn.InitialHealth)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_NonExistantTarget);
+
+    // Complete the Kalinatek mission using only 5.7mm Pistol
+    if (MissionName == "2_2_3_Kalinatek" && !bUsedMainGunFire && !bUsedMainGunAltFire)
+        Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_QuickDraw);
 }
 
 function OnLevelChange()
@@ -326,56 +481,70 @@ function OnLevelChange()
 // Joshua - Load stats from console for persistence between level parts
 function LoadStatsFromConsole()
 {
-    MissionTime = Epc.Player.Console.StatsMissionTime;
-    PlayerIdentified = Epc.Player.Console.StatsPlayerIdentified;
-    BodyFound = Epc.Player.Console.StatsBodyFound;
-    AlarmTriggered = Epc.Player.Console.StatsAlarmTriggered;
-    EnemyKnockedOut = Epc.Player.Console.StatsEnemyKnockedOut;
-    EnemyKnockedOutRequired = Epc.Player.Console.StatsEnemyKnockedOutRequired;
-    EnemyInjured = Epc.Player.Console.StatsEnemyInjured;
-    EnemyKilled = Epc.Player.Console.StatsEnemyKilled;
-    EnemyKilledRequired = Epc.Player.Console.StatsEnemyKilledRequired;
-    CivilianKnockedOut = Epc.Player.Console.StatsCivilianKnockedOut;
-    CivilianKnockedOutRequired = Epc.Player.Console.StatsCivilianKnockedOutRequired;
-    CivilianInjured = Epc.Player.Console.StatsCivilianInjured;
-    CivilianKilled = Epc.Player.Console.StatsCivilianKilled;
-    CivilianKilledRequired = Epc.Player.Console.StatsCivilianKilledRequired;
-    BulletFired = Epc.Player.Console.StatsBulletFired;
-    LightDestroyed = Epc.Player.Console.StatsLightDestroyed;
-    ObjectDestroyed = Epc.Player.Console.StatsObjectDestroyed;
-    LockPicked = Epc.Player.Console.StatsLockPicked;
-    LockDestroyed = Epc.Player.Console.StatsLockDestroyed;
-    MedkitUsed = Epc.Player.Console.StatsMedkitUsed;
-    NPCsInterrogated = Epc.Player.Console.StatsNPCsInterrogated;
-    bCheatsActive = Epc.Player.Console.StatsCheatsActive;
+    local int idx;
+    MissionTime = Console(Epc.Player.Console).StatsMissionTime;
+    PlayerIdentified = Console(Epc.Player.Console).StatsPlayerIdentified;
+    BodyFound = Console(Epc.Player.Console).StatsBodyFound;
+    AlarmTriggered = Console(Epc.Player.Console).StatsAlarmTriggered;
+    EnemyKnockedOut = Console(Epc.Player.Console).StatsEnemyKnockedOut;
+    EnemyKnockedOutRequired = Console(Epc.Player.Console).StatsEnemyKnockedOutRequired;
+    EnemyInjured = Console(Epc.Player.Console).StatsEnemyInjured;
+    EnemyKilled = Console(Epc.Player.Console).StatsEnemyKilled;
+    EnemyKilledRequired = Console(Epc.Player.Console).StatsEnemyKilledRequired;
+    CivilianKnockedOut = Console(Epc.Player.Console).StatsCivilianKnockedOut;
+    CivilianKnockedOutRequired = Console(Epc.Player.Console).StatsCivilianKnockedOutRequired;
+    CivilianInjured = Console(Epc.Player.Console).StatsCivilianInjured;
+    CivilianKilled = Console(Epc.Player.Console).StatsCivilianKilled;
+    CivilianKilledRequired = Console(Epc.Player.Console).StatsCivilianKilledRequired;
+    BulletFired = Console(Epc.Player.Console).StatsBulletFired;
+    LightDestroyed = Console(Epc.Player.Console).StatsLightDestroyed;
+    ObjectDestroyed = Console(Epc.Player.Console).StatsObjectDestroyed;
+    LockPicked = Console(Epc.Player.Console).StatsLockPicked;
+    LockDestroyed = Console(Epc.Player.Console).StatsLockDestroyed;
+    MedkitUsed = Console(Epc.Player.Console).StatsMedkitUsed;
+    NPCsInterrogated = Console(Epc.Player.Console).StatsNPCsInterrogated;
+    bCheatsActive = Console(Epc.Player.Console).StatsCheatsActive;
+    bUsedMainGunFire = Console(Epc.Player.Console).StatsUsedMainGunFire;
+    bUsedMainGunAltFire = Console(Epc.Player.Console).StatsUsedMainGunAltFire;
+    bSkippedParts = Console(Epc.Player.Console).StatsSkippedParts;
+
+    for (idx = 0; idx < 59; idx++)
+        AchPending[idx] = Console(Epc.Player.Console).StatsAchPending[idx];
 }
 
 // Joshua - Save stats to console for persistence between level parts
 function SaveStatsToConsole()
 {
-    Epc.Player.Console.StatsMissionName = MissionName;
-    Epc.Player.Console.StatsMissionTime = MissionTime;
-    Epc.Player.Console.StatsPlayerIdentified = PlayerIdentified;
-    Epc.Player.Console.StatsBodyFound = BodyFound;
-    Epc.Player.Console.StatsAlarmTriggered = AlarmTriggered;
-    Epc.Player.Console.StatsEnemyKnockedOut = EnemyKnockedOut;
-    Epc.Player.Console.StatsEnemyKnockedOutRequired = EnemyKnockedOutRequired;
-    Epc.Player.Console.StatsEnemyInjured = EnemyInjured;
-    Epc.Player.Console.StatsEnemyKilled = EnemyKilled;
-    Epc.Player.Console.StatsEnemyKilledRequired = EnemyKilledRequired;
-    Epc.Player.Console.StatsCivilianKnockedOut = CivilianKnockedOut;
-    Epc.Player.Console.StatsCivilianKnockedOutRequired = CivilianKnockedOutRequired;
-    Epc.Player.Console.StatsCivilianInjured = CivilianInjured;
-    Epc.Player.Console.StatsCivilianKilled = CivilianKilled;
-    Epc.Player.Console.StatsCivilianKilledRequired = CivilianKilledRequired;
-    Epc.Player.Console.StatsBulletFired = BulletFired;
-    Epc.Player.Console.StatsLightDestroyed = LightDestroyed;
-    Epc.Player.Console.StatsObjectDestroyed = ObjectDestroyed;
-    Epc.Player.Console.StatsLockPicked = LockPicked;
-    Epc.Player.Console.StatsLockDestroyed = LockDestroyed;
-    Epc.Player.Console.StatsMedkitUsed = MedkitUsed;
-    Epc.Player.Console.StatsNPCsInterrogated = NPCsInterrogated;
-    Epc.Player.Console.StatsCheatsActive = bCheatsActive;
+    local int idx;
+    Console(Epc.Player.Console).StatsMissionName = MissionName;
+    Console(Epc.Player.Console).StatsMissionTime = MissionTime;
+    Console(Epc.Player.Console).StatsPlayerIdentified = PlayerIdentified;
+    Console(Epc.Player.Console).StatsBodyFound = BodyFound;
+    Console(Epc.Player.Console).StatsAlarmTriggered = AlarmTriggered;
+    Console(Epc.Player.Console).StatsEnemyKnockedOut = EnemyKnockedOut;
+    Console(Epc.Player.Console).StatsEnemyKnockedOutRequired = EnemyKnockedOutRequired;
+    Console(Epc.Player.Console).StatsEnemyInjured = EnemyInjured;
+    Console(Epc.Player.Console).StatsEnemyKilled = EnemyKilled;
+    Console(Epc.Player.Console).StatsEnemyKilledRequired = EnemyKilledRequired;
+    Console(Epc.Player.Console).StatsCivilianKnockedOut = CivilianKnockedOut;
+    Console(Epc.Player.Console).StatsCivilianKnockedOutRequired = CivilianKnockedOutRequired;
+    Console(Epc.Player.Console).StatsCivilianInjured = CivilianInjured;
+    Console(Epc.Player.Console).StatsCivilianKilled = CivilianKilled;
+    Console(Epc.Player.Console).StatsCivilianKilledRequired = CivilianKilledRequired;
+    Console(Epc.Player.Console).StatsBulletFired = BulletFired;
+    Console(Epc.Player.Console).StatsLightDestroyed = LightDestroyed;
+    Console(Epc.Player.Console).StatsObjectDestroyed = ObjectDestroyed;
+    Console(Epc.Player.Console).StatsLockPicked = LockPicked;
+    Console(Epc.Player.Console).StatsLockDestroyed = LockDestroyed;
+    Console(Epc.Player.Console).StatsMedkitUsed = MedkitUsed;
+    Console(Epc.Player.Console).StatsNPCsInterrogated = NPCsInterrogated;
+    Console(Epc.Player.Console).StatsCheatsActive = bCheatsActive;
+    Console(Epc.Player.Console).StatsUsedMainGunFire = bUsedMainGunFire;
+    Console(Epc.Player.Console).StatsUsedMainGunAltFire = bUsedMainGunAltFire;
+    Console(Epc.Player.Console).StatsSkippedParts = bSkippedParts;
+
+    for (idx = 0; idx < 59; idx++)
+        Console(Epc.Player.Console).StatsAchPending[idx] = AchPending[idx];
 }
 
 defaultproperties

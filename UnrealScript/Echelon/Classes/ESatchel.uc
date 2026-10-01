@@ -20,6 +20,7 @@ function bool NotifyPickup(Controller Instigator)
 	local EInventoryItem		item;
 	local int					i;
 	local bool					bFound, bNotEmpty;
+	local EAchievement			AchObj; // Joshua - Achievement support
 
 	// Should not happen
 	if (Holder == None)
@@ -68,6 +69,14 @@ function bool NotifyPickup(Controller Instigator)
 			bFound = true;
 			Log("Adding memory information in "$Instigator.Pawn$"'s Inventory.");
 			FoundMems[i].NotifyPickup(Instigator);
+
+			AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+			if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_DataHacker))
+			{
+				AchObj.StepUpCountQuiet(Achievement_Bronze_DataHacker);
+				if (AchObj.GetCount(Achievement_Bronze_DataHacker) >= 50)
+					AchObj.UnlockAchievement(Achievement_Bronze_DataHacker);
+			}
 		}
 
 		if (EPlayerController(Instigator) != None)

@@ -355,6 +355,26 @@ function RandomizeLockPattern()
     }
 }
 
+// Joshua - Achievement support
+function OpticCableAchievement()
+{
+	local EAchievement AchObj;
+
+	if(!bUsedOpticCable &&  (LinkedDoor != None || !LinkedDoor.bUsedOpticCable))
+	{
+		bUsedOpticCable = true;
+		LinkedDoor.bUsedOpticCable = true;
+
+		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_KnockKnock))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_KnockKnock);
+			if (AchObj.GetCount(Achievement_Bronze_KnockKnock) >= 10)
+				AchObj.UnlockAchievement(Achievement_Bronze_KnockKnock);
+		}
+	}
+}
+
 defaultproperties
 {
     KnobOffsetX=120

@@ -59,6 +59,10 @@ var int					TURRET_OFFSET_Y;     // Offset from the top of the screen
 var bool				bCheckMouse;
 var bool				bWasUsingController; // Joshua - Track previous controller state
 
+// Joshua - Achievement support
+var EAchievement AchObj;
+var bool bAchievementCounted;
+
 function PostBeginPlay()
 {
 	Super.PostBeginPlay();
@@ -181,7 +185,31 @@ function Tick(float DeltaTime)
                         LinkedTurret.bInAmbientRange = true;
                     }
                     else
+                    {
+                        // Joshua - Achievement support
+                        if (!bAchievementCounted)
+                        {
+                            AchObj = eGame.pPlayer.AchievementObj;
+
+                            if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_ExponentialHeat))
+                            {
+                                AchObj.StepUpCountQuiet(Achievement_Bronze_ExponentialHeat);
+                                if (AchObj.GetCount(Achievement_Bronze_ExponentialHeat) >= 5)
+                                    AchObj.UnlockAchievement(Achievement_Bronze_ExponentialHeat);
+                            }
+
+                            if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_InhumanMenace))
+                            {
+                                AchObj.StepUpCountQuiet(Achievement_Bronze_InhumanMenace);
+                                if (AchObj.GetCount(Achievement_Bronze_InhumanMenace) >= 10)
+                                    AchObj.UnlockAchievement(Achievement_Bronze_InhumanMenace);
+                            }
+
+                            bAchievementCounted = true;
+                        }
+
                         LinkedTurret.GotoState('s_Deactivated');
+                    }
                     break;
 
                 case DISABLE_IFF:
@@ -242,7 +270,31 @@ function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
 							LinkedTurret.bInAmbientRange = true;
 						}
 				        else
+                        {
+                            // Joshua - Achievement support
+                            if (!bAchievementCounted)
+                            {
+                                AchObj = eGame.pPlayer.AchievementObj;
+
+                                if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_ExponentialHeat))
+                                {
+                                    AchObj.StepUpCountQuiet(Achievement_Bronze_ExponentialHeat);
+                                    if (AchObj.GetCount(Achievement_Bronze_ExponentialHeat) >= 5)
+                                        AchObj.UnlockAchievement(Achievement_Bronze_ExponentialHeat);
+                                }
+
+                                if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_InhumanMenace))
+                                {
+                                    AchObj.StepUpCountQuiet(Achievement_Bronze_InhumanMenace);
+                                    if (AchObj.GetCount(Achievement_Bronze_InhumanMenace) >= 10)
+                                        AchObj.UnlockAchievement(Achievement_Bronze_InhumanMenace);
+                                }
+
+                                bAchievementCounted = true;
+                            }
+
 					        LinkedTurret.GotoState('s_Deactivated');
+                        }
 				        break;
 
 			        case DISABLE_IFF :

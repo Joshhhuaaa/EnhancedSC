@@ -139,6 +139,9 @@ state s_Selected
 			//Level.RumbleShake(0.06, 1.0);
 			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 5000, false, 1.0, 0.06);
 			EchelonLevelInfo(Level).TriggerLeftImpulse(0.20);
+
+			if (Controller.bIsPlayer)
+				EPlayerController(Controller).playerStats.bUsedMainGunAltFire = true;
 		}
 	}
 }

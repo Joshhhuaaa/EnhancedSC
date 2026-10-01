@@ -231,6 +231,11 @@ var(Enhanced) bool bBlockDetection;  // Joshua - Allows NPC to detect the player
 var(Enhanced) bool bNotInStats; // Joshua - NPC should not be included in the Player Statistics
 var(Enhanced) bool bBlockJumpDetection; // Joshua - Workaround so drop attacking NPC doesn't trigger a detection
 
+// Joshua - Achievement support
+var bool bRunningToAlarm;
+var bool bRunningAchievementIncrease;
+var	bool bStickyAchievementIncrease;
+
 
 
 /***************************************************************************************************
@@ -4785,6 +4790,7 @@ state s_AlarmSwitch extends s_Alert
 	function EndState()
 	{
 		bInteractionComplete = true;
+		bRunningToAlarm = false; // Joshua - Achievement support
 	}
 
 begin:
@@ -5035,6 +5041,15 @@ state s_Grabbed
 
 	function BeginState()
 	{
+		local EAchievement AchObj; // Joshua - Achievement support
+
+		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_FatalEmbrace))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_FatalEmbrace);
+			if (AchObj.GetCount(Achievement_Bronze_FatalEmbrace) >= 100)
+				AchObj.UnlockAchievement(Achievement_Bronze_FatalEmbrace);
+		}
 
 		EchelonLevelInfo(Level).SendMusicRequest(0,false,Pattern);
 		EchelonLevelInfo(Level).SendMusicRequest(1,false,Pattern);
@@ -5336,6 +5351,21 @@ state s_Inert
 
 	function BeginState()
 	{
+		local EAchievement AchObj; // Joshua - Achievement support
+
+		if (bRunningToAlarm && !bRunningAchievementIncrease)
+		{
+			bRunningAchievementIncrease = true;
+
+			AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+			if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_AdrenalineRush))
+			{
+				AchObj.StepUpCountQuiet(Achievement_Bronze_AdrenalineRush);
+				if (AchObj.GetCount(Achievement_Bronze_AdrenalineRush) >= 10)
+					AchObj.UnlockAchievement(Achievement_Bronze_AdrenalineRush);
+			}
+		}
+
 		EchelonLevelInfo(Level).SendMusicRequest(0,false,Pattern);
 		EchelonLevelInfo(Level).SendMusicRequest(1,false,Pattern);
 
@@ -5381,7 +5411,7 @@ state s_Dead extends s_Inert
 
 		bBlockJumpDetection = false;
 
-		if (ePawn.bKilledByPlayer && !ePawn.bIsPlayerPawn && !bNotInStats)
+		if ((ePawn.bKilledByPlayer || EchelonGameInfo(Level.Game).pPlayer.playerStats.bHackedTurretFire) && !ePawn.bIsPlayerPawn && !bNotInStats)
 		{
 			if (ePawn.bIsDog)
 			{
@@ -5492,6 +5522,9 @@ state s_Unconscious extends s_Inert
 
 		if (ePawn.bKnockedByPlayer && !ePawn.bIsPlayerPawn && !bWasKnockedOut && !bNotInStats)
 		{
+			// Boot Call achievement: verify this NPC heard the player's whistle
+			(EchelonGameInfo(Level.Game).pPlayer).CheckBootCallAchievement(ePawn);
+			
 			// Special handling for dogs
 			if (ePawn.bIsDog)
 			{

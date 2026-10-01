@@ -5,14 +5,19 @@
 
 #include "d3dx9.hpp"
 #include "d3d8to9.hpp"
+#include "overlay.hpp" // OVERLAY
 #include <regex>
 #include <assert.h>
-
-struct VertexShaderInfo
-{
-	IDirect3DVertexShader9 *Shader = nullptr;
-	IDirect3DVertexDeclaration9 *Declaration = nullptr;
-};
+#include <cstdio> // WRAPPER
+#include <cstdlib> // WRAPPER
+#include <cstring> // WRAPPER
+#include <cstdint> // WRAPPER
+#include <cmath> // WRAPPER
+#include <algorithm> // WRAPPER
+#include <fstream> // WRAPPER
+#include <sstream> // WRAPPER
+#include <set> // WRAPPER
+#include <utility> // WRAPPER
 
 Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterface, DWORD BehaviorFlags, D3DFORMAT ZBufferFormat, BOOL EnableZBufferDiscarding) :
 	D3D(d3d), ProxyInterface(ProxyInterface), ZBufferDiscarding(EnableZBufferDiscarding)
@@ -38,6 +43,20 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 Direct3DDevice8::~Direct3DDevice8()
 {
 	delete ProxyAddressLookupTable;
+// Proxy-device refs held by the wrapper's own objects, hidden from the game's refcount.
+DWORD Direct3DDevice8::InternalDeviceRefs() const
+{
+	Refs += Overlay::InternalRefs(); // OVERLAY
+	return Refs;
+}
+// Lets the game's final Release really destroy the device (and leave exclusive fullscreen).
+void Direct3DDevice8::ReleaseInternalDeviceObjects()
+{
+	Overlay::OnDeviceDestroy(); // OVERLAY
+
+	std::ofstream Log(Settings::LogPath(), std::ios::app);
+	if (Log)
+		Log << "SC_DEVICE: final device Release -- wrapper-owned proxy objects purged (device can now be destroyed)\n";
 }
 
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::QueryInterface(REFIID riid, void **ppvObj)
@@ -213,10 +232,20 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Reset(D3DPRESENT_PARAMETERS8 *pPresen
 	D3DPRESENT_PARAMETERS PresentParams;
 	ConvertPresentParameters(*pPresentationParameters, PresentParams);
 
-	const HRESULT hr = ProxyInterface->Reset(&PresentParams);
+
+	// Never while D3DERR_DEVICELOST: the game retries and assumes a failed Reset left its state
+	// untouched. Only our own surfaces are unbound.
+	if (deviceState != D3DERR_DEVICELOST)
+	{
+		// DEFAULT-pool RTs and state blocks make Reset fail; all are re-created lazily.
+		Overlay::OnDeviceLost(); // OVERLAY
+		Dof::ReleaseDepthStandIn(ProxyInterface); // DOF
+	}
+	}
 
 	if (SUCCEEDED(hr))
 	{
+		Overlay::OnDeviceReady(ProxyInterface); // OVERLAY
 		// The default value of D3DRS_POINTSIZE_MIN is 0.0f in D3D8,
 		// whereas in D3D9 it is 1.0f, so adjust it as needed
 		ProxyInterface->SetRenderState(D3DRS_POINTSIZE_MIN, (DWORD) 0.0f);
@@ -232,7 +261,8 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Present(const RECT *pSourceRect, cons
 {
 	UNREFERENCED_PARAMETER(pDirtyRegion);
 
-	return ProxyInterface->Present(pSourceRect, pDestRect, hDestWindowOverride, nullptr);
+	Overlay::OnPresent(ProxyInterface); // OVERLAY
+
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetBackBuffer(UINT iBackBuffer, D3DBACKBUFFER_TYPE Type, IDirect3DSurface8 **ppBackBuffer)
 {

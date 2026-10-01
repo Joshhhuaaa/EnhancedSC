@@ -45,6 +45,13 @@ var(Door)   bool        bPropagatesSound;
 // Joshua - This is a native class. New variables must be added only after all original ones have been declared.
 // Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
 //=============================================================================
+// Joshua - Achievement support
+var bool bUsedOpticCable;
+var	bool bUsedNormalVision;
+var	bool bUsedNightVision;
+var	bool bUsedThermalVision;
+var	bool bSafeandSecure;
+
 // Joshua - SCPT vibration support
 var(Door) int RumbleWhenOpenMode;
 

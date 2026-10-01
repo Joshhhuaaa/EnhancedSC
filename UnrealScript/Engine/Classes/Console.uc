@@ -25,6 +25,40 @@ var float BackspaceTimer;
 var float BackspaceRepeatRate;
 var bool bBackspaceHeld;
 
+var string  PendingLoadSaveName; // Joshua - Used for mission failed screen to load last save
+
+// Joshua - Player stats persistence between levels
+var string StatsMissionName;
+var float StatsMissionTime;
+var int StatsPlayerIdentified;
+var int StatsBodyFound;
+var int StatsAlarmTriggered;
+var int StatsEnemyKnockedOut;
+var int StatsEnemyKnockedOutRequired;
+var int StatsEnemyInjured;
+var int StatsEnemyKilled;
+var int StatsEnemyKilledRequired;
+var int StatsCivilianKnockedOut;
+var int StatsCivilianKnockedOutRequired;
+var int StatsCivilianInjured;
+var int StatsCivilianKilled;
+var int StatsCivilianKilledRequired;
+var int StatsBulletFired;
+var int StatsLightDestroyed;
+var int StatsObjectDestroyed;
+var int StatsLockPicked;
+var int StatsLockDestroyed;
+var int StatsMedkitUsed;
+var int StatsNPCsInterrogated;
+var bool StatsCheatsActive;
+var bool StatsUsedMainGunFire;
+var bool StatsUsedMainGunAltFire;
+var bool StatsSkippedParts;
+var byte StatsAchPending[59]; // Joshua - In progress quiet achievement counters (not permanent until CommitPending)
+
+// Joshua - Track if menus should start in controller mode (persists across level loads)
+var bool bStartInControllerMode;
+
 //-----------------------------------------------------------------------------
 // Exec functions accessible from the console and key bindings.
 

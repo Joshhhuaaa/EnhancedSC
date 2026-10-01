@@ -98,6 +98,10 @@ state s_Firing
 	function BeginState()
 	{
 		Super.BeginState();
+
+		if (Controller.bIsPlayer)
+			EPlayerController(Controller).playerStats.bUsedMainGunFire = true;
+
 		if (bSniperMode)
 			Sn.Recoil(EPlayerController(Controller));
 	}

@@ -2922,6 +2922,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 	local vector flatMomentum;
 	local bool bAlreadyDead;
 	local class<DamageType> backUpdamageType;
+	local EAchievement AchObj; // Joshua - Achievement support
 
 	// Joshua - Prevent this NPC from taking damage
 	if (EAIController(Controller).bIgnoreDamage)
@@ -2969,10 +2970,42 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 	{
 		if (VSize(Hitlocation) != 0)
 		{
-		if (PillTag == 1) //head
-			PlaySound(Sound'GunCommon.Play_BulletHitHead', SLOT_SFX);
-		else //rest of body
-			PlaySound(Sound'GunCommon.Play_Random_BulletHitBody', SLOT_SFX);
+			if (PillTag == 1) //head
+			{
+				PlaySound(Sound'GunCommon.Play_BulletHitHead', SLOT_SFX);
+
+				// Joshua - Achievement support
+				if (!Controller.bIsPlayer && GetStateName() != 's_Dead' && GetStateName() != 's_Unconscious' && bHostile)
+				{
+					AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+
+					if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_PinpointSpecialist))
+					{
+						AchObj.StepUpCountQuiet(Achievement_Bronze_PinpointSpecialist);
+						if (AchObj.GetCount(Achievement_Bronze_PinpointSpecialist) >= 25)
+							AchObj.UnlockAchievement(Achievement_Bronze_PinpointSpecialist);
+					}
+
+					if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Onekill))
+					{
+						AchObj.StepUpCountQuiet(Achievement_Bronze_Onekill);
+						if (AchObj.GetCount(Achievement_Bronze_Onekill) >= 50)
+							AchObj.UnlockAchievement(Achievement_Bronze_Onekill);
+					}
+
+					if (instigatedBy != None && instigatedBy.Controller.GetStateName() == 's_PlayerSniping')
+					{
+						if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Oneshot))
+						{
+							AchObj.StepUpCountQuiet(Achievement_Bronze_Oneshot);
+							if (AchObj.GetCount(Achievement_Bronze_Oneshot) >= 10)
+								AchObj.UnlockAchievement(Achievement_Bronze_Oneshot);
+						}
+					}
+				}
+			}
+			else //rest of body
+				PlaySound(Sound'GunCommon.Play_Random_BulletHitBody', SLOT_SFX);
 		}
 
 		if (bIsDog)
@@ -3052,6 +3085,25 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 			Killer = instigatedBy.Controller;
 
 		LastDamageType = damageType;
+
+		// Joshua - Achievement support
+		if (!Controller.bIsPlayer && instigatedBy != None && instigatedBy.bIsPlayerPawn && bHostile)
+		{
+			if (instigatedBy.Controller.GetStateName() == 's_PlayerSniping')
+			{
+				if (EPlayerController(instigatedBy.Controller).RendMap == 10)
+				{
+					AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+					if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_HeatWaves))
+					{
+						AchObj.StepUpCountQuiet(Achievement_Bronze_HeatWaves);
+						if (AchObj.GetCount(Achievement_Bronze_HeatWaves) >= 10)
+							AchObj.UnlockAchievement(Achievement_Bronze_HeatWaves);
+					}
+				}
+			}
+		}
+
 		DiedE(Killer, PillTag, momentum);
 	}
 }
@@ -3291,6 +3343,21 @@ function FallDeadLadder()
 //------------------------------------------------------------------------
 function Electrocuted()
 {
+	local EAchievement AchObj; // Joshua - Achievement support
+
+	if (Controller != None && !Controller.bIsPlayer && bHostile && !EAIController(Controller).bStickyAchievementIncrease)
+	{
+		EAIController(Controller).bStickyAchievementIncrease = true;
+
+		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_ChargedUp))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_ChargedUp);
+			if (AchObj.GetCount(Achievement_Bronze_ChargedUp) >= 10)
+				AchObj.UnlockAchievement(Achievement_Bronze_ChargedUp);
+		}
+	}
+
 	// must check before Controller.GotoState('s_Unconscious');
 	if (EAIController(Controller) != None && EAIController(Controller).bIsOnLadder)
 	{
@@ -3341,6 +3408,8 @@ function DiedE(Controller Killer, int PillTag, vector momentum)
 	//if (!Controller.bIsPlayer && BodyFlames.Length > 0)
 	//	Do change SKINS
 
+	local EAchievement AchObj; // Joshua  - Achievement support
+
 	// Play Anims & Sound
 	PlayDyingE(PillTag, momentum);
 
@@ -3386,6 +3455,29 @@ function DiedE(Controller Killer, int PillTag, vector momentum)
 	// Don't call this on Controller cause he already calls it on himself in PawnDied
 	if (Controller != None && !Controller.bIsPlayer)
 	{
+		// Joshua - Achievement support
+		if (Killer.bIsPlayer && !bKeepNPCAlive && Controller.Enemy != None && bHostile && !EPlayerController(Killer).bStopInput)
+		{
+			AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+
+			if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Execution))
+			{
+				AchObj.StepUpCountQuiet(Achievement_Bronze_Execution);
+				if (AchObj.GetCount(Achievement_Bronze_Execution) >= 10)
+					AchObj.UnlockAchievement(Achievement_Bronze_Execution);
+			}
+
+            if (LastDamageType != None && LastDamageType.name == 'Crushed')
+            {
+				if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Afterwinds))
+				{
+					AchObj.StepUpCountQuiet(Achievement_Bronze_Afterwinds);
+					if (AchObj.GetCount(Achievement_Bronze_Afterwinds) >= 11)
+						AchObj.UnlockAchievement(Achievement_Bronze_Afterwinds);
+				}
+		    }
+		}
+
 		//Log("EPawn Died -- Controller.GotoState('s_Dead');"@self@Controller);
 
 		if (bKeepNPCAlive)

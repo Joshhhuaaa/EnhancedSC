@@ -350,6 +350,11 @@ enum EPlayerStatsMode
 };
 var(Enhanced) config EPlayerStatsMode PlayerStatsMode;
 
+// Joshua - Achievement support
+var EAchievement AchievementObj;
+var bool bDebugAchievements;
+var int	AchievementsDebugPage;
+
 // Joshua - View pattern variables with command for debugging
 var bool bShowPatternStats;
 var int  StatPatternIndex;                       // Which entry the cycle is currently on
@@ -423,7 +428,7 @@ exec function bool LoadLastSave()
 	// Joshua - Store pending load name in Console (survives load) to restore after
 	C = ECanvas(class'Actor'.static.GetCanvas());
 
-	C.Viewport.Console.PendingLoadSaveName = LastSaveName;
+	Console(C.Viewport.Console).PendingLoadSaveName = LastSaveName;
 
 	Error = ConsoleCommand("LOADGAME FILENAME=" $ LastSaveName $ ".en4");
 	return (Error == "");
@@ -440,6 +445,33 @@ function string GetOldestCheckpointName()
 		return Localize("Common", "CheckpointName", "Localization\\Enhanced") $ "1";
 
 	return C.Viewport.Console.GetOldestCheckpointName();
+}
+
+// Joshua - Restart profile to the first mission, keeping achievements
+function RestartProgression()
+{
+	local int i;
+
+	playerInfo.MapCompleted = 0;
+	for (i = 0; i < 3; i++)
+	{
+		playerInfo.GameSave[i] = "";
+		playerInfo.GameSaveRealMap[i] = "";
+	}
+
+	if (AchievementObj != None)
+	{
+		AchievementObj.ResetCount(Achievement_Gold_Samaritan);
+		AchievementObj.ResetCount(Achievement_Silver_GhostsDontDie);
+		AchievementObj.ResetCount(Achievement_Silver_UrbanLegend);
+	}
+
+	// Signal C++ to clear progression data
+	if (eGame != None)
+		eGame.bProgressionResetRequested = true;
+
+	eGame.SaveActiveProfile();
+	bProfileDeletionPending = false;
 }
 
 exec function RestartMission()
@@ -796,6 +828,14 @@ function PostBeginPlay()
 	if (playerStats == None)
     	playerStats = Spawn(class'EPlayerStats', self);
 
+	if (AchievementObj == None)
+		AchievementObj = Spawn(class'EAchievement', self);
+
+	if (GetCurrentMapName() == "0_0_2_Training" || GetCurrentMapName() == "0_0_3_Training")
+		AchievementObj.SetEnable(false);
+	else
+		AchievementObj.SetEnable(true);
+
 	iGameOverMsg = -1;
 
     Super.PostBeginPlay();
@@ -841,12 +881,12 @@ event InitLoadGame()
 	QuickSaveName = Localize("HUD", "QUICKSAVENAME", "Localization\\HUD");
 
 	// Check if the loaded save name matches the quicksave name
-	if (C.Viewport.Console.PendingLoadSaveName == QuickSaveName || C.Viewport.Console.PendingLoadSaveName == "")
+	if (Console(C.Viewport.Console).PendingLoadSaveName == QuickSaveName || Console(C.Viewport.Console).PendingLoadSaveName == "")
 	{
-		if (C.Viewport.Console.PendingLoadSaveName == "")
+		if (Console(C.Viewport.Console).PendingLoadSaveName == "")
 			LastSaveName = QuickSaveName;
 		else
-			LastSaveName = C.Viewport.Console.PendingLoadSaveName;
+			LastSaveName = Console(C.Viewport.Console).PendingLoadSaveName;
 	}
 
 	// Joshua - Apply settings that affect level actors
@@ -1431,13 +1471,13 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 	Canvas.DrawText("JumpLabel:" @ JumpLabel @
 		"JumpLabelPrivate:" @ JumpLabelPrivate);
 
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("Camera State:" @ m_camera.GetStateName() @ "Mode:" @ GetEnum(enum'ECamMode', m_camera.m_camMode));
+	YPos += YL;
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText("Camera State:" @ m_camera.GetStateName() @ "Mode:" @ GetEnum(enum'ECamMode', m_camera.m_camMode));
 
-		YPos += YL;
-		Canvas.SetPos(4, YPos);
-		Canvas.DrawText("HUD State:" @ myHUD.GetStateName());
+	YPos += YL;
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText("HUD State:" @ myHUD.GetStateName());
 
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
@@ -2783,15 +2823,6 @@ function ProcessToggleCinematic()
 //------------------------------------------------------------------------
 function EndMission(bool bMissionComplete, int iFailureType)
 {
-	if (bMissionComplete)
-	{
-		// Joshua - Prevents player from dying during Mission Complete
-		bInvincible = true;
-
-		// Joshua - Prevents NPC from firing weapon and barking during GameOver
-		EchelonLevelInfo(Level).GameOver();
-	}
-
 	// Stop player input
 	bStopInput = true;
 
@@ -2817,15 +2848,24 @@ function EndMission(bool bMissionComplete, int iFailureType)
 	iGameOverMsg = iFailureType;
 
 	// Change hud state
-	if (bMissionComplete)
+	if (bMissionComplete && EPawn.Health > 0) // Joshua - Check health before Mission Complete
 	{
+		// Joshua - Prevents player from dying during Mission Complete
+		bInvincible = true;
+
+		// Joshua - Prevents NPC from firing weapon and barking during GameOver
+		EchelonLevelInfo(Level).GameOver();
+
 		playerStats.OnMissionComplete(); // Joshua - For player statistics, pauses the mission time
 		myHUD.GotoState('s_Mission', 'Complete');
 	}
 	else
 	{
 		if (eGame.bPermadeathMode)
+		{
 			bProfileDeletionPending = true;
+			eGame.bProgressionResetRequested = true; // Joshua - Mark for reset on next load
+		}
 		myHUD.GoToState('s_Mission', 'Failed');
 	}
 }
@@ -3485,6 +3525,38 @@ function float GetControllerSensitivity()
 	return fControllerSensitivity;
 }
 
+function CheckBootCallAchievement(EPawn KnockedOutNPC)
+{
+    local EAIController AICtrl;
+    local int i;
+
+    if (KnockedOutNPC == None || KnockedOutNPC.Controller == None || m_WhistleTime <= 0)
+        return;
+
+    AICtrl = EAIController(KnockedOutNPC.Controller);
+    if (AICtrl == None)
+        return;
+
+    // Search all 8 noise history slots for player's whistle noise
+    // If nTime is within 0.5s of m_WhistleTime, this NPC is considered to have heard the whistle
+    for (i = 0; i < 8; i++)
+    {
+        if (AICtrl.NoiseHistory[i].nMaker == ePawn &&
+            AICtrl.NoiseHistory[i].nType == NOISE_Object_Falling &&
+            Abs(AICtrl.NoiseHistory[i].nTime - m_WhistleTime) < 0.5)
+        {
+            if (AchievementObj != None && !AchievementObj.IsUnlocked(Achievement_Bronze_BootCall))
+            {
+                AchievementObj.StepUpCountQuiet(Achievement_Bronze_BootCall);
+                if (AchievementObj.GetCount(Achievement_Bronze_BootCall) >= 50)
+                    AchievementObj.UnlockAchievement(Achievement_Bronze_BootCall);
+            }
+            return;
+        }
+    }
+}
+
+
 //-----
 // END
 //-----
@@ -3511,6 +3583,27 @@ state s_Grab
     function BeginState()
     {
 		local vector EndPos, offset;
+
+		if (m_AttackTarget.Controller.GetStateName() == 's_Investigate')
+		{
+			if (AchievementObj != None && !AchievementObj.IsUnlocked(Achievement_Bronze_OverHere))
+			{
+				AchievementObj.StepUpCountQuiet(Achievement_Bronze_OverHere);
+				if (AchievementObj.GetCount(Achievement_Bronze_OverHere) >= 10)
+					AchievementObj.UnlockAchievement(Achievement_Bronze_OverHere);
+			}
+		}
+
+		if (m_AttackTarget.Controller.GetStateName() == 's_SwitchObject')
+		{
+			if (AchievementObj != None && !AchievementObj.IsUnlocked(Achievement_Bronze_Surprise))
+			{
+				AchievementObj.StepUpCountQuiet(Achievement_Bronze_Surprise);
+				if (AchievementObj.GetCount(Achievement_Bronze_Surprise) >= 10)
+					AchievementObj.UnlockAchievement(Achievement_Bronze_Surprise);
+			}
+		}
+
 		if (!m_GrabTargeting)
 		{
 			m_AttackTarget.Controller.GoTostate('s_Grabbed');
@@ -6482,7 +6575,17 @@ state s_PlayerJumping
 				}
 
 		if (other != None)
+		{
 			other.TakeDamage(other.Health / 2, ePawn, other.Location, HitNormal, ePawn.Velocity, class'EKnocked', EPawn.P_Head);
+
+			// Joshua - Achievement support
+			if (AchievementObj != None && !AchievementObj.IsUnlocked(Achievement_Bronze_FatalEmbrace))
+			{
+				AchievementObj.StepUpCountQuiet(Achievement_Bronze_SurgicalStrike);
+				if (AchievementObj.GetCount(Achievement_Bronze_SurgicalStrike) >= 13)
+					AchievementObj.UnlockAchievement(Achievement_Bronze_SurgicalStrike);
+			}
+		}
 
 		if (ePawn.Health <= 0)
 			return true;
@@ -12875,8 +12978,11 @@ state s_Dead
 		// Prevents having another EndMission overwrite this one, set failure type
 		iGameOverMsg = 0;
 
-		if (eGame.bPermaDeathMode)
+		if (eGame.bPermadeathMode)
+		{
 			bProfileDeletionPending = true;
+			eGame.bProgressionResetRequested = true; // Joshua - Mark for reset on next load
+		}
 
 		ePawn.bCollideSB = false;
 
@@ -12909,6 +13015,12 @@ state s_Dead
 	}
 
 Begin:
+	// Joshua - Achievement support
+	AchievementObj.StepUpCount(Achievement_Gold_Samaritan); // Complete the game without dying
+	AchievementObj.StepUpCount(Achievement_Silver_GhostsDontDie); // Complete the game without dying more than 3 times
+	AchievementObj.StepUpCount(Achievement_Silver_UrbanLegend); // Complete the game without dying more than 5 times
+	AchievementObj.ResetCount(Achievement_Bronze_Execution); // Put down 10 enemies without dying
+
 	Sleep(0.5f);
 	// PlayTest temp
 	if (eGame.bDemoMode && myHUD.GetStateName() != 's_QuickLoadMenu')

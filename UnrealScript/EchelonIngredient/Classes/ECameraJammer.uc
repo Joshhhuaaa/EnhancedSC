@@ -51,6 +51,20 @@ function ModifyCharge(float c)
 
 function Jam(EBaseCam Cam)
 {
+	local EAchievement AchObj; // Joshua - Achievement support
+	
+	if (!Cam.bHasBeenJammed)
+	{
+		Cam.bHasBeenJammed = true;
+		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_YouCantSeeMe))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_YouCantSeeMe);
+			if (AchObj.GetCount(Achievement_Bronze_YouCantSeeMe) >= 5)
+				AchObj.UnlockAchievement(Achievement_Bronze_YouCantSeeMe);
+		}
+	}
+
 	Cam.Jammed();
 	JammedCamera = Cam;
 

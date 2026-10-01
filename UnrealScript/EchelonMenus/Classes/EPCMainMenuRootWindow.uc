@@ -363,7 +363,7 @@ function CheckStartInControllerMode()
 	{
 		m_bControllerModeActive = true;
 		bDisableMouseDisplay = true;
-		GetPlayerOwner().Player.Console.bStartInControllerMode = false;  // Clear the flag after using it
+		Console(GetPlayerOwner().Player.Console).bStartInControllerMode = false;  // Clear the flag after using it
 	}
 }
 

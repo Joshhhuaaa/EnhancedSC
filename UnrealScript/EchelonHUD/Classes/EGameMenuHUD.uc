@@ -727,19 +727,6 @@ state s_MissionFailed
         Tick_s_MissionFailed(DeltaTime);
     }
 
-// Joshua - s_MissionFailed is handled in C++, so its behavior can't be changed in UnrealScript.
-// The game transitions to the menus after 13 seconds, so we reset the timer to allow the player to make a choice.
-Begin:
-    if (Epc.bMissionFailedQuickMenu && !Epc.eGame.bPermadeathMode)
-    {
-        while (true)
-        {
-            Sleep(12.9);
-            missionFilterTimer = 0;
-        }
-    }
-    Stop;
-
 // Joshua - Load last save
 LoadLastSave:
     Epc.bLoadingTraining = true; // Display QuickLoad box
@@ -760,18 +747,6 @@ state s_MissionComplete
     function BeginState() {BeginState_s_MissionComplete();}
 
     function Tick(float DeltaTime) { Tick_s_MissionComplete(DeltaTime);}
-
-// Joshua - s_MissionComplete is handled in C++, so its behavior can't be changed in UnrealScript.
-// The game transitions to the next level after 13 seconds, so we reset the timer to allow the player to view their Player Statistics until a key press.
-Begin:
-    if (Epc.PlayerStatsMode != SM_Disabled)
-    {
-        while (true)
-        {
-            Sleep(12.9);
-            missionFilterTimer = 0;
-        }
-    }
 }
 
 /*=============================================================================
@@ -825,5 +800,3 @@ state s_TrainingFailed
         }
     }
 }
-
-

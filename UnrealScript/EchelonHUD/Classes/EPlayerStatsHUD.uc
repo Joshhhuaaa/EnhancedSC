@@ -173,7 +173,7 @@ function DrawPlayerStats(ECanvas Canvas)
     local float xLen, yLen;
     local int topBarY;
 
-    if (Epc == None || Epc.playerStats == None)
+    if (Epc == None || Epc.playerStats == None || Epc.PlayerStatsMode == 0)
         return;
 
     playerStats = Epc.playerStats;
@@ -281,7 +281,7 @@ function DrawPlayerStats(ECanvas Canvas)
     // Mission Name
     Canvas.SetPos(xPos + leftMargin, yPos);
     Canvas.DrawText(Localize("PlayerStats", "Mission", "Localization\\Enhanced"));
-    statString = Localize("PlayerStats", playerStats.MissionName, "Localization\\Enhanced");
+    statString = GetMissionDisplayName(playerStats.MissionName);
     Canvas.TextSize(statString, xLen, yLen);
     Canvas.SetPos(xPos + (boxWidth * 0.60), yPos);
     Canvas.DrawText(statString);
@@ -521,6 +521,26 @@ function DrawPlayerStats(ECanvas Canvas)
     Canvas.SetPos(xPos + (boxWidth / 2) - (xLen / 2), yPos + 2);
     if (Epc.PlayerStatsMode != 0) // SM_Disabled
         Canvas.DrawText(statString);
+}
+
+function string GetMissionDisplayName(string MapName)
+{
+    local string S;
+
+	// Joshua - When playtesting in UnrealEd, the temp map is named "Autoplay"
+	// Temporarily hijack Author to preserve the real map name
+    if (MapName == "Autoplay" && Level.Author != "")
+        MapName = Level.Author;
+
+    S = Localize("PlayerStats", MapName, "Localization\\Enhanced");
+    if (Left(S, 2) != "<?")
+        return S;
+
+    S = Localize("LevelSummary", "Title", "Localization\\" $ MapName);
+    if (S != "" && Left(S, 2) != "<?")
+        return S;
+
+    return MapName;
 }
 
 defaultproperties

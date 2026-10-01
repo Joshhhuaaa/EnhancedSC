@@ -5,6 +5,8 @@ var name			BaseBone;
 var EGameplayObject CameraHead, CameraBase;
 var StaticMesh		CameraHeadMesh, CameraBaseMesh;
 
+var bool bHasBeenJammed; // Joshua - Achievement support
+
 function PostBeginPlay()
 {
 	// Head
@@ -122,6 +124,16 @@ state s_Destructed
 
 	function BeginState()
 	{
+		local EAchievement AchObj; // Joshua - Achievement support
+
+		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
+		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_PrivacyMatters))
+		{
+			AchObj.StepUpCountQuiet(Achievement_Bronze_PrivacyMatters);
+			if (AchObj.GetCount(Achievement_Bronze_PrivacyMatters) >= 25)
+				AchObj.UnlockAchievement(Achievement_Bronze_PrivacyMatters);
+		}
+
 		Super.BeginState();
 
 		StopSound(Sound_Rot_Loop);

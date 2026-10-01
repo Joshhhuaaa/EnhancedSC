@@ -322,6 +322,16 @@ state s_NpcTalkInteraction
 			if (!bAlreadyInterrogated)
 			{
 				Epc.playerStats.AddStat("NPCsInterrogated");
+
+				// Joshua - Achievement support
+				if (!Epc.AchievementObj.IsUnlocked(Achievement_Bronze_FriendlyChats))
+				{
+					Epc.AchievementObj.StepUpCountQuiet(Achievement_Bronze_FriendlyChats);
+
+					if (Epc.AchievementObj.GetCount(Achievement_Bronze_FriendlyChats) >= 5)
+						Epc.AchievementObj.UnlockAchievement(Achievement_Bronze_FriendlyChats);
+				}
+
 				bAlreadyInterrogated = true;
 			}
 		}

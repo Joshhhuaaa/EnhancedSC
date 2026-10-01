@@ -235,6 +235,7 @@ state s_Sneaking
 
 		Door.bKindaInUse = false;
         UsedOnDoor(Door);
+		Door.OpticCableAchievement(); // Joshua - Achievement support
         Door = None;
 
 		ObjectHud.GotoState('');
@@ -254,6 +255,26 @@ state s_Sneaking
 		local EPlayerController Epc;
 
 		Epc = EPlayerController(Controller);
+
+		// Joshua - Achievement support
+		if (Door != None && Epc.Goggle != None)
+		{
+			if (Epc.Goggle.CurrentMode == 5)
+			{
+				Door.bUsedNormalVision = true;
+				if (Door.LinkedDoor != None) Door.LinkedDoor.bUsedNormalVision = true;
+			}
+			else if (Epc.Goggle.CurrentMode == 10)
+			{
+				Door.bUsedThermalVision = true;
+				if (Door.LinkedDoor != None) Door.LinkedDoor.bUsedThermalVision = true;
+			}
+			else if (Epc.Goggle.CurrentMode == 11)
+			{
+				Door.bUsedNightVision = true;
+				if (Door.LinkedDoor != None) Door.LinkedDoor.bUsedNightVision = true;
+			}
+		}
 
 		// give rotationnary cable movement
 		delta_damping	= Epc.aTurn * Damping;
