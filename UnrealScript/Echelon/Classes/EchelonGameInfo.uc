@@ -285,6 +285,18 @@ function PostBeginPlay()
 		log("ECHELON LEVEL INFO COULD NOT BE SET");
 }
 
+// Joshua - Play Map Here functionality for UnrealEd
+function NavigationPoint FindPlayerStart(Controller Player, optional byte InTeam, optional string incomingName)
+{
+    local PlayerStart P;
+
+    foreach AllActors(class'PlayerStart', P)
+        if (P.Tag == 'UnrealEd_PlayMapHere')
+            return P;
+
+    return Super.FindPlayerStart(Player, InTeam, incomingName);
+}
+
 //---------------------------------------[David Kalina - 12 Apr 2001]-----
 //
 // Description
