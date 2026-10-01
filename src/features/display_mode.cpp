@@ -27,6 +27,7 @@ namespace
     int  g_lastMode     = -1;
     int  g_bootMode     = DM_Fullscreen; // Enhanced.ini value, used until the property resolves
     int  g_pendingMode  = -1;
+    bool g_pendingCentre = false;
     int  g_pendingDelay = 0; // frames for the mode-switch device rebuild to settle
     HWND g_gameWindow   = nullptr;
     void* g_engine      = nullptr;
@@ -247,7 +248,7 @@ namespace
         g_frameActive   = true;
     }
 
-    void ApplyWindowStyle(int mode)
+    void ApplyWindowStyle(int mode, bool centre)
     {
         if (mode == DM_Fullscreen)
         {
@@ -339,7 +340,7 @@ namespace
             const int ww = wr.right - wr.left;
             const int wh = wr.bottom - wr.top;
             SetWindowPos(hwnd, nullptr, (deskW - ww) / 2, (deskH - wh) / 2, ww, wh,
-                         SWP_FRAMECHANGED | SWP_NOZORDER | SWP_NOACTIVATE);
+                         SWP_FRAMECHANGED | SWP_NOZORDER | SWP_NOACTIVATE | (centre ? 0 : SWP_NOMOVE));
             SubclassFrame(hwnd);
         }
     }
@@ -370,6 +371,8 @@ namespace
 
         if (mode != g_lastMode)
         {
+            // Not the boot application, moving the window then leaves the engine's cursor clip on the old spot
+            g_pendingCentre = g_lastMode != -1;
             g_lastMode = mode;
 
             // Before the property resolves the device already booted in the right mode via StartupFullscreen
@@ -391,7 +394,7 @@ namespace
 
         if (g_pendingDelay > 0 && --g_pendingDelay == 0)
         {
-            ApplyWindowStyle(g_pendingMode);
+            ApplyWindowStyle(g_pendingMode, g_pendingCentre);
             g_pendingMode = -1;
         }
     }

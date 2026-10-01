@@ -96,20 +96,27 @@ namespace
         const UINT frameH = source.bottom - source.top;
         const POINT origin = { 0, 0 };
 
+        // Windowed, the back buffer is desktop sized and only the viewport's corner of it is presented
+        const char* viewport = *reinterpret_cast<char**>(canvas + kCanvasViewport);
+        const UINT areaW = static_cast<UINT>(*reinterpret_cast<const int*>(viewport + kViewportSizeX));
+        const UINT areaH = static_cast<UINT>(*reinterpret_cast<const int*>(viewport + kViewportSizeY));
+
         if (SUCCEEDED(device->GetRenderTarget(&target)) && SUCCEEDED(target->GetDesc(&desc)) &&
             SUCCEEDED(device->CreateTexture(frameW, frameH, 1, D3DUSAGE_RENDERTARGET, desc.Format, D3DPOOL_DEFAULT, &frame)) &&
             SUCCEEDED(frame->GetSurfaceLevel(0, &frameSurface)) &&
             SUCCEEDED(device->CopyRects(target, &source, 1, frameSurface, &origin)))
         {
-            float drawW = static_cast<float>(desc.Height) * frameW / frameH;
-            float drawH = static_cast<float>(desc.Height);
-            if (drawW > desc.Width)
+            const UINT width  = (std::min)(areaW, desc.Width);
+            const UINT height = (std::min)(areaH, desc.Height);
+            float drawW = static_cast<float>(height) * frameW / frameH;
+            float drawH = static_cast<float>(height);
+            if (drawW > width)
             {
-                drawW = static_cast<float>(desc.Width);
+                drawW = static_cast<float>(width);
                 drawH = drawW * frameH / frameW;
             }
-            const float x0 = (desc.Width - drawW) * 0.5f - 0.5f;
-            const float y0 = (desc.Height - drawH) * 0.5f - 0.5f;
+            const float x0 = (width - drawW) * 0.5f - 0.5f;
+            const float y0 = (height - drawH) * 0.5f - 0.5f;
             const Vertex quad[4] =
             {
                 { x0,         y0,         0.0f, 1.0f, 0.0f, 0.0f },
@@ -122,7 +129,7 @@ namespace
             if (FAILED(device->CreateStateBlock(D3DSBT_ALL, &stateBlock)))
                 stateBlock = 0;
 
-            SetDrawState(device, desc.Width, desc.Height);
+            SetDrawState(device, width, height);
             device->Clear(0, nullptr, D3DCLEAR_TARGET, D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
             device->SetTexture(0, frame);
             device->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, quad, sizeof(Vertex));

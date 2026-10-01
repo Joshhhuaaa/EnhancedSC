@@ -394,7 +394,6 @@
     <ClInclude Include="src\features\training_controller_restore.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
-    <ClInclude Include="src\features\subtitles.hpp" />
     <ClInclude Include="src\features\achievement_overlay.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
@@ -406,6 +405,9 @@
     </ClInclude>
     <ClInclude Include="src\features\language_switch.hpp">
       <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\subtitles.hpp">
+      <Filter>WIP</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
