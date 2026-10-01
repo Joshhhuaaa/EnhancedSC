@@ -38,11 +38,11 @@
 #include "dare_file_overload.hpp"
 #include "custom_map_sequence.hpp"
 #include "map_sound_folders.hpp"
+#include "audio_volume_curve.hpp"
 #include "custom_map_names.hpp"
 #include "mouse_xbuttons_support.hpp"
 
 //Warnings
-#include "asi_loader_checks.hpp"
 #include "check_gamesave_folder.hpp"
 #include "steam_deck_features.hpp"
 #include "submodule_initiailization.hpp"
@@ -56,6 +56,7 @@ void Initbinw32() //g_GameDLLs.binkw32
 void InitDareAudio() //g_GameDLLs.DareAudio
 {
     MapSoundFolders::InitDareAudioHooks();
+    AudioVolumeCurve::Initialize();
 }
 void Initeax() //g_GameDLLs.eax
 {
