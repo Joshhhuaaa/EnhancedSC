@@ -25,6 +25,8 @@ namespace Memory
 
     std::uint8_t* PatternScanSilent(void* module, const char* signature);
 
+    std::vector<std::uint8_t*> PatternScanAll(void* module, const char* signature);
+
     std::uint8_t* PatternScan(void* module, const char* signature, const char* prefix);
 
     uintptr_t GetAbsolute(uintptr_t address) noexcept;

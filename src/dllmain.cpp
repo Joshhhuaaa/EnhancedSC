@@ -52,6 +52,8 @@
 #include "unlock_guard.hpp"
 #include "clean_exit.hpp"
 #include "mouse_look_coast.hpp"
+#include "vision_grain.hpp"
+#include "thermal_backdrop.hpp"
 #include "local_directsound.hpp"
 
 //Warnings
@@ -126,6 +128,7 @@ void InitD3DDrv() //g_GameDLLs.D3DDrv
     Resolution::InitD3DDrvHooks();
     FMV::InitD3DDrvHooks();
     UnlockGuard::InitD3DDrvHooks();
+    VisionGrain::InitD3DDrvHooks();
 }
 
 void InitializeSubsystems()
@@ -165,6 +168,8 @@ void InitializeSubsystems()
         INITIALIZE(AchievementOverlay::Initialize());
         INITIALIZE(FocusLoss::Initialize());
         INITIALIZE(CleanExit::Initialize());
+        INITIALIZE(VisionGrain::Initialize());
+        INITIALIZE(ThermalBackdrop::Initialize());
         INITIALIZE(FieldOfView::Initialize());
         INITIALIZE(Hud::Initialize());
         INITIALIZE(ControllerRumble::Fix());
