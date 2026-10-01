@@ -3474,7 +3474,7 @@ exec function PreviousGadget()
 		return;
 
 	// Joshua - If the player is in sniping mode, don't change gadget
-	if (ActiveGun != None && ePawn.HandItem == ActiveGun && ESniperGun(ActiveGun) != None && (GetStateName() == 's_PlayerSniping' || GetStateName() == 's_RappellingSniping'))
+	if (ActiveGun != None && ePawn.HandItem == ActiveGun && ESniperGun(ActiveGun) != None && (GetStateName() == 's_PlayerSniping' || GetStateName() == 's_RappellingSniping' || GetStateName() == 's_SplitSniping'))
 		return;
 
 	if (!CanAccessQuick())
@@ -3492,7 +3492,7 @@ exec function NextGadget()
 		return;
 
 	// Joshua - If the player is in sniping mode, don't change gadget
-	if (ActiveGun != None && ePawn.HandItem == ActiveGun && ESniperGun(ActiveGun) != None && (GetStateName() == 's_PlayerSniping' || GetStateName() == 's_RappellingSniping'))
+	if (ActiveGun != None && ePawn.HandItem == ActiveGun && ESniperGun(ActiveGun) != None && (GetStateName() == 's_PlayerSniping' || GetStateName() == 's_RappellingSniping' || GetStateName() == 's_SplitSniping'))
 		return;
 
 	if (!CanAccessQuick())
