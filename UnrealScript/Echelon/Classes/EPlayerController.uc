@@ -2439,6 +2439,11 @@ function ShowDebugStats(Canvas Canvas, out float YL, out float YPos)
     Canvas.SetPos(4, YPos);
 }
 
+exec function NVG()
+{
+	eGame.bEssentialsNightVision = !eGame.bEssentialsNightVision;
+}
+
 //
 //	EEEEE   N   N   DDDD            DDDD     &&&     CCCC
 //	EE      NN  N   DD DD           DD DD   && &&   CC

@@ -25,8 +25,7 @@ var EPCCheckBox             m_bWhistle,
                             m_bInteractionPause,
                             m_bQuickDataView,
                             m_bEnableCheckpoints,
-                            m_bMissionFailedQuickMenu,
-                            m_bXboxDifficulty;
+                            m_bMissionFailedQuickMenu;
 
 var EPCComboControl         m_PlayerStatsMode;
 
@@ -40,6 +39,7 @@ var EPCCheckBox             m_bBinoculars,
                             m_bLaserMicZoomLevels,
                             m_bLaserMicVisions,
                             m_bOpticCableVisions,
+                            m_bEssentialsNightVision,
                             m_bThermalOverride,
                             //m_bSwitchCam,
                             m_bRandomizeLockpick,
@@ -208,6 +208,7 @@ function InitEnhancedSettings()
     AddCheckBoxItem("LaserMicZoomLevels", m_bLaserMicZoomLevels);
     AddCheckBoxItem("LaserMicVisions", m_bLaserMicVisions);
     AddCheckBoxItem("OpticCableVisions", m_bOpticCableVisions);
+    AddCheckBoxItem("EssentialsNightVision", m_bEssentialsNightVision);
     AddCheckBoxItemWithInfo("ThermalOverride", m_bThermalOverride);
     //AddCheckBoxItemWithInfo("SwitchCam", m_bSwitchCam);
     AddCheckBoxItem("RandomizeLockpick", m_bRandomizeLockpick);
@@ -592,6 +593,7 @@ function Notify(UWindowDialogControl C, byte E)
             case m_bLaserMicZoomLevels:
             case m_bLaserMicVisions:
             case m_bOpticCableVisions:
+            case m_bEssentialsNightVision:
             //case m_bSwitchCam:
             case m_bThermalOverride:
             case m_bRandomizeLockpick:
@@ -870,6 +872,8 @@ function SaveOptions()
 
     //EPC.bSwitchCam = m_bSwitchCam.m_bSelected;
 
+    EPC.eGame.bEssentialsNightVision = m_bEssentialsNightVision.m_bSelected;
+
     EPC.eGame.bThermalOverride = m_bThermalOverride.m_bSelected;
     if (EPC.Goggle != None && !EPC.eGame.bEliteMode)
     {
@@ -1077,6 +1081,7 @@ function ResetToDefault()
     m_bLaserMicVisions.m_bSelected = true;
     m_bOpticCableVisions.m_bSelected = true;
     //m_bSwitchCam.m_bSelected = true;
+    m_bEssentialsNightVision.m_bSelected = false;
     m_bThermalOverride.m_bSelected = false;
     m_bRandomizeLockpick.m_bSelected = true;
     m_bScaleGadgetDamage.m_bSelected = true;
@@ -1205,6 +1210,9 @@ function Refresh()
 
     //if (m_bSwitchCam != None)
     //    m_bSwitchCam.m_bSelected = EPC.bSwitchCam;
+
+    if (m_bEssentialsNightVision != None)
+        m_bEssentialsNightVision.m_bSelected = EPC.eGame.bEssentialsNightVision;
 
     if (m_bThermalOverride != None)
         m_bThermalOverride.m_bSelected = EPC.eGame.bThermalOverride;

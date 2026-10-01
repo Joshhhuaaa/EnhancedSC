@@ -233,6 +233,7 @@ var int FiveSeveNMask; // bit i = mission i completed, no SC-20K bullets
 
 // Native Variables
 var(Enhanced) config bool bEnableRumble; // Joshua - UseRumble in Engine.GameInfo is now deprecated, this setting will now toggle rumble
+var(Enhanced) config bool bEssentialsNightVision;
 var(Enhanced) config bool bAchievementSupport;
 var(Enhanced) config bool bSkipIntroVideos;
 var(Enhanced) config bool bDisableMenuIdleTimer; // Joshua - Disables inactivity videos
