@@ -24,6 +24,7 @@
 #include "display_mode.hpp"
 #include "max_fps.hpp"
 #include "nightvision_green.hpp"
+#include "language_sound_folders.hpp"
 #include "achievement_overlay.hpp"
 #include "focus_loss.hpp"
 
