@@ -16,6 +16,7 @@
 #include "dpad_keybinds.hpp"
 #include "controller_rumble.hpp"
 #include "sdl_controller.hpp"
+#include "restore_script_log.hpp"
 #include "dof_feedback.hpp"
 #include "video_settings.hpp"
 #include "shadow_zbias.hpp"
@@ -30,6 +31,7 @@
 #include "restore_eax.hpp"
 #include "distance_culling.hpp"
 #include "idle_timers.hpp"
+#include "mission_complete_timer.hpp"
 #include "mouse_xbuttons_support.hpp"
 
 //Warnings
@@ -57,7 +59,7 @@ void InitEchelon() //g_GameDLLs.Echelon
 void InitEchelonHUD() //g_GameDLLs.EchelonHUD
 {
     IdleTimers::Initialize();
-
+    MissionCompleteTimer::Initialize();
 }
 void InitEchelonIngredient() //g_GameDLLs.EchelonIngredient
 {
