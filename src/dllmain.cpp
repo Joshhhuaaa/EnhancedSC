@@ -41,6 +41,7 @@
 #include "audio_volume_curve.hpp"
 #include "custom_map_names.hpp"
 #include "mouse_xbuttons_support.hpp"
+#include "training_controller_restore.hpp"
 
 //Warnings
 #include "check_gamesave_folder.hpp"
@@ -70,6 +71,7 @@ void InitEchelonHUD() //g_GameDLLs.EchelonHUD
     IdleTimers::Initialize();
     MissionCompleteTimer::Initialize();
     CustomMapSequence::InitEchelonHUDHooks();
+    TrainingControllerRestore::Initialize();
 }
 void InitEchelonIngredient() //g_GameDLLs.EchelonIngredient
 {
