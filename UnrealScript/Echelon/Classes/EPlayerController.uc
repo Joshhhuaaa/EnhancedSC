@@ -2141,7 +2141,6 @@ exec function XBLB()
 exec function SamA()
 {
 	ePawn.Mesh = SkeletalMesh'ESam.samAMesh';
-	ePawn.Skins.Length = 0;
 }
 
 exec function SamB()
@@ -3553,6 +3552,51 @@ function CheckBootCallAchievement(EPawn KnockedOutNPC)
     }
 }
 
+// Joshua - SCPT vibration support
+event bool NotifyBump(Actor Other, optional int Pill)
+{
+	plog("Bump with " $ Other);
+
+	// Vibration bump
+	if (Pawn(Other) != None && VSize(ePawn.Velocity) > 400)
+	{
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 4, 0.08);
+	}
+
+	return true;
+}
+
+function SlideVibration(float DeltaTime, float SlideSpeed)
+{
+	local float rd;
+
+	rd = FRand();
+
+	if (SlideSpeed > 0)
+	{
+		if (rd > (650 - SlideSpeed) / 600.0f + 0.5)
+		{
+			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_RIGHT, 5000, false, rd * 10, DeltaTime);
+		}
+		else if (rd > (650-SlideSpeed) / 600.0f)
+		{
+			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 5000, false, 1, DeltaTime);
+		}
+	}
+}
+
+function GunVibration()
+{
+	if (EWeapon(ePawn.HandItem).IsA('ETwoHandedWeapon'))
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_SHOOT, 5000, false, 5, 0.3);
+	else
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_HANDGUN, 5000, false, 1, 1);
+}
+
+function KnockVibration()
+{
+	EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_SHOOT, 5000, false, 1, 0.3);
+}
 
 //-----
 // END

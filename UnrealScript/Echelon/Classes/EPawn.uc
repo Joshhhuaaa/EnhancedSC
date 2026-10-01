@@ -2829,9 +2829,19 @@ function PlayRoll()
 	GetAnimParams(0, CurrentAnimSeq, CurrentFrame, CurrentRate);
 
 	if (CurrentFrame > 0.25 && CurrentFrame < 0.75)
+	{
 		PlayAnimOnly('RollStAlFdL', , 0.1);
+
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_ROLLRIGHT, 6000, false, 1);
+	}
 	else
+	{
 		PlayAnimOnly('RollStAlFdR', , 0.1);
+
+		// Joshua - SCPT vibration support
+		EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_ROLLLEFT, 6000, false, 1);
+	}
 }
 
 function PlayBTW(Name crouchAnimL, Name crouchAnimR, Name standAnimL, Name standAnimR, bool goingRight, float rate, float tweenTime, optional bool bCrouchBackward, optional bool bStandBackward)
