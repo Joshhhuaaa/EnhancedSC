@@ -15,9 +15,13 @@ class EFocusPoint extends EInfoPoint
 	native
 	placeable;
 
+// Joshua - Textures for UnrealEd
+#exec Texture Import File=..\Engine\Textures\Enhanced\S_AI_Focus.pcx Name=S_AI_Focus Mips=Off MASKED=1 NOCONSOLE
+
 var(AI) float GrenadeTime; //used by default behavior in grenade zones
 
 defaultproperties
 {
     bFocusPoint=True
+	Texture=Texture'Engine.S_AI_Focus' // Joshua - Textures for UnrealEd
 }
