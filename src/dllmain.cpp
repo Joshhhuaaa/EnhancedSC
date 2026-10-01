@@ -32,6 +32,7 @@
 #include "distance_culling.hpp"
 #include "idle_timers.hpp"
 #include "mission_complete_timer.hpp"
+#include "dare_file_overload.hpp"
 #include "mouse_xbuttons_support.hpp"
 
 //Warnings
@@ -78,6 +79,7 @@ void InitSNDDSound3DDLL_VBR() //g_GameDLLs.SNDDSound3DDLL_VBR
 }
 void InitSNDext_VBR() //g_GameDLLs.SNDext_VBR
 {
+    DareFileOverload::InitSNDHooks();
 }
 void InitUWindow() //g_GameDLLs.UWindow
 {
