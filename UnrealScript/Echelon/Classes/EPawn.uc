@@ -1399,16 +1399,19 @@ function PlayPivot()
 function PlayAttackMove()
 {
     PlaySound(Sounds_AttackMove, SLOT_Barks);
+	//eGame.pPlayer.iShowSubtitle = 1; // Joshua - Subtitle support
 }
 
 function PlayAttackGetDown()
 {
     PlaySound(Sounds_AttackGetDown, SLOT_Barks);
+	//eGame.pPlayer.iShowSubtitle = 1; // Joshua - Subtitle support
 }
 
 function PlayAttackStop()
 {
     PlaySound(Sounds_AttackStop, SLOT_Barks);
+	//eGame.pPlayer.iShowSubtitle = 1; // Joshua - Subtitle support
 }
 
 function PlayNPCKeyboard()

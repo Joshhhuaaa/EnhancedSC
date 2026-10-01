@@ -49,6 +49,11 @@ state s_Use
         if (Epc.bShowScope && Epc.bShowHUD) // Joshua - Show scope toggle
             DrawBlackMask(Canvas);
 
+        if (/*bShowSubtitles? &&*/ Epc.bShowHUD)
+        {
+            Epc.DrawSubtitle(Canvas);
+        }
+
 		Canvas.Style = ERenderStyle.STY_Normal;
 	}
 }

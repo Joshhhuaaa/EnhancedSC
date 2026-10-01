@@ -144,6 +144,8 @@ var(SurfaceNoise) SurfaceNoiseInfo VeryLoudSurface;
 //=============================================================================
 var bool bUseController; // Joshua - Adjusts HUD, inventory, lockpicking, keypad, turrets for controller
 
+var(Enhanced) config bool bEnableSubtitles; // Joshua - Subtitle support
+
 enum EFontType
 {
     Font_PC,
@@ -372,6 +374,10 @@ event PlayerController Login(string Portal,
 			C.ETextFont = Font'Engine.ETextFontGameCube';
 			break;
 	}
+
+    // Joshua - Todo in later version
+	// Joshua - Localized font override
+	//C.SetLanguageFonts();
 
     if (bPermadeathMode)
         pPlayer.CheatManager = None;

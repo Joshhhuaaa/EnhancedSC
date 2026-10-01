@@ -986,6 +986,12 @@ function DrawMainHUD(ECanvas Canvas)
 		if (TimerView != None)
 			TimerView.PostRender(Canvas);
 	}
+
+	if (Epc.bShowHUD /*&& bShowSubtitles? */)
+	{
+		Epc.DrawSubtitle(Canvas);
+	}
+
 }
 
 /*-----------------------------------------------------------------------------
@@ -1366,6 +1372,10 @@ state s_Slavery
 				TimerView.PostRender(Canvas);
 		}
 
+		if (Epc.bShowHUD /*&& bShowSubtitles? */)
+		{
+			Epc.DrawSubtitle(Canvas);
+		}
 
 		DrawSaveLoadBox(Canvas);
 
@@ -2032,6 +2042,14 @@ state s_Cinematic
 		CheckError(Canvas, Epc.GetPause());
 
 		Super.PostRender(Canvas);
+
+		if (Epc.bShowHUD /*&& bShowSubtitles? */)
+		{
+			Epc.DrawSubtitle(Canvas);
+		}
+
+		// Joshua - Draw screen fade last so the HUD fades to black with the world
+		DrawScreenFade(Canvas);
 	}
 
     function BeginState()

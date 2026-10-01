@@ -228,9 +228,15 @@ const MAX_REGULAR_MAP = 13;
 // Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
 //=============================================================================
 var(EnhancedDebug) bool bDebugMode;
-var(EnhancedDebug) string sDebugString1;
-var(EnhancedDebug) string sDebugString2;
-var(EnhancedDebug) string sDebugString3;
+
+// Joshua - Subtitle support
+var float 	SubtitleStartTime;
+var	float	SubtitleTotalTime;
+var	float	SubtitleTimer;
+var int		SubtitleDisplayFlag;
+var	string	SubtitleString;
+var int 	LastSubtitleSoundId;
+
 var(EnhancedDebug) bool bEnableBTWThrow;
 var bool bBTWThrow; // Joshua - Player is using BTW throw, swap animations
 var(EnhancedDebug) bool bEnableHOHFUTargeting;
@@ -13071,6 +13077,57 @@ Begin:
 	}
 }
 
+// Joshua - Native function used by EnhancedSC for subtitles
+native(2339) final function bool GetPlayingDialogueSound(out int EditorId, out float Length);
+
+// Joshua - Subtitle support
+function DrawSubtitle(ECanvas Canvas)
+{
+	local int      SoundId;
+	local float    SoundLength;
+	local EMainHUD Hud;
+
+	if (eGame == None || !eGame.bEnableSubtitles)
+		return;
+
+	if (GetPlayingDialogueSound(SoundId, SoundLength))
+	{
+		if (SoundId != LastSubtitleSoundId)
+		{
+			LastSubtitleSoundId = SoundId;
+			SubtitleString      = Localize("Subtitle", string(SoundId), "Localization\\Subtitles");
+			SubtitleTotalTime   = SoundLength;
+			SubtitleStartTime   = Level.TimeSeconds;
+			SubtitleTimer       = 0.0;
+
+			SubtitleDisplayFlag = 0;
+			if (SubtitleString != "" && SoundLength > 0.0)
+				SubtitleDisplayFlag = 1;
+		}
+	}
+	else
+	{
+		// Audio finished, clear immediately rather than waiting on the timer
+		SubtitleDisplayFlag = 0;
+		LastSubtitleSoundId = 0;
+	}
+
+	if (SubtitleDisplayFlag == 0)
+		return;
+
+	SubtitleTimer = Level.TimeSeconds - SubtitleStartTime;
+
+	Hud = EMainHUD(myHUD);
+	if (Hud == None)
+		return;
+
+	// If a speech is already in the Communication Box, do not display subtitle
+	if (Hud.CommunicationBox != None && Hud.CommunicationBox.GetCurrentNode() != None)
+		return;
+
+	Hud.DrawSubtitle(Canvas);
+}
+
 defaultproperties
 {
     bDebugNavPoints=True
@@ -13128,4 +13185,6 @@ defaultproperties
 	bShowAlarms=True
 	CrosshairStyle=CS_Original
 	CheatClass=Class'ECheatManager'
+	bEnableBTWThrow=True
+	bEnableHOHFUTargeting=True
 }

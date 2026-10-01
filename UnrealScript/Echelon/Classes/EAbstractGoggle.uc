@@ -44,6 +44,9 @@ state s_Zooming
 			Epc.GotoState('s_Zooming');
 		ObjectHud.GotoState('s_Zooming');
 
+		// New render mask for binoculars to support depth of field
+		Epc.iRenderMask = 5;
+
 		Epc.SetCameraFOV(Epc, (MaxFov + MinFov) / 2);
 		current_fov = (MaxFov + MinFov) / 2;
 		ZoomAccumulator = 0.0; // Reset accumulator when entering zoom state
@@ -58,6 +61,9 @@ state s_Zooming
 		AddSoundRequest(Sound'Interface.Play_FisherEquipGoggle', SLOT_Interface, 0.1f);
 
 		ObjectHud.GotoState('');
+
+		// New render mask for binoculars to support depth of field
+		Epc.iRenderMask = 0;
 
 		EMainHUD(Epc.myHud).NormalView();
 	}

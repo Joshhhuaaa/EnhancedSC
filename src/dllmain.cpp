@@ -24,6 +24,7 @@
 #include "display_mode.hpp"
 #include "max_fps.hpp"
 #include "nightvision_green.hpp"
+#include "subtitles.hpp"
 #include "language_sound_folders.hpp"
 #include "achievement_overlay.hpp"
 #include "focus_loss.hpp"
@@ -88,6 +89,7 @@ void InitSNDdbgV() //g_GameDLLs.SNDdbgV
 }
 void InitSNDDSound3DDLL_VBR() //g_GameDLLs.SNDDSound3DDLL_VBR
 {
+    Subtitles::InitSNDHooks();
     LanguageSoundFolders::InitSNDHooks();
 }
 void InitSNDext_VBR() //g_GameDLLs.SNDext_VBR
@@ -99,7 +101,8 @@ void InitUWindow() //g_GameDLLs.UWindow
 }
 void InitWinDrv() //g_GameDLLs.WinDrv
 {
-    SDLController::Initialize();
+    SDLController::Initialize(); // UpdateInput lives in WinDrv.dll; hook here once it's loaded.
+    FocusLoss::InitWinDrvHooks();
 }
 
 void InitD3DDrv() //g_GameDLLs.D3DDrv
@@ -110,7 +113,6 @@ void InitD3DDrv() //g_GameDLLs.D3DDrv
 void InitializeSubsystems()
 {
     INITIALIZE(g_Logging.LogSysInfo());
-    INITIALIZE(Init_ASILoaderSanityChecks());
     if (Util::iequals(sExeName, "SplinterCell.exe"))
     {
         INITIALIZE(SteamDeckFeatures::Toggle());
@@ -133,6 +135,16 @@ void InitializeSubsystems()
         INITIALIZE(RestoreLogWindow::Initialize());
         INITIALIZE(RestoreScriptLog::Initialize());
         INITIALIZE(DPadKeybinds::Initialize());
+        INITIALIZE(DOFFeedback::Initialize());
+        INITIALIZE(VideoSettings::Initialize());
+        INITIALIZE(ShadowZbias::Initialize());
+        INITIALIZE(ShadowCullRefresh::Initialize());
+        INITIALIZE(DisplayMode::Initialize());
+        INITIALIZE(MaxFPS::Initialize());
+        INITIALIZE(NightVisionGreen::Initialize());
+        INITIALIZE(Subtitles::Initialize());
+        INITIALIZE(AchievementOverlay::Initialize());
+        INITIALIZE(FocusLoss::Initialize());
         INITIALIZE(ControllerRumble::Fix());
         INITIALIZE(CheckINIReadPermissions::CheckStatus());
         INITIALIZE(CheckGamesaveFolderWritable::CheckStatus());

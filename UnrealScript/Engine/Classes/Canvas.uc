@@ -22,7 +22,35 @@ class Canvas extends Object
 #exec Font IMPORT NAME=EHUDFont         	FILE="..\Textures\Font\txt_hud.pcx"
 //#exec new TrueTypeFontFactory Name=Verdana FontName="Arial Unicode MS" Height=12 AntiAlias=1  CharactersPerPage=128 Path=g:\temp\ttt Wildcard=*.kor
 #exec new TrueTypeFontFactory Name=Verdana FontName="Verdana" Height=12 AntiAlias=1 CharactersPerPage=64
+
 #exec Font IMPORT NAME=EMissionFont     	FILE="..\Textures\Font\txt_mission.pcx"
+
+// Joshua - Todo in later version
+/*
+// Chinese (Simplified)
+#exec new TrueTypeFontFactory Name=ETextFontChinese      FontName="SimSun"       Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.chn
+#exec new TrueTypeFontFactory Name=SubtitleFontChinese   FontName="SimSun"       Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.chn
+
+// Korean
+#exec new TrueTypeFontFactory Name=ETextFontKorean       FontName="Batang"       Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.kor
+#exec new TrueTypeFontFactory Name=SubtitleFontKorean    FontName="Batang"       Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.kor
+
+// Japanese
+#exec new TrueTypeFontFactory Name=ETextFontJapanese     FontName="MS UI Gothic" Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.jpn
+#exec new TrueTypeFontFactory Name=SubtitleFontJapanese  FontName="MS UI Gothic" Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.jpn
+
+// Russian
+#exec new TrueTypeFontFactory Name=ETextFontRussian      FontName="Arial"        Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.rus
+#exec new TrueTypeFontFactory Name=SubtitleFontRussian   FontName="Arial"        Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.rus
+
+// Polish
+#exec new TrueTypeFontFactory Name=ETextFontPolish       FontName="Arial"        Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.pol
+#exec new TrueTypeFontFactory Name=SubtitleFontPolish    FontName="Arial"        Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.pol
+
+// Brazilian Portuguese
+#exec new TrueTypeFontFactory Name=ETextFontBrazilian    FontName="Arial"        Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.bra
+#exec new TrueTypeFontFactory Name=SubtitleFontBrazilian FontName="Arial"        Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.bra
+*/
 
 // Joshua - Allowing SplinterCell.ini to change fonts
 var config Font ETextFont, ETitleFont, ETitleBoldFont, EHUDFont, Verdana, EMissionFont;

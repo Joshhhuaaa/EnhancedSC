@@ -405,6 +405,42 @@ function AfterPaint(Canvas C, float X, float Y)
 function SetupFonts()
 {
 	local EchelonGameInfo GameInfo;
+	local Font LangBody;
+	local Font LangTitle;
+
+	// Joshua - Todo in later version
+	/*
+	switch (class'Echelon.ECanvas'.default.LanguageFontType)
+	{
+		case LangFont_Chinese:
+			LangBody = Font'Engine.ETextFontChinese';   LangTitle = Font'Engine.SubtitleFontChinese';
+			break;
+		case LangFont_Korean:
+			LangBody = Font'Engine.ETextFontKorean';    LangTitle = Font'Engine.SubtitleFontKorean';
+			break;
+		case LangFont_Japanese:
+			LangBody = Font'Engine.ETextFontJapanese';  LangTitle = Font'Engine.SubtitleFontJapanese';
+			break;
+		case LangFont_Russian:
+			LangBody = Font'Engine.ETextFontRussian';   LangTitle = Font'Engine.SubtitleFontRussian';
+			break;
+		case LangFont_Polish:
+			LangBody = Font'Engine.ETextFontPolish';    LangTitle = Font'Engine.SubtitleFontPolish';
+			break;
+		case LangFont_Brazilian:
+			LangBody = Font'Engine.ETextFontBrazilian'; LangTitle = Font'Engine.SubtitleFontBrazilian';
+			break;
+	}
+	*/
+
+	if (LangBody != None)
+	{
+		Fonts[F_Normal]    = LangBody;
+		Fonts[F_Bold]      = LangBody;
+		Fonts[F_Large]     = LangTitle;
+		Fonts[F_LargeBold] = LangTitle;
+		return;
+	}
 
 	//
 	// NORMAL FONT

@@ -113,4 +113,38 @@ final function name RestoreState()
 	return in_game_state_name;
 }
 
-function ForceExitQuickInventory(); // Joshua - Implemented in EchelonMainHUD, needs to be called by EPlayerController so declared here
+// Joshua - Ported from Korea version
+event DrawSubtitle(ECanvas Canvas)
+{
+	local String	sTempMsg;
+	local int		iCurrentLine,iLines;
+	local float		fTimePerLine;
+
+	Canvas.Font = Canvas.SubtitleFont;
+	Canvas.DrawColor = Canvas.White; //TextGreen;
+	Canvas.SetOrigin(80, 400);
+	Canvas.SetPos(0, 0);
+	Canvas.SetClip(480, 480);
+
+	iLines = Canvas.GetNbStringLines(EPlayerController(Owner).SubtitleString, 1.0f);
+	fTimePerLine = EPlayerController(Owner).SubtitleTotalTime / iLines;
+	iCurrentLine = EPlayerController(Owner).SubtitleTimer / fTimePerLine + 1;
+
+	sTempMsg = Canvas.GetStringAtPos(EPlayerController(Owner).SubtitleString, iCurrentLine, 1.0f);
+
+	//Canvas.SetPos( 320, 400 );
+	Canvas.SetPos( 320, 440 );
+
+	Canvas.DrawTextAligned( sTempMsg,TXT_CENTER );
+
+	//log("iLines=" $ iLines $ " iCurrentLine=" $ iCurrentLine);
+	//log("SubTitileTotoalTime=" $ EPlayerController(Owner).SubtitleTotalTime $ " SubtitleTimer=" $ EPlayerController(Owner).SubtitleTimer);
+
+	Canvas.SetOrigin(0, 0);
+	Canvas.SetPos(0, 0);
+	Canvas.SetClip(640, 480);
+}
+
+function ForceExitQuickInventory(); // Joshua - Implemented in EchelonMainHUD, needs to be called by EPlayerController
+function QueueAchievementNotify(string Name); // Joshua - Implemented in EchelonMainHUD, needs to be called by EAchievement
+function FadeToBlack(bool bFadeToBlack, optional float Duration); // Joshua - Implemented in EchelonMainHUD, needs to be called by EPattern

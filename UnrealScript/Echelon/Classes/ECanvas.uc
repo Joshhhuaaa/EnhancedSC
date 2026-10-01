@@ -40,6 +40,21 @@ var color TextGreen;
 //=============================================================================
 var Font ETextFontXbox; // Joshua - Xbox font support
 var Font ETextFontGameCube; // Joshua - GameCube font support
+var Font SubtitleFont; // Joshua - Subtitle support
+
+// Joshua - Which font set the active language needs
+enum ELanguageFontType
+{
+	LangFont_Standard,      // txt_integration.pcx - English, French, German, Italian, Spanish
+	LangFont_Chinese,       // SimSun         	   - Language=chn
+	LangFont_Korean,        // Batang         	   - Language=kor
+	LangFont_Japanese,      // MS UI Gothic        - Language=jpn
+	LangFont_Russian,       // Arial/Cyrillic      - Language=rus
+	LangFont_Polish,        // Arial/Latin-2       - Language=pol
+	LangFont_Brazilian      // Arial/Latin-1       - Language=bra
+};
+
+var config ELanguageFontType LanguageFontType;
 
 native(3000) final function BeginScene(int X, int Y, int Width, int Height,float RWidth, float RHeight, optional int ClearFlags);
 native(3001) final function DrawPlayerPortal(PlayerController Player, optional int ClearFlags ,optional float blur_coef);
@@ -97,6 +112,54 @@ function DrawTextRightAligned(String strText)
     DrawText(strText);
 }
 
+/*-----------------------------------------------------------------------------
+     Function:      ApplyFontSet
+
+     Description:   Joshua - Apply the body and title fonts to all canvas font slots.
+-----------------------------------------------------------------------------*/
+function ApplyFontSet(Font BodyFont, Font TitleFont)
+{
+	ETextFont      = BodyFont;
+	ETitleFont     = BodyFont;
+	ETitleBoldFont = BodyFont;
+	EHUDFont       = BodyFont;
+	EMissionFont   = BodyFont;
+	SubtitleFont   = TitleFont;
+}
+
+/*-----------------------------------------------------------------------------
+     Function:      SetLanguageFonts
+
+     Description:   Joshua - Set the canvas fonts for the active language.
+-----------------------------------------------------------------------------*/
+// Joshua - Todo in later version
+/*
+function SetLanguageFonts()
+{
+	switch (LanguageFontType)
+	{
+		case LangFont_Chinese:
+			ApplyFontSet(Font'Engine.ETextFontChinese',   Font'Engine.SubtitleFontChinese');
+			break;
+		case LangFont_Korean:
+			ApplyFontSet(Font'Engine.ETextFontKorean',    Font'Engine.SubtitleFontKorean');
+			break;
+		case LangFont_Japanese:
+			ApplyFontSet(Font'Engine.ETextFontJapanese',  Font'Engine.SubtitleFontJapanese');
+			break;
+		case LangFont_Russian:
+			ApplyFontSet(Font'Engine.ETextFontRussian',   Font'Engine.SubtitleFontRussian');
+			break;
+		case LangFont_Polish:
+			ApplyFontSet(Font'Engine.ETextFontPolish',    Font'Engine.SubtitleFontPolish');
+			break;
+		case LangFont_Brazilian:
+			ApplyFontSet(Font'Engine.ETextFontBrazilian', Font'Engine.SubtitleFontBrazilian');
+			break;
+	}
+}
+*/
+
 defaultproperties
 {
     Black=(R=0,G=0,B=0,A=255)
@@ -109,4 +172,6 @@ defaultproperties
 	//=============================================================================
 	ETextFontXbox=Font'Engine.ETextFontXbox' // Joshua - Xbox font support
 	ETextFontGameCube=Font'Engine.ETextFontGameCube' // Joshua - GameCube font support
+	SubtitleFont=Font'ETextFont' // Joshua - Subtitle support
+	LanguageFontType=LangFont_Standard // Joshua - SplinterCell.ini overrides this per language
 }
