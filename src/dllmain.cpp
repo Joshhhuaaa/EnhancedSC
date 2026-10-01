@@ -52,6 +52,7 @@
 #include "unlock_guard.hpp"
 #include "clean_exit.hpp"
 #include "mouse_look_coast.hpp"
+#include "crash_dialog.hpp"
 #include "laser_mic_session.hpp"
 #include "vision_grain.hpp"
 #include "thermal_backdrop.hpp"
@@ -170,6 +171,7 @@ void InitializeSubsystems()
         INITIALIZE(AchievementOverlay::Initialize());
         INITIALIZE(FocusLoss::Initialize());
         INITIALIZE(CleanExit::Initialize());
+        INITIALIZE(CrashDialog::Initialize());
         INITIALIZE(VisionGrain::Initialize());
         INITIALIZE(ThermalBackdrop::Initialize());
         INITIALIZE(FieldOfView::Initialize());

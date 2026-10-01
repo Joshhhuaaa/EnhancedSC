@@ -99,6 +99,7 @@
     <ClCompile Include="src\fixes\unlock_guard.cpp" />
     <ClCompile Include="src\fixes\clean_exit.cpp" />
     <ClCompile Include="src\fixes\mouse_look_coast.cpp" />
+    <ClCompile Include="src\fixes\crash_dialog.cpp" />
     <ClCompile Include="src\fixes\laser_mic_session.cpp" />
     <ClCompile Include="src\fixes\vision_grain.cpp" />
     <ClCompile Include="src\fixes\thermal_backdrop.cpp" />
@@ -167,6 +168,7 @@
     <ClInclude Include="src\fixes\unlock_guard.hpp" />
     <ClInclude Include="src\fixes\clean_exit.hpp" />
     <ClInclude Include="src\fixes\mouse_look_coast.hpp" />
+    <ClInclude Include="src\fixes\crash_dialog.hpp" />
     <ClInclude Include="src\fixes\laser_mic_session.hpp" />
     <ClInclude Include="src\fixes\vision_grain.hpp" />
     <ClInclude Include="src\fixes\thermal_backdrop.hpp" />
