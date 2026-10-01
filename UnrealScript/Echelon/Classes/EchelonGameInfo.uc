@@ -176,9 +176,9 @@ enum ESamMeshType
     SMT_Standard,       // SamAMesh
     SMT_Balaclava,      // SamBMesh
     SMT_PartialSleeves, // SamCMesh
-    SMT_BetaStandard,   // SamAMesh, modified with SamD textures
-    SMT_WhiteBalaclava, // SamBMesh, modified with SamE textures
-    SMT_BetaSleeves     // SamAMesh, modified with SamF textures
+    SMT_BetaStandard,   // SamDMesh (Enhanced)
+    SMT_WhiteBalaclava, // SamEMesh (Enhanced)
+    SMT_BetaSleeves     // SamFMesh (Enhanced)
 };
 var config ESamMeshType ESam_Training;
 var config ESamMeshType ESam_Tbilisi;
@@ -242,7 +242,6 @@ var(Enhanced) config bool bCheckForUpdates;
 var(Enhanced) config bool bSteamDeckMode; // Joshua - Block opening links on Steam Deck as it will crash the game
 var(Enhanced) config bool bWarnReadOnlyInis;
 var(Enhanced) config bool bWarnReadOnlySaveFiles;
-var(Enhanced) config bool bShowErrors; // Joshua - Option to disable error dialog boxes
 var(Enhanced) int bWidescreenMode; // Joshua - Widescreen mode via ThirteenAG Widescreen Fix
 
 //----------------------------------------[FSchelling - 15 June 2001]-----

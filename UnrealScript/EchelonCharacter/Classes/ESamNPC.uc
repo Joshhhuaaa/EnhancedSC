@@ -356,27 +356,13 @@ function SetSamMesh(int SamMeshType)
             Mesh = SkeletalMesh'ESam.samCMesh';
             break;
         case 4:
-            Mesh = SkeletalMesh'ESam.samAMesh';
-			Skins.Length = 0;
-			Skins[0] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamDBody", class'Texture'));
-			Skins[1] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamDBody", class'Texture'));
-			Skins[2] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamDFace", class'Texture'));
+            Mesh = SkeletalMesh'ESam.samDMesh';
             break;
         case 5:
-            Mesh = SkeletalMesh'ESam.samBMesh';
-			Skins.Length = 0;
-			Skins[0] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamEFace", class'Texture'));
-			Skins[1] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamEBody", class'Texture'));
-			Skins[2] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamEBody", class'Texture'));
-			Skins[3] = EGlow(DynamicLoadObject("ETexCharacter.Sam.pda_GLW_SamB", class'EGlow'));
-			Skins[4] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamEFace", class'Texture'));
+            Mesh = SkeletalMesh'ESam.samEMesh';
             break;
         case 6:
-            Mesh = SkeletalMesh'ESam.samAMesh';
-			Skins.Length = 0;
-			Skins[0] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamFBody", class'Texture'));
-			Skins[1] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamFBody", class'Texture'));
-			Skins[2] = Texture(DynamicLoadObject("ETexCharacter.Sam.SamFFace", class'Texture'));
+            Mesh = SkeletalMesh'ESam.samFMesh';
             break;
         default:
 			Mesh = EchelonLevelInfo(Level).SamMesh;
