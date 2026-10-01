@@ -304,18 +304,42 @@ function AddEnhancedScrollBarItem(string LocalizationKey, out EPCHScrollBar Scro
 
 function InitResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
 {
-    ComboBox.AddItem("640x480");
-    if (GO.VidMem != 0)
+    local string Modes, Mode;
+    local int i;
+
+    // Joshua - Display modes reported by Windows ("WxH WxH ...", EnhancedSC GETRES), stock list without it
+    Modes = GetPlayerOwner().ConsoleCommand("GetRes");
+    if (InStr(Modes, "x") < 0)
     {
-        ComboBox.AddItem("800x600");
-        ComboBox.AddItem("1024x768");
-        ComboBox.AddItem("1280x1024");
+        ComboBox.AddItem("640x480");
+        if (GO.VidMem != 0)
+        {
+            ComboBox.AddItem("800x600");
+            ComboBox.AddItem("1024x768");
+            ComboBox.AddItem("1280x1024");
+        }
+        if (GO.VidMem == 2)
+        {
+            ComboBox.AddItem("1600x1200");
+        }
     }
-    if (GO.VidMem == 2)
+    while (InStr(Modes, "x") >= 0)
     {
-        ComboBox.AddItem("1600x1200");
+        i = InStr(Modes, " ");
+        if (i < 0)
+        {
+            Mode = Modes;
+            Modes = "";
+        }
+        else
+        {
+            Mode = Left(Modes, i);
+            Modes = Mid(Modes, i + 1);
+        }
+        if (Mode != "")
+            ComboBox.AddItem(Mode);
     }
-    ComboBox.SetValue(GetPlayerOwner().ConsoleCommand("GetCurrentRes"));
+    ComboBox.SetValue(GO.Resolution); // Joshua - Borderless runs at the monitor resolution, show the selected one
 }
 
 function InitShadowResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
@@ -490,7 +514,7 @@ function Refresh()
         UpdateMaxFPSLabel();
     }
 
-    m_ComboResolution.SetValue(GetPlayerOwner().ConsoleCommand("GetCurrentRes"));
+    m_ComboResolution.SetValue(GO.Resolution); // Joshua - Borderless runs at the monitor resolution, show the selected one
     m_ComboShadowResolution.SetSelectedIndex(Clamp(GO.ShadowResolution,0,m_ComboShadowResolution.List.Items.Count()));
     m_ComboShadow.SetSelectedIndex(Clamp(GO.ShadowLevel,0,m_ComboShadow.List.Items.Count() -1));
     m_ComboEffectsQuality.SetSelectedIndex(Clamp(GO.EffectsQuality,0,m_ComboEffectsQuality.List.Items.Count() -1));
@@ -572,11 +596,13 @@ function SaveOptions()
     local EPCGameOptions GO;
     local EPlayerController EPC; // Joshua - Used for Enhanced settings
     local bool bOldVSync;       // Joshua - Detect a VSync only change to force a device reset
+    local EchelonGameInfo.EDisplayMode OldDisplayMode;  // Joshua - Leaving borderless needs a SetRes back to the selected resolution
 
     GO = class'Actor'.static.GetGameOptions();
     EPC = EPlayerController(GetPlayerOwner());
 
     bOldVSync = EPC.eGame.bEnableVSync;
+    OldDisplayMode = EPC.eGame.DisplayMode;
 
     GO.Resolution = m_ComboResolution.GetValue();
     GO.ShadowResolution = m_ComboShadowResolution.GetSelectedIndex();
@@ -683,7 +709,8 @@ function SaveOptions()
     EPC.eGame.SaveEnhancedOptions();
 
     // Joshua - Hack to reset the D3D device for d3d8to9 wrapper
-    if (EPC.eGame.bEnableVSync != bOldVSync || EPC.eGame.DisplayMode == DM_Borderless)
+    if (EPC.eGame.bEnableVSync != bOldVSync || EPC.eGame.DisplayMode == DM_Borderless
+        || (OldDisplayMode == DM_Borderless && EPC.eGame.DisplayMode == DM_Windowed))
         GetPlayerOwner().ConsoleCommand("SetRes " $ GetPlayerOwner().ConsoleCommand("GetCurrentRes"));
 }
 
@@ -1040,6 +1067,10 @@ function AdjustSlider(int SliderIndex, int Direction, int Key)
 function BeforePaint(Canvas C, float X, float Y)
 {
     Super.BeforePaint(C, X, Y);
+
+    // Joshua - Long mode list, scroll after 5 rows (set every frame, a value set at init did not stick)
+    if (m_ComboResolution != None && m_ComboResolution.List != None)
+        m_ComboResolution.List.MaxVisible = 5;
 
     // Check if combo box was closed externally (by selecting an item)
     if (m_bComboFocused && m_ActiveCombo != None && !m_ActiveCombo.bListVisible)

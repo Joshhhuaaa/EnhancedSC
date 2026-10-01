@@ -18,6 +18,25 @@ var float m_nextRepeatTime;         // Time for next repeat action
 var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
 var const float m_repeatRate;       // Time between repeats (0.1s)
 
+// Joshua - Echelon scrollbar, the stock UWindowVScrollBar draws nothing with this look and feel
+function Setup()
+{
+    VertSB = UWindowVScrollBar(CreateWindow(class'EPCVScrollBar', 0, WinWidth - 16, 16, WinHeight));
+}
+
+// Joshua - Mouse wheel scrolls the open list
+function MouseWheelDown(float X, float Y)
+{
+    if (VertSB.bWindowVisible)
+        VertSB.Scroll(1);
+}
+
+function MouseWheelUp(float X, float Y)
+{
+    if (VertSB.bWindowVisible)
+        VertSB.Scroll(-1);
+}
+
 function Paint(Canvas C, float X, float Y)
 {
 	local int Count;
@@ -93,7 +112,8 @@ function EnsureSelectedVisible()
     local int VisibleStart;
     local int VisibleCount;
 
-    if (!VertSB.bWindowVisible)
+    // Joshua - Check the item count, the scrollbar is only shown on the first paint after the list opens
+    if (Items.Count() <= MaxVisible)
         return;
 
     VisibleStart = VertSB.Pos;

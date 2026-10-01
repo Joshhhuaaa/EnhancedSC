@@ -138,6 +138,9 @@ function BeforePaint(Canvas C, float X, float Y)
 {
     Super.BeforePaint(C, X, Y);
 
+    // Joshua - Suit lists show 6 rows, the custom map list (7 suits) scrolls
+    LimitSuitListRows();
+
     // Joshua - Check if combo box was closed externally (by list handling its own input)
     if (m_bComboBoxOpen && m_ActiveCombo != None && !m_ActiveCombo.bListVisible)
     {
@@ -145,6 +148,32 @@ function BeforePaint(Canvas C, float X, float Y)
         m_bComboBoxOpen = false;
         m_ActiveCombo = None;
     }
+}
+
+// Joshua - Applied every frame, a MaxVisible set at init did not stick
+function LimitListRows(EPCComboControl ComboBox, int Rows)
+{
+    if (ComboBox != None && ComboBox.List != None)
+        ComboBox.List.MaxVisible = Rows;
+}
+
+function LimitSuitListRows()
+{
+    LimitListRows(m_TrainingSamMesh, 6);
+    LimitListRows(m_TbilisiSamMesh, 6);
+    LimitListRows(m_DefenseMinistrySamMesh, 6);
+    LimitListRows(m_CaspianOilRefinerySamMesh, 6);
+    LimitListRows(m_CIASamMesh, 6);
+    LimitListRows(m_KalinatekSamMesh, 6);
+    LimitListRows(m_ChineseEmbassySamMesh, 6);
+    LimitListRows(m_AbattoirSamMesh, 6);
+    LimitListRows(m_ChineseEmbassy2SamMesh, 6);
+    LimitListRows(m_PresidentialPalaceSamMesh, 6);
+    LimitListRows(m_KolaCellSamMesh, 6);
+    LimitListRows(m_VselkaSamMesh, 6);
+    LimitListRows(m_PowerPlantSamMesh, 6);
+    LimitListRows(m_SeveronickelSamMesh, 6);
+    LimitListRows(m_CustomMapSamMesh, 6);
 }
 
 function bool HasViewedTooltip(string LocalizationKey)
