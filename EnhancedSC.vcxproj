@@ -99,6 +99,7 @@
     <ClCompile Include="src\fixes\unlock_guard.cpp" />
     <ClCompile Include="src\fixes\clean_exit.cpp" />
     <ClCompile Include="src\fixes\mouse_look_coast.cpp" />
+    <ClCompile Include="src\fixes\local_directsound.cpp" />
     <ClCompile Include="src\fixes\restore_eax.cpp" />
     <ClCompile Include="src\fixes\audio_volume_curve.cpp" />
     <ClCompile Include="src\fixes\restore_log_window.cpp" />
@@ -163,6 +164,7 @@
     <ClInclude Include="src\fixes\unlock_guard.hpp" />
     <ClInclude Include="src\fixes\clean_exit.hpp" />
     <ClInclude Include="src\fixes\mouse_look_coast.hpp" />
+    <ClInclude Include="src\fixes\local_directsound.hpp" />
     <ClInclude Include="src\fixes\restore_eax.hpp" />
     <ClInclude Include="src\fixes\restore_log_window.hpp" />
     <ClInclude Include="src\resources\config.hpp" />

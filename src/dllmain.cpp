@@ -52,6 +52,7 @@
 #include "unlock_guard.hpp"
 #include "clean_exit.hpp"
 #include "mouse_look_coast.hpp"
+#include "local_directsound.hpp"
 
 //Warnings
 #include "check_gamesave_folder.hpp"
@@ -71,6 +72,7 @@ void InitDareAudio() //g_GameDLLs.DareAudio
 }
 void Initeax() //g_GameDLLs.eax
 {
+    LocalDirectSound::InitEaxHooks();
 }
 void InitEchelon() //g_GameDLLs.Echelon
 {

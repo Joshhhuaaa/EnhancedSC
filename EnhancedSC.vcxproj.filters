@@ -158,6 +158,9 @@
     <ClCompile Include="src\fixes\mouse_look_coast.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\local_directsound.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\features\nightvision_green.cpp">
       <Filter>Features</Filter>
     </ClCompile>
@@ -359,6 +362,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\mouse_look_coast.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\local_directsound.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\features\nightvision_green.hpp">
