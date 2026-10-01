@@ -28,6 +28,10 @@
 #include "language_sound_folders.hpp"
 #include "achievement_overlay.hpp"
 #include "focus_loss.hpp"
+#include "resolution.hpp"
+#include "fov.hpp"
+#include "fmv.hpp"
+#include "hud.hpp"
 
 ///Fixes
 #include "restore_eax.hpp"
@@ -76,6 +80,7 @@ void InitEchelonHUD() //g_GameDLLs.EchelonHUD
     MissionCompleteTimer::Initialize();
     CustomMapSequence::InitEchelonHUDHooks();
     TrainingControllerRestore::Initialize();
+    Hud::InitEchelonHUDHooks();
 }
 void InitEchelonIngredient() //g_GameDLLs.EchelonIngredient
 {
@@ -106,11 +111,14 @@ void InitWinDrv() //g_GameDLLs.WinDrv
 {
     SDLController::Initialize(); // UpdateInput lives in WinDrv.dll; hook here once it's loaded.
     FocusLoss::InitWinDrvHooks();
+    Resolution::InitWinDrvHooks();
 }
 
 void InitD3DDrv() //g_GameDLLs.D3DDrv
 {
     MouseXButtonsSupport::Initialize();
+    Resolution::InitD3DDrvHooks();
+    FMV::InitD3DDrvHooks();
     UnlockGuard::InitD3DDrvHooks();
 }
 
@@ -151,6 +159,8 @@ void InitializeSubsystems()
         INITIALIZE(AchievementOverlay::Initialize());
         INITIALIZE(FocusLoss::Initialize());
         INITIALIZE(CleanExit::Initialize());
+        INITIALIZE(FieldOfView::Initialize());
+        INITIALIZE(Hud::Initialize());
         INITIALIZE(ControllerRumble::Fix());
         INITIALIZE(CheckINIReadPermissions::CheckStatus());
         INITIALIZE(CheckGamesaveFolderWritable::CheckStatus());

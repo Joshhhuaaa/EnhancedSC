@@ -134,6 +134,18 @@
     <ClCompile Include="src\features\max_fps.cpp">
       <Filter>Features</Filter>
     </ClCompile>
+    <ClCompile Include="src\features\resolution.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\fov.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\fmv.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\hud.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
     <ClCompile Include="src\features\nightvision_green.cpp">
       <Filter>Features</Filter>
     </ClCompile>
@@ -311,6 +323,18 @@
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\max_fps.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\resolution.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\fov.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\fmv.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\hud.hpp">
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\nightvision_green.hpp">

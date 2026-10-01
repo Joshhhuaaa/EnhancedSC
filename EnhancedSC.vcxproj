@@ -49,6 +49,10 @@
     <ClCompile Include="src\features\shadow_cull_refresh.cpp" />
     <ClCompile Include="src\features\display_mode.cpp" />
     <ClCompile Include="src\features\max_fps.cpp" />
+    <ClCompile Include="src\features\resolution.cpp" />
+    <ClCompile Include="src\features\fov.cpp" />
+    <ClCompile Include="src\features\fmv.cpp" />
+    <ClCompile Include="src\features\hud.cpp" />
     <ClCompile Include="src\features\focus_loss.cpp" />
     <ClCompile Include="src\features\nightvision_green.cpp" />
     <ClCompile Include="src\features\training_controller_restore.cpp" />
@@ -139,6 +143,10 @@
     <ClInclude Include="src\features\shadow_cull_refresh.hpp" />
     <ClInclude Include="src\features\display_mode.hpp" />
     <ClInclude Include="src\features\max_fps.hpp" />
+    <ClInclude Include="src\features\resolution.hpp" />
+    <ClInclude Include="src\features\fov.hpp" />
+    <ClInclude Include="src\features\fmv.hpp" />
+    <ClInclude Include="src\features\hud.hpp" />
     <ClInclude Include="src\features\focus_loss.hpp" />
     <ClInclude Include="src\features\nightvision_green.hpp" />
     <ClInclude Include="src\features\training_controller_restore.hpp" />

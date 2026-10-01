@@ -1,0 +1,180 @@
+#include "stdafx.h"
+#include "fmv.hpp"
+
+#include "hook_dlls.hpp"
+#include "helper.hpp"
+#include "logging.hpp"
+
+#include <d3d8.h>
+
+namespace
+{
+    constexpr unsigned kDevice              = 0x4684; // UD3DRenderDevice, IDirect3DDevice8*
+    constexpr unsigned kCanvasViewport      = 0x90;   // UCanvas::Viewport
+    constexpr unsigned kCanvasBink          = 0x98;   // HBINK, Width at +0x00, Height at +0x04
+    constexpr unsigned kCanvasVideoOnScreen = 0xC8;   // set by StartVideo for the back-buffer path
+    constexpr unsigned kViewportSizeX       = 0x7C;
+    constexpr unsigned kViewportSizeY       = 0x80;
+
+    // BinkCopyToBuffer(bink, dest, pitch, destheight, destx, desty, flags), hooked on the call
+    constexpr unsigned kArgDestX = 0x10;
+    constexpr unsigned kArgDestY = 0x14;
+
+    bool FrameRect(char* canvas, RECT& rect)
+    {
+        char* viewport = *reinterpret_cast<char**>(canvas + kCanvasViewport);
+        const int* bink = *reinterpret_cast<int**>(canvas + kCanvasBink);
+        if (viewport == nullptr || bink == nullptr || bink[0] <= 0 || bink[1] <= 0)
+            return false;
+        const int width  = *reinterpret_cast<int*>(viewport + kViewportSizeX);
+        const int height = *reinterpret_cast<int*>(viewport + kViewportSizeY);
+        rect.left   = (std::max)(0, (width - bink[0]) / 2);
+        rect.top    = (std::max)(0, (height - bink[1]) / 2);
+        rect.right  = rect.left + (std::min)(bink[0], width);
+        rect.bottom = rect.top + (std::min)(bink[1], height);
+        return true;
+    }
+
+    // StartVideo centres in pixels for the 640x480 mode it switches to, then DisplayVideo scales that by
+    // SizeX/640 and SizeY/480. With the mode switch refused the copy lands outside the render target.
+    void CentreBackBufferVideo(SafetyHookContext& ctx)
+    {
+        RECT rect;
+        if (!FrameRect(reinterpret_cast<char*>(ctx.esi), rect))
+            return;
+        *reinterpret_cast<int*>(ctx.esp + kArgDestX) = rect.left;
+        *reinterpret_cast<int*>(ctx.esp + kArgDestY) = rect.top;
+    }
+
+    struct Vertex
+    {
+        float x, y, z, rhw, u, v;
+    };
+
+    void SetDrawState(IDirect3DDevice8* device, UINT width, UINT height)
+    {
+        const D3DVIEWPORT8 viewport = { 0, 0, width, height, 0.0f, 1.0f };
+        device->SetViewport(&viewport);
+        device->SetRenderState(D3DRS_ZENABLE, D3DZB_FALSE);
+        device->SetRenderState(D3DRS_ZWRITEENABLE, FALSE);
+        device->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
+        device->SetRenderState(D3DRS_ALPHATESTENABLE, FALSE);
+        device->SetRenderState(D3DRS_STENCILENABLE, FALSE);
+        device->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
+        device->SetRenderState(D3DRS_LIGHTING, FALSE);
+        device->SetRenderState(D3DRS_FOGENABLE, FALSE);
+        device->SetRenderState(D3DRS_COLORWRITEENABLE, 0xF);
+        device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+        device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+        device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+        device->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+        device->SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
+        device->SetTextureStageState(0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
+        device->SetTextureStageState(0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
+        device->SetTextureStageState(0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
+        device->SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
+        device->SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
+        device->SetTextureStageState(0, D3DTSS_MIPFILTER, D3DTEXF_NONE);
+        device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
+        device->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+        device->SetPixelShader(0);
+        device->SetVertexShader(D3DFVF_XYZRHW | D3DFVF_TEX1);
+    }
+
+    // The frame texture is created per frame: a DEFAULT-pool object alive across the game's Reset makes it fail
+    void StretchFrame(IDirect3DDevice8* device, char* canvas)
+    {
+        RECT source;
+        if (!FrameRect(canvas, source) || device->TestCooperativeLevel() != D3D_OK)
+            return;
+
+        IDirect3DSurface8* target = nullptr;
+        IDirect3DTexture8* frame = nullptr;
+        IDirect3DSurface8* frameSurface = nullptr;
+        D3DSURFACE_DESC desc = {};
+        const UINT frameW = source.right - source.left;
+        const UINT frameH = source.bottom - source.top;
+        const POINT origin = { 0, 0 };
+
+        if (SUCCEEDED(device->GetRenderTarget(&target)) && SUCCEEDED(target->GetDesc(&desc)) &&
+            SUCCEEDED(device->CreateTexture(frameW, frameH, 1, D3DUSAGE_RENDERTARGET, desc.Format, D3DPOOL_DEFAULT, &frame)) &&
+            SUCCEEDED(frame->GetSurfaceLevel(0, &frameSurface)) &&
+            SUCCEEDED(device->CopyRects(target, &source, 1, frameSurface, &origin)))
+        {
+            float drawW = static_cast<float>(desc.Height) * frameW / frameH;
+            float drawH = static_cast<float>(desc.Height);
+            if (drawW > desc.Width)
+            {
+                drawW = static_cast<float>(desc.Width);
+                drawH = drawW * frameH / frameW;
+            }
+            const float x0 = (desc.Width - drawW) * 0.5f - 0.5f;
+            const float y0 = (desc.Height - drawH) * 0.5f - 0.5f;
+            const Vertex quad[4] =
+            {
+                { x0,         y0,         0.0f, 1.0f, 0.0f, 0.0f },
+                { x0 + drawW, y0,         0.0f, 1.0f, 1.0f, 0.0f },
+                { x0,         y0 + drawH, 0.0f, 1.0f, 0.0f, 1.0f },
+                { x0 + drawW, y0 + drawH, 0.0f, 1.0f, 1.0f, 1.0f },
+            };
+
+            DWORD stateBlock = 0;
+            if (FAILED(device->CreateStateBlock(D3DSBT_ALL, &stateBlock)))
+                stateBlock = 0;
+
+            SetDrawState(device, desc.Width, desc.Height);
+            device->Clear(0, nullptr, D3DCLEAR_TARGET, D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
+            device->SetTexture(0, frame);
+            device->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, quad, sizeof(Vertex));
+            device->SetTexture(0, nullptr);
+
+            if (stateBlock != 0)
+            {
+                device->ApplyStateBlock(stateBlock);
+                device->DeleteStateBlock(stateBlock);
+            }
+        }
+
+        if (frameSurface) frameSurface->Release();
+        if (frame) frame->Release();
+        if (target) target->Release();
+    }
+
+    safetyhook::InlineHook g_DisplayVideoHook{};
+    void __fastcall DisplayVideo_Hook(char* renderDevice, void* /*edx*/, char* canvas, void* param)
+    {
+        g_DisplayVideoHook.thiscall<void>(renderDevice, canvas, param);
+
+        auto* device = *reinterpret_cast<IDirect3DDevice8**>(renderDevice + kDevice);
+        if (device != nullptr && *reinterpret_cast<int*>(canvas + kCanvasVideoOnScreen) != 0)
+            StretchFrame(device, canvas);
+    }
+}
+
+void FMV::InitD3DDrvHooks()
+{
+    if (g_GameDLLs.D3DDrv == nullptr)
+        return;
+
+    int hooks = 0;
+    if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ?? ?? ?? ?? 85 C0 74 ?? 8B 96 98 00 00 00 52", "Back buffer video copy"))
+    {
+        static SafetyHookMid VideoCopyMidHook{};
+        VideoCopyMidHook = safetyhook::create_mid(result, &CentreBackBufferVideo);
+        hooks += VideoCopyMidHook ? 1 : 0;
+    }
+    if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ?? ?? ?? ?? 85 C0 75 ?? 8B 44 24 ?? 50 8B 08 FF 51 28", "Back buffer video copy loop"))
+    {
+        static SafetyHookMid VideoCopyLoopMidHook{};
+        VideoCopyLoopMidHook = safetyhook::create_mid(result, &CentreBackBufferVideo);
+        hooks += VideoCopyLoopMidHook ? 1 : 0;
+    }
+    if (void* fn = reinterpret_cast<void*>(
+            GetProcAddress(g_GameDLLs.D3DDrv, "?DisplayVideo@UD3DRenderDevice@@UAEXPAVUCanvas@@PAX@Z")))
+    {
+        g_DisplayVideoHook = safetyhook::create_inline(fn, &DisplayVideo_Hook);
+        hooks += g_DisplayVideoHook ? 1 : 0;
+    }
+
+    spdlog::log(hooks == 3 ? spdlog::level::info : spdlog::level::warn, "[FMV] Initialized ({}/3 hooks)", hooks);
+}
