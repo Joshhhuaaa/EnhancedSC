@@ -91,6 +91,8 @@
     </ClCompile>
     <ClCompile Include="src\fixes\fix_default_gpu.cpp" />
     <ClCompile Include="src\fixes\mouse_xbuttons_support.cpp" />
+    <ClCompile Include="src\fixes\unlock_guard.cpp" />
+    <ClCompile Include="src\fixes\clean_exit.cpp" />
     <ClCompile Include="src\fixes\restore_eax.cpp" />
     <ClCompile Include="src\fixes\audio_volume_curve.cpp" />
     <ClCompile Include="src\fixes\restore_log_window.cpp" />
@@ -147,6 +149,8 @@
     <ClInclude Include="src\features\dpad_keybinds.hpp" />
     <ClInclude Include="external\safetyhook\include\safetyhook.hpp" />
     <ClInclude Include="src\fixes\mouse_xbuttons_support.hpp" />
+    <ClInclude Include="src\fixes\unlock_guard.hpp" />
+    <ClInclude Include="src\fixes\clean_exit.hpp" />
     <ClInclude Include="src\fixes\restore_eax.hpp" />
     <ClInclude Include="src\fixes\restore_log_window.hpp" />
     <ClInclude Include="src\resources\config.hpp" />

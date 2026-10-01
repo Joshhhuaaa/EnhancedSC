@@ -44,6 +44,8 @@
 #include "custom_map_names.hpp"
 #include "mouse_xbuttons_support.hpp"
 #include "training_controller_restore.hpp"
+#include "unlock_guard.hpp"
+#include "clean_exit.hpp"
 
 //Warnings
 #include "check_gamesave_folder.hpp"
@@ -109,6 +111,7 @@ void InitWinDrv() //g_GameDLLs.WinDrv
 void InitD3DDrv() //g_GameDLLs.D3DDrv
 {
     MouseXButtonsSupport::Initialize();
+    UnlockGuard::InitD3DDrvHooks();
 }
 
 void InitializeSubsystems()
@@ -147,6 +150,7 @@ void InitializeSubsystems()
         INITIALIZE(Subtitles::Initialize());
         INITIALIZE(AchievementOverlay::Initialize());
         INITIALIZE(FocusLoss::Initialize());
+        INITIALIZE(CleanExit::Initialize());
         INITIALIZE(ControllerRumble::Fix());
         INITIALIZE(CheckINIReadPermissions::CheckStatus());
         INITIALIZE(CheckGamesaveFolderWritable::CheckStatus());

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "mouse_xbuttons_support.hpp"
+#include "clean_exit.hpp"
 #include <spdlog/spdlog.h>
 #include "common.hpp"
 #include "hook_dlls.hpp"
@@ -38,6 +39,9 @@ namespace
 
     LRESULT __fastcall OnUWindowsViewport_ViewportWndProc(char* pThis, int edx, UINT iMessage, WPARAM wParam, LPARAM lParam)
     {
+        if (CleanExit::OnViewportMessage(iMessage, wParam))
+            return 0;
+
         if (iMessage == WM_XBUTTONDOWN || iMessage == WM_XBUTTONUP)
         {
             const UINT button = GET_XBUTTON_WPARAM(wParam);
