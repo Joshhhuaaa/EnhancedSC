@@ -3,3 +3,15 @@ EXPORTS
 	ValidateVertexShader
 	DebugSetMute
 	Direct3DCreate8
+	SC_SetDOFParams
+	SC_SetDOFFocusWorld
+	SC_SetVideoParams
+	SC_SetVSync
+	SC_SetVSyncSource
+	SC_VSyncResetPending
+	SC_SetDisplayModeSource
+	SC_GetDisplayMode
+	SC_DisplayModeResetPending
+	SC_GetWrapperInfo
+	SC_SetNightVisionGreen
+	SC_SetOverlayCallbacks

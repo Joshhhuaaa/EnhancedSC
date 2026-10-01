@@ -192,7 +192,11 @@ struct D3DADAPTER_IDENTIFIER8
 };
 
 DWORD GetDepthStencilBitCount(D3DFORMAT Format);
+// Also resolves FOURCC depth formats; use this for CalcDepthBias.
+DWORD GetDepthBitCountForBias(D3DFORMAT Format);
+bool IsShadowMapFormat(D3DFORMAT Format);
 DWORD CalcDepthBias(DWORD ZBias, DWORD BitCount);
+void SetShadowDepthBiasScale(float Scale);
 
 void ConvertCaps(D3DCAPS9 &Input, D3DCAPS8 &Output);
 void ConvertVolumeDesc(D3DVOLUME_DESC &Input, D3DVOLUME_DESC8 &Output);

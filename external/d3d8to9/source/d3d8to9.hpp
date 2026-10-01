@@ -6,9 +6,83 @@
 #pragma once
 
 #include <vector>
+#include <string>
+#include <iosfwd>
+#include <cstdint>
 #include <unordered_set>
+#include <unordered_map>
+#include <array>
 #include "d3d8.hpp"
+#include "shadow.hpp"
 #include "interface_query.hpp"
+#include "display.hpp"
+
+// Written by SC_SetDOFParams each game tick, read at Present; one writer, one reader.
+extern volatile long  SCDOFPhase2Active;      // bit0 active, bit2 world focus live
+extern volatile float SCDOFFocusDepthByte;    // -1 = none
+extern volatile float SCDOFFocusWorld[3];
+extern volatile unsigned long long SCDOFLastParamMs;
+
+// -1 = EnhancedSC absent or silent: keep the create-time ini/env defaults.
+extern volatile long SCVideoAnisoLevel;              // 0/1 = off, 2..16 = level
+extern volatile long SCVideoSMAAMode;
+
+// Non-zero: SetPixelShader binds the Essentials-green night-vision composite.
+extern volatile long SCNVGreenActive;
+
+// -1 = EnhancedSC silent (engine interval untouched); 0 off, 1 on, 2 half. D3D9's
+// interval also governs windowed mode, which SC1 cannot vsync itself.
+extern volatile long SCVideoVSyncMode;
+
+// Mode baked into the live device; -1 = none yet.
+extern volatile long SCVSyncBakedMode;
+
+// Read from game memory at device build: the game only flushes Enhanced.ini at exit.
+extern volatile uintptr_t     SCVSyncSrcAddr;
+extern volatile unsigned long SCVSyncSrcMask;
+
+// 0 fullscreen, 1 windowed, 2 borderless; address 0 = unset.
+extern volatile uintptr_t SCDisplayModeSrcAddr;
+
+// Mode baked into the live device; -1 = none yet.
+extern volatile long SCDisplayModeBakedMode;
+
+// Cross-module contract: EnhancedSC keeps a byte-identical copy in wrapper_link.hpp.
+// Append fields only; bump SC_WRAPPER_ABI_VERSION on breaking export changes.
+#define SC_WRAPPER_MAGIC        0x53434439u   // 'SCD9'
+#define SC_WRAPPER_ABI_VERSION  1u
+
+#define SC_FEAT_DOF           (1u << 0)
+#define SC_FEAT_VIDEO_PARAMS  (1u << 1)
+#define SC_FEAT_VSYNC         (1u << 2)
+#define SC_FEAT_DISPLAYMODE   (1u << 3)
+#define SC_FEAT_NVGREEN       (1u << 4)
+#define SC_FEAT_OVERLAY       (1u << 5)
+
+struct SCWrapperInfo
+{
+    unsigned int StructSize;    // caller's sizeof; wrapper writes min(that, its own)
+    unsigned int Magic;
+    unsigned int AbiVersion;
+    unsigned int FeatureFlags;
+    unsigned int BuildDateHash;
+    char         Name[32];
+    // Append-only below this line.
+};
+
+extern "C" int WINAPI SC_GetWrapperInfo(SCWrapperInfo *Out);
+
+// 1 until the desired VSync mode is baked in; lets the SetRes de-dupe pass one rebuild.
+extern "C" int WINAPI SC_VSyncResetPending();
+
+extern "C" void WINAPI SC_SetVSyncSource(const void *Addr, unsigned int Mask);
+
+// SC_GetDisplayMode lets the WidescreenFix SetRes hook force native res in borderless.
+extern "C" void WINAPI SC_SetDisplayModeSource(const void *Addr);
+extern "C" int  WINAPI SC_GetDisplayMode();
+
+// As SC_VSyncResetPending, for a mode-only change (640 fullscreen -> 640 borderless).
+extern "C" int  WINAPI SC_DisplayModeResetPending();
 
 class Direct3D8 : public IDirect3D8
 {
@@ -159,6 +233,7 @@ public:
 	virtual HRESULT STDMETHODCALLTYPE DeletePatch(UINT Handle) override;
 
 	AddressLookupTable *ProxyAddressLookupTable;
+	static unsigned LiveCount; // WRAPPER
 
 private:
 	void ApplyClipPlanes();
@@ -184,6 +259,172 @@ private:
 	// Store shader handles and state block tokens so they can be destroyed later to mirror D3D8 behavior
 	std::unordered_set<DWORD> PixelShaderHandles, VertexShaderHandles, StateBlockTokens;
 	unsigned int VertexShaderAndDeclarationCount = 0;
+
+	// Legacy GeForce drivers sampled a bound shadow map with an implicit perspective
+	// divide; D3D9 needs D3DTTFF_PROJECTED forced on stages 0/1 while one is bound.
+	void ApplyForcedShadowProjection();
+	void RestoreGameTextureTransform();
+
+	// Shadow stages 0-2 get a black border: clamping leaks light through walls, and
+	// stage 2 (1-D attenuation, not projected) is the light's only other bound.
+	void ApplyForcedShadowSampler();
+	void RestoreGameShadowSampler();
+	void DumpCurrentShadowShader();
+	D3DMATRIX GameTexMatrix[SHADOW_ADDR_STAGES] = {};
+	bool      GameTexMatrixSet[SHADOW_ADDR_STAGES] = {};
+
+	// SC_SHADOW_PS: ps_2_0 receive shaders add the q <= 0 back-projection guard ps_1_1 lacks.
+	bool  BeginCasterBSPDraw();
+	void  EndCasterBSPDraw(bool Overridden);
+	IDirect3DPixelShader9 *ShadowMapDumpPS = nullptr;
+	void  DumpShadowCasterMapINTZ(int PassIndex);
+	bool  LightsBlendApplied = false;
+	DWORD SavedLightsEnable = 0, SavedLightsSrc = 0, SavedLightsDst = 0;
+	// UnrealEd never feeds a light colour to the shadow-receive path (c41 stays black),
+	// so the editor host gets a neutral c41 (SC_SHADOW_EDITORLIGHT).
+	bool  IsEditorHost = false;
+	bool  EditorLightApplied = false;
+	float SavedC41[4] = {};
+	std::unordered_map<DWORD, std::string> PixelShaderSources;
+	IDirect3DPixelShader9 *GetShadowOverridePS(unsigned char Kind);
+	void ReevaluateShadowPS();
+	void SyncShadowProjection(); // sole writer of the proxy's stage-0/1 TTFF
+	bool BeginShadowDraw(DWORD &SavedBlend);
+	void EndShadowDraw(bool BlendOverridden, DWORD SavedBlend);
+	void LogShadowDrawState();
+	void LogDrawSignatureCensus();
+
+	// An empty sc_dump_frame.txt next to the exe dumps the next frame to sc_frame_dump.log.
+	bool FrameDumpArmed = false;
+	int  FrameDumpDrawCount = 0;
+	std::unordered_set<DWORD> FrameDumpSeenVS;
+	std::unordered_set<DWORD> FrameDumpSeenPS;
+	void UpdateFrameDumpTrigger();
+	void LogFrameDumpDraw(const char *Func, UINT PrimitiveType, UINT PrimCount);
+
+	// sc_dump_specular.txt arms a one-frame JSON specular capture; read-only, no proxy objects.
+	struct SpecCaptureDraw
+	{
+		const char *Func = "";
+		D3DPRIMITIVETYPE PrimType = D3DPT_TRIANGLELIST;
+		UINT PrimCount = 0;
+		bool Indexed = false;
+		UINT StartVertex = 0;
+		UINT MinIndex = 0, NumVertices = 0, StartIndex = 0;
+		INT  BaseVertexIndex = 0;
+		const void *UPIndexData = nullptr;
+		D3DFORMAT UPIndexFormat = D3DFMT_UNKNOWN;
+		const void *UPVertexData = nullptr;
+		UINT UPVertexStride = 0;
+	};
+	bool SpecCaptureArmed = false;
+	int  SpecCaptureDrawIndex = 0;
+	int  SpecCaptureRecordCount = 0;
+	bool SpecCaptureFirst = true;
+	std::unordered_set<uintptr_t> SpecCaptureDumpedTex;
+	void UpdateSpecCaptureTrigger();
+	void MaybeCaptureSpecularDraw(const SpecCaptureDraw &D);
+	void WriteSpecCaptureTexture(std::ostream &J, DWORD Stage);
+	void WriteSpecCaptureVertexSample(std::ostream &J, const SpecCaptureDraw &D, void *InfoPtr);
+
+	// The beam VS emits projective texcoords and relied on the legacy implicit divide;
+	// stage 2 samples the light's depth map (SC_BEAM_FIX, SC_BEAM_OCCL).
+	IDirect3DPixelShader9 *GetBeamPS();
+
+	void BeginBeamDraw(DWORD SavedTTFF[SHADOW_ADDR_STAGES], bool &TTFFOverridden, bool &PSOverridden);
+	void EndBeamDraw(bool TTFFOverridden, const DWORD SavedTTFF[SHADOW_ADDR_STAGES], bool PSOverridden);
+
+	// One shadow depth buffer is reused per light pass, so later passes stomp the beam's
+	// occlusion data: every caster pass is snapshotted (INTZ) and matched to the beam.
+	float LastSetViewMatrix[16] = {};
+	// Matched by lamp world position: beam c2-c5 times the inverse receiver c2-c5.
+	void CaptureBeamSnapshotINTZ(int PassIndex);
+	void CaptureCasterPassViewMaybe();
+	void MaybeCaptureBeamAnchor();
+
+	// The Echelon-lit envmap pass binds a passthrough VS but was written for FF reflection
+	// texgen, so the envmap smears; a replacement VS emulates the texgen (SC_SPECFIX).
+	int   SpecFixMode = 0;                         // SC_SPECFIX: 0 off, 1 on, 2 coordinate viz
+	float SpecFixScale = 1.0f;
+	int   SpecFixFlip = 0;                         // SC_SPECFIX_FLIP: bit0 -x, bit1 -y
+	int   SpecFixNormalSrc = 0;
+	// Per-vertex D via an Engine.dll/D3DDrv.dll patch; a flat c41 was off by 0.75x..1.85x.
+	bool  SpecFixLights = false;
+	// SC_BSPSPEC_TEST: diagnostic brightness A/B on the FF BSP specular composite.
+	int   BSPSpecTest = 0;
+	// SC_BSPSPEC_FIX: per-vertex D on huge BSP polys interpolates to black, so D is
+	// evaluated per pixel instead, as on Xbox.
+	int   BSPSpecFix = 0;
+	int   BSPSpecDbg = 0;
+	int   BSPSpecRangeWin = 3;
+	int   BSPSpecTexgen = 0;
+	int   BSPSpecVariantMask = 7;                   // SC_BSPSPEC_VARIANTS: bit N = variant N
+	IDirect3DVertexShader9 *BSPSpecVS = nullptr;
+	IDirect3DVertexShader9 *BSPSpecVSNoColor = nullptr;
+	IDirect3DPixelShader9  *BSPSpecPS = nullptr;    // variant 0: opaque (static meshes)
+	IDirect3DPixelShader9  *BSPSpecPSAdd = nullptr; // variant 1: additive (BSP walls)
+	// Variant 2, packed lightmapped BSP: D3DDrv never modulates its specular by the
+	// lightmap, so it is replaced with sat(sat(2*base*lm) + sat(4*lm*E)).
+	float BSPSpecLMScale = 1.0f;
+	IDirect3DVertexShader9 *BSPSpecVS2 = nullptr;
+	IDirect3DVertexShader9 *BSPSpecVS2NoColor = nullptr;
+	IDirect3DPixelShader9  *BSPSpecPSLM = nullptr;
+	IDirect3DVertexShader9 *GetBSPSpecVS(bool HasColor);
+	IDirect3DPixelShader9  *GetBSPSpecPS(bool Additive);
+	IDirect3DVertexShader9 *GetBSPSpecVS2(bool HasColor);
+	IDirect3DPixelShader9  *GetBSPSpecPSLM();
+	bool  UploadBSPSpecConstants();
+	bool  CurrentVSIsSpecPass = false;
+	IDirect3DVertexShader9 *SpecFixVS = nullptr;
+	IDirect3DVertexShader9 *GetSpecFixVS();
+	IDirect3DVertexShader9 *SpecFixVSLit = nullptr;
+	IDirect3DVertexShader9 *GetSpecFixVSLit();
+	void UploadSpecFixLightConstants();
+	IDirect3DTexture9 *SpecFixDebugTex = nullptr;
+	IDirect3DTexture9 *GetSpecFixDebugTex();
+	struct SpecFixState
+	{
+		bool  VSOverridden = false;
+		bool  Stage0Forced = false, Stage1Forced = false, Stage2Forced = false;
+		DWORD St0Op = 0, St0A1 = 0, St0A2 = 0;
+		DWORD St1Op = 0, St1A1 = 0, St1A2 = 0, St1Res = 0;
+		DWORD St1AOp = 0;
+		DWORD St2Op = 0, St2A1 = 0, St2A2 = 0;
+		DWORD St2AOp = 0, St2AA1 = 0;
+		bool  Mip0Forced = false;
+		DWORD SavedMip0 = 0;
+		bool  VizTexForced = false;
+		DWORD VizStage = 0;
+		IDirect3DBaseTexture9 *SavedTex = nullptr;
+		bool  VizBlendForced = false;
+		DWORD SavedBlendEnable = 0;
+		bool  BSPSpecOverridden = false;
+	};
+	void BeginSpecFixDraw(SpecFixState &S);
+	void EndSpecFixDraw(const SpecFixState &S);
+
+	// Mirror of render states the per-draw hooks read. Wrapper overrides must go through
+	// SetRenderStateMirrored; resynced at create, Reset and game ApplyStateBlock.
+	DWORD MirrorFogEnable = FALSE;
+	DWORD MirrorFogColor = 0;
+	DWORD MirrorAlphaBlendEnable = FALSE;
+	DWORD MirrorSrcBlend = D3DBLEND_ONE;
+	DWORD MirrorDestBlend = D3DBLEND_ZERO;
+	DWORD MirrorZWriteEnable = TRUE;
+	void SyncRenderStateMirror();
+	void SetRenderStateMirrored(D3DRENDERSTATETYPE State, DWORD Value);
+
+	// Wrapper-owned D3D9 objects pin the proxy device: count them in AddRef/Release and
+	// purge them on the game's final Release, or every later CreateDevice is DEVICELOST.
+	DWORD InternalDeviceRefs() const;
+	void ReleaseInternalDeviceObjects();
+
+	// No-op for the editor host and while EnhancedSC is silent (-1).
+	void RefreshLiveVideoSettings();
+
+	// Last FVF from SetVertexShader (0 = shader bound); only read in debug.cpp.
+	DWORD CurrentFVF = 0;
+
 };
 
 class Direct3DSwapChain8 : public IDirect3DSwapChain8, public AddressLookupTableObject

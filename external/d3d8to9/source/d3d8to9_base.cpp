@@ -4,6 +4,12 @@
  */
 
 #include "d3d8to9.hpp"
+#include "display.hpp" // DISPLAY
+#include "settings.hpp" // WRAPPER
+
+#include <cstdlib>
+#include <cstring>
+#include <fstream>
 
 static const D3DFORMAT AdapterFormats[] = {
 	D3DFMT_A8R8G8B8,
@@ -180,13 +186,57 @@ HRESULT STDMETHODCALLTYPE Direct3D8::CreateDevice(UINT Adapter, D3DDEVTYPE Devic
 	D3DPRESENT_PARAMETERS PresentParams;
 	ConvertPresentParameters(*pPresentationParameters, PresentParams);
 
+	Display::ApplyVSyncOverride(PresentParams); // DISPLAY
+
 	IDirect3DDevice9 *DeviceInterface = nullptr;
 
-	const HRESULT hr = ProxyInterface->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, &PresentParams, &DeviceInterface);
+	HRESULT hr = ProxyInterface->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, &PresentParams, &DeviceInterface);
+
+	// D3DDrv dereferences a NULL device on failure. DEVICELOST usually means the old
+	// proxy device is still alive; the retry only helps a genuine focus race. // WRAPPER
+	if (FAILED(hr))
+	{
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+			Log << "SC_DEVICE: CreateDevice FAILED hr=0x" << std::hex << static_cast<unsigned long>(hr) << std::dec
+			    << " (game asked: " << pPresentationParameters->BackBufferWidth << "x" << pPresentationParameters->BackBufferHeight
+			    << " windowed=" << pPresentationParameters->Windowed
+			    << " swapeffect=" << pPresentationParameters->SwapEffect
+			    << " bbcount=" << pPresentationParameters->BackBufferCount
+			    << " fmt=0x" << std::hex << pPresentationParameters->BackBufferFormat << std::dec
+			    << ", proxy devices still alive: " << Direct3DDevice8::LiveCount << ")\n"; // WRAPPER
+
+		if (hr == D3DERR_DEVICELOST)
+		{
+			int Attempts = 0;
+			while (hr == D3DERR_DEVICELOST && Attempts < 30)
+			{
+				Sleep(50);
+				++Attempts;
+				hr = ProxyInterface->CreateDevice(Adapter, DeviceType, hFocusWindow, BehaviorFlags, &PresentParams, &DeviceInterface);
+			}
+			if (Log)
+				Log << "SC_DEVICE: CreateDevice DEVICELOST retry loop: " << (SUCCEEDED(hr) ? "succeeded" : "still failing") << " after " << Attempts
+				    << " attempts (hr=0x" << std::hex << static_cast<unsigned long>(hr) << std::dec << ")\n";
+		}
+	}
+
 	if (FAILED(hr))
 		return hr;
 
-	*ppReturnedDeviceInterface = new Direct3DDevice8(this, DeviceInterface, BehaviorFlags, PresentParams.EnableAutoDepthStencil ? PresentParams.AutoDepthStencilFormat : D3DFMT_UNKNOWN, (PresentParams.Flags & D3DPRESENTFLAG_DISCARD_DEPTHSTENCIL) != 0);
+	Direct3DDevice8 *NewDevice = new Direct3DDevice8(this, DeviceInterface, BehaviorFlags, PresentParams.EnableAutoDepthStencil ? PresentParams.AutoDepthStencilFormat : D3DFMT_UNKNOWN, (PresentParams.Flags & D3DPRESENTFLAG_DISCARD_DEPTHSTENCIL) != 0);
+	*ppReturnedDeviceInterface = NewDevice;
+
+	SCDisplayModeBakedMode = Display::Mode(); // DISPLAY
+
+	// Mode switches can arrive as a device re-create, not just Reset; the game restyles
+	// the window after this returns, so also arm the Present-time re-assertion.
+	if (PresentParams.Windowed && Display::Mode() == 2) // DISPLAY
+	{
+		HWND hwnd = PresentParams.hDeviceWindow ? PresentParams.hDeviceWindow : hFocusWindow;
+		Display::ApplyBorderlessWindowFix(hwnd, PresentParams.BackBufferWidth, PresentParams.BackBufferHeight); // DISPLAY
+		Display::ArmBorderlessRecheck(hwnd, PresentParams.BackBufferWidth, PresentParams.BackBufferHeight); // DISPLAY
+	}
 
 	// Set default vertex declaration
 	DeviceInterface->SetFVF(D3DFVF_XYZ);

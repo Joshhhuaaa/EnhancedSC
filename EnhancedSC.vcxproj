@@ -12,10 +12,50 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\features\checkpoint_quickload.cpp" />
-    <ClCompile Include="src\fixes\suppress_error_dialogs.cpp" />
+    <ClCompile Include="src\features\restore_script_log.cpp" />
+    <ClCompile Include="src\features\script_bool_reader.cpp" />
+    <ClCompile Include="src\features\subtitles.cpp" />
+    <ClCompile Include="src\features\achievement_overlay.cpp" />
+    <ClCompile Include="external\imgui\imgui.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_draw.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_tables.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_widgets.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_impl_dx9.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_impl_win32.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="src\features\language_sound_folders.cpp" />
+    <ClCompile Include="src\features\script_enum_reader.cpp" />
+    <ClCompile Include="src\features\dof_feedback.cpp" />
+    <ClCompile Include="src\features\video_settings.cpp" />
+    <ClCompile Include="src\features\wrapper_link.cpp" />
+    <ClCompile Include="src\features\shadow_zbias.cpp" />
+    <ClCompile Include="src\features\shadow_cull_refresh.cpp" />
+    <ClCompile Include="src\features\display_mode.cpp" />
+    <ClCompile Include="src\features\max_fps.cpp" />
+    <ClCompile Include="src\features\focus_loss.cpp" />
+    <ClCompile Include="src\features\nightvision_green.cpp" />
+    <ClCompile Include="src\features\training_controller_restore.cpp" />
     <ClCompile Include="src\warnings\check_gamesave_folder.cpp" />
     <ClCompile Include="src\warnings\ini_read_state.cpp" />
     <ClCompile Include="src\features\controller_rumble.cpp" />
+    <ClCompile Include="src\features\sdl_controller.cpp" />
     <ClCompile Include="src\features\dpad_keybinds.cpp" />
     <ClCompile Include="external\safetyhook\src\allocator.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
@@ -52,20 +92,25 @@
     <ClCompile Include="src\fixes\fix_default_gpu.cpp" />
     <ClCompile Include="src\fixes\mouse_xbuttons_support.cpp" />
     <ClCompile Include="src\fixes\restore_eax.cpp" />
+    <ClCompile Include="src\fixes\audio_volume_curve.cpp" />
+    <ClCompile Include="src\fixes\restore_log_window.cpp" />
     <ClCompile Include="src\resources\config.cpp" />
     <ClCompile Include="src\resources\logging.cpp" />
     <ClCompile Include="src\features\custom_saves.cpp" />
+    <ClCompile Include="src\features\enhanced_profile.cpp" />
     <ClCompile Include="src\fixes\idle_timers.cpp" />
+    <ClCompile Include="src\fixes\mission_complete_timer.cpp" />
+    <ClCompile Include="src\fixes\dlc_map_sequence.cpp" />
+    <ClCompile Include="src\fixes\dare_file_overload.cpp" />
+    <ClCompile Include="src\fixes\custom_map_sequence.cpp" />
+    <ClCompile Include="src\fixes\map_sound_folders.cpp" />
+    <ClCompile Include="src\fixes\custom_map_names.cpp" />
     <ClCompile Include="src\resources\hook_dlls.cpp" />
     <ClCompile Include="src\fixes\shadow_resolution.cpp" />
     <ClCompile Include="src\features\distance_culling.cpp" />
     <ClCompile Include="src\resources\version_checker.cpp" />
-    <ClCompile Include="src\warnings\asi_loader_checks.cpp" />
     <ClCompile Include="src\dllmain.cpp" />
     <ClCompile Include="src\features\intro_skip.cpp" />
-    <ClCompile Include="src\features\msaa.cpp" />
-    <ClCompile Include="src\features\wireframe.cpp" />
-    <ClCompile Include="src\fixes\pause_on_focus_loss.cpp" />
     <ClCompile Include="src\resources\gamevars.cpp" />
     <ClCompile Include="src\resources\helper.cpp" />
     <ClCompile Include="src\resources\stdafx.cpp">
@@ -76,34 +121,56 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\features\checkpoint_quickload.hpp" />
-    <ClInclude Include="src\fixes\suppress_error_dialogs.hpp" />
+    <ClInclude Include="src\features\restore_script_log.hpp" />
+    <ClInclude Include="src\features\script_bool_reader.hpp" />
+    <ClInclude Include="src\features\subtitles.hpp" />
+    <ClInclude Include="src\features\achievement_overlay.hpp" />
+    <ClInclude Include="src\features\achievement_table.hpp" />
+    <ClInclude Include="src\features\language_sound_folders.hpp" />
+    <ClInclude Include="src\features\language_switch.hpp" />
+    <ClInclude Include="src\features\script_enum_reader.hpp" />
+    <ClInclude Include="src\features\dof_feedback.hpp" />
+    <ClInclude Include="src\features\video_settings.hpp" />
+    <ClInclude Include="src\features\wrapper_link.hpp" />
+    <ClInclude Include="src\features\shadow_zbias.hpp" />
+    <ClInclude Include="src\features\shadow_cull_refresh.hpp" />
+    <ClInclude Include="src\features\display_mode.hpp" />
+    <ClInclude Include="src\features\max_fps.hpp" />
+    <ClInclude Include="src\features\focus_loss.hpp" />
+    <ClInclude Include="src\features\nightvision_green.hpp" />
+    <ClInclude Include="src\features\training_controller_restore.hpp" />
     <ClInclude Include="src\warnings\check_gamesave_folder.hpp" />
     <ClInclude Include="src\warnings\ini_read_state.hpp" />
     <ClInclude Include="src\features\controller_rumble.hpp" />
+    <ClInclude Include="src\features\sdl_controller.hpp" />
     <ClInclude Include="src\features\dpad_keybinds.hpp" />
     <ClInclude Include="external\safetyhook\include\safetyhook.hpp" />
     <ClInclude Include="src\fixes\mouse_xbuttons_support.hpp" />
     <ClInclude Include="src\fixes\restore_eax.hpp" />
+    <ClInclude Include="src\fixes\restore_log_window.hpp" />
     <ClInclude Include="src\resources\config.hpp" />
     <ClInclude Include="src\resources\config_keys.hpp" />
     <ClInclude Include="src\resources\logging.hpp" />
     <ClInclude Include="src\features\custom_saves.hpp" />
+    <ClInclude Include="src\features\enhanced_profile.hpp" />
     <ClInclude Include="src\fixes\idle_timers.hpp" />
+    <ClInclude Include="src\fixes\dlc_map_sequence.hpp" />
+    <ClInclude Include="src\fixes\dare_file_overload.hpp" />
+    <ClInclude Include="src\fixes\custom_map_sequence.hpp" />
+    <ClInclude Include="src\fixes\map_sound_folders.hpp" />
+    <ClInclude Include="src\fixes\audio_volume_curve.hpp" />
+    <ClInclude Include="src\fixes\custom_map_names.hpp" />
     <ClInclude Include="src\resources\callbacks.h" />
     <ClInclude Include="src\resources\hook_dlls.hpp" />
     <ClInclude Include="src\fixes\shadow_resolution.hpp" />
-    <ClInclude Include="src\features\msaa.hpp" />
     <ClInclude Include="src\features\distance_culling.hpp" />
     <ClInclude Include="src\resources\RegStateHelpers.hpp" />
     <ClInclude Include="src\resources\submodule_initiailization.hpp" />
     <ClInclude Include="src\resources\version_checker.hpp" />
     <ClInclude Include="src\resources\version.h" />
-    <ClInclude Include="src\warnings\asi_loader_checks.hpp" />
     <ClInclude Include="src\resources\gamevars.hpp" />
     <ClInclude Include="src\resources\common.hpp" />
     <ClInclude Include="src\features\intro_skip.hpp" />
-    <ClInclude Include="src\features\wireframe.hpp" />
-    <ClInclude Include="src\fixes\pause_on_focus_loss.hpp" />
     <ClInclude Include="src\resources\helper.hpp" />
     <ClInclude Include="src\resources\stdafx.h" />
     <ClInclude Include="src\features\steam_deck_features.hpp" />
@@ -122,14 +189,14 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <WholeProgramOptimization>true</WholeProgramOptimization>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -149,12 +216,13 @@
     <TargetExt>.asi</TargetExt>
     <IntDir>$(Platform)\$(Configuration)\</IntDir>
     <ExternalIncludePath>external\hooking;external\minhook\include;external\inipp;external\spdlog\include;external\dxsdk\Include;external\zydis\include;external\zydis\dependencies\zycore\include;external\safetyhook\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</ExternalIncludePath>
+    <OutDir>E:\Games\SC\Development\System\scripts</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <IntDir>$(Platform)\$(Configuration)\</IntDir>
     <TargetExt>.asi</TargetExt>
     <ExternalIncludePath>external\hooking;external\minhook\include;external\inipp;external\spdlog\include;external\dxsdk\Include;external\zydis\include;external\zydis\dependencies\zycore\include;external\safetyhook\include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</ExternalIncludePath>
-    <OutDir>F:\Games\Splinter Cell\system\scripts\</OutDir>
+    <OutDir>E:\Games\SC\Development\System\scripts</OutDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -167,7 +235,7 @@
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\resources;$(ProjectDir)src\features;$(ProjectDir)src\fixes;$(ProjectDir)src\warnings</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\resources;$(ProjectDir)src\features;$(ProjectDir)src\fixes;$(ProjectDir)src\warnings;$(SolutionDir)external\SDL3\include;$(SolutionDir)external\imgui</AdditionalIncludeDirectories>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
@@ -177,8 +245,8 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
       <ProgramDatabaseFile>$(OutDir)\pdb\$(TargetName).pdb</ProgramDatabaseFile>
-      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories);$(SolutionDir)external\zydis\msvc\bin\ReleaseX86</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);Zydis.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories);$(SolutionDir)external\zydis\msvc\bin\ReleaseX86;$(SolutionDir)external\SDL3</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);Zydis.lib;SDL3-static.lib;user32.lib;gdi32.lib;winmm.lib;imm32.lib;ole32.lib;oleaut32.lib;version.lib;uuid.lib;advapi32.lib;setupapi.lib;shell32.lib;cfgmgr32.lib</AdditionalDependencies>
     </Link>
     <PreBuildEvent>
       <Command>call "$(ProjectDir)build_zydis.cmd" $(Platform)</Command>
@@ -197,7 +265,7 @@
       <LanguageStandard>stdcpplatest</LanguageStandard>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\resources;$(ProjectDir)src\features;$(ProjectDir)src\fixes;$(ProjectDir)src\warnings</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)src\resources;$(ProjectDir)src\features;$(ProjectDir)src\fixes;$(ProjectDir)src\warnings;$(SolutionDir)external\SDL3\include;$(SolutionDir)external\imgui</AdditionalIncludeDirectories>
       <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
@@ -207,8 +275,8 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <EnableUAC>false</EnableUAC>
       <ProgramDatabaseFile>$(OutDir)\pdb\$(TargetName).pdb</ProgramDatabaseFile>
-      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories);$(SolutionDir)external\zydis\msvc\bin\ReleaseX86</AdditionalLibraryDirectories>
-      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);Zydis.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories);$(SolutionDir)external\zydis\msvc\bin\ReleaseX86;$(SolutionDir)external\SDL3</AdditionalLibraryDirectories>
+      <AdditionalDependencies>$(CoreLibraryDependencies);%(AdditionalDependencies);Zydis.lib;SDL3-static.lib;user32.lib;gdi32.lib;winmm.lib;imm32.lib;ole32.lib;oleaut32.lib;version.lib;uuid.lib;advapi32.lib;setupapi.lib;shell32.lib;cfgmgr32.lib</AdditionalDependencies>
     </Link>
     <PreBuildEvent>
       <Command>call "$(ProjectDir)build_zydis.cmd" $(Platform)</Command>

@@ -3,8 +3,25 @@
  * License: https://github.com/crosire/d3d8to9#license
  */
 
+// Silences MSVC's C4996 on std::getenv.
+#ifndef _CRT_SECURE_NO_WARNINGS
+#define _CRT_SECURE_NO_WARNINGS // WRAPPER
+#endif
+
 #include "d3dx9.hpp"
 #include "d3d8to9.hpp"
+#include "shaderinfo.hpp" // WRAPPER
+#include "settings.hpp" // WRAPPER
+#include "aniso.hpp" // ANISO
+#include "nightvision.hpp" // NIGHTVISION
+#include "fog.hpp" // FOG
+#include "glow.hpp" // GLOW
+#include "smaa.hpp" // SMAA
+#include "debug.hpp" // DEBUG
+#include "shadow.hpp" // SHADOW
+#include "beam.hpp" // BEAM
+#include "dof.hpp" // DOF
+#include "postfx.hpp" // POSTFX
 #include "overlay.hpp" // OVERLAY
 #include <regex>
 #include <assert.h>
@@ -19,9 +36,47 @@
 #include <set> // WRAPPER
 #include <utility> // WRAPPER
 
+// The beam volume VS's scale/taper preamble reads the beam parameters from c86.
+static bool IsBeamVSSource(const std::string &Source) // BEAM
+{
+	std::string S;
+	S.reserve(Source.size());
+	for (const char C : Source)
+		if (C != ' ' && C != '\t')
+			S.push_back(C);
+
+	return S.find("mulr0.x,v0.x,c86.x") != std::string::npos &&
+	       S.find("m4x4oPos,r0,c2") != std::string::npos;
+}
+
+// Only the all-v3 passthrough variant carries the specular pass; variants using v4 are lightmap passes.
+static bool IsSpecPassVSSource(const std::string &Source)
+{
+	std::string S;
+	S.reserve(Source.size());
+	for (const char C : Source)
+		if (C != ' ' && C != '\t')
+			S.push_back(C);
+
+	return S.find("dp4oPos.x,v0,c2") != std::string::npos &&
+	       S.find("movoT0,v3") != std::string::npos &&
+	       S.find("movoT1,v3") != std::string::npos &&
+	       S.find("movoT2,v3") != std::string::npos &&
+	       S.find("movoT3,v3") != std::string::npos &&
+	       S.find("movoD0,c1") != std::string::npos;
+}
+
+void ApplySpecFixLightPatch();
+void ApplyBSPSpecShadowPatch();
+void ApplyEGlowSelfLitPatch();
+
+
+unsigned Direct3DDevice8::LiveCount = 0; // WRAPPER
+
 Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterface, DWORD BehaviorFlags, D3DFORMAT ZBufferFormat, BOOL EnableZBufferDiscarding) :
 	D3D(d3d), ProxyInterface(ProxyInterface), ZBufferDiscarding(EnableZBufferDiscarding)
 {
+	++LiveCount; // WRAPPER
 	ProxyAddressLookupTable = new AddressLookupTable(this);
 
 	const HDC hDC = GetDC(nullptr);
@@ -30,7 +85,8 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 
 	IsMixedVertexProcessingDevice = (BehaviorFlags & D3DCREATE_MIXED_VERTEXPROCESSING) != 0;
 
-	CurrentZBufferBitCount = GetDepthStencilBitCount(ZBufferFormat);
+	// Not GetDepthStencilBitCount: FOURCC depth formats must not resolve to 0 here.
+	CurrentZBufferBitCount = GetDepthBitCountForBias(ZBufferFormat); // SHADOW
 
 	// The default value of D3DRS_POINTSIZE_MIN is 0.0f in D3D8,
 	// whereas in D3D9 it is 1.0f, so adjust it as needed
@@ -39,19 +95,350 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 	// Some games require defaulting to -0.0f to work correctly
 	const float DepthBias = -0.0f;
 	ProxyInterface->SetRenderState(D3DRS_DEPTHBIAS, *(const DWORD *)&DepthBias);
+
+	Shadow::Configure(); // SHADOW
+	Beam::Configure(); // BEAM
+	// 0 = off, 1 = on, 2 = coordinate viz.
+	if (const char *Val = Settings::Get("SC_SPECFIX"))
+	{
+		SpecFixMode = std::atoi(Val);
+		if (SpecFixMode < 0 || SpecFixMode > 2)
+			SpecFixMode = 1;
+	}
+	if (const char *Val = Settings::Get("SC_SPECFIX_SCALE"))
+	{
+		SpecFixScale = static_cast<float>(std::atof(Val));
+		if (SpecFixScale < 0.0f) SpecFixScale = 0.0f;
+		if (SpecFixScale > 4.0f) SpecFixScale = 4.0f;
+	}
+	// Bit 0 negates the reflection x, bit 1 y.
+	if (const char *Val = Settings::Get("SC_SPECFIX_FLIP"))
+	{
+		SpecFixFlip = std::atoi(Val);
+		if (SpecFixFlip < 0 || SpecFixFlip > 3)
+			SpecFixFlip = 0;
+	}
+	// Only meaningful with SC_SPECFIX=1.
+	if (const char *Val = Settings::Get("SC_SPECFIX_LIGHTS"))
+		SpecFixLights = (Val[0] == '1');
+	if (SpecFixLights && SpecFixMode != 0)
+		ApplySpecFixLightPatch();
+	Beam::ConfigureEnginePatches(); // BEAM
+	// Diagnosis-only.
+	if (const char *Val = Settings::Get("SC_BSPSPEC_TEST"))
+	{
+		BSPSpecTest = std::atoi(Val);
+		if (BSPSpecTest < 0 || BSPSpecTest > 3)
+			BSPSpecTest = 0;
+	}
+	if (const char *Val = Settings::Get("SC_BSPSPEC_FIX"))
+		BSPSpecFix = (Val[0] == '1') ? 1 : 0;
+	// Bit n enables BSPSpec variant n; 4 (variant 2 only) is the pre-fix A/B baseline.
+	if (const char *Val = Settings::Get("SC_BSPSPEC_VARIANTS"))
+	{
+		BSPSpecVariantMask = std::atoi(Val);
+		if (BSPSpecVariantMask < 0 || BSPSpecVariantMask > 7)
+			BSPSpecVariantMask = 7;
+	}
+	if (const char *Val = Settings::Get("SC_BSPSPEC_DBG"))
+	{
+		BSPSpecDbg = std::atoi(Val);
+		if (BSPSpecDbg < 0 || BSPSpecDbg > 4)
+			BSPSpecDbg = 0;
+	}
+	// 0 = off, 1 = linear, 2 = squared.
+	if (const char *Val = Settings::Get("SC_BSPSPEC_RANGEWIN"))
+	{
+		BSPSpecRangeWin = std::atoi(Val);
+		if (BSPSpecRangeWin < 0 || BSPSpecRangeWin > 3)
+			BSPSpecRangeWin = 3;
+	}
+	if (const char *Val = Settings::Get("SC_BSPSPEC_TEXGEN"))
+	{
+		BSPSpecTexgen = std::atoi(Val);
+		if (BSPSpecTexgen < 0 || BSPSpecTexgen > 3)
+			BSPSpecTexgen = 0;
+	}
+	Fog::Configure(); // FOG
+	if (const char *Val = Settings::Get("SC_BSPSPEC_SHADOWSPEC"))
+		if (Val[0] == '1')
+			ApplyBSPSpecShadowPatch();
+	// Skeletal-mesh glow sections render unlit, as on Xbox, so glows still bloom in 0-light rooms.
+	if (const char *Val = Settings::Get("SC_EGLOW_SELFLIT"))
+		if (Val[0] == '1')
+			ApplyEGlowSelfLitPatch();
+	// c31.x in the variant-2 PS.
+	if (const char *Val = Settings::Get("SC_BSPSPEC_LMSCALE"))
+	{
+		BSPSpecLMScale = static_cast<float>(std::atof(Val));
+		if (!(BSPSpecLMScale > 0.0f) || BSPSpecLMScale > 16.0f)
+			BSPSpecLMScale = 1.0f;
+	}
+	if (const char *Val = Settings::Get("SC_SPECFIX_NSRC"))
+	{
+		SpecFixNormalSrc = std::atoi(Val);
+		if (SpecFixNormalSrc < 0 || SpecFixNormalSrc > 2)
+			SpecFixNormalSrc = 0;
+	}
+	Smaa::Configure(); // SMAA
+	Glow::Configure(); // GLOW
+	Dof::ConfigureDepth(); // DOF
+	Aniso::Configure(ProxyInterface); // ANISO
+
+	// Game-only features stay off under UnrealEd.
+	{
+		IsEditorHost = Display::IsEditorHost(); // DISPLAY
+		if (IsEditorHost)
+		{
+			Smaa::Disable(); // SMAA
+			Dof::DisableForEditorHost(); // DOF
+		}
+	}
+
+	// The build stamp is unconditional so any bug report proves our wrapper loaded.
+	{
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+		{
+			Log << "=== d3d8to9 Splinter Cell shadow wrapper: device created (build " __DATE__ " " __TIME__ ") ===\n";
+			if (Debug::DumpEnabled()) // DEBUG
+			{
+				static const char *const Vars[] =
+					{ "SC_SHADOW_DUMP", "SC_SHADOW_ADDRESS", "SC_SHADOW_BORDERCOLOR", "SC_SHADOW_DEPTHBIAS", "SC_SHADOW_PS", "SC_SHADOW_LIGHTID", "SC_SHADOW_ZSCALE", "SC_SHADOW_UVGUARD", "SC_SHADOW_INTZ", "SC_SHADOW_UNBIAS_TEXEL", "SC_BEAM_FIX", "SC_BEAM_OCCL", "SC_BEAM_CULLFIX", "SC_BEAM_MULTI", "SC_BEAM_GLOWFIX", "SC_OMNI_CULLFIX", "SC_OMNI_CULLFIX_GATES",
+					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SHADOW_EDITORLIGHT", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_SCALE", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_VARIANTS", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_EGLOW_SELFLIT", "SC_GLOW_PREFILTER", "SC_GLOW_SOFTCND", "SC_GLOW_GAIN", "SC_GLOW_BIAS", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
+				for (const char *V : Vars)
+				{
+					const char *Val = Settings::Get(V);
+					Log << "  " << V << " = " << (Val ? Val : "(not set)") << "\n";
+				}
+				Shadow::LogConfig(Log, IsEditorHost); // SHADOW
+
+				IDirect3DSurface9 *BackBuffer = nullptr;
+				if (SUCCEEDED(ProxyInterface->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &BackBuffer)) && BackBuffer != nullptr)
+				{
+					D3DSURFACE_DESC BBDesc;
+					BackBuffer->GetDesc(&BBDesc);
+					BackBuffer->Release();
+					Log << "  backbuffer " << BBDesc.Width << "x" << BBDesc.Height
+					    << " multisample=" << BBDesc.MultiSampleType
+					    << "\n";
+				}
+				Log << "  AnisoLevel=" << Aniso::Level()
+				    << (Aniso::Level() > 1 ? "x (SC_ANISO ACTIVE, clamped to caps)" : " (off)")
+				    << "\n";
+				Log << "  SMAAMode=" << Smaa::Mode() // SMAA
+				    << (Smaa::Mode() == 1 ? " (SC_SMAA ACTIVE: passes lazily initialized on first Present)" : " (off)")
+				    << "\n";
+				Dof::LogConfig(Log); // DOF
+
+				// SC_FOGDUMP: the RasterCaps fog bits pick UE2's fog mode; compare against a dgVoodoo run.
+				if (Fog::DumpEnabled())
+				{
+					D3DCAPS9 Caps = {};
+					if (SUCCEEDED(ProxyInterface->GetDeviceCaps(&Caps)))
+					{
+						const bool HasFogTable = (Caps.RasterCaps & D3DPRASTERCAPS_FOGTABLE) != 0;
+						const bool HasWFog     = (Caps.RasterCaps & D3DPRASTERCAPS_WFOG) != 0;
+						const bool HasFogRange = (Caps.RasterCaps & D3DPRASTERCAPS_FOGRANGE) != 0;
+						const bool HasFogVertex = (Caps.RasterCaps & D3DPRASTERCAPS_FOGVERTEX) != 0;
+						Log << "  SC_FOGDUMP: RasterCaps=0x" << std::hex << Caps.RasterCaps << std::dec
+						    << " FOGTABLE=" << (HasFogTable ? 1 : 0)
+						    << " WFOG=" << (HasWFog ? 1 : 0)
+						    << " FOGRANGE=" << (HasFogRange ? 1 : 0)
+						    << " FOGVERTEX=" << (HasFogVertex ? 1 : 0) << "\n";
+						Log << "  SC_FOGDUMP: UE2 will use "
+						    << (!HasFogTable
+						            ? (HasFogRange ? "RANGE fog (per-vertex, radial; Start/End in world units)"
+						                           : "VERTEX fog (per-vertex, planar; Start/End in world units)")
+						            : (HasWFog ? "W- pixel/table fog (per-pixel, Start/End in world units)"
+						                       : "Z- pixel/table fog (per-pixel, Start/End DIVIDED by far clip)"))
+						    << "\n";
+					}
+				}
+			}
+			Log << "\n";
+		}
+	}
+
+	Aniso::OnDeviceReady(ProxyInterface); // ANISO
+	Dof::SubstituteAutoDepthStencil(ProxyInterface, "device create"); // DOF
+	SyncRenderStateMirror(); // WRAPPER
 }
 Direct3DDevice8::~Direct3DDevice8()
 {
+	Shadow::Shutdown(); // SHADOW
+	Beam::Shutdown(); // BEAM
+	NightVision::Shutdown(); // NIGHTVISION
+	Glow::Shutdown(); // GLOW
+	if (SpecFixVS != nullptr)
+	{
+		SpecFixVS->Release();
+		SpecFixVS = nullptr;
+	}
+	if (SpecFixVSLit != nullptr)
+	{
+		SpecFixVSLit->Release();
+		SpecFixVSLit = nullptr;
+	}
+	if (BSPSpecVS != nullptr)
+	{
+		BSPSpecVS->Release();
+		BSPSpecVS = nullptr;
+	}
+	if (BSPSpecVSNoColor != nullptr)
+	{
+		BSPSpecVSNoColor->Release();
+		BSPSpecVSNoColor = nullptr;
+	}
+	if (BSPSpecPS != nullptr)
+	{
+		BSPSpecPS->Release();
+		BSPSpecPS = nullptr;
+	}
+	if (BSPSpecPSAdd != nullptr)
+	{
+		BSPSpecPSAdd->Release();
+		BSPSpecPSAdd = nullptr;
+	}
+	if (BSPSpecVS2 != nullptr)
+	{
+		BSPSpecVS2->Release();
+		BSPSpecVS2 = nullptr;
+	}
+	if (BSPSpecVS2NoColor != nullptr)
+	{
+		BSPSpecVS2NoColor->Release();
+		BSPSpecVS2NoColor = nullptr;
+	}
+	if (BSPSpecPSLM != nullptr)
+	{
+		BSPSpecPSLM->Release();
+		BSPSpecPSLM = nullptr;
+	}
+	if (SpecFixDebugTex != nullptr)
+	{
+		SpecFixDebugTex->Release();
+		SpecFixDebugTex = nullptr;
+	}
+
+	PostFX::Shutdown(); // POSTFX
+
 	delete ProxyAddressLookupTable;
+	--LiveCount; // WRAPPER
+
+	// Missing between a release and the next CreateDevice = device pinned by leaked refs.
+	{
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+			Log << "SC_DEVICE: device wrapper destroyed (proxy device released)\n";
+	}
+}
+
+// Applies video settings EnhancedSC pushes live via SC_SetVideoParams; cheap, runs per Present.
+void Direct3DDevice8::RefreshLiveVideoSettings()
+{
+	if (IsEditorHost)
+		return;
+
+	Smaa::OnLiveMode(SCVideoSMAAMode); // SMAA
+
+	Aniso::OnLiveLevel(ProxyInterface, SCVideoAnisoLevel); // ANISO
+}
+
 // Proxy-device refs held by the wrapper's own objects, hidden from the game's refcount.
 DWORD Direct3DDevice8::InternalDeviceRefs() const
 {
+	DWORD Refs = Shadow::InternalRefs(); // SHADOW
+	Refs += Beam::InternalRefs(); // BEAM
+	if (SpecFixVS != nullptr)
+		++Refs;
+	if (SpecFixVSLit != nullptr)
+		++Refs;
+	if (BSPSpecVS != nullptr)
+		++Refs;
+	if (BSPSpecVSNoColor != nullptr)
+		++Refs;
+	if (BSPSpecPS != nullptr)
+		++Refs;
+	if (BSPSpecPSAdd != nullptr)
+		++Refs;
+	if (BSPSpecVS2 != nullptr)
+		++Refs;
+	if (BSPSpecVS2NoColor != nullptr)
+		++Refs;
+	if (BSPSpecPSLM != nullptr)
+		++Refs;
+	if (SpecFixDebugTex != nullptr)
+		++Refs;
+	Refs += Glow::InternalRefs(); // GLOW
+	Refs += NightVision::InternalRefs(); // NIGHTVISION
+	Refs += PostFX::InternalDeviceRefs(); // POSTFX
+	Refs += Smaa::InternalDeviceRefs(); // SMAA
+	Refs += Dof::InternalDeviceRefs(); // DOF
 	Refs += Overlay::InternalRefs(); // OVERLAY
 	return Refs;
 }
 // Lets the game's final Release really destroy the device (and leave exclusive fullscreen).
 void Direct3DDevice8::ReleaseInternalDeviceObjects()
 {
+	Shadow::ReleaseDeviceObjects(ProxyInterface); // SHADOW
+	Beam::ReleaseDeviceObjects(); // BEAM
+	if (SpecFixVS != nullptr)
+	{
+		SpecFixVS->Release();
+		SpecFixVS = nullptr;
+	}
+	if (SpecFixVSLit != nullptr)
+	{
+		SpecFixVSLit->Release();
+		SpecFixVSLit = nullptr;
+	}
+	if (BSPSpecVS != nullptr)
+	{
+		BSPSpecVS->Release();
+		BSPSpecVS = nullptr;
+	}
+	if (BSPSpecVSNoColor != nullptr)
+	{
+		BSPSpecVSNoColor->Release();
+		BSPSpecVSNoColor = nullptr;
+	}
+	if (BSPSpecPS != nullptr)
+	{
+		BSPSpecPS->Release();
+		BSPSpecPS = nullptr;
+	}
+	if (BSPSpecPSAdd != nullptr)
+	{
+		BSPSpecPSAdd->Release();
+		BSPSpecPSAdd = nullptr;
+	}
+	if (BSPSpecVS2 != nullptr)
+	{
+		BSPSpecVS2->Release();
+		BSPSpecVS2 = nullptr;
+	}
+	if (BSPSpecVS2NoColor != nullptr)
+	{
+		BSPSpecVS2NoColor->Release();
+		BSPSpecVS2NoColor = nullptr;
+	}
+	if (BSPSpecPSLM != nullptr)
+	{
+		BSPSpecPSLM->Release();
+		BSPSpecPSLM = nullptr;
+	}
+	if (SpecFixDebugTex != nullptr)
+	{
+		SpecFixDebugTex->Release();
+		SpecFixDebugTex = nullptr;
+	}
+
+	PostFX::Shutdown(); // POSTFX
+	Dof::ReleaseDepthStandIn(ProxyInterface); // DOF
+	Glow::OnDeviceLost(); // GLOW
+	Glow::Shutdown(); // GLOW
+	NightVision::Shutdown(); // NIGHTVISION
 	Overlay::OnDeviceDestroy(); // OVERLAY
 
 	std::ofstream Log(Settings::LogPath(), std::ios::app);
@@ -83,8 +470,9 @@ ULONG STDMETHODCALLTYPE Direct3DDevice8::AddRef()
 {
 	ULONG LastRefCount = ProxyInterface->AddRef();
 
-	// Shaders and state blocks increase ref counter in d3d9 but not in d3d8
-	DWORD ExtraRefs = VertexShaderAndDeclarationCount + PixelShaderHandles.size() + StateBlockTokens.size();
+	// Shaders and state blocks increase ref counter in d3d9 but not in d3d8.
+	// The wrapper's own proxy objects are hidden the same way.
+	DWORD ExtraRefs = VertexShaderAndDeclarationCount + PixelShaderHandles.size() + StateBlockTokens.size() + InternalDeviceRefs(); // WRAPPER
 	if (ExtraRefs <= LastRefCount)
 	{
 		LastRefCount = LastRefCount - ExtraRefs;
@@ -100,15 +488,17 @@ ULONG STDMETHODCALLTYPE Direct3DDevice8::Release()
 	LastRefCount = ProxyInterface->Release();
 
 	// Shaders and StateBlocks are destroyed alongside the device that created them in D3D8 but not in D3D9
-	// so we need to Release any remaining shaders or state blocks when the device is released to mirror that behaviour
-	DWORD ExtraRefs = VertexShaderAndDeclarationCount + PixelShaderHandles.size() + StateBlockTokens.size();
+	// so we need to Release any remaining shaders or state blocks when the device is released to mirror that behaviour.
+	// Wrapper proxy objects pin the device too: miss one in InternalDeviceRefs and the final
+	// Release is missed, leaving the device alive in exclusive fullscreen.
+	DWORD ExtraRefs = VertexShaderAndDeclarationCount + PixelShaderHandles.size() + StateBlockTokens.size() + InternalDeviceRefs(); // WRAPPER
 	if (ExtraRefs <= LastRefCount)
 	{
 		LastRefCount = LastRefCount - ExtraRefs;
-		if (LastRefCount == 1)
+		if (LastRefCount == 1) // the game's last reference
 		{
-			// Release shaders and state blocks when only one reference is left
 			ReleaseShadersAndStateBlocks();
+			ReleaseInternalDeviceObjects(); // WRAPPER
 		}
 	}
 
@@ -232,19 +622,45 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Reset(D3DPRESENT_PARAMETERS8 *pPresen
 	D3DPRESENT_PARAMETERS PresentParams;
 	ConvertPresentParameters(*pPresentationParameters, PresentParams);
 
+	// A null hDeviceWindow means the device uses its focus window.
+	HWND DevWindow = PresentParams.hDeviceWindow;
+	if (DevWindow == nullptr)
+	{
+		D3DDEVICE_CREATION_PARAMETERS CP;
+		if (SUCCEEDED(ProxyInterface->GetCreationParameters(&CP)))
+			DevWindow = CP.hFocusWindow;
+	}
 
 	// Never while D3DERR_DEVICELOST: the game retries and assumes a failed Reset left its state
 	// untouched. Only our own surfaces are unbound.
 	if (deviceState != D3DERR_DEVICELOST)
 	{
 		// DEFAULT-pool RTs and state blocks make Reset fail; all are re-created lazily.
+		PostFX::OnDeviceLost(); // POSTFX
 		Overlay::OnDeviceLost(); // OVERLAY
 		Dof::ReleaseDepthStandIn(ProxyInterface); // DOF
 	}
+	// Vsync only changes on the engine's own Reset; never force one (D3DDrv caches surfaces across SetRes).
+	Display::ApplyVSyncOverride(PresentParams); // DISPLAY
+
+	HRESULT hr = ProxyInterface->Reset(&PresentParams);
+
+	// Unlogged failures ended in the game's recreate-device fallback and a crash.
+	if (FAILED(hr))
+	{
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+			Log << "SC_DEVICE: Reset FAILED hr=0x" << std::hex << static_cast<unsigned long>(hr) << std::dec
+			    << " (TestCooperativeLevel was 0x" << std::hex << static_cast<unsigned long>(deviceState) << std::dec
+			    << ", game asked: " << pPresentationParameters->BackBufferWidth << "x" << pPresentationParameters->BackBufferHeight
+			    << " windowed=" << pPresentationParameters->Windowed
+			    << " swapeffect=" << pPresentationParameters->SwapEffect << ")\n";
 	}
 
 	if (SUCCEEDED(hr))
 	{
+		Dof::SubstituteAutoDepthStencil(ProxyInterface, "Reset"); // DOF
+		Aniso::OnDeviceReady(ProxyInterface); // ANISO
 		Overlay::OnDeviceReady(ProxyInterface); // OVERLAY
 		// The default value of D3DRS_POINTSIZE_MIN is 0.0f in D3D8,
 		// whereas in D3D9 it is 1.0f, so adjust it as needed
@@ -253,6 +669,30 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Reset(D3DPRESENT_PARAMETERS8 *pPresen
 		// Some games require defaulting to -0.0f to work correctly
 		float DepthBias = -0.0f;
 		ProxyInterface->SetRenderState(D3DRS_DEPTHBIAS, *(DWORD*)&DepthBias);
+
+		Shadow::SetMapBound(false); // SHADOW
+		Shadow::SetPSOverrideActive(false); // SHADOW
+		CurrentPixelShaderHandle = 0;
+		Shadow::SetInCasterPass(false); // SHADOW
+
+		// Reset restored the default render states.
+		SyncRenderStateMirror(); // WRAPPER
+
+		// SC_DisplayModeResetPending() reports no rebuild needed until the mode changes.
+		SCDisplayModeBakedMode = Display::Mode(); // DISPLAY
+
+		// Leaving exclusive fullscreen, Reset restores the old 640x480 captioned window; re-strip it.
+		// Must follow a successful Reset (D3D9 clobbers the style during it).
+		if (PresentParams.Windowed && Display::Mode() == 2) // DISPLAY
+		{
+			Display::ApplyBorderlessWindowFix(DevWindow, PresentParams.BackBufferWidth, PresentParams.BackBufferHeight); // DISPLAY
+			// The mod restyles the window after Reset returns; re-assert from Present.
+			Display::ArmBorderlessRecheck(DevWindow, PresentParams.BackBufferWidth, PresentParams.BackBufferHeight); // DISPLAY
+		}
+		else
+		{
+			Display::DisarmBorderlessRecheck(); // DISPLAY
+		}
 	}
 
 	return hr;
@@ -261,8 +701,29 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Present(const RECT *pSourceRect, cons
 {
 	UNREFERENCED_PARAMETER(pDirtyRegion);
 
+	// Runs after the mod/engine window setup for the frame, so this correction sticks.
+	Display::OnPresentRecheck(); // DISPLAY
+
+	// Before the post-FX gate reads Smaa::Want().
+	RefreshLiveVideoSettings();
+
+	// Night/thermal vision copy the backbuffer before Present, so post-FX never touches them.
+	float DOFDepthPresentFocus = -1.0f;
+	if ((Smaa::Want() || Dof::DepthActiveNow(DOFDepthPresentFocus)) && // SMAA // DOF
+		PostFX::FrameDirty())
+		PostFX::ApplyPresent(ProxyInterface); // POSTFX
+	Dof::OnPresentFrameReset(ProxyInterface); // DOF
+	PostFX::ClearFrameDirty(); // POSTFX
+	Shadow::ResetLightPassIndex(); // SHADOW
+	Beam::OnPresent(); // BEAM
 	Overlay::OnPresent(ProxyInterface); // OVERLAY
 
+	const HRESULT hr = ProxyInterface->Present(pSourceRect, pDestRect, hDestWindowOverride, nullptr);
+
+	UpdateFrameDumpTrigger();
+	UpdateSpecCaptureTrigger();
+
+	return hr;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetBackBuffer(UINT iBackBuffer, D3DBACKBUFFER_TYPE Type, IDirect3DSurface8 **ppBackBuffer)
 {
@@ -293,6 +754,20 @@ void STDMETHODCALLTYPE Direct3DDevice8::GetGammaRamp(D3DGAMMARAMP *pRamp)
 {
 	ProxyInterface->GetGammaRamp(0, pRamp);
 }
+// Creation refusals are otherwise invisible: the game just draws untextured. // WRAPPER
+static void LogCreateFailure(const char *What, HRESULT hr, UINT A, UINT B, DWORD Usage, DWORD Format, D3DPOOL Pool)
+{
+	static int Logged = 0;
+	if (Logged >= 32)
+		return;
+	++Logged;
+	std::ofstream Log(Settings::LogPath(), std::ios::app);
+	if (Log)
+		Log << "SC_DEVICE: " << What << " FAILED hr=0x" << std::hex << static_cast<unsigned long>(hr)
+		    << " (" << std::dec << A << "x" << B << " usage=0x" << std::hex << Usage << " fmt=0x" << Format
+		    << std::dec << " pool=" << Pool << ")\n";
+}
+
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateTexture(UINT Width, UINT Height, UINT Levels, DWORD Usage, D3DFORMAT Format, D3DPOOL Pool, IDirect3DTexture8 **ppTexture)
 {
 	if (ppTexture == nullptr)
@@ -319,11 +794,37 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateTexture(UINT Width, UINT Height
 		}
 	}
 
+	// SC_SHADOW_INTZ: DXVK/wined3d don't PCF-compare a sampled D24S8, so the override compares INTZ
+	// in-shader. Only shadow maps reach CreateTexture with depth-stencil usage.
+	D3DFORMAT CreateFormat = Format; // SHADOW
+	if (Shadow::UseINTZ() && (Usage & D3DUSAGE_DEPTHSTENCIL) && GetDepthStencilBitCount(Format) == 24)
+	{
+		const D3DFORMAT INTZ = static_cast<D3DFORMAT>(MAKEFOURCC('I', 'N', 'T', 'Z'));
+		D3DDEVICE_CREATION_PARAMETERS CP;
+		if (SUCCEEDED(ProxyInterface->GetCreationParameters(&CP)) &&
+			SUCCEEDED(D3D->GetProxyInterface()->CheckDeviceFormat(CP.AdapterOrdinal, CP.DeviceType, D3DFMT_X8R8G8B8, D3DUSAGE_DEPTHSTENCIL, D3DRTYPE_TEXTURE, INTZ)))
+			CreateFormat = INTZ;
+	}
+
 	IDirect3DTexture9 *TextureInterface = nullptr;
 
-	const HRESULT hr = ProxyInterface->CreateTexture(Width, Height, Levels, Usage, Format, Pool, &TextureInterface, nullptr);
+	const HRESULT hr = ProxyInterface->CreateTexture(Width, Height, Levels, Usage, CreateFormat, Pool, &TextureInterface, nullptr);
 	if (FAILED(hr))
+	{
+		LogCreateFailure("CreateTexture", hr, Width, Height, Usage, CreateFormat, Pool); // WRAPPER
 		return hr;
+	}
+
+	// SC_SHADOW_DUMP: the depth-reference rescale must match the shadow-map bit depth.
+	if (IsShadowMapFormat(Format) && Debug::DumpEnabled()) // SHADOW
+	{
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+			Log << "depth texture created: format=0x" << std::hex << Format << std::dec
+			    << " (" << GetDepthStencilBitCount(Format) << "-bit) "
+			    << Width << "x" << Height << " usage=0x" << std::hex << Usage << std::dec
+			    << (CreateFormat != Format ? " -> substituted INTZ (SC_SHADOW_INTZ)" : "") << "\n";
+	}
 
 	*ppTexture = ProxyAddressLookupTable->FindAddress<Direct3DTexture8>(TextureInterface);
 
@@ -380,7 +881,10 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexBuffer(UINT Length, DWORD
 
 	const HRESULT hr = ProxyInterface->CreateVertexBuffer(Length, Usage, FVF, Pool, &BufferInterface, nullptr);
 	if (FAILED(hr))
+	{
+		LogCreateFailure("CreateVertexBuffer", hr, Length, 0, Usage, FVF, Pool); // WRAPPER
 		return hr;
+	}
 
 	*ppVertexBuffer = ProxyAddressLookupTable->FindAddress<Direct3DVertexBuffer8>(BufferInterface);
 
@@ -397,7 +901,10 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateIndexBuffer(UINT Length, DWORD 
 
 	const HRESULT hr = ProxyInterface->CreateIndexBuffer(Length, Usage, Format, Pool, &BufferInterface, nullptr);
 	if (FAILED(hr))
+	{
+		LogCreateFailure("CreateIndexBuffer", hr, Length, 0, Usage, Format, Pool); // WRAPPER
 		return hr;
+	}
 
 	*ppIndexBuffer = ProxyAddressLookupTable->FindAddress<Direct3DIndexBuffer8>(BufferInterface);
 
@@ -435,7 +942,14 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateDepthStencilSurface(UINT Width,
 
 	IDirect3DSurface9 *SurfaceInterface = nullptr;
 
-	const HRESULT hr = ProxyInterface->CreateDepthStencilSurface(Width, Height, Format, MultiSample, 0, ZBufferDiscarding, &SurfaceInterface, nullptr);
+	if (IDirect3DSurface9 *DepthSurf = Dof::OnCreateDepthStencil(ProxyInterface, Width, Height, Format, MultiSample)) // DOF
+	{
+		*ppSurface = ProxyAddressLookupTable->FindAddress<Direct3DSurface8>(DepthSurf);
+		return D3D_OK;
+	}
+
+	HRESULT hr = ProxyInterface->CreateDepthStencilSurface(Width, Height, Format, MultiSample, 0, ZBufferDiscarding, &SurfaceInterface, nullptr);
+
 	if (FAILED(hr))
 		return hr;
 
@@ -492,6 +1006,10 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CopyRects(IDirect3DSurface8 *pSourceS
 	if (GetDepthStencilBitCount(SourceDesc.Format) != 0)
 		return D3DERR_INVALIDCALL;
 
+	// A multisampled source can't be locked, read back or sub-rect StretchRect'd: resolve it
+	// once into a cached 1x RT and copy from that.
+	IDirect3DSurface9 *SourceInterface = pSourceSurfaceImpl->GetProxyInterface(); // WRAPPER
+
 	HRESULT hr = D3DERR_INVALIDCALL;
 
 	if (cRects == 0)
@@ -528,9 +1046,25 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CopyRects(IDirect3DSurface8 *pSourceS
 		if (SourceDesc.Pool == D3DPOOL_MANAGED || DestinationDesc.Pool != D3DPOOL_DEFAULT)
 		{
 			hr = D3DERR_INVALIDCALL;
-			if (D3DXLoadSurfaceFromSurface != nullptr)
+
+			// UnrealEd hit-test readback: a default-pool RT isn't lockable, so the D3DX fallback below
+			// fails or reads stale data.
+			if (DestinationDesc.Pool == D3DPOOL_SYSTEMMEM &&
+				SourceDesc.Pool == D3DPOOL_DEFAULT &&
+				(SourceDesc.Usage & D3DUSAGE_RENDERTARGET) != 0 &&
+				SourceDesc.Width == DestinationDesc.Width &&
+				SourceDesc.Height == DestinationDesc.Height &&
+				SourceRect.left == 0 && SourceRect.top == 0 &&
+				SourceRect.right == static_cast<LONG>(SourceDesc.Width) &&
+				SourceRect.bottom == static_cast<LONG>(SourceDesc.Height) &&
+				DestinationRect.left == 0 && DestinationRect.top == 0)
 			{
-				if (SUCCEEDED(D3DXLoadSurfaceFromSurface(pDestinationSurfaceImpl->GetProxyInterface(), nullptr, &DestinationRect, pSourceSurfaceImpl->GetProxyInterface(), nullptr, &SourceRect, D3DX_FILTER_NONE, 0)))
+				hr = ProxyInterface->GetRenderTargetData(SourceInterface, pDestinationSurfaceImpl->GetProxyInterface()); // WRAPPER
+			}
+
+			if (FAILED(hr) && D3DXLoadSurfaceFromSurface != nullptr)
+			{
+				if (SUCCEEDED(D3DXLoadSurfaceFromSurface(pDestinationSurfaceImpl->GetProxyInterface(), nullptr, &DestinationRect, SourceInterface, nullptr, &SourceRect, D3DX_FILTER_NONE, 0)))
 				{
 					// Explicitly call AddDirtyRect on the surface
 					void *pContainer = nullptr;
@@ -546,13 +1080,13 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CopyRects(IDirect3DSurface8 *pSourceS
 		}
 		else if (SourceDesc.Pool == D3DPOOL_DEFAULT)
 		{
-			hr = ProxyInterface->StretchRect(pSourceSurfaceImpl->GetProxyInterface(), &SourceRect, pDestinationSurfaceImpl->GetProxyInterface(), &DestinationRect, D3DTEXF_NONE);
+			hr = ProxyInterface->StretchRect(SourceInterface, &SourceRect, pDestinationSurfaceImpl->GetProxyInterface(), &DestinationRect, D3DTEXF_NONE);
 		}
 		else if (SourceDesc.Pool == D3DPOOL_SYSTEMMEM)
 		{
 			const POINT pt = { DestinationRect.left, DestinationRect.top };
 
-			hr = ProxyInterface->UpdateSurface(pSourceSurfaceImpl->GetProxyInterface(), &SourceRect, pDestinationSurfaceImpl->GetProxyInterface(), &pt);
+			hr = ProxyInterface->UpdateSurface(SourceInterface, &SourceRect, pDestinationSurfaceImpl->GetProxyInterface(), &pt);
 		}
 
 		if (FAILED(hr))
@@ -605,31 +1139,142 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetRenderTarget(IDirect3DSurface8 *pR
 {
 	HRESULT hr;
 
+	IDirect3DSurface9 *RTInterface = (pRenderTarget != nullptr) ? static_cast<Direct3DSurface8 *>(pRenderTarget)->GetProxyInterface() : nullptr;
+	IDirect3DSurface9 *ZStencilInterface = (pNewZStencil != nullptr) ? static_cast<Direct3DSurface8 *>(pNewZStencil)->GetProxyInterface() : nullptr;
+
+	// NV: leaving the offscreen world RT for a z-less helper is the Xbox DOF composite point.
+	Dof::OnLeaveWorldRT(ProxyInterface, RTInterface, pRenderTarget != nullptr, pNewZStencil == nullptr); // DOF
+
 	if (pRenderTarget != nullptr)
 	{
-		auto pRenderTargetImpl = static_cast<Direct3DSurface8 *>(pRenderTarget);
-		hr = ProxyInterface->SetRenderTarget(0, pRenderTargetImpl->GetProxyInterface());
+		hr = ProxyInterface->SetRenderTarget(0, RTInterface);
 		if (FAILED(hr))
 			return hr;
+		Dof::OnRenderTargetSet(RTInterface); // DOF
+		if (FrameDumpArmed && FrameDumpDrawCount <= 4000 && RTInterface != nullptr)
+		{
+			D3DSURFACE_DESC RTDesc = {};
+			RTInterface->GetDesc(&RTDesc);
+			std::ofstream DumpLog(Settings::Path("sc_frame_dump.log"), std::ios::app);
+			if (DumpLog)
+				DumpLog << "-- SETRT after draw #" << FrameDumpDrawCount
+				        << " rt=" << RTDesc.Width << "x" << RTDesc.Height
+				        << " z=" << (pNewZStencil != nullptr ? "set" : "null") << "\n";
+		}
 	}
 
 	if (pNewZStencil != nullptr)
 	{
 		auto pNewZStencilImpl = static_cast<Direct3DSurface8 *>(pNewZStencil);
-		hr = ProxyInterface->SetDepthStencilSurface(pNewZStencilImpl->GetProxyInterface());
+
+		// While swapped, the scratch is the main z to the game until the frame ends.
+		Dof::RedirectZStencil(ZStencilInterface); // DOF
+
+		hr = ProxyInterface->SetDepthStencilSurface(ZStencilInterface);
 		if (FAILED(hr))
 			return hr;
+		Dof::OnZStencilSet(ZStencilInterface); // DOF
 
 		D3DSURFACE_DESC8 Desc = {};
 		pNewZStencilImpl->GetDesc(&Desc);
 
-		CurrentZBufferBitCount = GetDepthStencilBitCount(Desc.Format);
+		// INTZ surfaces report 0 bits, which over-biased decals 256x.
+		CurrentZBufferBitCount = GetDepthBitCountForBias(Desc.Format); // SHADOW
+		if (Debug::DumpEnabled())
+		{
+			static DWORD LastLogged = 0xFFFFFFFF;
+			if (CurrentZBufferBitCount != LastLogged)
+			{
+				LastLogged = CurrentZBufferBitCount;
+				std::ofstream Log(Settings::LogPath(), std::ios::app);
+				if (Log)
+					Log << "depth-bias precision: main z format=0x" << std::hex << Desc.Format << std::dec
+					    << " -> " << CurrentZBufferBitCount << "-bit"
+					    << (GetDepthStencilBitCount(Desc.Format) == 0 ? "  (FOURCC depth, resolved)" : "")
+					    << "\n";
+			}
+		}
 
-		ProxyInterface->SetRenderState(D3DRS_DEPTHBIAS, CalcDepthBias(CurrentZBiasRenderState, CurrentZBufferBitCount));
+		// Caster pass = a depth surface owned by a texture (ZBIAS can't mark it: it is 0 when the light's
+		// Zbias is). The substituted DOF main z is also INTZ-owned and must be excluded.
+		bool CasterPass = false;
+		{
+			IDirect3DTexture9 *Container = nullptr;
+			if (!Dof::MainZBound() && IsShadowMapFormat(Desc.Format) &&
+				SUCCEEDED(pNewZStencilImpl->GetProxyInterface()->GetContainer(IID_IDirect3DTexture9, reinterpret_cast<void **>(&Container))) && Container != nullptr)
+				CasterPass = true;
+
+			// Light-ID diagnostic: one caster pass per shadow light, in frame order.
+			if (CasterPass && !Shadow::InCasterPass()) // SHADOW
+			{
+				Shadow::BeginCasterPass(); // SHADOW
+				// Seed only; the light view is read at the pass's first draw (state blocks bypass SetTransform).
+				Beam::OnCasterPassEnter(LastSetViewMatrix); // BEAM
+				if (FrameDumpArmed)
+				{
+					std::ofstream DumpLog(Settings::Path("sc_frame_dump.log"), std::ios::app);
+					if (DumpLog)
+						DumpLog << "-- caster pass " << (Shadow::LightPassIndex() - 1) << " ENTER (fmt=0x"
+						        << std::hex << Desc.Format << std::dec << ")\n";
+				}
+			}
+
+			// Leaving a caster pass: its depth map is complete.
+			if (!CasterPass && Shadow::InCasterPass() && FrameDumpArmed) // SHADOW
+				DumpShadowCasterMapINTZ(Shadow::LightPassIndex() - 1);
+
+			// Snapshot before a later pass overwrites the shared map.
+			if (!CasterPass && Shadow::InCasterPass()) // SHADOW
+				CaptureBeamSnapshotINTZ(Shadow::LightPassIndex() - 1);
+
+			// Released on leave so it never pins a default-pool texture across Reset.
+			Beam::SetCasterMap(CasterPass ? Container : nullptr); // BEAM
+			if (!CasterPass && Container != nullptr)
+				Container->Release();
+		}
+		Shadow::SetInCasterPass(CasterPass); // SHADOW
+
+		if (Shadow::SlopeBias() != 0.0f)
+		{
+			// Slope-scaled bias only while rendering into the shadow map.
+			const float Slope = CasterPass ? Shadow::SlopeBias() : 0.0f;
+			ProxyInterface->SetRenderState(D3DRS_SLOPESCALEDEPTHBIAS, *reinterpret_cast<const DWORD *>(&Slope));
+			if (CasterPass)
+			{
+				const float BiasConstUpload = Shadow::BiasConst();
+				ProxyInterface->SetRenderState(D3DRS_DEPTHBIAS, *reinterpret_cast<const DWORD *>(&BiasConstUpload));
+
+				if (Debug::DumpEnabled())
+				{
+					static bool Logged = false;
+					if (!Logged)
+					{
+						Logged = true;
+						std::ofstream Log(Settings::LogPath(), std::ios::app);
+						if (Log)
+							Log << "shadow caster pass detected: slope=" << Shadow::SlopeBias()
+							    << " slopeBSP=" << Shadow::SlopeBiasBSP()
+							    << " const=" << Shadow::BiasConst() << " applied\n";
+					}
+				}
+			}
+			else
+				ProxyInterface->SetRenderState(D3DRS_DEPTHBIAS, CalcDepthBias(CurrentZBiasRenderState, CurrentZBufferBitCount));
+		}
+		else
+			ProxyInterface->SetRenderState(D3DRS_DEPTHBIAS, CalcDepthBias(CurrentZBiasRenderState, CurrentZBufferBitCount));
 	}
 	else
 	{
 		ProxyInterface->SetDepthStencilSurface(nullptr);
+		// Leaving a caster pass via a z-less bind still completes the map.
+		if (Shadow::InCasterPass() && FrameDumpArmed) // SHADOW
+			DumpShadowCasterMapINTZ(Shadow::LightPassIndex() - 1);
+		if (Shadow::InCasterPass()) // SHADOW
+			CaptureBeamSnapshotINTZ(Shadow::LightPassIndex() - 1);
+		Beam::SetCasterMap(nullptr); // BEAM
+		Shadow::SetInCasterPass(false); // SHADOW
+		Dof::OnZStencilUnbound(); // DOF
 	}
 
 	return D3D_OK;
@@ -660,6 +1305,8 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetDepthStencilSurface(IDirect3DSurfa
 	if (FAILED(hr))
 		return hr;
 
+	Dof::OnGetDepthStencil(SurfaceInterface); // DOF
+
 	*ppZStencilSurface = ProxyAddressLookupTable->FindAddress<Direct3DSurface8>(SurfaceInterface);
 
 	return D3D_OK;
@@ -674,10 +1321,48 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::EndScene()
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::Clear(DWORD Count, const D3DRECT *pRects, DWORD Flags, D3DCOLOR Color, float Z, DWORD Stencil)
 {
+	// Before a game Clear too, or the restore would resurrect the previous frame over it.
+	PostFX::RestorePreFXBackBuffer(ProxyInterface); // POSTFX
+
+	if (FrameDumpArmed && FrameDumpDrawCount <= 4000)
+	{
+		std::ofstream DumpLog(Settings::Path("sc_frame_dump.log"), std::ios::app);
+		if (DumpLog)
+		{
+			D3DSURFACE_DESC RTDesc = {};
+			IDirect3DSurface9 *RT = nullptr;
+			if (SUCCEEDED(ProxyInterface->GetRenderTarget(0, &RT)) && RT != nullptr)
+			{
+				RT->GetDesc(&RTDesc);
+				RT->Release();
+			}
+			DumpLog << "-- CLEAR after draw #" << FrameDumpDrawCount
+			        << " flags=0x" << std::hex << Flags << std::dec
+			        << " rt=" << RTDesc.Width << "x" << RTDesc.Height
+			        << " ds=" << (Dof::MainZBound() ? "MAINZ" : "other/none")
+			        << " rects=" << Count << "\n";
+		}
+	}
+
+	// A main-z clear after the world is drawn swaps buffers instead (the driver rejects depth
+	// StretchRect), so the world depth survives for the composite.
+	Dof::OnClearZ(ProxyInterface, Count, Flags); // DOF
+
 	return ProxyInterface->Clear(Count, pRects, Flags, Color, Z, Stencil);
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetTransform(D3DTRANSFORMSTATETYPE State, const D3DMATRIX *pMatrix)
 {
+	// Fixed-function texture transforms generate the projective shadow lookup coordinate.
+	if (pMatrix != nullptr && State >= D3DTS_TEXTURE0 && // SHADOW
+		State < D3DTS_TEXTURE0 + SHADOW_ADDR_STAGES)
+	{
+		GameTexMatrix[State - D3DTS_TEXTURE0] = *pMatrix;
+		GameTexMatrixSet[State - D3DTS_TEXTURE0] = true;
+	}
+	// Pass-enter seed only: the game may set the next projector's view before the pass exits,
+	// so this must never overwrite the captured light view.
+	if (pMatrix != nullptr && State == D3DTS_VIEW)
+		std::memcpy(LastSetViewMatrix, pMatrix, sizeof(LastSetViewMatrix));
 	return ProxyInterface->SetTransform(State, pMatrix);
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetTransform(D3DTRANSFORMSTATETYPE State, D3DMATRIX *pMatrix)
@@ -702,7 +1387,12 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetViewport(const D3DVIEWPORT8 *pView
 			return D3DERR_INVALIDCALL;
 	}
 
-	return ProxyInterface->SetViewport(pViewport);
+	const HRESULT hr = ProxyInterface->SetViewport(pViewport);
+	if (SUCCEEDED(hr))
+	{
+		Dof::OnSetViewport(pViewport); // DOF
+	}
+	return hr;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetViewport(D3DVIEWPORT8 *pViewport)
 {
@@ -767,12 +1457,54 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetRenderState(D3DRENDERSTATETYPE Sta
 {
 	HRESULT hr;
 
+	// SC_FOGDUMP: game writes only (the wrapper's own go straight to the proxy), deduped on (state,value).
+	if (Fog::DumpEnabled()) // FOG
+	{
+		if (const char *const Name = Fog::StateName(State))
+		{
+			static std::set<std::pair<DWORD, DWORD>> SeenFogWrites;
+			static int FogWritesLogged = 0;
+			const std::pair<DWORD, DWORD> Key(static_cast<DWORD>(State), Value);
+			if (FogWritesLogged < 64 && SeenFogWrites.insert(Key).second)
+			{
+				++FogWritesLogged;
+				std::ofstream Log(Settings::LogPath(), std::ios::app);
+				if (Log)
+					Log << "SC_FOGDUMP: game set D3DRS_" << Name << " = "
+					    << Fog::StateValue(State, Value)
+					    << (IsRecordingState ? "  [inside a state block]" : "") << "\n";
+			}
+		}
+	}
+
+	// Mirror the states the per-draw hooks read; not while recording (those writes go into the block).
+	if (!IsRecordingState)
+	{
+		switch (static_cast<DWORD>(State))
+		{
+		case D3DRS_FOGENABLE:        MirrorFogEnable = Value; break;
+		case D3DRS_FOGCOLOR:         MirrorFogColor = Value; break;
+		case D3DRS_ALPHABLENDENABLE: MirrorAlphaBlendEnable = Value; break;
+		case D3DRS_SRCBLEND:         MirrorSrcBlend = Value; break;
+		case D3DRS_DESTBLEND:        MirrorDestBlend = Value; break;
+		case D3DRS_ZWRITEENABLE:     MirrorZWriteEnable = Value; break;
+		}
+	}
+
 	switch (static_cast<DWORD>(State))
 	{
 	case D3DRS_ZVISIBLE:
 	case D3DRS_PATCHSEGMENTS:
 	case D3DRS_LINEPATTERN:
 		return D3D_OK;
+	case D3DRS_ZENABLE:
+		// View-Z reconstruction differs for w-buffered (linear) and z-buffered depth.
+		Dof::SetUsesWBuffer(Value == D3DZB_USEW); // DOF
+		return ProxyInterface->SetRenderState(State, Value);
+	case D3DRS_ZFUNC:
+		// UI draws with zfunc=ALWAYS; only z-tested draws count as a rendered world.
+		Dof::SetZFuncAlways(Value == D3DCMP_ALWAYS); // DOF
+		return ProxyInterface->SetRenderState(State, Value);
 	case D3DRS_SOFTWAREVERTEXPROCESSING:
 		// SWVP can be modified by this render state only on devices
 		// created with the D3DCREATE_MIXED_VERTEXPROCESSING flag
@@ -788,6 +1520,21 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetRenderState(D3DRENDERSTATETYPE Sta
 		return hr;
 	case D3DRS_ZBIAS:
 		CurrentZBiasRenderState = Value;
+		// SC_SHADOW_DUMP: shows whether the lights' Zbias property flows through ZBIAS.
+		if (Debug::DumpEnabled()) // SHADOW
+		{
+			static std::set<DWORD> SeenZBias;
+			if (SeenZBias.insert(Value).second && SeenZBias.size() <= 32)
+			{
+				std::ofstream Log(Settings::LogPath(), std::ios::app);
+				if (Log)
+					Log << "game set D3DRS_ZBIAS = " << Value
+					    << " (as float bits: " << *reinterpret_cast<const float *>(&Value) << ")\n";
+			}
+		}
+		// In the caster pass the slope-scaled bias owns the depth offset: swallow the game's ZBIAS.
+		if (Shadow::SlopeBias() != 0.0f && Shadow::InCasterPass())
+			return D3D_OK;
 		Value = CalcDepthBias(Value, CurrentZBufferBitCount);
 		State = D3DRS_DEPTHBIAS;
 	default:
@@ -863,7 +1610,11 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::ApplyStateBlock(DWORD Token)
 	if (StateBlockTokens.find(Token) == StateBlockTokens.end())
 		return D3D_OK;
 
-	return reinterpret_cast<IDirect3DStateBlock9 *>(Token)->Apply();
+	const HRESULT hr = reinterpret_cast<IDirect3DStateBlock9 *>(Token)->Apply();
+	// State blocks replay render states without passing through SetRenderState.
+	if (SUCCEEDED(hr))
+		SyncRenderStateMirror(); // WRAPPER
+	return hr;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::CaptureStateBlock(DWORD Token)
 {
@@ -966,29 +1717,96 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetTexture(DWORD Stage, IDirect3DBase
 
 	return D3D_OK;
 }
+
+// Called at create, Reset and ApplyStateBlock: the only points that bypass SetRenderState.
+void Direct3DDevice8::SyncRenderStateMirror()
+{
+	ProxyInterface->GetRenderState(D3DRS_FOGENABLE, &MirrorFogEnable);
+	ProxyInterface->GetRenderState(D3DRS_FOGCOLOR, &MirrorFogColor);
+	ProxyInterface->GetRenderState(D3DRS_ALPHABLENDENABLE, &MirrorAlphaBlendEnable);
+	ProxyInterface->GetRenderState(D3DRS_SRCBLEND, &MirrorSrcBlend);
+	ProxyInterface->GetRenderState(D3DRS_DESTBLEND, &MirrorDestBlend);
+	ProxyInterface->GetRenderState(D3DRS_ZWRITEENABLE, &MirrorZWriteEnable);
+}
+
+// For the wrapper's own save/restore overrides: keeps the mirror equal to the live device value.
+void Direct3DDevice8::SetRenderStateMirrored(D3DRENDERSTATETYPE State, DWORD Value)
+{
+	ProxyInterface->SetRenderState(State, Value);
+	switch (static_cast<DWORD>(State))
+	{
+	case D3DRS_FOGENABLE:        MirrorFogEnable = Value; break;
+	case D3DRS_FOGCOLOR:         MirrorFogColor = Value; break;
+	case D3DRS_ALPHABLENDENABLE: MirrorAlphaBlendEnable = Value; break;
+	case D3DRS_SRCBLEND:         MirrorSrcBlend = Value; break;
+	case D3DRS_DESTBLEND:        MirrorDestBlend = Value; break;
+	case D3DRS_ZWRITEENABLE:     MirrorZWriteEnable = Value; break;
+	}
+}
+
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetTexture(DWORD Stage, IDirect3DBaseTexture8 *pTexture)
 {
-	if (pTexture == nullptr)
-		return ProxyInterface->SetTexture(Stage, nullptr);
+	IDirect3DBaseTexture9 *BaseTextureInterface = nullptr;
+	bool IsDepthTexture = false; // SHADOW
 
-	IDirect3DBaseTexture9 *BaseTextureInterface;
-
-	switch (pTexture->GetType())
+	if (pTexture != nullptr)
 	{
-	case D3DRTYPE_TEXTURE:
-		BaseTextureInterface = static_cast<Direct3DTexture8 *>(pTexture)->GetProxyInterface();
-		break;
-	case D3DRTYPE_VOLUMETEXTURE:
-		BaseTextureInterface = static_cast<Direct3DVolumeTexture8 *>(pTexture)->GetProxyInterface();
-		break;
-	case D3DRTYPE_CUBETEXTURE:
-		BaseTextureInterface = static_cast<Direct3DCubeTexture8 *>(pTexture)->GetProxyInterface();
-		break;
-	default:
-		return D3DERR_INVALIDCALL;
+		switch (pTexture->GetType())
+		{
+		case D3DRTYPE_TEXTURE:
+		{
+			Direct3DTexture8 *const TextureWrapper = static_cast<Direct3DTexture8 *>(pTexture);
+			BaseTextureInterface = TextureWrapper->GetProxyInterface();
+
+			// Not cacheable on the wrapper: D3D9 can recycle the texture's address under the same wrapper.
+			// FOURCC formats report 0 bits and fall back to 24-bit downstream.
+			D3DSURFACE_DESC LevelDesc;
+			if (SUCCEEDED(TextureWrapper->GetProxyInterface()->GetLevelDesc(0, &LevelDesc)) && IsShadowMapFormat(LevelDesc.Format)) // SHADOW
+			{
+				IsDepthTexture = true;
+				Shadow::SetMapDesc(GetDepthStencilBitCount(LevelDesc.Format), LevelDesc.Width, LevelDesc.Height); // SHADOW
+			}
+			break;
+		}
+		case D3DRTYPE_VOLUMETEXTURE:
+			BaseTextureInterface = static_cast<Direct3DVolumeTexture8 *>(pTexture)->GetProxyInterface();
+			break;
+		case D3DRTYPE_CUBETEXTURE:
+			BaseTextureInterface = static_cast<Direct3DCubeTexture8 *>(pTexture)->GetProxyInterface();
+			break;
+		default:
+			return D3DERR_INVALIDCALL;
+		}
 	}
 
-	return ProxyInterface->SetTexture(Stage, BaseTextureInterface);
+	const HRESULT hr = ProxyInterface->SetTexture(Stage, BaseTextureInterface);
+
+	if (SUCCEEDED(hr))
+		Aniso::OnTextureBound(ProxyInterface, Stage, IsDepthTexture); // ANISO
+
+	// Stage 2 carries the depth map during beam volume draws.
+	if (Stage == 2 && SUCCEEDED(hr))
+		Beam::SetMapOnStage2(IsDepthTexture); // BEAM
+
+	// Only stage 0 decides a shadow-map sampling pass; ReevaluateShadowPS owns the PS and TTFF state.
+	if (Stage == 0 && SUCCEEDED(hr))
+	{
+		if (IsDepthTexture && !Shadow::MapBound())
+		{
+			Shadow::SetMapBound(true); // SHADOW
+			ApplyForcedShadowSampler();
+			DumpCurrentShadowShader();
+			ReevaluateShadowPS();
+		}
+		else if (!IsDepthTexture && Shadow::MapBound())
+		{
+			Shadow::SetMapBound(false); // SHADOW
+			RestoreGameShadowSampler();
+			ReevaluateShadowPS();
+		}
+	}
+
+	return hr;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetTextureStageState(DWORD Stage, D3DTEXTURESTAGESTATETYPE Type, DWORD *pValue)
 {
@@ -1005,6 +1823,8 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetTextureStageState(DWORD Stage, D3D
 	case D3DTSS_MAGFILTER:
 		return ProxyInterface->GetSamplerState(Stage, D3DSAMP_MAGFILTER, pValue);
 	case D3DTSS_MINFILTER:
+		if (Aniso::OnGetMinFilter(Stage, pValue)) // ANISO
+			return D3D_OK;
 		return ProxyInterface->GetSamplerState(Stage, D3DSAMP_MINFILTER, pValue);
 	case D3DTSS_MIPFILTER:
 		return ProxyInterface->GetSamplerState(Stage, D3DSAMP_MIPFILTER, pValue);
@@ -1013,7 +1833,13 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetTextureStageState(DWORD Stage, D3D
 	case D3DTSS_MAXMIPLEVEL:
 		return ProxyInterface->GetSamplerState(Stage, D3DSAMP_MAXMIPLEVEL, pValue);
 	case D3DTSS_MAXANISOTROPY:
+		if (Aniso::OnGetMaxAnisotropy(Stage, pValue)) // ANISO
+			return D3D_OK;
 		return ProxyInterface->GetSamplerState(Stage, D3DSAMP_MAXANISOTROPY, pValue);
+	case D3DTSS_TEXTURETRANSFORMFLAGS:
+		if (Shadow::OnGetTextureTransformFlags(Stage, pValue)) // SHADOW
+			return D3D_OK;
+		return ProxyInterface->GetTextureStageState(Stage, Type, pValue);
 	default:
 		return ProxyInterface->GetTextureStageState(Stage, Type, pValue);
 	}
@@ -1023,19 +1849,27 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetTextureStageState(DWORD Stage, D3D
 	switch (static_cast<DWORD>(Type))
 	{
 	case D3DTSS_ADDRESSU:
+		if (Shadow::OnSetSamplerAddress(Stage, Type, Value)) // SHADOW
+			return D3D_OK;
 		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_ADDRESSU, Value);
 	case D3DTSS_ADDRESSV:
+		if (Shadow::OnSetSamplerAddress(Stage, Type, Value)) // SHADOW
+			return D3D_OK;
 		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_ADDRESSV, Value);
 	case D3DTSS_ADDRESSW:
+		if (Shadow::OnSetSamplerAddress(Stage, Type, Value)) // SHADOW
+			return D3D_OK;
 		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_ADDRESSW, Value);
 	case D3DTSS_BORDERCOLOR:
+		if (Shadow::OnSetSamplerAddress(Stage, Type, Value)) // SHADOW
+			return D3D_OK;
 		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_BORDERCOLOR, Value);
 	case D3DTSS_MAGFILTER:
 		if (Value == D3DTEXF_FLATCUBIC || Value == D3DTEXF_GAUSSIANCUBIC)
 			Value = D3DTEXF_LINEAR;
 		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_MAGFILTER, Value);
 	case D3DTSS_MINFILTER:
-		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_MINFILTER, Value);
+		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_MINFILTER, Aniso::OnSetMinFilter(Stage, Value)); // ANISO
 	case D3DTSS_MIPFILTER:
 		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_MIPFILTER, Value);
 	case D3DTSS_MIPMAPLODBIAS:
@@ -1043,7 +1877,11 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetTextureStageState(DWORD Stage, D3D
 	case D3DTSS_MAXMIPLEVEL:
 		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_MAXMIPLEVEL, Value);
 	case D3DTSS_MAXANISOTROPY:
-		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_MAXANISOTROPY, Value);
+		return ProxyInterface->SetSamplerState(Stage, D3DSAMP_MAXANISOTROPY, Aniso::OnSetMaxAnisotropy(Stage, Value)); // ANISO
+	case D3DTSS_TEXTURETRANSFORMFLAGS:
+		if (Shadow::OnSetTextureTransformFlags(Stage, Value)) // SHADOW
+			return D3D_OK;
+		return ProxyInterface->SetTextureStageState(Stage, D3DTSS_TEXTURETRANSFORMFLAGS, Value);
 	default:
 		return ProxyInterface->SetTextureStageState(Stage, Type, Value);
 	}
@@ -1151,26 +1989,151 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetCurrentTexturePalette(UINT *pPalet
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawPrimitive(D3DPRIMITIVETYPE PrimitiveType, UINT StartVertex, UINT PrimitiveCount)
 {
+	PostFX::RestorePreFXBackBuffer(ProxyInterface); // POSTFX
+	Dof::OnDrawGate(ProxyInterface, CurrentPixelShaderHandle); // DOF
+	PostFX::MarkFrameDirty(); // POSTFX
+	Dof::OnMainZDraw(ProxyInterface, CurrentVertexShaderHandle); // DOF
 	ApplyClipPlanes();
+	LogFrameDumpDraw("DP", PrimitiveType, PrimitiveCount);
+	CaptureCasterPassViewMaybe(); // BEAM
+	DWORD SavedBlend = 0, SavedTTFF[SHADOW_ADDR_STAGES] = {};
+	const bool BlendOverridden = BeginShadowDraw(SavedBlend);
+	bool BeamTTFFOverridden = false, BeamPSOverridden = false;
+	BeginBeamDraw(SavedTTFF, BeamTTFFOverridden, BeamPSOverridden);
+	// Grazing BSP caster fans get a slope bias that erases them from the map (light leaks
+	// through walls); use the BSP slope value for this draw.
+	const bool CasterBSPOverridden = BeginCasterBSPDraw();
+	SpecFixState SpecSaved;
+	BeginSpecFixDraw(SpecSaved);
+	if (SpecCaptureArmed)
+	{
+		SpecCaptureDraw Cap;
+		Cap.Func = "DP"; Cap.PrimType = PrimitiveType; Cap.PrimCount = PrimitiveCount;
+		Cap.Indexed = false; Cap.StartVertex = StartVertex;
+		MaybeCaptureSpecularDraw(Cap);
+	}
+	// The glow-extraction quad arrives as a non-indexed strip.
+	IDirect3DBaseTexture9 *GlowSavedTex = nullptr; // GLOW
+	IDirect3DPixelShader9 *GlowSavedPS = nullptr;  // GLOW
+	Glow::OnBeginDraw(ProxyInterface, PrimitiveType, StartVertex, PrimitiveCount, false, GlowSavedTex, GlowSavedPS); // GLOW
+	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
+	Fog::State FogSaved; // FOG
+	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
 	ProxyInterface->DrawPrimitive(PrimitiveType, StartVertex, PrimitiveCount);
+	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
+	Glow::OnEndDraw(ProxyInterface, GlowSavedTex, GlowSavedPS); // GLOW
+	EndSpecFixDraw(SpecSaved);
+	EndCasterBSPDraw(CasterBSPOverridden);
+	EndBeamDraw(BeamTTFFOverridden, SavedTTFF, BeamPSOverridden);
+	EndShadowDraw(BlendOverridden, SavedBlend);
 	return D3D_OK;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawIndexedPrimitive(D3DPRIMITIVETYPE PrimitiveType, UINT MinIndex, UINT NumVertices, UINT StartIndex, UINT PrimitiveCount)
 {
+	PostFX::RestorePreFXBackBuffer(ProxyInterface); // POSTFX
+	Dof::OnDrawGate(ProxyInterface, CurrentPixelShaderHandle); // DOF
+	PostFX::MarkFrameDirty(); // POSTFX
+	Dof::OnMainZDraw(ProxyInterface, CurrentVertexShaderHandle); // DOF
 	ApplyClipPlanes();
+	LogFrameDumpDraw("DIP", PrimitiveType, PrimitiveCount);
+	CaptureCasterPassViewMaybe(); // BEAM
+	DWORD SavedBlend = 0, SavedTTFF[SHADOW_ADDR_STAGES] = {};
+	const bool BlendOverridden = BeginShadowDraw(SavedBlend);
+	bool BeamTTFFOverridden = false, BeamPSOverridden = false;
+	BeginBeamDraw(SavedTTFF, BeamTTFFOverridden, BeamPSOverridden);
+	SpecFixState SpecSaved;
+	BeginSpecFixDraw(SpecSaved);
+	if (SpecCaptureArmed)
+	{
+		SpecCaptureDraw Cap;
+		Cap.Func = "DIP"; Cap.PrimType = PrimitiveType; Cap.PrimCount = PrimitiveCount;
+		Cap.Indexed = true; Cap.MinIndex = MinIndex; Cap.NumVertices = NumVertices;
+		Cap.StartIndex = StartIndex; Cap.BaseVertexIndex = CurrentBaseVertexIndex;
+		MaybeCaptureSpecularDraw(Cap);
+	}
+	// In case another build submits the extraction quad as a DIP.
+	IDirect3DBaseTexture9 *GlowSavedTex = nullptr; // GLOW
+	IDirect3DPixelShader9 *GlowSavedPS = nullptr;  // GLOW
+	Glow::OnBeginDraw(ProxyInterface, PrimitiveType, 0, 0, true, GlowSavedTex, GlowSavedPS); // GLOW
+	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
+	Fog::State FogSaved; // FOG
+	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
 	ProxyInterface->DrawIndexedPrimitive(PrimitiveType, CurrentBaseVertexIndex, MinIndex, NumVertices, StartIndex, PrimitiveCount);
+	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
+	Glow::OnEndDraw(ProxyInterface, GlowSavedTex, GlowSavedPS); // GLOW
+	EndSpecFixDraw(SpecSaved);
+	EndBeamDraw(BeamTTFFOverridden, SavedTTFF, BeamPSOverridden);
+	EndShadowDraw(BlendOverridden, SavedBlend);
 	return D3D_OK;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawPrimitiveUP(D3DPRIMITIVETYPE PrimitiveType, UINT PrimitiveCount, const void *pVertexStreamZeroData, UINT VertexStreamZeroStride)
 {
+	PostFX::RestorePreFXBackBuffer(ProxyInterface); // POSTFX
+	Dof::OnDrawGate(ProxyInterface, CurrentPixelShaderHandle); // DOF
+	PostFX::MarkFrameDirty(); // POSTFX
+	Dof::OnMainZDraw(ProxyInterface, CurrentVertexShaderHandle); // DOF
 	ApplyClipPlanes();
+	LogFrameDumpDraw("DPUP", PrimitiveType, PrimitiveCount);
+	CaptureCasterPassViewMaybe(); // BEAM
+	DWORD SavedBlend = 0, SavedTTFF[SHADOW_ADDR_STAGES] = {};
+	const bool BlendOverridden = BeginShadowDraw(SavedBlend);
+	bool BeamTTFFOverridden = false, BeamPSOverridden = false;
+	BeginBeamDraw(SavedTTFF, BeamTTFFOverridden, BeamPSOverridden);
+	SpecFixState SpecSaved;
+	BeginSpecFixDraw(SpecSaved);
+	if (SpecCaptureArmed)
+	{
+		SpecCaptureDraw Cap;
+		Cap.Func = "DPUP"; Cap.PrimType = PrimitiveType; Cap.PrimCount = PrimitiveCount;
+		Cap.Indexed = false; Cap.UPVertexData = pVertexStreamZeroData; Cap.UPVertexStride = VertexStreamZeroStride;
+		MaybeCaptureSpecularDraw(Cap);
+	}
+	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
+	Fog::State FogSaved; // FOG
+	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
 	ProxyInterface->DrawPrimitiveUP(PrimitiveType, PrimitiveCount, pVertexStreamZeroData, VertexStreamZeroStride);
+	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
+	EndSpecFixDraw(SpecSaved);
+	EndBeamDraw(BeamTTFFOverridden, SavedTTFF, BeamPSOverridden);
+	EndShadowDraw(BlendOverridden, SavedBlend);
 	return D3D_OK;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawIndexedPrimitiveUP(D3DPRIMITIVETYPE PrimitiveType, UINT MinVertexIndex, UINT NumVertexIndices, UINT PrimitiveCount, const void *pIndexData, D3DFORMAT IndexDataFormat, const void *pVertexStreamZeroData, UINT VertexStreamZeroStride)
 {
+	PostFX::RestorePreFXBackBuffer(ProxyInterface); // POSTFX
+	Dof::OnDrawGate(ProxyInterface, CurrentPixelShaderHandle); // DOF
+	PostFX::MarkFrameDirty(); // POSTFX
+	Dof::OnMainZDraw(ProxyInterface, CurrentVertexShaderHandle); // DOF
 	ApplyClipPlanes();
+	LogFrameDumpDraw("DIPUP", PrimitiveType, PrimitiveCount);
+	CaptureCasterPassViewMaybe(); // BEAM
+	DWORD SavedBlend = 0, SavedTTFF[SHADOW_ADDR_STAGES] = {};
+	const bool BlendOverridden = BeginShadowDraw(SavedBlend);
+	bool BeamTTFFOverridden = false, BeamPSOverridden = false;
+	BeginBeamDraw(SavedTTFF, BeamTTFFOverridden, BeamPSOverridden);
+	SpecFixState SpecSaved;
+	BeginSpecFixDraw(SpecSaved);
+	if (SpecCaptureArmed)
+	{
+		SpecCaptureDraw Cap;
+		Cap.Func = "DIPUP"; Cap.PrimType = PrimitiveType; Cap.PrimCount = PrimitiveCount;
+		Cap.Indexed = true; Cap.MinIndex = MinVertexIndex; Cap.NumVertices = NumVertexIndices;
+		Cap.UPIndexData = pIndexData; Cap.UPIndexFormat = IndexDataFormat;
+		Cap.UPVertexData = pVertexStreamZeroData; Cap.UPVertexStride = VertexStreamZeroStride;
+		MaybeCaptureSpecularDraw(Cap);
+	}
+	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
+	Fog::State FogSaved; // FOG
+	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
 	ProxyInterface->DrawIndexedPrimitiveUP(PrimitiveType, MinVertexIndex, NumVertexIndices, PrimitiveCount, pIndexData, IndexDataFormat, pVertexStreamZeroData, VertexStreamZeroStride);
+	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
+	EndSpecFixDraw(SpecSaved);
+	EndBeamDraw(BeamTTFFOverridden, SavedTTFF, BeamPSOverridden);
+	EndShadowDraw(BlendOverridden, SavedBlend);
 	return D3D_OK;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::ProcessVertices(UINT SrcStartIndex, UINT DestIndex, UINT VertexCount, IDirect3DVertexBuffer8 *pDestBuffer, DWORD Flags)
@@ -1197,9 +2160,19 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 	UINT ElementIndex = 0;
 	const UINT ElementLimit = 32;
 	std::string ConstantsCode;
+	std::vector<VertexShaderInfo::DeclConstant> DeclConstants; // DEBUG
 	WORD Stream = 0, Offset = 0;
 	DWORD VertexShaderInputs[ElementLimit];
 	D3DVERTEXELEMENT9 VertexElements[ElementLimit];
+
+	// Keep a verbatim copy of the D3D8 declaration for the frame-dump diagnostics.
+	std::vector<DWORD> DeclTokens; // DEBUG
+	for (const DWORD *TokenPtr = pDeclaration; DeclTokens.size() < 128; ++TokenPtr)
+	{
+		DeclTokens.push_back(*TokenPtr);
+		if (*TokenPtr == 0xFFFFFFFF) // D3DVSD_END
+			break;
+	}
 
 #ifndef D3D8TO9NOLOG
 	LOG << "> Translating vertex declaration ..." << std::endl;
@@ -1330,13 +2303,16 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 			const DWORD RegisterCount = 4 * ((Token & D3DVSD_CONSTCOUNTMASK) >> D3DVSD_CONSTCOUNTSHIFT);
 			DWORD Address = (Token & D3DVSD_CONSTADDRESSMASK) >> D3DVSD_CONSTADDRESSSHIFT;
 
+			// DEBUG -- not emitted as 'def': SetVertexShader loads them like D3D8 did.
 			for (DWORD RegisterIndex = 0; RegisterIndex < RegisterCount; RegisterIndex += 4, ++Address)
 			{
-				ConstantsCode += "    def c" + std::to_string(Address) + ", " +
-					std::to_string(*reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 1])) + ", " +
-					std::to_string(*reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 2])) + ", " +
-					std::to_string(*reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 3])) + ", " +
-					std::to_string(*reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 4])) + " /* vertex declaration constant */\n";
+				VertexShaderInfo::DeclConstant Constant; // DEBUG
+				Constant.Register = Address;
+				Constant.Value[0] = *reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 1]);
+				Constant.Value[1] = *reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 2]);
+				Constant.Value[2] = *reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 3]);
+				Constant.Value[3] = *reinterpret_cast<const float *>(&pDeclaration[RegisterIndex + 4]);
+				DeclConstants.push_back(Constant);
 			}
 
 			pDeclaration += RegisterCount;
@@ -1358,6 +2334,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 
 	HRESULT hr;
 	VertexShaderInfo *ShaderInfo;
+	std::string OriginalShaderSource; // SHADOW
 
 	if (pFunction != nullptr)
 	{
@@ -1421,6 +2398,9 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 #ifndef D3D8TO9NOLOG
 		LOG << "> Dumping original shader assembly:" << std::endl << std::endl << SourceCode << std::endl;
 #endif
+
+		// Keep a copy of the game's original assembly for the shadow-shader dumper.
+		OriginalShaderSource = SourceCode; // SHADOW
 
 		const size_t VersionPosition = SourceCode.find("vs_1_");
 
@@ -1606,6 +2586,24 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 		}
 
 		ShaderInfo = new VertexShaderInfo();
+		ShaderInfo->Source = OriginalShaderSource;
+		ShaderInfo->DeclConstants = DeclConstants;
+		ShaderInfo->DeclTokens = DeclTokens;
+		ShaderInfo->Elements.assign(VertexElements, VertexElements + ElementIndex + 1);
+		ShaderInfo->IsBeamShader = IsBeamVSSource(OriginalShaderSource); // BEAM
+		if (ShaderInfo->IsBeamShader && Debug::DumpEnabled())
+		{
+			std::ofstream Log(Settings::LogPath(), std::ios::app);
+			if (Log)
+				Log << "fingerprinted light-beam VS\n";
+		}
+		ShaderInfo->IsSpecPassthrough = IsSpecPassVSSource(OriginalShaderSource);
+		if (ShaderInfo->IsSpecPassthrough && Debug::DumpEnabled())
+		{
+			std::ofstream Log(Settings::LogPath(), std::ios::app);
+			if (Log)
+				Log << "fingerprinted multi-pass layer passthrough VS (SC_SPECFIX candidate)\n";
+		}
 
 		hr = ProxyInterface->CreateVertexShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &ShaderInfo->Shader);
 
@@ -1615,6 +2613,9 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 	{
 		ShaderInfo = new VertexShaderInfo();
 		ShaderInfo->Shader = nullptr;
+		ShaderInfo->DeclConstants = DeclConstants; // DEBUG
+		ShaderInfo->DeclTokens = DeclTokens;
+		ShaderInfo->Elements.assign(VertexElements, VertexElements + ElementIndex + 1);
 
 		hr = D3D_OK;
 	}
@@ -1643,7 +2644,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 #ifndef D3D8TO9NOLOG
 			LOG << "> 'IDirect3DDevice9::CreateVertexDeclaration' failed with error code " << std::hex << hr << std::dec << "!" << std::endl;
 #endif
-			if (ShaderInfo->Shader != nullptr) 
+			if (ShaderInfo->Shader != nullptr)
 			{
 				ShaderInfo->Shader->Release();
 			}
@@ -1674,6 +2675,9 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetVertexShader(DWORD Handle)
 		hr = ProxyInterface->SetFVF(Handle);
 
 		CurrentVertexShaderHandle = 0;
+		CurrentFVF = Handle;
+		Beam::SetVSIsBeam(false); // BEAM
+		CurrentVSIsSpecPass = false;
 	}
 	else
 	{
@@ -1684,7 +2688,16 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetVertexShader(DWORD Handle)
 		ProxyInterface->SetVertexDeclaration(ShaderInfo->Declaration);
 
 		if (SUCCEEDED(hr))
+		{
 			CurrentVertexShaderHandle = Handle;
+			CurrentFVF = 0;
+			Beam::SetVSIsBeam(ShaderInfo->IsBeamShader); // BEAM
+			CurrentVSIsSpecPass = ShaderInfo->IsSpecPassthrough;
+
+			// D3D8 reloads declaration constants on every SetVertexShader.
+			for (const VertexShaderInfo::DeclConstant &Constant : ShaderInfo->DeclConstants)
+				ProxyInterface->SetVertexShaderConstantF(Constant.Register, Constant.Value, 1);
+		}
 	}
 
 	return hr;
@@ -1722,7 +2735,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DeleteVertexShader(DWORD Handle)
 	const DWORD HandleMagic = Handle << 1;
 	VertexShaderInfo *const ShaderInfo = reinterpret_cast<VertexShaderInfo *>(HandleMagic);
 
-	if (ShaderInfo->Shader != nullptr) 
+	if (ShaderInfo->Shader != nullptr)
 	{
 		ShaderInfo->Shader->Release();
 		VertexShaderAndDeclarationCount--;
@@ -1737,8 +2750,23 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DeleteVertexShader(DWORD Handle)
 
 	return D3D_OK;
 }
+
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetVertexShaderConstant(DWORD Register, const void *pConstantData, DWORD ConstantCount)
 {
+	// Low registers are per-draw transform traffic and would swamp the log.
+	if (FrameDumpArmed && Register >= 48) // DEBUG
+	{
+		std::ofstream Log(Settings::Path("sc_frame_dump.log"), std::ios::app);
+		if (Log)
+		{
+			const float *F = static_cast<const float *>(pConstantData);
+			Log << "  SetVSConst c" << Register << " x" << ConstantCount;
+			for (DWORD i = 0; i < ConstantCount && i < 4; ++i)
+				Log << " (" << F[i * 4] << ", " << F[i * 4 + 1] << ", " << F[i * 4 + 2] << ", " << F[i * 4 + 3] << ")";
+			Log << "\n";
+		}
+	}
+
 	return ProxyInterface->SetVertexShaderConstantF(Register, static_cast<const float *>(pConstantData), ConstantCount);
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetVertexShaderConstant(DWORD Register, void *pConstantData, DWORD ConstantCount)
@@ -1867,6 +2895,12 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreatePixelShader(const DWORD *pFunct
 		return D3DERR_INVALIDCALL;
 	}
 
+	// The stock shader is created untouched; the green twin is built at the end.
+	const bool NVComposite = NightVision::IsCompositeShader(pFunction); // NIGHTVISION
+
+	// Created untouched; the handle lets the draw-time redirect recognise its draws.
+	const bool GlowExtract = Glow::IsExtractShader(pFunction); // GLOW
+
 	ID3DXBuffer *Disassembly = nullptr, *Assembly = nullptr, *ErrorBuffer = nullptr;
 
 	HRESULT hr = D3DERR_INVALIDCALL;
@@ -1938,6 +2972,22 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreatePixelShader(const DWORD *pFunct
 	SourceCode = std::regex_replace(SourceCode,
 		std::regex("(add)([_satxd248]*) (r[0-9][\\.wxyz]*), ((1-|)[crtv][0-9][\\.wxyz_abdis2]*), (-)(c[0-9][\\.wxyz]*)(_bx2|_bias|_x2|_d[zbwa]|)(?![_\\.wxyz])"),
 		"sub$2 $3, $4, $7$8 /* changed 'add' to 'sub' removed modifier $6 */");
+
+	// Omni-atten ps_1_1 relies on GeForce combiners clamping add r1 to [-1,1]; at float range 1-r1
+	// goes negative and subtracts the light colour (blue halo on meshes).
+	if (SourceCode.find("1-r1") != std::string::npos && // BEAM
+	    SourceCode.find("add r1, t0, t1") != std::string::npos)
+	{
+		SourceCode = std::regex_replace(SourceCode,
+			std::regex("add (r1, t0, t1)"),
+			"add_sat $1 /* SC omni-atten: restore the GF-era [-1,1] combiner clamp */");
+		if (Debug::DumpEnabled())
+		{
+			std::ofstream ShadowLog(Settings::LogPath(), std::ios::app);
+			if (ShadowLog)
+				ShadowLog << "SC_OMNIATTEN: saturated the attenuation add in an omni ps_1_1 shader (1-r1 range fix)\n";
+		}
+	}
 
 	// Create temporary varables for ps_1_4
 	std::string SourceCode14 = SourceCode;
@@ -2112,7 +3162,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreatePixelShader(const DWORD *pFunct
 								// Find an unused register
 								while (j < 6 &&
 									(NewSourceCode.find("r" + std::to_string(j)) != std::string::npos ||
-									SourceCode14.find("r" + std::to_string(j)) != std::string::npos))
+										SourceCode14.find("r" + std::to_string(j)) != std::string::npos))
 								{
 									j++;
 								}
@@ -2317,17 +3367,46 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreatePixelShader(const DWORD *pFunct
 	else
 	{
 		PixelShaderHandles.insert(*pHandle);
+
+		// Fingerprint the shadow-receive shaders so draws can be redirected to the ps_2_0 replacements.
+		const unsigned char Kind = ClassifyShadowPS(SourceCode);
+		Shadow::OnPSCreated(*pHandle, Kind); // SHADOW
+		PixelShaderSources[*pHandle] = SourceCode;
+
+		if (Debug::DumpEnabled() && Kind != ShadowPS_None)
+		{
+			std::ofstream Log(Settings::LogPath(), std::ios::app);
+			if (Log)
+				Log << "fingerprinted shadow PS: " << ShadowPSKindName(Kind)
+				<< " (handle 0x" << std::hex << *pHandle << std::dec << ")\n";
+		}
+
+		if (GlowExtract)
+			Glow::OnExtractCreated(ProxyInterface, *pHandle, pFunction); // GLOW
+
+		if (NVComposite)
+			NightVision::OnCompositeCreated(ProxyInterface, *pHandle); // NIGHTVISION
 	}
 
 	return hr;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetPixelShader(DWORD Handle)
 {
-	const HRESULT hr = ProxyInterface->SetPixelShader(reinterpret_cast<IDirect3DPixelShader9 *>(Handle));
+	// The game-visible handle bookkeeping below is untouched by the substitution.
+	IDirect3DPixelShader9 *Bind = NightVision::OnBind(Handle, reinterpret_cast<IDirect3DPixelShader9 *>(Handle)); // NIGHTVISION
+	Bind = Glow::OnBind(Handle, Bind); // GLOW
+
+	const HRESULT hr = ProxyInterface->SetPixelShader(Bind);
 	if (FAILED(hr))
 		return hr;
 
 	CurrentPixelShaderHandle = Handle;
+
+	Glow::OnBound(Handle); // GLOW
+
+	// A fingerprinted shadow-receive shader with a map bound gets our override.
+	Shadow::SetPSOverrideActive(false); // SHADOW
+	ReevaluateShadowPS();
 
 	return D3D_OK;
 }
@@ -2350,6 +3429,12 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DeletePixelShader(DWORD Handle)
 
 	if (CurrentPixelShaderHandle == Handle)
 		SetPixelShader(0);
+
+	Shadow::OnPSDeleted(Handle); // SHADOW
+	PixelShaderSources.erase(Handle);
+	Glow::OnShaderDeleted(Handle); // GLOW
+
+	NightVision::OnShaderDeleted(Handle); // NIGHTVISION
 
 	reinterpret_cast<IDirect3DPixelShader9 *>(Handle)->Release();
 

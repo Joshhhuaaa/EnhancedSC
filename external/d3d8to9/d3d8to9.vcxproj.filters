@@ -7,6 +7,9 @@
     <Filter Include="resources">
       <UniqueIdentifier>{2d5bd44f-68df-4a2e-967b-57e194c0eac4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="embedded_d3dx9">
+      <UniqueIdentifier>{a1c3f7e2-9b64-4d1a-8f2c-3e5b7a9d0c11}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="source\d3d8to9.cpp" />
@@ -18,11 +21,41 @@
     <ClCompile Include="source\d3d8to9_texture.cpp" />
     <ClCompile Include="source\d3d8to9_vertex_buffer.cpp" />
     <ClCompile Include="source\d3d8to9_volume.cpp" />
+    <ClCompile Include="source\aniso.cpp" />
+    <ClCompile Include="source\overlay.cpp" />
+    <ClCompile Include="source\beam.cpp" />
+    <ClCompile Include="source\debug.cpp" />
+    <ClCompile Include="source\dof.cpp" />
+    <ClCompile Include="source\fog.cpp" />
+    <ClCompile Include="source\glow.cpp" />
+    <ClCompile Include="source\nightvision.cpp" />
+    <ClCompile Include="source\postfx.cpp" />
+    <ClCompile Include="source\shadow.cpp" />
+    <ClCompile Include="source\smaa.cpp" />
+    <ClCompile Include="source\specular.cpp" />
+    <ClCompile Include="source\smaa_resources.cpp">
+      <Filter>helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="source\settings.cpp">
+      <Filter>helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="source\link.cpp">
+      <Filter>helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="source\display.cpp">
+      <Filter>helpers</Filter>
+    </ClCompile>
     <ClCompile Include="source\d3d8types.cpp">
       <Filter>helpers</Filter>
     </ClCompile>
     <ClCompile Include="source\interface_query.cpp">
       <Filter>helpers</Filter>
+    </ClCompile>
+    <ClCompile Include="source\embedded_d3dx9.cpp">
+      <Filter>embedded_d3dx9</Filter>
+    </ClCompile>
+    <ClCompile Include="source\MemoryModule\MemoryModule.c">
+      <Filter>embedded_d3dx9</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -33,6 +66,24 @@
       <Filter>helpers</Filter>
     </ClInclude>
     <ClInclude Include="source\d3d8to9.hpp" />
+    <ClInclude Include="source\aniso.hpp" />
+    <ClInclude Include="source\overlay.hpp" />
+    <ClInclude Include="source\debug.hpp" />
+    <ClInclude Include="source\fog.hpp" />
+    <ClInclude Include="source\glow.hpp" />
+    <ClInclude Include="source\nightvision.hpp" />
+    <ClInclude Include="source\postfx.hpp" />
+    <ClInclude Include="source\shaderinfo.hpp" />
+    <ClInclude Include="source\smaa.hpp" />
+    <ClInclude Include="source\smaa_resources.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="source\smaa_resources.h">
+      <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="source\settings.hpp">
+      <Filter>helpers</Filter>
+    </ClInclude>
     <ClInclude Include="source\d3d8types.hpp">
       <Filter>helpers</Filter>
     </ClInclude>
@@ -41,6 +92,18 @@
     </ClInclude>
     <ClInclude Include="source\interface_query.hpp">
       <Filter>helpers</Filter>
+    </ClInclude>
+    <ClInclude Include="source\embedded_d3dx9.hpp">
+      <Filter>embedded_d3dx9</Filter>
+    </ClInclude>
+    <ClInclude Include="source\MemoryModule\MemoryModule.h">
+      <Filter>embedded_d3dx9</Filter>
+    </ClInclude>
+    <ClInclude Include="source\d3dx9_data_43.h">
+      <Filter>embedded_d3dx9</Filter>
+    </ClInclude>
+    <ClInclude Include="source\d3dcompiler_data_47.h">
+      <Filter>embedded_d3dx9</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -27,17 +27,67 @@ DWORD GetDepthStencilBitCount(D3DFORMAT Format)
 	}
 }
 
+// Standard and FOURCC (INTZ/DF24/DF16/RAWZ) depth formats. A bound shadow map needs
+// forced projective sampling, which GeForce 3/4 drivers applied implicitly.
+bool IsShadowMapFormat(D3DFORMAT Format) // SHADOW
+{
+	if (GetDepthStencilBitCount(Format) != 0)
+		return true;
+
+	switch (static_cast<DWORD>(Format))
+	{
+	case MAKEFOURCC('I', 'N', 'T', 'Z'):
+	case MAKEFOURCC('D', 'F', '2', '4'):
+	case MAKEFOURCC('D', 'F', '1', '6'):
+	case MAKEFOURCC('R', 'A', 'W', 'Z'):
+		return true;
+	default:
+		return false;
+	}
+}
+
+// Also resolves the FOURCC depth formats, which the game binds as the main z.
+DWORD GetDepthBitCountForBias(D3DFORMAT Format) // SHADOW
+{
+	const DWORD Std = GetDepthStencilBitCount(Format);
+	if (Std != 0)
+		return Std;
+
+	switch (static_cast<DWORD>(Format))
+	{
+	case MAKEFOURCC('D', 'F', '1', '6'):
+		return 16;
+	case MAKEFOURCC('I', 'N', 'T', 'Z'):
+	case MAKEFOURCC('D', 'F', '2', '4'):
+	case MAKEFOURCC('R', 'A', 'W', 'Z'):
+		return 24;
+	default:
+		break;
+	}
+	// Unknown format: smallest bias. Under-biasing is cosmetic; over-biasing eats geometry.
+	return 24;
+}
+
+// Sweep tool only (SC_SHADOW_DEPTHBIAS); keep at 1.0 for normal play.
+static float DepthBiasScale = 1.0f; // SHADOW
+void SetShadowDepthBiasScale(float Scale) // SHADOW
+{
+	DepthBiasScale = Scale;
+}
+
 DWORD CalcDepthBias(DWORD ZBias, DWORD DepthBitCount)
 {
 	float DepthEpsilon;
 	switch (DepthBitCount)
 	{
+	// Unknown formats fall to the 24-bit (smallest) bias.
+	default: // SHADOW
 	case 32:
 	case 24:
-		// Bit shifting by 24 is too small for float precision. A shift of 20 seems to work best.
-		DepthEpsilon = -1.0f / ((1 << 20) - 1);
+		// True 24-bit LSB. Upstream's (1 << 20) over-biased 16x, letting ZBias passes
+		// (BSP specular, projectors) paint over meshes in front of walls.
+		DepthEpsilon = -1.0f / ((1 << 24) - 1); // SHADOW
 		break;
-	default:
 	case 16:
 		DepthEpsilon = -1.0f / ((1 << 16) - 1);
 		break;
@@ -45,7 +95,7 @@ DWORD CalcDepthBias(DWORD ZBias, DWORD DepthBitCount)
 		DepthEpsilon = -1.0f / ((1 << 15) - 1);
 		break;
 	}
-	float DepthBias = std::min(ZBias, 16UL) * DepthEpsilon;
+	float DepthBias = std::min(ZBias, 16UL) * DepthEpsilon * DepthBiasScale; // SHADOW
 	return *reinterpret_cast<DWORD*>(&DepthBias);
 }
 
@@ -122,8 +172,9 @@ void ConvertCaps(D3DCAPS9 &Input, D3DCAPS8 &Output)
 	Output.PixelShaderVersion = D3DPS_VERSION(1, 4);
 	// Set default vertex shader version to 1.1 for D3D8 compatibility
 	Output.VertexShaderVersion = D3DVS_VERSION(1, 1);
-	// D3D8 can only handle up to 256 for MaxVertexShaderConst
-	Output.MaxVertexShaderConst = std::min(256ul, Input.MaxVertexShaderConst);
+	// D3D8 can only handle up to 256 for MaxVertexShaderConst, but report the
+	// vs_1_1-era 96: the game places beam constants relative to this cap (c86).
+	Output.MaxVertexShaderConst = std::min(96ul, Input.MaxVertexShaderConst); // BEAM
 }
 
 void ConvertVolumeDesc(D3DVOLUME_DESC &Input, D3DVOLUME_DESC8 &Output)

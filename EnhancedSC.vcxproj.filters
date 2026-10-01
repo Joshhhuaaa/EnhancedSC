@@ -10,19 +10,10 @@
     <ClCompile Include="src\features\intro_skip.cpp">
       <Filter>Features</Filter>
     </ClCompile>
-    <ClCompile Include="src\features\wireframe.cpp">
-      <Filter>WIP</Filter>
-    </ClCompile>
-    <ClCompile Include="src\features\msaa.cpp">
-      <Filter>WIP</Filter>
-    </ClCompile>
-    <ClCompile Include="src\fixes\pause_on_focus_loss.cpp">
-      <Filter>WIP</Filter>
+    <ClCompile Include="src\features\focus_loss.cpp">
+      <Filter>Features</Filter>
     </ClCompile>
     <ClCompile Include="src\dllmain.cpp" />
-    <ClCompile Include="src\warnings\asi_loader_checks.cpp">
-      <Filter>Warnings</Filter>
-    </ClCompile>
     <ClCompile Include="src\features\distance_culling.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
@@ -30,6 +21,9 @@
       <Filter>APIs</Filter>
     </ClCompile>
     <ClCompile Include="src\features\custom_saves.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\enhanced_profile.cpp">
       <Filter>Features</Filter>
     </ClCompile>
     <ClCompile Include="src\resources\logging.cpp">
@@ -71,6 +65,12 @@
     <ClCompile Include="src\fixes\restore_eax.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\audio_volume_curve.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fixes\restore_log_window.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\resources\config.cpp">
       <Filter>Utility</Filter>
     </ClCompile>
@@ -92,34 +92,106 @@
     <ClCompile Include="src\features\controller_rumble.cpp">
       <Filter>Features</Filter>
     </ClCompile>
+    <ClCompile Include="src\features\sdl_controller.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
     <ClCompile Include="src\warnings\ini_read_state.cpp">
       <Filter>Warnings</Filter>
     </ClCompile>
     <ClCompile Include="src\warnings\check_gamesave_folder.cpp">
       <Filter>Warnings</Filter>
     </ClCompile>
-    <ClCompile Include="src\fixes\suppress_error_dialogs.cpp">
-      <Filter>Features</Filter>
-    </ClCompile>
     <ClCompile Include="src\features\checkpoint_quickload.cpp">
       <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\script_bool_reader.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\restore_script_log.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\script_enum_reader.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\dof_feedback.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\video_settings.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\wrapper_link.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\shadow_zbias.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\shadow_cull_refresh.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\display_mode.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\max_fps.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\nightvision_green.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fixes\dlc_map_sequence.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fixes\dare_file_overload.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fixes\mission_complete_timer.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fixes\custom_map_sequence.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fixes\map_sound_folders.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\fixes\custom_map_names.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\training_controller_restore.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\achievement_overlay.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui.cpp">
+      <Filter>APIs</Filter>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_draw.cpp">
+      <Filter>APIs</Filter>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_tables.cpp">
+      <Filter>APIs</Filter>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_widgets.cpp">
+      <Filter>APIs</Filter>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_impl_dx9.cpp">
+      <Filter>APIs</Filter>
+    </ClCompile>
+    <ClCompile Include="external\imgui\imgui_impl_win32.cpp">
+      <Filter>APIs</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\language_sound_folders.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
+    <ClCompile Include="src\features\subtitles.cpp">
+      <Filter>WIP</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\features\intro_skip.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
-    <ClInclude Include="src\features\wireframe.hpp">
+    <ClInclude Include="src\features\focus_loss.hpp">
       <Filter>Features\Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="src\features\msaa.hpp">
-      <Filter>Features\Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="src\fixes\pause_on_focus_loss.hpp">
-      <Filter>Features\Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="src\warnings\asi_loader_checks.hpp">
-      <Filter>Warnings\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\features\distance_culling.hpp">
       <Filter>Fixes\Headers</Filter>
@@ -137,6 +209,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\features\custom_saves.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\enhanced_profile.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\resources\callbacks.h">
@@ -175,6 +250,12 @@
     <ClInclude Include="src\fixes\restore_eax.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
+    <ClInclude Include="src\fixes\audio_volume_curve.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\restore_log_window.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
     <ClInclude Include="src\resources\config.hpp">
       <Filter>Utility\Headers</Filter>
     </ClInclude>
@@ -190,16 +271,80 @@
     <ClInclude Include="src\features\controller_rumble.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
+    <ClInclude Include="src\features\sdl_controller.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
     <ClInclude Include="src\warnings\ini_read_state.hpp">
       <Filter>Warnings\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\warnings\check_gamesave_folder.hpp">
       <Filter>Warnings\Headers</Filter>
     </ClInclude>
-    <ClInclude Include="src\fixes\suppress_error_dialogs.hpp">
+    <ClInclude Include="src\features\checkpoint_quickload.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
-    <ClInclude Include="src\features\checkpoint_quickload.hpp">
+    <ClInclude Include="src\features\script_bool_reader.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\restore_script_log.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\dof_feedback.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\video_settings.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\wrapper_link.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\shadow_zbias.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\shadow_cull_refresh.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\display_mode.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\max_fps.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\nightvision_green.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\script_enum_reader.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\dlc_map_sequence.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\dare_file_overload.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\custom_map_sequence.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\map_sound_folders.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\custom_map_names.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\training_controller_restore.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\subtitles.hpp" />
+    <ClInclude Include="src\features\achievement_overlay.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\achievement_table.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\language_sound_folders.hpp">
+      <Filter>Features\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\language_switch.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
   </ItemGroup>

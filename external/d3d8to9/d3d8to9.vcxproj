@@ -13,11 +13,12 @@
   <PropertyGroup Label="Globals">
     <ProjectGuid>{7EE21ADA-3B02-4CD6-A891-C2257A54B061}</ProjectGuid>
     <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Label="Configuration">
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v141</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <PlatformToolset Condition="'$(VisualStudioVersion)'=='16.0'">v142</PlatformToolset>
     <PlatformToolset Condition="'$(VisualStudioVersion)'=='17.0'">v143</PlatformToolset>
   </PropertyGroup>
@@ -36,7 +37,6 @@
   </ImportGroup>
   <PropertyGroup>
     <TargetName>d3d8</TargetName>
-    <OutDir>bin\$(Configuration)\</OutDir>
     <IntDir>intermediate\$(Configuration)\</IntDir>
     <IncludePath>$(IncludePath);$(DXSDK_DIR)\Include</IncludePath>
     <LibraryPath>$(DXSDK_DIR)\Lib\x86;$(LibraryPath)</LibraryPath>
@@ -47,6 +47,7 @@
       <Optimization>Disabled</Optimization>
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;D3D_DEBUG_INFO;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -67,6 +68,7 @@
       <PreprocessorDefinitions>NDEBUG;D3D8TO9NOLOG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>false</GenerateDebugInformation>
@@ -88,6 +90,29 @@
     <ClCompile Include="source\d3d8to9_volume.cpp" />
     <ClCompile Include="source\d3d8types.cpp" />
     <ClCompile Include="source\interface_query.cpp" />
+    <ClCompile Include="source\link.cpp" />
+    <ClCompile Include="source\display.cpp" />
+    <ClCompile Include="source\aniso.cpp" />
+    <ClCompile Include="source\overlay.cpp" />
+    <ClCompile Include="source\beam.cpp" />
+    <ClCompile Include="source\debug.cpp" />
+    <ClCompile Include="source\dof.cpp" />
+    <ClCompile Include="source\fog.cpp" />
+    <ClCompile Include="source\glow.cpp" />
+    <ClCompile Include="source\nightvision.cpp" />
+    <ClCompile Include="source\postfx.cpp" />
+    <ClCompile Include="source\settings.cpp" />
+    <ClCompile Include="source\smaa.cpp" />
+    <ClCompile Include="source\smaa_resources.cpp" />
+    <ClCompile Include="source\shadow.cpp" />
+    <ClCompile Include="source\specular.cpp" />
+    <ClCompile Include="source\embedded_d3dx9.cpp" />
+    <ClCompile Include="source\MemoryModule\MemoryModule.c">
+      <!-- Third-party code uses legacy CRT calls -->
+      <SDLCheck>false</SDLCheck>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <DisableSpecificWarnings>4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="res\resource.h" />
@@ -95,7 +120,27 @@
     <ClInclude Include="source\d3d8to9.hpp" />
     <ClInclude Include="source\d3d8types.hpp" />
     <ClInclude Include="source\d3dx9.hpp" />
+    <ClInclude Include="source\embedded_d3dx9.hpp" />
+    <ClInclude Include="source\MemoryModule\MemoryModule.h" />
+    <ClInclude Include="source\d3dx9_data_43.h" />
+    <ClInclude Include="source\d3dcompiler_data_47.h" />
     <ClInclude Include="source\interface_query.hpp" />
+    <ClInclude Include="source\aniso.hpp" />
+    <ClInclude Include="source\overlay.hpp" />
+    <ClInclude Include="source\beam.hpp" />
+    <ClInclude Include="source\debug.hpp" />
+    <ClInclude Include="source\display.hpp" />
+    <ClInclude Include="source\dof.hpp" />
+    <ClInclude Include="source\fog.hpp" />
+    <ClInclude Include="source\glow.hpp" />
+    <ClInclude Include="source\nightvision.hpp" />
+    <ClInclude Include="source\postfx.hpp" />
+    <ClInclude Include="source\shaderinfo.hpp" />
+    <ClInclude Include="source\settings.hpp" />
+    <ClInclude Include="source\shadow.hpp" />
+    <ClInclude Include="source\smaa.hpp" />
+    <ClInclude Include="source\smaa_resources.hpp" />
+    <ClInclude Include="source\smaa_resources.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="res\d3d8.def" />

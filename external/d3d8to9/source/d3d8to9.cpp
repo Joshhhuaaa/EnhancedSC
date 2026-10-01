@@ -5,10 +5,14 @@
 
 #include "d3dx9.hpp"
 #include "d3d8to9.hpp"
+#include "embedded_d3dx9.hpp" // D3DX
 
 PFN_D3DXAssembleShader D3DXAssembleShader = nullptr;
 PFN_D3DXDisassembleShader D3DXDisassembleShader = nullptr;
 PFN_D3DXLoadSurfaceFromSurface D3DXLoadSurfaceFromSurface = nullptr;
+PFN_D3DXCompileShader D3DXCompileShader = nullptr; // D3DX
+PFN_D3DXCreateTextureFromFileInMemoryEx D3DXCreateTextureFromFileInMemoryEx = nullptr;
+PFN_D3DXSaveTextureToFileA D3DXSaveTextureToFile = nullptr;
 
 #ifndef D3D8TO9NOLOG
  // Very simple logging for the purpose of debugging only.
@@ -156,7 +160,9 @@ extern "C" IDirect3D8 *WINAPI Direct3DCreate8(UINT SDKVersion)
 		return nullptr;
 	}
 
-	// Load D3DX
+	// Embedded d3dx9_43/d3dcompiler_47 so a bare Wine/Proton prefix needs no DirectX runtime.
+	InitEmbeddedD3DX(); // D3DX
+
 	if (!D3DXAssembleShader || !D3DXDisassembleShader || !D3DXLoadSurfaceFromSurface)
 	{
 		const HMODULE module = LoadLibrary(TEXT("d3dx9_43.dll"));
@@ -166,6 +172,9 @@ extern "C" IDirect3D8 *WINAPI Direct3DCreate8(UINT SDKVersion)
 			D3DXAssembleShader = reinterpret_cast<PFN_D3DXAssembleShader>(GetProcAddress(module, "D3DXAssembleShader"));
 			D3DXDisassembleShader = reinterpret_cast<PFN_D3DXDisassembleShader>(GetProcAddress(module, "D3DXDisassembleShader"));
 			D3DXLoadSurfaceFromSurface = reinterpret_cast<PFN_D3DXLoadSurfaceFromSurface>(GetProcAddress(module, "D3DXLoadSurfaceFromSurface"));
+			D3DXCompileShader = reinterpret_cast<PFN_D3DXCompileShader>(GetProcAddress(module, "D3DXCompileShader")); // D3DX
+			D3DXCreateTextureFromFileInMemoryEx = reinterpret_cast<PFN_D3DXCreateTextureFromFileInMemoryEx>(GetProcAddress(module, "D3DXCreateTextureFromFileInMemoryEx"));
+			D3DXSaveTextureToFile = reinterpret_cast<PFN_D3DXSaveTextureToFileA>(GetProcAddress(module, "D3DXSaveTextureToFileA"));
 		}
 		else
 		{

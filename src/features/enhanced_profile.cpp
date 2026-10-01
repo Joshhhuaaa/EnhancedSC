@@ -24,7 +24,6 @@ namespace
     constexpr unsigned kUObjectClassOffset        = 0x24;
     constexpr unsigned kUStructChildrenOffset     = 0x38;
     constexpr unsigned kUFieldNextOffset          = 0x30;
-    constexpr unsigned kUFieldSuperFieldOffset    = 0x2c;
     constexpr unsigned kUPropertyOffsetField      = 0x44; // uint16_t
     constexpr unsigned kUBoolPropertyBitMaskField = 0x54; // uint32_t
 
@@ -1294,9 +1293,6 @@ namespace
                          Util::WideToUTF8(g_activeName));
         }
 
-        const size_t ratingsBefore = sizeof(g_cache.ghostRatings)
-                                   + sizeof(g_cache.stealthRatings)
-                                   + sizeof(g_cache.bestTimes);
         float snapGhost[kMissionCount]   = {};
         float snapStealth[kMissionCount] = {};
         float snapTimes[kMissionCount]   = {};
@@ -1309,10 +1305,7 @@ namespace
         if (std::memcmp(snapGhost,   g_cache.ghostRatings,   sizeof(snapGhost))   != 0 ||
             std::memcmp(snapStealth, g_cache.stealthRatings, sizeof(snapStealth)) != 0 ||
             std::memcmp(snapTimes,   g_cache.bestTimes,      sizeof(snapTimes))   != 0)
-        {
             dirty = true;
-            (void)ratingsBefore;
-        }
 
         uint8_t snapStatus[kAchievementCount]   = {};
         uint8_t snapProgress[kAchievementCount] = {};

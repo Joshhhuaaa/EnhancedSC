@@ -11,11 +11,20 @@
 ///Features
 #include "intro_skip.hpp"
 #include "custom_saves.hpp"
+#include "enhanced_profile.hpp"
 #include "checkpoint_quickload.hpp"
 #include "dpad_keybinds.hpp"
 #include "pause_on_focus_loss.hpp"
 #include "controller_rumble.hpp"
-#include "suppress_error_dialogs.hpp"
+#include "dof_feedback.hpp"
+#include "video_settings.hpp"
+#include "shadow_zbias.hpp"
+#include "shadow_cull_refresh.hpp"
+#include "display_mode.hpp"
+#include "max_fps.hpp"
+#include "nightvision_green.hpp"
+#include "achievement_overlay.hpp"
+#include "focus_loss.hpp"
 
 ///Fixes
 #include "restore_eax.hpp"

@@ -3,23 +3,22 @@
 #include "common.hpp"
 #include "hook_dlls.hpp"
 #include "logging.hpp"
+#include "script_bool_reader.hpp"
 
 
 void DistanceCulling::Initialize() const
 {
-    if (!isEnabled)
-    {
-        spdlog::info("Distance Culling: Feature is disabled in config.");
-        return;
-    }
+    // Always hooked so the menu toggle applies live; the ini value is only the initial default
+    ScriptBoolReader::RegisterBool(L"bLODDistance", /*default*/ isEnabled);
+
     if (uint8_t* SkeletalLODResult = Memory::PatternScan(g_GameDLLs.Engine, "A8 ?? 0F 84 ?? ?? ?? ?? A8 ?? 0F 85 ?? ?? ?? ?? 83 F9", "Skeletal LOD"))
     {
-        
         static SafetyHookMid SkeletalLODMidHook {};
         SkeletalLODMidHook = safetyhook::create_mid(SkeletalLODResult,
             [](SafetyHookContext& ctx)
             {
-                ctx.ecx = 0xA;
+                if (ScriptBoolReader::Read(L"bLODDistance"))
+                    ctx.ecx = 0xA;
             });
         LOG_HOOK(SkeletalLODMidHook, "Skeletal LOD")
     }
