@@ -178,6 +178,7 @@ function Tick(float DeltaTime)
             switch (CursorPos)
             {
                 case DEACTIVATE:
+                    PlaySound(Sound'Interface.Play_Validate', SLOT_Interface);
                     if (LinkedTurret.GetStateName() == 's_Deactivated')
                     {
                         LinkedTurret.GotoState('s_Patrol');
@@ -213,6 +214,7 @@ function Tick(float DeltaTime)
                     break;
 
                 case DISABLE_IFF:
+                    PlaySound(Sound'Interface.Play_Validate', SLOT_Interface);
                     if (LinkedTurret.SensorDetectionType != SCAN_AllChangedActors)
                         LinkedTurret.SensorDetectionType = SCAN_AllChangedActors;
                     else
@@ -221,6 +223,7 @@ function Tick(float DeltaTime)
 
                 case EXIT:
                 case OUTSIDE:
+                    PlaySound(Sound'Interface.Play_Validate', SLOT_Interface);
                     Interaction.PostInteract(ETurretInteraction(Interaction).User);
                     break;
                 default:
@@ -244,7 +247,7 @@ function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
 		{
 			case "DPadUp":
 			case "AnalogUp":
-			case "MoveForward" :
+			case "MoveForward":
 				PlaySound(Sound'Interface.Play_ActionChoice', SLOT_Interface);
 				if (CursorPos > DEACTIVATE)
 					CursorPos--;
@@ -252,17 +255,17 @@ function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
 
 			case "DPadDown":
 			case "AnalogDown":
-			case "MoveBackward" :
+			case "MoveBackward":
 				PlaySound(Sound'Interface.Play_ActionChoice', SLOT_Interface);
 				if (CursorPos < EXIT)
 					CursorPos++;
 				break;
 
-            case "Interaction" :
+            case "Interaction":
 				PlaySound(Sound'Interface.Play_Validate', SLOT_Interface);
 			    switch (CursorPos)
 			    {
-			        case DEACTIVATE :
+			        case DEACTIVATE:
     				    if (LinkedTurret.GetStateName() == 's_Deactivated')
 						{
 					        LinkedTurret.GotoState('s_Patrol');
@@ -297,14 +300,14 @@ function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
                         }
 				        break;
 
-			        case DISABLE_IFF :
+			        case DISABLE_IFF:
 				        if (LinkedTurret.SensorDetectionType != SCAN_AllChangedActors)
 							LinkedTurret.SensorDetectionType = SCAN_AllChangedActors;
 						else
 							LinkedTurret.SensorDetectionType = SCAN_AllPawnsAndChangedActors;
 				        break;
 
-			        case EXIT :
+			        case EXIT:
 				        Interaction.PostInteract(ETurretInteraction(Interaction).User);
 				        break;
 			    }
@@ -313,6 +316,12 @@ function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
 	}
 
     return false;
+}
+
+// Joshua - Default to Exit button
+function ResetCursor()
+{
+	CursorPos = EXIT;
 }
 
 //---------------------------------------[David Kalina - 13 Nov 2001]-----
