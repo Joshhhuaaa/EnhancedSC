@@ -14,8 +14,8 @@
 #include "enhanced_profile.hpp"
 #include "checkpoint_quickload.hpp"
 #include "dpad_keybinds.hpp"
-#include "pause_on_focus_loss.hpp"
 #include "controller_rumble.hpp"
+#include "sdl_controller.hpp"
 #include "dof_feedback.hpp"
 #include "video_settings.hpp"
 #include "shadow_zbias.hpp"
@@ -82,7 +82,7 @@ void InitUWindow() //g_GameDLLs.UWindow
 }
 void InitWinDrv() //g_GameDLLs.WinDrv
 {
-    SuppressErrorDialogs::Initialize();
+    SDLController::Initialize();
 }
 
 void InitD3DDrv() //g_GameDLLs.D3DDrv

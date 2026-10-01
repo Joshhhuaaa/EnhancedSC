@@ -232,7 +232,18 @@ var int ImmuneMask; // bit i = mission i completed, no medkits
 var int FiveSeveNMask; // bit i = mission i completed, no SC-20K bullets
 
 // Native Variables
+
+// Controller
 var(Enhanced) config bool bEnableRumble; // Joshua - UseRumble in Engine.GameInfo is now deprecated, this setting will now toggle rumble
+
+var(Enhanced) config bool bImpulseTriggerRumble; // Joshua - Xbox One / Series X rumble for the triggers
+var int   LTriggerImpulseSeq, RTriggerImpulseSeq;
+var float LTriggerImpulseStrength, RTriggerImpulseStrength;
+
+var(Enhanced) config bool bBackgroundInput; // Joshua - Allows controller input while the game window is unfocused
+var(Enhanced) config float ControllerMoveDeadZone;
+var(Enhanced) config float ControllerLookDeadZone;
+
 // Graphics
 var(Enhanced) config bool bEnableVisionDOF; // Joshua - Night Vision
 var(Enhanced) config bool bEnableObjectDOF; // Joshua - Lockpick, Keypad, Elevator
@@ -546,6 +557,7 @@ defaultproperties
     ESam_KolaCell=SMT_Default
     ESam_Vselka=SMT_Default
     bEnableRumble=True
+    bImpulseTriggerRumble=True
     FontType=Font_Xbox
     TurnOffDistanceScale=TurnOffDistance_4x
     bEnableVisionDOF=True

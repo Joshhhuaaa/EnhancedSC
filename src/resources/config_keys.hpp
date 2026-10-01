@@ -18,8 +18,8 @@ namespace ConfigKeys
     constexpr const char* EnableRumble_Section = "Various";
     constexpr const char* EnableRumble_Setting = "Enable Controller Rumble";
 
-    constexpr const char* ShowErrors_Section = "Various";
-    constexpr const char* ShowErrors_Setting = "Show Error Dialogs";
+    constexpr const char* FixLogWindow_Section = "Various";
+    constexpr const char* FixLogWindow_Setting = "Fix -log Window Crash";
 
     // Internal
     constexpr const char* CheckForUpdates_Section = "Update Notifications";
