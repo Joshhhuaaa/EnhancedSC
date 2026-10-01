@@ -316,7 +316,8 @@ function InitEnhancedSettings()
     AddCompactLineItem();
 
     AddComboBoxItem("CustomMapSamMesh", m_CustomMapSamMesh);
-    AddSamMeshCombo(m_CustomMapSamMesh, 0);
+    // Joshua - Custom maps have no known default suit, so pass -1 to list every suit
+    AddSamMeshCombo(m_CustomMapSamMesh, -1);
 }
 
 function AddCheckBoxItem(string LocalizationKey, out EPCCheckBox CheckBox)
@@ -518,7 +519,7 @@ function EchelonGameInfo.ESamMeshType GetSamMeshEnumFromIndex(int ComboIndex, in
     EnumValue = ComboIndex;
 
     // If we're at or past the skipped enum value, add 1 to compensate
-    if (EnumValue >= SkippedEnum)
+    if (SamMeshType >= 0 && EnumValue >= SkippedEnum)
         EnumValue += 1;
 
     switch (EnumValue)
@@ -539,8 +540,8 @@ function int GetIndexFromSamMeshEnum(int EnumValue, int SamMeshType)
 {
     local int SkippedEnum;
 
-    if (EnumValue == 0)
-        return 0;
+    if (EnumValue == 0 || SamMeshType < 0)
+        return EnumValue;
 
     SkippedEnum = SamMeshType + 1;
 
@@ -579,7 +580,6 @@ function Notify(UWindowDialogControl C, byte E)
             case m_bQuickDataView:
             case m_bEnableCheckpoints:
             case m_bMissionFailedQuickMenu:
-            case m_bXboxDifficulty:
                 m_bModified = true;
                 break;
 
@@ -962,7 +962,7 @@ function SaveOptions()
     EPC.eGame.ESam_Vselka = GetSamMeshEnumFromIndex(m_VselkaSamMesh.GetSelectedIndex(), 1);
     EPC.eGame.ESam_PowerPlant = GetSamMeshEnumFromIndex(m_PowerPlantSamMesh.GetSelectedIndex(), 0);
     EPC.eGame.ESam_Severonickel = GetSamMeshEnumFromIndex(m_SeveronickelSamMesh.GetSelectedIndex(), 0);
-    EPC.eGame.ESam_CustomMap = GetSamMeshEnumFromIndex(m_CustomMapSamMesh.GetSelectedIndex(), 0);
+    EPC.eGame.ESam_CustomMap = GetSamMeshEnumFromIndex(m_CustomMapSamMesh.GetSelectedIndex(), -1);
 
     EPC.SaveEnhancedOptions();
     EPC.eGame.SaveEnhancedOptions();
@@ -1347,7 +1347,7 @@ function Refresh()
         m_SeveronickelSamMesh.SetSelectedIndex(GetIndexFromSamMeshEnum(EPC.eGame.ESam_Severonickel, 0));
 
     if (m_CustomMapSamMesh != None)
-        m_CustomMapSamMesh.SetSelectedIndex(GetIndexFromSamMeshEnum(EPC.eGame.ESam_CustomMap, 0));
+        m_CustomMapSamMesh.SetSelectedIndex(GetIndexFromSamMeshEnum(EPC.eGame.ESam_CustomMap, -1));
 
 	m_bModified = false;
 	m_bFirstRefresh = false;

@@ -592,6 +592,7 @@ defaultproperties
     ESam_PresidentialPalace=SMT_Default
     ESam_KolaCell=SMT_Default
     ESam_Vselka=SMT_Default
+    ESam_CustomMap=SMT_Default
     bEnableRumble=True
     bImpulseTriggerRumble=True
     FontType=Font_Xbox
