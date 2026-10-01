@@ -103,6 +103,10 @@
     <ClCompile Include="src\fixes\laser_mic_session.cpp" />
     <ClCompile Include="src\fixes\vision_grain.cpp" />
     <ClCompile Include="src\fixes\thermal_backdrop.cpp" />
+    <ClCompile Include="src\fixes\texture_tick.cpp" />
+    <ClCompile Include="src\fixes\softbody_tick.cpp" />
+    <ClCompile Include="src\fixes\ledge_grab_tick.cpp" />
+    <ClCompile Include="src\fixes\player_cam_tick.cpp" />
     <ClCompile Include="src\fixes\local_directsound.cpp" />
     <ClCompile Include="src\fixes\restore_eax.cpp" />
     <ClCompile Include="src\fixes\audio_volume_curve.cpp" />
@@ -172,6 +176,10 @@
     <ClInclude Include="src\fixes\laser_mic_session.hpp" />
     <ClInclude Include="src\fixes\vision_grain.hpp" />
     <ClInclude Include="src\fixes\thermal_backdrop.hpp" />
+    <ClInclude Include="src\fixes\texture_tick.hpp" />
+    <ClInclude Include="src\fixes\softbody_tick.hpp" />
+    <ClInclude Include="src\fixes\ledge_grab_tick.hpp" />
+    <ClInclude Include="src\fixes\player_cam_tick.hpp" />
     <ClInclude Include="src\fixes\local_directsound.hpp" />
     <ClInclude Include="src\fixes\restore_eax.hpp" />
     <ClInclude Include="src\fixes\restore_log_window.hpp" />

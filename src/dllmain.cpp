@@ -56,6 +56,10 @@
 #include "laser_mic_session.hpp"
 #include "vision_grain.hpp"
 #include "thermal_backdrop.hpp"
+#include "texture_tick.hpp"
+#include "softbody_tick.hpp"
+#include "ledge_grab_tick.hpp"
+#include "player_cam_tick.hpp"
 #include "local_directsound.hpp"
 
 //Warnings
@@ -83,6 +87,8 @@ void InitEchelon() //g_GameDLLs.Echelon
 {
     g_CheckpointQuickload.InitEchelonHooks();
     MouseLookCoast::InitEchelonHooks();
+    LedgeGrabTick::InitEchelonHooks();
+    PlayerCamTick::InitEchelonHooks();
 }
 void InitEchelonHUD() //g_GameDLLs.EchelonHUD
 {
@@ -174,6 +180,8 @@ void InitializeSubsystems()
         INITIALIZE(CrashDialog::Initialize());
         INITIALIZE(VisionGrain::Initialize());
         INITIALIZE(ThermalBackdrop::Initialize());
+        INITIALIZE(TextureTick::Initialize());
+        INITIALIZE(SoftbodyTick::Initialize());
         INITIALIZE(FieldOfView::Initialize());
         INITIALIZE(Hud::Initialize());
         INITIALIZE(ControllerRumble::Fix());

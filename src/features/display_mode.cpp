@@ -6,6 +6,7 @@
 #include "helper.hpp"
 #include "logging.hpp"
 #include "max_fps.hpp"
+#include "softbody_tick.hpp"
 
 namespace
 {
@@ -406,6 +407,7 @@ namespace
         g_engine = self;
         OnFrame(nullptr);
         MaxFPS::Tick();
+        SoftbodyTick::Advance(deltaTime);
         g_TickHook.thiscall<void>(self, deltaTime);
     }
 }
