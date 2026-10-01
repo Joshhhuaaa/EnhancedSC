@@ -249,11 +249,35 @@ var(Enhanced) config bool bEnableVisionDOF; // Joshua - Night Vision
 var(Enhanced) config bool bEnableObjectDOF; // Joshua - Lockpick, Keypad, Elevator
 var(Enhanced) config bool bEnableSniperDOF; // Joshua - SC-20K Sniper
 var(Enhanced) config bool bEssentialsNightVision;
+var(Enhanced) config bool bLODDistance;
 var(Enhanced) config bool bAchievementSupport;
+
+enum EAnisotropicFiltering
+{
+    AF_Off,
+    AF_2x,
+    AF_4x,
+    AF_8x,
+    AF_16x
+};
+var(Enhanced) config EAnisotropicFiltering AnisotropicFiltering;
+
+var(Enhanced) config bool bEnableSMAA;
+
+enum EDisplayMode
+{
+    DM_Fullscreen,
+    DM_Windowed,
+    DM_Borderless
+};
+var(Enhanced) config EDisplayMode DisplayMode;
+
+var(Enhanced) config bool bEnableVSync;
+var(Enhanced) config int MaxFPS;
+
+// Miscellaneous
 var(Enhanced) config bool bSkipIntroVideos;
 var(Enhanced) config bool bDisableMenuIdleTimer; // Joshua - Disables inactivity videos
-var(Enhanced) config bool bLODDistance;
-var(Enhanced) config bool bPauseOnFocusLoss;
 var(Enhanced) config bool bCheckForUpdates;
 var(Enhanced) config bool bSteamDeckMode; // Joshua - Block opening links on Steam Deck as it will crash the game
 var(Enhanced) config bool bWarnReadOnlyInis;
@@ -576,7 +600,11 @@ defaultproperties
     bEnableObjectDOF=True
     bEnableSniperDOF=True
     bLODDistance=True
-    bPauseOnFocusLoss=True
+    AnisotropicFiltering=AF_16x
+    bEnableSMAA=True
+    DisplayMode=DM_Fullscreen
+    bEnableVSync=True
+    MaxFPS=60
     bAchievementSupport=True
     bCheckForUpdates=True
     bWarnReadOnlyInis=True

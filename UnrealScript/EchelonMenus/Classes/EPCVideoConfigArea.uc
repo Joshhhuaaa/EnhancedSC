@@ -10,10 +10,14 @@ class EPCVideoConfigArea extends UWindowDialogClientWindow;
 var EPCOptionsListBoxEnhanced m_ListBox;
 
 var EPCHScrollBar       m_GammaScroll, m_BrightnessScroll;
+var EPCHScrollBar       m_MaxFPSScroll;
 
 // Joshua - Label for each of the scroll bars
 var UWindowLabelControl m_LGammaValue;
 var UWindowLabelControl m_LBrightnessValue;
+var UWindowLabelControl m_LMaxFPSValue;
+
+var int                 m_MaxFPSValues[16];
 
 var EPCComboControl     m_ComboResolution;
 var EPCComboControl     m_ComboShadowResolution;
@@ -23,20 +27,24 @@ var EPCComboControl     m_ComboEffectsQuality;
 
 var EPCComboControl     m_ComboTurnOffDistanceScale;
 var EPCComboControl     m_ComboLODDistance;
-//var EPCComboControl     m_ComboPauseOnFocusLoss;
+var EPCComboControl     m_ComboAnisotropicFiltering;
+var EPCComboControl     m_ComboSMAA;
+var EPCComboControl     m_ComboVisionDOF;   // Joshua - Night Vision DOF
+var EPCComboControl     m_ComboObjectDOF;   // Joshua - Interaction DOF
+var EPCComboControl     m_ComboSniperDOF;   // Joshua - SC-20K Sniper DOF
+var EPCComboControl     m_ComboDisplayMode;
+var EPCComboControl     m_ComboVSync;
+var EPCComboControl     m_ComboPauseOnFocusLoss;
 
 var INT                     m_ILabelXPos, m_ILabelWidth, m_ILineItemHeight, m_ITitleLineItemHeight, m_IScrollWidth;
 
 var bool                    m_bModified;    //A setting has changed
 var bool					m_bFirstRefresh;
 
-// Joshua - Original value for LODDistance (requires restart)
-var int                     m_OriginalLODDistance;
-
 // Joshua - Controller navigation
 var bool    m_bEnableArea;          // True when area is active for controller navigation
 var int     m_selectedItemIndex;    // Currently selected item index
-var int     m_totalItems;           // Total selectable items (8)
+var int     m_totalItems;           // Total selectable items
 var bool    m_bSliderFocused;       // True when a slider is focused for adjustment
 var bool    m_bComboFocused;        // True when combo box is focused
 var EPCComboControl m_ActiveCombo;  // Currently focused combo box
@@ -53,7 +61,6 @@ function Created()
     SetAcceptsFocus();
 
     // Joshua - Initialize controller navigation
-    m_totalItems = 8;
     m_bEnableArea = false;
     m_selectedItemIndex = 0;
     m_bSliderFocused = false;
@@ -68,6 +75,7 @@ function Created()
     m_ListBox.m_ILineItemHeight = m_ILineItemHeight;
     m_ListBox.m_ITitleLineItemHeight = m_ITitleLineItemHeight;
     InitVideoOptions();
+    m_totalItems = GetTotalItemCount(); // Joshua - Derive count from the list so it stays in sync as settings are added/removed
     m_ListBox.TitleFont = F_Normal;
 }
 
@@ -77,10 +85,59 @@ function InitVideoOptions()
 
     GO = class'Actor'.static.GetGameOptions();
 
-    AddTitleLineItem();
+    //=============================================================================
+    // Display
+    //=============================================================================
+    AddLineItem();
+    AddTitleItem(Caps(Localize("Graphics", "Title_Display", "Localization\\Enhanced")));
+    AddLineItem();
 
     AddComboBoxItem("RESOLUTION", m_ComboResolution);
     InitResolutionCombo(m_ComboResolution, GO);
+    AddLineItem();
+
+    AddEnhancedComboBoxItem("DisplayMode", m_ComboDisplayMode);
+    InitDisplayModeCombo(m_ComboDisplayMode);
+    AddLineItem();
+
+    AddEnhancedComboBoxItem("VSync", m_ComboVSync);
+    InitVSyncCombo(m_ComboVSync);
+    AddLineItem();
+
+    AddEnhancedComboBoxItem("PauseOnFocusLoss", m_ComboPauseOnFocusLoss);
+    InitPauseOnFocusLossCombo(m_ComboPauseOnFocusLoss);
+    AddLineItem();
+
+    AddEnhancedScrollBarItem("MaxFPS", m_MaxFPSScroll);
+    InitMaxFPSScrollBar(m_MaxFPSScroll);
+    AddLineItem();
+
+    AddScrollBarItem("BRIGHTNESS", m_BrightnessScroll);
+    InitBrightnessScrollBar(m_BrightnessScroll);
+    AddLineItem();
+
+    // Joshua - Gamma actually adjusts Contrast in SplinterCell.ini
+    AddScrollBarItem("CONTRAST", m_GammaScroll);
+    InitGammaScrollBar(m_GammaScroll);
+    AddLineItem();
+
+    //=============================================================================
+    // Graphics Quality
+    //=============================================================================
+    AddLineItem();
+    AddTitleItem(Caps(Localize("Graphics", "Title_GraphicsQuality", "Localization\\Enhanced")));
+    AddLineItem();
+
+    AddEnhancedComboBoxItem("AnisotropicFiltering", m_ComboAnisotropicFiltering);
+    InitAnisotropicFilteringCombo(m_ComboAnisotropicFiltering);
+    AddLineItem();
+
+    AddEnhancedComboBoxItem("SMAA", m_ComboSMAA);
+    InitSMAACombo(m_ComboSMAA);
+    AddLineItem();
+
+    AddEnhancedComboBoxItem("LODDistance", m_ComboLODDistance);
+    InitLODDistanceCombo(m_ComboLODDistance);
     AddLineItem();
 
     AddComboBoxItem("SHADOWRES", m_ComboShadowResolution);
@@ -99,21 +156,16 @@ function InitVideoOptions()
     InitEffectsQualityCombo(m_ComboEffectsQuality, GO);
     AddLineItem();
 
-    AddEnhancedComboBoxItem("LODDistance", m_ComboLODDistance);
-    InitLODDistanceCombo(m_ComboLODDistance);
+    AddEnhancedComboBoxItem("VisionDOF", m_ComboVisionDOF);
+    InitVisionDOFCombo(m_ComboVisionDOF);
     AddLineItem();
 
-    //AddEnhancedComboBoxItem("PauseOnFocusLoss", m_ComboPauseOnFocusLoss);
-    //InitPauseOnFocusLossCombo(m_ComboPauseOnFocusLoss);
-    //AddLineItem();
-
-    AddScrollBarItem("BRIGHTNESS", m_BrightnessScroll);
-    InitBrightnessScrollBar(m_BrightnessScroll);
+    AddEnhancedComboBoxItem("ObjectDOF", m_ComboObjectDOF);
+    InitObjectDOFCombo(m_ComboObjectDOF);
     AddLineItem();
 
-    // Joshua - Move Gamma (actually adjusts Contrast) to appear after Brightness
-    AddScrollBarItem("CONTRAST", m_GammaScroll);
-    InitGammaScrollBar(m_GammaScroll);
+    AddEnhancedComboBoxItem("SniperDOF", m_ComboSniperDOF);
+    InitSniperDOFCombo(m_ComboSniperDOF);
     AddLineItem();
 }
 
@@ -125,6 +177,10 @@ function AddTitleItem(string Title)
     NewItem.Caption = Title;
     NewItem.m_bIsTitle = true;
     NewItem.m_bIsNotSelectable = true;
+    NewItem.m_TextColor.R = 51; // Joshua - Match Enhanced title color
+    NewItem.m_TextColor.G = 51;
+    NewItem.m_TextColor.B = 51;
+    NewItem.m_TextColor.A = 255;
 }
 
 function AddLineItem()
@@ -192,7 +248,7 @@ function AddScrollBarItem(string LocalizationKey, out EPCHScrollBar ScrollBar)
     ScrollBar.SetScrollHeight(12);
 
     // Joshua - Create value label for scrollbar
-    ValueLabel = UWindowLabelControl(CreateControl(class'UWindowLabelControl', 0, 0, 40, 18));
+    ValueLabel = UWindowLabelControl(CreateControl(class'EPCLabelControl', 0, 0, 40, 18)); // Joshua - EPCLabelControl passes the mouse wheel through so hovering the value doesn't block page scrolling
     ValueLabel.Font = F_Normal;
     ValueLabel.TextColor.R = 71;
     ValueLabel.TextColor.G = 71;
@@ -208,6 +264,37 @@ function AddScrollBarItem(string LocalizationKey, out EPCHScrollBar ScrollBar)
 
     NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
     NewItem.Caption = Localize("HUD", LocalizationKey, "Localization\\HUD");
+    NewItem.m_Control = ScrollBar;
+    NewItem.m_bIsNotSelectable = true;
+
+    m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = ScrollBar;
+    m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = ValueLabel;
+}
+
+// Joshua - Scrollbar item that localizes its caption from the Enhanced file (like AddEnhancedComboBoxItem)
+function AddEnhancedScrollBarItem(string LocalizationKey, out EPCHScrollBar ScrollBar)
+{
+    local EPCEnhancedListBoxItem NewItem;
+    local UWindowLabelControl ValueLabel;
+
+    ScrollBar = EPCHScrollBar(CreateControl(class'EPCHScrollBar', 0, 0, m_IScrollWidth, LookAndFeel.Size_HScrollbarHeight));
+    ScrollBar.SetScrollHeight(12);
+
+    // Joshua - Create value label for scrollbar
+    ValueLabel = UWindowLabelControl(CreateControl(class'EPCLabelControl', 0, 0, 40, 18)); // Joshua - EPCLabelControl passes the mouse wheel through so hovering the value doesn't block page scrolling
+    ValueLabel.Font = F_Normal;
+    ValueLabel.TextColor.R = 71;
+    ValueLabel.TextColor.G = 71;
+    ValueLabel.TextColor.B = 71;
+    ValueLabel.TextColor.A = 255;
+    ValueLabel.SetLabelText("0", TXT_LEFT);
+
+    // Store references to value labels
+    if (LocalizationKey == "MaxFPS")
+        m_LMaxFPSValue = ValueLabel;
+
+    NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
+    NewItem.Caption = Localize("Graphics", LocalizationKey, "Localization\\Enhanced");
     NewItem.m_Control = ScrollBar;
     NewItem.m_bIsNotSelectable = true;
 
@@ -275,6 +362,35 @@ function InitBrightnessScrollBar(EPCHScrollBar ScrollBar)
     ScrollBar.SetRange(0, 101, 1); // Joshua - Set 101 instead of 100 for full 0-100, instead of 0-99 slider
 }
 
+function InitMaxFPSScrollBar(EPCHScrollBar ScrollBar)
+{
+    ScrollBar.SetRange(0, 16, 1);
+}
+
+function int GetMaxFPSIndex(int Value)
+{
+    local int i;
+
+    for (i = 0; i < 16; i++)
+    {
+        if (m_MaxFPSValues[i] == Value)
+            return i;
+    }
+    return 3; // Default to 60 FPS
+}
+
+function UpdateMaxFPSLabel()
+{
+    local int Val;
+
+    if (m_LMaxFPSValue == None || m_MaxFPSScroll == None)
+        return;
+
+    Val = m_MaxFPSValues[int(m_MaxFPSScroll.Pos)];
+
+    m_LMaxFPSValue.SetLabelText(string(Val), TXT_LEFT);
+}
+
 function InitTurnOffDistanceScaleCombo(EPCComboControl ComboBox)
 {
     ComboBox.AddItem(Localize("Graphics","TurnOffDistanceScale_1x","Localization\\Enhanced"));
@@ -291,12 +407,65 @@ function InitLODDistanceCombo(EPCComboControl ComboBox)
     ComboBox.SetSelectedIndex(0);
 }
 
-//function InitPauseOnFocusLossCombo(EPCComboControl ComboBox)
-//{
-//    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Disable","Localization\\Enhanced"));
-//    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Enable","Localization\\Enhanced"));
-//    ComboBox.SetSelectedIndex(0);
-//}
+function InitAnisotropicFilteringCombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_Off","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_2x","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_4x","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_8x","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_16x","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
+
+function InitSMAACombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","SMAA_Disabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","SMAA_Enabled","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
+
+function InitVisionDOFCombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","VisionDOF_Disabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","VisionDOF_Enabled","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
+
+function InitObjectDOFCombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","ObjectDOF_Disabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","ObjectDOF_Enabled","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
+
+function InitSniperDOFCombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","SniperDOF_Disabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","SniperDOF_Enabled","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
+
+function InitDisplayModeCombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","DisplayMode_Fullscreen","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","DisplayMode_Windowed","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","DisplayMode_Borderless","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
+
+function InitVSyncCombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","VSync_Disabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","VSync_Enabled","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
+
+function InitPauseOnFocusLossCombo(EPCComboControl ComboBox)
+{
+    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Disable","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Enable","Localization\\Enhanced"));
+    ComboBox.SetSelectedIndex(0);
+}
 
 function Refresh()
 {
@@ -315,6 +484,12 @@ function Refresh()
     if (m_LBrightnessValue != None)
         m_LBrightnessValue.SetLabelText(string(int(m_BrightnessScroll.Pos)), TXT_LEFT);
 
+    if (m_MaxFPSScroll != None && EPC != None)
+    {
+        m_MaxFPSScroll.Pos = GetMaxFPSIndex(EPC.eGame.MaxFPS);
+        UpdateMaxFPSLabel();
+    }
+
     m_ComboResolution.SetValue(GetPlayerOwner().ConsoleCommand("GetCurrentRes"));
     m_ComboShadowResolution.SetSelectedIndex(Clamp(GO.ShadowResolution,0,m_ComboShadowResolution.List.Items.Count()));
     m_ComboShadow.SetSelectedIndex(Clamp(GO.ShadowLevel,0,m_ComboShadow.List.Items.Count() -1));
@@ -323,14 +498,32 @@ function Refresh()
     if (m_ComboTurnOffDistanceScale != None && EPC != None)
         m_ComboTurnOffDistanceScale.SetSelectedIndex(Clamp(EPC.eGame.TurnOffDistanceScale, 0, m_ComboTurnOffDistanceScale.List.Items.Count() - 1));
 
-    // Joshua - Store original value for LODDistance before setting combo (requires restart)
-    m_OriginalLODDistance = int(EPC.eGame.bLODDistance);
-
     if (m_ComboLODDistance != None && EPC != None)
         m_ComboLODDistance.SetSelectedIndex(Clamp(int(EPC.eGame.bLODDistance), 0, m_ComboLODDistance.List.Items.Count() - 1));
 
-    //if (m_ComboPauseOnFocusLoss != None && EPC != None)
-    //    m_ComboPauseOnFocusLoss.SetSelectedIndex(Clamp(int(EPC.eGame.bPauseOnFocusLoss), 0, m_ComboPauseOnFocusLoss.List.Items.Count() - 1));
+    if (m_ComboAnisotropicFiltering != None && EPC != None)
+        m_ComboAnisotropicFiltering.SetSelectedIndex(Clamp(EPC.eGame.AnisotropicFiltering, 0, m_ComboAnisotropicFiltering.List.Items.Count() - 1));
+
+    if (m_ComboSMAA != None && EPC != None)
+        m_ComboSMAA.SetSelectedIndex(Clamp(int(EPC.eGame.bEnableSMAA), 0, m_ComboSMAA.List.Items.Count() - 1));
+
+    if (m_ComboVisionDOF != None && EPC != None)
+        m_ComboVisionDOF.SetSelectedIndex(Clamp(int(EPC.eGame.bEnableVisionDOF), 0, m_ComboVisionDOF.List.Items.Count() - 1));
+
+    if (m_ComboObjectDOF != None && EPC != None)
+        m_ComboObjectDOF.SetSelectedIndex(Clamp(int(EPC.eGame.bEnableObjectDOF), 0, m_ComboObjectDOF.List.Items.Count() - 1));
+
+    if (m_ComboSniperDOF != None && EPC != None)
+        m_ComboSniperDOF.SetSelectedIndex(Clamp(int(EPC.eGame.bEnableSniperDOF), 0, m_ComboSniperDOF.List.Items.Count() - 1));
+
+    if (m_ComboDisplayMode != None && EPC != None)
+        m_ComboDisplayMode.SetSelectedIndex(Clamp(EPC.eGame.DisplayMode, 0, m_ComboDisplayMode.List.Items.Count() - 1));
+
+    if (m_ComboVSync != None && EPC != None)
+        m_ComboVSync.SetSelectedIndex(Clamp(int(EPC.eGame.bEnableVSync), 0, m_ComboVSync.List.Items.Count() - 1));
+
+    if (m_ComboPauseOnFocusLoss != None && EPC != None)
+        m_ComboPauseOnFocusLoss.SetSelectedIndex(Clamp(int(EPC.eGame.bPauseOnFocusLoss), 0, m_ComboPauseOnFocusLoss.List.Items.Count() - 1));
 
 	m_bModified     = false;
 	m_bFirstRefresh = false;
@@ -340,6 +533,7 @@ function ResetToDefault()
 {
     local EPCGameOptions GO;
     local EPlayerController EPC;
+    local bool bOldVSync; // Joshua - Detect a VSync only change to force a device reset
 
 	GO = class'Actor'.static.GetGameOptions();
     EPC = EPlayerController(GetPlayerOwner());
@@ -354,13 +548,21 @@ function ResetToDefault()
     // Enhanced settings
     EPC.eGame.TurnOffDistanceScale = TurnOffDistance_4x;
     EPC.eGame.ApplyTurnOffDistanceScale(EPC.eGame.TurnOffDistanceScale);
-    EPC.eGame.bLODDistance = true; // EPC.eGame.default.bLODDistance;
-    //EPC.eGame.bPauseOnFocusLoss = EPC.eGame.default.bPauseOnFocusLoss;
+    EPC.eGame.bLODDistance = true;
+    EPC.eGame.AnisotropicFiltering = AF_16x;
+    EPC.eGame.bEnableSMAA = true;
+    EPC.eGame.bEnableVisionDOF = true;
+    EPC.eGame.bEnableObjectDOF = true;
+    EPC.eGame.bEnableSniperDOF = true;
+    EPC.eGame.DisplayMode = DM_Fullscreen;
+    EPC.eGame.bEnableVSync = true;
+    EPC.eGame.MaxFPS = 60;
+    EPC.eGame.bPauseOnFocusLoss = true;
     EPC.eGame.SaveEnhancedOptions();
 
-    // Joshua - Check if LODDistance changed from original (requires restart)
-    if (int(EPC.eGame.bLODDistance) != m_OriginalLODDistance)
-        EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "RestartRequired", "Localization\\Enhanced"), Localize("Common", "RestartRequiredWarning", "Localization\\Enhanced"), MB_OK, MR_OK, MR_OK, false);
+    // Joshua - Hack to reset the D3D device for d3d8to9 wrapper
+    if (EPC.eGame.bEnableVSync != bOldVSync)
+        GetPlayerOwner().ConsoleCommand("SetRes " $ GetPlayerOwner().ConsoleCommand("GetCurrentRes"));
 
 	Refresh();
 }
@@ -369,9 +571,12 @@ function SaveOptions()
 {
     local EPCGameOptions GO;
     local EPlayerController EPC; // Joshua - Used for Enhanced settings
+    local bool bOldVSync;       // Joshua - Detect a VSync only change to force a device reset
 
     GO = class'Actor'.static.GetGameOptions();
     EPC = EPlayerController(GetPlayerOwner());
+
+    bOldVSync = EPC.eGame.bEnableVSync;
 
     GO.Resolution = m_ComboResolution.GetValue();
     GO.ShadowResolution = m_ComboShadowResolution.GetSelectedIndex();
@@ -413,14 +618,73 @@ function SaveOptions()
         default: EPC.eGame.bLODDistance = false; break;
     }
 
-    //switch (m_ComboPauseOnFocusLoss.GetSelectedIndex())
-    //{
-    //    case 0: EPC.eGame.bPauseOnFocusLoss = false; break;
-    //    case 1: EPC.eGame.bPauseOnFocusLoss = true; break;
-    //    default: EPC.eGame.bPauseOnFocusLoss = false; break;
-    //}
+    switch (m_ComboAnisotropicFiltering.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.AnisotropicFiltering = AF_Off; break;
+        case 1: EPC.eGame.AnisotropicFiltering = AF_2x; break;
+        case 2: EPC.eGame.AnisotropicFiltering = AF_4x; break;
+        case 3: EPC.eGame.AnisotropicFiltering = AF_8x; break;
+        case 4: EPC.eGame.AnisotropicFiltering = AF_16x; break;
+        default: EPC.eGame.AnisotropicFiltering = AF_Off; break;
+    }
+
+    switch (m_ComboSMAA.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.bEnableSMAA = false; break;
+        case 1: EPC.eGame.bEnableSMAA = true; break;
+        default: EPC.eGame.bEnableSMAA = false; break;
+    }
+
+    switch (m_ComboVisionDOF.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.bEnableVisionDOF = false; break;
+        case 1: EPC.eGame.bEnableVisionDOF = true; break;
+        default: EPC.eGame.bEnableVisionDOF = false; break;
+    }
+
+    switch (m_ComboObjectDOF.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.bEnableObjectDOF = false; break;
+        case 1: EPC.eGame.bEnableObjectDOF = true; break;
+        default: EPC.eGame.bEnableObjectDOF = false; break;
+    }
+
+    switch (m_ComboSniperDOF.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.bEnableSniperDOF = false; break;
+        case 1: EPC.eGame.bEnableSniperDOF = true; break;
+        default: EPC.eGame.bEnableSniperDOF = false; break;
+    }
+
+    switch (m_ComboDisplayMode.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.DisplayMode = DM_Fullscreen; break;
+        case 1: EPC.eGame.DisplayMode = DM_Windowed; break;
+        case 2: EPC.eGame.DisplayMode = DM_Borderless; break;
+        default: EPC.eGame.DisplayMode = DM_Fullscreen; break;
+    }
+
+    switch (m_ComboVSync.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.bEnableVSync = false; break;
+        case 1: EPC.eGame.bEnableVSync = true; break;
+        default: EPC.eGame.bEnableVSync = false; break;
+    }
+
+    EPC.eGame.MaxFPS = m_MaxFPSValues[int(m_MaxFPSScroll.Pos)];
+
+    switch (m_ComboPauseOnFocusLoss.GetSelectedIndex())
+    {
+        case 0: EPC.eGame.bPauseOnFocusLoss = false; break;
+        case 1: EPC.eGame.bPauseOnFocusLoss = true; break;
+        default: EPC.eGame.bPauseOnFocusLoss = false; break;
+    }
 
     EPC.eGame.SaveEnhancedOptions();
+
+    // Joshua - Hack to reset the D3D device for d3d8to9 wrapper
+    if (EPC.eGame.bEnableVSync != bOldVSync || EPC.eGame.DisplayMode == DM_Borderless)
+        GetPlayerOwner().ConsoleCommand("SetRes " $ GetPlayerOwner().ConsoleCommand("GetCurrentRes"));
 }
 
 function Notify(UWindowDialogControl C, byte E)
@@ -436,18 +700,24 @@ function Notify(UWindowDialogControl C, byte E)
         case m_BrightnessScroll:
         case m_ComboEffectsQuality:
         case m_ComboTurnOffDistanceScale:
-        //case m_ComboPauseOnFocusLoss:
+        case m_ComboLODDistance:
+        case m_ComboAnisotropicFiltering:
+        case m_ComboSMAA:
+        case m_ComboVisionDOF:
+        case m_ComboObjectDOF:
+        case m_ComboSniperDOF:
+        case m_ComboDisplayMode:
+        case m_ComboVSync:
+        case m_MaxFPSScroll:
+        case m_ComboPauseOnFocusLoss:
             m_bModified = true;
             // Joshua - Update value labels for scrollbars
             if (C == m_GammaScroll && m_LGammaValue != None)
                 m_LGammaValue.SetLabelText(string(int(m_GammaScroll.Pos)), TXT_LEFT);
             if (C == m_BrightnessScroll && m_LBrightnessValue != None)
                 m_LBrightnessValue.SetLabelText(string(int(m_BrightnessScroll.Pos)), TXT_LEFT);
-            break;
-        case m_ComboLODDistance:
-            m_bModified = true;
-            if (m_ComboLODDistance.GetSelectedIndex() != m_OriginalLODDistance)
-                EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "RestartRequired", "Localization\\Enhanced"), Localize("Common", "RestartRequiredWarning", "Localization\\Enhanced"), MB_OK, MR_OK, MR_OK, false);
+            if (C == m_MaxFPSScroll)
+                UpdateMaxFPSLabel();
             break;
         }
     }
@@ -565,11 +835,20 @@ function EPCComboControl GetComboAtIndex(int Index)
     switch (Index)
     {
         case 0: return m_ComboResolution;
-        case 1: return m_ComboShadowResolution;
-        case 2: return m_ComboTurnOffDistanceScale;
-        case 3: return m_ComboShadow;
-        case 4: return m_ComboEffectsQuality;
-        case 5: return m_ComboLODDistance;
+        case 1: return m_ComboDisplayMode;
+        case 2: return m_ComboVSync;
+        case 3: return m_ComboPauseOnFocusLoss;
+        // Joshua - 4=MaxFPS, 5=Brightness, 6=Contrast sliders (see GetSliderAtIndex)
+        case 7: return m_ComboAnisotropicFiltering;
+        case 8: return m_ComboSMAA;
+        case 9: return m_ComboLODDistance;
+        case 10: return m_ComboShadowResolution;
+        case 11: return m_ComboTurnOffDistanceScale;
+        case 12: return m_ComboShadow;
+        case 13: return m_ComboEffectsQuality;
+        case 14: return m_ComboVisionDOF;
+        case 15: return m_ComboObjectDOF;
+        case 16: return m_ComboSniperDOF;
         default: return None;
     }
 }
@@ -579,13 +858,28 @@ function EPCHScrollBar GetSliderAtIndex(int Index)
 {
     switch (Index)
     {
-        case 6: return m_BrightnessScroll;
-        case 7: return m_GammaScroll;
+        case 4: return m_MaxFPSScroll;
+        case 5: return m_BrightnessScroll;
+        case 6: return m_GammaScroll;
         default: return None;
     }
 }
 
 // Joshua - Get list item for selected index
+// Joshua - Count selectable items (those with a control) so m_totalItems never drifts as settings change
+function int GetTotalItemCount()
+{
+    local EPCEnhancedListBoxItem Item;
+    local int Count;
+
+    for (Item = EPCEnhancedListBoxItem(m_ListBox.Items.Next); Item != None; Item = EPCEnhancedListBoxItem(Item.Next))
+    {
+        if (Item.m_Control != None)
+            Count++;
+    }
+    return Count;
+}
+
 function EPCEnhancedListBoxItem GetItemAtIndex(int Index)
 {
     local EPCEnhancedListBoxItem Item;
@@ -716,20 +1010,28 @@ function AdjustSlider(int SliderIndex, int Direction, int Key)
     local EPCHScrollBar Slider;
     local bool bIsDPad;
 
-    // DPad (214/215) uses step of 1, Analog stick (198/199) uses step of 5
-    bIsDPad = (Key == 214 || Key == 215);
-    if (bIsDPad)
-        Step = 1.0;
-    else
-        Step = 5.0;
-
     Slider = GetSliderAtIndex(SliderIndex);
 
     if (Slider == None)
         return;
 
+    // DPad (214/215) uses step of 1, Analog stick (198/199) uses step of 5
+    bIsDPad = (Key == 214 || Key == 215);
+
+    if (Slider == m_MaxFPSScroll)
+    {
+        Step = 1.0; // Joshua - Max FPS always adjusts by 1
+    }
+    else
+    {
+        if (bIsDPad)
+            Step = 1.0;
+        else
+            Step = 5.0;
+    }
+
     NewPos = Slider.Pos + (Direction * Step);
-    NewPos = FClamp(NewPos, 0, 100);
+    NewPos = FClamp(NewPos, Slider.MinPos, Slider.MaxPos); // Joshua - Clamp to the slider's own range (Brightness/Contrast 0-100, Max FPS 0-15)
     Slider.Pos = NewPos;
     Notify(Slider, DE_Change);
 }
@@ -857,7 +1159,7 @@ function HandleNavigationInput(int Key)
         else if (Key == 200) // A button
         {
             // A button - only activates combo boxes (sliders are controlled directly with left/right)
-            if (m_selectedItemIndex <= 5)
+            if (GetComboAtIndex(m_selectedItemIndex) != None)
             {
                 // Combo box
                 CurrentCombo = GetComboAtIndex(m_selectedItemIndex);
@@ -884,7 +1186,7 @@ function HandleNavigationInput(int Key)
         // DPadLeft (214) or AnalogLeft (198) - adjust slider
         else if (Key == 214 || Key == 198)
         {
-            if (m_selectedItemIndex > 5) // Sliders are indices 6+
+            if (GetSliderAtIndex(m_selectedItemIndex) != None)
             {
                 Root.PlayClickSound();
                 AdjustSlider(m_selectedItemIndex, -1, Key);
@@ -893,7 +1195,7 @@ function HandleNavigationInput(int Key)
         // DPadRight (215) or AnalogRight (199) - adjust slider
         else if (Key == 215 || Key == 199)
         {
-            if (m_selectedItemIndex > 5) // Sliders are indices 6+
+            if (GetSliderAtIndex(m_selectedItemIndex) != None)
             {
                 Root.PlayClickSound();
                 AdjustSlider(m_selectedItemIndex, 1, Key);
@@ -929,6 +1231,22 @@ defaultproperties
     m_IScrollWidth=160 // Joshua - Reduced from 190 to fit the new label
     m_ITitleLineItemHeight=2
     m_ILineItemHeight=8
+    m_MaxFPSValues(0)=30
+    m_MaxFPSValues(1)=40
+    m_MaxFPSValues(2)=50
+    m_MaxFPSValues(3)=60
+    m_MaxFPSValues(4)=75
+    m_MaxFPSValues(5)=90
+    m_MaxFPSValues(6)=100
+    m_MaxFPSValues(7)=120
+    m_MaxFPSValues(8)=144
+    m_MaxFPSValues(9)=165
+    m_MaxFPSValues(10)=180
+    m_MaxFPSValues(11)=200
+    m_MaxFPSValues(12)=240
+    m_MaxFPSValues(13)=300
+    m_MaxFPSValues(14)=360
+    m_MaxFPSValues(15)=999
     m_initialDelay=0.5
     m_repeatRate=0.1
 }
