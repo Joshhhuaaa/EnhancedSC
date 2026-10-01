@@ -2439,6 +2439,17 @@ function ShowDebugStats(Canvas Canvas, out float YL, out float YPos)
     Canvas.SetPos(4, YPos);
 }
 
+exec function DOF()
+{
+    local bool bDOF;
+
+    bDOF = !eGame.bEnableVisionDOF;
+
+    eGame.bEnableVisionDOF = bDOF;
+    eGame.bEnableObjectDOF = bDOF;
+    eGame.bEnableSniperDOF = bDOF;
+}
+
 exec function NVG()
 {
 	eGame.bEssentialsNightVision = !eGame.bEssentialsNightVision;

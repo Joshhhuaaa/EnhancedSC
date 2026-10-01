@@ -233,6 +233,10 @@ var int FiveSeveNMask; // bit i = mission i completed, no SC-20K bullets
 
 // Native Variables
 var(Enhanced) config bool bEnableRumble; // Joshua - UseRumble in Engine.GameInfo is now deprecated, this setting will now toggle rumble
+// Graphics
+var(Enhanced) config bool bEnableVisionDOF; // Joshua - Night Vision
+var(Enhanced) config bool bEnableObjectDOF; // Joshua - Lockpick, Keypad, Elevator
+var(Enhanced) config bool bEnableSniperDOF; // Joshua - SC-20K Sniper
 var(Enhanced) config bool bEssentialsNightVision;
 var(Enhanced) config bool bAchievementSupport;
 var(Enhanced) config bool bSkipIntroVideos;
@@ -544,6 +548,9 @@ defaultproperties
     bEnableRumble=True
     FontType=Font_Xbox
     TurnOffDistanceScale=TurnOffDistance_4x
+    bEnableVisionDOF=True
+    bEnableObjectDOF=True
+    bEnableSniperDOF=True
     bLODDistance=True
     bPauseOnFocusLoss=True
     bAchievementSupport=True
