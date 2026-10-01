@@ -3,12 +3,10 @@
 class CheckpointQuickload final
 {
 public:
-    // Hook the Core/Engine exports. Called early from
-    // InitializeSubsystems(), before Echelon.dll has been loaded.
+    // Runs from InitializeSubsystems(), before Echelon.dll is loaded
     void Initialize();
 
-    // Hook AEPlayerController::Tick. Called from dllmain's InitEchelon()
-    // once Echelon.dll has been loaded by the game.
+    // Runs from InitEchelon() once the game has loaded Echelon.dll
     void InitEchelonHooks();
 };
 

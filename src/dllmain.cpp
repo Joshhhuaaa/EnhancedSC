@@ -30,6 +30,7 @@
 
 ///Fixes
 #include "restore_eax.hpp"
+#include "restore_log_window.hpp"
 #include "distance_culling.hpp"
 #include "idle_timers.hpp"
 #include "mission_complete_timer.hpp"
@@ -126,6 +127,8 @@ void InitializeSubsystems()
         INITIALIZE(MapSoundFolders::Initialize());
         INITIALIZE(EnhancedProfile::Initialize());
         INITIALIZE(RestoreEAX::Initialize());
+        INITIALIZE(RestoreLogWindow::Initialize());
+        INITIALIZE(RestoreScriptLog::Initialize());
         INITIALIZE(DPadKeybinds::Initialize());
         INITIALIZE(ControllerRumble::Fix());
         INITIALIZE(CheckINIReadPermissions::CheckStatus());

@@ -4,35 +4,14 @@
 #include "helper.hpp"
 #include "logging.hpp"
 #include "hook_dlls.hpp"
-
-#include <Xinput.h>
-#pragma comment(lib, "Xinput.lib")
+#include "sdl_controller.hpp"
 
 
 namespace
 {
-    constexpr float  RUMBLE_MIN_STRENGTH = 0.0f;
-    constexpr float  RUMBLE_MAX_STRENGTH = 1.0f;
-    constexpr WORD   RUMBLE_MAX_VALUE = 0xFFFF; // 65535, full motor speed
-
     void UpdateRumble(const float vibrateStrength, const float shakeStrength)
     {
-        const WORD left = static_cast<WORD>(std::clamp(vibrateStrength, RUMBLE_MIN_STRENGTH, RUMBLE_MAX_STRENGTH) * RUMBLE_MAX_VALUE); // low freq motor
-        const WORD right = static_cast<WORD>(std::clamp(shakeStrength, RUMBLE_MIN_STRENGTH, RUMBLE_MAX_STRENGTH) * RUMBLE_MAX_VALUE); // high freq motor
-
-        static WORD lastLeft = 0;
-        static WORD lastRight = 0;
-
-        // Don't spam the HID stack if the values haven't changed
-        if (left == lastLeft && right == lastRight)
-        {
-            return;
-        }
-        lastLeft = left;
-        lastRight = right;
-
-        XINPUT_VIBRATION vib = { left, right };
-        XInputSetState(0, &vib);
+        SDLController_Rumble(vibrateStrength, shakeStrength); // low-freq (light), high-freq (heavy)
     }
 }
 

@@ -6,63 +6,34 @@
 #include "helper.hpp"
 #include "hook_dlls.hpp"
 #include "logging.hpp"
+#include "script_bool_reader.hpp"
+#include "script_enum_reader.hpp"
+#include "enhanced_profile.hpp"
 
 namespace
 {
-    // APlayerController::Flags - bit 0x02 is bLoadingTraining
-    constexpr unsigned kAPCFlagsOffset           = 0x3C4;
+    constexpr unsigned kAPCFlagsOffset           = 0x3C4; // APlayerController::Flags
     constexpr uint32_t kAPCFlagBLoadingTraining  = 0x02u;
 
-    // UGameEngine::Client at +0x1C
-    constexpr unsigned kEngineClientOffset       = 0x1C;
-    // UClient::Viewports TArray at +0x30
-    constexpr unsigned kClientViewportsArrOffset = 0x30;
-    // UViewport::Actor at +0x34
-    constexpr unsigned kViewportActorOffset      = 0x34;
+    constexpr unsigned kEngineClientOffset       = 0x1C; // UGameEngine::Client
+    constexpr unsigned kClientViewportsArrOffset = 0x30; // UClient::Viewports (TArray)
+    constexpr unsigned kViewportActorOffset      = 0x34; // UViewport::Actor
 
-    // UObject memory layout
-    constexpr unsigned kUObjectNameOffset  = 0x20;
-    constexpr unsigned kUObjectClassOffset = 0x24;
-
-    // SC1 packs UProperty::Offset as uint16_t at +0x44
-    constexpr unsigned kUPropertyOffsetField = 0x44;
-    // SC1 packs UBoolProperty::BitMask at +0x54
-    constexpr unsigned kUBoolPropertyBitMaskField = 0x54;
-
-    // Defer load for N ticks to let HUD render before blocking load
+    // Lets the HUD draw the QUICKLOADING box before the blocking load
     constexpr int kLoadDeferFrames = 2;
 
-    // Core.dll exports (SC1 uses PBG mangling for const wchar_t*)
-    void(__fastcall* g_FName_ctor)(int* /*FName out*/, void* /*edx*/,
-                                   const wchar_t* Name, int FindType) = nullptr;
+    // Core.dll exports; SC1 mangles const wchar_t* as PBG
     const wchar_t* (__cdecl* g_Localize)(const wchar_t* Section, const wchar_t* Key,
                                          const wchar_t* Package, const wchar_t* LangExt,
                                          int Optional) = nullptr;
-    wchar_t* (__fastcall* g_GetFullName)(void* /*UObject*/, void* /*edx*/,
-                                         wchar_t* Buffer) = nullptr;
     void** g_GNullSlot = nullptr;
 
-    // Engine.dll
     SafetyHookInline g_hkUGameEngineExec = {};
 
-    // Echelon.dll
     SafetyHookInline g_hkAEPlayerControllerTick = {};
 
-    // Core.dll - observation hook
-    SafetyHookInline g_hkUPropertyCopyCompleteValue = {};
-
-    // bEnableCheckpoints FName cache
-    int      g_NameIdx_bEnableCheckpoints = 0;
-    int      g_NameIdx_EchelonGameInfo    = 0;
-
-    // Live bEnableCheckpoints flag location (captured from script copy)
-    uint32_t* g_BEnableCheckpoints_LiveDWORD = nullptr;
-    uint32_t  g_BEnableCheckpoints_BitMask   = 0;
-
-    // Cached APlayerController (updated every frame)
     void* g_LastSeenPC = nullptr;
 
-    // Deferred load state
     int          g_LoadDeferRemaining = 0;
     void*        g_PendingLoadEngine  = nullptr;
     void*        g_PendingLoadPC      = nullptr;
@@ -76,47 +47,11 @@ namespace
     }
     std::string WToU8(const std::wstring& w) { return Util::WideToUTF8(w); }
 
-    // Read bEnableCheckpoints from live DWORD (defaults to true if not observed yet)
     bool ReadBEnableCheckpointsLive()
     {
-        if (g_BEnableCheckpoints_LiveDWORD == nullptr)
-            return true;
-        const uint32_t dword = *g_BEnableCheckpoints_LiveDWORD;
-        return (dword & g_BEnableCheckpoints_BitMask) != 0;
-    }
-
-    // Cache FName indices lazily (FName subsystem not ready at Initialize time)
-    void EnsureFNameCacheReady()
-    {
-        if (g_NameIdx_bEnableCheckpoints != 0 || g_FName_ctor == nullptr)
-            return;
-        g_FName_ctor(&g_NameIdx_bEnableCheckpoints, nullptr, L"bEnableCheckpoints", 1);
-        g_FName_ctor(&g_NameIdx_EchelonGameInfo,    nullptr, L"EchelonGameInfo",    1);
-    }
-
-    // UProperty::CopyCompleteValue observer - capture bEnableCheckpoints flag location
-    void __fastcall UPropertyCopyCompleteValueHook(void* uProperty, void* edx,
-                                                   char* dst, char* src, void* subobjectRoot)
-    {
-        g_hkUPropertyCopyCompleteValue.unsafe_fastcall(uProperty, edx, dst, src, subobjectRoot);
-
-        EnsureFNameCacheReady();
-
-        if (g_NameIdx_bEnableCheckpoints == 0 || uProperty == nullptr || dst == nullptr)
-            return;
-
-        const int propNameIdx = *reinterpret_cast<int*>(
-            reinterpret_cast<char*>(uProperty) + kUObjectNameOffset);
-        if (propNameIdx != g_NameIdx_bEnableCheckpoints)
-            return;
-
-        const uint16_t propOffset = *reinterpret_cast<uint16_t*>(
-            reinterpret_cast<char*>(uProperty) + kUPropertyOffsetField);
-        const uint32_t propBitMask = *reinterpret_cast<uint32_t*>(
-            reinterpret_cast<char*>(uProperty) + kUBoolPropertyBitMaskField);
-
-        g_BEnableCheckpoints_LiveDWORD = reinterpret_cast<uint32_t*>(dst);
-        g_BEnableCheckpoints_BitMask   = propBitMask;
+        const bool v = ScriptBoolReader::Read(L"bEnableCheckpoints");
+        spdlog::info("[F8] ReadBEnableCheckpointsLive -> {}", v);
+        return v;
     }
 
     std::filesystem::path FindActiveProfileFolder()
@@ -171,7 +106,6 @@ namespace
         return L"CHECKPOINT";
     }
 
-    // Find newest of QUICKSAVE.<ext> or <base>1/2/3.<ext>
     std::wstring FindMostRecentQuickloadTarget()
     {
         const auto folder = FindActiveProfileFolder();
@@ -209,7 +143,6 @@ namespace
         return bestName;
     }
 
-    // Match "LOADGAME" or "QUICKLOAD" prefix (bare, no FILENAME= args)
     bool IsBareLoadGameCommand(const wchar_t* cmd)
     {
         if (cmd == nullptr)
@@ -293,12 +226,27 @@ namespace
     {
         g_LastSeenPC = self;
 
+        // Before ScriptBoolReader: its callbacks read through the enum reader's cached PC, which would
+        // otherwise still be the destroyed previous PC for one tick after a level transition
+        ScriptEnumReader::OnTick(self);
+
+        ScriptBoolReader::OnTick(self);
+
+        // Re-assert the active profile's Elite/Permadeath onto playerInfo, which
+        // the native map-load path resets (those vars aren't native-serialized).
+        EnhancedProfile::OnTick(self);
+
         if (g_LoadDeferRemaining > 0 && g_PendingLoadPC == self)
         {
             if (--g_LoadDeferRemaining == 0)
                 RunDeferredLoad();
         }
-        return g_hkAEPlayerControllerTick.unsafe_fastcall<int>(self, edx, a2, a3);
+        const int ret = g_hkAEPlayerControllerTick.unsafe_fastcall<int>(self, edx, a2, a3);
+
+        // After the tick body so mirrored state matches the frame about to render; pre-tick reads are
+        // one frame stale across transitions such as the night-vision toggle
+        ScriptBoolReader::OnPostTick(self);
+        return ret;
     }
 
     int __fastcall UGameEngineExecHook(void* self, void* edx, const wchar_t* cmd, void* out)
@@ -321,14 +269,14 @@ namespace
         if (pc == nullptr && g_LastSeenPC != nullptr)
             pc = g_LastSeenPC;
 
-        // Build rewritten command with extension (matches menu format)
+        // Same format as the menu's load command
         wchar_t modified[200];
         swprintf_s(modified, L"Loadgame FILENAME=%s%s",
                    target.c_str(), CustomSaves::kSaveExtension);
 
         if (pc != nullptr)
         {
-            // Set bLoadingTraining flag so HUD draws "QUICKLOADING..." box
+            // bLoadingTraining makes the HUD draw the "QUICKLOADING..." box
             uint32_t* flags = reinterpret_cast<uint32_t*>(
                 reinterpret_cast<char*>(pc) + kAPCFlagsOffset);
             *flags |= kAPCFlagBLoadingTraining;
@@ -340,7 +288,6 @@ namespace
             return 1;
         }
 
-        // No PC available - execute inline without HUD deferral
         return g_hkUGameEngineExec.unsafe_fastcall<int>(
             self, edx, modified, out);
     }
@@ -348,26 +295,14 @@ namespace
 
 void CheckpointQuickload::Initialize()
 {
-    // Resolve Core.dll exports
-    g_FName_ctor = reinterpret_cast<decltype(g_FName_ctor)>(GetProcAddress(
-        g_GameDLLs.Core, "??0FName@@QAE@PBGW4EFindName@@@Z"));
     g_Localize = reinterpret_cast<decltype(g_Localize)>(GetProcAddress(
         g_GameDLLs.Core, "?Localize@@YAPBGPBG000H@Z"));
-    g_GetFullName = reinterpret_cast<decltype(g_GetFullName)>(GetProcAddress(
-        g_GameDLLs.Core, "?GetFullName@UObject@@QBEPBGPAG@Z"));
     g_GNullSlot = reinterpret_cast<void**>(GetProcAddress(
         g_GameDLLs.Core, "?GNull@@3PAVFOutputDevice@@A"));
 
-    // Hook UProperty::CopyCompleteValue to capture bEnableCheckpoints location
-    uint8_t* pCopyCompleteValue = reinterpret_cast<uint8_t*>(GetProcAddress(
-        g_GameDLLs.Core, "?CopyCompleteValue@UProperty@@UBEXPAX0PAVUObject@@@Z"));
-    if (pCopyCompleteValue != nullptr)
-    {
-        g_hkUPropertyCopyCompleteValue = safetyhook::create_inline(
-            pCopyCompleteValue, &UPropertyCopyCompleteValueHook);
-    }
+    // Default true matches the script defaultproperties, so an F8 before the first Tick still overrides
+    ScriptBoolReader::RegisterBool(L"bEnableCheckpoints", /*default*/ true);
 
-    // Hook UGameEngine::Exec for F8 interception
     uint8_t* pExec = reinterpret_cast<uint8_t*>(GetProcAddress(
         g_GameDLLs.Engine, "?Exec@UGameEngine@@UAEHPBGAAVFOutputDevice@@@Z"));
     if (pExec != nullptr)
@@ -380,14 +315,20 @@ void CheckpointQuickload::Initialize()
 void CheckpointQuickload::InitEchelonHooks()
 {
     if (g_GameDLLs.Echelon == nullptr)
+    {
+        spdlog::error("[F8] InitEchelonHooks: Echelon.dll handle null - "
+                      "Tick hook NOT installed");
         return;
+    }
 
-    // Hook AEPlayerController::Tick for deferred load countdown
     uint8_t* pAPCTick = reinterpret_cast<uint8_t*>(GetProcAddress(
         g_GameDLLs.Echelon, "?Tick@AEPlayerController@@UAEHMW4ELevelTick@@@Z"));
+    spdlog::info("[F8] InitEchelonHooks: AEPlayerController::Tick export = 0x{:08x}",
+                 reinterpret_cast<uintptr_t>(pAPCTick));
     if (pAPCTick != nullptr)
     {
         g_hkAEPlayerControllerTick = safetyhook::create_inline(
             pAPCTick, &AEPlayerControllerTickHook);
+        spdlog::info("[F8] AEPlayerController::Tick hook installed");
     }
 }
