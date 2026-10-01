@@ -1,5 +1,6 @@
 MIT License
 
+Copyright (c) 2026 Joshhhuaaa
 Copyright (c) 2024 ShizCalev / Afevis
 Copyright (c) 2024 Lyall
 Copyright (c) 2018 ThirteenAG

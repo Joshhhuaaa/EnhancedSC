@@ -21,7 +21,6 @@ jobs:
       run: |
         mkdir .\_staging
         mkdir .\_staging\system
-        mkdir .\_staging\system\logs
         mkdir .\_staging\system\scripts
 
     - name: Extract version from version.h
@@ -110,12 +109,7 @@ jobs:
       run: |
         # Move and log README
         Move-Item .\README.md .\_staging\${{ github.event.repository.name }}_README.md
-        Copy-Item .\_staging\${{ github.event.repository.name }}_README.md .\_staging\system\logs\${{ github.event.repository.name }}.log
-
-    - name: Download dgVoodoo2 (Windows - 2.86.4)
-      run: |
-        curl -L -o dgVoodoo2.zip https://github.com/dege-diosg/dgVoodoo2/releases/download/v2.86.4/dgVoodoo2_86_4.zip
-        7z e dgVoodoo2.zip "MS\x86\D3D8.dll" -o"./_staging/system" -y
+        Copy-Item .\_staging\${{ github.event.repository.name }}_README.md .\_staging\system\scripts\${{ github.event.repository.name }}.log
 
     - name: Create Windows zip
       run: |
@@ -124,11 +118,6 @@ jobs:
     - name: Overwrite Configs for Linux
       run: |
         Copy-Item -Path "Configs/linux/*" -Destination "_staging/system" -Recurse -Force
-
-    - name: Download dgVoodoo2 (Linux - 2.79.3)
-      run: |
-        curl -L -o dgVoodoo2_linux.zip https://archive.org/download/dgVoodoo2_79_3/dgVoodoo2_79_3.zip
-        7z e dgVoodoo2_linux.zip "D3D8.dll" -o"./_staging/system" -y
 
     - name: Create Linux zip
       run: |
