@@ -39,7 +39,7 @@ var bool					m_SliderInitialized;
 // Joshua - Controller navigation
 var bool    m_bEnableArea;          // True when area is active for controller navigation
 var int     m_selectedItemIndex;    // Currently selected item index
-var int     m_totalItems;           // Total selectable items (7)
+var int     m_totalItems;           // Total selectable items
 var bool    m_bSliderFocused;       // True when a slider is focused for adjustment
 var bool    m_bComboFocused;        // True when combo box is focused
 var EPCComboControl m_ActiveCombo;  // Currently focused combo box
@@ -70,7 +70,6 @@ function Created()
     SetAcceptsFocus(); // Joshua - Enable controller input
 
     // Joshua - Initialize controller navigation
-    m_totalItems = 7;
     m_bEnableArea = false;
     m_selectedItemIndex = 0;
     m_bSliderFocused = false;
@@ -104,6 +103,7 @@ function Created()
     m_ListBox.m_ILineItemHeight = m_ILineItemHeight;
     m_ListBox.m_ITitleLineItemHeight = m_ITitleLineItemHeight;
     InitSoundOptions();
+    m_totalItems = GetTotalItemCount(); // Joshua - Derive count from the list so it stays in sync as settings are added/removed
     m_ListBox.TitleFont = F_Normal;
 }
 
@@ -198,7 +198,7 @@ function AddScrollBarItem(string LocalizationKey, out EPCHScrollBar ScrollBar)
     ScrollBar.SetScrollHeight(12);
 
     // Create value label for scrollbar
-    ValueLabel = UWindowLabelControl(CreateControl(class'UWindowLabelControl', 0, 0, 40, 18));
+    ValueLabel = UWindowLabelControl(CreateControl(class'EPCLabelControl', 0, 0, 40, 18)); // Joshua - EPCLabelControl passes the mouse wheel through so hovering the value doesn't block page scrolling
     ValueLabel.Font = F_Normal;
     ValueLabel.TextColor = m_TextColor;
     ValueLabel.SetLabelText("0", TXT_LEFT);
@@ -589,7 +589,7 @@ function bool IsEAXCapable()
 
 // Joshua - Functions to ensure audio sliders in settings display accurate values
 //==============================================================================
-// UIToInternal -  Maps UI slider value (0-100) to internal volume value (0–255)
+// UIToInternal -  Maps UI slider value (0-100) to internal volume value (0-255)
 //==============================================================================
 function int GUIToInternal(float UIValue)
 {
@@ -598,7 +598,7 @@ function int GUIToInternal(float UIValue)
 }
 
 //==============================================================================
-// InternalToUI - Maps internal volume (0–255) to UI slider value (0–100)
+// InternalToUI - Maps internal volume (0-255) to UI slider value (0-100)
 //==============================================================================
 function int InternalToGUI(float InternalValue)
 {
@@ -771,6 +771,20 @@ function EPCCheckBox GetCheckBoxAtIndex(int Index)
         case 6: return m_DisableAlertSoundButton;
         default: return None;
     }
+}
+
+// Joshua - Count selectable items (those with a control) so m_totalItems never drifts as settings change
+function int GetTotalItemCount()
+{
+    local EPCEnhancedListBoxItem Item;
+    local int Count;
+
+    for (Item = EPCEnhancedListBoxItem(m_ListBox.Items.Next); Item != None; Item = EPCEnhancedListBoxItem(Item.Next))
+    {
+        if (Item.m_Control != None)
+            Count++;
+    }
+    return Count;
 }
 
 // Joshua - Get list item for selected index
