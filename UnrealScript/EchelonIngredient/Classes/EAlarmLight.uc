@@ -116,7 +116,7 @@ defaultproperties
     StaticMesh=StaticMesh'LightGenOBJ.UnbreakableLight.LIG_Alarm_red'
     SoundRadiusSaturation=1000.000000
     LightType=LT_Steady
-    LightEffect=LE_None //LE_EOmniAtten // Joshua - Xbox used LE_EOmniAtten, but it seems to cause rendering issues on PC
+    LightEffect=LE_EOmniAtten
     bGlowDisplay=False
     MaxDistance=250.000000
     bAffectOwnZoneOnly=True

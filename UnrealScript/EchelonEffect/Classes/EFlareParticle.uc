@@ -83,7 +83,7 @@ defaultproperties
     bTrailerPrePivot=True
     Physics=PHYS_Trailer
     LightType=LT_SubtlePulse
-    LightEffect=LE_None //LE_EOmniAtten // Joshua - Xbox used LE_EOmniAtten, but it seems to cause rendering issues on PC
+    LightEffect=LE_EOmniAtten
     LightBrightness=255
     LightHue=31
     LightRadius=15
