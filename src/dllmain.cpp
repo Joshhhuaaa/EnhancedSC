@@ -32,6 +32,7 @@
 #include "fov.hpp"
 #include "fmv.hpp"
 #include "hud.hpp"
+#include "raw_input.hpp"
 
 ///Fixes
 #include "restore_eax.hpp"
@@ -50,6 +51,7 @@
 #include "training_controller_restore.hpp"
 #include "unlock_guard.hpp"
 #include "clean_exit.hpp"
+#include "mouse_look_coast.hpp"
 
 //Warnings
 #include "check_gamesave_folder.hpp"
@@ -73,6 +75,7 @@ void Initeax() //g_GameDLLs.eax
 void InitEchelon() //g_GameDLLs.Echelon
 {
     g_CheckpointQuickload.InitEchelonHooks();
+    MouseLookCoast::InitEchelonHooks();
 }
 void InitEchelonHUD() //g_GameDLLs.EchelonHUD
 {
@@ -112,6 +115,7 @@ void InitWinDrv() //g_GameDLLs.WinDrv
     SDLController::Initialize(); // UpdateInput lives in WinDrv.dll; hook here once it's loaded.
     FocusLoss::InitWinDrvHooks();
     Resolution::InitWinDrvHooks();
+    RawInput::InitWinDrvHooks();
 }
 
 void InitD3DDrv() //g_GameDLLs.D3DDrv
