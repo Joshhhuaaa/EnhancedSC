@@ -27,6 +27,7 @@ var EPCCheckBox          m_bToggleInventory; // Joshua - Enhanced setting
 var EPCCheckBox          m_bHideInactiveCategories; // Joshua - Enhanced setting
 var EPCCheckBox          m_bFixedScopedMovementSpeed; // Joshua - Enhanced setting
 var EPCCheckBox          m_bEnableRumble; // Joshua - Enhanced setting
+var EPCCheckBox          m_bBackgroundInput; // Joshua - Enhanced setting
 var EPCComboControl      m_InputMode; // Joshua - Enhanced setting
 var EPCComboControl      m_ControllerScheme; // Joshua - Enhanced setting
 var EPCComboControl      m_ControllerIcon; // Joshua - Enhanced setting
@@ -177,7 +178,7 @@ function InitOptionControls()
     //AddLineItem();
     AddCompactLineItem();
     AddInitialSpeedControls();
-    AddCheckBoxItemWithInfo("NormalizedMovement", m_bNormalizeMovement);
+    AddCheckBoxItemWithInfo("NormalizeMovement", m_bNormalizeMovement);
     AddEnhancedCheckBoxControl("CrouchDrop", m_bCrouchDrop);
     //AddLineItem();
 
@@ -250,6 +251,8 @@ function InitOptionControls()
     AddControllerSensitivityControls();
     AddCompactLineItem();
     AddEnhancedCheckBoxControl("EnableRumble", m_bEnableRumble);
+    AddCompactLineItem();
+    AddEnhancedCheckBoxControl("BackgroundInput", m_bBackgroundInput);
 }
 
 //==============================================================================
@@ -300,6 +303,7 @@ function SaveOptions()
     }
     EPC.fControllerSensitivity = m_ControllerSensitivityScroll.Pos;
     EPC.eGame.bEnableRumble = m_bEnableRumble.m_bSelected;
+    EPC.eGame.bBackgroundInput = m_bBackgroundInput.m_bSelected;
 
     // Reset all m_bDrawFlipped's
     for (ListItem = m_ListBox.Items.Next; ListItem != None ; ListItem = ListItem.Next)
@@ -361,6 +365,9 @@ function Refresh()
     if (m_bEnableRumble != None)
         m_bEnableRumble.m_bSelected = EPC.eGame.bEnableRumble;
 
+    if (m_bBackgroundInput != None)
+        m_bBackgroundInput.m_bSelected = EPC.eGame.bBackgroundInput;
+
     // Joshua - Update mouse sensitivity value label
     if (m_LMouseSensitivityValue != None && m_MouseSensitivityScroll != None)
         m_LMouseSensitivityValue.SetLabelText(string(int(m_MouseSensitivityScroll.Pos)), TXT_LEFT);
@@ -417,6 +424,7 @@ function ResetToDefault()
     m_ControllerScheme.SetSelectedIndex(0);
     m_ControllerIcon.SetSelectedIndex(0);
     m_bEnableRumble.m_bSelected = true;
+    m_bBackgroundInput.m_bSelected = false;
 }
 
 //===============================================================================
@@ -456,7 +464,7 @@ function AddInitialSpeedControls()
     m_InitialSpeedScroll.SetRange(1, 6, 1);
 
     // Joshua - Create value label for initial speed scrollbar
-    m_LInitialSpeedValue = UWindowLabelControl(CreateControl(class'UWindowLabelControl', 0, 0, 40, 18));
+    m_LInitialSpeedValue = UWindowLabelControl(CreateControl(class'EPCLabelControl', 0, 0, 40, 18)); // Joshua - EPCLabelControl passes the mouse wheel through so hovering the value doesn't block page scrolling
     m_LInitialSpeedValue.Font = F_Normal;
     m_LInitialSpeedValue.TextColor.R = 71;
     m_LInitialSpeedValue.TextColor.G = 71;
@@ -507,7 +515,7 @@ function AddControllerSensitivityControls()
     m_ControllerSensitivityScroll.SetScrollHeight(12);
     m_ControllerSensitivityScroll.SetRange(1, 101, 1);
 
-    m_LControllerSensitivityValue = UWindowLabelControl(CreateControl(class'UWindowLabelControl', 0, 0, 40, 18));
+    m_LControllerSensitivityValue = UWindowLabelControl(CreateControl(class'EPCLabelControl', 0, 0, 40, 18)); // Joshua - EPCLabelControl passes the mouse wheel through so hovering the value doesn't block page scrolling
     m_LControllerSensitivityValue.Font = F_Normal;
     m_LControllerSensitivityValue.TextColor.R = 71;
     m_LControllerSensitivityValue.TextColor.G = 71;
@@ -645,7 +653,7 @@ function AddControls()
     m_MouseSensitivityScroll.SetRange(1, 101, 1); // Joshua - Set 101 instead of 100 for full 1-100, instead of 1-99 slider
 
     // Joshua - Create value label for mouse sensitivity scrollbar
-    m_LMouseSensitivityValue = UWindowLabelControl(CreateControl(class'UWindowLabelControl', 0, 0, 40, 18));
+    m_LMouseSensitivityValue = UWindowLabelControl(CreateControl(class'EPCLabelControl', 0, 0, 40, 18)); // Joshua - EPCLabelControl passes the mouse wheel through so hovering the value doesn't block page scrolling
     m_LMouseSensitivityValue.Font = F_Normal;
     m_LMouseSensitivityValue.TextColor.R = 71;
     m_LMouseSensitivityValue.TextColor.G = 71;
@@ -725,6 +733,7 @@ function RefreshKeyList(bool bKeysOnly) // MClarke - Patch 1 Beta 2 - Added bool
         m_ControllerScheme.SetSelectedIndex(Clamp(EPC.ControllerScheme,0,m_ControllerScheme.List.Items.Count()));
         m_ControllerIcon.SetSelectedIndex(Clamp(EPC.ControllerIcon,0,m_ControllerScheme.List.Items.Count()));
         m_bEnableRumble.m_bSelected = EPC.eGame.bEnableRumble;
+        m_bBackgroundInput.m_bSelected = EPC.eGame.bBackgroundInput;
     }
 }
 
@@ -1017,6 +1026,10 @@ function Notify(UWindowDialogControl C, byte E)
         m_bModified = true;
     }
     else if (E == DE_Click && C == m_bEnableRumble)
+    {
+        m_bModified = true;
+    }
+    else if (E == DE_Click && C == m_bBackgroundInput)
     {
         m_bModified = true;
     }
