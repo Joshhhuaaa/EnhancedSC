@@ -678,9 +678,6 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Reset(D3DPRESENT_PARAMETERS8 *pPresen
 		// Reset restored the default render states.
 		SyncRenderStateMirror(); // WRAPPER
 
-		// SC_DisplayModeResetPending() reports no rebuild needed until the mode changes.
-		SCDisplayModeBakedMode = Display::Mode(); // DISPLAY
-
 		// Leaving exclusive fullscreen, Reset restores the old 640x480 captioned window; re-strip it.
 		// Must follow a successful Reset (D3D9 clobbers the style during it).
 		if (PresentParams.Windowed && Display::Mode() == 2) // DISPLAY

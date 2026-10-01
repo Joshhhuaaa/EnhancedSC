@@ -665,7 +665,6 @@ void SDLController::Initialize()
         });
 
     // Gameflow press-start wait (FUN_103dfd70 @ 0x103dfe53): test cl,cl on KeyDownTable[RMB]; jnz proceeds.
-    // Overlaps WidescreenFix's PressStartToContinueHook1, which WSF skips when IsEnhanced()
     MAKE_HOOK_MID(g_GameDLLs.Engine, "84 C9 75 ?? 8B 55 00 6A 01 8B CD FF 52",
         "A/Start proceeds on loading / press-start screen", {
             static bool s_first = false;

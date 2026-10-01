@@ -166,9 +166,6 @@ namespace Display
 				PresentParams.Windowed ? D3DPRESENT_INTERVAL_ONE : D3DPRESENT_INTERVAL_TWO;
 			break;
 		}
-
-		// Lets SC_VSyncResetPending detect a later change that needs a rebuild.
-		SCVSyncBakedMode = Mode;
 	}
 
 	static bool GetBorderlessNativeSize(HWND hwnd, unsigned int &OutW, unsigned int &OutH)

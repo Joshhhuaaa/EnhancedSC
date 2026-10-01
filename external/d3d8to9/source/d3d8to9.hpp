@@ -34,18 +34,12 @@ extern volatile long SCNVGreenActive;
 // interval also governs windowed mode, which SC1 cannot vsync itself.
 extern volatile long SCVideoVSyncMode;
 
-// Mode baked into the live device; -1 = none yet.
-extern volatile long SCVSyncBakedMode;
-
 // Read from game memory at device build: the game only flushes Enhanced.ini at exit.
 extern volatile uintptr_t     SCVSyncSrcAddr;
 extern volatile unsigned long SCVSyncSrcMask;
 
 // 0 fullscreen, 1 windowed, 2 borderless; address 0 = unset.
 extern volatile uintptr_t SCDisplayModeSrcAddr;
-
-// Mode baked into the live device; -1 = none yet.
-extern volatile long SCDisplayModeBakedMode;
 
 // Cross-module contract: EnhancedSC keeps a byte-identical copy in wrapper_link.hpp.
 // Append fields only; bump SC_WRAPPER_ABI_VERSION on breaking export changes.
@@ -55,7 +49,6 @@ extern volatile long SCDisplayModeBakedMode;
 #define SC_FEAT_DOF           (1u << 0)
 #define SC_FEAT_VIDEO_PARAMS  (1u << 1)
 #define SC_FEAT_VSYNC         (1u << 2)
-#define SC_FEAT_DISPLAYMODE   (1u << 3)
 #define SC_FEAT_NVGREEN       (1u << 4)
 #define SC_FEAT_OVERLAY       (1u << 5)
 
@@ -72,17 +65,9 @@ struct SCWrapperInfo
 
 extern "C" int WINAPI SC_GetWrapperInfo(SCWrapperInfo *Out);
 
-// 1 until the desired VSync mode is baked in; lets the SetRes de-dupe pass one rebuild.
-extern "C" int WINAPI SC_VSyncResetPending();
-
 extern "C" void WINAPI SC_SetVSyncSource(const void *Addr, unsigned int Mask);
 
-// SC_GetDisplayMode lets the WidescreenFix SetRes hook force native res in borderless.
 extern "C" void WINAPI SC_SetDisplayModeSource(const void *Addr);
-extern "C" int  WINAPI SC_GetDisplayMode();
-
-// As SC_VSyncResetPending, for a mode-only change (640 fullscreen -> 640 borderless).
-extern "C" int  WINAPI SC_DisplayModeResetPending();
 
 class Direct3D8 : public IDirect3D8
 {

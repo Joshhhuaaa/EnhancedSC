@@ -11,7 +11,6 @@ struct IDirect3DDevice9;
 #define SC_FEAT_DOF           (1u << 0)       // SC_SetDOFParams present
 #define SC_FEAT_VIDEO_PARAMS  (1u << 1)       // SC_SetVideoParams present
 #define SC_FEAT_VSYNC         (1u << 2)       // SC_SetVSync present
-#define SC_FEAT_DISPLAYMODE   (1u << 3)       // SC_DisplayModeResetPending present
 #define SC_FEAT_NVGREEN       (1u << 4)       // SC_SetNightVisionGreen present
 #define SC_FEAT_OVERLAY       (1u << 5)       // SC_SetOverlayCallbacks present
 

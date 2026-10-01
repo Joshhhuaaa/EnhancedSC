@@ -50,18 +50,12 @@ volatile long SCVideoSMAAMode   = -1; // 0 = off, 1 = on
 // -1 = EnhancedSC has not spoken: leave the engine's present interval alone.
 volatile long SCVideoVSyncMode = -1;
 
-// Set by Display::ApplyVSyncOverride at each CreateDevice/Reset; -1 = nothing baked yet.
-volatile long SCVSyncBakedMode = -1;
-
 // GameInfo bEnableVSync address and mask, read live: Enhanced.ini is only flushed at exit.
 volatile uintptr_t     SCVSyncSrcAddr = 0;
 volatile unsigned long SCVSyncSrcMask = 0;
 
 // GameInfo DisplayMode byte address (0 = fullscreen, 1 = windowed, 2 = borderless); 0 = unset.
 volatile uintptr_t SCDisplayModeSrcAddr = 0;
-
-// Set at each successful CreateDevice/Reset; -1 = nothing baked yet.
-volatile long SCDisplayModeBakedMode = -1;
 
 // Called only on change; the device clamps/gates the values at read time.
 extern "C" void WINAPI SC_SetVideoParams(int AnisoMultiplier, int SmaaEnabled)
@@ -84,27 +78,9 @@ extern "C" void WINAPI SC_SetVSyncSource(const void *Addr, unsigned int Mask)
 	SCVSyncSrcMask = Mask;
 }
 
-// Lets the WidescreenFix SetRes hook pass a same-resolution SetRes while a VSync change is pending.
-extern "C" int WINAPI SC_VSyncResetPending()
-{
-	return (Display::VSyncMode() != SCVSyncBakedMode) ? 1 : 0;
-}
-
 extern "C" void WINAPI SC_SetDisplayModeSource(const void *Addr)
 {
 	SCDisplayModeSrcAddr = reinterpret_cast<uintptr_t>(Addr);
-}
-
-// Live GameInfo byte, else the Enhanced.ini value (boot into borderless), else -1.
-extern "C" int WINAPI SC_GetDisplayMode()
-{
-	return static_cast<int>(Display::Mode());
-}
-
-// Lets the WidescreenFix SetRes de-dupe pass a mode-only change (640 fullscreen -> 640 borderless).
-extern "C" int WINAPI SC_DisplayModeResetPending()
-{
-	return (Display::Mode() != SCDisplayModeBakedMode) ? 1 : 0;
 }
 
 // The device forwards Present and the Reset/destroy lifecycle to it; nullptr unregisters.
@@ -134,7 +110,7 @@ extern "C" int WINAPI SC_GetWrapperInfo(SCWrapperInfo *Out)
 	Info.StructSize   = sizeof(SCWrapperInfo);
 	Info.Magic        = SC_WRAPPER_MAGIC;
 	Info.AbiVersion   = SC_WRAPPER_ABI_VERSION;
-	Info.FeatureFlags = SC_FEAT_DOF | SC_FEAT_VIDEO_PARAMS | SC_FEAT_VSYNC | SC_FEAT_DISPLAYMODE | SC_FEAT_NVGREEN | SC_FEAT_OVERLAY;
+	Info.FeatureFlags = SC_FEAT_DOF | SC_FEAT_VIDEO_PARAMS | SC_FEAT_VSYNC | SC_FEAT_NVGREEN | SC_FEAT_OVERLAY;
 	Info.BuildDateHash = SC_BuildDateHash();
 	lstrcpynA(Info.Name, "EnhancedSC-d3d8to9", sizeof(Info.Name));
 

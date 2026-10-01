@@ -39,9 +39,6 @@ namespace
     constexpr unsigned long long kCursorIdleHideMs = 3000;
     constexpr unsigned long long kRenderStaleMs = 500;
 
-    // Zero WidescreenFix's raw mouse deltas while open; dropping WM_INPUT breaks its raw input.
-    constexpr const wchar_t* kWidescreenFixModule = L"SplinterCell.WidescreenFix.asi";
-
     constexpr ImVec4 Rgb(int r, int g, int b, float a = 1.0f) { return ImVec4(r / 255.0f, g / 255.0f, b / 255.0f, a); }
     const ImVec4 kColGreen        = Rgb(61, 82, 47);
     const ImVec4 kColBrightGreen  = Rgb(70, 90, 55);
@@ -538,35 +535,9 @@ namespace
         return CallNextHookEx(g_msgHook, code, wParam, lParam);
     }
 
-    bool  g_fixHooked = false;
-    UINT(WINAPI* g_origGetRawInputData)(HRAWINPUT, UINT, LPVOID, PUINT, UINT) = nullptr;
-    BOOL(WINAPI* g_origSetCursorPos)(int, int) = nullptr;
-
     bool InputBlocked()
     {
         return g_imguiInitialized && g_visible && !g_deviceLost && IsRendering();
-    }
-
-    UINT WINAPI GetRawInputData_Hook(HRAWINPUT hRawInput, UINT uiCommand, LPVOID pData, PUINT pcbSize, UINT cbSizeHeader)
-    {
-        const UINT result = g_origGetRawInputData(hRawInput, uiCommand, pData, pcbSize, cbSizeHeader);
-        if (result != static_cast<UINT>(-1) && uiCommand == RID_INPUT && pData != nullptr && InputBlocked())
-        {
-            RAWINPUT* raw = static_cast<RAWINPUT*>(pData);
-            if (raw->header.dwType == RIM_TYPEMOUSE)
-            {
-                raw->data.mouse.lLastX = 0;
-                raw->data.mouse.lLastY = 0;
-                raw->data.mouse.usButtonFlags = 0;
-                raw->data.mouse.usButtonData = 0;
-            }
-        }
-        return result;
-    }
-
-    BOOL WINAPI SetCursorPos_Hook(int x, int y)
-    {
-        return InputBlocked() ? TRUE : g_origSetCursorPos(x, y);
     }
 
     // Clearing the down bit lets the engine release keys held before the list opened.
@@ -589,22 +560,6 @@ namespace
         g_origGetKeyState = reinterpret_cast<decltype(g_origGetKeyState)>(Memory::ReadIAT(g_GameDLLs.WinDrv, "USER32.dll", "GetKeyState"));
         const bool ok = g_origGetKeyState && Memory::WriteIAT(g_GameDLLs.WinDrv, "USER32.dll", "GetKeyState", reinterpret_cast<void*>(&GetKeyState_Hook));
         spdlog::info("[Achievements] WinDrv GetKeyState hook: {}", ok);
-    }
-
-    void InstallWidescreenFixHooks()
-    {
-        if (g_fixHooked)
-            return;
-        const HMODULE fix = GetModuleHandleW(kWidescreenFixModule);
-        if (fix == nullptr)
-            return;
-        g_fixHooked = true;
-
-        g_origGetRawInputData = reinterpret_cast<decltype(g_origGetRawInputData)>(Memory::ReadIAT(fix, "USER32.dll", "GetRawInputData"));
-        g_origSetCursorPos    = reinterpret_cast<decltype(g_origSetCursorPos)>(Memory::ReadIAT(fix, "USER32.dll", "SetCursorPos"));
-        const bool a = g_origGetRawInputData && Memory::WriteIAT(fix, "USER32.dll", "GetRawInputData", reinterpret_cast<void*>(&GetRawInputData_Hook));
-        const bool b = g_origSetCursorPos && Memory::WriteIAT(fix, "USER32.dll", "SetCursorPos", reinterpret_cast<void*>(&SetCursorPos_Hook));
-        spdlog::info("[Achievements] WidescreenFix raw-input hooks: GetRawInputData={} SetCursorPos={}", a, b);
     }
 
     void InstallMessageHook()
@@ -700,7 +655,6 @@ namespace
 
         RegisterWithWrapper();
         InstallMessageHook();
-        InstallWidescreenFixHooks();
         InstallWinDrvHooks();
 
         ReadPending(playerController);

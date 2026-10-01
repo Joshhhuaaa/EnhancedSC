@@ -227,8 +227,6 @@ HRESULT STDMETHODCALLTYPE Direct3D8::CreateDevice(UINT Adapter, D3DDEVTYPE Devic
 	Direct3DDevice8 *NewDevice = new Direct3DDevice8(this, DeviceInterface, BehaviorFlags, PresentParams.EnableAutoDepthStencil ? PresentParams.AutoDepthStencilFormat : D3DFMT_UNKNOWN, (PresentParams.Flags & D3DPRESENTFLAG_DISCARD_DEPTHSTENCIL) != 0);
 	*ppReturnedDeviceInterface = NewDevice;
 
-	SCDisplayModeBakedMode = Display::Mode(); // DISPLAY
-
 	// Mode switches can arrive as a device re-create, not just Reset; the game restyles
 	// the window after this returns, so also arm the Present-time re-assertion.
 	if (PresentParams.Windowed && Display::Mode() == 2) // DISPLAY

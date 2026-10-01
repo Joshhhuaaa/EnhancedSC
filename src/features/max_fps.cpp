@@ -17,7 +17,7 @@ namespace
     bool g_haveApplied = false;
     bool g_patched     = false;
 
-    // mov edx,[seconds per frame], the same instruction WidescreenFix's FPSLimit patches
+    // mov edx,[seconds per frame]
     constexpr const char* kLimiterSig =
         "8B 15 ?? ?? ?? ?? 89 55 D4 A1 ?? ?? ?? ?? 89 45 F8";
 
