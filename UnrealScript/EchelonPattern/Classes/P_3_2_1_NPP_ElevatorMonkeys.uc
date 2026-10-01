@@ -3,7 +3,7 @@
 //=============================================================================
 class P_3_2_1_NPP_ElevatorMonkeys extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1_PowerPlant_Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 

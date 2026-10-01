@@ -3,7 +3,7 @@
 //=============================================================================
 class P_3_2_1_NPP_MeltdownAlert extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1_PowerPlant_Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
@@ -62,12 +62,12 @@ Flip:
     CheckVariables(Twice, PEDOT_Equal, 0, 'Two');
     CheckVariables(Thrice, PEDOT_Equal, 0, 'Three');
     Log("SUCCESS!!!");
-    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_25_01', 1, 0, TR_NPCS, 0, false);
+    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_25_01', 1, 0, TR_NPCS, 0, false);
     Sleep(0.8); // Joshua - Added delay to prevent a bug where the typing sound continues if a cinematic interrupts Sam's computer interaction
     SendPatternEvent('Evac1AI', 'Cannibal');
     SendPatternEvent('HallwayAlarmAI', 'Meltdown');
     Sleep(25);
-    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0005L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1_PowerPlant_Voice.Play_32_25_01', 1, 0, TR_HEADQUARTER, 0, false);
+    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0005L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_25_01', 1, 0, TR_HEADQUARTER, 0, false);
     End();
 One:
     Log("One cylinder deactivated.");
