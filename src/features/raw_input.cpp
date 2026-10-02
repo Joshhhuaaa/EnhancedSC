@@ -45,6 +45,7 @@ namespace
     bool    g_Raw         = false;
     LONG    g_DeltaX      = 0;
     LONG    g_DeltaY      = 0;
+    bool    g_FocusGained = false;
 
     template <typename T>
     T& At(void* object, ptrdiff_t offset)
@@ -74,6 +75,11 @@ namespace
         else if (msg == WM_MOUSEMOVE && g_Raw)
         {
             return 0;
+        }
+        // The stock viewport only captures on a click or key press, so alt-tabbing back left the cursor free
+        else if (msg == WM_SETFOCUS && hWnd == g_Window)
+        {
+            g_FocusGained = true;
         }
         else if (msg == WM_DESTROY && hWnd == g_Window)
         {
@@ -128,10 +134,10 @@ namespace
         if (hWnd != g_Window)
             Attach(hWnd);
 
-        // Fullscreen -> windowed/borderless released the mouse; capture it as a click would. Kept up for a
-        // short while because the mode switch can release it again after the first input update
+        // Focus regained, or fullscreen -> windowed/borderless released the mouse: capture it as a click would.
+        // Kept up for a short while because the mode switch can release it again after the first input update
         static int s_recaptureFrames = 0;
-        if (Resolution::TakeRecaptureRequest())
+        if (Resolution::TakeRecaptureRequest() | std::exchange(g_FocusGained, false))
             s_recaptureFrames = 30;
         if (s_recaptureFrames > 0)
         {
@@ -141,7 +147,7 @@ namespace
             if (!captured && GetForegroundWindow() == hWnd && At<int32_t>(viewport, kViewportNoAutoCapture) == 0)
             {
                 (*reinterpret_cast<SetMouseCaptureFn**>(viewport))[kSetMouseCaptureSlot](viewport, 1, 1, 0);
-                spdlog::info("[RawInput] mouse recaptured after a windowed SetRes");
+                spdlog::info("[RawInput] mouse recaptured");
             }
         }
 
