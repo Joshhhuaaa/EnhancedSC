@@ -33,6 +33,7 @@
 #include "fmv.hpp"
 #include "hud.hpp"
 #include "raw_input.hpp"
+#include "hohfu_camera.hpp"
 
 ///Fixes
 #include "restore_eax.hpp"
@@ -89,6 +90,7 @@ void InitEchelon() //g_GameDLLs.Echelon
     MouseLookCoast::InitEchelonHooks();
     LedgeGrabTick::InitEchelonHooks();
     PlayerCamTick::InitEchelonHooks();
+    HOHFUCamera::InitEchelonHooks();
 }
 void InitEchelonHUD() //g_GameDLLs.EchelonHUD
 {

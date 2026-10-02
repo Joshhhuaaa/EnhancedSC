@@ -56,6 +56,7 @@
     <ClCompile Include="src\features\raw_input.cpp" />
     <ClCompile Include="src\features\focus_loss.cpp" />
     <ClCompile Include="src\features\nightvision_green.cpp" />
+    <ClCompile Include="src\features\hohfu_camera.cpp" />
     <ClCompile Include="src\features\training_controller_restore.cpp" />
     <ClCompile Include="src\warnings\check_gamesave_folder.cpp" />
     <ClCompile Include="src\warnings\ini_read_state.cpp" />
@@ -161,6 +162,7 @@
     <ClInclude Include="src\features\raw_input.hpp" />
     <ClInclude Include="src\features\focus_loss.hpp" />
     <ClInclude Include="src\features\nightvision_green.hpp" />
+    <ClInclude Include="src\features\hohfu_camera.hpp" />
     <ClInclude Include="src\features\training_controller_restore.hpp" />
     <ClInclude Include="src\warnings\check_gamesave_folder.hpp" />
     <ClInclude Include="src\warnings\ini_read_state.hpp" />

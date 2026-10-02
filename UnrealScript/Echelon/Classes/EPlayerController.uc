@@ -6380,7 +6380,8 @@ state s_PlayerJumping
 		m_LastZipLineTime = 0;
 		m_LPSlideStartTime = 0;
 		m_FallGrabDir = vect(0,0,0);
-		//JumpLabelPrivate = ''; // Joshua - HOHFUTargeting support
+		if (JumpLabelPrivate == 'HOHFallDown') // Joshua - HOHFUTargeting support
+			JumpLabelPrivate = '';
 	}
 
     function PlayerMove(float deltaTime)
@@ -6507,6 +6508,7 @@ state s_PlayerJumping
 		local vector HitLocation, HitNormal;
 		// We have a hoh in the arms zone.
 		if (!bInTransition &&
+			(JumpLabelPrivate != 'HOHFallDown') && // Joshua - Don't regrab the pipe dropped from in HOHFU targeting
 			(ePawn.CollisionHeight == ePawn.default.CollisionHeight) &&
 			(m_LastHOHTime + eGame.m_grabbingDelay < Level.TimeSeconds) &&	// dont grab twice too fast
 			(ePawn.Trace(HitLocation, HitNormal, locationEnd, ePawn.Location, false, ePawn.GetExtent(), , true) == None))
@@ -11325,50 +11327,6 @@ TakeGunOut:
 // ----------------------------------------------------------------------
 state s_HOHFUTargeting extends s_FirstPersonTargeting
 {
-	/*
-	[ECM_HOHFPHangedEd]
-	parent=					ECM_HOHFU
-	minPitch=				v=-5000
-	maxPitch=				v=5000
-
-	[ECM_HOHFPHangedBg]
-	parent=					ECM_HOHFU
-	offset=					nx=10.0 ny=15.0 nz=-50.0 sx=10.0 sy=15.0 sz=-50.0 tx=10.0 ty=15.0 tz=-50.0
-	minYaw=					v=-5000
-	maxYaw=					v=9000
-	minPitch=				v=0
-	maxPitch=				v=0
-	//targetXYSpeed=		v=200.0
-	//targetZSpeed=			v=2000.0
-	//interSpeed=			v=200.0
-	//collInterSpeed=		v=200.0
-	//offsetSpeed=			v=200.0
-
-	[ECM_HOHFPHanged]
-	offset=					nx=10.0 ny=30.0 nz=-90.0 sx=10.0 sy=30.0 sz=-90.0 tx=10.0 ty=30.0 tz=-90.0
-	distance=				n=65.0 s=65.0 t=65.0
-	minYaw=					v=-5000
-	maxYaw=					v=9000
-	minPitch=				v=-11000
-	maxPitch=				v=9000
-	useAngles=				v=1
-	interSpeed=				v=800.0
-	targetXYSpeed=			v=400.0
-	targetZSpeed=			v=250.0
-	useTwig=				v=1
-	twigX=					v=30.0
-	twigZ=					v=30.0
-	damping=				v=5.0
-	biasCut=				v=0.75
-	biasSlope=				v=0.2
-	useAimTuning=			v=0
-	AimSpeedAdjust=			v=0.7
-	offsetSpeed=			v=400.0
-	useCamFlag=				v=1
-	useColl=				v=1
-	useCollTarget=			v=1
-	*/
-
 	//Ignores MayReload, CanSwitchGoggleManually;
 
 	event ReduceCameraSpeed(out float turnMul)
@@ -11402,6 +11360,7 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 		ePawn.ResetZones();
 		m_LastHOHTime = Level.TimeSeconds;
 		ElapsedTime = 0.0f;
+		m_camera.RestoreHOHFP();
 	}
 
 	function ProcessScope()
@@ -11422,8 +11381,7 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 		if (JumpLabelPrivate == 'FromTarget')
 			m_camera.SetMode(ECM_HOHFU);
 		else
-			m_camera.SetMode(ECM_HOHFU);
-			//m_camera.SetMode(ECM_HOHFPHanged);
+			m_camera.SetModeHOHFPHanged();
 	}
 
 	function bool CanAccessQuick()
@@ -11437,6 +11395,16 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 
 		if (JumpLabelPrivate != 'HOHFallDown')
 			ePawn.LoopAnim('PipHStSpNt2_SCPT', , 0.2);
+		// Joshua - Hack for now 
+		else if (ePawn.CollisionHeight != ePawn.default.CollisionHeight)
+		{	
+			// Joshua - Full height starts inside the pipe and SC1 lands on it, so grow it once it fits
+			extent.X = ePawn.CollisionRadius;
+			extent.Y = ePawn.CollisionRadius;
+			extent.Z = ePawn.default.CollisionHeight;
+			if (ePawn.FastPointCheck(ePawn.Location, extent, true, true))
+				ePawn.SetCollisionSize(ePawn.CollisionRadius, ePawn.default.CollisionHeight);
+		}
 
 		if (!bInTransition || (!bInGunTransition && JumpLabelPrivate == 'TakeGunOut'))
 			ePawn.AimAt(AAHOH, Normal(m_targetLocation - Location), Vector(ePawn.Rotation + rot(0, 32768, 0)), -80, 50, -80, 80);
@@ -11491,8 +11459,7 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 PutGunBack:
 	bInTransition = true;
 	JumpLabelPrivate = 'FromTarget';
-	//m_camera.SetMode(ECM_HOHFPHangedEd);
-	m_camera.SetMode(ECM_HOHFU);
+	m_camera.SetModeHOHFPHangedEd();
 	EMainHUD(myHud).NormalView();
 	ePawn.SetCollisionSize(ePawn.CollisionRadius, eGame.m_HOHFeetUpColHeight);
 	SetTimer(0.3, false);
@@ -11510,10 +11477,11 @@ FallDown:
 	bInTransition = true;
 	ePawn.m_CurrentArmsZone.Z += eGame.m_HOHFeetUpColVertOffset;
 	JumpLabelPrivate = 'HOHFallDown';
-	ePawn.SetCollisionSize(ePawn.CollisionRadius, ePawn.default.CollisionHeight);
-	SheathWeapon('PipHStSpFl2',,true,true);
+	ePawn.SetCollisionSize(ePawn.CollisionRadius, eGame.m_HOHFeetUpColHeight); // Joshua - Hack
+	SheathWeapon('PipHStSpFl2_SCPT',,true,true);
 	FinishAnim(EPawn.ACTIONCHANNEL);
 	bInTransition = false;
+	ePawn.SetCollisionSize(ePawn.CollisionRadius, ePawn.default.CollisionHeight); // Joshua - Hack
 	//ePawn.Velocity=Vect(0, 0, -50.0);
 	//ePawn.LoopAnimOnly(ePawn.AFall, , 0.3);
 	GoToState('s_PlayerJumping');
@@ -11523,8 +11491,7 @@ TakeGunOut:
 	bInTransition = true;
 	bInGunTransition = true;
 	JumpLabelPrivate = 'TakeGunOut';
-	//m_camera.SetMode(ECM_HOHFPHangedBg);
-	m_camera.SetMode(ECM_HOHFU);
+	m_camera.SetModeHOHFPHangedBg();
 	JumpLabelPrivate = 'TakeGunOut';
 	ePawn.SetCollisionSize(ePawn.CollisionRadius, ePawn.default.CollisionHeight - 40);
 	SetTimer(0.6, false);

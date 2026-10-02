@@ -59,6 +59,10 @@ var() float	m_closeupDist;
 var() float	m_closeupHeight;
 var() float	m_closeupDamping;
 
+// Joshua - HOHFU targeting borrows the ECM_HOHFP slot for SCPT's ECM_HOHFPHanged modes
+var ECamParam	m_HOHFPBackup;
+var bool		m_bHOHFPBorrowed;
+
 native(1117) final function InitCameraSettings();
 native(1118) final function FollowingRotation(actor ViewActor);
 native(1124) final function bool ResettingRotation();
@@ -140,6 +144,108 @@ function StopFixeTarget()
 function float GetCurrentDistance()
 {
 	return m_camParam[m_camMode].Distance[m_volSize];
+}
+
+// Joshua - SCPT's ECM_HOHFPHanged camera modes
+// Echelon.dll only loads 27 mode slots, so these borrow ECM_HOHFP
+// The yaw limits are around Sam's back, EnhancedSC turns the yaw base for this slot in s_HOHFUTargeting
+function SetModeHOHFPHanged()
+{
+	local ECamParam P;
+	local int i;
+
+	// Normal, Small and Tiny, SCPT leaves EVS_Minute unset
+	for (i = 0; i < 3; i++)
+	{
+		P.offset[i] = vect(10.0, 30.0, -90.0);
+		P.Distance[i] = 65.0;
+	}
+	P.minYaw = -5000;
+	P.maxYaw = 9000;
+	P.minPitch = -11000;
+	P.maxPitch = 9000;
+	P.useAngles = 1;
+	P.interSpeed = 800.0;
+	P.targetXYSpeed = 400.0;
+	P.targetZSpeed = 250.0;
+	P.useTwig = 1;
+	P.twigX = 30.0;
+	P.twigZ = 30.0;
+	P.Damping = 5.0;
+	P.biasCut = 0.75;
+	P.biasSlope = 0.2;
+	P.offsetSpeed = 400.0;
+	P.useCamFlag = 1;
+	P.useColl = 1;
+	P.useCollTarget = 1;
+	BorrowHOHFP(P);
+}
+
+function SetModeHOHFPHangedBg()
+{
+	local ECamParam P;
+	local ECamMode Parent;
+	local int i;
+
+	Parent = ECM_HOHFU;
+	P = m_camParam[Parent];
+	for (i = 0; i < 3; i++)
+		P.offset[i] = vect(10.0, 15.0, -50.0);
+	P.minYaw = -5000;
+	P.maxYaw = 9000;
+	P.minPitch = 0;
+	P.maxPitch = 0;
+	BorrowHOHFP(P);
+}
+
+function SetModeHOHFPHangedEd()
+{
+	local ECamParam P;
+	local ECamMode Parent;
+
+	Parent = ECM_HOHFU;
+	P = m_camParam[Parent];
+	P.minPitch = -5000;
+	P.maxPitch = 5000;
+	BorrowHOHFP(P);
+}
+
+// Joshua - Native SetMode ignores the mode it is already in, so a swap within the slot repeats its distance reset
+function BorrowHOHFP(ECamParam P)
+{
+	local ECamMode Slot;
+
+	Slot = ECM_HOHFP;
+	if (!m_bHOHFPBorrowed)
+	{
+		m_HOHFPBackup = m_camParam[Slot];
+		m_bHOHFPBorrowed = true;
+	}
+
+	if (m_camMode != ECM_HOHFP)
+	{
+		m_camParam[Slot] = P;
+		SetMode(ECM_HOHFP);
+		return;
+	}
+
+	if (m_camParam[Slot].useColl != 0 && P.useColl == 0)
+		m_prevIdealDistance = m_prevDistance;
+	else
+		m_prevIdealDistance = P.Distance[m_volSize];
+	m_camParam[Slot] = P;
+}
+
+function RestoreHOHFP()
+{
+	local ECamMode Slot;
+
+	if (!m_bHOHFPBorrowed)
+		return;
+
+	Slot = ECM_HOHFP;
+	m_camParam[Slot] = m_HOHFPBackup;
+	m_bHOHFPBorrowed = false;
 }
 
 auto state s_Following
