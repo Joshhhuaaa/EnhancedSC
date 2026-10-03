@@ -1946,7 +1946,7 @@ function name GetItemSelectAnim()
 		return '';
 
 	// Joshua - Back to Wall throw support
-	if (EPC.bBTWThrow)
+	if (EPC != None && EPC.bBTWThrow)
 	{
 		if (EPC.m_BTWSide)
 		{

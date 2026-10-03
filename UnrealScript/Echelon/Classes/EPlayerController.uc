@@ -6924,22 +6924,6 @@ Throw:
 // Joshua - Add Back to Wall throw
 state s_PlayerBTWThrow extends s_Throw
 {
-	/*
-	[ECM_BTWLeftThrow]
-	parent=					ECM_BTWPeakLeft
-	minYaw=					v=-9000
-	maxYaw=					v=3000
-	minPitch=				v=-8000
-	maxPitch=				v=2500
-
-	[ECM_BTWRightThrow]
-	parent=					ECM_BTWPeakRight
-	minYaw=					v=-3000
-	maxYaw=					v=9000
-	minPitch=				v=-8000
-	maxPitch=				v=2500
-	*/
-
 	function BeginState()
 	{
 		bBTWThrow = true;
@@ -6953,8 +6937,10 @@ state s_PlayerBTWThrow extends s_Throw
 			bThrowTargeting = false;
 		ePawn.WeaponStance = 1;
 		//--SC1--ePawn.SwitchAnims();
-		//SetBTWCamera(ECM_BTWLeftThrow, ECM_BTWRightThrow, ECM_BTWLeftThrow, ECM_BTWRightThrow);
-		SetBTWCamera(ECM_BTWPeakLeft, ECM_BTWPeakRight, ECM_BTWPeakLeft, ECM_BTWPeakRight);
+		if (m_BTWSide)
+			m_camera.SetModeBTWRightThrow();
+		else
+			m_camera.SetModeBTWLeftThrow();
 	}
 
 	function EndState()
@@ -6965,6 +6951,7 @@ state s_PlayerBTWThrow extends s_Throw
 		ePawn.PlayAnim('BackStThEdR_SCPT',,0.1);
 		//--SC1--ePawn.AnimBlendToAlpha(EPawn.ACTIONCHANNEL, 0.0, 0.2);
 		bBTWThrow = false;
+		m_camera.RestoreHOHFP();
 	}
 
 	function ProcessScope()

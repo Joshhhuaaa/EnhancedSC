@@ -34,6 +34,7 @@
 #include "hud.hpp"
 #include "raw_input.hpp"
 #include "hohfu_camera.hpp"
+#include "btw_throw.hpp"
 
 ///Fixes
 #include "restore_eax.hpp"
@@ -91,6 +92,7 @@ void InitEchelon() //g_GameDLLs.Echelon
     LedgeGrabTick::InitEchelonHooks();
     PlayerCamTick::InitEchelonHooks();
     HOHFUCamera::InitEchelonHooks();
+    BTWThrow::InitEchelonHooks();
 }
 void InitEchelonHUD() //g_GameDLLs.EchelonHUD
 {

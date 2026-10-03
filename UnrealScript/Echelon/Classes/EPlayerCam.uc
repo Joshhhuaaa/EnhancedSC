@@ -59,7 +59,7 @@ var() float	m_closeupDist;
 var() float	m_closeupHeight;
 var() float	m_closeupDamping;
 
-// Joshua - HOHFU targeting borrows the ECM_HOHFP slot for SCPT's ECM_HOHFPHanged modes
+// Joshua - HOHFU targeting and BTW throw borrow the ECM_HOHFP slot for SCPT's extra camera modes
 var ECamParam	m_HOHFPBackup;
 var bool		m_bHOHFPBorrowed;
 
@@ -207,6 +207,35 @@ function SetModeHOHFPHangedEd()
 	P = m_camParam[Parent];
 	P.minPitch = -5000;
 	P.maxPitch = 5000;
+	BorrowHOHFP(P);
+}
+
+// Joshua - SCPT's ECM_BTWLeftThrow / ECM_BTWRightThrow, also on the borrowed ECM_HOHFP slot
+function SetModeBTWLeftThrow()
+{
+	local ECamParam P;
+	local ECamMode Parent;
+
+	Parent = ECM_BTWPeakLeft;
+	P = m_camParam[Parent];
+	P.minYaw = -9000;
+	P.maxYaw = 3000;
+	P.minPitch = -8000;
+	P.maxPitch = 2500;
+	BorrowHOHFP(P);
+}
+
+function SetModeBTWRightThrow()
+{
+	local ECamParam P;
+	local ECamMode Parent;
+
+	Parent = ECM_BTWPeakRight;
+	P = m_camParam[Parent];
+	P.minYaw = -3000;
+	P.maxYaw = 9000;
+	P.minPitch = -8000;
+	P.maxPitch = 2500;
 	BorrowHOHFP(P);
 }
 
