@@ -12,6 +12,7 @@
 #include "settings.hpp"
 #include "smaa.hpp"
 #include "glow.hpp" // GLOW
+#include "glow_resolution.hpp" // GLOW
 
 #include <cstring>
 #include <fstream>
@@ -71,6 +72,7 @@ void PostFX::OnDeviceLost()
 	}
 	Dof::OnDeviceLost(); // DOF
 	Glow::OnDeviceLost(); // GLOW
+	GlowResolution::OnDeviceLost(); // GLOW
 	PostWidth = PostHeight = 0;
 }
 

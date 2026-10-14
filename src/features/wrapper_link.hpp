@@ -13,6 +13,7 @@ struct IDirect3DDevice9;
 #define SC_FEAT_VSYNC         (1u << 2)       // SC_SetVSync present
 #define SC_FEAT_NVGREEN       (1u << 4)       // SC_SetNightVisionGreen present
 #define SC_FEAT_OVERLAY       (1u << 5)       // SC_SetOverlayCallbacks present
+#define SC_FEAT_GLOW          (1u << 6)       // SC_SetGlowChain present
 
 struct SCWrapperInfo
 {

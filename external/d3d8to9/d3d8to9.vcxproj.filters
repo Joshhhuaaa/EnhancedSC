@@ -28,6 +28,7 @@
     <ClCompile Include="source\dof.cpp" />
     <ClCompile Include="source\fog.cpp" />
     <ClCompile Include="source\glow.cpp" />
+    <ClCompile Include="source\glow_resolution.cpp" />
     <ClCompile Include="source\nightvision.cpp" />
     <ClCompile Include="source\postfx.cpp" />
     <ClCompile Include="source\shadow.cpp" />
@@ -71,6 +72,7 @@
     <ClInclude Include="source\debug.hpp" />
     <ClInclude Include="source\fog.hpp" />
     <ClInclude Include="source\glow.hpp" />
+    <ClInclude Include="source\glow_resolution.hpp" />
     <ClInclude Include="source\nightvision.hpp" />
     <ClInclude Include="source\postfx.hpp" />
     <ClInclude Include="source\shaderinfo.hpp" />

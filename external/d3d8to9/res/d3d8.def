@@ -12,3 +12,4 @@ EXPORTS
 	SC_GetWrapperInfo
 	SC_SetNightVisionGreen
 	SC_SetOverlayCallbacks
+	SC_SetGlowChain

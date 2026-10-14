@@ -16,6 +16,7 @@
 #include "nightvision.hpp" // NIGHTVISION
 #include "fog.hpp" // FOG
 #include "glow.hpp" // GLOW
+#include "glow_resolution.hpp" // GLOW
 #include "smaa.hpp" // SMAA
 #include "debug.hpp" // DEBUG
 #include "shadow.hpp" // SHADOW
@@ -270,6 +271,7 @@ Direct3DDevice8::~Direct3DDevice8()
 	Beam::Shutdown(); // BEAM
 	NightVision::Shutdown(); // NIGHTVISION
 	Glow::Shutdown(); // GLOW
+	GlowResolution::Shutdown(); // GLOW
 	if (SpecFixVS != nullptr)
 	{
 		SpecFixVS->Release();
@@ -371,6 +373,7 @@ DWORD Direct3DDevice8::InternalDeviceRefs() const
 	if (SpecFixDebugTex != nullptr)
 		++Refs;
 	Refs += Glow::InternalRefs(); // GLOW
+	Refs += GlowResolution::InternalRefs(); // GLOW
 	Refs += NightVision::InternalRefs(); // NIGHTVISION
 	Refs += PostFX::InternalDeviceRefs(); // POSTFX
 	Refs += Smaa::InternalDeviceRefs(); // SMAA
@@ -438,6 +441,7 @@ void Direct3DDevice8::ReleaseInternalDeviceObjects()
 	Dof::ReleaseDepthStandIn(ProxyInterface); // DOF
 	Glow::OnDeviceLost(); // GLOW
 	Glow::Shutdown(); // GLOW
+	GlowResolution::Shutdown(); // GLOW
 	NightVision::Shutdown(); // NIGHTVISION
 	Overlay::OnDeviceDestroy(); // OVERLAY
 
@@ -1775,6 +1779,8 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetTexture(DWORD Stage, IDirect3DBase
 			return D3DERR_INVALIDCALL;
 		}
 	}
+
+	BaseTextureInterface = GlowResolution::OnBind(ProxyInterface, BaseTextureInterface); // GLOW
 
 	const HRESULT hr = ProxyInterface->SetTexture(Stage, BaseTextureInterface);
 

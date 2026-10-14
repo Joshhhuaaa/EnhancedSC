@@ -9,6 +9,7 @@
 
 #include "d3d8to9.hpp"
 #include "overlay.hpp"
+#include "glow_resolution.hpp"
 
 #include <cstring>
 
@@ -89,6 +90,16 @@ extern "C" void WINAPI SC_SetOverlayCallbacks(const SCOverlayCallbacks *Callback
 	Overlay::Set(Callbacks);
 }
 
+// The glow source and the stock sum for one GlowPostProcessing call; nullptrs clear them.
+extern "C" void WINAPI SC_SetGlowChain(IDirect3DTexture8 *Source, IDirect3DTexture8 *Sum)
+{
+	const auto Proxy = [](IDirect3DTexture8 *Texture) -> IDirect3DTexture9 *
+	{
+		return Texture != nullptr ? static_cast<Direct3DTexture8 *>(Texture)->GetProxyInterface() : nullptr;
+	};
+	GlowResolution::SetChain(Proxy(Source), Proxy(Sum));
+}
+
 // Build tag to tell builds apart in logs: FNV-1a over __DATE__ __TIME__.
 static unsigned int SC_BuildDateHash()
 {
@@ -110,7 +121,7 @@ extern "C" int WINAPI SC_GetWrapperInfo(SCWrapperInfo *Out)
 	Info.StructSize   = sizeof(SCWrapperInfo);
 	Info.Magic        = SC_WRAPPER_MAGIC;
 	Info.AbiVersion   = SC_WRAPPER_ABI_VERSION;
-	Info.FeatureFlags = SC_FEAT_DOF | SC_FEAT_VIDEO_PARAMS | SC_FEAT_VSYNC | SC_FEAT_NVGREEN | SC_FEAT_OVERLAY;
+	Info.FeatureFlags = SC_FEAT_DOF | SC_FEAT_VIDEO_PARAMS | SC_FEAT_VSYNC | SC_FEAT_NVGREEN | SC_FEAT_OVERLAY | SC_FEAT_GLOW;
 	Info.BuildDateHash = SC_BuildDateHash();
 	lstrcpynA(Info.Name, "EnhancedSC-d3d8to9", sizeof(Info.Name));
 

@@ -51,6 +51,7 @@ extern volatile uintptr_t SCDisplayModeSrcAddr;
 #define SC_FEAT_VSYNC         (1u << 2)
 #define SC_FEAT_NVGREEN       (1u << 4)
 #define SC_FEAT_OVERLAY       (1u << 5)
+#define SC_FEAT_GLOW          (1u << 6)
 
 struct SCWrapperInfo
 {

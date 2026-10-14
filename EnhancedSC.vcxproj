@@ -51,6 +51,7 @@
     <ClCompile Include="src\features\max_fps.cpp" />
     <ClCompile Include="src\features\resolution.cpp" />
     <ClCompile Include="src\features\fov.cpp" />
+    <ClCompile Include="src\features\glow_resolution.cpp" />
     <ClCompile Include="src\features\fmv.cpp" />
     <ClCompile Include="src\features\hud.cpp" />
     <ClCompile Include="src\features\raw_input.cpp" />
@@ -158,6 +159,7 @@
     <ClInclude Include="src\features\max_fps.hpp" />
     <ClInclude Include="src\features\resolution.hpp" />
     <ClInclude Include="src\features\fov.hpp" />
+    <ClInclude Include="src\features\glow_resolution.hpp" />
     <ClInclude Include="src\features\fmv.hpp" />
     <ClInclude Include="src\features\hud.hpp" />
     <ClInclude Include="src\features\raw_input.hpp" />

@@ -140,6 +140,9 @@
     <ClCompile Include="src\features\fov.cpp">
       <Filter>Features</Filter>
     </ClCompile>
+    <ClCompile Include="src\features\glow_resolution.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
     <ClCompile Include="src\features\fmv.cpp">
       <Filter>Features</Filter>
     </ClCompile>
@@ -374,6 +377,9 @@
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\fov.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\glow_resolution.hpp">
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\fmv.hpp">
