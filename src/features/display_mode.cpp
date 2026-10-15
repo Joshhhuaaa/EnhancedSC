@@ -422,6 +422,8 @@ void DisplayMode::Initialize()
     ScriptBoolReader::RegisterByte(kPropMode, DM_Fullscreen);
 
     g_bootMode = ReadIniBootMode();
+    // OnFrame never toggles while the resolved mode equals the boot mode, so the device must boot in it
+    WriteBootMode(g_bootMode == DM_Fullscreen);
 
     if (g_GameDLLs.Engine != nullptr)
     {
