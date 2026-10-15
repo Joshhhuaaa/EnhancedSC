@@ -55,8 +55,8 @@ state Pattern
 {
 Begin:
 MapStartLambertCom:
-/*
-Log("First Lambert Communication");
+    /*
+    Log("First Lambert Communication");
     AddGoal('Infiltrate', "", 1, "", "P_2_2_1_Ktech_Communications", "Goal_0023L", "Localization\\P_2_2_1_Kalinatek", "P_2_2_1_Ktech_Communications", "Goal_0024L", "Localization\\P_2_2_1_Kalinatek");
     AddGoal('FindIvan', "", 6, "", "P_2_2_1_Ktech_Communications", "Goal_0020L", "Localization\\P_2_2_1_Kalinatek", "P_2_2_1_Ktech_Communications", "Goal_0025L", "Localization\\P_2_2_1_Kalinatek");
     AddGoal('FireAlarm', "", 5, "", "P_2_2_1_Ktech_Communications", "Goal_0021L", "Localization\\P_2_2_1_Kalinatek", "P_2_2_1_Ktech_Communications", "Goal_0026L", "Localization\\P_2_2_1_Kalinatek");
@@ -67,7 +67,7 @@ Log("First Lambert Communication");
     Speech(Localize("P_2_2_1_Ktech_Communications", "Speech_0003L", "Localization\\P_2_2_1_Kalinatek"), Sound'S2_2_1Voice.Play_22_05_03', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_2_1_Ktech_Communications", "Speech_0004L", "Localization\\P_2_2_1_Kalinatek"), Sound'S2_2_1Voice.Play_22_05_04', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_2_2_1_Ktech_Communications", "Speech_0005L", "Localization\\P_2_2_1_Kalinatek"), Sound'S2_2_1Voice.Play_22_05_05', 1, 2, TR_HEADQUARTER, 0, false);
-*/
+    */
     End();
 MapStartLambertComNew:
     // Joshua - Lambert dialogue will begin when leaving Wilkes

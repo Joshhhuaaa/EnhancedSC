@@ -53,16 +53,6 @@ function InitPattern()
 
     if (!bInit)
     {
-        // Joshua - Replace NPC skins for variety
-        ForEach DynamicActors(class'Pawn', P)
-        {
-            if (P.name == 'EGeorgianSoldier8' || P.name == 'EGeorgianSoldier13' || P.name == 'EGeorgianSoldier9' ||
-                P.name == 'EGeorgianSoldier3' || P.name == 'EGeorgianSoldier5')
-            {
-                P.Skins[0] = Texture(DynamicLoadObject("ETexCharacter.GESoldier.GESoldierA", class'Texture'));
-            }
-        }
-
         // Joshua - Defense Ministry requires 1 bullet to shoot a unavoidable camera for Elite mode
         if (EchelonGameInfo(Level.Game).bEliteMode && EPlayerController(Characters[0]) != None && EPlayerController(Characters[0]).HandGun != None)
         {

@@ -41,8 +41,6 @@ function InitPattern()
 {
     local Pawn P;
     local Actor A;
-    local ETimer Timer; // Joshua - Adjusting timer for Elite mode
-    local EVolume Volume;
 
     Super.InitPattern();
 
@@ -56,48 +54,6 @@ function InitPattern()
     {
         if (A.name == 'EFanBladeCIA2')
             SoundActors[0] = A;
-    }
-
-    if (!bInit)
-    {
-        // Joshua - Prevent both checkpoints from being triggered
-        EVolume(GetMatchingActor('FromFirst')).bIsAnEventtrigger = true;
-        EVolume(GetMatchingActor('FromFirst')).bTriggerOnlyOnce = true;
-        EVolume(GetMatchingActor('FromFirst')).GroupTag = 'FanSystem';
-        EVolume(GetMatchingActor('FromFirst')).JumpLabel = 'FanSave';
-        EVolume(GetMatchingActor('FromSecond')).bIsAnEventtrigger = true;
-        EVolume(GetMatchingActor('FromSecond')).bTriggerOnlyOnce = true;
-        EVolume(GetMatchingActor('FromSecond')).GroupTag = 'FanSystem';
-        EVolume(GetMatchingActor('FromSecond')).JumpLabel = 'TrapSave';
-
-
-        ForEach AllActors(class'EVolume', Volume)
-        {
-            if (Volume.name == 'EVolume2' || Volume.name == 'EVolume4')
-            {
-                Volume.GroupTag = 'FanSystem';
-            }
-        }
-
-        // Joshua - Adjusting timer for Elite mode
-        if (IsEliteMode())
-        {
-            ForEach AllActors(class'ETimer', Timer)
-            {
-                if (Timer.Name == 'ETimer0')
-                {
-                    Timer.TimerDelay = 59.0; // 99.0
-                    Timer.CriticalDelay = 10.0; // Timer goes red if under 10 seconds
-                    Timer.GroupTag = 'FanSystem';
-                }
-                if (Timer.Name == 'ETimer1')
-                {
-                    Timer.TimerDelay = 60.0; // 100.0
-                    Timer.CriticalDelay = 10.0; // Timer goes red if under 10 seconds
-                    Timer.GroupTag = 'FanSystem';
-                }
-            }
-        }
     }
 
     if (!bInit)

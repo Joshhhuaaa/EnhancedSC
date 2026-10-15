@@ -74,6 +74,7 @@ Begin:
 SubEnteredLambertGoals:
     Log("SubEnteredLambertGoals");
     SendUnrealEvent('TorpedoDoorZX');
+    Sleep(1); // Joshua - Add small delay so Lambert starts speaking after autosave
     AddGoal('LOCK', "", 3, "", "P_1_7_1_2_LambertGoals", "Goal_0039L", "Localization\\P_1_7_1_2Vselka", "P_1_7_1_2_LambertGoals", "Goal_0040L", "Localization\\P_1_7_1_2Vselka");
     AddGoal('TRACE', "", 4, "", "P_1_7_1_2_LambertGoals", "Goal_0018L", "Localization\\P_1_7_1_2Vselka", "P_1_7_1_2_LambertGoals", "Goal_0019L", "Localization\\P_1_7_1_2Vselka");
     AddNote("", "P_1_7_1_2_LambertGoals", "Note_0042L", "Localization\\P_1_7_1_2Vselka");

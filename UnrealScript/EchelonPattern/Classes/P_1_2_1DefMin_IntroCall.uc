@@ -33,7 +33,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local ESoundVolume SoundVolume;
 
     Super.InitPattern();
 
@@ -53,13 +52,6 @@ function InitPattern()
                 EPlayerController(Characters[0]).HandGun.Ammo = 1;
                 EPlayerController(Characters[0]).HandGun.ClipAmmo = 1;
             }
-        }
-
-        // Joshua - Fixes sound volume that has incorrect sound slot assigned
-        ForEach AllActors(class'ESoundVolume', SoundVolume)
-        {
-            if (SoundVolume.name == 'ESoundVolume4')
-                SoundVolume.m_eSoundSlot = SLOT_SFX;
         }
     }
 

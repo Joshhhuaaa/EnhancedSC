@@ -36,7 +36,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local ELaptop Laptop;
 
     Super.InitPattern();
 

@@ -33,7 +33,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local EGroupAI GroupAI;
 
     Super.InitPattern();
 
@@ -41,16 +40,6 @@ function InitPattern()
     {
         if (P.name == 'ELambert1')
             Characters[1] = P.controller;
-    }
-
-    if (!bInit)
-    {
-        // Joshua - Moved fan logic to P_2_1_0_CIA_Fan to avoid a bug where early events could lock the dialogue box
-        GroupAI = Spawn(class'EGroupAI', , , vect(0, 0, 0), rot(0, 0, 0));
-        GroupAI.ScriptedPatternClass = Class'EchelonPattern.P_2_1_0_CIA_Fan';
-        GroupAI.bAlwaysKeepScriptedPattern = True;
-        GroupAI.Tag = 'FanSystem';
-        GroupAI.SendJumpEvent('Begin', false, false);
     }
 
     if (!bInit)
@@ -65,6 +54,7 @@ state Pattern
 {
 Begin:
 Start:
+    SendPatternEvent('FanSystem', 'Begin'); // Joshua - Moved fan logic to P_2_1_0_CIA_Fan to avoid a bug where early events could lock the dialogue box
     // Joshua - Enhanced change: In Elite difficulty, alarms cannot be triggered until the player accesses the CIA central server
     if (IsEliteMode())
         EchelonLevelInfo(Level).bOneAlarmLevel = true;

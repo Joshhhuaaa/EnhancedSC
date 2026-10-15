@@ -55,7 +55,6 @@ state Pattern
 Begin:
 IntroGuard:
     Log("First 2 guards coming");
-    SendPatternEvent('LambertComms', 'MapStartLambertComNew'); // Joshua - Lambert dialogue will begin when leaving Wilkes
     SetExclusivity(false);
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'IntroGuardNode01', , true, , MOVE_WalkNormal, , MOVE_WalkRelaxed);
     Sleep(2);

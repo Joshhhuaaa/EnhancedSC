@@ -37,7 +37,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local Light L;
 
     Super.InitPattern();
 
@@ -47,19 +46,6 @@ function InitPattern()
             Characters[1] = P.controller;
         if (P.name == 'EAnna0')
             Characters[2] = P.controller;
-    }
-
-    // Joshua - Removing HeatRadius from all light actors
-    if (!bInit)
-    {
-        ForEach AllActors(Class'Light', L)
-        {
-            if (L.name == 'ELight100' || L.name == 'ELight101' || L.name == 'Light29' ||
-                L.name == 'Light23' || L.name == 'Light31' || L.name == 'Light24')
-            {
-                L.HeatRadius = 0;
-            }
-        }
     }
 
     if (!bInit)

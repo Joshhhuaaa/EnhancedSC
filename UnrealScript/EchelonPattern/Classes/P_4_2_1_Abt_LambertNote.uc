@@ -37,9 +37,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local Light L;
-    local EZoneAI ZoneAI;
-    local ELaptop Laptop;
 
     Super.InitPattern();
 
@@ -47,61 +44,6 @@ function InitPattern()
     {
         if (P.name == 'ELambert0')
             Characters[1] = P.controller;
-    }
-
-    if (!bInit)
-    {
-        // Joshua - Replace NPC skins for variety
-        ForEach DynamicActors(class'Pawn', P)
-        {
-            if (P.name == 'EGeorgianSoldier2' || P.name == 'EGeorgianSoldier3' || P.name == 'EGeorgianSoldier6' ||
-                P.name == 'EGeorgianSoldier13' || P.name == 'EGeorgianSoldier14' || P.name == 'EGeorgianSoldier16' ||
-                P.name == 'EGeorgianSoldier21' || P.name == 'EGeorgianSoldier31' || P.name == 'EGeorgianSoldier33' ||
-                P.name == 'EGeorgianSoldier37')
-            {
-                P.Skins[0] = Texture(DynamicLoadObject("ETexCharacter.GESoldier.GESoldierA", class'Texture'));
-            }
-
-            // Joshua - Fixing incorrect HeatIntensity for spetsnaz
-            P.HeatIntensity = P.default.HeatIntensity;
-        }
-
-        // Joshua - Removing HeatRadius from all light actors
-        ForEach AllActors(Class'Light', L)
-        {
-            if (L.name == 'ELight60' || L.name == 'ELight57' || L.name == 'ELight69' ||
-                L.name == 'ELight58' || L.name == 'ELight11' || L.name == 'ELight29' ||
-                L.name == 'ELight70' || L.name == 'Light34' || L.name == 'ELight3' ||
-                L.name == 'ELight59')
-            {
-                L.HeatRadius = 0;
-            }
-        }
-
-        // Joshua - Fixes some body checks
-        ForEach AllActors(Class'EZoneAI', ZoneAI)
-        {
-            if (ZoneAI.name == 'EZoneAI8')
-            {
-                ZoneAI.DisableGroupTags.Length = 0;
-            }
-
-            if (ZoneAI.name == 'EZoneAI5')
-            {
-                ZoneAI.DisableGroupTags[6] = 'EGroupAI2';
-                ZoneAI.DisableGroupTags[7] = 'EGroupAI6';
-                ZoneAI.DisableGroupTags[8] = 'EGroupAI27';
-            }
-        }
-
-        // Joshua - Make laptop destructible on Xbox version of Abattoir
-        ForEach AllActors(class'ELaptop', Laptop)
-        {
-            if (Laptop.name == 'ELaptop0')
-            {
-                Laptop.bDamageable = true;
-            }
-        }
     }
 
     if (!bInit)

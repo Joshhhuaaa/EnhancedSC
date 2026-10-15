@@ -36,8 +36,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local Light L;
-    local EVolume Volume;
 
     Super.InitPattern();
 
@@ -68,30 +66,6 @@ function InitPattern()
                 }
             }
         }
-
-        // Joshua - Removing HeatRadius from all light actors
-        ForEach AllActors(Class'Light', L)
-        {
-            if (L.name == 'ELight13')
-            {
-                L.HeatRadius = 0;
-            }
-        }
-
-        // Joshua - Adjusted the EVolume on the Xbox version of the Chinese Embassy 2 map so that the player fails the mission if they fall beneath the zipline balcony
-        ForEach AllActors(class'EVolume', Volume)
-        {
-            if (Volume.name == 'EVolume3')
-            {
-                Volume.SetLocation(Volume.Location + vect(-440, 0, 0));
-            }
-
-            if (Volume.name == 'EVolume23')
-            {
-                Volume.GroupTag = 'RestaurantGroup';
-				Volume.JumpLabel = 'ReachedRooftop';
-            }
-        }
     }
 
     if (!bInit)
@@ -107,6 +81,8 @@ state Pattern
 {
 Begin:
 LambertMapStartCom:
+    End();
+LambertMapStartComNew: // Joshua - New EVolume trigger for comms
     Log("");
     CheckVariables(FirstLambertComDone, PEDOT_Equal, 1, 'CommAlreadyDone');
     ChangeVariableValue(FirstLambertComDone, 1, PEDVMT_SetTo);

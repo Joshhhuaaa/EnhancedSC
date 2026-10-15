@@ -33,8 +33,6 @@ function String GetVariableValueStrings()
 function InitPattern()
 {
     local Pawn P;
-    local Light L;
-    local ETimer Timer; // Joshua - Adjusting timer for Elite mode
 
     Super.InitPattern();
 
@@ -44,51 +42,6 @@ function InitPattern()
             Characters[1] = P.controller;
         if (P.name == 'ECIABureaucratF0')
             Characters[2] = P.controller;
-    }
-
-    if (!bInit)
-    {
-        // Joshua - Replace NPC skins for variety
-        ForEach DynamicActors(class'Pawn', P)
-        {
-            if (P.name == 'EMafiaMuscle5' || P.name == 'EMafiaMuscle11' || P.name =='EMafiaMuscle13')
-            {
-                P.Skins[0] = Texture(DynamicLoadObject("ETexCharacter.Grunt.GruntA", class'Texture'));
-            }
-            if (P.name == 'EMafiaMuscle8' || P.name == 'EMafiaMuscle12' || P.name == 'EMafiaMuscle17')
-            {
-                P.Skins[0] = Texture(DynamicLoadObject("ETexCharacter.Grunt.GruntB", class'Texture'));
-            }
-            if (P.name == 'EMercenaryTechnician7')
-            {
-                P.Skins[0] = Texture(DynamicLoadObject("ETexCharacter.MercTech.MercTechB", class'Texture'));
-            }
-        }
-
-        // Joshua - Removing HeatRadius from all light actors
-        ForEach AllActors(Class'Light', L)
-        {
-            if (L.name == 'Light21' || L.name == 'Light16' || L.name == 'Light7' ||
-                L.name == 'Light5' || L.name == 'ELight81' || L.name == 'ELight27' ||
-                L.name == 'Light12' || L.name == 'Light13' || L.name == 'Light49' ||
-                L.name == 'Light76' || L.name == 'Light30' || L.name == 'ELight12')
-            {
-                L.HeatRadius = 0;
-            }
-        }
-
-        // Joshua - Adjusting timer for Elite mode
-        if (IsEliteMode())
-        {
-            ForEach AllActors(class'ETimer', Timer)
-            {
-                if (Timer.Name == 'ETimer0')
-                {
-                    Timer.TimerDelay = 120.0; // 150.0
-                    Timer.CriticalDelay = 10.0; // Timer goes red if under 10 seconds
-                }
-            }
-        }
     }
 
     if (!bInit)

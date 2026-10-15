@@ -68,15 +68,6 @@ function InitPattern()
                 }
             }
         }
-
-        // Joshua - Removing HeatRadius from all light actors
-        ForEach AllActors(Class'Light', L)
-        {
-            if (L.name == 'Light37' || L.name == 'Light63' || L.name == 'Light79')
-            {
-                L.HeatRadius = 0;
-            }
-        }
     }
 
     if (!bInit)

@@ -79,14 +79,6 @@ TempWilkes:
     End();
 InitGoals:
     Log("These are Sam's intital goals");
-    // Joshua - Adding equipment
-    InventoryManager(0, true, 'None', 1, true, Class'EchelonIngredient.ELockpick', false);
-    InventoryManager(0, true, 'None', 1, true, Class'EchelonIngredient.EOpticCable', false);
-    InventoryManager(0, true, 'None', 5, true, Class'EchelonIngredient.EStickyCamera', false);
-    InventoryManager(0, true, 'None', 5, true, Class'EchelonIngredient.ERingAirfoilRound', false);
-    InventoryManager(0, true, 'None', 5, true, Class'EchelonIngredient.EStickyShocker', false);
-    InventoryManager(0, true, 'None', 1, true, Class'EchelonIngredient.ECameraJammer', false);
-    InventoryManager(0, true, 'None', 2, true, Class'EchelonIngredient.EDisposablePick', false);
     SendPatternEvent('SatelliteTech', 'StartState');
     AddGoal('INTTECH', "", 1, "", "P_3_4_2_Sev_LambertOrders", "Goal_0037L", "Localization\\P_3_4_2Severonickel", "P_3_4_2_Sev_LambertOrders", "Goal_0049L", "Localization\\P_3_4_2Severonickel");
     AddGoal('ALARM', "", 4, "", "P_3_4_2_Sev_LambertOrders", "Goal_0033L", "Localization\\P_3_4_2Severonickel", "P_3_4_2_Sev_LambertOrders", "Goal_0050L", "Localization\\P_3_4_2Severonickel");
