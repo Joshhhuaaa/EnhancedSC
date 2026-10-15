@@ -236,6 +236,9 @@
     <ClCompile Include="external\imgui\imgui_widgets.cpp">
       <Filter>APIs</Filter>
     </ClCompile>
+    <ClCompile Include="external\hooking\Hooking.Patterns.cpp">
+      <Filter>APIs</Filter>
+    </ClCompile>
     <ClCompile Include="external\imgui\imgui_impl_dx9.cpp">
       <Filter>APIs</Filter>
     </ClCompile>

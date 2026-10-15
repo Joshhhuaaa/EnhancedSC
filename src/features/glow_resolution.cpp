@@ -84,10 +84,10 @@ void GlowResolution::InitD3DDrvHooks()
         return;
 
     uint8_t* glowPost = Memory::PatternScan(g_GameDLLs.D3DDrv,
-        "81 EC 58 0C 00 00 53 55 56 57 8B E9 C7 44 24 10 00 00 00 00 BF ?? ?? ?? ?? 83 3F 00 75 78 6A 00 8D 4C 24 18",
+        "81 EC 58 0C 00 00 53 55 56 57 8B E9 C7 44 24 10 00 00 00 00 BF ? ? ? ? 83 3F 00 75 78 6A 00 8D 4C 24 18",
         "GlowPostProcessing");
     uint8_t* getCached = Memory::PatternScan(g_GameDLLs.D3DDrv,
-        "53 8B 5C 24 08 56 57 8B 7C 24 14 8B F1 57 53 E8 ?? ?? ?? ?? 8B 84 86 C4 00 00 00 83 C4 08",
+        "53 8B 5C 24 08 56 57 8B 7C 24 14 8B F1 57 53 E8 ? ? ? ? 8B 84 86 C4 00 00 00 83 C4 08",
         "GetCachedResource");
     if (glowPost == nullptr || getCached == nullptr)
     {

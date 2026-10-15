@@ -5,7 +5,7 @@
 
 void GameVars::Initialize()
 {
-    //EXAMPLE - currentStage = reinterpret_cast<char const*>(Memory::GetRelativeOffset(Memory::PatternScan(baseModule, "4C 8D 0D ?? ?? ?? ?? 48 8D 15 ?? ?? ?? ?? 4C 8D 05", "MGS 2: GameVars: currentStage", NULL, NULL) + 3));
+    //EXAMPLE - currentStage = reinterpret_cast<char const*>(Memory::GetRelativeOffset(Memory::PatternScan(baseModule, "4C 8D 0D ? ? ? ? 48 8D 15 ? ? ? ? 4C 8D 05", "MGS 2: GameVars: currentStage", NULL, NULL) + 3));
 
     ///todo - find all the offsets via cheat engine. uncomment them as they're finished
     //timesFound = reinterpret_cast<int*>(baseModule+0x5);

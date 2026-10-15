@@ -144,11 +144,11 @@ void DLCMapSequence::Initialize()
     // FUN_103dfd70 last-map branch (currentMap == mapCount - 1): MOV [EBP+0x1b4],5 at +29
     if (uint8_t* pC = Memory::PatternScan(g_GameDLLs.Engine,
             "C7 85 B4 01 00 00 01 00 00 00 "
-            "EB ?? "
-            "A1 ?? ?? ?? ?? "
+            "EB ? "
+            "A1 ? ? ? ? "
             "8D 48 FF "
-            "A1 ?? ?? ?? ?? "
-            "3B C1 75 ?? "
+            "A1 ? ? ? ? "
+            "3B C1 75 ? "
             "C7 85 B4 01 00 00 05 00 00 00",
             "DLCMapSequence: Hook C pattern"))
     {

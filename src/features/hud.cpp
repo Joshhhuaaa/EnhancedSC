@@ -274,7 +274,7 @@ void Hud::Initialize()
 
     // FCanvasUtil::DrawTile callers: UCanvas::DrawTile, then the two glyph paths of the text renderer
     int redirected = 0;
-    if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Engine, "51 8B 8E 94 00 00 00 E8 ?? ?? ?? ?? 5F 5E 5B 83 C4 0C C2 48 00", "Canvas tile draw"))
+    if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Engine, "51 8B 8E 94 00 00 00 E8 ? ? ? ? 5F 5E 5B 83 C4 0C C2 48 00", "Canvas tile draw"))
         redirected += RedirectCall(p + 7, reinterpret_cast<void*>(&DrawTile));
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Engine, "8B 8F 94 00 00 00 52 E8", "Canvas glyph draw"))
         redirected += RedirectCall(p + 7, reinterpret_cast<void*>(&DrawGlyph));

@@ -33,7 +33,7 @@ void ThermalBackdrop::Initialize()
     if (g_GameDLLs.Engine != nullptr)
     {
         if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Engine,
-                "8B 44 24 2C 85 C0 0F 8E ?? ?? ?? ?? 8B 43 04 8B 48 34 8B 81 04 04 00 00 83 F8 05", "Thermal fake backdrop"))
+                "8B 44 24 2C 85 C0 0F 8E ? ? ? ? 8B 43 04 8B 48 34 8B 81 04 04 00 00 83 F8 05", "Thermal fake backdrop"))
             hook = safetyhook::create_mid(p, &SkipFakeBackdrop);
     }
 

@@ -12,7 +12,7 @@ void ShadowResolution::Initialize() const
         spdlog::info("Shadow Resolution feature is config disabled.");
         return;
     }
-    if (uint8_t* SkeletalLODResult = Memory::PatternScan(g_GameDLLs.Engine, "A1 ?? ?? ?? ?? 8B 08 8A 41", "Skeletal LOD"))
+    if (uint8_t* SkeletalLODResult = Memory::PatternScan(g_GameDLLs.Engine, "A1 ? ? ? ? 8B 08 8A 41", "Skeletal LOD"))
     {
 
         static SafetyHookMid SkeletalLODMidHook {};

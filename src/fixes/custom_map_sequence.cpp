@@ -257,7 +257,7 @@ void CustomMapSequence::Initialize()
 
     // FUN_103df5f0 prologue
     if (uint8_t* p1 = Memory::PatternScan(g_GameDLLs.Engine,
-            "A1 ?? ?? ?? ?? 53 55 33 DB 56 57 85 C0 8B F1 7E",
+            "A1 ? ? ? ? 53 55 33 DB 56 57 85 C0 8B F1 7E",
             "CustomMapSequence: Hook 1 pattern"))
     {
         g_hookDetectMap = safetyhook::create_inline(p1, DetectMap_Hook);
@@ -270,7 +270,7 @@ void CustomMapSequence::Initialize()
 
     // FUN_103df5f0 _start splash FString copy-ctor, PUSH EAX at +8
     if (uint8_t* p4 = Memory::PatternScan(g_GameDLLs.Engine,
-            "83 EC 0C 83 C0 0C 8B CC 50 FF 15 ?? ?? ?? ?? 8B CE E8",
+            "83 EC 0C 83 C0 0C 8B CC 50 FF 15 ? ? ? ? 8B CE E8",
             "CustomMapSequence: Hook 4 pattern"))
     {
         g_hookStartSplash = safetyhook::create_mid(p4 + 8, HookStartSplash);
@@ -283,7 +283,7 @@ void CustomMapSequence::Initialize()
 
     // FUN_103df7a0 _complete splash FString copy-ctor, PUSH EAX at +8
     if (uint8_t* p5 = Memory::PatternScan(g_GameDLLs.Engine,
-            "83 EC 0C 83 C0 0C 8B CC 50 FF 15 ?? ?? ?? ?? 8B CF E8",
+            "83 EC 0C 83 C0 0C 8B CC 50 FF 15 ? ? ? ? 8B CF E8",
             "CustomMapSequence: Hook 5 pattern"))
     {
         g_hookCompleteSplash = safetyhook::create_mid(p5 + 8, HookCompleteSplash);
@@ -307,7 +307,7 @@ void CustomMapSequence::InitEchelonHUDHooks()
 
     // AEGameMenuHUD::AddMap real body (0x10011e50)
     if (uint8_t* p2 = Memory::PatternScan(g_GameDLLs.EchelonHUD,
-            "83 EC 14 A1 ?? ?? ?? ?? 53 55 8B E9 8B 48 04 33 DB 56 3B CB 57",
+            "83 EC 14 A1 ? ? ? ? 53 55 8B E9 8B 48 04 33 DB 56 3B CB 57",
             "CustomMapSequence: Hook 2 pattern"))
     {
         g_hookAddMap = safetyhook::create_inline(p2, AddMap_Hook);

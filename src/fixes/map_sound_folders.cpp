@@ -1102,9 +1102,9 @@ void MapSoundFolders::InitDareAudioHooks()
     {
         // UObject::StaticLoadObject (Core.dll 0x101649c0)
         if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Core,
-                "55 8B EC 6A FF 68 ?? ?? ?? ?? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 "
-                "83 EC 20 A1 ?? ?? ?? ?? 53 56 57 33 FF 40 83 F8 01 89 65 F0 89 7D EC "
-                "A3 ?? ?? ?? ?? 75 11 8B 0D ?? ?? ?? ?? 33 C0 3B CF 7E 05 40 3B C1 7C FB 6A",
+                "55 8B EC 6A FF 68 ? ? ? ? 64 A1 00 00 00 00 50 64 89 25 00 00 00 00 "
+                "83 EC 20 A1 ? ? ? ? 53 56 57 33 FF 40 83 F8 01 89 65 F0 89 7D EC "
+                "A3 ? ? ? ? 75 11 8B 0D ? ? ? ? 33 C0 3B CF 7E 05 40 3B C1 7C FB 6A",
                 "MapSoundFolders: StaticLoadObject pattern"))
         {
             g_hookStaticLoadObject = safetyhook::create_inline(p, StaticLoadObject_Detour);
@@ -1152,7 +1152,7 @@ void MapSoundFolders::InitDareAudioHooks()
 
     // UDareAudioSubsystem::LoadData (DareAudio.dll 0x10001c20)
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.DareAudio,
-            "55 8B EC 81 EC 98 00 00 00 8B 15 ?? ?? ?? ?? 53 56 57",
+            "55 8B EC 81 EC 98 00 00 00 8B 15 ? ? ? ? 53 56 57",
             "MapSoundFolders: Hook 2 pattern"))
     {
         g_hookLoadData = safetyhook::create_inline(p, LoadData_Detour);

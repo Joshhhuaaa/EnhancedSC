@@ -623,7 +623,7 @@ void SDLController::Initialize()
 
     // UWindowsViewport::UpdateInput real body, not the exported thunk
     MAKE_HOOK_MID(g_GameDLLs.WinDrv,
-        "A1 ?? ?? ?? ?? 81 EC 44 02 00 00 55 56 8B F1 8B 08 33 ED 57",
+        "A1 ? ? ? ? 81 EC 44 02 00 00 55 56 8B F1 8B 08 33 ED 57",
         "Poll SDL gamepad in UWindowsViewport::UpdateInput", {
             SDLController_OnUpdateInput(reinterpret_cast<void*>(ctx.ecx));
         });
@@ -645,7 +645,7 @@ void SDLController::Initialize()
         spdlog::error("[SDL] WinDrv GetAsyncKeyState IAT hook FAILED - viewport KeyState may disagree with held pad keys.");
 
     // Blocking movie loop (Bink videos, *_osprey.bik loading): test eax,eax after the skip check; jnz stops it
-    MAKE_HOOK_MID(g_GameDLLs.Engine, "85 C0 75 ?? 8B 4F 50 53 53 55 8B 01 FF 50 78",
+    MAKE_HOOK_MID(g_GameDLLs.Engine, "85 C0 75 ? 8B 4F 50 53 53 55 8B 01 FF 50 78",
         "A/Start skips Bink videos and loading screens", {
             static bool s_first = false;
             if (!s_first)
@@ -665,7 +665,7 @@ void SDLController::Initialize()
         });
 
     // Gameflow press-start wait (FUN_103dfd70 @ 0x103dfe53): test cl,cl on KeyDownTable[RMB]; jnz proceeds.
-    MAKE_HOOK_MID(g_GameDLLs.Engine, "84 C9 75 ?? 8B 55 00 6A 01 8B CD FF 52",
+    MAKE_HOOK_MID(g_GameDLLs.Engine, "84 C9 75 ? 8B 55 00 6A 01 8B CD FF 52",
         "A/Start proceeds on loading / press-start screen", {
             static bool s_first = false;
             if (!s_first)

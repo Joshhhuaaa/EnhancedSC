@@ -3,6 +3,8 @@
 
 #include "logging.hpp"
 
+#include <Hooking.Patterns.h>
+
 #pragma comment(lib,"Version.lib")
 
 namespace Memory
@@ -57,74 +59,24 @@ namespace Memory
         return std::string(path, len);
     }
 
-    static auto pattern_to_byte = [](const char* pattern) {
-        auto bytes = std::vector<int>{};
-        auto start = const_cast<char*>(pattern);
-        auto end = const_cast<char*>(pattern) + strlen(pattern);
+    // The whole image, not just code sections: the old scanner covered data too, and callers rely on its first hit
+    static hook::pattern ImagePattern(void* module, const char* signature)
+    {
+        const auto base = reinterpret_cast<uintptr_t>(module);
+        const auto nt = reinterpret_cast<PIMAGE_NT_HEADERS>(base + reinterpret_cast<PIMAGE_DOS_HEADER>(module)->e_lfanew);
+        return hook::range_pattern(base, base + nt->OptionalHeader.SizeOfImage, signature);
+    }
 
-        for (auto current = start; current < end; ++current) {
-            if (*current == '?') {
-                ++current;
-                if (*current == '?')
-                    ++current;
-                bytes.push_back(-1);
-            }
-            else {
-                bytes.push_back(strtoul(current, &current, 16));
-            }
-        }
-        return bytes;
-    };
-
-    // CSGOSimple's pattern scan
-    // https://github.com/OneshotGH/CSGOSimple-master/blob/master/CSGOSimple/helpers/utils.cpp
     std::uint8_t* PatternScanSilent(void* module, const char* signature)
     {
-        auto dosHeader = (PIMAGE_DOS_HEADER)module;
-        auto ntHeaders = (PIMAGE_NT_HEADERS)((std::uint8_t*)module + dosHeader->e_lfanew);
-
-        auto sizeOfImage = ntHeaders->OptionalHeader.SizeOfImage;
-        auto patternBytes = pattern_to_byte(signature);
-        auto scanBytes = reinterpret_cast<std::uint8_t*>(module);
-
-        auto s = patternBytes.size();
-        auto d = patternBytes.data();
-
-        for (auto i = 0ul; i < sizeOfImage - s; ++i) {
-            bool found = true;
-            for (auto j = 0ul; j < s; ++j) {
-                if (scanBytes[i + j] != d[j] && d[j] != -1) {
-                    found = false;
-                    break;
-                }
-            }
-            if (found) {
-                return &scanBytes[i];
-            }
-        }
-        return nullptr;
+        auto found = ImagePattern(module, signature);
+        return found.empty() ? nullptr : found.get(0).get<std::uint8_t>();
     }
 
     std::vector<std::uint8_t*> PatternScanAll(void* module, const char* signature)
     {
-        auto dosHeader = (PIMAGE_DOS_HEADER)module;
-        auto ntHeaders = (PIMAGE_NT_HEADERS)((std::uint8_t*)module + dosHeader->e_lfanew);
-        auto sizeOfImage = ntHeaders->OptionalHeader.SizeOfImage;
-        auto patternBytes = pattern_to_byte(signature);
-        auto scanBytes = reinterpret_cast<std::uint8_t*>(module);
-
         std::vector<std::uint8_t*> hits;
-        for (auto i = 0ul; i < sizeOfImage - patternBytes.size(); ++i) {
-            bool found = true;
-            for (auto j = 0ul; j < patternBytes.size(); ++j) {
-                if (scanBytes[i + j] != patternBytes[j] && patternBytes[j] != -1) {
-                    found = false;
-                    break;
-                }
-            }
-            if (found)
-                hits.push_back(&scanBytes[i]);
-        }
+        ImagePattern(module, signature).for_each_result([&](hook::pattern_match match) { hits.push_back(match.get<std::uint8_t>()); });
         return hits;
     }
 

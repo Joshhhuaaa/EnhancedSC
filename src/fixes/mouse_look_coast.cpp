@@ -42,7 +42,7 @@ void MouseLookCoast::InitEchelonHooks()
     if (g_GameDLLs.Echelon != nullptr)
     {
         if (uint8_t* result = Memory::PatternScan(g_GameDLLs.Echelon,
-                "8B 8E B4 12 00 00 D9 81 CC 03 00 00 D8 1D ?? ?? ?? ?? 8D 91 E0 00 00 00", "AEPlayerCam look input"))
+                "8B 8E B4 12 00 00 D9 81 CC 03 00 00 D8 1D ? ? ? ? 8D 91 E0 00 00 00", "AEPlayerCam look input"))
             hook = safetyhook::create_mid(result, &BeforeLookInput);
     }
 

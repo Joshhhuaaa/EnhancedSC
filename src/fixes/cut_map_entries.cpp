@@ -172,7 +172,7 @@ void CutMapEntries::Initialize()
 
     // FUN_103d32c0, registers the DLC maps after the base campaign
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Engine,
-            "83 EC 38 8D 4C 24 08 53 55 56 57 E8 ?? ?? ?? ?? 8D 4C 24 24 FF 15",
+            "83 EC 38 8D 4C 24 08 53 55 56 57 E8 ? ? ? ? 8D 4C 24 24 FF 15",
             "CutMapEntries: DLC map registration"))
     {
         g_hookAppendDLC = safetyhook::create_inline(p, AppendDLC_Hook);
@@ -184,14 +184,14 @@ void CutMapEntries::Initialize()
 
     // FUN_103e4530 profile loader: UnlockedMap fill loop bound, then the trailing-slot blanking, each just after the count load
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Engine,
-            "8B 15 ?? ?? ?? ?? B8 19 00 00 00 3B D0 B9 0A 00 00 00",
+            "8B 15 ? ? ? ? B8 19 00 00 00 3B D0 B9 0A 00 00 00",
             "CutMapEntries: UnlockedMap fill bound"))
     {
         g_hookFillBound = safetyhook::create_mid(p + 6, [](SafetyHookContext& ctx) { ctx.edx = static_cast<uintptr_t>(ClampToOriginal(ctx.edx)); });
         LOG_HOOK(g_hookFillBound, "CutMapEntries: UnlockedMap fill bound");
     }
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.Engine,
-            "8B 35 ?? ?? ?? ?? 8B 5C 24 1C B8 1C 00 00 00 2B C6",
+            "8B 35 ? ? ? ? 8B 5C 24 1C B8 1C 00 00 00 2B C6",
             "CutMapEntries: UnlockedMap blank count"))
     {
         g_hookBlankCount = safetyhook::create_mid(p + 6, [](SafetyHookContext& ctx) { ctx.esi = static_cast<uintptr_t>(ClampToOriginal(ctx.esi)); });

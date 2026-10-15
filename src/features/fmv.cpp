@@ -309,13 +309,13 @@ void FMV::InitD3DDrvHooks()
         return;
 
     int hooks = 0;
-    if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ?? ?? ?? ?? 85 C0 74 ?? 8B 96 98 00 00 00 52", "Back buffer video copy"))
+    if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ? ? ? ? 85 C0 74 ? 8B 96 98 00 00 00 52", "Back buffer video copy"))
     {
         static SafetyHookMid VideoCopyMidHook{};
         VideoCopyMidHook = safetyhook::create_mid(result, &CentreBackBufferVideo);
         hooks += VideoCopyMidHook ? 1 : 0;
     }
-    if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ?? ?? ?? ?? 85 C0 75 ?? 8B 44 24 ?? 50 8B 08 FF 51 28", "Back buffer video copy loop"))
+    if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ? ? ? ? 85 C0 75 ? 8B 44 24 ? 50 8B 08 FF 51 28", "Back buffer video copy loop"))
     {
         static SafetyHookMid VideoCopyLoopMidHook{};
         VideoCopyLoopMidHook = safetyhook::create_mid(result, &CentreBackBufferVideo);

@@ -139,9 +139,9 @@ void VisionGrain::Initialize()
         widthHooks[i]  = safetyhook::create_mid(scale[i] + 0x3C, &ScaleThermalGrainWidth);
     }
 
-    const auto angle = Memory::PatternScanAll(g_GameDLLs.Engine, "89 4A 4C FF 15 ?? ?? ?? ?? A1");
+    const auto angle = Memory::PatternScanAll(g_GameDLLs.Engine, "89 4A 4C FF 15 ? ? ? ? A1");
     const auto uv = Memory::PatternScanAll(g_GameDLLs.Engine,
-        "D9 5C 24 28 FF 15 ?? ?? ?? ?? D8 4C 24 28 51 D9 1C 24 FF 15 ?? ?? ?? ??");
+        "D9 5C 24 28 FF 15 ? ? ? ? D8 4C 24 28 51 D9 1C 24 FF 15 ? ? ? ?");
     int redirected = 0;
     if (angle.size() == 2 && uv.size() == 2)
     {
@@ -161,7 +161,7 @@ void VisionGrain::InitD3DDrvHooks()
     static SafetyHookMid scaleHook{};
     int redirected = 0;
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.D3DDrv,
-            "D9 5C 24 14 FF 15 ?? ?? ?? ?? D9 5C 24 10 FF 15 ?? ?? ?? ?? D8 4C 24 14 D9 5C 24 24 FF 15 ?? ?? ?? ?? D8 4C 24 28",
+            "D9 5C 24 14 FF 15 ? ? ? ? D9 5C 24 10 FF 15 ? ? ? ? D8 4C 24 14 D9 5C 24 24 FF 15 ? ? ? ? D8 4C 24 28",
             "Night vision grain"))
     {
         // Redirect before the mid hook copies the angle call
@@ -170,7 +170,7 @@ void VisionGrain::InitD3DDrvHooks()
     }
     // Fixed-function path (GeForce 2 class hardware, EmulateGF2Mode=1)
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.D3DDrv,
-            "D9 5C 24 28 FF 15 ?? ?? ?? ?? D9 5C 24 1C FF 15 ?? ?? ?? ?? D8 4C 24 28 D9 5C 24 7C FF 15 ?? ?? ?? ?? D8 4C 24 14",
+            "D9 5C 24 28 FF 15 ? ? ? ? D9 5C 24 1C FF 15 ? ? ? ? D8 4C 24 28 D9 5C 24 7C FF 15 ? ? ? ? D8 4C 24 14",
             "Night vision grain (fixed function)"))
         redirected += RedirectCluster<1>(p + 0x04, p + 0x0E, p + 0x1C);
 

@@ -58,7 +58,7 @@ void CleanExit::Initialize()
     if (g_GameDLLs.Engine != nullptr)
     {
         if (uint8_t* fn = Memory::PatternScan(g_GameDLLs.Engine,
-                "56 8B 74 24 08 8B 46 60 85 C0 0F 84 ?? ?? ?? ?? A1 ?? ?? ?? ?? 57 85 C0 BF 01 00 00 00", "Video skip check"))
+                "56 8B 74 24 08 8B 46 60 85 C0 0F 84 ? ? ? ? A1 ? ? ? ? 57 85 C0 BF 01 00 00 00", "Video skip check"))
             g_VideoSkipHook = safetyhook::create_inline(fn, &VideoSkip_Hook);
     }
 

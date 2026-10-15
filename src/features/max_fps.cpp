@@ -19,7 +19,7 @@ namespace
 
     // mov edx,[seconds per frame]
     constexpr const char* kLimiterSig =
-        "8B 15 ?? ?? ?? ?? 89 55 D4 A1 ?? ?? ?? ?? 89 45 F8";
+        "8B 15 ? ? ? ? 89 55 D4 A1 ? ? ? ? 89 45 F8";
 
     void ApplyLimit(int fps)
     {

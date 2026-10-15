@@ -110,7 +110,7 @@ namespace Util
  * });
  *
  * Example:
- * MAKE_HOOK_MID(baseModule, "74 ?? B9 ?? ?? ?? ??", "completion check", {
+ * MAKE_HOOK_MID(baseModule, "74 ? B9 ? ? ? ?", "completion check", {
  *     ctx.rax = 0;
  *     reghelpers::SetZF(ctx, false);
  * });
@@ -133,7 +133,7 @@ namespace Util
   * });
   *
   * Example:
-  * MAKE_HOOK_INLINE(baseModule, "83 F8 01 75 ?? 48 8B", "force always true", {
+  * MAKE_HOOK_INLINE(baseModule, "83 F8 01 75 ? 48 8B", "force always true", {
   *     ctx.rax = 1;
   * });
   */
@@ -157,7 +157,7 @@ namespace Util
    * });
    *
    * Example:
-   * MAKE_HOOK_TRAMPOLINE(baseModule, "E8 ?? ?? ?? ??", "feature toggle", bool, {
+   * MAKE_HOOK_TRAMPOLINE(baseModule, "E8 ? ? ? ?", "feature toggle", bool, {
    *     if (shouldEnableFeature())
    *         return true;
    *     return trampoline(ctx);

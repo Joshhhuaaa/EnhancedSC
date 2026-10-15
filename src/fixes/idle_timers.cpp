@@ -57,7 +57,7 @@ void IdleTimers::Initialize()
 
     // Demo timer float compare; only a layout check, the threshold is read at a fixed offset
     if (uint8_t* IdleTimerResult = Memory::PatternScan(g_GameDLLs.EchelonHUD,
-            "D8 1D ?? ?? ?? ?? DF E0 25 ?? ?? ?? ?? 75 ?? A1", "Demo Timer"))
+            "D8 1D ? ? ? ? DF E0 25 ? ? ? ? 75 ? A1", "Demo Timer"))
     {
         uintptr_t baseAddress = reinterpret_cast<uintptr_t>(g_GameDLLs.EchelonHUD);
         g_DemoTimerTarget = reinterpret_cast<float*>(baseAddress + 0x3D8A4);
