@@ -84,6 +84,7 @@ LambertMapStartCom:
     End();
 LambertMapStartComNew: // Joshua - New EVolume trigger for comms
     Log("");
+    SendUnrealEvent('EVolume_LambertComms'); // Joshua - Disable collision for both EVolumes once triggered
     CheckVariables(FirstLambertComDone, PEDOT_Equal, 1, 'CommAlreadyDone');
     ChangeVariableValue(FirstLambertComDone, 1, PEDVMT_SetTo);
     AddGoal('FeirongData', "", 2, "", "P_4_3_0_Communications", "Goal_0030L", "Localization\\P_4_3_0ChineseEmbassy", "P_4_3_0_Communications", "Goal_0031L", "Localization\\P_4_3_0ChineseEmbassy");
