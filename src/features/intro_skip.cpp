@@ -5,9 +5,28 @@
 
 #include "hook_dlls.hpp"
 
+namespace
+{
+    // UGameEngine::Init takes only the first token as the map URL, UnrealEd's Play Map puts the map there.
+    bool LaunchedWithMap()
+    {
+        int argc = 0;
+        LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+        if (!argv)
+        {
+            return false;
+        }
+
+        bool hasMap = argc > 1 && argv[1][0] != L'\0' && argv[1][0] != L'-' && argv[1][0] != L'?';
+        LocalFree(argv);
+        return hasMap;
+    }
+}
+
 void IntroSkip::Initialize() const
 {
-    if (!isEnabled)
+    const bool launchedWithMap = LaunchedWithMap();
+    if (!isEnabled && !launchedWithMap)
     {
         return;
     }
@@ -22,6 +41,11 @@ void IntroSkip::Initialize() const
                 spdlog::info("Intro movies skipped!");
             });
 
+    }
+
+    if (!isEnabled)
+    {
+        return;
     }
 
     if (uint8_t* IntroSkipScan = Memory::PatternScan(g_GameDLLs.Engine, "E8 ? ? ? ? 6A ? 6A ? 68 ? ? ? ? 56", "Skip Intro Videos (Idle Replay)"))
