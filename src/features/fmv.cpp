@@ -40,8 +40,8 @@ namespace
         return true;
     }
 
-    // StartVideo centres in pixels for the 640x480 mode it switches to, then DisplayVideo scales that by
-    // SizeX/640 and SizeY/480. With the mode switch refused the copy lands outside the render target.
+    // StartVideo centers in pixels for a 640x480 mode, then DisplayVideo scales that by SizeX/640 and SizeY/480.
+    // Without the mode switch the copy lands outside the render target.
     void CentreBackBufferVideo(SafetyHookContext& ctx)
     {
         RECT rect;
@@ -303,10 +303,41 @@ namespace
     }
 }
 
+// Each video mode switch is a full device rebuild (a white flash in borderless/windowed), so they are removed
+void FMV::Initialize()
+{
+    struct Site { const char* pattern; const char* name; };
+    constexpr Site sites[] =
+    {
+        { "3B F7 0F 84 ? ? ? ? 66 39 3D ? ? ? ? 74 ? 68",          "Intro videos SETRES restore" },
+        { "85 F6 0F 84 ? ? ? ? 8B 0D ? ? ? ? 8B 41 30 8D 71 30",   "Ending video SETRES 640x480" },
+        { "85 F6 0F 84 ? ? ? ? 66 83 3D ? ? ? ? 00 74 ? 68",       "Credits SETRES restore" },
+    };
+
+    int patched = 0;
+    for (const Site& site : sites)
+    {
+        // JZ rel32 -> NOP + JMP rel32, same target
+        if (uint8_t* result = Memory::PatternScan(g_GameDLLs.Engine, site.pattern, site.name))
+        {
+            Memory::PatchBytes(reinterpret_cast<uintptr_t>(result + 2), "\x90\xE9", 2);
+            ++patched;
+        }
+    }
+    spdlog::log(patched == 3 ? spdlog::level::info : spdlog::level::warn, "[FMV] Engine video SETRES removed ({}/3)", patched);
+}
+
 void FMV::InitD3DDrvHooks()
 {
     if (g_GameDLLs.D3DDrv == nullptr)
         return;
+
+    // StartVideo: never switch to 640x480, so RestoreResAfterVideo has nothing to restore either
+    if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "75 0C 81 B9 80 00 00 00 E0 01 00 00 74 ? 89 87 48 5D 00 00", "StartVideo SetRes 640x480"))
+    {
+        Memory::PatchBytes(reinterpret_cast<uintptr_t>(result), "\x90\x90", 2);
+        Memory::PatchBytes(reinterpret_cast<uintptr_t>(result + 12), "\xEB", 1);
+    }
 
     int hooks = 0;
     if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ? ? ? ? 85 C0 74 ? 8B 96 98 00 00 00 52", "Back buffer video copy"))

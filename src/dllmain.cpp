@@ -179,6 +179,7 @@ void InitializeSubsystems()
         INITIALIZE(ShadowCullRefresh::Initialize());
         INITIALIZE(DisplayMode::Initialize());
         INITIALIZE(Resolution::Initialize());
+        INITIALIZE(FMV::Initialize());
         INITIALIZE(MaxFPS::Initialize());
         INITIALIZE(NightVisionGreen::Initialize());
         INITIALIZE(Subtitles::Initialize());
