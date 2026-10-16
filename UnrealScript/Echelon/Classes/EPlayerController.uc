@@ -2042,11 +2042,6 @@ function KillAllPawns(class<Pawn> aClass)
 {
 	local Pawn P;
 
-	if ((eGame.bEliteMode || eGame.bPermadeathMode) && !bDebugMode)
-		return;
-
-	playerStats.bCheatsActive = true;
-
 	ForEach DynamicActors(class'Pawn', P)
 		if (ClassIsChildOf(P.Class, aClass)
 			&& !P.IsHumanControlled())

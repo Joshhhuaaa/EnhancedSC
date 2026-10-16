@@ -293,8 +293,6 @@ var(Enhanced) config bool bSkipIntroVideos;
 var(Enhanced) config bool bDisableMenuIdleTimer; // Joshua - Disables inactivity videos
 var(Enhanced) config bool bCheckForUpdates;
 var(Enhanced) config bool bSteamDeckMode; // Joshua - Block opening links on Steam Deck as it will crash the game
-var(Enhanced) config bool bWarnReadOnlyInis;
-var(Enhanced) config bool bWarnReadOnlySaveFiles;
 var(Enhanced) int bWidescreenMode; // Joshua - Written natively by EnhancedSC
 
 //----------------------------------------[FSchelling - 15 June 2001]-----
@@ -626,6 +624,4 @@ defaultproperties
     MaxFPS=60
     bAchievementSupport=True
     bCheckForUpdates=True
-    bWarnReadOnlyInis=True
-    bWarnReadOnlySaveFiles=True
 }
