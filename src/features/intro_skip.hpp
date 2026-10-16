@@ -3,7 +3,6 @@
 class IntroSkip final
 {
 public:
-    bool isEnabled;
     void Initialize() const;
 };
 

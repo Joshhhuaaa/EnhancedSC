@@ -29,8 +29,6 @@ void CheckGamesaveFolderWritable::CheckStatus()
         }
         catch (const std::exception& ex)
         {
-            Logging::ShowConsole();
-            std::cerr << "Error creating folder '" << dir << "': " << ex.what() << std::endl;
             spdlog::error("Failed to create folder '{}': {}", dir.string(), ex.what());
             success = false;
         }
@@ -58,10 +56,7 @@ void CheckGamesaveFolderWritable::CheckStatus()
             std::filesystem::remove(testFile, ec);
             if (ec)
             {
-                Logging::ShowConsole();
-                std::cerr << "ERROR: Failed to remove leftover save test file from a previous launch in " << dir << ": " << ec.message() << std::endl;
-                std::cerr << "ERROR: This typically indicates that the folder is set to read-only, which breaks game saving." << std::endl;
-                spdlog::error("Failed to remove leftover test file from previous launch in '{}': {}", dir.string(), ec.message());
+                spdlog::error("Failed to remove leftover test file from previous launch in '{}': {}. The folder is likely read-only, which breaks saving.", dir.string(), ec.message());
                 success = false;
                 continue;
             }
@@ -69,10 +64,7 @@ void CheckGamesaveFolderWritable::CheckStatus()
             std::ofstream ofs(testFile, std::ios::out | std::ios::trunc);
             if (!ofs.is_open())
             {
-                Logging::ShowConsole();
-                std::cerr << "ERROR: Cannot write to " << dir << std::endl;
-                std::cerr << "ERROR: This typically indicates that the folder is set to read-only, which breaks game saving." << std::endl;
-                spdlog::error("Cannot write to directory '{}'. Please check folder permissions.", dir.string());
+                spdlog::error("Cannot write to directory '{}'. The folder is likely read-only, which breaks saving.", dir.string());
 
                 success = false;
                 continue;
@@ -92,20 +84,12 @@ void CheckGamesaveFolderWritable::CheckStatus()
     }
     catch (const std::exception& ex)
     {
-        Logging::ShowConsole();
-        std::cerr << "Error while checking save folder writability: " << ex.what() << std::endl;
         spdlog::error("Exception while checking save folder writability: {}", ex.what());
         success = false;
     }
 
     if (!success)
     {
-        return;
-    }
-
-    if (!CheckSaveFiles)
-    {
-        spdlog::info("All gamesave folders are writable. Save file read-only check disabled by config.");
         return;
     }
 
@@ -124,9 +108,6 @@ void CheckGamesaveFolderWritable::CheckStatus()
 
         if (Util::IsFileReadOnly(filePath))
         {
-            Logging::ShowConsole();
-
-            std::wcout << L"[WARNING: READ-ONLY FILE] " << filePath << std::endl;
             spdlog::warn("Detected read-only save file: {}", filePath.string());
             ++readOnlyCount;
         }
@@ -134,9 +115,6 @@ void CheckGamesaveFolderWritable::CheckStatus()
 
     if (readOnlyCount > 0)
     {
-        std::cout << "\nWARNING: " << readOnlyCount << " file" << (readOnlyCount > 1 ? "s are" : " is") << " set to read-only in the Save folder." << std::endl;
-        std::cout << "Game saving may fail until these files are made writable.\n" << std::endl;
-
         spdlog::warn("{} save file{} detected as read-only.", readOnlyCount, (readOnlyCount > 1 ? "s" : ""));
         spdlog::warn("Game saving may fail until these files are made writable.");
     }

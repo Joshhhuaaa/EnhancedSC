@@ -238,7 +238,7 @@ void Logging::ShowConsole()
 
     g_Logging.bConsoleShown = true;
     AllocConsole();
-    SetConsoleTitleW(L"" FIX_NAME " Log");
+    SetConsoleTitleW(L"" APP_NAME " Log");
     FILE* dummy;
     freopen_s(&dummy, "CONOUT$", "w", stdout);
 }
@@ -255,7 +255,7 @@ void Logging::Initialize()
     wchar_t asiFile[MAX_PATH]{};
     GetModuleFileNameW(asiModule, asiFile, MAX_PATH);
     std::filesystem::path asiPath = asiFile;
-    auto logPath = asiPath.parent_path() / (sFixName + ".log");
+    auto logPath = asiPath.parent_path() / (APP_NAME ".log");
 
     try
     {
@@ -274,7 +274,7 @@ void Logging::Initialize()
         sinks.push_back(std::make_shared<spdlog::sinks::stdout_sink_mt>());
 #endif
 
-        auto logger = std::make_shared<spdlog::logger>(sFixName, sinks.begin(), sinks.end());
+        auto logger = std::make_shared<spdlog::logger>(APP_NAME, sinks.begin(), sinks.end());
         spdlog::set_default_logger(logger);
         spdlog::set_pattern("[%H:%M:%S.%e] [%l] %v");
         spdlog::flush_on(spdlog::level::info);
@@ -288,10 +288,10 @@ void Logging::Initialize()
 
     SYSTEMTIME now{};
     GetLocalTime(&now);
-    spdlog::info("Starting {} v{} at {:04}-{:02}-{:02} {:02}:{:02}:{:02}", sFixName, sFixVersion,
+    spdlog::info("Starting {} v{} at {:04}-{:02}-{:02} {:02}:{:02}:{:02}", APP_NAME, APP_STRING,
         now.wYear, now.wMonth, now.wDay, now.wHour, now.wMinute, now.wSecond);
 
-    Util::CheckForASIFiles(sFixName, true, true, nullptr); // Sets sFixPath, exits on duplicate installs
+    Util::CheckForASIFiles(APP_NAME, true, true, nullptr); // Sets sFixPath, exits on duplicate installs
 
     spdlog::info("ASI: {} (base 0x{:08X})", asiPath.lexically_proximate(sExePath).string(),
         reinterpret_cast<uintptr_t>(asiModule));

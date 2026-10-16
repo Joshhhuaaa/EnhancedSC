@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "common.hpp"
+#include "config.hpp"
 #include "logging.hpp"
 #include "intro_skip.hpp"
 
@@ -7,6 +8,8 @@
 
 namespace
 {
+    Config::Value bSkipIntroVideos{ "Echelon.EchelonGameInfo", "bSkipIntroVideos", false };
+
     // UGameEngine::Init takes only the first token as the map URL, UnrealEd's Play Map puts the map there.
     bool LaunchedWithMap()
     {
@@ -26,7 +29,7 @@ namespace
 void IntroSkip::Initialize() const
 {
     const bool launchedWithMap = LaunchedWithMap();
-    if (!isEnabled && !launchedWithMap)
+    if (!bSkipIntroVideos && !launchedWithMap)
     {
         return;
     }
@@ -43,7 +46,7 @@ void IntroSkip::Initialize() const
 
     }
 
-    if (!isEnabled)
+    if (!bSkipIntroVideos)
     {
         return;
     }

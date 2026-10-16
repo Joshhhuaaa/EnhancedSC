@@ -2,19 +2,22 @@
 #include "common.hpp"
 #include "version_checker.hpp"
 
+#include "config.hpp"
 #include "logging.hpp"
 
-
-// MIRROR SYNC WITH THE CONFIG TOOL'S UPDATER.CPP
+namespace
+{
+    Config::Value bCheckForUpdates{ "Echelon.EchelonGameInfo", "bCheckForUpdates", true };
+}
 
 void CheckForUpdates()
 {
-    if (!bShouldCheckForUpdates)
+    if (!bCheckForUpdates)
     {
         spdlog::info("Mod update checking disabled via config.");
         return;
     }
-    std::filesystem::path cacheFilePath = sExePath / "scripts" / (sFixName + "_version_check.bin");
+    std::filesystem::path cacheFilePath = sExePath / "scripts" / (APP_NAME "_version_check.bin");
     LatestVersionChecker checker(cacheFilePath);
     checker.checkForUpdates();
 }
@@ -24,13 +27,13 @@ LatestVersionChecker::LatestVersionChecker(const std::filesystem::path& cacheFil
 {
 }
 
-#if !defined(PRIMARY_REPO_URL) && !defined(FALLBACK_REPO_URL)
+#if !defined(APP_REPO_URL) && !defined(FALLBACK_REPO_URL)
 
 
 bool LatestVersionChecker::checkForUpdates()
 {
-    spdlog::error("Update Checker called but no repository URLs are defined (PRIMARY_REPO_URL and FALLBACK_REPO_URL missing).");
-    throw std::invalid_argument("Update Checker called but no repository URLs are defined (PRIMARY_REPO_URL and FALLBACK_REPO_URL missing).");
+    spdlog::error("Update Checker called but no repository URLs are defined (APP_REPO_URL and FALLBACK_REPO_URL missing).");
+    throw std::invalid_argument("Update Checker called but no repository URLs are defined (APP_REPO_URL and FALLBACK_REPO_URL missing).");
 }
 
 #else // At least one repo URL is defined
@@ -93,10 +96,10 @@ bool LatestVersionChecker::checkForUpdates()
 
     if (!loadCache(cachedLatest, warnedVersion, cacheIsFresh))
     {
-#if defined(PRIMARY_REPO_URL)
+#if defined(APP_REPO_URL)
         {
-            RepoInfo repoInfo = parseRepoUrl(PRIMARY_REPO_URL);
-            spdlog::info("Version Check: No cache found. Contacting {} API for latest version.", repoInfo.displayName);
+            RepoInfo repoInfo = parseRepoUrl(APP_REPO_URL);
+            spdlog::info("Version check: No cache found. Contacting {} API for latest version.", repoInfo.displayName);
             attemptedProviders.push_back(repoInfo.displayName);
 
             if (queryLatestVersion(repoInfo, cachedLatest))
@@ -109,7 +112,7 @@ bool LatestVersionChecker::checkForUpdates()
     if (!didCheck)
     {
         RepoInfo repoInfo = parseRepoUrl(FALLBACK_REPO_URL);
-        spdlog::warn("Version Check: Primary API failed or missing. Trying fallback {}.", repoInfo.displayName);
+        spdlog::warn("Version check: Primary API failed or missing. Trying fallback {}.", repoInfo.displayName);
         attemptedProviders.push_back(repoInfo.displayName);
 
         if (queryLatestVersion(repoInfo, cachedLatest))
@@ -120,7 +123,7 @@ bool LatestVersionChecker::checkForUpdates()
 #endif
     if (!didCheck)
     {
-        spdlog::warn("Version Check: Unable to contact Repo API. Skipping version check.");
+        spdlog::warn("Version check: Unable to contact Repo API. Skipping version check.");
         ShowUpdateContactFailure(attemptedProviders);
         return false;
     }
@@ -129,10 +132,10 @@ bool LatestVersionChecker::checkForUpdates()
     }
     else if (!cacheIsFresh)
     {
-#if defined(PRIMARY_REPO_URL)
+#if defined(APP_REPO_URL)
         {
-            RepoInfo primaryRepoInfo = parseRepoUrl(PRIMARY_REPO_URL);
-            spdlog::info("Version Check: Cache stale. Refreshing from {} API.", primaryRepoInfo.displayName);
+            RepoInfo primaryRepoInfo = parseRepoUrl(APP_REPO_URL);
+            spdlog::info("Version check: Cache stale. Refreshing from {} API.", primaryRepoInfo.displayName);
             attemptedProviders.push_back(primaryRepoInfo.displayName);
 
             std::string latestFromApi;
@@ -149,7 +152,7 @@ bool LatestVersionChecker::checkForUpdates()
         if (!didCheck)
         {
             RepoInfo fallbackRepoInfo = parseRepoUrl(FALLBACK_REPO_URL);
-            spdlog::warn("Version Check: Primary API failed or missing on stale cache. Trying fallback {}.", fallbackRepoInfo.displayName);
+            spdlog::warn("Version check: Primary API failed or missing on stale cache. Trying fallback {}.", fallbackRepoInfo.displayName);
             attemptedProviders.push_back(fallbackRepoInfo.displayName);
 
             std::string latestFromFallback;
@@ -164,31 +167,28 @@ bool LatestVersionChecker::checkForUpdates()
 
         if (!didCheck)
         {
-            spdlog::warn("Version Check: Unable to contact Repo API on stale cache. Skipping version check.");
+            spdlog::warn("Version check: Unable to contact Repo API on stale cache. Skipping version check.");
             ShowUpdateContactFailure(attemptedProviders);
             return false;
         }
     }
     else
     {
-        spdlog::info("Version Check: Under {} hours since last update check. Skipping update check.", iCacheTTLHours);
+        spdlog::info("Version check: Under {} hours since last update check. Skipping update check.", iCacheTTLHours);
     }
 
-    const int cmp = Util::compareSemVer(VERSION_STRING, cachedLatest);
+    const int cmp = Util::compareSemVer(APP_STRING, cachedLatest);
 
     if (cmp < 0)
     {
-        spdlog::warn("Version Check: A new version of {} is available.", FIX_NAME);
-        spdlog::warn("Version Check - Current Version: {}, Latest Version: {}", VERSION_STRING, cachedLatest);
+        spdlog::warn("Version check: {} {} is available (installed: {}).", APP_NAME, cachedLatest, APP_STRING);
 
         if (warnedVersion != cachedLatest)
         {
-            if (bConsoleUpdateNotifications)
+            if (bCheckForUpdates)
             {
                 Logging::ShowConsole();
-                std::cout << FIX_NAME << " Update Notice: New version of " << FIX_NAME
-                    << " is available.\nCurrent Version: " << VERSION_STRING
-                    << ", Latest Version: " << cachedLatest << std::endl;
+                std::cout << APP_NAME << " " << cachedLatest << " is available (installed: " << APP_STRING << ")." << std::endl;
             }
             saveCache(cachedLatest, cachedLatest);
             return true;
@@ -197,12 +197,11 @@ bool LatestVersionChecker::checkForUpdates()
     }
     else if (cmp > 0)
     {
-        spdlog::info("Version Check: Welcome back, Commander! You are running a development build of {}!", FIX_NAME);
-        spdlog::info("Version Check - Current Version: {}, Latest Release: {}", VERSION_STRING, cachedLatest);
+        spdlog::info("Version check: development build {} (latest release: {}).", APP_STRING, cachedLatest);
         return false;
     }
 
-    spdlog::info("Version Check: {} is up to date.", FIX_NAME);
+    spdlog::info("Version check: {} is up to date.", APP_STRING);
     return false;
 }
 
@@ -249,7 +248,7 @@ void LatestVersionChecker::saveCache(const std::string& latestVersion, const std
 
 std::wstring LatestVersionChecker::buildUserAgent() const
 {
-    std::string ua = std::string(FIX_NAME) + "/" + VERSION_STRING;
+    std::string ua = std::string(APP_NAME) + "/" + APP_STRING;
     return std::wstring(ua.begin(), ua.end());
 }
 
@@ -260,7 +259,7 @@ LatestVersionChecker::RepoInfo LatestVersionChecker::parseRepoUrl(const std::str
 
     if (!std::regex_match(url, m, re))
     {
-        spdlog::error("Version Check: Invalid repository URL format: {}", url);
+        spdlog::error("Version check: Invalid repository URL format: {}", url);
         throw std::invalid_argument("Invalid repository URL: " + url);
     }
 
@@ -294,7 +293,7 @@ LatestVersionChecker::RepoInfo LatestVersionChecker::parseRepoUrl(const std::str
     }
     else
     {
-        spdlog::error("Version Check: Unsupported host: {}", host);
+        spdlog::error("Version check: Unsupported host: {}", host);
         throw std::invalid_argument("Unsupported host: " + host);
     }
 
@@ -303,7 +302,7 @@ LatestVersionChecker::RepoInfo LatestVersionChecker::parseRepoUrl(const std::str
 
 bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::string& latestVersion)
 {
-    spdlog::info("Version Check: Contacting {} API...", repoInfo.displayName);
+    spdlog::info("Version check: Contacting {} API...", repoInfo.displayName);
 
     HINTERNET hSession = WinHttpOpen(
         buildUserAgent().c_str(),
@@ -314,7 +313,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
 
     if (!hSession)
     {
-        spdlog::error("Version Check: WinHttpOpen failed with error: {}", GetLastError());
+        spdlog::error("Version check: WinHttpOpen failed with error: {}", GetLastError());
         return false;
     }
 
@@ -333,7 +332,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
 
     if (!hConnect)
     {
-        spdlog::error("Version Check: WinHttpConnect failed with error: {}", GetLastError());
+        spdlog::error("Version check: WinHttpConnect failed with error: {}", GetLastError());
         WinHttpCloseHandle(hSession);
         return false;
     }
@@ -349,7 +348,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
 
     if (!hRequest)
     {
-        spdlog::error("Version Check: WinHttpOpenRequest failed with error: {}", GetLastError());
+        spdlog::error("Version check: WinHttpOpenRequest failed with error: {}", GetLastError());
         WinHttpCloseHandle(hConnect);
         WinHttpCloseHandle(hSession);
         return false;
@@ -359,7 +358,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
     std::wstring userAgentHeader = L"User-Agent: " + buildUserAgent();
     if (!WinHttpAddRequestHeaders(hRequest, userAgentHeader.c_str(), (DWORD)-1, WINHTTP_ADDREQ_FLAG_ADD))
     {
-        spdlog::error("Version Check: WinHttpAddRequestHeaders failed with error: {}", GetLastError());
+        spdlog::error("Version check: WinHttpAddRequestHeaders failed with error: {}", GetLastError());
         WinHttpCloseHandle(hRequest);
         WinHttpCloseHandle(hConnect);
         WinHttpCloseHandle(hSession);
@@ -381,7 +380,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
         {
             if (statusCode < 200 || statusCode >= 300)
             {
-                spdlog::error("Version Check: {} responded with HTTP {}", repoInfo.displayName, statusCode);
+                spdlog::error("Version check: {} responded with HTTP {}", repoInfo.displayName, statusCode);
                 WinHttpCloseHandle(hRequest);
                 WinHttpCloseHandle(hConnect);
                 WinHttpCloseHandle(hSession);
@@ -395,7 +394,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
             DWORD downloaded = 0;
             if (!WinHttpQueryDataAvailable(hRequest, &avail))
             {
-                spdlog::error("Version Check: WinHttpQueryDataAvailable failed with error: {}", GetLastError());
+                spdlog::error("Version check: WinHttpQueryDataAvailable failed with error: {}", GetLastError());
                 break;
             }
             if (!avail)
@@ -406,7 +405,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
             std::string buffer(avail, 0);
             if (!WinHttpReadData(hRequest, &buffer[0], avail, &downloaded))
             {
-                spdlog::error("Version Check: WinHttpReadData failed with error: {}", GetLastError());
+                spdlog::error("Version check: WinHttpReadData failed with error: {}", GetLastError());
                 break;
             }
             response.append(buffer, 0, downloaded);
@@ -414,7 +413,7 @@ bool LatestVersionChecker::queryLatestVersion(const RepoInfo& repoInfo, std::str
     }
     else
     {
-        spdlog::error("Version Check: WinHttpSendRequest or WinHttpReceiveResponse failed with error: {}", GetLastError());
+        spdlog::error("Version check: WinHttpSendRequest or WinHttpReceiveResponse failed with error: {}", GetLastError());
     }
 
     WinHttpCloseHandle(hRequest);

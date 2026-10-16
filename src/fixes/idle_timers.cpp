@@ -3,6 +3,7 @@
 
 #include <limits>
 
+#include "config.hpp"
 #include "helper.hpp"
 #include "hook_dlls.hpp"
 #include "logging.hpp"
@@ -10,6 +11,8 @@
 
 namespace
 {
+    Config::Value bDisableMenuIdleTimer{ "Echelon.EchelonGameInfo", "bDisableMenuIdleTimer", false };
+
     // Threshold EchelonHUD's demo/inactivity idle timer compares against
     float*  g_DemoTimerTarget   = nullptr;
     float   g_OriginalTimer     = 0.0f;
@@ -74,8 +77,7 @@ void IdleTimers::Initialize()
         return;
     }
 
-    ScriptBoolReader::RegisterBool(L"bDisableMenuIdleTimer",
-                                   g_IdleTimers.bDisableIdleTimer);
+    ScriptBoolReader::RegisterBool(L"bDisableMenuIdleTimer", bDisableMenuIdleTimer != 0);
 
     ScriptBoolReader::RegisterPerFrameCallback(&OnPerFrame);
 }

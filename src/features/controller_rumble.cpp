@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "controller_rumble.hpp"
 
+#include "config.hpp"
 #include "helper.hpp"
 #include "logging.hpp"
 #include "hook_dlls.hpp"
@@ -9,6 +10,8 @@
 
 namespace
 {
+    Config::Value bEnableRumble{ "Echelon.EchelonGameInfo", "bEnableRumble", true };
+
     void UpdateRumble(const float vibrateStrength, const float shakeStrength)
     {
         SDLController_Rumble(vibrateStrength, shakeStrength); // low-freq (light), high-freq (heavy)
@@ -19,7 +22,7 @@ namespace
 
 void ControllerRumble::Fix()
 {
-    if (!g_ControllerRumble.bEnabled)
+    if (!bEnableRumble)
     {
         return;
     }

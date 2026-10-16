@@ -7,15 +7,9 @@
 [submodule "external/dxsdk"]
 	path = external/dxsdk
 	url = https://github.com/apitrace/dxsdk
-[submodule "external/minhook"]
-	path = external/minhook
-	url = https://github.com/TsudaKageyu/minhook
 [submodule "external/hooking"]
 	path = external/hooking
 	url = https://github.com/ThirteenAG/Hooking.Patterns
-[submodule "external/safetyhook"]
-	path = external/safetyhook
-	url = https://github.com/cursey/safetyhook
-[submodule "external/zydis"]
-	path = external/zydis
-	url = https://github.com/zyantific/zydis
+[submodule "external/injector"]
+	path = external/injector
+	url = https://github.com/ThirteenAG/injector

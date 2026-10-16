@@ -408,8 +408,6 @@ namespace Util
                     errorMessage.append("DUPLICATE FILE ERROR - Installation 1: ").append((sExePath / foundPath / (fileName + ".asi")).string().append("\n"));
                     errorMessage.append("DUPLICATE FILE ERROR - Installation 2: ").append(filePath.string());
                     spdlog::error("{}", errorMessage);
-                    Logging::ShowConsole();
-                    std::cout << errorMessage << std::endl;
                     FreeLibraryAndExitThread(baseModule, 1);
                 }
                 foundPath = path;

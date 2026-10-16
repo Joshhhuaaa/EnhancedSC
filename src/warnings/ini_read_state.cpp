@@ -6,11 +6,6 @@
 
 void CheckINIReadPermissions::CheckStatus()
 {
-    if (!Enabled)
-    {
-        return;
-    }
-
     const std::filesystem::path& rootFolder = sExePath;
     spdlog::info("Checking .ini files for read-only status in directory: {}", rootFolder.string());
 
@@ -31,10 +26,6 @@ void CheckINIReadPermissions::CheckStatus()
 
         if (Util::IsFileReadOnly(filePath))
         {
-
-            Logging::ShowConsole();
-
-            std::wcout << L"[WARNING: READ-ONLY FILE] " << filePath << std::endl;
             spdlog::warn("Detected read-only .ini file: {}", filePath.string());
             ++readOnlyCount;
         }
@@ -42,9 +33,6 @@ void CheckINIReadPermissions::CheckStatus()
 
     if (readOnlyCount > 0)
     {
-        std::cout << "\nWARNING: " << readOnlyCount << " .ini file" << (readOnlyCount > 1 ? "s are" : " is") << " set to read-only." << std::endl;
-        std::cout << "Settings menus may not function as intended until these files are made writable.\n" << std::endl;
-
         spdlog::warn("{} .ini file{} detected as read-only.", readOnlyCount, (readOnlyCount > 1 ? "s" : ""));
         spdlog::warn("Settings menus may not function as intended until these files are made writable.");
     }

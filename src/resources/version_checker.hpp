@@ -15,7 +15,7 @@ public:
 private:
     std::filesystem::path m_cacheFile;
 
-#if defined(PRIMARY_REPO_URL) || defined(FALLBACK_REPO_URL)
+#if defined(APP_REPO_URL) || defined(FALLBACK_REPO_URL)
 
     struct RepoInfo
     {
@@ -36,8 +36,5 @@ private:
 
 #endif
 };
-
-inline bool bShouldCheckForUpdates;
-inline bool bConsoleUpdateNotifications;
 
 void CheckForUpdates();

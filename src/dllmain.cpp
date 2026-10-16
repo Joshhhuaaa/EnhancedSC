@@ -4,7 +4,6 @@
 #include "logging.hpp"
 
 ///Resources
-//#include "callbacks.h"
 #include "hook_dlls.hpp"
 #include "gamevars.hpp"
 

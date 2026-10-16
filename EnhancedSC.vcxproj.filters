@@ -35,28 +35,28 @@
     <ClCompile Include="src\resources\version_checker.cpp">
       <Filter>Utility</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\vmt_hook.cpp">
+    <ClCompile Include="external\injector\safetyhook\src\vmt_hook.cpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\allocator.cpp">
+    <ClCompile Include="external\injector\safetyhook\src\allocator.cpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\easy.cpp">
+    <ClCompile Include="external\injector\safetyhook\src\easy.cpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\inline_hook.cpp">
+    <ClCompile Include="external\injector\safetyhook\src\inline_hook.cpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\mid_hook.cpp">
+    <ClCompile Include="external\injector\safetyhook\src\mid_hook.cpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\os.linux.cpp">
+    <ClCompile Include="external\injector\zydis\Zydis.c">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\os.windows.cpp">
+    <ClCompile Include="external\injector\safetyhook\src\os.windows.cpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
-    <ClCompile Include="external\safetyhook\src\utility.cpp">
+    <ClCompile Include="external\injector\safetyhook\src\utility.cpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClCompile>
     <ClCompile Include="src\fixes\restore_eax.cpp">
@@ -307,7 +307,7 @@
     <ClInclude Include="src\resources\version.h">
       <Filter>Resources</Filter>
     </ClInclude>
-    <ClInclude Include="external\safetyhook\include\safetyhook.hpp">
+    <ClInclude Include="external\injector\safetyhook\include\safetyhook.hpp">
       <Filter>Utility\SafetyHook</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\restore_eax.hpp">
@@ -320,9 +320,6 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\resources\config.hpp">
-      <Filter>Utility\Headers</Filter>
-    </ClInclude>
-    <ClInclude Include="src\resources\config_keys.hpp">
       <Filter>Utility\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\features\dpad_keybinds.hpp">
