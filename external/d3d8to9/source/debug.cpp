@@ -962,7 +962,7 @@ void Direct3DDevice8::MaybeCaptureSpecularDraw(const SpecCaptureDraw &Draw)
 		float C[96 * 4] = {};
 		if (SUCCEEDED(ProxyInterface->GetVertexShaderConstantF(0, C, 96)))
 		{
-			// c0 fog, c1 layer colour, c2-c5 model->clip, c41 light diffuse, c88-c95 model->camera.
+			// c0 fog, c1 layer color, c2-c5 model->clip, c41 light diffuse, c88-c95 model->camera.
 			static const int Regs[] = { 0, 1, 2, 3, 4, 5, 41, 88, 89, 90, 91, 92, 93, 94, 95 };
 			J << "   \"constants\": {";
 			bool Fc = true;

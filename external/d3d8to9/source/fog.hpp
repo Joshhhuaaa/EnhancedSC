@@ -5,7 +5,7 @@
 #include <string>
 
 // Fog applies before the framebuffer blend, so additive/modulate passes need a neutral
-// fog colour; D3DDrv only sets one on its fixed-function path.
+// fog color; D3DDrv only sets one on its fixed-function path.
 namespace Fog
 {
 	struct State

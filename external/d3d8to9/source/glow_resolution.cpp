@@ -16,7 +16,7 @@ namespace
 	constexpr UINT MaxSize = 2048;
 	constexpr float StockWidthRatio = 256.0f / 640.0f;
 	constexpr int Levels = 4;
-	constexpr float StockTapWeight = 28.0f / 255.0f; // D3DDrv truncates each tap's 1/9 to a vertex colour byte
+	constexpr float StockTapWeight = 28.0f / 255.0f; // D3DDrv truncates each tap's 1/9 to a vertex color byte
 
 	const char ShaderSource[] = R"(
 sampler2D S0 : register(s0);

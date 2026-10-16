@@ -2977,7 +2977,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreatePixelShader(const DWORD *pFunct
 		"sub$2 $3, $4, $7$8 /* changed 'add' to 'sub' removed modifier $6 */");
 
 	// Omni-atten ps_1_1 relies on GeForce combiners clamping add r1 to [-1,1]; at float range 1-r1
-	// goes negative and subtracts the light colour (blue halo on meshes).
+	// goes negative and subtracts the light color (blue halo on meshes).
 	if (SourceCode.find("1-r1") != std::string::npos && // BEAM
 	    SourceCode.find("add r1, t0, t1") != std::string::npos)
 	{

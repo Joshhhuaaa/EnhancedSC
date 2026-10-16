@@ -93,12 +93,12 @@ int Fog::NeutralColorForBlend(DWORD BlendEnable, DWORD Src, DWORD Dst)
 	// 2x modulate.
 	if (Src == D3DBLEND_DESTCOLOR && Dst == D3DBLEND_SRCCOLOR)
 		return 0x7F7F7F;
-	// ONE:INVSRCALPHA cannot be fully neutralised by any colour; Epic chose black too.
+	// ONE:INVSRCALPHA cannot be fully neutralized by any color; Epic chose black too.
 	if (Dst == D3DBLEND_ONE || Dst == D3DBLEND_INVSRCCOLOR)
 		return 0x000000;
 	if (Src == D3DBLEND_ONE && Dst == D3DBLEND_INVSRCALPHA)
 		return 0x000000;
-	return -1; // lerp of two fogged colours
+	return -1; // lerp of two fogged color
 }
 
 void Fog::OnBeginDraw(IDirect3DDevice9 *Device, Fog::State &S, bool IsRecordingState,
@@ -119,14 +119,14 @@ void Fog::OnBeginDraw(IDirect3DDevice9 *Device, Fog::State &S, bool IsRecordingS
 	if (Neutral < 0)
 		return;
 
-	// Classify by the neutral colour, not Src: DESTCOLOR:ONE is additive despite its Src.
+	// Classify by the neutral color, not Src: DESTCOLOR:ONE is additive despite its Src.
 	const int Bit = (Neutral != 0x000000) ? 1 : 2;
 	if ((NeutralMask & Bit) == 0)
 		return;
 
 	const DWORD Cur = FogColor;
 	if ((Cur & 0xFFFFFF) == static_cast<DWORD>(Neutral))
-		return; // D3DDrv already neutralised this pass
+		return; // D3DDrv already neutralized this pass
 
 	// Log before the override: a throw after it would leave FOGCOLOR clobbered.
 	if (Fog::DumpEnabled())

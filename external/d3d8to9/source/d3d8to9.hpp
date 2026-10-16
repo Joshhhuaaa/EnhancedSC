@@ -266,7 +266,7 @@ private:
 	void  DumpShadowCasterMapINTZ(int PassIndex);
 	bool  LightsBlendApplied = false;
 	DWORD SavedLightsEnable = 0, SavedLightsSrc = 0, SavedLightsDst = 0;
-	// UnrealEd never feeds a light colour to the shadow-receive path (c41 stays black),
+	// UnrealEd never feeds a light color to the shadow-receive path (c41 stays black),
 	// so the editor host gets a neutral c41 (SC_SHADOW_EDITORLIGHT).
 	bool  IsEditorHost = false;
 	bool  EditorLightApplied = false;

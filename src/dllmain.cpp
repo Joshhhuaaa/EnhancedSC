@@ -58,6 +58,7 @@
 #include "laser_mic_session.hpp"
 #include "vision_grain.hpp"
 #include "glow_resolution.hpp"
+#include "shadow_resolution.hpp"
 #include "thermal_backdrop.hpp"
 #include "texture_tick.hpp"
 #include "softbody_tick.hpp"
@@ -144,6 +145,7 @@ void InitD3DDrv() //g_GameDLLs.D3DDrv
     UnlockGuard::InitD3DDrvHooks();
     VisionGrain::InitD3DDrvHooks();
     GlowResolution::InitD3DDrvHooks();
+    ShadowResolution::InitD3DDrvHooks();
 }
 
 void InitializeSubsystems()

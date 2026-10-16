@@ -344,11 +344,13 @@ function InitResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
 
 function InitShadowResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
 {
+    // Joshua - Very High is EnhancedSC's 4096 shadow buffer
     ComboBox.AddItem(Localize("HUD","LOW","Localization\\HUD"));
     ComboBox.AddItem(Localize("HUD","MEDIUM","Localization\\HUD"));
     if (GO.VidMem == 2)
     {
         ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
+        ComboBox.AddItem(Localize("HUD","VERYHIGH","Localization\\HUD"));
     }
     ComboBox.SetSelectedIndex(0);
 }
@@ -515,7 +517,7 @@ function Refresh()
     }
 
     m_ComboResolution.SetValue(GO.Resolution); // Joshua - Borderless runs at the monitor resolution, show the selected one
-    m_ComboShadowResolution.SetSelectedIndex(Clamp(GO.ShadowResolution,0,m_ComboShadowResolution.List.Items.Count()));
+    m_ComboShadowResolution.SetSelectedIndex(Clamp(GO.ShadowResolution,0,m_ComboShadowResolution.List.Items.Count() -1));
     m_ComboShadow.SetSelectedIndex(Clamp(GO.ShadowLevel,0,m_ComboShadow.List.Items.Count() -1));
     m_ComboEffectsQuality.SetSelectedIndex(Clamp(GO.EffectsQuality,0,m_ComboEffectsQuality.List.Items.Count() -1));
 

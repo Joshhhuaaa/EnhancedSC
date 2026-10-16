@@ -45,12 +45,15 @@ namespace
 	DWORD ShadowMapWidth = 0, ShadowMapHeight = 0;
 	float ShadowZScaleOverride = 0.0f;
 	bool ShadowUVGuard = true;
-	// 0 hard, 1 soft (texel-space taps), 2 world (light-space taps: penumbra independent of resolution).
+	// 0 hard, 1 soft (texel-space taps), 2 world (light-space taps: penumbra independent of resolution),
+	// 3 tent (5x5 texel tent with receiver-plane depth bias, INTZ only).
 	int   ShadowFilterMode = 0;
 	float ShadowFilterRadius = 0.5f;
 	float ShadowFilterWorld = 1.0f;
 	// World-mode tap spread ceiling, in texels.
 	float ShadowFilterMaxSpread = 1.0f;
+	// Tent mode keeps this map size's softness on larger maps by spreading its taps (clean up to ~2x).
+	constexpr float ShadowTentRef = 2048.0f;
 	// Added to the depth reference to undo the Zbias the game bakes into its projection.
 	float ShadowUnbias = 0.0f;
 	// Unbias scaled by texel size (reference 4096): PCF self-shadow error grows with texel size.
@@ -203,8 +206,108 @@ unsigned char ClassifyShadowPS(const std::string &Source)
 	"cmp r11, -r10.x, r4, c0\n" \
 	"cmp r4, r5.z, r11, c0\n"
 
+// 5x5 texel tent from 9 bilinear taps (Castano's optimized PCF). Each texel is compared against the receiver's
+// own plane at that texel (receiver-plane depth bias from screen derivatives), so wide kernels don't self-shadow.
+// r14 = (dz/du, dz/dv, plane depth at uv 0 - epsilon); a degenerate or extreme plane falls back to flat.
+#define SHADOW_FIX_INTZ_RPDB \
+	"dsx r12.xyz, r5\n" \
+	"dsy r13.xyz, r5\n" \
+	"mul r14.w, r12.x, r13.y\n" \
+	"mad r14.w, -r12.y, r13.x, r14.w\n" \
+	"mul r14.x, r13.y, r12.z\n" \
+	"mad r14.x, -r12.y, r13.z, r14.x\n" \
+	"mul r14.y, r12.x, r13.z\n" \
+	"mad r14.y, -r13.x, r12.z, r14.y\n" \
+	"rcp r15.x, r14.w\n" \
+	"mul r14.xy, r14, r15.x\n" \
+	"min r14.xy, r14, c17.w\n" \
+	"max r14.xy, r14, c18.y\n" \
+	"abs r15.y, r14.w\n" \
+	"add r15.y, r15.y, -c18.x\n" \
+	"cmp r14.xy, r15.y, r14, c0\n" \
+	"dp2add r15.z, r5, r14, c0.x\n" \
+	"add r14.z, r5.z, -r15.z\n" \
+	"add r14.z, r14.z, -c17.z\n"
+
+// Tent grid c19 = (mapW / kx, mapH / ky, kx, ky): r0 = base, r1 = (s, t), offsets r7 / r8 / r9 in grid cells;
+// weights r2 = 4-3s, 7, r3 = 1+3s.
+#define SHADOW_FIX_INTZ_TENT_SETUP \
+	"mov r10, c0\n" \
+	"mul r0.xy, r5, c19\n" \
+	"add r0.xy, r0, c10\n" \
+	"frc r1.xy, r0\n" \
+	"add r0.xy, r0, -r1\n" \
+	"add r0.xy, r0, -c10\n" \
+	"mad r2.xy, r1, c16.y, c16.x\n" \
+	"mad r3.xy, r1, c16.z, r6.z\n" \
+	"mad r7.xy, r1, c16.w, c16.z\n" \
+	"rcp r8.x, r2.x\n" \
+	"rcp r8.y, r2.y\n" \
+	"mul r7.xy, r7, r8\n" \
+	"add r7.xy, r7, c16.w\n" \
+	"add r8.xy, r1, c16.z\n" \
+	"mul r8.xy, r8, c18.z\n" \
+	"rcp r9.x, r3.x\n" \
+	"rcp r9.y, r3.y\n" \
+	"mul r9.xy, r1, r9\n" \
+	"add r9.xy, r9, -c16.w\n"
+
+#define SHADOW_FIX_INTZ_TENT_CMP(R) \
+	"add " R ".x, " R ".x, -" R ".y\n" \
+	"cmp " R ", " R ".x, r6.z, c0\n"
+
+// Bilinear PCF at base + (OX, OY) grid cells, weighted WU * WV.
+#define SHADOW_FIX_INTZ_TENT_TAP(OX, OY, WU, WV) \
+	"add r10.x, r0.x, " OX "\n" \
+	"add r10.y, r0.y, " OY "\n" \
+	"mul r10.xy, r10, c19.zwzw\n" \
+	"add r10.xy, r10, -c10\n" \
+	"frc r11.xy, r10\n" \
+	"add r10.xy, r10, -r11\n" \
+	"add r10.xy, r10, c10\n" \
+	"mul r10.xy, r10, c11.zwzw\n" \
+	"texld r12, r10, s0\n" \
+	"dp2add r12.y, r10, r14, r14.z\n" \
+	"mov r13, r10\n" \
+	"add r13.x, r13.x, c11.z\n" \
+	"texld r15, r13, s0\n" \
+	"dp2add r15.y, r13, r14, r14.z\n" \
+	"add r13.y, r13.y, c11.w\n" \
+	"texld r16, r13, s0\n" \
+	"dp2add r16.y, r13, r14, r14.z\n" \
+	"mov r13, r10\n" \
+	"add r13.y, r13.y, c11.w\n" \
+	"texld r17, r13, s0\n" \
+	"dp2add r17.y, r13, r14, r14.z\n" \
+	SHADOW_FIX_INTZ_TENT_CMP("r12") \
+	SHADOW_FIX_INTZ_TENT_CMP("r15") \
+	SHADOW_FIX_INTZ_TENT_CMP("r16") \
+	SHADOW_FIX_INTZ_TENT_CMP("r17") \
+	"lrp r18, r11.x, r15, r12\n" \
+	"lrp r19, r11.x, r16, r17\n" \
+	"lrp r12, r11.y, r19, r18\n" \
+	"mul r16.x, " WU ", " WV "\n" \
+	"mad r4, r12, r16.x, r4\n"
+
+#define SHADOW_FIX_INTZ_TENT \
+	SHADOW_FIX_INTZ_RPDB \
+	SHADOW_FIX_INTZ_TENT_SETUP \
+	SHADOW_FIX_INTZ_TENT_TAP("r7.x", "r7.y", "r2.x",  "r2.y") \
+	SHADOW_FIX_INTZ_TENT_TAP("r8.x", "r7.y", "c17.x", "r2.y") \
+	SHADOW_FIX_INTZ_TENT_TAP("r9.x", "r7.y", "r3.x",  "r2.y") \
+	SHADOW_FIX_INTZ_TENT_TAP("r7.x", "r8.y", "r2.x",  "c17.x") \
+	SHADOW_FIX_INTZ_TENT_TAP("r8.x", "r8.y", "c17.x", "c17.x") \
+	SHADOW_FIX_INTZ_TENT_TAP("r9.x", "r8.y", "r3.x",  "c17.x") \
+	SHADOW_FIX_INTZ_TENT_TAP("r7.x", "r9.y", "r2.x",  "r3.y") \
+	SHADOW_FIX_INTZ_TENT_TAP("r8.x", "r9.y", "c17.x", "r3.y") \
+	SHADOW_FIX_INTZ_TENT_TAP("r9.x", "r9.y", "r3.x",  "r3.y") \
+	"mul r4, r4, c17.y\n" \
+	"add r10.x, r5.z, -c15.z\n" \
+	"cmp r11, -r10.x, r4, c0\n" \
+	"cmp r4, r5.z, r11, c0\n"
+
 // Legacy drivers sampled with a black border (off-map = shadowed); modern compare samplers ignore
-// border colour and clamp to the edge texel instead. RQ = register holding 1/q.
+// border color and clamp to the edge texel instead. RQ = register holding 1/q.
 #define SHADOW_FIX_UVGUARD(RQ) \
 	"mul r9.xy, t0, " RQ "\n" \
 	"cmp r4, r9.x, r4, c0\n" \
@@ -324,14 +427,23 @@ static std::string BuildShadowFixSource(unsigned char Kind, int FilterMode, bool
 	if (OnePass) S += "dcl_2d s3\n";
 	S += "def c0, 0, 0, 0, 0\n";
 	if (IntzSoft)                      S += "def c10, 0.5, 0.5, 0.5, 0.5\ndef c12, 0.25, 0.25, 0.25, 0.25\n";
+	if (IntzSoft && FilterMode == 3)
+		S += "def c16, 4, -3, 3, -2\n"
+		     "def c17, 7, 0.006944444, 0.00002, 16\n"
+		     "def c18, 1e-20, -16, 0.142857143, 0\n";
 	else if (!Intz && FilterMode == 1) S += "def c12, 0.25, 0.25, 0.25, 0.25\n";
 	else if (!Intz && FilterMode == 2) S += "def c12, 0.125, 0.125, 0.125, 0.125\n";
 
 	if (IntzSoft)
 	{
 		S += SHADOW_FIX_INTZ_HEAD;
-		S += (FilterMode == 2) ? SHADOW_FIX_INTZ_OFF_WORLD : SHADOW_FIX_INTZ_OFF_TEXEL;
-		S += SHADOW_FIX_INTZ_BODY;
+		if (FilterMode == 3)
+			S += SHADOW_FIX_INTZ_TENT;
+		else
+		{
+			S += (FilterMode == 2) ? SHADOW_FIX_INTZ_OFF_WORLD : SHADOW_FIX_INTZ_OFF_TEXEL;
+			S += SHADOW_FIX_INTZ_BODY;
+		}
 	}
 	else
 	{
@@ -351,7 +463,7 @@ static std::string BuildShadowFixSource(unsigned char Kind, int FilterMode, bool
 	S += "cmp r5, -t0.w, c0, r4\n";             // q <= 0 -> no light (back-projection guard)
 	if (LightID)
 	{
-		// Blend is forced additive for these draws, so each light shows in its own colour.
+		// Blend is forced additive for these draws, so each light shows in its own color.
 		S += "mul r0, r5, c13\n"
 		     "mov oC0, r0\n";
 	}
@@ -594,7 +706,7 @@ void Direct3DDevice8::ReevaluateShadowPS()
 		const float Scale = (ShadowZScaleOverride > 0.0f) ? ShadowZScaleOverride :
 			(ShadowMapBitCount == 16) ? 65535.0f :
 			(ShadowMapBitCount == 15) ? 32767.0f : 16777215.0f;
-		const float C15[4] = { 1.0f / Scale, Scale, 1.0f, EffectiveShadowUnbias() };
+		const float C15[4] = { 1.0f / Scale, Scale, 1.0f, (ShadowFilterMode == 3) ? ShadowUnbias : EffectiveShadowUnbias() };
 		ProxyInterface->SetPixelShaderConstantF(15, C15, 1);
 
 		if (ShadowPSMode == 3)
@@ -630,6 +742,13 @@ void Direct3DDevice8::ReevaluateShadowPS()
 			const float MH = MapHeightOrDefault();
 			const float C11[4] = { MW, MH, 1.0f / MW, 1.0f / MH };
 			ProxyInterface->SetPixelShaderConstantF(11, C11, 1);
+			if (ShadowFilterMode == 3)
+			{
+				const float KX = (MW > ShadowTentRef) ? MW / ShadowTentRef : 1.0f;
+				const float KY = (MH > ShadowTentRef) ? MH / ShadowTentRef : 1.0f;
+				const float C19[4] = { MW / KX, MH / KY, KX, KY };
+				ProxyInterface->SetPixelShaderConstantF(19, C19, 1);
+			}
 		}
 
 		if (ShadowFilterMode == 1)
@@ -694,12 +813,12 @@ bool Direct3DDevice8::BeginShadowDraw(DWORD &SavedBlend)
 
 	LogShadowDrawState();
 
-	// UnrealEd leaves the receive VS light colour c41 black, so shadows compute but stay invisible.
+	// UnrealEd leaves the receive VS light color c41 black, so shadows compute but stay invisible.
 	EditorLightApplied = false;
 	if (IsEditorHost && ShadowPSMode == 2 && ShadowPSOverrideActive)
 	{
 		ProxyInterface->GetVertexShaderConstantF(41, SavedC41, 1);
-		// Only a truly black c41 is rescued; a real light colour would be washed out.
+		// Only a truly black c41 is rescued; a real light color would be washed out.
 		const bool IsBlack = SavedC41[0] < 0.004f && SavedC41[1] < 0.004f && SavedC41[2] < 0.004f;
 		if (IsBlack)
 		{
@@ -802,9 +921,12 @@ namespace Shadow
 			case 'h': case 'H': case '0': ShadowFilterMode = 0; break;
 			case 's': case 'S': case '1': ShadowFilterMode = 1; break;
 			case 'w': case 'W': case '2': ShadowFilterMode = 2; break;
+			case 't': case 'T': case '3': ShadowFilterMode = 3; break;
 			default: break;
 			}
 		}
+		if (ShadowFilterMode == 3 && !ShadowUseINTZ)
+			ShadowFilterMode = 2;
 		if (const char *Val = Settings::Get("SC_SHADOW_FILTER_RADIUS"))
 		{
 			const float Radius = static_cast<float>(std::atof(Val));
@@ -885,7 +1007,7 @@ namespace Shadow
 		case D3DTSS_ADDRESSU: GameAddressU[Stage] = Value; return true;
 		case D3DTSS_ADDRESSV: GameAddressV[Stage] = Value; return true;
 		case D3DTSS_ADDRESSW: GameAddressW[Stage] = Value; return true;
-		// Border colour is only ours in border mode; in clamp mode the game keeps it.
+		// Border color is only ours in border mode; in clamp mode the game keeps it.
 		case D3DTSS_BORDERCOLOR:
 			if (ShadowAddressMode != 2)
 				return false;

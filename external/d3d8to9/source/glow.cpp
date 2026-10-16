@@ -63,7 +63,7 @@ namespace
 		if (Len == 0)
 			return nullptr;
 
-		// Copy c4..c6 from the stock bytecode: the vision-mode variants use different colours.
+		// Copy c4..c6 from the stock bytecode: the vision-mode variants use different colors.
 		float C[3][4] = {};
 		bool Found[3] = {};
 		for (size_t i = 0; i + 6 <= Len; ++i)
