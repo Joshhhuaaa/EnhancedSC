@@ -2,6 +2,7 @@
 #include "resolution.hpp"
 
 #include "display_mode.hpp"
+#include "hud.hpp"
 #include "hook_dlls.hpp"
 #include "helper.hpp"
 #include "logging.hpp"
@@ -147,6 +148,8 @@ namespace
         ++g_SetResDepth;
         const int result = g_SetResHook.thiscall<int>(device, viewport, width, height, fullscreen);
         --g_SetResDepth;
+        if (result)
+            Hud::OnSetRes(width, height);
 
         // Boot is the first SetRes of the process; exclusive fullscreen activates the window itself
         const bool boot = !g_BroughtToFrontOnce;

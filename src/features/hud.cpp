@@ -98,13 +98,8 @@ namespace
             *prop = value;
     }
 
-    void UpdateLayout(char* canvas)
+    void UpdateLayout(int width, int height)
     {
-        char* viewport = *reinterpret_cast<char**>(canvas + kCanvasViewport);
-        if (viewport == nullptr)
-            return;
-        const int width  = *reinterpret_cast<int*>(viewport + kViewportSizeX);
-        const int height = *reinterpret_cast<int*>(viewport + kViewportSizeY);
         if (width <= 0 || height <= 0)
             return;
 
@@ -138,7 +133,8 @@ namespace
     void __fastcall Update_Hook(char* canvas, void* /*edx*/)
     {
         g_UpdateHook.thiscall<void>(canvas);
-        UpdateLayout(canvas);
+        if (char* viewport = *reinterpret_cast<char**>(canvas + kCanvasViewport))
+            UpdateLayout(*reinterpret_cast<int*>(viewport + kViewportSizeX), *reinterpret_cast<int*>(viewport + kViewportSizeY));
     }
 
     // The clip is relative to the origin; the widened layout runs past 640 on the right
@@ -303,6 +299,11 @@ void Hud::Initialize()
     spdlog::log(ok ? spdlog::level::info : spdlog::level::warn,
                 "[HUD] Initialized (scale operands {}/4, draw calls {}/3, Update={}, SetClip={})", patched, redirected,
                 g_UpdateHook ? "ok" : "FAILED", g_SetClipHook ? "ok" : "FAILED");
+}
+
+void Hud::OnSetRes(int width, int height)
+{
+    UpdateLayout(width, height);
 }
 
 void Hud::InitEchelonHUDHooks()
