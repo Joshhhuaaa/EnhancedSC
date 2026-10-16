@@ -35,7 +35,7 @@ var EPCComboControl     m_ComboSniperDOF;   // Joshua - SC-20K Sniper DOF
 var EPCComboControl     m_ComboDisplayMode;
 var EPCComboControl     m_ComboHudAspectRatio;
 var EPCComboControl     m_ComboVSync;
-var EPCComboControl     m_ComboPauseOnFocusLoss;
+//var EPCComboControl     m_ComboPauseOnFocusLoss;
 
 var INT                     m_ILabelXPos, m_ILabelWidth, m_ILineItemHeight, m_ITitleLineItemHeight, m_IScrollWidth;
 
@@ -109,9 +109,9 @@ function InitVideoOptions()
     InitVSyncCombo(m_ComboVSync);
     AddLineItem();
 
-    AddEnhancedComboBoxItem("PauseOnFocusLoss", m_ComboPauseOnFocusLoss);
-    InitPauseOnFocusLossCombo(m_ComboPauseOnFocusLoss);
-    AddLineItem();
+    //AddEnhancedComboBoxItem("PauseOnFocusLoss", m_ComboPauseOnFocusLoss);
+    //InitPauseOnFocusLossCombo(m_ComboPauseOnFocusLoss);
+    //AddLineItem();
 
     AddEnhancedScrollBarItem("MaxFPS", m_MaxFPSScroll);
     InitMaxFPSScrollBar(m_MaxFPSScroll);
@@ -500,12 +500,12 @@ function InitVSyncCombo(EPCComboControl ComboBox)
     ComboBox.SetSelectedIndex(0);
 }
 
-function InitPauseOnFocusLossCombo(EPCComboControl ComboBox)
-{
-    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Disable","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Enable","Localization\\Enhanced"));
-    ComboBox.SetSelectedIndex(0);
-}
+//function InitPauseOnFocusLossCombo(EPCComboControl ComboBox)
+//{
+//    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Disable","Localization\\Enhanced"));
+//    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Enable","Localization\\Enhanced"));
+//    ComboBox.SetSelectedIndex(0);
+//}
 
 function Refresh()
 {
@@ -565,8 +565,8 @@ function Refresh()
     if (m_ComboVSync != None && EPC != None)
         m_ComboVSync.SetSelectedIndex(Clamp(int(EPC.eGame.bEnableVSync), 0, m_ComboVSync.List.Items.Count() - 1));
 
-    if (m_ComboPauseOnFocusLoss != None && EPC != None)
-        m_ComboPauseOnFocusLoss.SetSelectedIndex(Clamp(int(EPC.eGame.bPauseOnFocusLoss), 0, m_ComboPauseOnFocusLoss.List.Items.Count() - 1));
+    //if (m_ComboPauseOnFocusLoss != None && EPC != None)
+    //    m_ComboPauseOnFocusLoss.SetSelectedIndex(Clamp(int(EPC.eGame.bPauseOnFocusLoss), 0, m_ComboPauseOnFocusLoss.List.Items.Count() - 1));
 
 	m_bModified     = false;
 	m_bFirstRefresh = false;
@@ -728,12 +728,12 @@ function SaveOptions()
 
     EPC.eGame.MaxFPS = m_MaxFPSValues[int(m_MaxFPSScroll.Pos)];
 
-    switch (m_ComboPauseOnFocusLoss.GetSelectedIndex())
-    {
-        case 0: EPC.eGame.bPauseOnFocusLoss = false; break;
-        case 1: EPC.eGame.bPauseOnFocusLoss = true; break;
-        default: EPC.eGame.bPauseOnFocusLoss = false; break;
-    }
+    //switch (m_ComboPauseOnFocusLoss.GetSelectedIndex())
+    //{
+    //    case 0: EPC.eGame.bPauseOnFocusLoss = false; break;
+    //    case 1: EPC.eGame.bPauseOnFocusLoss = true; break;
+    //    default: EPC.eGame.bPauseOnFocusLoss = false; break;
+    //}
 
     EPC.eGame.SaveEnhancedOptions();
 
@@ -766,7 +766,7 @@ function Notify(UWindowDialogControl C, byte E)
         case m_ComboHudAspectRatio:
         case m_ComboVSync:
         case m_MaxFPSScroll:
-        case m_ComboPauseOnFocusLoss:
+        //case m_ComboPauseOnFocusLoss:
             m_bModified = true;
             // Joshua - Update value labels for scrollbars
             if (C == m_GammaScroll && m_LGammaValue != None)
@@ -895,18 +895,18 @@ function EPCComboControl GetComboAtIndex(int Index)
         case 1: return m_ComboDisplayMode;
         case 2: return m_ComboHudAspectRatio;
         case 3: return m_ComboVSync;
-        case 4: return m_ComboPauseOnFocusLoss;
-        // Joshua - 5=MaxFPS, 6=Brightness, 7=Contrast sliders (see GetSliderAtIndex)
-        case 8: return m_ComboAnisotropicFiltering;
-        case 9: return m_ComboSMAA;
-        case 10: return m_ComboLODDistance;
-        case 11: return m_ComboShadowResolution;
-        case 12: return m_ComboTurnOffDistanceScale;
-        case 13: return m_ComboShadow;
-        case 14: return m_ComboEffectsQuality;
-        case 15: return m_ComboVisionDOF;
-        case 16: return m_ComboObjectDOF;
-        case 17: return m_ComboSniperDOF;
+        //case 4: return m_ComboPauseOnFocusLoss;
+        // Joshua - 4=MaxFPS, 5=Brightness, 6=Contrast sliders (see GetSliderAtIndex)
+        case 7: return m_ComboAnisotropicFiltering;
+        case 8: return m_ComboSMAA;
+        case 9: return m_ComboLODDistance;
+        case 10: return m_ComboShadowResolution;
+        case 11: return m_ComboTurnOffDistanceScale;
+        case 12: return m_ComboShadow;
+        case 13: return m_ComboEffectsQuality;
+        case 14: return m_ComboVisionDOF;
+        case 15: return m_ComboObjectDOF;
+        case 16: return m_ComboSniperDOF;
         default: return None;
     }
 }
@@ -916,9 +916,9 @@ function EPCHScrollBar GetSliderAtIndex(int Index)
 {
     switch (Index)
     {
-        case 5: return m_MaxFPSScroll;
-        case 6: return m_BrightnessScroll;
-        case 7: return m_GammaScroll;
+        case 4: return m_MaxFPSScroll;
+        case 5: return m_BrightnessScroll;
+        case 6: return m_GammaScroll;
         default: return None;
     }
 }
