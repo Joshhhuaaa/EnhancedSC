@@ -6,6 +6,8 @@
 #include "hook_dlls.hpp"
 #include "helper.hpp"
 #include "logging.hpp"
+#include "common.hpp"
+#include "version.h"
 
 #include <functional>
 
@@ -262,6 +264,31 @@ bool Resolution::TakeRecaptureRequest()
     const bool pending = g_RecapturePending;
     g_RecapturePending = false;
     return pending;
+}
+
+void Resolution::Initialize()
+{
+    const std::filesystem::path marker = sExePath / sFixPath / (APP_NAME "_first_boot.bin");
+    const std::filesystem::path userIni = sExePath / "SplinterCellUser.ini";
+    if (std::filesystem::exists(marker) || !std::filesystem::exists(userIni))
+        return;
+
+    DEVMODEW dm = {};
+    dm.dmSize = sizeof(dm);
+    if (!EnumDisplaySettingsW(nullptr, ENUM_CURRENT_SETTINGS, &dm) || dm.dmPelsWidth < 640 || dm.dmPelsHeight < 480)
+        return;
+
+    // Runs before appInit loads the ini, so the game starts on this value
+    const std::wstring res = std::to_wstring(dm.dmPelsWidth) + L'x' + std::to_wstring(dm.dmPelsHeight);
+    if (!WritePrivateProfileStringW(L"Engine.EPCGameOptions", L"Resolution", res.c_str(), userIni.c_str()))
+    {
+        spdlog::warn("[Resolution] first boot: SplinterCellUser.ini not writable (error {})", GetLastError());
+        return;
+    }
+
+    if (!std::ofstream(marker, std::ios::binary))
+        spdlog::warn("[Resolution] first boot: could not create {}", marker.string());
+    spdlog::info("[Resolution] first boot: Resolution set to desktop {}x{}", dm.dmPelsWidth, dm.dmPelsHeight);
 }
 
 void Resolution::InitD3DDrvHooks()

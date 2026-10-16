@@ -56,7 +56,7 @@ For more detailed instructions on how to override a DLL, refer to this [guide](h
 ## Uninstallation
 To manually remove Enhanced SC from your game installation:
 - Navigate to the `System` folder, delete the `Enhanced` folder, and `Enhanced.ini`.
-- Navigate to the `System/scripts` folder and delete `EnhancedSC.asi`.
+- Navigate to the `System/plugins` folder and delete `EnhancedSC.asi`.
 
 This patch also includes [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2), [ThirteenAG Widescreen Fix](https://github.com/ThirteenAG/WidescreenFixesPack), and [Xidi](https://github.com/samuelgr/Xidi).
 

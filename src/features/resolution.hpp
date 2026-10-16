@@ -3,6 +3,8 @@
 class Resolution
 {
 public:
+    // First boot only, writes the desktop resolution into SplinterCellUser.ini before the game loads it
+    static void Initialize();
     static void InitD3DDrvHooks();
     static void InitWinDrvHooks();
 

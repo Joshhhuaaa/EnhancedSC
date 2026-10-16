@@ -21,7 +21,7 @@ jobs:
       run: |
         mkdir .\_staging
         mkdir .\_staging\system
-        mkdir .\_staging\system\scripts
+        mkdir .\_staging\system\plugins
 
     - name: Extract version from version.h
       id: extract_version
@@ -45,7 +45,7 @@ jobs:
     - name: Compile .asi File
       run: |
         msbuild ${{ github.event.repository.name }}.sln /m -t:rebuild -verbosity:minimal -property:Configuration=Release -property:Platform=x86
-        mv Release\${{ github.event.repository.name }}.asi .\_staging\system\scripts\${{ github.event.repository.name }}.asi
+        mv Release\${{ github.event.repository.name }}.asi .\_staging\system\plugins\${{ github.event.repository.name }}.asi
 
     - name: Download ASI Loader
       uses: robinraju/release-downloader@v1.8
@@ -93,7 +93,7 @@ jobs:
       run: |
         # Move and log README
         Move-Item .\README.md .\_staging\${{ github.event.repository.name }}_README.md
-        Copy-Item .\_staging\${{ github.event.repository.name }}_README.md .\_staging\system\scripts\${{ github.event.repository.name }}.log
+        Copy-Item .\_staging\${{ github.event.repository.name }}_README.md .\_staging\system\plugins\${{ github.event.repository.name }}.log
 
     - name: Create Windows zip
       run: |

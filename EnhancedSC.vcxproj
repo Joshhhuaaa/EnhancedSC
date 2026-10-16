@@ -261,13 +261,13 @@
     <TargetExt>.asi</TargetExt>
     <IntDir>$(Platform)\$(Configuration)\</IntDir>
     <ExternalIncludePath>external\hooking;external\injector\include;external\injector\safetyhook\include;external\injector\zydis;external\inipp;external\spdlog\include;external\dxsdk\Include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</ExternalIncludePath>
-    <OutDir>E:\Games\SC\Development\System\scripts</OutDir>
+    <OutDir>E:\Games\SC\Development\System\plugins</OutDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <IntDir>$(Platform)\$(Configuration)\</IntDir>
     <TargetExt>.asi</TargetExt>
     <ExternalIncludePath>external\hooking;external\injector\include;external\injector\safetyhook\include;external\injector\zydis;external\inipp;external\spdlog\include;external\dxsdk\Include;$(VC_IncludePath);$(WindowsSDK_IncludePath)</ExternalIncludePath>
-    <OutDir>E:\Games\SC\Development\System\scripts</OutDir>
+    <OutDir>E:\Games\SC\Development\System\plugins</OutDir>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>

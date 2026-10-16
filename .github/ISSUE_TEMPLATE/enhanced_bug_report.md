@@ -12,7 +12,7 @@ labels: ["Enhanced bug"]
 
 ## Log Files:
 
-<!-- Please include your EnhancedSC log file (it is located in Splinter Cell\system\scripts).-->
+<!-- Please include your EnhancedSC log file (it is located in Splinter Cell\system\plugins).-->
 <!-- Just drag the files themselves directly onto this box to upload them, no need to copy/paste the contents manually.-->
 <!-- Your issue report may be closed if you do not include your log files.-->
 

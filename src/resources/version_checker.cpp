@@ -17,7 +17,7 @@ void CheckForUpdates()
         spdlog::info("Mod update checking disabled via config.");
         return;
     }
-    std::filesystem::path cacheFilePath = sExePath / "scripts" / (APP_NAME "_version_check.bin");
+    std::filesystem::path cacheFilePath = sExePath / sFixPath / (APP_NAME "_version_check.bin");
     LatestVersionChecker checker(cacheFilePath);
     checker.checkForUpdates();
 }
