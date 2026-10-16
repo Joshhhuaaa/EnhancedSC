@@ -12,6 +12,7 @@ namespace
 {
     constexpr const wchar_t* kPropHudOffsetX = L"HUD_OFFSET_X";
     constexpr const wchar_t* kPropWidescreen = L"bWidescreenMode";
+    constexpr const wchar_t* kPropHudAspect  = L"HudAspectRatio";
 
     constexpr unsigned kCanvasViewport = 0x90;
     constexpr unsigned kViewportSizeX  = 0x7C;
@@ -21,6 +22,17 @@ namespace
     constexpr float kVirtualHeight = 480.0f;
     constexpr float kBaseAspect    = 4.0f / 3.0f;
     constexpr int   kHudOffsetX    = 24; // EchelonGameInfo default
+
+    // EHudAspectRatio; 0 = Auto (the screen). 21:9 panels are 64:27.
+    constexpr float kHudAspects[] = { 0.0f, 4.0f / 3.0f, 16.0f / 9.0f, 64.0f / 27.0f };
+
+    float HudAspect(float screenAspect)
+    {
+        const unsigned choice = ScriptBoolReader::ReadByte(kPropHudAspect);
+        if (choice == 0 || choice >= std::size(kHudAspects))
+            return screenAspect;
+        return std::min(screenAspect, kHudAspects[choice]);
+    }
 
     // Edge tiles: solid fills stretch to the screen edge, pictures get black bars beside them
     constexpr float    kEdgeTolerance   = 1.5f;
@@ -107,7 +119,7 @@ namespace
             g_LayoutPx = h * kBaseAspect;
             g_OffsetPx = (w - g_LayoutPx) * 0.5f;
             // Negative: the edge-anchored HUD moves out of the 4:3 area to the screen edges
-            hudOffsetX -= static_cast<int>(g_OffsetPx / g_UnitPx);
+            hudOffsetX -= static_cast<int>((h * HudAspect(aspect) - g_LayoutPx) * 0.5f / g_UnitPx);
         }
         else
         {
@@ -269,6 +281,7 @@ void Hud::Initialize()
 
     ScriptBoolReader::RegisterInt(kPropHudOffsetX, kHudOffsetX);
     ScriptBoolReader::RegisterInt(kPropWidescreen, 0);
+    ScriptBoolReader::RegisterByte(kPropHudAspect, 0);
 
     const int patched = PatchScaleOperands();
 

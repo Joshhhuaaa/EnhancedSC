@@ -275,6 +275,16 @@ enum EDisplayMode
 };
 var(Enhanced) config EDisplayMode DisplayMode;
 
+// Joshua - Keeps the edge-anchored HUD inside this aspect ratio on wider screens
+enum EHudAspectRatio
+{
+    HAR_Auto,
+    HAR_4_3,
+    HAR_16_9,
+    HAR_21_9
+};
+var(Enhanced) config EHudAspectRatio HudAspectRatio;
+
 var(Enhanced) config bool bEnableVSync;
 var(Enhanced) config int MaxFPS;
 
@@ -611,6 +621,7 @@ defaultproperties
     AnisotropicFiltering=AF_16x
     bEnableSMAA=True
     DisplayMode=DM_Fullscreen
+    HudAspectRatio=HAR_Auto
     bEnableVSync=True
     MaxFPS=60
     bAchievementSupport=True
