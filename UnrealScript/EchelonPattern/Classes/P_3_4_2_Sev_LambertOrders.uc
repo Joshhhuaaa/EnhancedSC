@@ -4,6 +4,7 @@
 class P_3_4_2_Sev_LambertOrders extends EPattern;
 
 #exec OBJ LOAD FILE=..\Sounds\S3_4_2Voice.uax
+#exec OBJ LOAD FILE=..\Sounds\Lambert.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
@@ -154,8 +155,18 @@ MasseDeathFail:
     SetProfileDeletion();
     GameOver(false, 0);
     End();
+WilkesDied:
+    Log("Sam has attacked Wilkes, this is a Game Over Condition.");
+    SetProfileDeletion();
+    PlayerMove(false);
+    DisableMessages(true, true);
+    Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0070L", "Localization\\P_3_4_2Severonickel"), Sound'Lambert.Play_41_95_01', 1, 0, TR_HEADQUARTER, 0, true);
+    Close();
+    GameOver(false, 0);
+    End();
 Spike:
     Log("Alekseevich head on a spike comm.");
+    PlayerMove(false); // cazzhmir
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0069L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_42_01', 1, 0, TR_NPCS, 0, false);
     Close();
     End();

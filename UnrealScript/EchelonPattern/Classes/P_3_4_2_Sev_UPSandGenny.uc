@@ -14,9 +14,6 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
     {
         switch (Event.EventType)
         {
-        case AI_ALARM_ON_PRIMARY:
-            EventJump('AlarmCheck');
-            break;
         default:
             break;
         }
@@ -53,25 +50,25 @@ GennySwitch:
     Log("The generator switch has been flipped");
     ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).GennyOn, 1, PEDVMT_SetTo);
     GoalCompleted('GENNY');
-    CheckVariables(V3_4_2Severonickel(Level.VarObject).UPSOff, PEDOT_Equal, 1, 'DishCriteriaMet');
-    End();
+    Jump('DishCheck');
 UPSSwitch:
     Log("The UPS has been disabled");
     ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).UPSOff, 1, PEDVMT_SetTo);
     GoalCompleted('UPS');
-    CheckVariables(V3_4_2Severonickel(Level.VarObject).GennyOn, PEDOT_Equal, 1, 'DishCriteriaMet');
-    End();
+    Jump('DishCheck');
+// cazzhmir - Vasilii explains how to disable the dish, so his interrogation counts alongside the two switches
+DishCheck:
+    Log("Checking if Vasilii, the generator and the UPS are all done.");
+    CheckVariables(V3_4_2Severonickel(Level.VarObject).Interrogated, PEDOT_Equal, 0, 'DoNothing');
+    CheckVariables(V3_4_2Severonickel(Level.VarObject).GennyOn, PEDOT_Equal, 0, 'DoNothing');
+    CheckVariables(V3_4_2Severonickel(Level.VarObject).UPSOff, PEDOT_Equal, 0, 'DoNothing');
+    CheckVariables(V3_4_2Severonickel(Level.VarObject).DishDone, PEDOT_Equal, 1, 'DoNothing');
 DishCriteriaMet:
     Log("The criteria for disabling the dish have been met.");
     GoalCompleted('ALARM');
+    EchelonLevelInfo(Level).bOneAlarmLevel = false;
     ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).DishDone, 1, PEDVMT_SetTo);
     ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).SafeAlarm, 1, PEDVMT_SetTo);
-    End();
-AlarmCheck:
-    Log("Checking to see if it is safe to have an alarm go off.");
-    CheckVariables(V3_4_2Severonickel(Level.VarObject).SafeAlarm, PEDOT_Equal, 1, 'DoNothing');
-    SetProfileDeletion();
-    GameOver(false, 0);
     End();
 DoNothing:
     Log("Doing nothing");

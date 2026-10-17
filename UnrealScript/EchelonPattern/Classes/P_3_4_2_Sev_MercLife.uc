@@ -87,7 +87,8 @@ MercLifeStart:
     Talk(Sound'S3_4_2Voice.Play_34_36_10', 3, , true, 0);
     Sleep(0.1);
     Close();
-    Goal_Default(1, GOAL_Guard, 0, , 'PotapGuard', , 'VikConv2Guard', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    // cazzhmir - Nothing in the map is tagged 'PotapGuard'
+    Goal_Default(1, GOAL_Guard, 0, , 'Potap', , 'VikConv2Guard', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'Viktor_100', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(1, GOAL_MoveTo, 8, , 'PotapConv', , 'VikConv2Guard', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(1, GOAL_Action, 7, , 'PotapConv', , , 'PrsoStNmCC0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);

@@ -60,9 +60,6 @@ Begin:
 Grabbed:
     Log("Vasilii has been grabbed.");
     CheckVariables(TalkDone, PEDOT_Equal, 1, 'DoNothing');
-    ChangeVariableValue(TalkDone, 1, PEDVMT_SetTo);
-    GoalCompleted('INTTECH');
-    ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).OkToKOVasilii, 1, PEDVMT_SetTo);
     Talk(Sound'S3_4_2Voice.Play_34_16_01', 0, , true, 0);
     Talk(Sound'S3_4_2Voice.Play_34_16_02', 1, , true, 0);
     Talk(Sound'S3_4_2Voice.Play_34_16_03', 0, , true, 0);
@@ -71,8 +68,15 @@ Grabbed:
     Talk(Sound'S3_4_2Voice.Play_34_16_06', 1, , true, 0);
     Talk(Sound'S3_4_2Voice.Play_34_16_07', 0, , true, 0);
     Talk(Sound'S3_4_2Voice.Play_34_16_08', 1, , true, 0);
+    // cazzhmir - Only counts once Vasilii has given his last line, knocking him out earlier fails the mission
+    ChangeVariableValue(TalkDone, 1, PEDVMT_SetTo);
+    GoalCompleted('INTTECH');
+    ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).OkToKOVasilii, 1, PEDVMT_SetTo);
+    ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).Interrogated, 1, PEDVMT_SetTo);
+    SendPatternEvent('OnOffAI', 'DishCheck');
     Talk(Sound'S3_4_2Voice.Play_34_16_17', 0, , true, 0);
     Close();
+    EndConversation();
 DoNothing:
     End();
 }

@@ -7,6 +7,7 @@ class P_3_4_1Sev_4 extends EPattern;
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
+var int LambertSent;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -32,6 +33,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
+    strOutput = strOutput @ "LambertSent =" @ LambertSent $ "LINE_BREAK" ;
 
     return strOutput;
 }
@@ -53,6 +55,7 @@ function InitPattern()
     if (!bInit)
     {
         bInit = true;
+        LambertSent = 0;
     }
 }
 
@@ -100,6 +103,9 @@ VasDown:
     End();
 ToLambert:
     Log("It is okay to KO Vasilii, so Lambert has a plan.");
+    // cazzhmir - Every later death in the group resent it and cut Lambert's comms off mid-line
+    CheckVariables(LambertSent, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(LambertSent, 1, PEDVMT_SetTo);
     SendPatternEvent('LambertAI', 'SatelliteMethod');
     End();
 StartState:
