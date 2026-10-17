@@ -38,6 +38,7 @@ namespace
     constexpr float    kEdgeTolerance   = 1.5f;
     constexpr float    kMinEdgeWidth    = 16.0f; // virtual units, keeps border lines out
     constexpr float    kMinBarHeight    = 8.0f;  // virtual units, keeps divider lines out
+    constexpr float    kMinPicHeight    = 64.0f; // virtual units, keeps the UWindow cursor (32) out
     constexpr float    kSolidFillTexels = 16.0f;
     constexpr uint32_t kBlack           = 0xFF000000;
 
@@ -180,7 +181,7 @@ namespace
                 if (atRight)
                     x2 = g_ScreenPx;
             }
-            else if (y2 - y1 >= kMinBarHeight * g_UnitPx)
+            else if (y2 - y1 >= kMinPicHeight * g_UnitPx)
             {
                 if (atLeft)
                     g_DrawTile(util, 0.0f, y1, g_OffsetPx, y2, 0.0f, 0.0f, 1.0f, 1.0f, z, nullptr, kBlack);
