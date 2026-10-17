@@ -7416,6 +7416,17 @@ state s_KeyPadInteract extends s_InteractWithObject
 			Interaction.PostInteract(self);
 	}
 
+	// Joshua - Leave the keypad when a cinematic starts, except during Access Granted/Denied (the door opens on that state's timer)
+	function ProcessToggleCinematic()
+	{
+		Global.ProcessToggleCinematic();
+
+		if (Interaction != None && Interaction.Owner != None &&
+			Interaction.Owner.GetStateName() != 's_AccessDenied' &&
+			Interaction.Owner.GetStateName() != 's_AccessGranted')
+			Interaction.PostInteract(self);
+	}
+
 	// Joshua - Crouching will exit the keypad
 	function PlayerMove(float DeltaTime)
 	{
@@ -7573,6 +7584,23 @@ state s_OpticCable extends s_InteractWithObject
 			return;
 
 		Global.ProcessHeadSet(i);
+	}
+
+	// Joshua - Leave the optic cable when a cinematic starts. Done here rather than in End, which runs
+	// after CinCamera has placed the camera and would turn it back to the optic view
+	function ProcessToggleCinematic()
+	{
+		Global.ProcessToggleCinematic();
+
+		Exit();
+		if (!m_rollCrouch)
+		{
+			ePawn.bWantsToCrouch = false;
+			ePawn.UnCrouch(false);
+		}
+		ePawn.SetPhysics(PHYS_Walking);
+		bInTransition = false;
+		GotoState('s_PlayerWalking');
 	}
 
 Begin:
