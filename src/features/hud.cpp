@@ -42,6 +42,9 @@ namespace
     constexpr float    kSolidFillTexels = 16.0f;
     constexpr uint32_t kBlack           = 0xFF000000;
 
+    // Above 640x480, magnified atlas tiles bilinear-blend the neighboring tile's texels at their edges
+    constexpr bool kHalfTexelInset = true;
+
     // Read in place of 1/640 by the canvas tile and text transforms
     float g_ScaleX   = 1.0f / kVirtualWidth;
     float g_OffsetPx = 0.0f; // pillar width, the 640x480 layout is centred by this
@@ -153,6 +156,28 @@ namespace
         g_DrawTile(util, x1 + g_OffsetPx, y1, x2 + g_OffsetPx, y2, u1, v1, u2, v2, z, material, color);
     }
 
+    // Sample the texel-center range 1:1 rendering does: u1 + 0.5 .. u2 - 0.5 (spans may be negative, flipped tiles)
+    void InsetHalfTexel(float p1, float p2, float& t1, float& t2)
+    {
+        const float span = t2 - t1;
+        if (std::fabs(p2 - p1) <= std::fabs(span) * 1.01f)
+            return;
+        const float inset = std::copysign(std::min(0.5f, std::fabs(span) * 0.5f), span);
+        t1 += inset;
+        t2 -= inset;
+    }
+
+    void DrawTextured(void* util, float x1, float y1, float x2, float y2,
+                      float u1, float v1, float u2, float v2, float z, void* material, uint32_t color)
+    {
+        if (kHalfTexelInset && material != nullptr && g_UnitPx > 1.0f)
+        {
+            InsetHalfTexel(x1, x2, u1, u2);
+            InsetHalfTexel(y1, y2, v1, v2);
+        }
+        g_DrawTile(util, x1, y1, x2, y2, u1, v1, u2, v2, z, material, color);
+    }
+
     void __fastcall DrawTile(void* util, void* /*edx*/, float x1, float y1, float x2, float y2,
                              float u1, float v1, float u2, float v2, float z, void* material, uint32_t color)
     {
@@ -162,7 +187,7 @@ namespace
             && y2 - y1 < kMinBarHeight * g_UnitPx && std::fabs(u2 - u1) > kSolidFillTexels)
         {
             const float stretch = g_ScreenPx / g_LayoutPx;
-            g_DrawTile(util, x1 * stretch, y1, x2 * stretch, y2, u1, v1, u2, v2, z, material, color);
+            DrawTextured(util, x1 * stretch, y1, x2 * stretch, y2, u1, v1, u2, v2, z, material, color);
             return;
         }
 
@@ -190,7 +215,7 @@ namespace
             }
         }
 
-        g_DrawTile(util, x1, y1, x2, y2, u1, v1, u2, v2, z, material, color);
+        DrawTextured(util, x1, y1, x2, y2, u1, v1, u2, v2, z, material, color);
     }
 
     constexpr unsigned kCanvasSizeX = 0x80;
