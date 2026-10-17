@@ -131,9 +131,12 @@ void ApplySpecFixLightPatch()
 
 	// All-or-nothing: verify every site before writing any.
 	static const BYTE JnzOrig[6] = { 0x0F, 0x85, 0x26, 0x05, 0x00, 0x00 }; // JNZ +0x526
+	// Same flag skips the SetLight(i,NULL) cleanup; skipped, the lights linger in the 6-slot VS for the next mesh.
+	static const BYTE CleanupJnzOrig[2] = { 0x75, 0x1A }; // JNZ +0x1A
 	static const DWORD SetSlotRva[4] = { 0x31684, 0x31654, 0x315F4, 0x314BC }; // modes 5,6,7,13
 	static const DWORD AmbSlotRva[4] = { 0x3168C, 0x3165C, 0x315FC, 0x314C4 };
-	bool Ok = (std::memcmp(E + 0x1B2D95, JnzOrig, sizeof(JnzOrig)) == 0);
+	bool Ok = (std::memcmp(E + 0x1B2D95, JnzOrig, sizeof(JnzOrig)) == 0) &&
+	          (std::memcmp(E + 0x1B50ED, CleanupJnzOrig, sizeof(CleanupJnzOrig)) == 0);
 	for (int i = 0; i < 4 && Ok; ++i)
 		Ok = (*reinterpret_cast<DWORD *>(D + SetSlotRva[i]) == g_VSSetLightImpl) &&
 		     (*reinterpret_cast<DWORD *>(D + AmbSlotRva[i]) == g_VSAmbientImpl);
@@ -153,10 +156,11 @@ void ApplySpecFixLightPatch()
 		Ok = SpecFixPatchWrite(D + SetSlotRva[i], &SetTramp, 4) &&
 		     SpecFixPatchWrite(D + AmbSlotRva[i], &AmbTramp, 4);
 	if (Ok)
-		Ok = SpecFixPatchWrite(E + 0x1B2D95, Nops, sizeof(Nops));
+		Ok = SpecFixPatchWrite(E + 0x1B50ED, Nops, sizeof(CleanupJnzOrig)) &&
+		     SpecFixPatchWrite(E + 0x1B2D95, Nops, sizeof(Nops));
 	g_SpecFixLightPatchLive = Ok;
 	if (Log)
-		Log << (Ok ? "SC_SPECFIX_LIGHTS: engine light-surfacing patches applied (P1+P2+P3)\n"
+		Log << (Ok ? "SC_SPECFIX_LIGHTS: engine light-surfacing patches applied (P1-P4)\n"
 		           : "SC_SPECFIX_LIGHTS: VirtualProtect/write FAILED mid-patch -- state inconsistent, report this\n");
 }
 
