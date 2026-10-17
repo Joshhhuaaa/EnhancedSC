@@ -7,6 +7,7 @@
 
 #include "dof.hpp"
 #include "postfx.hpp"
+#include "bloom.hpp"
 
 #include <cstdlib>
 #include <cmath>
@@ -1148,6 +1149,7 @@ void Dof::OnClearZ(IDirect3DDevice9 *Device, DWORD Count, DWORD Flags)
 		}
 		else if (FireMidFrame)
 		{
+			Bloom::OnMidFrame(Device); // BLOOM
 			ApplyDOFDepthMidFrame(Device);
 			static bool Logged = false;
 			if (!Logged && DOFAppliedThisFrame)
@@ -1397,4 +1399,8 @@ namespace Dof
 			return " ds=SCRATCH";
 		return " ds=other";
 	}
+
+	IDirect3DVertexShader9 *BlurVertexShader() { return BlurVS; }
+	IDirect3DPixelShader9  *BlurTapShader()    { return BlurTapPS; }
+	IDirect3DTexture9      *BlurTarget(int Index) { return (Index == 0 || Index == 1) ? BlurTex[Index] : nullptr; }
 }

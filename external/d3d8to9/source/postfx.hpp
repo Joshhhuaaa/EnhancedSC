@@ -25,9 +25,10 @@ namespace PostFX
 	void  Shutdown();            // + the vertex declaration and every feature's own set
 	DWORD InternalDeviceRefs();
 
-	// Used by dof.cpp's mid-frame application.
+	// Used by the dof.cpp / bloom.cpp mid-frame applications.
 	IDirect3DStateBlock9        *StateBlock();
 	IDirect3DVertexDeclaration9 *QuadDecl();
+	IDirect3DTexture9           *SceneCopy();   // free between Presents
 
 	// Post-FX runs only on freshly drawn frames: re-applying an additive pass to a
 	// re-presented frame (loading screens, idle menus) would compound it.

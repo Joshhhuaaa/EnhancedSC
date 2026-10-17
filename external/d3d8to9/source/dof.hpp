@@ -58,4 +58,9 @@ namespace Dof
 
 	// debug.cpp: "OURS" = the main INTZ, "SCRATCH" = the post-swap stand-in.
 	const char *DescribeBoundDepth(IDirect3DSurface9 *CurrentDS);
+
+	// Shared with bloom.cpp.
+	IDirect3DVertexShader9 *BlurVertexShader();
+	IDirect3DPixelShader9  *BlurTapShader();
+	IDirect3DTexture9      *BlurTarget(int Index);
 }

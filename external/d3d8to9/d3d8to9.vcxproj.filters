@@ -24,6 +24,7 @@
     <ClCompile Include="source\aniso.cpp" />
     <ClCompile Include="source\overlay.cpp" />
     <ClCompile Include="source\beam.cpp" />
+    <ClCompile Include="source\bloom.cpp" />
     <ClCompile Include="source\debug.cpp" />
     <ClCompile Include="source\dof.cpp" />
     <ClCompile Include="source\fog.cpp" />
@@ -70,6 +71,7 @@
     <ClInclude Include="source\aniso.hpp" />
     <ClInclude Include="source\overlay.hpp" />
     <ClInclude Include="source\debug.hpp" />
+    <ClInclude Include="source\bloom.hpp" />
     <ClInclude Include="source\fog.hpp" />
     <ClInclude Include="source\glow.hpp" />
     <ClInclude Include="source\glow_resolution.hpp" />

@@ -9,6 +9,7 @@
 #include "d3d8to9.hpp"
 #include "postfx.hpp"
 #include "dof.hpp"
+#include "bloom.hpp"
 #include "settings.hpp"
 #include "smaa.hpp"
 #include "glow.hpp" // GLOW
@@ -32,6 +33,7 @@ namespace
 
 IDirect3DStateBlock9        *PostFX::StateBlock()  { return PostStateBlock; }
 IDirect3DVertexDeclaration9 *PostFX::QuadDecl()    { return PostVertexDecl; }
+IDirect3DTexture9           *PostFX::SceneCopy()   { return PostSceneCopy; }
 bool PostFX::FrameDirty()      { return PostFXFrameDirty; }
 void PostFX::MarkFrameDirty()  { PostFXFrameDirty = true; }
 void PostFX::ClearFrameDirty() { PostFXFrameDirty = false; }
@@ -71,6 +73,7 @@ void PostFX::OnDeviceLost()
 		PostStateBlock = nullptr;
 	}
 	Dof::OnDeviceLost(); // DOF
+	Bloom::OnDeviceLost(); // BLOOM
 	Glow::OnDeviceLost(); // GLOW
 	GlowResolution::OnDeviceLost(); // GLOW
 	PostWidth = PostHeight = 0;
@@ -82,6 +85,7 @@ void PostFX::Shutdown()
 
 	Smaa::Shutdown(); // SMAA
 	Dof::Shutdown(); // DOF
+	Bloom::Shutdown(); // BLOOM
 	if (PostVertexDecl != nullptr)
 	{
 		PostVertexDecl->Release();

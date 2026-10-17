@@ -22,6 +22,7 @@
 #include "shadow.hpp" // SHADOW
 #include "beam.hpp" // BEAM
 #include "dof.hpp" // DOF
+#include "bloom.hpp" // BLOOM
 #include "postfx.hpp" // POSTFX
 #include "overlay.hpp" // OVERLAY
 #include <regex>
@@ -184,6 +185,7 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 	Smaa::Configure(); // SMAA
 	Glow::Configure(); // GLOW
 	Dof::ConfigureDepth(); // DOF
+	Bloom::Configure(); // BLOOM
 	Aniso::Configure(ProxyInterface); // ANISO
 
 	// Game-only features stay off under UnrealEd.
@@ -193,6 +195,7 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 		{
 			Smaa::Disable(); // SMAA
 			Dof::DisableForEditorHost(); // DOF
+			Bloom::DisableForEditorHost(); // BLOOM
 		}
 	}
 
@@ -206,7 +209,7 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 			{
 				static const char *const Vars[] =
 					{ "SC_SHADOW_DUMP", "SC_SHADOW_ADDRESS", "SC_SHADOW_BORDERCOLOR", "SC_SHADOW_DEPTHBIAS", "SC_SHADOW_PS", "SC_SHADOW_LIGHTID", "SC_SHADOW_ZSCALE", "SC_SHADOW_UVGUARD", "SC_SHADOW_INTZ", "SC_SHADOW_UNBIAS_TEXEL", "SC_BEAM_FIX", "SC_BEAM_OCCL", "SC_BEAM_CULLFIX", "SC_BEAM_MULTI", "SC_BEAM_GLOWFIX", "SC_OMNI_CULLFIX", "SC_OMNI_CULLFIX_GATES",
-					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SHADOW_EDITORLIGHT", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_SCALE", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_VARIANTS", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_EGLOW_SELFLIT", "SC_GLOW_PREFILTER", "SC_GLOW_SOFTCND", "SC_GLOW_GAIN", "SC_GLOW_BIAS", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
+					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SHADOW_EDITORLIGHT", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_BLOOM", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_SCALE", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_VARIANTS", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_EGLOW_SELFLIT", "SC_GLOW_PREFILTER", "SC_GLOW_SOFTCND", "SC_GLOW_GAIN", "SC_GLOW_BIAS", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
 				for (const char *V : Vars)
 				{
 					const char *Val = Settings::Get(V);
@@ -378,6 +381,7 @@ DWORD Direct3DDevice8::InternalDeviceRefs() const
 	Refs += PostFX::InternalDeviceRefs(); // POSTFX
 	Refs += Smaa::InternalDeviceRefs(); // SMAA
 	Refs += Dof::InternalDeviceRefs(); // DOF
+	Refs += Bloom::InternalDeviceRefs(); // BLOOM
 	Refs += Overlay::InternalRefs(); // OVERLAY
 	return Refs;
 }
@@ -714,6 +718,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Present(const RECT *pSourceRect, cons
 		PostFX::FrameDirty())
 		PostFX::ApplyPresent(ProxyInterface); // POSTFX
 	Dof::OnPresentFrameReset(ProxyInterface); // DOF
+	Bloom::OnPresentFrameReset(); // BLOOM
 	PostFX::ClearFrameDirty(); // POSTFX
 	Shadow::ResetLightPassIndex(); // SHADOW
 	Beam::OnPresent(); // BEAM
