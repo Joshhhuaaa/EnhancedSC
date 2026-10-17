@@ -59,6 +59,7 @@
 #include "glow_resolution.hpp"
 #include "shadow_resolution.hpp"
 #include "thermal_backdrop.hpp"
+#include "stale_lightmap.hpp"
 #include "texture_tick.hpp"
 #include "softbody_tick.hpp"
 #include "ledge_grab_tick.hpp"
@@ -189,6 +190,7 @@ void InitializeSubsystems()
         INITIALIZE(CrashDialog::Initialize());
         INITIALIZE(VisionGrain::Initialize());
         INITIALIZE(ThermalBackdrop::Initialize());
+        INITIALIZE(StaleLightmap::Initialize());
         INITIALIZE(TextureTick::Initialize());
         INITIALIZE(SoftbodyTick::Initialize());
         INITIALIZE(FieldOfView::Initialize());

@@ -173,6 +173,9 @@
     <ClCompile Include="src\fixes\thermal_backdrop.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\stale_lightmap.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\fixes\texture_tick.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
@@ -410,6 +413,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\thermal_backdrop.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\stale_lightmap.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\texture_tick.hpp">
