@@ -43,7 +43,7 @@ namespace
     constexpr uint32_t kBlack           = 0xFF000000;
 
     // Above 640x480, magnified atlas tiles bilinear-blend the neighboring tile's texels at their edges
-    constexpr bool kHalfTexelInset = true;
+    constexpr bool kClampTileEdges = true;
 
     // Read in place of 1/640 by the canvas tile and text transforms
     float g_ScaleX   = 1.0f / kVirtualWidth;
@@ -156,26 +156,58 @@ namespace
         g_DrawTile(util, x1 + g_OffsetPx, y1, x2 + g_OffsetPx, y2, u1, v1, u2, v2, z, material, color);
     }
 
-    // Sample the texel-center range 1:1 rendering does: u1 + 0.5 .. u2 - 0.5 (spans may be negative, flipped tiles)
-    void InsetHalfTexel(float p1, float p2, float& t1, float& t2)
+    struct TileSpan
     {
+        float p1, p2, t1, t2;
+    };
+
+    // Magnified axis: unchanged mapping, edge texel centers held over the outer pixels so bilinear never reaches the
+    // neighboring tile (an inset would squeeze 2-texel frame corners). Spans may be negative (flipped tiles).
+    int SplitAxis(float p1, float p2, float t1, float t2, TileSpan* out)
+    {
+        const float extent = p2 - p1;
         const float span = t2 - t1;
-        if (std::fabs(p2 - p1) <= std::fabs(span) * 1.01f)
-            return;
-        const float inset = std::copysign(std::min(0.5f, std::fabs(span) * 0.5f), span);
-        t1 += inset;
-        t2 -= inset;
+        if (std::fabs(extent) <= std::fabs(span) * 1.01f)
+        {
+            out[0] = { p1, p2, t1, t2 };
+            return 1;
+        }
+        const float half = std::copysign(0.5f, span);
+        if (std::fabs(span) <= 1.0f)
+        {
+            out[0] = { p1, p2, (t1 + t2) * 0.5f, (t1 + t2) * 0.5f };
+            return 1;
+        }
+
+        // Whole pixels so DrawTile truncates shared edges alike; the first inner pixel center is past the edge texel center
+        const float strip = std::copysign(std::ceil(0.5f * std::fabs(extent / span) - 0.5f), extent);
+        if (2.0f * std::fabs(strip) >= std::fabs(extent))
+        {
+            out[0] = { p1, p2, t1 + half, t2 - half };
+            return 1;
+        }
+        const float inner = span * (strip / extent);
+        out[0] = { p1, p1 + strip, t1 + half, t1 + half };
+        out[1] = { p1 + strip, p2 - strip, t1 + inner, t2 - inner };
+        out[2] = { p2 - strip, p2, t2 - half, t2 - half };
+        return 3;
     }
 
     void DrawTextured(void* util, float x1, float y1, float x2, float y2,
                       float u1, float v1, float u2, float v2, float z, void* material, uint32_t color)
     {
-        if (kHalfTexelInset && material != nullptr && g_UnitPx > 1.0f)
+        if (!kClampTileEdges || material == nullptr || g_UnitPx <= 1.0f)
         {
-            InsetHalfTexel(x1, x2, u1, u2);
-            InsetHalfTexel(y1, y2, v1, v2);
+            g_DrawTile(util, x1, y1, x2, y2, u1, v1, u2, v2, z, material, color);
+            return;
         }
-        g_DrawTile(util, x1, y1, x2, y2, u1, v1, u2, v2, z, material, color);
+
+        TileSpan xs[3], ys[3];
+        const int nx = SplitAxis(x1, x2, u1, u2, xs);
+        const int ny = SplitAxis(y1, y2, v1, v2, ys);
+        for (int j = 0; j < ny; ++j)
+            for (int i = 0; i < nx; ++i)
+                g_DrawTile(util, xs[i].p1, ys[j].p1, xs[i].p2, ys[j].p2, xs[i].t1, ys[j].t1, xs[i].t2, ys[j].t2, z, material, color);
     }
 
     void __fastcall DrawTile(void* util, void* /*edx*/, float x1, float y1, float x2, float y2,
