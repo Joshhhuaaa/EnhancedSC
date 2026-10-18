@@ -188,6 +188,9 @@
     <ClCompile Include="src\fixes\player_cam_tick.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\ai_move_tick.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\fixes\local_directsound.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
@@ -428,6 +431,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\player_cam_tick.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\ai_move_tick.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\local_directsound.hpp">

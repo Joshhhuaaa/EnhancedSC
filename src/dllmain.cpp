@@ -64,6 +64,7 @@
 #include "softbody_tick.hpp"
 #include "ledge_grab_tick.hpp"
 #include "player_cam_tick.hpp"
+#include "ai_move_tick.hpp"
 #include "local_directsound.hpp"
 
 //Warnings
@@ -93,6 +94,7 @@ void InitEchelon() //g_GameDLLs.Echelon
     MouseLookCoast::InitEchelonHooks();
     LedgeGrabTick::InitEchelonHooks();
     PlayerCamTick::InitEchelonHooks();
+    AIMoveTick::InitEchelonHooks();
     HOHFUCamera::InitEchelonHooks();
     BTWThrow::InitEchelonHooks();
 }
@@ -193,6 +195,7 @@ void InitializeSubsystems()
         INITIALIZE(StaleLightmap::Initialize());
         INITIALIZE(TextureTick::Initialize());
         INITIALIZE(SoftbodyTick::Initialize());
+        INITIALIZE(AIMoveTick::Initialize());
         INITIALIZE(FieldOfView::Initialize());
         INITIALIZE(Hud::Initialize());
         INITIALIZE(ControllerRumble::Fix());
