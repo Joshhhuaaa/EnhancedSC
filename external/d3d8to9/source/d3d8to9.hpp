@@ -236,6 +236,7 @@ private:
 	DWORD CurrentZBufferBitCount = 0;
 	DWORD CurrentZBiasRenderState = 0;
 	INT   CurrentBaseVertexIndex = 0;
+	DWORD LightsOnDeviceMask = 0; // light slots SetLight has filled on this device since create/Reset
 	DWORD CurrentVertexShaderHandle = 0, CurrentPixelShaderHandle = 0;
 
 	static constexpr size_t MAX_CLIP_PLANES = 6;

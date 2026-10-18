@@ -682,6 +682,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Reset(D3DPRESENT_PARAMETERS8 *pPresen
 		Shadow::SetPSOverrideActive(false); // SHADOW
 		CurrentPixelShaderHandle = 0;
 		Shadow::SetInCasterPass(false); // SHADOW
+		LightsOnDeviceMask = 0;
 
 		// Reset restored the default render states.
 		SyncRenderStateMirror(); // WRAPPER
@@ -1412,6 +1413,11 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetMaterial(D3DMATERIAL8 *pMaterial)
 {
 	return ProxyInterface->GetMaterial(pMaterial);
 }
+// Outlives the device: D3DDrv's light cache survives Reset and device recreation.
+static constexpr DWORD MAX_GAME_LIGHTS = 8;
+static D3DLIGHT8 LastGameLight[MAX_GAME_LIGHTS] = {};
+static bool HaveLastGameLight[MAX_GAME_LIGHTS] = {};
+
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetLight(DWORD Index, const D3DLIGHT8 *pLight)
 {
 	if (pLight == nullptr)
@@ -1429,7 +1435,14 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetLight(DWORD Index, const D3DLIGHT8
 		}
 	}
 
-	return ProxyInterface->SetLight(Index, &Light);
+	const HRESULT hr = ProxyInterface->SetLight(Index, &Light);
+	if (SUCCEEDED(hr) && !IsRecordingState && Index < MAX_GAME_LIGHTS)
+	{
+		LastGameLight[Index] = Light;
+		HaveLastGameLight[Index] = true;
+		LightsOnDeviceMask |= 1u << Index;
+	}
+	return hr;
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetLight(DWORD Index, D3DLIGHT8 *pLight)
 {
@@ -1437,6 +1450,13 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetLight(DWORD Index, D3DLIGHT8 *pLig
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::LightEnable(DWORD Index, BOOL Enable)
 {
+	// D3DDrv skips SetLight for a slot whose cached light is unchanged, even on a new or Reset device;
+	// enabling that empty slot gives D3D's default white directional light. Re-send the game's last light.
+	if (Enable && !IsRecordingState && Index < MAX_GAME_LIGHTS &&
+		!(LightsOnDeviceMask & (1u << Index)) && HaveLastGameLight[Index] &&
+		SUCCEEDED(ProxyInterface->SetLight(Index, &LastGameLight[Index])))
+		LightsOnDeviceMask |= 1u << Index;
+
 	return ProxyInterface->LightEnable(Index, Enable);
 }
 HRESULT STDMETHODCALLTYPE Direct3DDevice8::GetLightEnable(DWORD Index, BOOL *pEnable)
