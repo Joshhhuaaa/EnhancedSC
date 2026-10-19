@@ -10,16 +10,15 @@ class EPCVideoConfigArea extends UWindowDialogClientWindow;
 var EPCOptionsListBoxEnhanced m_ListBox;
 
 var EPCHScrollBar       m_GammaScroll, m_BrightnessScroll;
-var EPCHScrollBar       m_MaxFPSScroll;
 
 // Joshua - Label for each of the scroll bars
 var UWindowLabelControl m_LGammaValue;
 var UWindowLabelControl m_LBrightnessValue;
-var UWindowLabelControl m_LMaxFPSValue;
 
-var int                 m_MaxFPSValues[16];
+var int                 m_MaxFPSValues[17]; // Joshua - -1 = refresh rate, 0 = unlimited
 
 var EPCComboControl     m_ComboResolution;
+var EPCComboControl     m_ComboMaxFPS;
 var EPCComboControl     m_ComboShadowResolution;
 var EPCComboControl     m_ComboShadow;
 var EPCComboControl     m_ComboTerrain;
@@ -113,8 +112,8 @@ function InitVideoOptions()
     //InitPauseOnFocusLossCombo(m_ComboPauseOnFocusLoss);
     //AddLineItem();
 
-    AddEnhancedScrollBarItem("MaxFPS", m_MaxFPSScroll);
-    InitMaxFPSScrollBar(m_MaxFPSScroll);
+    AddEnhancedComboBoxItem("MaxFPS", m_ComboMaxFPS);
+    InitMaxFPSCombo(m_ComboMaxFPS);
     AddLineItem();
 
     AddScrollBarItem("BRIGHTNESS", m_BrightnessScroll);
@@ -276,37 +275,6 @@ function AddScrollBarItem(string LocalizationKey, out EPCHScrollBar ScrollBar)
     m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = ValueLabel;
 }
 
-// Joshua - Scrollbar item that localizes its caption from the Enhanced file (like AddEnhancedComboBoxItem)
-function AddEnhancedScrollBarItem(string LocalizationKey, out EPCHScrollBar ScrollBar)
-{
-    local EPCEnhancedListBoxItem NewItem;
-    local UWindowLabelControl ValueLabel;
-
-    ScrollBar = EPCHScrollBar(CreateControl(class'EPCHScrollBar', 0, 0, m_IScrollWidth, LookAndFeel.Size_HScrollbarHeight));
-    ScrollBar.SetScrollHeight(12);
-
-    // Joshua - Create value label for scrollbar
-    ValueLabel = UWindowLabelControl(CreateControl(class'EPCLabelControl', 0, 0, 40, 18)); // Joshua - EPCLabelControl passes the mouse wheel through so hovering the value doesn't block page scrolling
-    ValueLabel.Font = F_Normal;
-    ValueLabel.TextColor.R = 71;
-    ValueLabel.TextColor.G = 71;
-    ValueLabel.TextColor.B = 71;
-    ValueLabel.TextColor.A = 255;
-    ValueLabel.SetLabelText("0", TXT_LEFT);
-
-    // Store references to value labels
-    if (LocalizationKey == "MaxFPS")
-        m_LMaxFPSValue = ValueLabel;
-
-    NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
-    NewItem.Caption = Localize("Graphics", LocalizationKey, "Localization\\Enhanced");
-    NewItem.m_Control = ScrollBar;
-    NewItem.m_bIsNotSelectable = true;
-
-    m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = ScrollBar;
-    m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = ValueLabel;
-}
-
 function InitResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
 {
     local string Modes, Mode;
@@ -393,33 +361,36 @@ function InitBrightnessScrollBar(EPCHScrollBar ScrollBar)
     ScrollBar.SetRange(0, 101, 1); // Joshua - Set 101 instead of 100 for full 0-100, instead of 0-99 slider
 }
 
-function InitMaxFPSScrollBar(EPCHScrollBar ScrollBar)
+function InitMaxFPSCombo(EPCComboControl ComboBox)
 {
-    ScrollBar.SetRange(0, 16, 1);
+    local int i;
+
+    for (i = 0; i < ArrayCount(m_MaxFPSValues); i++)
+    {
+        if (m_MaxFPSValues[i] > 0)
+            ComboBox.AddItem(string(m_MaxFPSValues[i]) $ " FPS");
+        else if (m_MaxFPSValues[i] < 0)
+            ComboBox.AddItem(Localize("Graphics","MaxFPS_RefreshRate","Localization\\Enhanced"));
+        else
+            ComboBox.AddItem(Localize("Graphics","MaxFPS_Unlimited","Localization\\Enhanced"));
+    }
+    ComboBox.SetSelectedIndex(0);
 }
 
 function int GetMaxFPSIndex(int Value)
 {
     local int i;
 
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < ArrayCount(m_MaxFPSValues); i++)
     {
         if (m_MaxFPSValues[i] == Value)
             return i;
     }
+    if (Value < 0)
+        return 15;
+    if (Value > 360) // Joshua - The old slider's 999 top stop
+        return 16;
     return 3; // Default to 60 FPS
-}
-
-function UpdateMaxFPSLabel()
-{
-    local int Val;
-
-    if (m_LMaxFPSValue == None || m_MaxFPSScroll == None)
-        return;
-
-    Val = m_MaxFPSValues[int(m_MaxFPSScroll.Pos)];
-
-    m_LMaxFPSValue.SetLabelText(string(Val), TXT_LEFT);
 }
 
 function InitTurnOffDistanceScaleCombo(EPCComboControl ComboBox)
@@ -524,11 +495,8 @@ function Refresh()
     if (m_LBrightnessValue != None)
         m_LBrightnessValue.SetLabelText(string(int(m_BrightnessScroll.Pos)), TXT_LEFT);
 
-    if (m_MaxFPSScroll != None && EPC != None)
-    {
-        m_MaxFPSScroll.Pos = GetMaxFPSIndex(EPC.eGame.MaxFPS);
-        UpdateMaxFPSLabel();
-    }
+    if (m_ComboMaxFPS != None && EPC != None)
+        m_ComboMaxFPS.SetSelectedIndex(GetMaxFPSIndex(EPC.eGame.MaxFPS));
 
     m_ComboResolution.SetValue(GO.Resolution); // Joshua - Borderless runs at the monitor resolution, show the selected one
     m_ComboShadowResolution.SetSelectedIndex(Clamp(GO.ShadowResolution,0,m_ComboShadowResolution.List.Items.Count() -1));
@@ -726,7 +694,7 @@ function SaveOptions()
         default: EPC.eGame.bEnableVSync = false; break;
     }
 
-    EPC.eGame.MaxFPS = m_MaxFPSValues[int(m_MaxFPSScroll.Pos)];
+    EPC.eGame.MaxFPS = m_MaxFPSValues[Clamp(m_ComboMaxFPS.GetSelectedIndex(), 0, ArrayCount(m_MaxFPSValues) - 1)];
 
     //switch (m_ComboPauseOnFocusLoss.GetSelectedIndex())
     //{
@@ -765,7 +733,7 @@ function Notify(UWindowDialogControl C, byte E)
         case m_ComboDisplayMode:
         case m_ComboHudAspectRatio:
         case m_ComboVSync:
-        case m_MaxFPSScroll:
+        case m_ComboMaxFPS:
         //case m_ComboPauseOnFocusLoss:
             m_bModified = true;
             // Joshua - Update value labels for scrollbars
@@ -773,8 +741,6 @@ function Notify(UWindowDialogControl C, byte E)
                 m_LGammaValue.SetLabelText(string(int(m_GammaScroll.Pos)), TXT_LEFT);
             if (C == m_BrightnessScroll && m_LBrightnessValue != None)
                 m_LBrightnessValue.SetLabelText(string(int(m_BrightnessScroll.Pos)), TXT_LEFT);
-            if (C == m_MaxFPSScroll)
-                UpdateMaxFPSLabel();
             break;
         }
     }
@@ -896,7 +862,8 @@ function EPCComboControl GetComboAtIndex(int Index)
         case 2: return m_ComboHudAspectRatio;
         case 3: return m_ComboVSync;
         //case 4: return m_ComboPauseOnFocusLoss;
-        // Joshua - 4=MaxFPS, 5=Brightness, 6=Contrast sliders (see GetSliderAtIndex)
+        case 4: return m_ComboMaxFPS;
+        // Joshua - 5=Brightness, 6=Contrast sliders (see GetSliderAtIndex)
         case 7: return m_ComboAnisotropicFiltering;
         case 8: return m_ComboSMAA;
         case 9: return m_ComboLODDistance;
@@ -916,7 +883,6 @@ function EPCHScrollBar GetSliderAtIndex(int Index)
 {
     switch (Index)
     {
-        case 4: return m_MaxFPSScroll;
         case 5: return m_BrightnessScroll;
         case 6: return m_GammaScroll;
         default: return None;
@@ -1076,20 +1042,13 @@ function AdjustSlider(int SliderIndex, int Direction, int Key)
     // DPad (214/215) uses step of 1, Analog stick (198/199) uses step of 5
     bIsDPad = (Key == 214 || Key == 215);
 
-    if (Slider == m_MaxFPSScroll)
-    {
-        Step = 1.0; // Joshua - Max FPS always adjusts by 1
-    }
+    if (bIsDPad)
+        Step = 1.0;
     else
-    {
-        if (bIsDPad)
-            Step = 1.0;
-        else
-            Step = 5.0;
-    }
+        Step = 5.0;
 
     NewPos = Slider.Pos + (Direction * Step);
-    NewPos = FClamp(NewPos, Slider.MinPos, Slider.MaxPos); // Joshua - Clamp to the slider's own range (Brightness/Contrast 0-100, Max FPS 0-15)
+    NewPos = FClamp(NewPos, Slider.MinPos, Slider.MaxPos); // Joshua - Clamp to the slider's own range
     Slider.Pos = NewPos;
     Notify(Slider, DE_Change);
 }
@@ -1102,6 +1061,8 @@ function BeforePaint(Canvas C, float X, float Y)
     // Joshua - Long mode list, scroll after 5 rows (set every frame, a value set at init did not stick)
     if (m_ComboResolution != None && m_ComboResolution.List != None)
         m_ComboResolution.List.MaxVisible = 5;
+    if (m_ComboMaxFPS != None && m_ComboMaxFPS.List != None)
+        m_ComboMaxFPS.List.MaxVisible = 5;
 
     // Check if combo box was closed externally (by selecting an item)
     if (m_bComboFocused && m_ActiveCombo != None && !m_ActiveCombo.bListVisible)
@@ -1308,7 +1269,8 @@ defaultproperties
     m_MaxFPSValues(12)=240
     m_MaxFPSValues(13)=300
     m_MaxFPSValues(14)=360
-    m_MaxFPSValues(15)=999
+    m_MaxFPSValues(15)=-1
+    m_MaxFPSValues(16)=0
     m_initialDelay=0.5
     m_repeatRate=0.1
 }
