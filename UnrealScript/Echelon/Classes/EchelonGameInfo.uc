@@ -294,6 +294,8 @@ var(Enhanced) config bool bDisableMenuIdleTimer; // Joshua - Disables inactivity
 var(Enhanced) config bool bCheckForUpdates;
 var bool bSteamDeckMode; // Joshua - Block opening links on Steam Deck as it will crash the game
 var int bWidescreenMode; // Joshua - Written natively by EnhancedSC
+var float TrainingContinueY; // Joshua - Written natively by EnhancedSC, the Y of the training box continue line
+var string TrainingContinueText; // Joshua - Read natively by EnhancedSC, drawn in place of the training box continue line
 
 //----------------------------------------[FSchelling - 15 June 2001]-----
 function PostBeginPlay()
@@ -488,6 +490,7 @@ defaultproperties
 {
     HUD_OFFSET_X=24
     HUD_OFFSET_Y=39
+    TrainingContinueY=278
     DemoMap="3_4_3Severonickel"
     TrainingMap="0_0_2_Training"
     bStartGame=True

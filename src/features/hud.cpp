@@ -13,6 +13,8 @@ namespace
     constexpr const wchar_t* kPropHudOffsetX = L"HUD_OFFSET_X";
     constexpr const wchar_t* kPropWidescreen = L"bWidescreenMode";
     constexpr const wchar_t* kPropHudAspect  = L"HudAspectRatio";
+    constexpr const wchar_t* kPropTrainingY    = L"TrainingContinueY";
+    constexpr const wchar_t* kPropTrainingText = L"TrainingContinueText";
 
     constexpr unsigned kCanvasViewport = 0x90;
     constexpr unsigned kViewportSizeX  = 0x7C;
@@ -313,6 +315,22 @@ namespace
         x += *reinterpret_cast<float*>(ctx.esp + 0x2C); // glyph advance correction
     }
 
+    // The training box hardcodes "Space bar to continue". Script supplies the text with the bound key filled in,
+    // and draws the controller prompt itself at the exported Y. Without the script variables the stock text stays.
+    void PlaceTrainingContinue(SafetyHookContext& ctx)
+    {
+        if (float* y = static_cast<float*>(ScriptBoolReader::GetAddress(kPropTrainingY, nullptr)))
+            *y = *reinterpret_cast<float*>(ctx.esp + 0x04);
+    }
+
+    void SwapTrainingContinueText(SafetyHookContext& ctx)
+    {
+        static const wchar_t kEmpty[] = L"";
+        const auto* text = static_cast<const uintptr_t*>(ScriptBoolReader::GetAddress(kPropTrainingText, nullptr));
+        if (text != nullptr)
+            *reinterpret_cast<uintptr_t*>(ctx.esp) = (text[0] != 0 && text[1] > 1) ? text[0] : reinterpret_cast<uintptr_t>(kEmpty); // FString Data, ArrayNum
+    }
+
     bool RedirectCall(uint8_t* call, void* target)
     {
         if (call == nullptr || call[0] != 0xE8)
@@ -336,6 +354,8 @@ void Hud::Initialize()
     ScriptBoolReader::RegisterInt(kPropHudOffsetX, kHudOffsetX);
     ScriptBoolReader::RegisterInt(kPropWidescreen, 0);
     ScriptBoolReader::RegisterByte(kPropHudAspect, 0);
+    ScriptBoolReader::RegisterFloat(kPropTrainingY, 0.0f);
+    ScriptBoolReader::RegisterInt(kPropTrainingText, 0); // a string, only its address is used
 
     const int patched = PatchScaleOperands();
 
@@ -376,6 +396,8 @@ void Hud::InitEchelonHUDHooks()
         { "DB 44 24 24 52 51 D9 1C 24 FF 90 90 00 00 00", 9, &PlaceCompleteTitle, "Mission complete title position" },
         { "DB 44 24 38 89 50 48 8B 4C 24 18 D9 5C 24 30", 4, &ScaleFailedTitle, "Mission failed title scale" },
         { "D8 6C 24 34 D9 1C 24 FF 90 90 00 00 00", 7, &PlaceFailedTitle, "Mission failed title position" },
+        { "D8 64 24 24 8B 4C 24 10 51 D8 0D ? ? ? ? 8B 11 DA 44 24 1C D9 1C 24 68 00 00 A0 43 FF 92 90 00 00 00", 29, &PlaceTrainingContinue, "Training continue position" },
+        { "89 48 78 FF 15 ? ? ? ? 8B 4C 24 30 83 C4 14 50 FF 15", 17, &SwapTrainingContinueText, "Training continue text" },
     };
     static SafetyHookMid hooks[std::size(sites)];
 
@@ -388,5 +410,5 @@ void Hud::InitEchelonHUDHooks()
             installed += hooks[i] ? 1 : 0;
         }
     }
-    spdlog::log(installed == 4 ? spdlog::level::info : spdlog::level::warn, "[HUD] EchelonHUD title hooks {}/4", installed);
+    spdlog::log(installed == static_cast<int>(std::size(sites)) ? spdlog::level::info : spdlog::level::warn, "[HUD] EchelonHUD hooks {}/{}", installed, std::size(sites));
 }
