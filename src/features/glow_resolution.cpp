@@ -8,8 +8,8 @@
 
 #include <d3d8.h>
 
-// The wrapper rebuilds the EGlow chain on a grid that follows the screen width. Each GlowPostProcessing hands it
-// the glow render target to blur and the stock sum to stand in for when the game composites it.
+// The wrapper rebuilds the EGlow chain on a grid that follows the screen width. Each GlowPostProcessing and
+// NightVisionPostProcessing hands it the target to blur and the stock sum to stand in for when the game composites it.
 namespace
 {
     constexpr bool bGlowResolution = true;
@@ -17,6 +17,7 @@ namespace
     constexpr unsigned kRenderDevice  = 0x04; // FD3DRenderInterface, UD3DRenderDevice*
     constexpr unsigned kCachedTexture = 0x2C; // FD3DTexture, IDirect3DTexture8*
     constexpr unsigned kGetGlowRenderTarget         = 0xE0 / 4; // FRenderInterface vtable
+    constexpr unsigned kGetNightVisionRenderTarget  = 0xE4 / 4;
     constexpr unsigned kGetIntermediateRenderTarget = 0xEC / 4;
     constexpr int      kSumTarget = 3;            // the 256 intermediate target receives the stock sum
 
@@ -25,8 +26,10 @@ namespace
     using SetGlowChainFn      = void(WINAPI*)(IDirect3DTexture8* source, IDirect3DTexture8* sum);
 
     SafetyHookInline    g_GlowPostProcessing{};
+    SafetyHookInline    g_NightVisionPostProcessing{};
     GetCachedResourceFn g_GetCachedResource = nullptr;
     SetGlowChainFn      g_SetGlowChain      = nullptr;
+    SetGlowChainFn      g_SetNightVisionChain = nullptr;
     bool                g_WrapperChecked    = false;
 
     // Null until the target has been drawn to once
@@ -40,41 +43,55 @@ namespace
         return cached != nullptr ? *reinterpret_cast<IDirect3DTexture8**>(cached + kCachedTexture) : nullptr;
     }
 
-    bool ResolveWrapper()
+    void ResolveWrapper()
     {
-        if (g_WrapperChecked)
-            return g_SetGlowChain != nullptr;
-        if (GetModuleHandleA("d3d8.dll") == nullptr)
-            return false;
+        if (g_WrapperChecked || GetModuleHandleA("d3d8.dll") == nullptr)
+            return;
 
         g_WrapperChecked = true;
         if (WrapperLink::HasFeature(SC_FEAT_GLOW))
+        {
             g_SetGlowChain = reinterpret_cast<SetGlowChainFn>(WrapperLink::GetProc("SC_SetGlowChain"));
+            g_SetNightVisionChain = reinterpret_cast<SetGlowChainFn>(WrapperLink::GetProc("SC_SetNightVisionChain"));
+        }
         spdlog::log(g_SetGlowChain ? spdlog::level::info : spdlog::level::warn, "[GlowResolution] {}",
             g_SetGlowChain ? "the glow chain follows the screen width" : "wrapper has no SC_SetGlowChain, the glow chain stays 256");
-        return g_SetGlowChain != nullptr;
+        spdlog::log(g_SetNightVisionChain ? spdlog::level::info : spdlog::level::warn, "[GlowResolution] {}",
+            g_SetNightVisionChain ? "the night vision glow chain follows the screen width" : "wrapper has no SC_SetNightVisionChain, the night vision glow chain stays 256");
+    }
+
+    bool ArmChain(SetGlowChainFn setChain, uint8_t* renderInterface, unsigned getSource)
+    {
+        ResolveWrapper();
+        if (setChain == nullptr)
+            return false;
+
+        uint8_t* renderDevice = *reinterpret_cast<uint8_t**>(renderInterface + kRenderDevice);
+        void** vtable = *reinterpret_cast<void***>(renderInterface);
+        void* target = reinterpret_cast<void*(__thiscall*)(uint8_t*)>(vtable[getSource])(renderInterface);
+        void* intermediate = reinterpret_cast<void*(__thiscall*)(uint8_t*, int)>(vtable[kGetIntermediateRenderTarget])(renderInterface, kSumTarget);
+        IDirect3DTexture8* source = TextureOf(renderDevice, target);
+        IDirect3DTexture8* sum = TextureOf(renderDevice, intermediate);
+        if (source == nullptr || sum == nullptr)
+            return false;
+        setChain(source, sum);
+        return true;
     }
 
     void __fastcall GlowPostProcessing_Hook(uint8_t* renderInterface, void*, int width, int height)
     {
-        IDirect3DTexture8* source = nullptr;
-        IDirect3DTexture8* sum = nullptr;
-        if (ResolveWrapper())
-        {
-            uint8_t* renderDevice = *reinterpret_cast<uint8_t**>(renderInterface + kRenderDevice);
-            void** vtable = *reinterpret_cast<void***>(renderInterface);
-            void* glow = reinterpret_cast<void*(__thiscall*)(uint8_t*)>(vtable[kGetGlowRenderTarget])(renderInterface);
-            void* intermediate = reinterpret_cast<void*(__thiscall*)(uint8_t*, int)>(vtable[kGetIntermediateRenderTarget])(renderInterface, kSumTarget);
-            source = TextureOf(renderDevice, glow);
-            sum = TextureOf(renderDevice, intermediate);
-        }
-
-        const bool armed = source != nullptr && sum != nullptr;
-        if (armed)
-            g_SetGlowChain(source, sum);
+        const bool armed = ArmChain(g_SetGlowChain, renderInterface, kGetGlowRenderTarget);
         g_GlowPostProcessing.thiscall<void>(renderInterface, width, height);
         if (armed)
             g_SetGlowChain(nullptr, nullptr);
+    }
+
+    void __fastcall NightVisionPostProcessing_Hook(uint8_t* renderInterface, void*, int width, int height)
+    {
+        const bool armed = ArmChain(g_SetNightVisionChain, renderInterface, kGetNightVisionRenderTarget);
+        g_NightVisionPostProcessing.thiscall<void>(renderInterface, width, height);
+        if (armed)
+            g_SetNightVisionChain(nullptr, nullptr);
     }
 }
 
@@ -99,4 +116,16 @@ void GlowResolution::InitD3DDrvHooks()
     g_GlowPostProcessing = safetyhook::create_inline(glowPost, &GlowPostProcessing_Hook);
     spdlog::log(g_GlowPostProcessing ? spdlog::level::info : spdlog::level::warn,
         "[GlowResolution] GlowPostProcessing hook {}", g_GlowPostProcessing ? "installed" : "FAILED");
+
+    uint8_t* nightPost = Memory::PatternScan(g_GameDLLs.D3DDrv,
+        "81 EC B8 0C 00 00 53 55 56 BE ? ? ? ? 57 8B E9 C7 44 24 10 00 00 00 00 89 74 24 14 BB 01 00 00 00",
+        "NightVisionPostProcessing");
+    if (nightPost == nullptr)
+    {
+        spdlog::warn("[GlowResolution] NightVisionPostProcessing pattern not found, the night vision glow chain stays 256");
+        return;
+    }
+    g_NightVisionPostProcessing = safetyhook::create_inline(nightPost, &NightVisionPostProcessing_Hook);
+    spdlog::log(g_NightVisionPostProcessing ? spdlog::level::info : spdlog::level::warn,
+        "[GlowResolution] NightVisionPostProcessing hook {}", g_NightVisionPostProcessing ? "installed" : "FAILED");
 }

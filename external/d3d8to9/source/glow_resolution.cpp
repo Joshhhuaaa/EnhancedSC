@@ -43,18 +43,33 @@ float4 Box9PS(float2 UV : TEXCOORD0) : COLOR
 
 float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 {
-	return saturate(tex2D(S0, UV) + tex2D(S1, UV) + tex2D(S2, UV) + tex2D(S3, UV));
+	return saturate((tex2D(S0, UV) + tex2D(S1, UV) + tex2D(S2, UV) + tex2D(S3, UV)) * Tap[0].x);
+}
+
+// The Xbox night vision extraction LUT: each channel passes at 0.5 and ramps from 100/255 to 126/255.
+// Thresholding every tap before the mean gives coverage, which the point-sampled stock flickers around.
+float4 ExtractPS(float2 UV : TEXCOORD0) : COLOR
+{
+	float4 C = 0;
+	for (int i = 0; i < 4; i++)
+	{
+		float4 T = tex2D(S0, UV + Tap[i].xy);
+		C += step(0.5, T) * (0.2868 + 0.2092 * T) * Tap[i].z;
+	}
+	return C;
 }
 )";
 
 	IDirect3DTexture9 *ChainSource = nullptr; // the game's, valid for one GlowPostProcessing
 	IDirect3DTexture9 *ChainSum = nullptr;
+	bool ChainNV = false;
 	bool ChainRan = false;
 	bool ChainReady = false;
 
 	IDirect3DPixelShader9 *Mean4PS = nullptr;
 	IDirect3DPixelShader9 *Box9PS = nullptr;
 	IDirect3DPixelShader9 *SumPS = nullptr;
+	IDirect3DPixelShader9 *ExtractPS = nullptr;
 	bool ShadersFailed = false;
 
 	IDirect3DTexture9 *Work[Levels][2] = {}; // DEFAULT pool
@@ -63,6 +78,7 @@ float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 	UINT Size = 0;
 	UINT MaxTextureSize = 0;
 	UINT LoggedSize = 0;
+	bool LoggedNV = false;
 	bool TargetsFailed = false;
 
 	template <typename T>
@@ -114,13 +130,13 @@ float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 
 	bool EnsureShaders(IDirect3DDevice9 *Device)
 	{
-		if (Mean4PS != nullptr && Box9PS != nullptr && SumPS != nullptr)
+		if (Mean4PS != nullptr && Box9PS != nullptr && SumPS != nullptr && ExtractPS != nullptr)
 			return true;
 		if (ShadersFailed || D3DXCompileShader == nullptr)
 			return false;
 
 		struct Entry { const char *Name; IDirect3DPixelShader9 **Target; };
-		const Entry Entries[] = { { "Mean4PS", &Mean4PS }, { "Box9PS", &Box9PS }, { "SumPS", &SumPS } };
+		const Entry Entries[] = { { "Mean4PS", &Mean4PS }, { "Box9PS", &Box9PS }, { "SumPS", &SumPS }, { "ExtractPS", &ExtractPS } };
 		for (const Entry &E : Entries)
 		{
 			LPD3DXBUFFER Bytecode = nullptr, Errors = nullptr;
@@ -147,6 +163,7 @@ float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 				Drop(Mean4PS);
 				Drop(Box9PS);
 				Drop(SumPS);
+				Drop(ExtractPS);
 				return false;
 			}
 		}
@@ -255,11 +272,12 @@ float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 	}
 
 	// The mean of four taps D target texels out on both axes
-	void Diagonal(IDirect3DDevice9 *Device, IDirect3DTexture9 *Target, UINT N, IDirect3DTexture9 *Source, float D)
+	void Diagonal(IDirect3DDevice9 *Device, IDirect3DTexture9 *Target, UINT N, IDirect3DTexture9 *Source, float D,
+		IDirect3DPixelShader9 *Shader = Mean4PS)
 	{
 		const float O = D / N;
 		const float Taps[4][4] = { { -O, -O, 0.25f, 0.0f }, { O, -O, 0.25f, 0.0f }, { -O, O, 0.25f, 0.0f }, { O, O, 0.25f, 0.0f } };
-		Device->SetPixelShader(Mean4PS);
+		Device->SetPixelShader(Shader);
 		Device->SetPixelShaderConstantF(0, &Taps[0][0], 4);
 		Device->SetTexture(0, Source);
 		Draw(Device, Target, N);
@@ -291,7 +309,7 @@ float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 		IDirect3DTexture9 *Current = Work[I][0];
 		IDirect3DTexture9 *Spare = Work[I][1];
 
-		Diagonal(Device, Current, N, From, 0.25f);
+		Diagonal(Device, Current, N, From, 0.25f, I == 0 && ChainNV ? ExtractPS : Mean4PS);
 		Diagonal(Device, Spare, N, Current, 0.5f);
 		std::swap(Current, Spare);
 		for (UINT D = 1; D * 4 <= K; D *= 2)
@@ -331,7 +349,10 @@ float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 		for (int i = 0; i < Levels; i++)
 			From = Results[i] = Level(Device, i, From);
 
+		// The Xbox night vision sum averages its levels at 64/255 each
+		const float Weight[4] = { ChainNV ? 64.0f / 255.0f : 1.0f, 0.0f, 0.0f, 0.0f };
 		Device->SetPixelShader(SumPS);
+		Device->SetPixelShaderConstantF(0, Weight, 1);
 		for (DWORD S = 0; S < Levels; S++)
 			Device->SetTexture(S, Results[S]);
 		Draw(Device, Total, N);
@@ -342,21 +363,28 @@ float4 SumPS(float2 UV : TEXCOORD0) : COLOR
 		StateBlock->Apply();
 		Drop(SavedTarget);
 		Drop(SavedDepth);
+		if (ChainNV && !LoggedNV)
+		{
+			LogChain("night vision glow chain", N);
+			LoggedNV = true;
+		}
 		return true;
 	}
 }
 
-void GlowResolution::SetChain(IDirect3DTexture9 *Source, IDirect3DTexture9 *Sum)
+void GlowResolution::SetChain(IDirect3DTexture9 *Source, IDirect3DTexture9 *Sum, bool NightVision)
 {
 	ChainSource = Source;
 	ChainSum = Sum;
+	ChainNV = NightVision;
 	ChainRan = false;
 	ChainReady = false;
 }
 
-IDirect3DBaseTexture9 *GlowResolution::OnBind(IDirect3DDevice9 *Device, IDirect3DBaseTexture9 *Texture)
+IDirect3DBaseTexture9 *GlowResolution::OnBind(IDirect3DDevice9 *Device, DWORD Stage, IDirect3DBaseTexture9 *Texture)
 {
-	if (Texture == nullptr || ChainSource == nullptr || Texture != ChainSum)
+	// In night vision the blurs read the sum's target on stage 0 first; only the composite binds it on stage 2
+	if (Texture == nullptr || ChainSource == nullptr || Texture != ChainSum || (ChainNV && Stage != 2))
 		return Texture;
 
 	if (!ChainRan)
@@ -370,7 +398,7 @@ IDirect3DBaseTexture9 *GlowResolution::OnBind(IDirect3DDevice9 *Device, IDirect3
 void GlowResolution::OnDeviceLost()
 {
 	ReleaseTargets();
-	SetChain(nullptr, nullptr);
+	SetChain(nullptr, nullptr, false);
 	TargetsFailed = false;
 }
 
@@ -380,7 +408,7 @@ DWORD GlowResolution::InternalRefs()
 	for (const auto &Pair : Work)
 		Refs += (Pair[0] != nullptr) + (Pair[1] != nullptr);
 	Refs += (Total != nullptr) + (StateBlock != nullptr);
-	Refs += (Mean4PS != nullptr) + (Box9PS != nullptr) + (SumPS != nullptr);
+	Refs += (Mean4PS != nullptr) + (Box9PS != nullptr) + (SumPS != nullptr) + (ExtractPS != nullptr);
 	return Refs;
 }
 
@@ -390,4 +418,5 @@ void GlowResolution::Shutdown()
 	Drop(Mean4PS);
 	Drop(Box9PS);
 	Drop(SumPS);
+	Drop(ExtractPS);
 }

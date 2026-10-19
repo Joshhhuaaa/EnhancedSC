@@ -244,7 +244,7 @@ namespace
         const int ret = g_hkAEPlayerControllerTick.unsafe_fastcall<int>(self, edx, a2, a3);
 
         // After the tick body so mirrored state matches the frame about to render; pre-tick reads are
-        // one frame stale across transitions such as the night-vision toggle
+        // one frame stale across transitions such as the night vision toggle
         ScriptBoolReader::OnPostTick(self);
         return ret;
     }

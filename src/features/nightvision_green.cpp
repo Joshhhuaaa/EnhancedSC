@@ -50,5 +50,5 @@ void NightVisionGreen::Initialize()
     // Default on so a script build without the property still gets the Essentials green
     ScriptBoolReader::RegisterBool(L"bEssentialsNightVision", /*default*/ true);
     ScriptBoolReader::RegisterPerFrameCallback(&OnFrame);
-    spdlog::info("[NVGreen] Initialized (EchelonGameInfo.bEssentialsNightVision -> wrapper night-vision green)");
+    spdlog::info("[NVGreen] Initialized (EchelonGameInfo.bEssentialsNightVision -> wrapper night vision green)");
 }

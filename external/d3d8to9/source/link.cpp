@@ -90,14 +90,21 @@ extern "C" void WINAPI SC_SetOverlayCallbacks(const SCOverlayCallbacks *Callback
 	Overlay::Set(Callbacks);
 }
 
+static IDirect3DTexture9 *ProxyTexture(IDirect3DTexture8 *Texture)
+{
+	return Texture != nullptr ? static_cast<Direct3DTexture8 *>(Texture)->GetProxyInterface() : nullptr;
+}
+
 // The glow source and the stock sum for one GlowPostProcessing call; nullptrs clear them.
 extern "C" void WINAPI SC_SetGlowChain(IDirect3DTexture8 *Source, IDirect3DTexture8 *Sum)
 {
-	const auto Proxy = [](IDirect3DTexture8 *Texture) -> IDirect3DTexture9 *
-	{
-		return Texture != nullptr ? static_cast<Direct3DTexture8 *>(Texture)->GetProxyInterface() : nullptr;
-	};
-	GlowResolution::SetChain(Proxy(Source), Proxy(Sum));
+	GlowResolution::SetChain(ProxyTexture(Source), ProxyTexture(Sum), false);
+}
+
+// The same for one NightVisionPostProcessing call: Source is the scene copy, not yet thresholded.
+extern "C" void WINAPI SC_SetNightVisionChain(IDirect3DTexture8 *Source, IDirect3DTexture8 *Sum)
+{
+	GlowResolution::SetChain(ProxyTexture(Source), ProxyTexture(Sum), true);
 }
 
 // Build tag to tell builds apart in logs: FNV-1a over __DATE__ __TIME__.

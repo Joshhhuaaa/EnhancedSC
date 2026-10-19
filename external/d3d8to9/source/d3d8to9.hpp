@@ -27,7 +27,7 @@ extern volatile unsigned long long SCDOFLastParamMs;
 extern volatile long SCVideoAnisoLevel;              // 0/1 = off, 2..16 = level
 extern volatile long SCVideoSMAAMode;
 
-// Non-zero: SetPixelShader binds the Essentials-green night-vision composite.
+// Non-zero: SetPixelShader binds the Essentials-green night vision composite.
 extern volatile long SCNVGreenActive;
 
 // -1 = EnhancedSC silent (engine interval untouched); 0 off, 1 on, 2 half. D3D9's

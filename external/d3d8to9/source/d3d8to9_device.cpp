@@ -1792,7 +1792,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetTexture(DWORD Stage, IDirect3DBase
 		}
 	}
 
-	BaseTextureInterface = GlowResolution::OnBind(ProxyInterface, BaseTextureInterface); // GLOW
+	BaseTextureInterface = GlowResolution::OnBind(ProxyInterface, Stage, BaseTextureInterface); // GLOW
 
 	const HRESULT hr = ProxyInterface->SetTexture(Stage, BaseTextureInterface);
 

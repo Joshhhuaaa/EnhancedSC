@@ -5,32 +5,53 @@
 
 #include <cstring>
 #include <fstream>
+#include <string>
 
 namespace
 {
 	DWORD StockHandle = 0;
+	IDirect3DPixelShader9 *StockPS = nullptr;
 	IDirect3DPixelShader9 *GreenPS = nullptr;
 
-	// The stock composite verbatim with def c5 replaced by the Essentials tint.
-	const char GreenCompositeSource[] =
+	// The stock composite with the doubling saturated: the Xbox and GeForce-era combiners clamp it to 1 before
+	// the grain multiply, modern ps_1_x does not, so lit spots blow out flat white and lose their grain.
+	const char CompositeHead[] =
 		"    ps_1_1\n"
-		"    def c4, 0.3, 0.59, 0.11, 0\n"    // stock luminance weights
-		"    def c5, 0.851, 1.0, 0.694, 0\n"  // SCE-exact green (stock: 0.9, 1.0, 0.9)
+		"    def c4, 0.3, 0.59, 0.11, 0\n";   // stock luminance weights
+	const char CompositeBody[] =
 		"    tex t0\n"                        // scene copy
 		"    tex t1\n"                        // animated grain
 		"    tex t2\n"                        // glow buffer
 		"    add r0, t0, t2\n"
-		"    add r0, r0, r0\n"
+		"    add_sat r0, r0, r0\n"
 		"    dp3 r0, r0, c4\n"
 		"    mul r0, r0, c5\n"
 		"    mul_x2 r0.rgb, r0, t1\n";
 
+	IDirect3DPixelShader9 *Assemble(IDirect3DDevice9 *Device, const char *Tint)
+	{
+		const std::string Source = std::string(CompositeHead) + "    def c5, " + Tint + ", 0\n" + CompositeBody;
+		IDirect3DPixelShader9 *Shader = nullptr;
+		ID3DXBuffer *Asm = nullptr;
+		if (D3DXAssembleShader != nullptr &&
+			SUCCEEDED(D3DXAssembleShader(Source.c_str(), static_cast<UINT>(Source.size()),
+				nullptr, nullptr, D3DXASM_FLAGS, &Asm, nullptr)))
+		{
+			Device->CreatePixelShader(static_cast<const DWORD *>(Asm->GetBufferPointer()), &Shader);
+			Asm->Release();
+		}
+		return Shader;
+	}
+
 	void ReleaseTwin()
 	{
-		if (GreenPS != nullptr)
+		for (IDirect3DPixelShader9 **Twin : { &StockPS, &GreenPS })
 		{
-			GreenPS->Release();
-			GreenPS = nullptr;
+			if (*Twin != nullptr)
+			{
+				(*Twin)->Release();
+				*Twin = nullptr;
+			}
 		}
 	}
 }
@@ -66,16 +87,8 @@ void NightVision::OnCompositeCreated(IDirect3DDevice9 *Device, DWORD Handle)
 {
 	ReleaseTwin();
 	StockHandle = Handle;
-
-	ID3DXBuffer *Asm = nullptr;
-	if (D3DXAssembleShader != nullptr &&
-		SUCCEEDED(D3DXAssembleShader(GreenCompositeSource,
-			static_cast<UINT>(std::strlen(GreenCompositeSource)),
-			nullptr, nullptr, D3DXASM_FLAGS, &Asm, nullptr)))
-	{
-		Device->CreatePixelShader(static_cast<const DWORD *>(Asm->GetBufferPointer()), &GreenPS);
-		Asm->Release();
-	}
+	StockPS = Assemble(Device, "0.9, 1.0, 0.9");
+	GreenPS = Assemble(Device, "0.851, 1.0, 0.694"); // SCE-exact green
 
 	static bool Logged = false;
 	if (!Logged)
@@ -83,17 +96,18 @@ void NightVision::OnCompositeCreated(IDirect3DDevice9 *Device, DWORD Handle)
 		Logged = true;
 		std::ofstream Log(Settings::LogPath(), std::ios::app);
 		if (Log)
-			Log << (GreenPS != nullptr
-				? "SC_NVGREEN: NV composite detected, green twin ready (Essentials tint 0.851/1.0/0.694; gated on EchelonGameInfo.bEssentialsNightVision)\n"
-				: "SC_NVGREEN ERROR: green twin assembly failed -- night vision stays stock\n");
+			Log << (StockPS != nullptr && GreenPS != nullptr
+				? "SC_NVGREEN: NV composite detected, clamped twins ready (stock tint, and Essentials tint 0.851/1.0/0.694 gated on EchelonGameInfo.bEssentialsNightVision)\n"
+				: "SC_NVGREEN ERROR: twin assembly failed -- night vision stays stock\n");
 	}
 }
 
 IDirect3DPixelShader9 *NightVision::OnBind(DWORD Handle, IDirect3DPixelShader9 *Stock)
 {
-	if (Handle != 0 && Handle == StockHandle && GreenPS != nullptr && SCNVGreenActive != 0)
-		return GreenPS;
-	return Stock;
+	if (Handle == 0 || Handle != StockHandle)
+		return Stock;
+	IDirect3DPixelShader9 *Twin = SCNVGreenActive != 0 ? GreenPS : StockPS;
+	return Twin != nullptr ? Twin : Stock;
 }
 
 void NightVision::OnShaderDeleted(DWORD Handle)
@@ -107,7 +121,7 @@ void NightVision::OnShaderDeleted(DWORD Handle)
 
 DWORD NightVision::InternalRefs()
 {
-	return GreenPS != nullptr ? 1 : 0;
+	return (StockPS != nullptr) + (GreenPS != nullptr);
 }
 
 void NightVision::Shutdown()

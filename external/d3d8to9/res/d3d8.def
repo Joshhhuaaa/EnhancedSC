@@ -13,3 +13,4 @@ EXPORTS
 	SC_SetNightVisionGreen
 	SC_SetOverlayCallbacks
 	SC_SetGlowChain
+	SC_SetNightVisionChain

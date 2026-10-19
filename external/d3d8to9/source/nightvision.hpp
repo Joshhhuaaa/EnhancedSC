@@ -3,7 +3,7 @@
 #include <d3d9.h>
 #include <windows.h>
 
-// Swaps the night-vision composite for a green twin matching Splinter Cell Essentials.
+// Swaps the night vision composite for a twin with the combiner clamp restored, with an optional green tint matching Splinter Cell Essentials.
 namespace NightVision
 {
 	bool IsCompositeShader(const DWORD *pFunction);

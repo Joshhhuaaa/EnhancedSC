@@ -1245,7 +1245,7 @@ void Dof::OnLeaveWorldRT(IDirect3DDevice9 *Device, IDirect3DSurface9 *RTInterfac
 							Logged = true;
 							std::ofstream Log(Settings::LogPath(), std::ios::app);
 							if (Log)
-								Log << "SC_DOFDEPTH: night-vision composite deferred past the vision/grain composite (left RT "
+								Log << "SC_DOFDEPTH: night vision composite deferred past the vision/grain composite (left RT "
 								    << CurDesc.Width << "x" << CurDesc.Height
 								    << ", world depth rect " << DOFPendingVisionW << "x" << DOFPendingVisionH
 								    << "@" << DOFPendingVisionX << "," << DOFPendingVisionY << ")\n";
