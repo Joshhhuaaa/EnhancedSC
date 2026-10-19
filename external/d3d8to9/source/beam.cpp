@@ -12,7 +12,6 @@
 
 #include "beam.hpp"
 
-#include <assert.h>
 #include <array>
 #include <cmath>
 #include <cstdlib>
@@ -30,7 +29,6 @@ namespace
 	bool  CasterPassViewCaptured = false;
 	int  BeamFixMode = 2;                          // SC_BEAM_FIX
 	int  BeamOcclMode = 0;                         // SC_BEAM_OCCL
-	int OmniCullGates = 7;   // SC_OMNI_CULLFIX_GATES: bit0 G1/G2, bit1 omni zone, bit2 beam-family zone
 
 	struct BeamProjCacheEntry
 	{
@@ -646,7 +644,7 @@ static int __cdecl OmniAwareIntersectFrustum(const void *LightFrustum, const voi
 	return RealIntersectFrustumWithFrustum(LightFrustum, ViewFrustum);
 }
 
-void ApplyOmniCullFixPatch(int Gates)
+void ApplyOmniCullFixPatch()
 {
 	static bool Attempted = false;
 	if (Attempted)
@@ -670,12 +668,7 @@ void ApplyOmniCullFixPatch(int Gates)
 	static const DWORD SiteRVAs[2] = { 0x168C92, 0x168A7A }; // G2 (verdict writer), G1
 	static const char *const SiteNames[2] = { "G2 actor-relevance gate", "G1 shadow-buffer gate" };
 
-	// Bits 1 and 2 drop the zone/PVS cull for that class, which reopens cross-zone light leaks.
-	const bool WantFrustum = (Gates & 1) != 0;
-	const bool WantZoneOmni = (Gates & 2) != 0;
-	const bool WantZoneBeam = (Gates & 4) != 0;
-
-	// Verify every site, even for a disabled half: a foreign build must abort the whole patch.
+	// The zone/PVS cull stays: exempting omni or beam lights from it leaks their light across zones.
 	for (int i = 0; i < 2; ++i)
 		if (std::memcmp(E + SiteRVAs[i], Expect, 6) != 0)
 		{
@@ -685,61 +678,11 @@ void ApplyOmniCullFixPatch(int Gates)
 			return;
 		}
 
-	// Gate Z: an omni/beam light's zone list comes from a walk down its bogus cone, so it zone-culls wrongly.
-	// The 7-byte TEST at 0x168B20 becomes a CALL to a shim that sets ZF=1 for exempt classes (AL is dead here).
-	static const BYTE ZoneOrig[7] = { 0xF6, 0x86, 0xF4, 0x01, 0x00, 0x00, 0x01 };
-	const DWORD ZoneRva = 0x168B20;
-	const bool WantZone = WantZoneOmni || WantZoneBeam;
-	if (std::memcmp(E + ZoneRva, ZoneOrig, 7) != 0)
-	{
-		if (Log)
-			Log << "SC_OMNI_CULLFIX: byte verification FAILED at Z zone/PVS gate "
-			       "(unexpected game build?) -- no patches applied\n";
-		return;
-	}
-
-	// je rel8 counts from the end of the je: entry i of N skips (N-1-i)*4 + 8 bytes to "exempt".
-	BYTE ExemptClasses[5];
-	int NumExempt = 0;
-	if (WantZoneOmni)
-		ExemptClasses[NumExempt++] = 0x1F;                  // LE_EOmniAtten
-	if (WantZoneBeam)
-	{
-		ExemptClasses[NumExempt++] = 0x17;                  // beam family
-		ExemptClasses[NumExempt++] = 0x1A;
-		ExemptClasses[NumExempt++] = 0x22;
-		ExemptClasses[NumExempt++] = 0x25;
-	}
-	BYTE ZoneShim[6 + 5 * 4 + 7 + 1 + 2 + 1];
-	const int ShimLen = 6 + NumExempt * 4 + 11;
-	{
-		int p = 0;
-		const BYTE Head[6] = { 0x8A, 0x86, 0xC4, 0x01, 0x00, 0x00 };
-		std::memcpy(ZoneShim, Head, 6);
-		p = 6;
-		for (int i = 0; i < NumExempt; ++i)
-		{
-			ZoneShim[p++] = 0x3C;                            // cmp al, imm8
-			ZoneShim[p++] = ExemptClasses[i];
-			ZoneShim[p++] = 0x74;                            // je rel8
-			ZoneShim[p++] = static_cast<BYTE>((NumExempt - 1 - i) * 4 + 8);
-		}
-		const BYTE Tail[11] = {
-			0xF6, 0x86, 0xF4, 0x01, 0x00, 0x00, 0x01,        // test byte [esi+0x1F4], 1
-			0xC3,                                            // ret
-			0x39, 0xF6,                                      // exempt: cmp esi, esi
-			0xC3                                             // ret
-		};
-		std::memcpy(ZoneShim + p, Tail, 11);
-		p += 11;
-		assert(p == ShimLen && ShimLen <= static_cast<int>(sizeof(ZoneShim)));
-	}
-
 	RealIntersectFrustumWithFrustum =
 		*reinterpret_cast<int(__cdecl **)(const void *, const void *)>(E + 0x2F00D4);
 
 	bool Ok = true;
-	for (int i = 0; i < 2 && Ok && WantFrustum; ++i)
+	for (int i = 0; i < 2 && Ok; ++i)
 	{
 		BYTE *const Site = E + SiteRVAs[i];
 		BYTE Repl[6];
@@ -757,66 +700,9 @@ void ApplyOmniCullFixPatch(int Gates)
 			FlushInstructionCache(GetCurrentProcess(), Site, 6);
 		}
 	}
-	// Never freed: the patched CALL targets it for the rest of the process.
-	BYTE *ShimMem = nullptr;
-	if (Ok && WantZone)
-	{
-		ShimMem = static_cast<BYTE *>(VirtualAlloc(nullptr, static_cast<SIZE_T>(ShimLen),
-			MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE));
-		if (ShimMem == nullptr)
-		{
-			if (Log)
-				Log << "SC_OMNI_CULLFIX: shim allocation FAILED"
-				    << (WantFrustum ? " -- frustum half already applied, state inconsistent\n"
-				                    : " -- no patches applied\n");
-			return;
-		}
-		std::memcpy(ShimMem, ZoneShim, static_cast<size_t>(ShimLen));
-		DWORD ShimOld = 0;
-		VirtualProtect(ShimMem, static_cast<SIZE_T>(ShimLen), PAGE_EXECUTE_READ, &ShimOld);
-		FlushInstructionCache(GetCurrentProcess(), ShimMem, static_cast<SIZE_T>(ShimLen));
-	}
-	if (Ok && WantZone)
-	{
-		BYTE *const Site = E + ZoneRva;
-		BYTE Repl[7];
-		Repl[0] = 0xE8;
-		const DWORD Rel = reinterpret_cast<DWORD>(ShimMem) -
-		                  (reinterpret_cast<DWORD>(Site) + 5);
-		std::memcpy(Repl + 1, &Rel, 4);
-		Repl[5] = 0x90;
-		Repl[6] = 0x90;
-		DWORD Old = 0;
-		Ok = VirtualProtect(Site, 7, PAGE_EXECUTE_READWRITE, &Old) != 0;
-		if (Ok)
-		{
-			std::memcpy(Site, Repl, 7);
-			VirtualProtect(Site, 7, Old, &Old);
-			FlushInstructionCache(GetCurrentProcess(), Site, 7);
-		}
-	}
 	if (Log)
-	{
-		if (Ok)
-		{
-			Log << "SC_OMNI_CULLFIX: applied (SC_OMNI_CULLFIX_GATES=" << Gates << ")\n"
-			    << "  G1+G2 view-frustum cone cull, omni 0x1F exempt : "
-			    << (WantFrustum ? "ON" : "off") << "\n"
-			    << "  Z zone/PVS cull, omni 0x1F exempt              : "
-			    << (WantZoneOmni ? "ON" : "off") << "\n"
-			    << "  Z zone/PVS cull, beam 0x17/0x1A/0x22/0x25 exempt: "
-			    << (WantZoneBeam ? "ON" : "off") << "\n";
-			if (WantZone)
-			{
-				Log << "  gate-Z shim: " << ShimLen << " bytes, " << NumExempt << " exempt class(es) [";
-				for (int i = 0; i < NumExempt; ++i)
-					Log << (i ? " " : "") << "0x" << std::hex << static_cast<unsigned>(ExemptClasses[i]) << std::dec;
-				Log << "]\n";
-			}
-		}
-		else
-			Log << "SC_OMNI_CULLFIX: VirtualProtect/write FAILED mid-patch -- state inconsistent, report this\n";
-	}
+		Log << (Ok ? "SC_OMNI_CULLFIX: applied (G1+G2 view-frustum cone cull, omni 0x1F exempt)\n"
+		           : "SC_OMNI_CULLFIX: VirtualProtect/write FAILED mid-patch -- state inconsistent, report this\n");
 }
 
 // SC_BEAM_MULTI: D3DDrv gives occlusion only to beam slot 0; relax the test to slot >= 0.
@@ -1088,33 +974,9 @@ namespace Beam
 			if (Val[0] == '1')
 				ApplyBeamMultiPatch();
 		{
-			// strtol, not atoi: a malformed value must not silently disable the whole patch.
-			if (const char *GateVal = Settings::Get("SC_OMNI_CULLFIX_GATES"))
-			{
-				char *End = nullptr;
-				const long Parsed = std::strtol(GateVal, &End, 0); // base 0: accepts 7 and 0x7
-				const bool Valid = (End != GateVal && End != nullptr && *End == '\0' &&
-				                    Parsed >= 0 && Parsed <= 7);
-				OmniCullGates = Valid ? static_cast<int>(Parsed) : 7;
-				if (!Valid)
-				{
-					std::ofstream GLog(Settings::LogPath(), std::ios::app);
-					if (GLog)
-						GLog << "SC_OMNI_CULLFIX_GATES: value \"" << GateVal
-						     << "\" is not an integer in 0..7 -- falling back to 7 (all gates)\n";
-				}
-			}
 			const char *Val = Settings::Get("SC_OMNI_CULLFIX");
-			const bool WantCullFix = (Val == nullptr || Val[0] != '0');
-			if (WantCullFix && OmniCullGates != 0)
-				ApplyOmniCullFixPatch(OmniCullGates); // BEAM
-			else if (WantCullFix)
-			{
-				std::ofstream GLog(Settings::LogPath(), std::ios::app);
-				if (GLog)
-					GLog << "SC_OMNI_CULLFIX: enabled but SC_OMNI_CULLFIX_GATES=0 "
-					        "-- every gate deselected, no patches applied\n";
-			}
+			if (Val == nullptr || Val[0] != '0')
+				ApplyOmniCullFixPatch(); // BEAM
 		}
 		if (const char *Val = Settings::Get("SC_BEAM_GLOWFIX"))
 			if (Val[0] == '1')

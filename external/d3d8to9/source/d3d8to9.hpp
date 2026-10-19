@@ -267,11 +267,7 @@ private:
 	void  DumpShadowCasterMapINTZ(int PassIndex);
 	bool  LightsBlendApplied = false;
 	DWORD SavedLightsEnable = 0, SavedLightsSrc = 0, SavedLightsDst = 0;
-	// UnrealEd never feeds a light color to the shadow-receive path (c41 stays black),
-	// so the editor host gets a neutral c41 (SC_SHADOW_EDITORLIGHT).
 	bool  IsEditorHost = false;
-	bool  EditorLightApplied = false;
-	float SavedC41[4] = {};
 	std::unordered_map<DWORD, std::string> PixelShaderSources;
 	IDirect3DPixelShader9 *GetShadowOverridePS(unsigned char Kind);
 	void ReevaluateShadowPS();
@@ -345,7 +341,7 @@ private:
 	int   BSPSpecDbg = 0;
 	int   BSPSpecRangeWin = 3;
 	int   BSPSpecTexgen = 0;
-	int   BSPSpecVariantMask = 7;                   // SC_BSPSPEC_VARIANTS: bit N = variant N
+	int   BSPSpecVariantMask = 6;                   // bit N = variant N; meshes (0) stay FF, which fades at a light's range where per-pixel cuts off
 	IDirect3DVertexShader9 *BSPSpecVS = nullptr;
 	IDirect3DVertexShader9 *BSPSpecVSNoColor = nullptr;
 	IDirect3DPixelShader9  *BSPSpecPS = nullptr;    // variant 0: opaque (static meshes)

@@ -38,8 +38,8 @@ namespace
 	DWORD ShadowBorderColor = 0x00000000;
 	int  ShadowPSMode = 0;
 	// Native drivers hardware-compare a sampled D24S8 depth texture; DXVK/wined3d return raw
-	// depth, so this path uses INTZ and compares in-shader. Defaults on under Wine.
-	bool ShadowUseINTZ = false;
+	// depth, so INTZ compares in-shader on every host and Windows and Linux render alike.
+	bool ShadowUseINTZ = true;
 	// The game bakes the depth reference in legacy integer units (0..2^bits-1); c15 rescales it.
 	DWORD ShadowMapBitCount = 0;
 	DWORD ShadowMapWidth = 0, ShadowMapHeight = 0;
@@ -69,7 +69,6 @@ namespace
 	// Separate slope bias for BSP fans: the mesh value pushes grazing BSP faces past the far plane.
 	float ShadowSlopeBiasBSP = 0.0f;
 	int   ShadowLightIDSolo = -1; // -1 = all lights
-	float ShadowEditorLight = 1.0f; // c41 rescue level under UnrealEd
 }
 
 const char *ShadowPSKindName(unsigned char Kind)
@@ -813,22 +812,6 @@ bool Direct3DDevice8::BeginShadowDraw(DWORD &SavedBlend)
 
 	LogShadowDrawState();
 
-	// UnrealEd leaves the receive VS light color c41 black, so shadows compute but stay invisible.
-	EditorLightApplied = false;
-	if (IsEditorHost && ShadowPSMode == 2 && ShadowPSOverrideActive)
-	{
-		ProxyInterface->GetVertexShaderConstantF(41, SavedC41, 1);
-		// Only a truly black c41 is rescued; a real light color would be washed out.
-		const bool IsBlack = SavedC41[0] < 0.004f && SavedC41[1] < 0.004f && SavedC41[2] < 0.004f;
-		if (IsBlack)
-		{
-			const float L = ShadowEditorLight;
-			const float C41[4] = { L, L, L, 1.0f };
-			ProxyInterface->SetVertexShaderConstantF(41, C41, 1);
-			EditorLightApplied = true;
-		}
-	}
-
 	if (ShadowPSMode == 1 && ShadowPSOverrideActive)
 	{
 		SavedBlend = MirrorAlphaBlendEnable;
@@ -863,11 +846,6 @@ void Direct3DDevice8::EndShadowDraw(bool BlendOverridden, DWORD SavedBlend)
 		SetRenderStateMirrored(D3DRS_SRCBLEND, SavedLightsSrc);
 		SetRenderStateMirrored(D3DRS_DESTBLEND, SavedLightsDst);
 		LightsBlendApplied = false;
-	}
-	if (EditorLightApplied)
-	{
-		ProxyInterface->SetVertexShaderConstantF(41, SavedC41, 1);
-		EditorLightApplied = false;
 	}
 }
 
@@ -908,7 +886,6 @@ namespace Shadow
 			ShadowZScaleOverride = static_cast<float>(std::atof(Val));
 		if (const char *Val = Settings::Get("SC_SHADOW_UVGUARD"))
 			ShadowUVGuard = (Val[0] != '0' && Val[0] != 'o' && Val[0] != 'O');
-		ShadowUseINTZ = (Settings::WineHost() != nullptr);
 		if (const char *Val = Settings::Get("SC_SHADOW_INTZ"))
 		{
 			if (Val[0] != 'a' && Val[0] != 'A')
@@ -955,8 +932,6 @@ namespace Shadow
 			ShadowSlopeBiasBSP = static_cast<float>(std::atof(Val));
 		if (const char *Val = Settings::Get("SC_SHADOW_BIASCONST"))
 			ShadowBiasConst = static_cast<float>(std::atof(Val));
-		if (const char *Val = Settings::Get("SC_SHADOW_EDITORLIGHT"))
-			ShadowEditorLight = static_cast<float>(std::atof(Val));
 	}
 
 	void LogConfig(std::ostream &Log, bool IsEditorHost)
@@ -970,12 +945,8 @@ namespace Shadow
 		    << " ShadowUVGuard=" << (ShadowUVGuard ? 1 : 0)
 		    << " (1 = out-of-map UV forced shadowed)\n";
 		const char *WineVer = Settings::WineHost();
-		Log << "  WineHost=" << (WineVer != nullptr ? WineVer : "no (native Windows)")
-		    << " -> SC_SHADOW_INTZ auto default = " << (WineVer != nullptr ? 1 : 0) << "\n";
-		Log << "  IsEditorHost=" << (IsEditorHost ? 1 : 0)
-		    << " ShadowEditorLight=" << ShadowEditorLight
-		    << (IsEditorHost ? " (editor receive light-color rescue ACTIVE)" : "")
-		    << "\n";
+		Log << "  WineHost=" << (WineVer != nullptr ? WineVer : "no (native Windows)") << "\n";
+		Log << "  IsEditorHost=" << (IsEditorHost ? 1 : 0) << "\n";
 	}
 
 	void SetMapDesc(DWORD BitCount, DWORD Width, DWORD Height)

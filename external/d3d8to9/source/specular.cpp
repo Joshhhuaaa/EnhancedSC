@@ -1315,7 +1315,7 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 						LoggedMask[Variant] = true;
 						std::ofstream Log(Settings::LogPath(), std::ios::app);
 						if (Log)
-							Log << "SC_BSPSPEC_VARIANTS: variant " << Variant
+							Log << "SC_BSPSPEC_FIX: variant " << Variant
 							    << " masked out (mask=" << BSPSpecVariantMask << ") -- draw left vanilla FF\n";
 					}
 				}
