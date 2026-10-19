@@ -135,7 +135,6 @@
     <ClInclude Include="source\display.hpp" />
     <ClInclude Include="source\dof.hpp" />
     <ClInclude Include="source\fog.hpp" />
-    <ClInclude Include="source\glow.hpp" />
     <ClInclude Include="source\glow_resolution.hpp" />
     <ClInclude Include="source\nightvision.hpp" />
     <ClInclude Include="source\postfx.hpp" />

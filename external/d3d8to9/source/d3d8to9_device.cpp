@@ -15,7 +15,6 @@
 #include "aniso.hpp" // ANISO
 #include "nightvision.hpp" // NIGHTVISION
 #include "fog.hpp" // FOG
-#include "glow.hpp" // GLOW
 #include "glow_resolution.hpp" // GLOW
 #include "smaa.hpp" // SMAA
 #include "debug.hpp" // DEBUG
@@ -185,7 +184,6 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 			SpecFixNormalSrc = 0;
 	}
 	Smaa::Configure(); // SMAA
-	Glow::Configure(); // GLOW
 	Dof::ConfigureDepth(); // DOF
 	Bloom::Configure(); // BLOOM
 	Aniso::Configure(ProxyInterface); // ANISO
@@ -211,7 +209,7 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 			{
 				static const char *const Vars[] =
 					{ "SC_SHADOW_DUMP", "SC_SHADOW_ADDRESS", "SC_SHADOW_BORDERCOLOR", "SC_SHADOW_DEPTHBIAS", "SC_SHADOW_PS", "SC_SHADOW_LIGHTID", "SC_SHADOW_ZSCALE", "SC_SHADOW_UVGUARD", "SC_SHADOW_INTZ", "SC_SHADOW_UNBIAS_TEXEL", "SC_BEAM_FIX", "SC_BEAM_OCCL", "SC_BEAM_CULLFIX", "SC_BEAM_MULTI", "SC_BEAM_GLOWFIX", "SC_OMNI_CULLFIX", "SC_OMNI_CULLFIX_GATES",
-					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SHADOW_EDITORLIGHT", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_BLOOM", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_SCALE", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_VARIANTS", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_BSPSPEC_XBOX", "SC_EGLOW_SELFLIT", "SC_GLOW_PREFILTER", "SC_GLOW_SOFTCND", "SC_GLOW_GAIN", "SC_GLOW_BIAS", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
+					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SHADOW_EDITORLIGHT", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_BLOOM", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_SCALE", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_VARIANTS", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_BSPSPEC_XBOX", "SC_EGLOW_SELFLIT", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
 				for (const char *V : Vars)
 				{
 					const char *Val = Settings::Get(V);
@@ -275,7 +273,6 @@ Direct3DDevice8::~Direct3DDevice8()
 	Shadow::Shutdown(); // SHADOW
 	Beam::Shutdown(); // BEAM
 	NightVision::Shutdown(); // NIGHTVISION
-	Glow::Shutdown(); // GLOW
 	GlowResolution::Shutdown(); // GLOW
 	if (SpecFixVS != nullptr)
 	{
@@ -377,7 +374,6 @@ DWORD Direct3DDevice8::InternalDeviceRefs() const
 		++Refs;
 	if (SpecFixDebugTex != nullptr)
 		++Refs;
-	Refs += Glow::InternalRefs(); // GLOW
 	Refs += GlowResolution::InternalRefs(); // GLOW
 	Refs += NightVision::InternalRefs(); // NIGHTVISION
 	Refs += PostFX::InternalDeviceRefs(); // POSTFX
@@ -445,8 +441,6 @@ void Direct3DDevice8::ReleaseInternalDeviceObjects()
 
 	PostFX::Shutdown(); // POSTFX
 	Dof::ReleaseDepthStandIn(ProxyInterface); // DOF
-	Glow::OnDeviceLost(); // GLOW
-	Glow::Shutdown(); // GLOW
 	GlowResolution::Shutdown(); // GLOW
 	NightVision::Shutdown(); // NIGHTVISION
 	Overlay::OnDeviceDestroy(); // OVERLAY
@@ -2043,17 +2037,12 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawPrimitive(D3DPRIMITIVETYPE Primit
 		Cap.Indexed = false; Cap.StartVertex = StartVertex;
 		MaybeCaptureSpecularDraw(Cap);
 	}
-	// The glow-extraction quad arrives as a non-indexed strip.
-	IDirect3DBaseTexture9 *GlowSavedTex = nullptr; // GLOW
-	IDirect3DPixelShader9 *GlowSavedPS = nullptr;  // GLOW
-	Glow::OnBeginDraw(ProxyInterface, PrimitiveType, StartVertex, PrimitiveCount, false, GlowSavedTex, GlowSavedPS); // GLOW
 	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
 	Fog::State FogSaved; // FOG
 	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
 		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
 	ProxyInterface->DrawPrimitive(PrimitiveType, StartVertex, PrimitiveCount);
 	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
-	Glow::OnEndDraw(ProxyInterface, GlowSavedTex, GlowSavedPS); // GLOW
 	EndSpecFixDraw(SpecSaved);
 	EndCasterBSPDraw(CasterBSPOverridden);
 	EndBeamDraw(BeamTTFFOverridden, SavedTTFF, BeamPSOverridden);
@@ -2083,17 +2072,12 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawIndexedPrimitive(D3DPRIMITIVETYPE
 		Cap.StartIndex = StartIndex; Cap.BaseVertexIndex = CurrentBaseVertexIndex;
 		MaybeCaptureSpecularDraw(Cap);
 	}
-	// In case another build submits the extraction quad as a DIP.
-	IDirect3DBaseTexture9 *GlowSavedTex = nullptr; // GLOW
-	IDirect3DPixelShader9 *GlowSavedPS = nullptr;  // GLOW
-	Glow::OnBeginDraw(ProxyInterface, PrimitiveType, 0, 0, true, GlowSavedTex, GlowSavedPS); // GLOW
 	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
 	Fog::State FogSaved; // FOG
 	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
 		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
 	ProxyInterface->DrawIndexedPrimitive(PrimitiveType, CurrentBaseVertexIndex, MinIndex, NumVertices, StartIndex, PrimitiveCount);
 	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
-	Glow::OnEndDraw(ProxyInterface, GlowSavedTex, GlowSavedPS); // GLOW
 	EndSpecFixDraw(SpecSaved);
 	EndBeamDraw(BeamTTFFOverridden, SavedTTFF, BeamPSOverridden);
 	EndShadowDraw(BlendOverridden, SavedBlend);
@@ -2929,9 +2913,6 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreatePixelShader(const DWORD *pFunct
 	// The stock shader is created untouched; the green twin is built at the end.
 	const bool NVComposite = NightVision::IsCompositeShader(pFunction); // NIGHTVISION
 
-	// Created untouched; the handle lets the draw-time redirect recognise its draws.
-	const bool GlowExtract = Glow::IsExtractShader(pFunction); // GLOW
-
 	ID3DXBuffer *Disassembly = nullptr, *Assembly = nullptr, *ErrorBuffer = nullptr;
 
 	HRESULT hr = D3DERR_INVALIDCALL;
@@ -3412,9 +3393,6 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreatePixelShader(const DWORD *pFunct
 				<< " (handle 0x" << std::hex << *pHandle << std::dec << ")\n";
 		}
 
-		if (GlowExtract)
-			Glow::OnExtractCreated(ProxyInterface, *pHandle, pFunction); // GLOW
-
 		if (NVComposite)
 			NightVision::OnCompositeCreated(ProxyInterface, *pHandle); // NIGHTVISION
 	}
@@ -3425,15 +3403,12 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetPixelShader(DWORD Handle)
 {
 	// The game-visible handle bookkeeping below is untouched by the substitution.
 	IDirect3DPixelShader9 *Bind = NightVision::OnBind(Handle, reinterpret_cast<IDirect3DPixelShader9 *>(Handle)); // NIGHTVISION
-	Bind = Glow::OnBind(Handle, Bind); // GLOW
 
 	const HRESULT hr = ProxyInterface->SetPixelShader(Bind);
 	if (FAILED(hr))
 		return hr;
 
 	CurrentPixelShaderHandle = Handle;
-
-	Glow::OnBound(Handle); // GLOW
 
 	// A fingerprinted shadow-receive shader with a map bound gets our override.
 	Shadow::SetPSOverrideActive(false); // SHADOW
@@ -3463,7 +3438,6 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DeletePixelShader(DWORD Handle)
 
 	Shadow::OnPSDeleted(Handle); // SHADOW
 	PixelShaderSources.erase(Handle);
-	Glow::OnShaderDeleted(Handle); // GLOW
 
 	NightVision::OnShaderDeleted(Handle); // NIGHTVISION
 

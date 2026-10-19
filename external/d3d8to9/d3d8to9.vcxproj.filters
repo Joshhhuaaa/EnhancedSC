@@ -73,7 +73,6 @@
     <ClInclude Include="source\debug.hpp" />
     <ClInclude Include="source\bloom.hpp" />
     <ClInclude Include="source\fog.hpp" />
-    <ClInclude Include="source\glow.hpp" />
     <ClInclude Include="source\glow_resolution.hpp" />
     <ClInclude Include="source\nightvision.hpp" />
     <ClInclude Include="source\postfx.hpp" />
