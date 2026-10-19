@@ -298,6 +298,27 @@ function DrawIcon(ECanvas Canvas, int iconIndex, int xBoxPos, int yBoxPos, int b
     Canvas.Style = ERenderStyle.STY_Normal;
 }
 
+// Joshua - Native Add measures YSpace with GCanvas, which is transient and None after a load until the first Draw,
+// so a line added in between is stored as 0. Measure it here instead, the caller sets the clip zone the text wraps to.
+function float GetTextHeight(ECanvas Canvas, EListNode Node, float yLen)
+{
+	local ETransmissionObj T;
+	local float Height;
+
+	while (Node != None)
+	{
+		T = ETransmissionObj(Node.Data);
+		if (T != None)
+		{
+			if (T.YSpace <= 0)
+				T.YSpace = Canvas.GetNbStringLines(T.Data, 1.0f) * yLen;
+			Height += T.YSpace;
+		}
+		Node = Node.NextNode;
+	}
+	return Height;
+}
+
 function ScrollText(ECanvas Canvas, float _yLen, int iNbrOfBoxLine, int iNbrOfLine, String _MyText)
 {
 	local int iStartLine, iEndLine, i;
@@ -403,9 +424,6 @@ state() StandardDisplay
         local ETransmissionObj T, TT;
 		local bool bIsAGoal;
 		local String MyLine;
-		// Joshua - Fix bug causing incorrect communication box height when loading a save
-		local EListNode TempNode;
-		local ETransmissionObj TempT;
 
 		GCanvas = Canvas;
 
@@ -422,27 +440,10 @@ state() StandardDisplay
 		}
 		else
 		{
-			// Joshua - Calculate height from text content directly
-			// This fixes a bug where GetCurrentSize/YSpace returns wrong value after loading a save
+			// Joshua - Replaces GetCurrentSize, which sums a YSpace that can be 0 after a load
 			SetClipZone(Canvas);
-			height = 0;
-			TempNode = Node;
-
-			while (TempNode != None)
-			{
-				TempT = ETransmissionObj(TempNode.Data);
-				if (TempT != None)
-				{
-					// Joshua - If YSpace is 0/invalid after a load, recalculate and store it
-					if (TempT.YSpace <= 0)
-						TempT.YSpace = Canvas.GetNbStringLines(TempT.Data, 1.0f) * yLen;
-
-					height += TempT.YSpace;
-				}
-				TempNode = TempNode.NextNode;
-			}
+			height = GetTextHeight(Canvas, Node, yLen);
 			ResetClipZone(Canvas);
-			// Joshua - End of fix
 
 			// Joshua - Add one line of padding at bottom for NPC transmissions
 			if (CurrentTransmission == TR_NPCS)
@@ -707,39 +708,20 @@ state s_Menu
         local float height;
         local int xTextPos, yTextPos;
         local ETransmissionObj T;
-		// Joshua - Fix bug causing incorrect communication box height when loading a saved game
-		local float xLen, yLen;
-        local EListNode TempNode;
-        local ETransmissionObj TempT;
+		local float xLen, yLen; // Joshua - yLen for GetTextHeight
 
         Canvas.Font = Canvas.ETextFont;
-        Canvas.TextSize("T", xLen, yLen); // Joshua - Ensure yLen is set for accurate text height
+        Canvas.TextSize("T", xLen, yLen);
 
         // Get Current Transmission Node //
         Node = GetCurrentNode();
 
-        // Joshua - Calculate height from text content directly
-        // This fixes a bug where GetCurrentSize returns wrong value after loading a save
+        // Joshua - Replaces GetCurrentSize, which sums a YSpace that can be 0 after a load
         Canvas.SetOrigin(640 - COMBOX_WIDTH - eGame.HUD_OFFSET_X + 7,eGame.HUD_OFFSET_Y + 7);
         Canvas.SetPos(0,0);
         Canvas.SetClip(COMBOX_WIDTH - 16 - ICON_WIDTH,480);
-
-        height = 0;
-        TempNode = Node;
-        while (TempNode != None)
-        {
-            TempT = ETransmissionObj(TempNode.Data);
-            if (TempT != None)
-            {
-                if (TempT.YSpace > 0)
-                    height += TempT.YSpace;
-                else
-                    height += Canvas.GetNbStringLines(TempT.Data, 1.0f) * yLen;
-            }
-            TempNode = TempNode.NextNode;
-        }
+        height = GetTextHeight(Canvas, Node, yLen);
         ResetClipZone(Canvas);
-		// Joshua - End of fix
 
         if (height < MIN_COMBOX_HEIGHT)
             height = MIN_COMBOX_HEIGHT;
@@ -773,12 +755,7 @@ state s_Menu
                 Canvas.SetPos(xTextPos,yTextPos);
 			    Canvas.DrawText(T.Data,false);
 
-			    // Joshua - Use T.YSpace if valid, otherwise calculate from text height
-			    // This fixes a bug where YSpace is wrong/zero after loading a save
-			    if (T.YSpace > 0)
-			        yTextPos += T.YSpace;
-			    else
-			        yTextPos += Canvas.GetNbStringLines(T.Data, 1.0f) * yLen;
+			    yTextPos += T.YSpace;
 
 			    Node      = Node.NextNode;
             }
