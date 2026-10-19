@@ -548,7 +548,7 @@ static std::string BuildBSPSpecVSSource(bool HasColor, int Texgen)
 }
 
 // PS constants start at c16 so the game's ps_1_1 constants (c0-c7) survive; c40+ belongs to the shadow PS.
-// Variant 0 = opaque static-mesh composite, 1 = additive BSP overlay (SRCALPHA:ONE, gloss alpha).
+// Variant 0 = opaque staticmesh composite, 1 = additive BSP overlay (SRCALPHA:ONE, gloss alpha).
 static std::string BuildBSPSpecPSSource(bool Additive, int RangeWin, int Dbg)
 {
 	std::string Src;
@@ -645,7 +645,8 @@ static std::string BuildBSPSpecPSSource(bool Additive, int RangeWin, int Dbg)
 	}
 	// c29 viz replaces the output with green; an additive tint would be hidden by the gloss alpha.
 	if (Additive)
-		Src += "mul r7.xyz, r8, r10\n"
+		Src += "lrp r6.xyz, c31.y, c31.z, r8\n" // Xbox adds base.a * E unlit: D = 0.25 cancels the 4X
+		       "mul r7.xyz, r6, r10\n"
 		       "mul_sat r7.xyz, r7, c30.w\n"
 		       "lrp r4.xyz, c29.w, c29, r7\n"
 		       "mov r4.w, r11.w\n"         // gloss alpha; the SRCALPHA:ONE blend applies it
@@ -801,7 +802,8 @@ static std::string BuildBSPSpecPSLMSource()
 	"mul_sat r3.xyz, r3, c30.z\n"
 	"mul r7.xyz, r1, c31.x\n"
 	"max r7.xyz, r7, v3\n"         // D = max(FF diffuse, lm) -- FF where FF is lit
-	"mul r4.xyz, r7, r2\n"
+	"lrp r6.xyz, c31.y, c31.z, r7\n" // Xbox adds base.a * E unlit: D = 0.25 cancels the 4X
+	"mul r4.xyz, r6, r2\n"
 	"mul_sat r4.xyz, r4, c30.w\n"
 	"mul r4.xyz, r4, r0.w\n"
 	"add_sat r5.xyz, r3, r4\n"
@@ -1030,7 +1032,7 @@ bool Direct3DDevice8::UploadBSPSpecConstants()
 	const float Tint[4] = { 0.0f, Viz, 0.0f, Viz };
 	ProxyInterface->SetPixelShaderConstantF(29, Tint, 1);
 	// c30 is def'd in the shaders, so only c31 (SC_BSPSPEC_LMSCALE) needs setting.
-	const float LMScale[4] = { BSPSpecLMScale, 0.0f, 0.0f, 0.0f };
+	const float LMScale[4] = { BSPSpecLMScale, BSPSpecXbox ? 1.0f : 0.0f, 0.25f, 0.0f };
 	ProxyInterface->SetPixelShaderConstantF(31, LMScale, 1);
 	return true;
 }
@@ -1441,10 +1443,14 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 		return;
 	}
 
+	// Xbox draws the BSP Specular pass as plain E * mask; the 4*D*E form is the staticmesh one,
+	// and the captured light batch belongs to whichever mesh drew last, not to this surface.
+	const bool PlainBSPSpec = S.BSPSurface && BSPSpecXbox != 0;
+
 	// Gen 0 = no actor batch captured yet. Viz mode keeps the flat VS for comparability.
 	IDirect3DVertexShader9 *Shader = nullptr;
 	bool LitPath = false;
-	if (SpecFixLights && g_SpecFixLightPatchLive && g_EngineLightGen != 0 && SpecFixMode == 1)
+	if (!PlainBSPSpec && SpecFixLights && g_SpecFixLightPatchLive && g_EngineLightGen != 0 && SpecFixMode == 1)
 	{
 		Shader = GetSpecFixVSLit();
 		LitPath = (Shader != nullptr);
@@ -1503,13 +1509,16 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 
 	// The base passes already drew 2*B*D, so add only the reference's reflection term Ba * 4*D*E,
 	// where Ba is the base texture's painted gloss alpha.
-	S.St0Op = ColorOp;
-	S.St0A1 = ColorA1;
-	ProxyInterface->GetTextureStageState(0, D3DTSS_COLORARG2, &S.St0A2);
-	ProxyInterface->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE4X);
-	ProxyInterface->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
-	ProxyInterface->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TEXTURE);
-	S.Stage0Forced = true;
+	if (!PlainBSPSpec)
+	{
+		S.St0Op = ColorOp;
+		S.St0A1 = ColorA1;
+		ProxyInterface->GetTextureStageState(0, D3DTSS_COLORARG2, &S.St0A2);
+		ProxyInterface->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE4X);
+		ProxyInterface->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
+		ProxyInterface->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TEXTURE);
+		S.Stage0Forced = true;
+	}
 
 	// Stage 0's sampler carries base-texture mips, which blur the envmap; the reference samples top-mip.
 	ProxyInterface->GetSamplerState(0, D3DSAMP_MIPFILTER, &S.SavedMip0);
@@ -1549,14 +1558,16 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 
 	if (Debug::DumpEnabled())
 	{
-		static int Logged = 0;
-		if (Logged < 8)
+		static int Logged[2] = { 0, 0 };
+		int &N = Logged[S.BSPSurface ? 1 : 0];
+		if (N < 8)
 		{
-			++Logged;
+			++N;
 			std::ofstream Log(Settings::LogPath(), std::ios::app);
 			if (Log)
-				Log << "SC_SPECFIX: reflection VS applied to specular pass draw (#" << Logged
-				    << (S.Stage1Forced ? ", mask re-applied" : ", no mask") << ")\n";
+				Log << "SC_SPECFIX: reflection VS applied to " << (S.BSPSurface ? "BSP" : "mesh") << " specular pass draw (#" << N
+				    << (S.Stage1Forced ? ", mask re-applied" : ", no mask")
+				    << (PlainBSPSpec ? ", plain E" : "") << ")\n";
 		}
 	}
 }

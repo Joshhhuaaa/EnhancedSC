@@ -353,6 +353,8 @@ private:
 	// Variant 2, packed lightmapped BSP: D3DDrv never modulates its specular by the
 	// lightmap, so it is replaced with sat(sat(2*base*lm) + sat(4*lm*E)).
 	float BSPSpecLMScale = 1.0f;
+	// SC_BSPSPEC_XBOX: Xbox BSP specular is an unlit base.a * E, lit surface or not.
+	int   BSPSpecXbox = 1;
 	IDirect3DVertexShader9 *BSPSpecVS2 = nullptr;
 	IDirect3DVertexShader9 *BSPSpecVS2NoColor = nullptr;
 	IDirect3DPixelShader9  *BSPSpecPSLM = nullptr;
@@ -386,6 +388,7 @@ private:
 		bool  VizBlendForced = false;
 		DWORD SavedBlendEnable = 0;
 		bool  BSPSpecOverridden = false;
+		bool  BSPSurface = false; // in: BSP facets are the only non-indexed TRIANGLEFAN draws
 	};
 	void BeginSpecFixDraw(SpecFixState &S);
 	void EndSpecFixDraw(const SpecFixState &S);
