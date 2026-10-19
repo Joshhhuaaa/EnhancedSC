@@ -964,23 +964,27 @@ namespace Beam
 
 	void ConfigureEnginePatches()
 	{
-		if (const char *Val = Settings::Get("SC_BEAM_CULLFIX"))
 		{
-			const int Mode = std::atoi(Val);
+			const char *Val = Settings::Get("SC_BEAM_CULLFIX");
+			const int Mode = (Val != nullptr) ? std::atoi(Val) : 1;
 			if (Mode >= 1 && Mode <= 3)
 				ApplyBeamCullFixPatch(Mode);
 		}
-		if (const char *Val = Settings::Get("SC_BEAM_MULTI"))
-			if (Val[0] == '1')
+		{
+			const char *Val = Settings::Get("SC_BEAM_MULTI");
+			if (Val == nullptr || Val[0] != '0')
 				ApplyBeamMultiPatch();
+		}
 		{
 			const char *Val = Settings::Get("SC_OMNI_CULLFIX");
 			if (Val == nullptr || Val[0] != '0')
 				ApplyOmniCullFixPatch(); // BEAM
 		}
-		if (const char *Val = Settings::Get("SC_BEAM_GLOWFIX"))
-			if (Val[0] == '1')
+		{
+			const char *Val = Settings::Get("SC_BEAM_GLOWFIX");
+			if (Val == nullptr || Val[0] != '0')
 				ApplyBeamGlowFixPatch();
+		}
 	}
 
 	void Shutdown()

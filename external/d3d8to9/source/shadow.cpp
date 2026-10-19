@@ -36,7 +36,7 @@ namespace
 
 	int   ShadowAddressMode = 0;                             // 0 = off/passthrough, 1 = clamp, 2 = border
 	DWORD ShadowBorderColor = 0x00000000;
-	int  ShadowPSMode = 0;
+	int  ShadowPSMode = 2;
 	// Native drivers hardware-compare a sampled D24S8 depth texture; DXVK/wined3d return raw
 	// depth, so INTZ compares in-shader on every host and Windows and Linux render alike.
 	bool ShadowUseINTZ = true;
@@ -47,7 +47,7 @@ namespace
 	bool ShadowUVGuard = true;
 	// 0 hard, 1 soft (texel-space taps), 2 world (light-space taps: penumbra independent of resolution),
 	// 3 tent (5x5 texel tent with receiver-plane depth bias, INTZ only).
-	int   ShadowFilterMode = 0;
+	int   ShadowFilterMode = 3;
 	float ShadowFilterRadius = 0.5f;
 	float ShadowFilterWorld = 1.0f;
 	// World-mode tap spread ceiling, in texels.
@@ -57,15 +57,15 @@ namespace
 	// Added to the depth reference to undo the Zbias the game bakes into its projection.
 	float ShadowUnbias = 0.0f;
 	// Unbias scaled by texel size (reference 4096): PCF self-shadow error grows with texel size.
-	float ShadowUnbiasTexel = 0.0f;
+	float ShadowUnbiasTexel = 0.0002f;
 	float MapWidthOrDefault()  { return (ShadowMapWidth  != 0) ? static_cast<float>(ShadowMapWidth)  : 1024.0f; }
 	float MapHeightOrDefault() { return (ShadowMapHeight != 0) ? static_cast<float>(ShadowMapHeight) : 512.0f; }
 	float EffectiveShadowUnbias()
 	{
 		return ShadowUnbias + ShadowUnbiasTexel * (4096.0f / MapWidthOrDefault());
 	}
-	float ShadowSlopeBias = 0.0f; // nonzero replaces the game's D3DRS_ZBIAS
-	float ShadowBiasConst = 0.0f;
+	float ShadowSlopeBias = 2.0f; // nonzero replaces the game's D3DRS_ZBIAS
+	float ShadowBiasConst = 0.0002f;
 	// Separate slope bias for BSP fans: the mesh value pushes grazing BSP faces past the far plane.
 	float ShadowSlopeBiasBSP = 0.0f;
 	int   ShadowLightIDSolo = -1; // -1 = all lights

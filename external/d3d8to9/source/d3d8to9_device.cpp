@@ -106,12 +106,6 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 		if (SpecFixMode < 0 || SpecFixMode > 2)
 			SpecFixMode = 1;
 	}
-	if (const char *Val = Settings::Get("SC_SPECFIX_SCALE"))
-	{
-		SpecFixScale = static_cast<float>(std::atof(Val));
-		if (SpecFixScale < 0.0f) SpecFixScale = 0.0f;
-		if (SpecFixScale > 4.0f) SpecFixScale = 4.0f;
-	}
 	// Bit 0 negates the reflection x, bit 1 y.
 	if (const char *Val = Settings::Get("SC_SPECFIX_FLIP"))
 	{
@@ -154,13 +148,17 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 			BSPSpecTexgen = 0;
 	}
 	Fog::Configure(); // FOG
-	if (const char *Val = Settings::Get("SC_BSPSPEC_SHADOWSPEC"))
-		if (Val[0] == '1')
+	{
+		const char *Val = Settings::Get("SC_BSPSPEC_SHADOWSPEC");
+		if (Val == nullptr || Val[0] != '0')
 			ApplyBSPSpecShadowPatch();
+	}
 	// Skeletal-mesh glow sections render unlit, as on Xbox, so glows still bloom in 0-light rooms.
-	if (const char *Val = Settings::Get("SC_EGLOW_SELFLIT"))
-		if (Val[0] == '1')
+	{
+		const char *Val = Settings::Get("SC_EGLOW_SELFLIT");
+		if (Val == nullptr || Val[0] != '0')
 			ApplyEGlowSelfLitPatch();
+	}
 	// c31.x in the variant-2 PS.
 	if (const char *Val = Settings::Get("SC_BSPSPEC_LMSCALE"))
 	{
@@ -202,7 +200,7 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 			{
 				static const char *const Vars[] =
 					{ "SC_SHADOW_DUMP", "SC_SHADOW_ADDRESS", "SC_SHADOW_BORDERCOLOR", "SC_SHADOW_DEPTHBIAS", "SC_SHADOW_PS", "SC_SHADOW_LIGHTID", "SC_SHADOW_ZSCALE", "SC_SHADOW_UVGUARD", "SC_SHADOW_INTZ", "SC_SHADOW_UNBIAS_TEXEL", "SC_BEAM_FIX", "SC_BEAM_OCCL", "SC_BEAM_CULLFIX", "SC_BEAM_MULTI", "SC_BEAM_GLOWFIX", "SC_OMNI_CULLFIX",
-					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_BLOOM", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_SCALE", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_BSPSPEC_XBOX", "SC_EGLOW_SELFLIT", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
+					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_BLOOM", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_BSPSPEC_XBOX", "SC_EGLOW_SELFLIT", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
 				for (const char *V : Vars)
 				{
 					const char *Val = Settings::Get(V);

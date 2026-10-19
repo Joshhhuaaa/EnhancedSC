@@ -327,17 +327,17 @@ private:
 
 	// The Echelon-lit envmap pass binds a passthrough VS but was written for FF reflection
 	// texgen, so the envmap smears; a replacement VS emulates the texgen (SC_SPECFIX).
-	int   SpecFixMode = 0;                         // SC_SPECFIX: 0 off, 1 on, 2 coordinate viz
-	float SpecFixScale = 1.0f;
+	int   SpecFixMode = 1;                         // SC_SPECFIX: 0 off, 1 on, 2 coordinate viz
+	float SpecFixScale = 0.456f;                   // flat D = c41 x this; fit of FF per-vertex D / c41, used only when the lit path can't run
 	int   SpecFixFlip = 0;                         // SC_SPECFIX_FLIP: bit0 -x, bit1 -y
 	int   SpecFixNormalSrc = 0;
 	// Per-vertex D via an Engine.dll/D3DDrv.dll patch; a flat c41 was off by 0.75x..1.85x.
-	bool  SpecFixLights = false;
+	bool  SpecFixLights = true;
 	// SC_BSPSPEC_TEST: diagnostic brightness A/B on the FF BSP specular composite.
 	int   BSPSpecTest = 0;
 	// SC_BSPSPEC_FIX: per-vertex D on huge BSP polys interpolates to black, so D is
 	// evaluated per pixel instead, as on Xbox.
-	int   BSPSpecFix = 0;
+	int   BSPSpecFix = 1;
 	int   BSPSpecDbg = 0;
 	int   BSPSpecRangeWin = 3;
 	int   BSPSpecTexgen = 0;

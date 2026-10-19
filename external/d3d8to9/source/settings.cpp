@@ -22,9 +22,15 @@ std::string Settings::Path(const char *Filename)
 	return Path;
 }
 
+// An empty path makes every log stream fail to open, so nothing is written.
 std::string Settings::LogPath()
 {
-	return Path("sc_wrapper.log");
+	static const bool Enabled = []
+	{
+		const char *Val = Get("SC_LOG");
+		return Val != nullptr && Val[0] != '0';
+	}();
+	return Enabled ? Path("sc_wrapper.log") : std::string();
 }
 
 // Environment first so a one-off test needs no ini edit.
