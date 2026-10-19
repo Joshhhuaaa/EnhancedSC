@@ -3,5 +3,6 @@
 class SteamDeckFeatures final
 {
 public:
-    static void Toggle();
+    static void Initialize();
+    static void Tick();
 };

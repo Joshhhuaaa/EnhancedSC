@@ -4,6 +4,8 @@
 #include "hook_dlls.hpp"
 #include "helper.hpp"
 #include "logging.hpp"
+#include "script_bool_reader.hpp"
+#include "display_mode.hpp"
 
 #include <mmdeviceapi.h>
 #include <audiopolicy.h>
@@ -14,10 +16,36 @@
 namespace
 {
     constexpr DWORD kPollMs = 100;
+    constexpr const wchar_t* kPropPause = L"bPauseOnFocusLoss";
 
-    bool          g_focusLost     = false;
+    volatile bool g_focusLost        = false;
+    volatile bool g_frozen           = false;
+    volatile bool g_capNextDelta     = false;
+    volatile bool g_pauseOnFocusLoss = true;
+    volatile bool g_fullscreen       = false;
     HWND volatile g_viewportWnd   = nullptr; // WinDrv's window, learned from its first hooked call
     volatile bool g_wasForeground = false;   // set once that window has been foreground
+
+    constexpr ptrdiff_t kDareSoundPaused = 0x64; // UDareAudioSubsystem, set by PauseSound, cleared by ResumeSound
+
+    using SndVoidFn = void(__cdecl*)();
+    SndVoidFn        g_pauseAllSounds  = nullptr; // SND_fn_vPauseAllSoundObjectTypes
+    SndVoidFn        g_resumeAllSounds = nullptr; // SND_fn_vResumeAllSoundObjectTypes
+    SafetyHookInline g_dareUpdateHook{};
+    void* volatile   g_dareAudio = nullptr;
+
+    void __fastcall DareUpdate_Hook(void* self, void*)
+    {
+        g_dareAudio = self;
+        g_dareUpdateHook.thiscall<void>(self);
+    }
+
+    // The in-game menu and inventory pause voices per type without a pause level, which the global resume would undo
+    bool GameSoundPaused()
+    {
+        void* dare = g_dareAudio;
+        return dare != nullptr && *reinterpret_cast<volatile int*>(static_cast<char*>(dare) + kDareSoundPaused) != 0;
+    }
 
     bool GameIsForeground()
     {
@@ -135,6 +163,7 @@ namespace
         CoInitializeEx(nullptr, COINIT_MULTITHREADED);
         SessionSilencer silencer;
         silencer.RepairSilent();
+        bool voicesFrozen = false;
         for (;;)
         {
             const bool focused = GameIsForeground();
@@ -144,14 +173,31 @@ namespace
             {
                 g_focusLost = !focused;
                 if (!focused)
+                    g_capNextDelta = true;
+                if (!focused)
                 {
-                    silencer.Silence();
-                    spdlog::info("[FocusLoss] focus lost - {}", silencer.Active() ? "silenced" : "silencing failed");
+                    // Minimized exclusive fullscreen stops ticking on its own; elsewhere the engine tick is skipped.
+                    // DARE plays on its own thread either way, so its voices are frozen in place and the silencer
+                    // catches the rest, or a Speech() line would finish unseen.
+                    g_frozen = g_fullscreen || g_pauseOnFocusLoss;
+                    voicesFrozen = g_frozen && g_pauseAllSounds != nullptr && g_resumeAllSounds != nullptr && !GameSoundPaused();
+                    if (voicesFrozen)
+                        g_pauseAllSounds();
+                    if (g_frozen)
+                        silencer.Silence();
+                    spdlog::info("[FocusLoss] focus lost - {}{}", voicesFrozen ? "frozen, voices paused, " : g_frozen ? "frozen, " : "",
+                                 silencer.Active() ? "silenced" : g_frozen ? "silencing failed" : "running in the background");
                 }
-                else if (silencer.Active())
+                else
                 {
-                    silencer.Restore();
-                    spdlog::info("[FocusLoss] focus gained - restored");
+                    g_frozen = false;
+                    if (voicesFrozen)
+                        g_resumeAllSounds();
+                    if (voicesFrozen || silencer.Active())
+                        spdlog::info("[FocusLoss] focus gained - {}", voicesFrozen ? "voices resumed, restored" : "restored");
+                    voicesFrozen = false;
+                    if (silencer.Active())
+                        silencer.Restore();
                 }
             }
             Sleep(kPollMs);
@@ -196,8 +242,51 @@ namespace
     }
 }
 
+void FocusLoss::Tick()
+{
+    g_pauseOnFocusLoss = ScriptBoolReader::Read(kPropPause);
+    g_fullscreen       = DisplayMode::Current() == 0; // DM_Fullscreen
+}
+
+bool FocusLoss::Frozen()
+{
+    return g_frozen;
+}
+
+// Restored from minimized fullscreen, the first tick carries the whole time away as one step, which runs
+// time-driven script (the comms box scroll) past its end
+float FocusLoss::CapResumeDelta(float deltaTime)
+{
+    constexpr float kMaxResumeDelta = 0.1f;
+    if (!g_capNextDelta)
+        return deltaTime;
+    g_capNextDelta = false;
+    if (deltaTime <= kMaxResumeDelta)
+        return deltaTime;
+    spdlog::info("[FocusLoss] resume time step {:.3f}s capped to {:.1f}s", deltaTime, kMaxResumeDelta);
+    return kMaxResumeDelta;
+}
+
+void FocusLoss::InitDareAudioHooks()
+{
+    // DareAudio links the SND DLL statically, so it is loaded here even if its own init hasn't run yet
+    if (HMODULE snd = GetModuleHandleA("SNDDSound3DDLL_VBR.dll"))
+    {
+        g_pauseAllSounds  = reinterpret_cast<SndVoidFn>(GetProcAddress(snd, "SND_fn_vPauseAllSoundObjectTypes"));
+        g_resumeAllSounds = reinterpret_cast<SndVoidFn>(GetProcAddress(snd, "SND_fn_vResumeAllSoundObjectTypes"));
+    }
+    if (auto* update = GetProcAddress(g_GameDLLs.DareAudio, "?Update@UDareAudioSubsystem@@UAEXXZ"))
+        g_dareUpdateHook = safetyhook::create_inline(update, &DareUpdate_Hook);
+
+    spdlog::log((g_pauseAllSounds && g_resumeAllSounds && g_dareUpdateHook) ? spdlog::level::info : spdlog::level::warn,
+        "[FocusLoss] fullscreen voice freeze: SND pause/resume={} DARE Update={}",
+        (g_pauseAllSounds && g_resumeAllSounds) ? "found" : "MISSING", g_dareUpdateHook ? "hooked" : "FAILED");
+}
+
 void FocusLoss::Initialize()
 {
+    ScriptBoolReader::RegisterBool(kPropPause, true);
+
     HANDLE thread = CreateThread(nullptr, 0, PollThread, nullptr, 0, nullptr);
     if (thread != nullptr)
         CloseHandle(thread);

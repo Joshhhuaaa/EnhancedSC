@@ -292,8 +292,8 @@ var(Enhanced) config int MaxFPS;
 var(Enhanced) config bool bSkipIntroVideos;
 var(Enhanced) config bool bDisableMenuIdleTimer; // Joshua - Disables inactivity videos
 var(Enhanced) config bool bCheckForUpdates;
-var(Enhanced) config bool bSteamDeckMode; // Joshua - Block opening links on Steam Deck as it will crash the game
-var(Enhanced) int bWidescreenMode; // Joshua - Written natively by EnhancedSC
+var bool bSteamDeckMode; // Joshua - Block opening links on Steam Deck as it will crash the game
+var int bWidescreenMode; // Joshua - Written natively by EnhancedSC
 
 //----------------------------------------[FSchelling - 15 June 2001]-----
 function PostBeginPlay()
@@ -622,6 +622,7 @@ defaultproperties
     HudAspectRatio=HAR_Auto
     bEnableVSync=True
     MaxFPS=60
+    bPauseOnFocusLoss=True
     bAchievementSupport=True
     bCheckForUpdates=True
 }

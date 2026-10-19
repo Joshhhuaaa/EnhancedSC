@@ -6,6 +6,8 @@
 #include "helper.hpp"
 #include "logging.hpp"
 #include "max_fps.hpp"
+#include "focus_loss.hpp"
+#include "steam_deck_features.hpp"
 #include "softbody_tick.hpp"
 
 namespace
@@ -407,6 +409,18 @@ namespace
         g_engine = self;
         OnFrame(nullptr);
         MaxFPS::Tick();
+        FocusLoss::Tick();
+        SteamDeckFeatures::Tick();
+
+        // Nothing simulates or renders until focus returns. The message pump is in the exe's main loop,
+        // so the window stays responsive.
+        if (FocusLoss::Frozen())
+        {
+            Sleep(10);
+            return;
+        }
+
+        deltaTime = FocusLoss::CapResumeDelta(deltaTime);
         SoftbodyTick::Advance(deltaTime);
         g_TickHook.thiscall<void>(self, deltaTime);
     }

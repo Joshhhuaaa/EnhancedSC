@@ -27,6 +27,7 @@
 #include "language_sound_folders.hpp"
 #include "achievement_overlay.hpp"
 #include "focus_loss.hpp"
+#include "background_audio.hpp"
 #include "resolution.hpp"
 #include "fov.hpp"
 #include "fmv.hpp"
@@ -83,6 +84,7 @@ void InitDareAudio() //g_GameDLLs.DareAudio
     MapSoundFolders::InitDareAudioHooks();
     AudioVolumeCurve::Initialize();
     LaserMicSession::InitDareAudioHooks();
+    FocusLoss::InitDareAudioHooks();
 }
 void Initeax() //g_GameDLLs.eax
 {
@@ -123,6 +125,7 @@ void InitSNDDSound3DDLL_VBR() //g_GameDLLs.SNDDSound3DDLL_VBR
 {
     Subtitles::InitSNDHooks();
     LanguageSoundFolders::InitSNDHooks();
+    BackgroundAudio::InitSNDHooks();
 }
 void InitSNDext_VBR() //g_GameDLLs.SNDext_VBR
 {
@@ -155,7 +158,7 @@ void InitializeSubsystems()
     INITIALIZE(g_Logging.LogSysInfo());
     if (Util::iequals(sExeName, "SplinterCell.exe"))
     {
-        INITIALIZE(SteamDeckFeatures::Toggle());
+        INITIALIZE(SteamDeckFeatures::Initialize());
         INITIALIZE(g_GameDLLs.Initialize());
         /* At this point Core, Engine, GeometricEvent, and Window dll's are hooked.
         Things reliant on binkw32, D3DDrv, DareAudio, eax, Echelon, EchelonHUD, EchelonIngredient, EchelonMenus, Editor, SNDdbgV, SNDDSound3DDLL_VBR, SNDext_VBR, UWindow, and WinDrv
