@@ -623,7 +623,6 @@ defaultproperties
     bEnableSMAA=True
     DisplayMode=DM_Fullscreen
     HudAspectRatio=HAR_Auto
-    bEnableVSync=True
     MaxFPS=60
     bPauseOnFocusLoss=True
     bAchievementSupport=True
