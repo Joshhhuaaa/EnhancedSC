@@ -42,6 +42,7 @@ namespace
 
     WNDPROC g_GameWndProc = nullptr;
     HWND    g_Window      = nullptr;
+    void*   g_Viewport    = nullptr;
     bool    g_Raw         = false;
     LONG    g_DeltaX      = 0;
     LONG    g_DeltaY      = 0;
@@ -58,6 +59,8 @@ namespace
         (*reinterpret_cast<CauseInputEventFn**>(viewport))[kCauseInputEventSlot](viewport, key, action, delta);
     }
 
+    bool WantsRaw(void* viewport, HWND hWnd);
+
     LRESULT CALLBACK RawInputWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
     {
         if (msg == WM_INPUT && g_Raw && GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUT)
@@ -71,9 +74,12 @@ namespace
                 g_DeltaY += raw.data.mouse.lLastY;
             }
         }
-        // The stock handler would add the cursor's own movement on top
-        else if (msg == WM_MOUSEMOVE && g_Raw)
+        // The stock handler would add the cursor's own movement on top. g_Raw is only refreshed once a frame,
+        // and on tab-in the first moves arrive before that, with the cursor far from the center after the mode switch.
+        else if (msg == WM_MOUSEMOVE && (g_Raw || (g_Viewport != nullptr && WantsRaw(g_Viewport, hWnd))))
         {
+            if (!g_Raw)
+                spdlog::info("[RawInput] stock mouse move dropped before raw mode resumed");
             return 0;
         }
         // The stock viewport only captures on a click or key press, so alt-tabbing back left the cursor free
@@ -86,6 +92,7 @@ namespace
             const WNDPROC next = g_GameWndProc;
             g_Raw         = false;
             g_Window      = nullptr;
+            g_Viewport    = nullptr;
             g_GameWndProc = nullptr;
             return CallWindowProcW(next, hWnd, msg, wParam, lParam);
         }
@@ -133,6 +140,7 @@ namespace
 
         if (hWnd != g_Window)
             Attach(hWnd);
+        g_Viewport = viewport;
 
         // Focus regained, or fullscreen -> windowed/borderless released the mouse: capture it as a click would.
         // Kept up for a short while because the mode switch can release it again after the first input update
