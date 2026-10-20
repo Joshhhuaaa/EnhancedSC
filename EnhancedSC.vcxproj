@@ -115,6 +115,7 @@
     <ClCompile Include="src\fixes\texture_tick.cpp" />
     <ClCompile Include="src\fixes\light_effect_tick.cpp" />
     <ClCompile Include="src\fixes\tex_modifier_tick.cpp" />
+    <ClCompile Include="src\fixes\walk_ledge_tick.cpp" />
     <ClCompile Include="src\fixes\softbody_tick.cpp" />
     <ClCompile Include="src\fixes\ledge_grab_tick.cpp" />
     <ClCompile Include="src\fixes\player_cam_tick.cpp" />
@@ -196,6 +197,7 @@
     <ClInclude Include="src\fixes\texture_tick.hpp" />
     <ClInclude Include="src\fixes\light_effect_tick.hpp" />
     <ClInclude Include="src\fixes\tex_modifier_tick.hpp" />
+    <ClInclude Include="src\fixes\walk_ledge_tick.hpp" />
     <ClInclude Include="src\fixes\softbody_tick.hpp" />
     <ClInclude Include="src\fixes\ledge_grab_tick.hpp" />
     <ClInclude Include="src\fixes\player_cam_tick.hpp" />

@@ -64,6 +64,7 @@
 #include "texture_tick.hpp"
 #include "light_effect_tick.hpp"
 #include "tex_modifier_tick.hpp"
+#include "walk_ledge_tick.hpp"
 #include "softbody_tick.hpp"
 #include "ledge_grab_tick.hpp"
 #include "player_cam_tick.hpp"
@@ -201,6 +202,7 @@ void InitializeSubsystems()
         INITIALIZE(TextureTick::Initialize());
         INITIALIZE(LightEffectTick::Initialize());
         INITIALIZE(TexModifierTick::Initialize());
+        INITIALIZE(WalkLedgeTick::Initialize());
         INITIALIZE(SoftbodyTick::Initialize());
         INITIALIZE(AIMoveTick::Initialize());
         INITIALIZE(FieldOfView::Initialize());
