@@ -7,6 +7,14 @@ var bool bInteracting;
 var bool bForceExited; // Joshua - Force exit the interaction menu when the player dies
 var bool bDefaultBindsChecked; // Joshua - Track if default key bindings have been checked
 
+// Joshua - Cache the last applied controller binding conditions to detect changes
+var bool bControllerBindsValid;
+var EPlayerController.EControllerScheme LastBindScheme;
+var name LastBindState;
+var bool bLastBindBinoculars;
+var bool bLastBindWhistle;
+var bool bLastBindCanInteract;
+
 function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 {
 	local string actionName;
@@ -278,6 +286,9 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 //=============================================================================
 // Joshua - Bind controller input based on scheme
 //=============================================================================
+
+	if (!ControllerBindsChanged())
+		return false;
 
 	switch (Epc.ControllerScheme)
 	{
@@ -602,6 +613,32 @@ state s_GameInteractionMenu
 		}
 		return true;
 	}
+}
+
+// Joshua - Avoid redundant SetKey calls by only updating controller bindings when relevant input conditions change
+function bool ControllerBindsChanged()
+{
+	local name StateName;
+	local bool bCanInteractNow;
+
+	StateName = Epc.GetStateName();
+	bCanInteractNow = Epc.IManager.GetNbInteractions() > 0 && Epc.CanInteract();
+
+	if (bControllerBindsValid &&
+		LastBindScheme == Epc.ControllerScheme &&
+		LastBindState == StateName &&
+		bLastBindBinoculars == Epc.bBinoculars &&
+		bLastBindWhistle == Epc.bWhistle &&
+		bLastBindCanInteract == bCanInteractNow)
+		return false;
+
+	bControllerBindsValid = true;
+	LastBindScheme = Epc.ControllerScheme;
+	LastBindState = StateName;
+	bLastBindBinoculars = Epc.bBinoculars;
+	bLastBindWhistle = Epc.bWhistle;
+	bLastBindCanInteract = bCanInteractNow;
+	return true;
 }
 
 // Joshua - Force exit the interaction menu when the player dies

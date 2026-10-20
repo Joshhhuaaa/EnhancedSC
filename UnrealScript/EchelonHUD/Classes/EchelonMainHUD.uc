@@ -1480,6 +1480,8 @@ state s_GameMenu
 
 		// Joshua - Necessary to reset keybind if pausing in weapon mode
 		Epc.SetKey("Joy1 Interaction", "");
+		if (Epc.egi != None)
+			Epc.egi.bControllerBindsValid = false;
 
 		Epc.EPawn.PlaySound(Sound'Interface.Play_ActionChoice', SLOT_Interface);
 
@@ -1780,6 +1782,8 @@ state s_Training
 	{
         Epc.SetPause(true);
 		Epc.SetKey("Joy1 Interaction", ""); // Joshua - Necessary to reset keybind if pausing in weapon mode
+		if (Epc.egi != None)
+			Epc.egi.bControllerBindsValid = false;
         GameMenuHUD.GoToState('s_Training');
     }
 
