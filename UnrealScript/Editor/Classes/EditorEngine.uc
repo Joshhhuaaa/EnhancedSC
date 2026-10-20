@@ -14,6 +14,10 @@ class EditorEngine extends Engine
 #exec Texture Import File=Textures\MaterialArrow.pcx MASKED=1
 #exec Texture Import File=Textures\MaterialBackdrop.pcx
 
+// Joshua - UnrealEd draws these over zone portal and fake backdrop surfaces (render only, never saved to maps)
+#exec Texture Import File=..\Engine\Textures\Enhanced\Portal_Texture.pcx
+#exec Texture Import File=..\Engine\Textures\Enhanced\Backdrop_Texture.pcx
+
 #exec NEW StaticMesh File="models\TexPropCube.Ase" Name="TexPropCube"
 #exec NEW StaticMesh File="models\TexPropSphere.Ase" Name="TexPropSphere"
 
