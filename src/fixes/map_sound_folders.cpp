@@ -9,7 +9,6 @@
 #include <windows.h>
 #include <cstdio>
 #include <cstring>
-#include <unordered_set>
 
 namespace
 {
@@ -440,81 +439,26 @@ namespace
     SafetyHookInline g_hookAddRequest{};
     SafetyHookInline g_hookGetEvtHandle{};
 
-    void* g_lastBodyActor   = nullptr;
-    int   g_bodyFollowArmed = 0;
-
-    // GetActorSwitch case 1: actor +0x58 mesh instance, vtable +0xdc returns the current anim record
-    using GetCurAnimFn = void* (__thiscall*)(void* self, void* outBuf, int flag);
-
-    long CallAnimGetterGuarded(GetCurAnimFn fn, void* mesh)
-    {
-        __try
-        {
-            char buf[64] = {};
-            void* p = fn(mesh, buf, 0);
-            return p ? *reinterpret_cast<long*>(p) : 0;
-        }
-        __except (EXCEPTION_EXECUTE_HANDLER) { return 0; }
-    }
-
-    long ReadPlayingAnimFName(long actor)
-    {
-        if (actor == 0) return 0;
-        void* mesh = *reinterpret_cast<void**>(actor + 0x58);
-        if (!mesh) return 0;
-        void* vt = *reinterpret_cast<void**>(mesh);
-        if (!vt) return 0;
-        GetCurAnimFn fn = *reinterpret_cast<GetCurAnimFn*>(reinterpret_cast<uintptr_t>(vt) + 0xdc);
-        if (!fn) return 0;
-        return CallAnimGetterGuarded(fn, mesh);
-    }
-
     // USound +0x30 = DARE editor id (bank << 16 | event)
     uint32_t DareIdOfSound(void* sound)
     {
         return sound ? *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(sound) + 0x30) : 0u;
     }
 
-    using UObjGetNameFn = const wchar_t* (__thiscall*)(void* self);
-    UObjGetNameFn g_UObjGetName = nullptr;
-    bool          g_UObjGetNameTried = false;
-
-    const wchar_t* CallGetNameGuarded(UObjGetNameFn fn, void* self)
+    int __fastcall PlaySoundW_Detour(void* thisptr, void* edx, void* actor, void* sound, int flags)
     {
-        __try { return fn(self); }
-        __except (EXCEPTION_EXECUTE_HANDLER) { return nullptr; }
+        const uint32_t dareId = DareIdOfSound(sound);
+        const int r = g_hookPlaySoundW.unsafe_fastcall<int>(thisptr, edx, actor, sound, flags);
+        // After the original, so the request exists for Subtitles
+        Subtitles::OnSoundPlayed(dareId);
+        return r;
     }
 
-    void SoundNameOf(void* sound, char* out, size_t outSz)
+    void __fastcall AddRequest_Detour(void* thisptr, void* edx, void* actor, void* sound, int flags, float prio)
     {
-        out[0] = '\0';
-        if (!sound)
-        {
-            strncpy(out, "(null)", outSz - 1);
-            out[outSz - 1] = '\0';
-            return;
-        }
-        if (!g_UObjGetNameTried)
-        {
-            g_UObjGetNameTried = true;
-            if (g_GameDLLs.Core)
-                g_UObjGetName = reinterpret_cast<UObjGetNameFn>(
-                    GetProcAddress(g_GameDLLs.Core, "?GetName@UObject@@QBEPBGXZ"));
-        }
-        if (g_UObjGetName)
-        {
-            const wchar_t* w = CallGetNameGuarded(g_UObjGetName, sound);
-            if (w)
-            {
-                int n = WideCharToMultiByte(CP_ACP, 0, w, -1, out,
-                                            static_cast<int>(outSz), nullptr, nullptr);
-                if (n > 0) { out[outSz - 1] = '\0'; return; }
-            }
-        }
-        // UObject +0x20 = name FName index
-        const uint32_t nameIdx = *reinterpret_cast<uint32_t*>(reinterpret_cast<uintptr_t>(sound) + 0x20);
-        snprintf(out, outSz, "FName#%u", nameIdx);
-        out[outSz - 1] = '\0';
+        const uint32_t dareId = DareIdOfSound(sound);
+        g_hookAddRequest.unsafe_fastcall<void>(thisptr, edx, actor, sound, flags, prio);
+        Subtitles::OnSoundPlayed(dareId);
     }
 
     // Event id low-word bands used by reDARE's project builder
@@ -531,160 +475,6 @@ namespace
         if (low >= 0x4000)               return "SFX-stop";
         if (low >= 0x03B0 && low <= 0x03BF) return "footstep/Special";
         return "SFX-play";
-    }
-
-    void LogDarePlay(const char* via, uint32_t id, void* sound, void* actor)
-    {
-        char nm[160];
-        SoundNameOf(sound, nm, sizeof(nm));
-        const char* band = DareBandTag(id);
-
-        if (actor != nullptr && actor == g_lastBodyActor && g_bodyFollowArmed > 0)
-        {
-            --g_bodyFollowArmed;
-            spdlog::info("DARE BODY-FOLLOW [{}]: actor={:#x} id=0x{:08X} [{}] snd='{}'  <-- sample emitted for body actor",
-                         via, reinterpret_cast<unsigned>(actor), id, band, nm);
-        }
-
-        if ((id >> 16) == 0x0023)
-        {
-            // Channel 0 is "Stream Channel  MultiTrack"
-            int      trackCount = -1;
-            uint32_t h0 = 0, h1 = 0, h2 = 0;
-            if (g_FindMttChannel)
-            {
-                if (int* ch = g_FindMttChannel(0))
-                {
-                    trackCount = ch[1];
-                    if (int* arr = reinterpret_cast<int*>(ch[0]))
-                    {
-                        if (trackCount > 0) h0 = static_cast<uint32_t>(arr[0]);
-                        if (trackCount > 1) h1 = static_cast<uint32_t>(arr[1]);
-                        if (trackCount > 2) h2 = static_cast<uint32_t>(arr[2]);
-                    }
-                }
-            }
-            spdlog::info("DARE {}: *** Bank-35/MTT id=0x{:08X} *** snd='{}' map '{}'  [MTT ch0 tracks={} handles=0x{:08X},0x{:08X},0x{:08X}]",
-                         via, id, nm, g_currentMapName[0] ? g_currentMapName : "(none)",
-                         trackCount, h0, h1, h2);
-        }
-        else
-        {
-            const char* tag = band;
-            if (tag[0] == 'n' && tag[1] == 'u' && tag[2] == 'l' && tag[3] == 'l')
-            {
-                static bool s_nullSeen = false;
-                if (!s_nullSeen)
-                {
-                    spdlog::info("DARE {}: id=0x{:08X} [{}] snd='{}'  (benign null-id poll; further occurrences suppressed)",
-                                 via, id, band, nm);
-                    s_nullSeen = true;
-                }
-                return;
-            }
-            const bool spammy = (tag[0] == 'S' && tag[1] == 'F' && tag[2] == 'X'
-                                 && (tag[4] == 'p' || tag[4] == 'r'));
-            if (!spammy)
-            {
-                spdlog::info("DARE {}: id=0x{:08X} [{}] snd='{}' map '{}'",
-                             via, id, band, nm, g_currentMapName[0] ? g_currentMapName : "(none)");
-            }
-            else
-            {
-                static int s_logged = 0;
-                if (s_logged < 200)
-                {
-                    spdlog::info("DARE {}: actor={:#x} id=0x{:08X} [{}] snd='{}'",
-                                 via, reinterpret_cast<unsigned>(actor), id, band, nm);
-                    ++s_logged;
-                }
-            }
-        }
-    }
-
-    bool ReadEventGuarded(const int* rec, uint32_t out[3])
-    {
-        __try { out[0] = rec[0]; out[1] = rec[1]; out[2] = rec[2]; return true; }
-        __except (EXCEPTION_EXECUTE_HANDLER) { return false; }
-    }
-
-    // A play that faults inside the sound DLL never reaches the post-call log, so the first play of
-    // each id is logged beforehand with the event record the DLL is about to use (+4 kind, +8 ref)
-    void LogFirstPlay(uint32_t id, void* sound)
-    {
-        static std::unordered_set<uint32_t> s_seen;
-        if (id == 0 || !s_seen.insert(id).second)
-            return;
-        const int* rec = g_hookGetEvtHandle ? g_hookGetEvtHandle.stdcall<int*>(static_cast<int>(id)) : nullptr;
-        uint32_t f[3] = { 0, 0, 0 };
-        const bool readable = rec && ReadEventGuarded(rec, f);
-        char nm[160];
-        SoundNameOf(sound, nm, sizeof(nm));
-        spdlog::info("DARE first-play: id=0x{:08X} snd='{}' event={:#x} kind={} ref=0x{:08X}{}",
-                     id, nm, reinterpret_cast<uintptr_t>(rec), f[1], f[2],
-                     rec ? (readable ? "" : "  (event unreadable)") : "  (no event)");
-    }
-
-    int __fastcall PlaySoundW_Detour(void* thisptr, void* edx, void* actor, void* sound, int flags)
-    {
-        const uint32_t dareId = DareIdOfSound(sound);
-        LogFirstPlay(dareId, sound);
-        const int r = g_hookPlaySoundW.unsafe_fastcall<int>(thisptr, edx, actor, sound, flags);
-        // After the original, so the request exists for Subtitles and the MTT track count reflects it
-        LogDarePlay("PlaySoundW", dareId, sound, actor);
-        Subtitles::OnSoundPlayed(dareId);
-        return r;
-    }
-
-    void __fastcall AddRequest_Detour(void* thisptr, void* edx, void* actor, void* sound, int flags, float prio)
-    {
-        const uint32_t dareId = DareIdOfSound(sound);
-        LogFirstPlay(dareId, sound);
-        g_hookAddRequest.unsafe_fastcall<void>(thisptr, edx, actor, sound, flags, prio);
-        LogDarePlay("AddRequest", dareId, sound, actor);
-        Subtitles::OnSoundPlayed(dareId);
-    }
-
-    SafetyHookInline g_hookGetActorSwitch{};
-
-    const char* GaitSelTag(long s)
-    {
-        switch (s)
-        {
-        case 0:  return "PIVOT";
-        case 1:  return "SNEAK";
-        case 2:  return "WALK";
-        case 3:  return "SNEAK-RUN";
-        case 4:  return "RUN";
-        case 6:  return "LAND";
-        case 7:  return "QUIET-LAND";
-        case 8:  return "BODY";
-        default: return "other";
-        }
-    }
-
-    long __stdcall GetActorSwitch_Detour(long actor, long query)
-    {
-        const long sel = g_hookGetActorSwitch.stdcall<long>(actor, query);
-        // query 1 = FisherMove master gait switch
-        if (query == 1)
-        {
-            static long s_lastSel = -999;
-            if (sel == 8 || sel != s_lastSel)
-            {
-                s_lastSel = sel;
-                const long anim = ReadPlayingAnimFName(actor);
-                spdlog::info("DARE gait: GetActorSwitch(actor={:#x}, query=1) -> {} ({})  animFName=0x{:08x}",
-                             static_cast<unsigned>(actor), sel, GaitSelTag(sel),
-                             static_cast<unsigned>(anim));
-            }
-            if (sel == 8)
-            {
-                g_lastBodyActor   = reinterpret_cast<void*>(actor);
-                g_bodyFollowArmed = 8;
-            }
-        }
-        return sel;
     }
 
     using GetEvtHandleFn = int* (__stdcall*)(int editorId);
@@ -1092,10 +882,8 @@ void MapSoundFolders::InitDareAudioHooks()
         const auto daBase = reinterpret_cast<uintptr_t>(g_GameDLLs.DareAudio);
         g_hookPlaySoundW = safetyhook::create_inline(reinterpret_cast<void*>(daBase + 0x21f0), PlaySoundW_Detour);
         g_hookAddRequest = safetyhook::create_inline(reinterpret_cast<void*>(daBase + 0x2090), AddRequest_Detour);
-        g_hookGetActorSwitch = safetyhook::create_inline(reinterpret_cast<void*>(daBase + 0x3b20), GetActorSwitch_Detour);
-        LOG_HOOK(g_hookPlaySoundW, "DARE diag: PlaySoundW event-id logging (+0x21f0)");
-        LOG_HOOK(g_hookAddRequest, "DARE diag: AddRequest event-id logging (+0x2090)");
-        LOG_HOOK(g_hookGetActorSwitch, "DARE diag: GetActorSwitch gait-selector logging (+0x3b20)");
+        LOG_HOOK(g_hookPlaySoundW, "Subtitles: DARE PlaySoundW hook (+0x21f0)");
+        LOG_HOOK(g_hookAddRequest, "Subtitles: DARE AddRequest hook (+0x2090)");
     }
 
     if (g_GameDLLs.Core)
