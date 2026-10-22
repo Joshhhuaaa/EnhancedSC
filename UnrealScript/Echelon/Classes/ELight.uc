@@ -124,4 +124,5 @@ defaultproperties
     VolumeLightMesh=StaticMesh'LightGenOBJ.LightCubebeam.lightcubebeamB'
     SpotProjectedMaterial=ELightBeamMaterial'ETexRenderer.Dev.SpotLightBeam_Default'
     bIsEchelonLight=True
+    Texture=Texture'Engine.S_ELight' // Joshua - Unique texture for ELight in UnrealEd
 }
