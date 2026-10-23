@@ -2105,37 +2105,6 @@ exec function Mission(optional float i)
 	EndMission(i == 0, 4);
 }
 
-// Joshua - Console shortcuts to cut levels
-exec function Sev1()
-{
-	ConsoleCommand("Open 3_4_2Severonickel");
-}
-
-exec function Sev2()
-{
-	ConsoleCommand("Open 3_4_3Severonickel");
-}
-
-exec function NPP1()
-{
-	ConsoleCommand("Open 3_2_1_PowerPlant");
-}
-
-exec function NPP2()
-{
-	ConsoleCommand("Open 3_2_2_PowerPlant");
-}
-
-exec function XBLA()
-{
-	ConsoleCommand("Open XBLTestA");
-}
-
-exec function XBLB()
-{
-	ConsoleCommand("Open XBLTestB");
-}
-
 exec function SamA()
 {
 	ePawn.Mesh = SkeletalMesh'ESam.samAMesh';
