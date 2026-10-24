@@ -376,6 +376,7 @@ var(Enhanced) config bool bShowCrosshair;
 var(Enhanced) config bool bShowScope;
 var(Enhanced) config bool bShowAlarms; // Joshua - Alarm stages like the Shanghai version
 var(Enhanced) config bool bShowCurrentGadget; // Joshua - Briefly displays the gadget name after selection (GameCube feature)
+var(Enhanced) config bool bPS2HUD; // Joshua - PlayStation 2 HUD layout
 
 enum ECrosshairStyle
 {

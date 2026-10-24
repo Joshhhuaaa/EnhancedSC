@@ -128,6 +128,12 @@ const CAT2_X		= 199; // 175
 
 const ALLCAT_Y		= 387;
 
+// Joshua - PS2 HUD
+const PS2_ITEMBOX_WIDTH       = 98;
+const PS2_ITEMBOX_WIDTH_B     = 125;
+const PS2_ITEMBOX_HEIGHT_B    = 71;
+const PS2_STEALTH_METER_WIDTH = 79;
+
 
 function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta);
 
@@ -240,8 +246,14 @@ function PostRender(Canvas C, optional bool bMinimal)
 
 	if (Epc.bShowInventory && Epc.bShowHUD && !bMinimal)
 	{
-    	DrawHandItem(Canvas, SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX - SPACE_EXTRA_GOAL, false);
-    	DrawRateOfFire(Canvas);
+		// Joshua - PS2 HUD shows the rate of fire inside the item box
+		if (Epc.bPS2HUD)
+			DrawHandItemPS2(Canvas, SCREEN_END_Y - eGame.HUD_OFFSET_Y - PS2_ITEMBOX_HEIGHT_B - SPACE_EXTRA_GOAL, false);
+		else
+		{
+    		DrawHandItem(Canvas, SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX - SPACE_EXTRA_GOAL, false);
+    		DrawRateOfFire(Canvas);
+		}
 	}
 
 	if (Epc.bShowStealthMeter && Epc.bShowHUD)
@@ -369,6 +381,13 @@ function DrawAlarmBox(ECanvas Canvas)
 		// Show Current Goal is sliding up - fade alarm out
 		AlarmAlpha = (iCurrentPos * 255) / 100;
     	AlarmAlpha = Clamp(AlarmAlpha, 0, 255);
+	}
+
+	// Joshua - PS2 HUD, aligned with the corner of its wider goal box
+	if (Epc.bPS2HUD)
+	{
+		DrawAlarmBoxPS2(Canvas, xPos - 2, yPos - 2, szText, AlarmAlpha);
+		return;
 	}
 
     Canvas.Style = ERenderStyle.STY_Alpha;
@@ -869,7 +888,11 @@ function bool KeyEvent(string Key, EInputAction Action, float Delta)
 
         Canvas = ECanvas(C);
 
-        DrawHandItem(Canvas, SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L  - TEXTBOX_HEIGHT - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX - SPACE_EXTRA_GOAL, true);
+		// Joshua - PS2 HUD
+		if (Epc.bPS2HUD)
+			DrawHandItemPS2(Canvas, SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L - TEXTBOX_HEIGHT - SEPARATOR - PS2_ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX - SPACE_EXTRA_GOAL, true);
+		else
+        	DrawHandItem(Canvas, SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L  - TEXTBOX_HEIGHT - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX - SPACE_EXTRA_GOAL, true);
         DrawInfoBar(Canvas);
         DrawNavigationText(Canvas);
         DrawCategory(Canvas);
@@ -980,6 +1003,21 @@ function WriteText(ECanvas Canvas, float X, float Y, coerce string t, Color c)
 	Canvas.DrawColor = HUDColor;
 }
 
+// Joshua - PS2 ECanvas defines TextBlack as 20 against the PC's 51, which is why its inventory text is darker
+function color GetTextBlack(ECanvas Canvas)
+{
+	local color C;
+
+	C = Canvas.TextBlack;
+	if (Epc.bPS2HUD)
+	{
+		C.R = 20;
+		C.G = 20;
+		C.B = 20;
+	}
+	return C;
+}
+
 /*-----------------------------------------------------------------------------
  Function:      DrawStealthMeter
 
@@ -989,6 +1027,13 @@ function DrawStealthMeter(ECanvas Canvas)
 {
     local int xPos, yPos, xBkgPos, yBkgPos, stealStatusWidth, stealStatusHeight, i;
     local float  visibility, vPos;
+
+	// Joshua - PS2 HUD
+	if (Epc.bPS2HUD)
+	{
+		DrawStealthMeterPS2(Canvas);
+		return;
+	}
 
     xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - ITEMBOX_WIDTH_L;
     yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L * 2 - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX * 2 - SPACE_EXTRA_GOAL;
@@ -1366,19 +1411,31 @@ function DrawInfoBar(ECanvas Canvas)
 {
 	local EInventoryItem Item;
     local int xPos, yPos, nbCat, width;
+	local float xLen, yLen;
 
 	nbCat = PCInventory.GetNumberOfCategories();
 	width = FIRSTCAT_OFFSET + nbCat * ITEMBOX_WIDTH_L + (nbCat - 1) * SPACE_BETWEEN_CAT;
     xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - FIRSTCAT_OFFSET - nbCat * ITEMBOX_WIDTH_L - (nbCat - 1) * SPACE_BETWEEN_CAT;
     yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L - SPACE_EXTRA_GOAL;
 
-	DrawBoxBorders(Canvas, xPos, yPos, width, ITEMBOX_HEIGHT_L);
+	// Joshua - PS2 HUD
+	if (Epc.bPS2HUD)
+	{
+		DrawBoxBordersPS2(Canvas, xPos, yPos - 1, width, ITEMBOX_HEIGHT_L + 1, 1);
+
+		// Joshua - Center the text on the PS2 bar (center at yPos + 12, text drawn at yPos + 5) for any font height
+		Canvas.Font = Canvas.ETextFont;
+		Canvas.TextSize("T", xLen, yLen);
+		yPos += int(7 - yLen / 2);
+	}
+	else
+		DrawBoxBorders(Canvas, xPos, yPos, width, ITEMBOX_HEIGHT_L);
 
     // No current cursor over item
 	if (CurrentCategory == -1 || CurrentItem == -1)
 	{
 		Canvas.Font = Canvas.ETextFont;
-		Canvas.DrawColor = Canvas.TextBlack;
+		Canvas.DrawColor = GetTextBlack(Canvas);
 		Canvas.SetPos(xPos + width - 15, yPos + 5);
 
 		if ((Epc.CurrentGoalSection != "") && (Epc.CurrentGoalKey != "") && (Epc.CurrentGoalPackage != ""))
@@ -1393,13 +1450,13 @@ function DrawInfoBar(ECanvas Canvas)
 
 
     Canvas.Font = Canvas.ETextFont;
-    Canvas.DrawColor = Canvas.TextBlack;
+    Canvas.DrawColor = GetTextBlack(Canvas);
 
 	Item = PCInventory.GetItemInCategory(GetCategory(CurrentCategory), CurrentItem + 1);
     if (Item != None)
     {
         Canvas.SetPos(xPos + width - 15, yPos + 5);
-        WriteText(Canvas, xPos + 15, yPos + 5, Localize("InventoryItem", Item.ItemName, "Localization\\HUD"), Canvas.TextBlack);
+        WriteText(Canvas, xPos + 15, yPos + 5, Localize("InventoryItem", Item.ItemName, "Localization\\HUD"), GetTextBlack(Canvas));
     }
 }
 
@@ -1426,13 +1483,26 @@ function DrawNavigationText(ECanvas Canvas)
     xPos  = SCREEN_END_X - eGame.HUD_OFFSET_X - FIRSTCAT_OFFSET - nbCat * ITEMBOX_WIDTH_L - (nbCat - 1) * SPACE_BETWEEN_CAT;
     yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L - (TEXTBOX_HEIGHT + SPACE_BETWEEN_BOX) - SPACE_EXTRA_GOAL;
 
-    DrawBoxBorders(Canvas, xPos, yPos, width, TEXTBOX_HEIGHT, true);
+	// Joshua - PS2 HUD
+	if (Epc.bPS2HUD)
+	{
+		DrawBoxBordersPS2(Canvas, xPos, yPos - 3, width, TEXTBOX_HEIGHT + 3, 0, false, true);
+		Canvas.DrawColor.A = 255;
 
-	// FILL IN BLACK //
-    Canvas.DrawColor.A = 255 * 0.60;
-    Canvas.SetPos(xPos + 4, yPos + 3);
+		// Joshua - Center the labels on the PS2 bar (center at yPos + 10, labels drawn at yPos + 4) for any font height
+		Canvas.TextSize("T", xLen, yLen);
+		yPos += int(6 - yLen / 2);
+	}
+	else
+	{
+		DrawBoxBorders(Canvas, xPos, yPos, width, TEXTBOX_HEIGHT, true);
 
-    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.sl_stroke, width - 9, TEXTBOX_HEIGHT - 7, 0, 0, 1, 1);
+		// FILL IN BLACK //
+		Canvas.DrawColor.A = 255 * 0.60;
+		Canvas.SetPos(xPos + 4, yPos + 3);
+
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.sl_stroke, width - 9, TEXTBOX_HEIGHT - 7, 0, 0, 1, 1);
+	}
 
     // Joshua - On controller, highlight backpack when no category selected
     if (eGame.bUseController && CurrentCategory == -1)
@@ -1570,7 +1640,11 @@ function DrawCategory(ECanvas Canvas)
 		height = nbItems * ITEMBOX_HEIGHT_CAT + (nbItems - 1) * SEPARATOR_HEIGTHT + 12;
 
 		Canvas.Style = ERenderStyle.STY_Alpha;
-		DrawBoxBorders(Canvas, xPos, yPos - height, ITEMBOX_WIDTH_L, height);
+		// Joshua - PS2 HUD keeps the PC category width so mouse selection still lines up
+		if (Epc.bPS2HUD)
+			DrawBoxBordersPS2(Canvas, xPos, yPos - height, ITEMBOX_WIDTH_L, height, 1);
+		else
+			DrawBoxBorders(Canvas, xPos, yPos - height, ITEMBOX_WIDTH_L, height);
 		Canvas.Style = ERenderStyle.STY_Normal;
 
 		// SEPARATOR //
@@ -1646,7 +1720,7 @@ function DrawItem(ECanvas Canvas, int xPos, int yPos, EInventoryItem Item, bool 
     Weapon = EWeapon(Item);
 	if (Weapon != None)
 	{
-        Canvas.DrawColor = Canvas.TextBlack;
+        Canvas.DrawColor = GetTextBlack(Canvas);
 
         Canvas.SetPos(xPos + 31, yPos + 25);
         Canvas.DrawTextRightAligned(String(Weapon.Ammo));
@@ -1704,7 +1778,7 @@ function DrawItem(ECanvas Canvas, int xPos, int yPos, EInventoryItem Item, bool 
     }
 	else if (Item != None && Item.MaxQuantity > 1)
     {
-        txtColor = Canvas.TextBlack;
+        txtColor = GetTextBlack(Canvas);
 
 		WriteText(Canvas, xPos + 65, yPos + 5, "x", txtColor);
 
@@ -1778,6 +1852,12 @@ function DisplayCurrentGoal(ECanvas Canvas)
 
 	yPos += iCurrentPos;
 
+	// Joshua - PS2 HUD
+	if (Epc.bPS2HUD)
+	{
+		DrawCurrentGoalPS2(Canvas, yPos, yLen);
+		return;
+	}
 
     Canvas.SetDrawColor(128, 128, 128);
 	Canvas.Style = ERenderStyle.STY_Alpha;
@@ -1891,8 +1971,17 @@ function DisplayIconsGoalNoteRecon(ECanvas Canvas)
 	local FLOAT test;
 
 
-	xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - ITEMBOX_WIDTH_L;
-    yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L * 2 - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX * 2 - SPACE_EXTRA_GOAL - ICON_HEIGHT;
+	// Joshua - PS2 HUD has no rate of fire box, so the icons sit on its taller item box
+	if (Epc.bPS2HUD)
+	{
+		xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - PS2_ITEMBOX_WIDTH;
+		yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L - PS2_ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX - SPACE_EXTRA_GOAL - ICON_HEIGHT;
+	}
+	else
+	{
+		xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - ITEMBOX_WIDTH_L;
+		yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L * 2 - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX * 2 - SPACE_EXTRA_GOAL - ICON_HEIGHT;
+	}
 
 	Canvas.Style = ERenderStyle.STY_Alpha;
 	Canvas.SetDrawColor(128, 128, 128, 255);
@@ -1973,6 +2062,360 @@ function DisplayIconsGoalNoteRecon(ECanvas Canvas)
 			bStopBlinkRecon = false;
 			fNbrReconBlink = 0;
 		}
+	}
+
+	Canvas.Style = ERenderStyle.STY_Normal;
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DrawStealthMeterPS2
+
+ Description:   Joshua - Stealth meter from the PS2 version
+-----------------------------------------------------------------------------*/
+function DrawStealthMeterPS2(ECanvas Canvas)
+{
+	local int xPos, yPos;
+	local float visibility, vPos;
+
+	xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - PS2_ITEMBOX_WIDTH;
+	yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L - PS2_ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX - SPACE_EXTRA_GOAL;
+
+	Canvas.DrawColor = HUDColor;
+	Canvas.Style = ERenderStyle.STY_Alpha;
+	Canvas.SetPos(xPos, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.q_inventory_bar1_PS2, 99, 29, 0, 0, 99, 29);
+
+	xPos += (PS2_ITEMBOX_WIDTH - PS2_STEALTH_METER_WIDTH) / 2;
+	yPos += (ITEMBOX_HEIGHT_L - STEALTH_METER_HEIGHT) / 2 + 1;
+
+	visibility = Epc.ePawn.Visibilityfactor;
+	if (visibility >= FULLY_VISIBLE_VALUE)
+		visibility = FULLY_VISIBLE_VALUE;
+
+	if (visibility < eGame.VisBarelyThreshold)
+		vPos = 1 + (visibility / eGame.VisBarelyThreshold) * 13;
+	else if (visibility < eGame.VisPartiallyThreshold)
+		vPos = 14 + ((visibility - eGame.VisBarelyThreshold) / (eGame.VisPartiallyThreshold - eGame.VisBarelyThreshold)) * 17;
+	else if (visibility < eGame.VisMostlyThreshold)
+		vPos = 14 + 17 + ((visibility - eGame.VisPartiallyThreshold) / (eGame.VisMostlyThreshold - eGame.VisPartiallyThreshold)) * 17;
+	else if (visibility < eGame.VisFullyThreshold)
+		vPos = 14 + 17 * 2 + ((visibility - eGame.VisMostlyThreshold) / (eGame.VisFullyThreshold - eGame.VisMostlyThreshold)) * 17;
+	else
+		vPos = 14 + 17 * 3 + ((visibility - eGame.VisFullyThreshold) / (FULLY_VISIBLE_VALUE - eGame.VisFullyThreshold)) * 12;
+
+	Canvas.DrawColor = HUDColor;
+	Canvas.SetPos(int(xPos + vPos) - 4, yPos - 6);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi1_icon_PS2, 11, 23, 0, 0, 11, 23);
+	Canvas.Style = ERenderStyle.STY_Normal;
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DrawHandItemPS2
+
+ Description:   Joshua - Item box from the PS2 version, with the
+                ammo and rate of fire drawn inside it
+-----------------------------------------------------------------------------*/
+function DrawHandItemPS2(ECanvas Canvas, int yPos, bool bDisplayState)
+{
+	local int xPos, width, offset, nbAmmo, iWidth, iItemWidth, iItemHeight;
+	local float xLen, yLen;
+	local EInventoryItem Item;
+	local EMainGun MainGun;
+	local EWeapon Weapon;
+	local ESecondaryAmmo SecAmmo;
+	local string szText;
+
+	Canvas.DrawColor = HUDColor;
+	Canvas.Font = Canvas.ETextFont;
+
+	Item = PCInventory.GetSelectedItem();
+
+	MainGun = EMainGun(Item);
+	if (MainGun != None && MainGun.SecondaryAmmo != None)
+	{
+		xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - PS2_ITEMBOX_WIDTH_B;
+		width = PS2_ITEMBOX_WIDTH_B;
+		offset = SEC_AMMO_WIDTH;
+	}
+	else
+	{
+		xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - PS2_ITEMBOX_WIDTH;
+		width = PS2_ITEMBOX_WIDTH;
+		offset = 0;
+	}
+
+	Canvas.Style = ERenderStyle.STY_Alpha;
+	Canvas.SetPos(xPos + offset, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_q_inventory_bar2_PS2, 99, 80, 0, 0, 99, 80);
+	if (offset > 0)
+	{
+		Canvas.SetPos(xPos + 2, yPos);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_q_inventory_bar2_sec_PS2, 31, 51, 0, 0, 31, 51);
+	}
+	Canvas.Style = ERenderStyle.STY_Normal;
+
+	if (Item != None)
+	{
+		Canvas.SetDrawColor(64, 64, 64);
+		Canvas.Style = ERenderStyle.STY_Modulated;
+
+		if (Item.HUDTex == eLevel.TICON.qi_ic_maingun)
+		{
+			Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 9, yPos + 8);
+			eLevel.TICON.DrawTileFromManager(Canvas, eLevel.TICON.imp_qi_ic_maingun_PS2, 79, 32, 0, 0, 79, 32);
+		}
+		else if (Item.HUDTex == eLevel.TICON.qi_ic_beretta)
+		{
+			Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 9, yPos + 8);
+			eLevel.TICON.DrawTileFromManager(Canvas, eLevel.TICON.imp_qi_ic_beretta_PS2, 79, 32, 0, 0, 79, 32);
+		}
+		else
+		{
+			iItemWidth = eLevel.TICON.GetWidth(Item.HUDTex);
+			iItemHeight = eLevel.TICON.GetHeight(Item.HUDTex);
+			if (Item.MaxQuantity > 1)
+				Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 30 - iItemWidth / 2, yPos + 38 - iItemHeight / 2);
+			else
+				Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 7, yPos + 38 - iItemHeight / 2);
+			eLevel.TICON.DrawTileFromManager(Canvas, Item.HUDTex, iItemWidth, iItemHeight, 0, 0, iItemWidth, iItemHeight);
+		}
+
+		Canvas.Style = ERenderStyle.STY_Normal;
+	}
+
+	Weapon = EWeapon(Item);
+	if (Weapon != None)
+	{
+		Canvas.DrawColor = GetTextBlack(Canvas);
+		Canvas.Font = Canvas.ETitleBoldFont;
+		Canvas.SetPos(xPos + offset + 11, yPos + 39);
+		Canvas.DrawTextAligned(string(Weapon.Ammo), TXT_LEFT);
+		Canvas.Font = Canvas.ETextFont;
+
+		// Joshua - PS2 splits the clip into two rows of ten
+		Canvas.DrawColor = HUDColor;
+		nbAmmo = int(float(Weapon.ClipAmmo) / float(Weapon.ClipMaxAmmo) * 20.0f + 0.99f);
+
+		Canvas.Style = ERenderStyle.STY_Alpha;
+		Canvas.SetPos(xPos + offset + 38, yPos + 40);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_back_bullets_PS2, 50, 15, 0, 0, 50, 15);
+
+		if (nbAmmo > 10)
+		{
+			iWidth = 50 * (nbAmmo - 10) / 10;
+			Canvas.SetPos(xPos + offset + 38, yPos + 40);
+			eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_bullets_PS2, iWidth, 7, 0, 0, iWidth, 7);
+			iWidth = 50;
+		}
+		else
+			iWidth = 50 * nbAmmo / 10;
+		Canvas.SetPos(xPos + offset + 38, yPos + 48);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_bullets_PS2, iWidth, 7, 0, 0, iWidth, 7);
+
+		// RATE OF FIRE //
+		if (Epc.bF2000BurstFire)
+		{
+			DrawRateOfFireSlotPS2(Canvas, xPos + offset + 8, yPos + 61, 10, 12, 10, 7, Weapon, ROF_Single);
+			DrawRateOfFireSlotPS2(Canvas, xPos + offset + 24, yPos + 61, 35, 31, 25, 7, Weapon, ROF_Burst);
+			DrawRateOfFireSlotPS2(Canvas, xPos + offset + 55, yPos + 61, 35, 42, 34, 7, Weapon, ROF_Auto);
+		}
+		else
+		{
+			DrawRateOfFireSlotPS2(Canvas, xPos + offset + 11, yPos + 60, 0, 32, 32, 9, Weapon, ROF_Single);
+			DrawRateOfFireSlotPS2(Canvas, xPos + offset + 45, yPos + 60, 33, 45, 45, 9, Weapon, ROF_Auto);
+		}
+		Canvas.Style = ERenderStyle.STY_Normal;
+
+		Canvas.DrawColor = HUDColor;
+
+		// SECONDARY AMMO //
+		if (MainGun != None && MainGun.SecondaryAmmo != None)
+		{
+			SecAmmo = ESecondaryAmmo(MainGun.SecondaryAmmo);
+
+			if (SecAmmo.MaxQuantity > 1)
+			{
+				szText = string(SecAmmo.Quantity);
+				Canvas.TextSize(szText, xLen, yLen);
+				WriteText(Canvas, xPos + 9 + SEC_AMMO_WIDTH / 2 - xLen / 2, yPos + 29, szText, GetTextBlack(Canvas));
+			}
+
+			Canvas.SetDrawColor(64, 64, 64);
+			Canvas.Style = ERenderStyle.STY_Modulated;
+			Canvas.SetPos(xPos + 8, yPos + 6);
+			eLevel.TICON.DrawTileFromManager(Canvas, SecAmmo.HUDTexSD, eLevel.TICON.GetWidth(SecAmmo.HUDTexSD), eLevel.TICON.GetHeight(SecAmmo.HUDTexSD), 0, 0, eLevel.TICON.GetWidth(SecAmmo.HUDTexSD), eLevel.TICON.GetHeight(SecAmmo.HUDTexSD));
+			Canvas.Style = ERenderStyle.STY_Normal;
+		}
+	}
+	else if (Item != None && Item.MaxQuantity > 1)
+	{
+		WriteText(Canvas, xPos + 55, yPos + 31, "x", GetTextBlack(Canvas));
+		Canvas.Font = Canvas.ETitleBoldFont;
+		WriteText(Canvas, xPos + 70, yPos + 31, Item.Quantity, GetTextBlack(Canvas));
+		Canvas.Font = Canvas.ETextFont;
+	}
+
+	// NOT SELECTED FILTER (Controller only) //
+	if (bDisplayState && eGame.bUseController)
+	{
+		Canvas.Style = ERenderStyle.STY_Alpha;
+		if (CurrentCategory != -1)
+		{
+			Canvas.DrawLine(xPos + offset + 5, yPos + 6, PS2_ITEMBOX_WIDTH - 10, PS2_ITEMBOX_HEIGHT_B - 4, Canvas.black, INSIDE_BORDER_ALPHA, eLevel.TGAME);
+
+			if (offset > 0)
+				Canvas.DrawLine(xPos + 8, yPos + 7, 23, 37, Canvas.black, INSIDE_BORDER_ALPHA, eLevel.TGAME);
+		}
+		else
+		{
+			Canvas.DrawColor = HUDColor;
+			Canvas.DrawColor.A = 128;
+			Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 6, yPos + 9);
+			eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.qi_light, 35, 37, 0, 2, 35, 37);
+		}
+		Canvas.Style = ERenderStyle.STY_Normal;
+	}
+
+	Canvas.DrawColor = HUDColor;
+}
+
+// Joshua - One rate of fire slot of the PS2 item box, lit when selected and dimmed when the weapon lacks that mode
+function DrawRateOfFireSlotPS2(ECanvas Canvas, int xPos, int yPos, int U, int width, int DrawWidth, int DrawHeight, EWeapon Weapon, EWeapon.ERateOfFireMode Mode)
+{
+	Canvas.DrawColor = HUDColor;
+	if (!Weapon.IsROFModeAvailable(Mode))
+		Canvas.DrawColor.A = 64;
+
+	Canvas.SetPos(xPos, yPos);
+	if (Weapon.eROFMode == Mode)
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_fires_PS2, DrawWidth, DrawHeight, U, 0, width, 9);
+	else
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_back_fires_PS2, DrawWidth, DrawHeight, U, 0, width, 9);
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DrawBoxBordersPS2
+
+ Description:   Joshua - Quick inventory box from the PS2 version,
+                StyleFlag 0 and 1 pick between its two border sets
+-----------------------------------------------------------------------------*/
+function DrawBoxBordersPS2(ECanvas Canvas, int xPos, int yPos, int width, int height, int StyleFlag, optional bool bNoDrawBackGround, optional bool bOpacityOnly)
+{
+	local int Corner, BorderH, BorderV;
+
+	if (!bNoDrawBackGround)
+	{
+		if (bOpacityOnly)
+			Canvas.DrawLine(xPos + 6, yPos + 6, width - 12, height - 12, Canvas.black, -1, eLevel.TGAME);
+		else
+		{
+			// Joshua - PS2 draws the menu bar as is, with no opaque base for a modulated pass to tint
+			Canvas.SetDrawColor(128, 128, 128, 255);
+			Canvas.Style = ERenderStyle.STY_Normal;
+			Canvas.SetPos(xPos + 6, yPos + 6);
+			Canvas.DrawTile(Texture'HUD.HUD.ETMenuBar', width - 12, height - 12, 0, 0, 128, 2);
+		}
+	}
+
+	if (StyleFlag == 0)
+	{
+		Corner = eLevel.TGAME.imp_qi_coin1_PS2;
+		BorderH = eLevel.TGAME.imp_qi_bord_h1_PS2;
+		BorderV = eLevel.TGAME.imp_qi_bord_v1_PS2;
+	}
+	else
+	{
+		Corner = eLevel.TGAME.imp_qi_coin2_PS2;
+		BorderH = eLevel.TGAME.imp_qi_bord_h2_PS2;
+		BorderV = eLevel.TGAME.imp_qi_bord_v2_PS2;
+	}
+
+	Canvas.DrawColor = HUDColor;
+	Canvas.Style = ERenderStyle.STY_Alpha;
+
+	Canvas.SetPos(xPos, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, Corner, 9, 9, 0, 0, 9, 9);
+	Canvas.SetPos(xPos + width - 9, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, Corner, 9, 9, 9, 0, -9, 9);
+	Canvas.SetPos(xPos, yPos + height - 9);
+	eLevel.TGAME.DrawTileFromManager(Canvas, Corner, 9, 9, 0, 9, 9, -9);
+	Canvas.SetPos(xPos + width - 9, yPos + height - 9);
+	eLevel.TGAME.DrawTileFromManager(Canvas, Corner, 9, 9, 9, 9, -9, -9);
+
+	Canvas.SetPos(xPos + 9, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, BorderH, width - 18, 9, 0, 0, 1, 9);
+	Canvas.SetPos(xPos + 9, yPos + height - 9);
+	eLevel.TGAME.DrawTileFromManager(Canvas, BorderH, width - 18, 9, 0, 9, 1, -9);
+
+	Canvas.SetPos(xPos, yPos + 9);
+	eLevel.TGAME.DrawTileFromManager(Canvas, BorderV, 9, height - 18, 0, 0, 9, 1);
+	Canvas.SetPos(xPos + width - 9, yPos + 9);
+	eLevel.TGAME.DrawTileFromManager(Canvas, BorderV, 9, height - 18, 9, 0, -9, 1);
+
+	Canvas.Style = ERenderStyle.STY_Normal;
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DrawCurrentGoalPS2
+
+ Description:   Joshua - Current goal box from the PS2 version
+-----------------------------------------------------------------------------*/
+function DrawCurrentGoalPS2(ECanvas Canvas, int yPos, float yLen)
+{
+	local int xPos;
+
+	if (iCurrentPos >= 100)
+		return;
+
+	xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - PS2_ITEMBOX_WIDTH - CURRENT_GOAL_WIDTH - 5;
+
+	Canvas.SetDrawColor(128, 128, 128);
+	Canvas.Style = ERenderStyle.STY_Alpha;
+	Canvas.SetPos(xPos, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.goal_left_border_PS2, 8, 32, 0, 0, 8, 32);
+	Canvas.SetPos(xPos + 8, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.goal_center_line_PS2, CURRENT_GOAL_WIDTH - 16, 32, 0, 0, 1, 32);
+	Canvas.SetPos(xPos + CURRENT_GOAL_WIDTH - 8, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.goal_right_border_PS2, 8, 32, 0, 0, 8, 32);
+	Canvas.Style = ERenderStyle.STY_Normal;
+
+	Canvas.SetClip(CURRENT_GOAL_WIDTH, yLen);
+	Canvas.SetPos(xPos + CURRENT_GOAL_WIDTH - 10, yPos + 8);
+	Canvas.SetDrawColor(68, 77, 55);
+	Canvas.DrawTextAligned(sCurrentGoal, TXT_RIGHT);
+
+	if (Epc.bShowKeyNum)
+		Canvas.DrawTextAligned(Epc.CurrentGoal, TXT_RIGHT);
+
+	Canvas.SetClip(640, 480);
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DrawAlarmBoxPS2
+
+ Description:   Joshua - Alarm counter from the PS2 version
+-----------------------------------------------------------------------------*/
+function DrawAlarmBoxPS2(ECanvas Canvas, int xPos, int yPos, string szText, int AlarmAlpha)
+{
+	Canvas.Style = ERenderStyle.STY_Alpha;
+
+	Canvas.DrawColor = HUDColor;
+	Canvas.DrawColor.A = AlarmAlpha;
+	Canvas.SetPos(xPos, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.alarm_BKG_PS2, eLevel.TGAME.GetWidth(eLevel.TGAME.alarm_BKG_PS2), eLevel.TGAME.GetHeight(eLevel.TGAME.alarm_BKG_PS2), 0, 0, eLevel.TGAME.GetWidth(eLevel.TGAME.alarm_BKG_PS2), eLevel.TGAME.GetHeight(eLevel.TGAME.alarm_BKG_PS2));
+
+	Canvas.Font = Canvas.ETextFont;
+	Canvas.SetDrawColor(68, 77, 55);
+	Canvas.DrawColor.A = AlarmAlpha;
+	Canvas.SetPos(xPos + 22, yPos + 2);
+	Canvas.DrawTextAligned(szText, TXT_LEFT);
+
+	if (!eLevel.bAlarmStageChanged || bAlarmBlink)
+	{
+		Canvas.DrawColor = HUDColor;
+		Canvas.DrawColor.A = AlarmAlpha;
+		Canvas.SetPos(xPos + 3, yPos + 2);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.alarm_icon_PS2, eLevel.TGAME.GetWidth(eLevel.TGAME.alarm_icon_PS2), eLevel.TGAME.GetHeight(eLevel.TGAME.alarm_icon_PS2), 0, 0, eLevel.TGAME.GetWidth(eLevel.TGAME.alarm_icon_PS2), eLevel.TGAME.GetHeight(eLevel.TGAME.alarm_icon_PS2));
 	}
 
 	Canvas.Style = ERenderStyle.STY_Normal;

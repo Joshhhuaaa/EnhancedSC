@@ -182,6 +182,13 @@ event  EListNode GetCurrentNode()
 -----------------------------------------------------------------------------*/
 function DrawBox(ECanvas Canvas, int xPos, int yPos, int width, int height, bool bExpand)
 {
+	// Joshua - PS2 HUD
+	if (IsPS2HUD())
+	{
+		DrawBoxPS2(Canvas, xPos, yPos, width, height, bExpand);
+		return;
+	}
+
     // FILL BACKGROUND //
     Canvas.DrawLine(xPos + 5, yPos + 6, width - 10, height - 12, Canvas.white, -1, eLevel.TGAME);
 
@@ -238,6 +245,79 @@ function DrawBox(ECanvas Canvas, int xPos, int yPos, int width, int height, bool
     }
 }
 
+// Joshua - PS2 HUD
+function bool IsPS2HUD()
+{
+	return Owner != None && EPlayerController(Owner.Owner) != None && EPlayerController(Owner.Owner).bPS2HUD;
+}
+
+// Joshua - PS2 ECanvas defines TextBlack as 20 against the PC's 51, which is why its transmission text is darker
+function color GetTextBlack(ECanvas Canvas)
+{
+	local color C;
+
+	C = Canvas.TextBlack;
+	if (IsPS2HUD())
+	{
+		C.R = 20;
+		C.G = 20;
+		C.B = 20;
+	}
+	return C;
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DrawBoxPS2
+
+ Description:   Joshua - Communication box from the PS2 version
+-----------------------------------------------------------------------------*/
+function DrawBoxPS2(ECanvas Canvas, int xPos, int yPos, int width, int height, bool bExpand)
+{
+	// Joshua - PS2 draws the background under its border, so DrawBoxBackground is skipped in this mode
+    Canvas.SetDrawColor(128, 128, 128, 255);
+    Canvas.Style = ERenderStyle.STY_Normal;
+    Canvas.SetPos(xPos + 5, yPos + 6);
+    Canvas.DrawTile(Texture'HUD.HUD.ETMenuBar', width - 10, height - 12, 0, 0, 128, 2);
+    Canvas.Style = ERenderStyle.STY_Normal;
+
+    Canvas.SetDrawColor(128, 128, 128);
+    Canvas.Style = ERenderStyle.STY_Alpha;
+
+    xPos -= 1;
+    width += 2;
+
+    Canvas.SetPos(xPos, yPos);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_coin2_PS2, 9, 9, 0, 0, 9, 9);
+    Canvas.SetPos(xPos, yPos + height - 9);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_coin2_PS2, 9, 9, 0, 9, 9, -9);
+    Canvas.SetPos(xPos + width - 9, yPos);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_coin2_PS2, 9, 9, 9, 0, -9, 9);
+    Canvas.SetPos(xPos + width - 9, yPos + height - 9);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_coin2_PS2, 9, 9, 9, 9, -9, -9);
+
+    Canvas.SetPos(xPos + 9, yPos);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_bord_h2_PS2, width - 18, 9, 0, 0, 1, 9);
+    Canvas.SetPos(xPos + 9, yPos + height - 9);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_bord_h2_PS2, width - 18, 9, 0, 9, 1, -9);
+
+    Canvas.SetPos(xPos, yPos + 9);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_bord_v2_PS2, 9, height - 18, 0, 0, 9, 1);
+    Canvas.SetPos(xPos + width - 9, yPos + 9);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.imp_qi_bord_v2_PS2, 9, height - 18, 9, 0, -9, 1);
+    Canvas.Style = ERenderStyle.STY_Normal;
+
+    if (bExpand)
+    {
+        Canvas.SetDrawColor(64, 64, 64);
+        Canvas.Style = ERenderStyle.STY_Modulated;
+
+        Canvas.SetPos(xPos + width - 6 - ICON_WIDTH, yPos + 7);
+        eLevel.TICON.DrawTileFromManager(Canvas, eLevel.TICON.com_ic_console, ICON_WIDTH, height - 14, 0, 0, 1, 1);
+
+        Canvas.Style = ERenderStyle.STY_Normal;
+    }
+}
+
 /*-----------------------------------------------------------------------------
  Function:      DrawBoxBackground
 
@@ -245,6 +325,9 @@ function DrawBox(ECanvas Canvas, int xPos, int yPos, int width, int height, bool
 -----------------------------------------------------------------------------*/
 function DrawBoxBackground(ECanvas Canvas, int xPos, int yPos, int width, int height)
 {
+	if (IsPS2HUD()) // Joshua - Drawn by DrawBoxPS2
+		return;
+
     Canvas.SetDrawColor(64, 64, 64, 255);
     Canvas.Style = ERenderStyle.STY_Modulated;
 
@@ -266,6 +349,10 @@ function DrawIcon(ECanvas Canvas, int iconIndex, int xBoxPos, int yBoxPos, int b
 
     iconWidth = eLevel.TICON.GetWidth(iconIndex);
     iconHeight = eLevel.TICON.GetHeight(iconIndex);
+
+	// Joshua - PS2 HUD box is one pixel wider on each side
+	if (IsPS2HUD())
+		xBoxPos -= 1;
 
     // DRAW ICON IN THE CENTER //
     Canvas.SetDrawColor(64, 64, 64);
@@ -540,11 +627,11 @@ state() StandardDisplay
                     if (tmpVal > 1.0f)
 						tmpVal = 1.0f;
 
-                    color = Canvas.TextBlack.R + (50 - (tmpVal * 50.0f));
+                    color = GetTextBlack(Canvas).R + (50 - (tmpVal * 50.0f));
                     Canvas.SetDrawColor(color, color, color);
                 }
                 else
-                    Canvas.DrawColor = Canvas.TextBlack;
+                    Canvas.DrawColor = GetTextBlack(Canvas);
 
                 // Display a blinking OBJECTIVE when it's a goal
 				if (bIsAGoal)
@@ -554,7 +641,10 @@ state() StandardDisplay
 					Canvas.Style = ERenderStyle.STY_Alpha;
                     // Joshua - Adjusted objective bar for consistency (adding 1px to the right, subtracting 1px from the bottom)
                     Canvas.DrawLine(xTextPos, yTextPos + 1, COMBOX_WIDTH - 14 - ICON_WIDTH, 14, Canvas.black, 150, eLevel.TMENU);
-					Canvas.SetDrawColor(128, 128, 128);
+					if (IsPS2HUD()) // Joshua - PS2 OBJECTIVE matches the box fill, so it reads as cut out of the dark bar
+						Canvas.SetDrawColor(73, 81, 59);
+					else
+						Canvas.SetDrawColor(128, 128, 128);
 					Canvas.Style = ERenderStyle.STY_Normal;
 
 					Canvas.SetPos(xTextPos,yTextPos);
@@ -565,7 +655,7 @@ state() StandardDisplay
 						Canvas.DrawText(Localize("HUD", "OBJECTIVE", "Localization\\HUD"), false);
 					}
 
-					Canvas.DrawColor = Canvas.TextBlack;
+					Canvas.DrawColor = GetTextBlack(Canvas);
 					Canvas.SetPos(0,18);
 				}
 				else

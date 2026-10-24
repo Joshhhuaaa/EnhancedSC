@@ -145,6 +145,34 @@ var int pi_mire_top_bas_SCCT;
 var int pi_fond_mire_SCCT;
 var int pi_mire_cote_SCCT;
 
+// Joshua - PS2 HUD
+var int lifebar_PS2;
+var int interact_main_bar_PS2;
+var int interact_top_border_PS2;
+var int interact_center_line_PS2;
+var int interact_bottom_border_PS2;
+var int q_inventory_bar1_PS2;
+var int imp_q_inventory_bar2_PS2;
+var int imp_q_inventory_bar2_sec_PS2;
+var int imp_qi1_icon_PS2;
+var int imp_qi_coin1_PS2;
+var int imp_qi_coin2_PS2;
+var int imp_qi_bord_h1_PS2;
+var int imp_qi_bord_h2_PS2;
+var int imp_qi_bord_v1_PS2;
+var int imp_qi_bord_v2_PS2;
+var int imp_qi_bullets_PS2;
+var int imp_qi_back_bullets_PS2;
+var int imp_qi_fires_PS2;
+var int imp_qi_back_fires_PS2;
+var int goal_left_border_PS2;
+var int goal_center_line_PS2;
+var int goal_right_border_PS2;
+var int alarm_icon_PS2;
+var int alarm_BKG_PS2;
+var int lf_niv_plein_PS2;
+var int lifebar_hor_PS2;
+
 /*-----------------------------------------------------------------------------
                      D E F A U L T   P R O P E R T I E S
 -----------------------------------------------------------------------------*/
@@ -267,6 +295,33 @@ defaultproperties
     pi_mire_top_bas_SCCT=111
     pi_fond_mire_SCCT=112
     pi_mire_cote_SCCT=113
+    // Joshua - PS2 HUD
+    lifebar_PS2=114
+    interact_main_bar_PS2=115
+    interact_top_border_PS2=116
+    interact_center_line_PS2=117
+    interact_bottom_border_PS2=118
+    q_inventory_bar1_PS2=119
+    imp_q_inventory_bar2_PS2=120
+    imp_q_inventory_bar2_sec_PS2=121
+    imp_qi1_icon_PS2=122
+    imp_qi_coin1_PS2=123
+    imp_qi_coin2_PS2=124
+    imp_qi_bord_h1_PS2=125
+    imp_qi_bord_h2_PS2=126
+    imp_qi_bord_v1_PS2=127
+    imp_qi_bord_v2_PS2=128
+    imp_qi_bullets_PS2=129
+    imp_qi_back_bullets_PS2=130
+    imp_qi_fires_PS2=131
+    imp_qi_back_fires_PS2=132
+    goal_left_border_PS2=133
+    goal_center_line_PS2=134
+    goal_right_border_PS2=135
+    alarm_icon_PS2=136
+    alarm_BKG_PS2=137
+    lf_niv_plein_PS2=138
+    lifebar_hor_PS2=139
     ArrayTexture(0)=(TextureName="ic_lock",TextureOwner=Texture'HUD.HUD.ETGAME',Origin=(X=202.000000,Y=103.000000),Size=(X=12.000000,Y=15.000000))
     ArrayTexture(1)=(TextureName="ic_unlock",TextureOwner=Texture'HUD.HUD.ETGAME',Origin=(X=184.000000,Y=103.000000),Size=(X=12.000000,Y=17.000000))
     ArrayTexture(2)=(TextureName="trai_s_button",TextureOwner=Texture'HUD.HUD.ETGAME',Origin=(X=454.000000,Y=155.000000),Size=(X=13.000000,Y=13.000000))
@@ -393,4 +448,32 @@ defaultproperties
     ArrayTexture(111)=(TextureName="pi_mire_top_bas",TextureOwner=Texture'HUD_Enhanced.HUD.Crosshair_SCCT',Origin=(X=173.000000,Y=121.000000),Size=(X=5.000000,Y=6.000000))
     ArrayTexture(112)=(TextureName="pi_fond_mire",TextureOwner=Texture'HUD_Enhanced.HUD.Crosshair_SCCT',Origin=(X=146.000000,Y=120.000000),Size=(X=11.000000,Y=11.000000))
     ArrayTexture(113)=(TextureName="pi_mire_cote",TextureOwner=Texture'HUD_Enhanced.HUD.Crosshair_SCCT',Origin=(X=163.000000,Y=121.000000),Size=(X=6.000000,Y=5.000000))
+    // Joshua - PS2 HUD
+    ArrayTexture(114)=(TextureName="lifebar",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=237.000000,Y=0.000000),Size=(X=18.000000,Y=221.000000))
+    ArrayTexture(115)=(TextureName="interact_main_bar",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=1.000000,Y=107.000000),Size=(X=214.000000,Y=40.000000))
+    ArrayTexture(116)=(TextureName="interact_top_border",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=1.000000,Y=150.000000),Size=(X=214.000000,Y=8.000000))
+    ArrayTexture(117)=(TextureName="interact_center_line",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=1.000000,Y=161.000000),Size=(X=214.000000,Y=1.000000))
+    ArrayTexture(118)=(TextureName="interact_bottom_border",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=1.000000,Y=165.000000),Size=(X=214.000000,Y=8.000000))
+    ArrayTexture(119)=(TextureName="q_inventory_bar1",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=103.000000,Y=59.000000),Size=(X=99.000000,Y=29.000000))
+    ArrayTexture(120)=(TextureName="imp_q_inventory_bar2",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=1.000000,Y=1.000000),Size=(X=99.000000,Y=80.000000))
+    ArrayTexture(121)=(TextureName="imp_q_inventory_bar2_sec",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=1.000000,Y=176.000000),Size=(X=31.000000,Y=51.000000))
+    ArrayTexture(122)=(TextureName="imp_qi1_icon",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=181.000000,Y=1.000000),Size=(X=11.000000,Y=23.000000))
+    ArrayTexture(123)=(TextureName="imp_qi_coin1",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME1',Origin=(X=242.000000,Y=138.000000),Size=(X=9.000000,Y=9.000000))
+    ArrayTexture(124)=(TextureName="imp_qi_coin2",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME1',Origin=(X=242.000000,Y=154.000000),Size=(X=9.000000,Y=9.000000))
+    ArrayTexture(125)=(TextureName="imp_qi_bord_h1",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME1',Origin=(X=254.000000,Y=138.000000),Size=(X=1.000000,Y=9.000000))
+    ArrayTexture(126)=(TextureName="imp_qi_bord_h2",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME1',Origin=(X=254.000000,Y=154.000000),Size=(X=1.000000,Y=9.000000))
+    ArrayTexture(127)=(TextureName="imp_qi_bord_v1",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME1',Origin=(X=242.000000,Y=150.000000),Size=(X=9.000000,Y=1.000000))
+    ArrayTexture(128)=(TextureName="imp_qi_bord_v2",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME1',Origin=(X=242.000000,Y=166.000000),Size=(X=9.000000,Y=1.000000))
+    ArrayTexture(129)=(TextureName="imp_qi_bullets",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=103.000000,Y=0.000000),Size=(X=50.000000,Y=15.000000))
+    ArrayTexture(130)=(TextureName="imp_qi_back_bullets",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=103.000000,Y=18.000000),Size=(X=50.000000,Y=15.000000))
+    ArrayTexture(131)=(TextureName="imp_qi_fires",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=103.000000,Y=47.000000),Size=(X=77.000000,Y=9.000000))
+    ArrayTexture(132)=(TextureName="imp_qi_back_fires",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=103.000000,Y=36.000000),Size=(X=37.000000,Y=20.000000))
+    ArrayTexture(133)=(TextureName="goal_left_border",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=195.000000,Y=1.000000),Size=(X=8.000000,Y=32.000000))
+    ArrayTexture(134)=(TextureName="goal_center_line",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=206.000000,Y=1.000000),Size=(X=1.000000,Y=32.000000))
+    ArrayTexture(135)=(TextureName="goal_right_border",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=210.000000,Y=1.000000),Size=(X=8.000000,Y=32.000000))
+    ArrayTexture(136)=(TextureName="alarm_icon",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=58.000000,Y=84.000000),Size=(X=15.000000,Y=14.000000))
+    ArrayTexture(137)=(TextureName="alarm_BKG",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4',Origin=(X=1.000000,Y=84.000000),Size=(X=54.000000,Y=19.000000))
+    ArrayTexture(138)=(TextureName="lf_niv_plein",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME1',Origin=(X=51.000000,Y=37.000000),Size=(X=8.000000,Y=9.000000))
+    // Joshua - Horizontal Life Bar for PS2
+    ArrayTexture(139)=(TextureName="lifebar_hor",TextureOwner=Texture'HUD_Enhanced.PS2.ETGAME4_Hor',Origin=(X=35.000000,Y=237.000000),Size=(X=221.000000,Y=18.000000))
 }

@@ -105,6 +105,19 @@ var float ScreenFadeDuration;  // Fade length in seconds
 var bool  bScreenFadeToBlack;  // true = fading to black, false = fading back to clear
 var bool  bScreenFadeActive;   // A fade is currently animating
 
+// Joshua - PS2 HUD
+const   PS2_LIFEBAR_WIDTH       = 18;
+const   PS2_LIFEBAR_HEIGHT      = 212;
+const   PS2_INTER_BOX_WIDTH     = 214;
+const   PS2_INTER_BOX_HEIGHT    = 40;
+const   PS2_LIFEBAR_EFFECT_LENGTH = 40;
+const   PS2_LIFEBAR_EFFECT_RATE = 30.0; // Joshua - PS2 counted the damage flash in frames (30 fps)
+
+var int          PS2LastHealth;
+var array<float> PS2LifeBarEffectState;
+var array<int>   PS2LifeBarEffectStart;
+var array<int>   PS2LifeBarEffectLength;
+
 exec function SaveEnhancedOptions()
 {
 	SaveConfig("Enhanced");
@@ -408,6 +421,13 @@ function DrawLifeBar(ECanvas Canvas)
 	local int LifeBarSize, xPos, yPos;
 	local color Green;
 
+	// Joshua - PS2 HUD
+	if (Epc.bPS2HUD)
+	{
+		DrawLifeBarPS2(Canvas);
+		return;
+	}
+
 	// Joshua - Optional horizontal health bar
 	if (Epc.bHorizontalLifeBar)
 	{
@@ -558,6 +578,159 @@ function DrawLifeBarHorizontal(ECanvas Canvas)
 }
 
 /*-----------------------------------------------------------------------------
+ Function:      DrawLifeBarPS2
+
+ Description:   Joshua - Life bar from the PS2 version
+-----------------------------------------------------------------------------*/
+function DrawLifeBarPS2(ECanvas Canvas)
+{
+	local int LifeBarSize, xPos, yPos, yEffect, i;
+
+	if (Epc.bHorizontalLifeBar)
+	{
+		DrawLifeBarHorizontalPS2(Canvas);
+		return;
+	}
+
+	xPos = 640 - eGame.HUD_OFFSET_X - PS2_LIFEBAR_WIDTH;
+	yPos = eGame.HUD_OFFSET_Y;
+
+	Canvas.SetDrawColor(128, 128, 128);
+	Canvas.Style = ERenderStyle.STY_Alpha;
+	Canvas.SetPos(xPos, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.lifebar_PS2, PS2_LIFEBAR_WIDTH, PS2_LIFEBAR_HEIGHT, 0, 0, PS2_LIFEBAR_WIDTH, PS2_LIFEBAR_HEIGHT);
+
+	if (Epc.Pawn != None && Epc.ePawn.Health > 0)
+	{
+		UpdateLifeBarEffectPS2();
+
+		Canvas.SetDrawColor(128, 128, 128);
+		Canvas.Style = ERenderStyle.STY_Normal;
+		for (i = 0; i < PS2LifeBarEffectState.Length; i++)
+		{
+			yEffect = yPos + PS2_LIFEBAR_HEIGHT - PS2LifeBarEffectStart[i] - 6;
+			if (PS2LifeBarEffectState[i] < PS2_LIFEBAR_EFFECT_LENGTH / 2)
+			{
+				Canvas.SetPos(xPos + 5, yEffect + 2);
+				Canvas.DrawColor.A = 255 - 255 * PS2LifeBarEffectState[i] / (PS2_LIFEBAR_EFFECT_LENGTH / 2);
+				eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.lf_niv_plein_PS2, 8, PS2LifeBarEffectLength[i] - 2, 0, 4, 8, 5);
+				Canvas.DrawColor.A = 255;
+			}
+			else
+				Canvas.DrawColor.A = 255 - 255 * (PS2LifeBarEffectState[i] - PS2_LIFEBAR_EFFECT_LENGTH / 2) / PS2_LIFEBAR_EFFECT_LENGTH;
+
+			Canvas.SetPos(xPos + 5, yEffect);
+			eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.lf_niv_plein_PS2, 8, 2, 0, 0, 8, 1);
+		}
+
+		LifeBarSize = (PS2_LIFEBAR_HEIGHT - 12) * (float(Epc.ePawn.Health) / Epc.ePawn.InitialHealth);
+		Canvas.DrawColor.A = 255;
+		Canvas.SetPos(xPos + 5, yPos + PS2_LIFEBAR_HEIGHT - LifeBarSize - 6);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.lf_niv_plein_PS2, 8, LifeBarSize, 0, 0, 8, 1);
+	}
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DrawLifeBarHorizontalPS2
+
+ Description:   Joshua - PS2 life bar laid on its side, filling from the left
+-----------------------------------------------------------------------------*/
+function DrawLifeBarHorizontalPS2(ECanvas Canvas)
+{
+	local int LifeBarSize, xPos, yPos, xEnd, x0, x1, i, k;
+
+	xPos = 640 - eGame.HUD_OFFSET_X - PS2_LIFEBAR_HEIGHT;
+	yPos = eGame.HUD_OFFSET_Y;
+
+	// Joshua - The first 9 columns of the rotated entry are the unused bottom rows of the vertical one
+	Canvas.SetDrawColor(128, 128, 128);
+	Canvas.Style = ERenderStyle.STY_Alpha;
+	Canvas.SetPos(xPos, yPos);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.lifebar_hor_PS2, PS2_LIFEBAR_HEIGHT, PS2_LIFEBAR_WIDTH, 9, 0, PS2_LIFEBAR_HEIGHT, PS2_LIFEBAR_WIDTH);
+
+	if (Epc.Pawn != None && Epc.ePawn.Health > 0)
+	{
+		UpdateLifeBarEffectPS2();
+
+		Canvas.SetDrawColor(128, 128, 128);
+		Canvas.Style = ERenderStyle.STY_Normal;
+		for (i = 0; i < PS2LifeBarEffectState.Length; i++)
+		{
+			xEnd = xPos + 6 + PS2LifeBarEffectStart[i];
+			if (PS2LifeBarEffectState[i] < PS2_LIFEBAR_EFFECT_LENGTH / 2)
+			{
+				Canvas.DrawColor.A = 255 - 255 * PS2LifeBarEffectState[i] / (PS2_LIFEBAR_EFFECT_LENGTH / 2);
+				// Joshua - The vertical flash fades through fill rows 8 to 4 along its length, so step through them in five bands
+				for (k = 0; k < 5; k++)
+				{
+					x0 = xEnd - PS2LifeBarEffectLength[i] + (PS2LifeBarEffectLength[i] - 2) * k / 5;
+					x1 = xEnd - PS2LifeBarEffectLength[i] + (PS2LifeBarEffectLength[i] - 2) * (k + 1) / 5;
+					DrawFillHorizontalPS2(Canvas, x0, yPos + 5, x1 - x0, 8 - k);
+				}
+				Canvas.DrawColor.A = 255;
+			}
+			else
+				Canvas.DrawColor.A = 255 - 255 * (PS2LifeBarEffectState[i] - PS2_LIFEBAR_EFFECT_LENGTH / 2) / PS2_LIFEBAR_EFFECT_LENGTH;
+
+			DrawFillHorizontalPS2(Canvas, xEnd - 2, yPos + 5, 2, 0);
+		}
+
+		LifeBarSize = (PS2_LIFEBAR_HEIGHT - 12) * (float(Epc.ePawn.Health) / Epc.ePawn.InitialHealth);
+		Canvas.DrawColor.A = 255;
+		DrawFillHorizontalPS2(Canvas, xPos + 6, yPos + 5, LifeBarSize, 0);
+	}
+}
+
+// Joshua - The fill's shading runs across its 8 columns, so lay it on its side one texel row at a time
+function DrawFillHorizontalPS2(ECanvas Canvas, int xPos, int yPos, int Length, int V)
+{
+	local int i;
+
+	if (Length <= 0)
+		return;
+
+	for (i = 0; i < 8; i++)
+	{
+		Canvas.SetPos(xPos, yPos + i);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.lf_niv_plein_PS2, Length, 1, i, V, 1, 1);
+	}
+}
+
+// Joshua - PS2 flagged hits from its own player controller, detect the health drop instead.
+// Start and length are measured along the bar so either orientation can draw the flash.
+function UpdateLifeBarEffectPS2()
+{
+	local int i;
+
+	if (Epc.ePawn.Health < PS2LastHealth)
+	{
+		i = PS2LifeBarEffectState.Length;
+		PS2LifeBarEffectState[i] = 0;
+		PS2LifeBarEffectStart[i] = PS2LastHealth * (PS2_LIFEBAR_HEIGHT - 12) / Epc.ePawn.InitialHealth;
+		PS2LifeBarEffectLength[i] = (PS2LastHealth - Epc.ePawn.Health) * (PS2_LIFEBAR_HEIGHT - 12) / Epc.ePawn.InitialHealth;
+	}
+	PS2LastHealth = Epc.ePawn.Health;
+}
+
+// Joshua - Ages the PS2 life bar damage flashes and drops the finished ones
+function TickLifeBarEffectPS2(float DeltaTime)
+{
+	local int i;
+
+	for (i = PS2LifeBarEffectState.Length - 1; i >= 0; i--)
+	{
+		if (PS2LifeBarEffectState[i] < PS2_LIFEBAR_EFFECT_LENGTH)
+			PS2LifeBarEffectState[i] += DeltaTime * PS2_LIFEBAR_EFFECT_RATE;
+		else
+		{
+			PS2LifeBarEffectState.Remove(i, 1);
+			PS2LifeBarEffectStart.Remove(i, 1);
+			PS2LifeBarEffectLength.Remove(i, 1);
+		}
+	}
+}
+
+/*-----------------------------------------------------------------------------
  Function:      DisplayInteractBox
 
  Description:   -
@@ -687,6 +860,13 @@ function DisplayInteractIcons(ECanvas Canvas, bool bSetPos)
 
 	local int INTER_OPT_BOX_HEIGHT, INTER_OPT_BOX_WIDTH, INTER_BOX_WIDTH, INTER_BOX_HEIGHT;
 	local float xLen, yLen;
+
+	// Joshua - PS2 HUD
+	if (Epc.bPS2HUD)
+	{
+		DisplayInteractIconsPS2(Canvas, bSetPos);
+		return;
+	}
 
     Canvas.SetDrawColor(128, 128, 128);
     Canvas.Font = Canvas.EHUDFont;
@@ -869,6 +1049,154 @@ function DisplayInteractIcons(ECanvas Canvas, bool bSetPos)
 			DisplayInteractBox(Canvas, iNbrOfInter, i);
 		}
 	}
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DisplayInteractIconsPS2
+
+ Description:   Joshua - Interaction box from the PS2 version
+-----------------------------------------------------------------------------*/
+function DisplayInteractIconsPS2(ECanvas Canvas, bool bSetPos)
+{
+	local int i, xPos, yPos, iNbrOfInter, INTER_OPT_BOX_HEIGHT;
+	local float xLen, yLen;
+
+	iNbrOfInter = Epc.IManager.GetNbInteractions();
+
+	if ((iNbrOfInter > 0) || (bSetPos))
+	{
+		Canvas.Font = Canvas.ETextFont;
+		Canvas.TextSize("T", xLen, yLen);
+
+		if (Epc.egi.bInteracting)
+			INTER_OPT_BOX_HEIGHT = (iNbrOfInter - 1) * yLen + 8 + 8;
+		else
+			INTER_OPT_BOX_HEIGHT = iNbrOfInter * yLen + 8 + 8;
+
+		GetInteractBoxPosPS2(xPos, yPos);
+
+		Canvas.SetDrawColor(128, 128, 128, 255);
+		Canvas.Style = ERenderStyle.STY_Alpha;
+		Canvas.SetPos(xPos, yPos);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.interact_main_bar_PS2, PS2_INTER_BOX_WIDTH, PS2_INTER_BOX_HEIGHT, 0, 0, PS2_INTER_BOX_WIDTH, PS2_INTER_BOX_HEIGHT);
+		Canvas.Style = ERenderStyle.STY_Normal;
+
+		if (!Epc.egi.bInteracting)
+		{
+			Canvas.SetDrawColor(49, 56, 40);
+			Canvas.SetPos(xPos + 8, yPos + (PS2_INTER_BOX_HEIGHT / 2) - (yLen / 2));
+			Canvas.DrawTextAligned(Caps(Localize("HUD", "INTERACT", "Localization\\HUD")));
+
+			if (eGame.bUseController)
+			{
+				Canvas.SetPos(xPos + PS2_INTER_BOX_WIDTH - 25, yPos + (PS2_INTER_BOX_HEIGHT / 2) - 10);
+				Canvas.SetDrawColor(92, 109, 76);
+				switch (Epc.ControllerIcon)
+				{
+					case CI_Xbox:
+						eLevel.Tmenu.DrawTileFromManager(Canvas, eLevel.TMENU.but_s_a, 22, 22, 0, 0, 22, 22);
+						break;
+
+					case CI_PlayStation:
+						Canvas.DrawTile(Texture'HUD_Enhanced.ControllerIcons.PS2_Cross', 22, 22, 3, 3, 26, 26);
+						break;
+
+					case CI_GameCube:
+						Canvas.DrawTile(Texture'HUD_Enhanced.ControllerIcons.GameCube_A', 22, 22, 3, 3, 26, 26);
+						break;
+				}
+			}
+		}
+
+		yPos += PS2_INTER_BOX_HEIGHT + 1;
+
+		Canvas.SetDrawColor(128, 128, 128, 255);
+		Canvas.Style = ERenderStyle.STY_Alpha;
+		Canvas.SetPos(xPos, yPos);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.interact_top_border_PS2, PS2_INTER_BOX_WIDTH, 8, 0, 0, PS2_INTER_BOX_WIDTH, 8);
+		Canvas.SetPos(xPos, yPos + 8);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.interact_center_line_PS2, PS2_INTER_BOX_WIDTH, INTER_OPT_BOX_HEIGHT - 16, 0, 0, PS2_INTER_BOX_WIDTH, 1);
+		Canvas.SetPos(xPos, yPos + INTER_OPT_BOX_HEIGHT - 8);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.interact_bottom_border_PS2, PS2_INTER_BOX_WIDTH, 8, 0, 0, PS2_INTER_BOX_WIDTH, 8);
+		Canvas.Style = ERenderStyle.STY_Normal;
+	}
+
+	if (!bSetPos)
+	{
+		for (i = 0; i < iNbrOfInter; i++)
+		{
+			DisplayInteractBoxPS2(Canvas, iNbrOfInter, i);
+		}
+	}
+}
+
+// Joshua - PS2 interaction box sits left of the vertical life bar, or under the horizontal one
+function GetInteractBoxPosPS2(out int xPos, out int yPos)
+{
+	if (Epc.bHorizontalLifeBar)
+	{
+		xPos = 640 - eGame.HUD_OFFSET_X - PS2_INTER_BOX_WIDTH;
+		yPos = eGame.HUD_OFFSET_Y + PS2_LIFEBAR_WIDTH + 3;
+	}
+	else
+	{
+		xPos = 640 - eGame.HUD_OFFSET_X - PS2_LIFEBAR_WIDTH - 3 - PS2_INTER_BOX_WIDTH;
+		yPos = eGame.HUD_OFFSET_Y;
+	}
+}
+
+/*-----------------------------------------------------------------------------
+ Function:      DisplayInteractBoxPS2
+
+ Description:   Joshua - Interaction list entry from the PS2 version
+-----------------------------------------------------------------------------*/
+function DisplayInteractBoxPS2(ECanvas Canvas, int iNbrOfInter, int iCurrentInter)
+{
+	local int xPos, yPos, yTop, iRow;
+	local float xLen, yLen;
+	local EInteractObject IO;
+
+	IO = Epc.IManager.Interactions[iCurrentInter];
+	if (IO == None)
+		return;
+
+	Canvas.Font = Canvas.ETextFont;
+	Canvas.TextSize("T", xLen, yLen);
+
+	GetInteractBoxPosPS2(xPos, yTop);
+	yPos = yTop + PS2_INTER_BOX_HEIGHT + 6;
+
+	if (!Epc.bInvertInteractionList)
+		iRow = iNbrOfInter - 1 - iCurrentInter;
+	else if (Epc.egi.bInteracting)
+		iRow = iCurrentInter - 1;
+	else
+		iRow = iCurrentInter;
+
+	if (iCurrentInter == Epc.IManager.SelectedInteractions)
+	{
+		// Joshua - PS2 sized this from its font (206 wide), which left a 2px gap inside the 1px border at columns 5 and 208
+		Canvas.SetDrawColor(128, 128, 128);
+		if (Epc.egi.bInteracting && (iCurrentInter == 0))
+			Canvas.SetPos(xPos + 8, yTop + (PS2_INTER_BOX_HEIGHT / 2) - (yLen / 2) + 1);
+		else
+			Canvas.SetPos(xPos + 8, yPos + 3 + iRow * yLen);
+		Canvas.Style = ERenderStyle.STY_Alpha;
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_selecteur, PS2_INTER_BOX_WIDTH - 16, yLen, 0, 0, 1, 1);
+		Canvas.Style = ERenderStyle.STY_Normal;
+
+		Canvas.SetDrawColor(92, 109, 76);
+	}
+	else
+	{
+		Canvas.SetDrawColor(49, 56, 40);
+	}
+
+	if (Epc.egi.bInteracting && (iCurrentInter == 0))
+		Canvas.SetPos(xPos + 8, yTop + (PS2_INTER_BOX_HEIGHT / 2) - (yLen / 2));
+	else
+		Canvas.SetPos(xPos + 8, yPos + 2 + iRow * yLen);
+	Canvas.DrawTextAligned(Caps(IO.GetDescription()));
 }
 
 
@@ -1075,6 +1403,8 @@ function Tick(float DeltaTime)
 	local float Progress;
 
 	Super.Tick(DeltaTime);
+
+	TickLifeBarEffectPS2(DeltaTime); // Joshua - PS2 HUD
 
 	if (!bScreenFadeActive)
 		return;

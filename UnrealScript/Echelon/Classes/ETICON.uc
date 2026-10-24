@@ -99,6 +99,15 @@ var int ct_controller_s1;
 var int ct_controller_s2;
 var int inv_ic_menus;
 
+//=============================================================================
+// Enhanced Variables
+// Joshua - This is a native class. New variables must be added only after all original ones have been declared.
+// Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
+//=============================================================================
+// Joshua - PS2 HUD
+var int imp_qi_ic_beretta_PS2;
+var int imp_qi_ic_maingun_PS2;
+
 /*-----------------------------------------------------------------------------
                      D E F A U L T   P R O P E R T I E S
 -----------------------------------------------------------------------------*/
@@ -188,6 +197,9 @@ defaultproperties
     ct_controller_s1=81
     ct_controller_s2=82
     inv_ic_menus=83
+    // Joshua - PS2 HUD
+    imp_qi_ic_beretta_PS2=84
+    imp_qi_ic_maingun_PS2=85
     ArrayTexture(0)=(TextureName="inv_fleche_icones",TextureOwner=Texture'HUD.HUD.ETICON',Origin=(X=158.000000,Y=157.000000),Size=(X=9.000000,Y=17.000000))
     ArrayTexture(1)=(TextureName="inv_ic_save",TextureOwner=Texture'HUD.HUD.ETICON',Origin=(X=141.000000,Y=229.000000),Size=(X=34.000000,Y=34.000000))
     ArrayTexture(2)=(TextureName="qi_ic_glowstick",TextureOwner=Texture'HUD.HUD.ETICON',Origin=(X=109.000000,Y=230.000000),Size=(X=28.000000,Y=38.000000))
@@ -272,4 +284,7 @@ defaultproperties
     ArrayTexture(81)=(TextureName="ct_controller_s1",TextureOwner=Texture'HUD.HUD.ETICON',Origin=(X=313.000000,Y=3.000000),Size=(X=187.000000,Y=140.000000))
     ArrayTexture(82)=(TextureName="ct_controller_s2",TextureOwner=Texture'HUD.HUD.ETICON',Origin=(X=216.000000,Y=290.000000),Size=(X=184.000000,Y=94.000000))
     ArrayTexture(83)=(TextureName="inv_ic_menus",TextureOwner=Texture'HUD.HUD.ETICON',Origin=(X=130.000000,Y=121.000000),Size=(X=41.000000,Y=22.000000))
+    // Joshua - PS2 HUD
+    ArrayTexture(84)=(TextureName="imp_qi_ic_beretta",TextureOwner=Texture'HUD_Enhanced.PS2.ETICON2',Origin=(X=82.000000,Y=1.000000),Size=(X=79.000000,Y=32.000000))
+    ArrayTexture(85)=(TextureName="imp_qi_ic_maingun",TextureOwner=Texture'HUD_Enhanced.PS2.ETICON2',Origin=(X=0.000000,Y=1.000000),Size=(X=79.000000,Y=32.000000))
 }

@@ -52,6 +52,7 @@ var EPCComboControl         m_MineDelay;
 //=============================================================================
 var EPCCheckBox             m_bPersistentHUD,
                             m_bHorizontalLifeBar,
+                            m_bPS2HUD,
                             m_bInvertInteractionList,
                             m_bLetterBoxCinematics;
 
@@ -253,6 +254,7 @@ function InitEnhancedSettings()
 
     AddCheckBoxItemWithInfo("PersistentHUD", m_bPersistentHUD);
     AddCheckBoxItem("HorizontalLifeBar", m_bHorizontalLifeBar);
+    AddCheckBoxItem("PS2HUD", m_bPS2HUD);
     AddCheckBoxItem("InvertInteractionList", m_bInvertInteractionList);
     AddCheckBoxItem("LetterBoxCinematics", m_bLetterBoxCinematics);
 
@@ -635,6 +637,7 @@ function Notify(UWindowDialogControl C, byte E)
             //=============================================================================
             case m_bPersistentHUD:
             case m_bHorizontalLifeBar:
+            case m_bPS2HUD:
             case m_bInvertInteractionList:
             case m_bLetterBoxCinematics:
                 m_bModified = true;
@@ -928,6 +931,7 @@ function SaveOptions()
 	//=============================================================================
     EPC.bPersistentHUD = m_bPersistentHUD.m_bSelected;
     EPC.bHorizontalLifeBar = m_bHorizontalLifeBar.m_bSelected;
+    EPC.bPS2HUD = m_bPS2HUD.m_bSelected;
     EPC.bInvertInteractionList = m_bInvertInteractionList.m_bSelected;
     HUD.bLetterBoxCinematics = m_bLetterBoxCinematics.m_bSelected;
 
@@ -1121,6 +1125,7 @@ function ResetToDefault()
     //=============================================================================
     m_bPersistentHUD.m_bSelected = false;
     m_bHorizontalLifeBar.m_bSelected = false;
+    m_bPS2HUD.m_bSelected = false;
     m_bInvertInteractionList.m_bSelected = true;
     m_bLetterBoxCinematics.m_bSelected = true;
     m_FontType.SetSelectedIndex(1); // Default to Xbox
@@ -1263,6 +1268,9 @@ function Refresh()
 
     if (m_bHorizontalLifeBar != None)
         m_bHorizontalLifeBar.m_bSelected = EPC.bHorizontalLifeBar;
+
+    if (m_bPS2HUD != None)
+        m_bPS2HUD.m_bSelected = EPC.bPS2HUD;
 
     if (m_bInvertInteractionList != None)
         m_bInvertInteractionList.m_bSelected = EPC.bInvertInteractionList;
