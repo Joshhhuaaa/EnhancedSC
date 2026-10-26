@@ -20,6 +20,9 @@ public:
     // Points into the live GameInfo; re-query on each use instead of caching
     static void* GetAddress(const wchar_t* propertyName, uint32_t* outBitmask);
 
+    // Level travel frees the GameInfo before the next OnTick notices, and its memory is reused at once
+    static void Invalidate();
+
     using PerFrameCallback = void(*)(void* playerController);
 
     static void RegisterPerFrameCallback(PerFrameCallback cb);

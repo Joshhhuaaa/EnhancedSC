@@ -388,6 +388,11 @@ void* ScriptBoolReader::GetAddress(const wchar_t* propertyName, uint32_t* outBit
     return nullptr;
 }
 
+void ScriptBoolReader::Invalidate()
+{
+    g_cachedGameInfo = nullptr;
+}
+
 void ScriptBoolReader::RegisterPerFrameCallback(PerFrameCallback cb)
 {
     if (cb == nullptr) return;
