@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "map_sound_folders.hpp"
+#include "script_bool_reader.hpp"
 #include "subtitles.hpp"
 
 #include "helper.hpp"
@@ -315,6 +316,7 @@ namespace
 
     void* __fastcall LoadMap_Detour(void* thisptr, void* edx, void* furl, void* error)
     {
+        ScriptBoolReader::Invalidate();
         g_folderPrioritized = false;
         g_soundMapName[0]    = '\0';
 
@@ -781,6 +783,54 @@ namespace
                         }
                         return alt;
                     }
+                }
+
+                if (isSwitch)
+                {
+                    wchar_t stockName[256];
+                    _snwprintf_s(stockName, 256, _TRUNCATE, L"Special.%s", inner);
+                    void* stock = g_hookStaticLoadObject.ccall<void*>(
+                        cls, outer, reinterpret_cast<const uint16_t*>(stockName), filename, loadFlags, sandbox);
+                    if (stock && (!g_hookGetEvtHandle ||
+                                  g_hookGetEvtHandle.stdcall<int*>(static_cast<int>(DareIdOfSound(stock)))))
+                        return stock;
+
+                    // No stock entry for this code, or one whose id the map's bank lacks (cut prefixes, a reused stock code)
+                    const int codeLen  = (mapLen - 1) < 5 ? (mapLen - 1) : 5;
+                    const int innerLen = static_cast<int>(wcslen(inner));
+                    wchar_t customName[256];
+                    if (innerLen >= codeLen &&
+                        _snwprintf_s(customName, 256, _TRUNCATE, L"Special.%.*s_Custom", innerLen - codeLen, inner) > 0)
+                    {
+                        void* custom = g_hookStaticLoadObject.ccall<void*>(
+                            cls, outer, reinterpret_cast<const uint16_t*>(customName), filename, loadFlags, sandbox);
+                        if (custom)
+                        {
+                            static int s_customLogged = 0;
+                            if (s_customLogged < 16)
+                            {
+                                char from[160] = { 0 }, to[160] = { 0 };
+                                WideCharToMultiByte(CP_ACP, 0, stockName, -1, from, sizeof(from) - 1, nullptr, nullptr);
+                                WideCharToMultiByte(CP_ACP, 0, customName, -1, to, sizeof(to) - 1, nullptr, nullptr);
+                                const uint32_t id = DareIdOfSound(custom);
+                                spdlog::info("SpecialCustom: '{}' -> '{}' id=0x{:08X} (stock {}, custom {})",
+                                             from, to, id, stock ? "id not in bank" : "absent",
+                                             !g_hookGetEvtHandle ? "unchecked" :
+                                             g_hookGetEvtHandle.stdcall<int*>(static_cast<int>(id)) ? "in bank" : "NOT in bank");
+                                ++s_customLogged;
+                            }
+                            return custom;
+                        }
+                        static int s_customMissLogged = 0;
+                        if (s_customMissLogged < 4)
+                        {
+                            char to[160] = { 0 };
+                            WideCharToMultiByte(CP_ACP, 0, customName, -1, to, sizeof(to) - 1, nullptr, nullptr);
+                            spdlog::warn("SpecialCustom: '{}' is not in the Special.uax the game loaded", to);
+                            ++s_customMissLogged;
+                        }
+                    }
+                    return stock;
                 }
             }
         }
