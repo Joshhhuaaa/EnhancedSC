@@ -9,8 +9,6 @@
 #include "common.hpp"
 #include "version.h"
 
-#include <functional>
-
 namespace
 {
     enum { DM_Borderless = 2 };
@@ -43,13 +41,8 @@ namespace
         if (g_GameOptions == nullptr || *g_GameOptions == nullptr)
             return false;
         const wchar_t* res = *reinterpret_cast<wchar_t**>(static_cast<char*>(*g_GameOptions) + kOptionsResolution);
-        if (!g_OptionsLoaded)
-        {
-            if (g_BootResolution[0] == L'\0' || (res != nullptr && _wcsicmp(res, g_BootResolution) == 0))
-                g_OptionsLoaded = true;
-            else
-                res = g_BootResolution;
-        }
+        if (!g_OptionsLoaded && g_BootResolution[0] != L'\0')
+            res = g_BootResolution;
         int w = 0, h = 0;
         if (res == nullptr || swscanf_s(res, L"%dx%d", &w, &h) != 2 || w < 640 || h < 480)
             return false;
@@ -153,6 +146,7 @@ namespace
             source = "monitor";
         else if (SelectedResolution(width, height))
             source = "selected";
+        g_OptionsLoaded = true;
 
         spdlog::info("[Resolution] SetRes {}x{} fullscreen={} -> {}x{} ({})",
                      requestedW, requestedH, fullscreen, width, height, source);
@@ -189,7 +183,7 @@ namespace
         return result;
     }
 
-    // "WxH WxH ..." for the menu list, largest first
+    // "WxH WxH ..." for the menu list, smallest first
     std::wstring DisplayModes(void* viewport)
     {
         MONITORINFOEXW mi = {};
@@ -205,7 +199,7 @@ namespace
             if (dm.dmPelsWidth >= 640 && dm.dmPelsHeight >= 480)
                 modes.emplace_back(dm.dmPelsWidth, dm.dmPelsHeight);
         }
-        std::sort(modes.begin(), modes.end(), std::greater<>());
+        std::sort(modes.begin(), modes.end());
         modes.erase(std::unique(modes.begin(), modes.end()), modes.end());
 
         std::wstring list;
