@@ -102,6 +102,7 @@ OffHeard:
     Log("Off - Keypad03");
     DisableMessages(true, true);
     PlayerMove(false);
+    Subtitle(Localize("P_0_0_3_TrainingT3_Keypad03", "Speech_0003L", "Localization\\P_0_0_3_Training"));
     Talk(Sound'S0_0_3Voice.Play_00_25_09', 2, , true, 0);
     Sleep(3);
     Jump('Failed');
@@ -109,6 +110,7 @@ OffSaw:
     Log("");
     PlayerMove(false);
     DisableMessages(true, true);
+    Subtitle(Localize("P_0_0_3_TrainingT3_Keypad03", "Speech_0004L", "Localization\\P_0_0_3_Training"));
     Talk(Sound'S0_0_3Voice.Play_00_25_10', 2, , true, 0);
     Sleep(3);
     Jump('Failed');

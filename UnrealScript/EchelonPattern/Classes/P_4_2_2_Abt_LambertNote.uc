@@ -80,31 +80,46 @@ LambertStart:
     Log("Lambert comm while in the van in the begining.");
 MeetLongDan:
     Log("Meet Long Dan");
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0013L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_01', 2, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0014L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_02', 0, , true, 0);
     GoalCompleted('LocateSoldier');
     ResetGoals(2);
     Goal_Default(2, GOAL_Action, 9, , , , , 'TalkStNmBB0', false, , , , );
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0015L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_03', 2, , true, 0);
     Goal_Default(2, GOAL_Action, 8, , , , , 'LstnStNmBB0', false, , , , );
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0016L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_04', 0, , true, 0);
     Goal_Default(2, GOAL_Action, 7, , , , , 'TalkStNmCC0', false, , , , );
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0017L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_05', 2, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0018L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_06', 0, , true, 0);
     Goal_Default(2, GOAL_Action, 5, , , , , 'TalkStNmDD0', false, , , , );
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0019L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_07', 2, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0020L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_08', 0, , true, 0);
     Goal_Default(2, GOAL_Action, 4, , , , , 'TalkStNmAA0', false, , , , );
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0021L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_09', 2, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0022L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_10', 0, , true, 0);
     Goal_Default(2, GOAL_Action, 3, , , , , 'LstnStNmBB0', false, , , , );
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0023L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_11', 2, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0024L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_12', 0, , true, 0);
     Goal_Default(2, GOAL_Action, 2, , , , , 'TalkStNmCC0', false, , , , );
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0025L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_13', 2, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0026L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_14', 0, , true, 0);
     Goal_Default(2, GOAL_Action, 1, , , , , 'LstnStNmBB0', false, , , , );
 blam2:
+    Subtitle(Localize("P_4_2_2_Abt_LambertNote", "Speech_0027L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_50_15', 2, , true, 0);
     EndConversation();
     IgnoreAlarmStage(true); // Joshua - Fight has begun, disable alarms

@@ -65,12 +65,16 @@ OnisimGo:
     ChangeVariableValue(TriggeredAlready, 1, PEDVMT_SetTo);
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'Permission', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     WaitForGoal(2, GOAL_MoveTo, );
+    Subtitle(Localize("P_3_4_3_Sev_DoNotDisturb", "Speech_0001L", "Localization\\P_3_4_3Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_59_01', 2, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_3_Sev_DoNotDisturb", "Speech_0002L", "Localization\\P_3_4_3Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_59_02', 1, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_3_Sev_DoNotDisturb", "Speech_0003L", "Localization\\P_3_4_3Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_59_03', 2, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_3_Sev_DoNotDisturb", "Speech_0004L", "Localization\\P_3_4_3Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_59_04', 1, , true, 0);
     Sleep(0.1);
     Goal_Default(2, GOAL_Patrol, 0, , , , 'Onisim_500', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);

@@ -67,15 +67,23 @@ Begin:
 UPSChatGo:
     Log("Efrem tells Vasilii that the UPS cables are hooked up.");
     Goal_Default(1, GOAL_Guard, 0, , 'Vasilii', , 'EfremUPSChat', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0001L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_01', 1, , true, 0);
     Sleep(1);
     Goal_Set(2, GOAL_Guard, 9, , 'Efrem', , 'VasyaFocusChat', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0002L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_02', 2, , true, 0);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0003L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_03', 1, , true, 0);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0004L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_04', 2, , true, 0);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0005L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_05', 1, , true, 0);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0006L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_06', 2, , true, 0);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0007L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_07', 1, , true, 0);
+    Subtitle(Localize("P_3_4_1Sev_4", "Speech_0008L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_14_08', 2, , true, 0);
     Close();
     AddNote("", "P_3_4_1Sev_4", "Note_0001L", "Localization\\P_3_4_2Severonickel");

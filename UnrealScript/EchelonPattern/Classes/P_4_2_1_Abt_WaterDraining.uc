@@ -77,6 +77,7 @@ Speach:
     SendUnrealEvent('MoverWater');
     CinCamera(0, 'EFocusPoint10', 'EFocusPoint3', );
     Sleep(1.5);
+    Subtitle(Localize("P_4_2_1_Abt_WaterDraining", "Speech_0005L", "Localization\\P_4_2_1_Abattoir"));
     Talk(None, 1, , true, 0);
     Goal_Set(1, GOAL_MoveTo, 9, , 'EFocusPoint1', , 'PathNode243', , false, , MOVE_WalkNormal, , );
     Goal_Default(1, GOAL_Guard, 8, , 'EFocusPoint1', , 'PathNode243', , false, , MOVE_WalkNormal, , );
@@ -91,12 +92,15 @@ Speach:
     Goal_Set(1, GOAL_MoveTo, 9, , 'EFocusPoint6', , 'PathNode27', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Default(1, GOAL_Guard, 8, , 'EFocusPoint25', , 'PathNode27', , false, , MOVE_WalkNormal, , MOVE_CrouchWalk);
     Sleep(2);
+    Subtitle(Localize("P_4_2_1_Abt_WaterDraining", "Speech_0001L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_04_01', 1, , true, 0);
     ResetGoals(2);
     Goal_Set(2, GOAL_MoveTo, 9, , 'EFocusPoint25', , 'EGeorgianSoldier7_150', , false, , MOVE_WalkNormal, , );
     Goal_Default(2, GOAL_Guard, 8, , 'EFocusPoint25', , 'EGeorgianSoldier7_150', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(1);
+    Subtitle(Localize("P_4_2_1_Abt_WaterDraining", "Speech_0002L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_04_02', 2, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_WaterDraining", "Speech_0003L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_04_03', 1, , true, 0);
     ResetGoals(1);
     Goal_Set(1, GOAL_MoveTo, 9, , 'EFocusPoint0', , 'PathNode243', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);

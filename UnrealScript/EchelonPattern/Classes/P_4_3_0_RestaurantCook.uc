@@ -103,11 +103,17 @@ CookAndSoldiers:
     CheckIfIsDead(3, 'AlreadyStarted');
     CheckVariables(PatternAlreadyStarted, PEDOT_Equal, 1, 'AlreadyStarted');
     CheckVariables(bDisturbed, PEDOT_Equal, 1, 'AlreadyStarted');
+    Subtitle(Localize("P_4_3_0_RestaurantCook", "Speech_0002L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_06_01', 2, , true, 0);
+    Subtitle(Localize("P_4_3_0_RestaurantCook", "Speech_0003L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_06_02', 3, , true, 0);
+    Subtitle(Localize("P_4_3_0_RestaurantCook", "Speech_0004L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_06_03', 2, , true, 0);
+    Subtitle(Localize("P_4_3_0_RestaurantCook", "Speech_0005L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_06_04', 3, , true, 0);
+    Subtitle(Localize("P_4_3_0_RestaurantCook", "Speech_0006L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_06_05', 2, , true, 0);
+    Subtitle(Localize("P_4_3_0_RestaurantCook", "Speech_0007L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_06_06', 3, , true, 0);
     Close();
 AlreadyStarted:

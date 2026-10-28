@@ -76,8 +76,11 @@ GuardPatrolA:
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'GuardPatrolANode03', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'GuardPatrolANode04', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Sleep(5);
+    Subtitle(Localize("P_2_2_3_Ktech_GuardPatrolA", "Speech_0005L", "Localization\\P_2_2_3_Kalinatek"));
     Talk(Sound'S2_2_3Voice.Play_22_58_01', 1, , true, 0);
+    Subtitle(Localize("P_2_2_3_Ktech_GuardPatrolA", "Speech_0006L", "Localization\\P_2_2_3_Kalinatek"));
     Talk(Sound'S2_2_3Voice.Play_22_58_02', 2, , true, 0);
+    Subtitle(Localize("P_2_2_3_Ktech_GuardPatrolA", "Speech_0007L", "Localization\\P_2_2_3_Kalinatek"));
     Talk(Sound'S2_2_3Voice.Play_22_58_03', 1, , true, 0);
     Close();
     WaitForGoal(1, GOAL_MoveTo, );

@@ -110,14 +110,19 @@ TimerBypass:
     End();
 InteractComp:
     Log("Sam has forced Masse to use his computer.");
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0001L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_61_01', 1, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0002L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_61_02', 0, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0003L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_61_03', 1, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0004L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_61_04', 0, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0005L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_61_05', 1, , true, 0);
     GoalCompleted('COOPMASSE');
     ChangeVariableValue(V3_4_4Severonickel(Level.VarObject).SafeToKillMasse, 1, PEDVMT_SetTo);
@@ -137,6 +142,7 @@ FirstHear:
     Log("First time Masse Hears Sam");
     ChangeVariableValue(HeardOnce, 1, PEDVMT_SetTo);
     Goal_Set(1, GOAL_Action, 9, , , , , 'LookStNmUp0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0007L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_50_01', 1, , true, 0);
     Sleep(0.1);
     Close();
@@ -146,6 +152,7 @@ SecondHear:
     ChangeVariableValue(HeardTwice, 1, PEDVMT_SetTo);
     Goal_Set(1, GOAL_Action, 9, , , , , 'LookStNmBk0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     WaitForGoal(1, GOAL_Action, );
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0008L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_50_02', 1, , true, 0);
     Sleep(0.1);
     Close();
@@ -162,6 +169,7 @@ SeeSAM:
     ResetGroupGoals();
     Goal_Set(1, GOAL_MoveTo, 9, , 'focusMasseA', 'MasseKeyboard', 'EMasse_0', , true, , MOVE_JogAlert, , MOVE_JogAlert);
     Goal_Set(1, GOAL_Action, 8, , , , 'focusMasseA', 'ReacStNmBB0', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_3_4_4_Sev_Masse", "Speech_0006L", "Localization\\P_3_4_4Severonickel"));
     Talk(Sound'S3_4_3Voice.Play_34_50_04', 1, , true, 0);
     Sleep(0.1);
     Close();

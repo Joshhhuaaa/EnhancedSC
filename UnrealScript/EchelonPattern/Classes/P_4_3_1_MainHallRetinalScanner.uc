@@ -91,8 +91,11 @@ MainHallScan:
     SetExclusivity(false);
     SendPatternEvent('DummyA', 'CheckTriggers');
     Sleep(8);
+    Subtitle(Localize("P_4_3_1_MainHallRetinalScanner", "Speech_0001L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_26_01', 2, , true, 0);
+    Subtitle(Localize("P_4_3_1_MainHallRetinalScanner", "Speech_0002L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_26_02', 1, , true, 0);
+    Subtitle(Localize("P_4_3_1_MainHallRetinalScanner", "Speech_0003L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_26_03', 2, , true, 0);
     Close();
     End();
@@ -105,7 +108,9 @@ TriggerRetinalScanner:
     ChangeVariableValue(CanKillColonel, 1, PEDVMT_SetTo);
     CheckVariables(SpeechAlreadyDone, PEDOT_Equal, 1, 'IfSpeechDone');
     ChangeVariableValue(SpeechAlreadyDone, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_4_3_1_MainHallRetinalScanner", "Speech_0004L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_26_04', 1, , true, 0);
+    Subtitle(Localize("P_4_3_1_MainHallRetinalScanner", "Speech_0005L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_26_05', 2, , true, 0);
     Close();
 IfSpeechDone:

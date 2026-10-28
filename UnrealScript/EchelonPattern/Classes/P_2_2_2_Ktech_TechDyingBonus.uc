@@ -72,9 +72,13 @@ TechDyingBonus:
 FirstConversation:
     Log("FirstConversation");
     ChangeVariableValue(V2_2_2_Kalinatek(Level.VarObject).TechDyingFirstConversation, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0001L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_30_01', 0, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0002L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_30_02', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0003L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_30_03', 0, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0004L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_30_04', 1, , true, 0);
     Close();
     EndConversation();
@@ -85,13 +89,20 @@ FirstConversation:
     End();
 TechRevived:
     Log("TechRevived");
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0006L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_31_01', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0007L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_31_02', 0, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0008L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_31_03', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0009L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_31_04', 0, , true, 0);
     AddNote("", "P_2_2_2_Ktech_TechDyingBonus", "Note_0015L", "Localization\\P_2_2_2_Kalinatek");
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0010L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_31_05', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0012L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_31_06', 0, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_TechDyingBonus", "Speech_0014L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_31_07', 1, , true, 0);
     Close();
     EndConversation();

@@ -56,7 +56,9 @@ Begin:
 Milestone:
     Log("Milestone");
     DisableMessages(true, true);
+    Subtitle(Localize("P_4_1_2_CEmb_Frances1", "Speech_0005L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_46_01', 1, , true, 0);
+    Subtitle(Localize("P_4_1_2_CEmb_Frances1", "Speech_0006L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_46_03', 1, , true, 0);
     Close();
     EndConversation();

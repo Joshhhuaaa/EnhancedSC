@@ -116,29 +116,44 @@ final function name RestoreState()
 // Joshua - Ported from Korea version
 event DrawSubtitle(ECanvas Canvas)
 {
-	local String	sTempMsg;
-	local int		iCurrentLine,iLines;
-	local float		fTimePerLine;
+	local String	sMsg, sRows[3];
+	local int		iLines, iFirst, iRows, i;
+	local float		xLen, yLen, yPos;
 
 	Canvas.Font = Canvas.SubtitleFont;
-	Canvas.DrawColor = Canvas.White; //TextGreen;
-	Canvas.SetOrigin(80, 400);
+	Canvas.SetOrigin(20, 400);
 	Canvas.SetPos(0, 0);
-	Canvas.SetClip(480, 480);
+	Canvas.SetClip(600, 480);
+	Canvas.TextSize("T", xLen, yLen);
 
-	iLines = Canvas.GetNbStringLines(EPlayerController(Owner).SubtitleString, 1.0f);
-	fTimePerLine = EPlayerController(Owner).SubtitleTotalTime / iLines;
-	iCurrentLine = EPlayerController(Owner).SubtitleTimer / fTimePerLine + 1;
+	sMsg = EPlayerController(Owner).SubtitleString;
+	iLines = Canvas.GetNbStringLines(sMsg, 1.0f);
 
-	sTempMsg = Canvas.GetStringAtPos(EPlayerController(Owner).SubtitleString, iCurrentLine, 1.0f);
+	// Joshua - Only text longer than three rows pages, in three row chunks
+	iFirst = 1;
+	if (iLines > 3)
+		iFirst += 3 * Min((iLines - 1) / 3, int(EPlayerController(Owner).SubtitleTimer / EPlayerController(Owner).SubtitleTotalTime * ((iLines + 2) / 3)));
+	iRows = Min(3, iLines - iFirst + 1);
 
-	//Canvas.SetPos( 320, 400 );
-	Canvas.SetPos( 320, 440 );
+	for (i = 0; i < iRows; i++)
+	{
+		Canvas.SetPos(0, 0);
+		sRows[i] = Canvas.GetStringAtPos(sMsg, iFirst + i, 1.0f);
+	}
 
-	Canvas.DrawTextAligned( sTempMsg,TXT_CENTER );
+	for (i = 0; i < iRows; i++)
+	{
+		// Joshua - A third row hangs below 440 instead of pushing the block up out of the letterbox bar
+		yPos = 440 - (Min(iRows, 2) - 1 - i) * yLen;
 
-	//log("iLines=" $ iLines $ " iCurrentLine=" $ iCurrentLine);
-	//log("SubTitileTotoalTime=" $ EPlayerController(Owner).SubtitleTotalTime $ " SubtitleTimer=" $ EPlayerController(Owner).SubtitleTimer);
+		// Joshua - Drop shadow so the text stays readable over bright backgrounds
+		Canvas.DrawColor = Canvas.black;
+		Canvas.SetPos(321, yPos + 1);
+		Canvas.DrawTextAligned(sRows[i], TXT_CENTER);
+		Canvas.DrawColor = Canvas.White;
+		Canvas.SetPos(320, yPos);
+		Canvas.DrawTextAligned(sRows[i], TXT_CENTER);
+	}
 
 	Canvas.SetOrigin(0, 0);
 	Canvas.SetPos(0, 0);

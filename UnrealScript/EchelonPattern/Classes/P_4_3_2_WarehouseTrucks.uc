@@ -75,9 +75,11 @@ TruckMoving:
     Log("TruckDeparture");
     CinCamera(0, 'TruckCinematicPosition01', 'TruckCinematicTarget01', );
     Sleep(1);
+    Subtitle(Localize("P_4_3_2_WarehouseTrucks", "Speech_0003L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_31_01', 1, , true, 0);
     CinCamera(1, , , );
     CinCamera(0, 'TruckCinematicPosition02', 'TruckCinematicTarget01', );
+    Subtitle(Localize("P_4_3_2_WarehouseTrucks", "Speech_0002L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_31_02', 1, , true, 0);
     Close();
     Goal_Set(1, GOAL_Action, 9, , , , , 'PumpStNmEd0', false, , , , );

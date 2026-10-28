@@ -84,7 +84,9 @@ HosSquad:
     Jump('CheckDead');
 Speach2:
     Log("");
+    Subtitle(Localize("P_4_2_1_Abt_HostageSquad", "Speech_0002L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_31_02', 2, , false, 0);
+    Subtitle(Localize("P_4_2_1_Abt_HostageSquad", "Speech_0003L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_31_03', 1, , false, 0);
 CheckDead:
     Log("");

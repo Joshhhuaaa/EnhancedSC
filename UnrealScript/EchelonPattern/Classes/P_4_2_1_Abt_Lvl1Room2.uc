@@ -70,12 +70,19 @@ Talk1:
     Log("");
     CheckVariables(pass1, PEDOT_Equal, 1, 'Talk1b');
     ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0001L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_01', 1, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0002L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_02', 0, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0003L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_03', 1, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0004L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_04', 0, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0005L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_05', 1, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0006L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_06', 0, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0007L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_07', 1, , true, 0);
     Close();
     End();
@@ -93,6 +100,7 @@ Talk2:
     Log("");
     CheckVariables(Pass3, PEDOT_Equal, 1, 'JumpFin');
     ChangeVariableValue(Pass3, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0008L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_12', 1, , true, 0);
     Close();
     EndConversation();

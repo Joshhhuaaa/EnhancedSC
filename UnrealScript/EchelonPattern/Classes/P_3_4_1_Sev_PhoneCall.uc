@@ -62,6 +62,7 @@ PhoneStart:
     ChangeVariableValue(PhonedOnce, 1, PEDVMT_SetTo);
     Goal_Set(1, GOAL_Action, 9, , 'NeilFocus', , 'NeilFocus', 'RdioStNmBg0', false, , , , );
     Goal_Default(1, GOAL_Wait, 0, , 'NeilFocus', , , 'RdioStNmNt0', false, , , , );
+    Subtitle(Localize("P_3_4_1_Sev_PhoneCall", "Speech_0001L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_20_01', 1, , true, 0);
     Close();
     Goal_Set(1, GOAL_Action, 9, , 'NeilFocus', , 'NeilFocus', 'RdioStNmEd0', false, , , , );

@@ -69,12 +69,14 @@ S2:
     Goal_Default(1, GOAL_Wait, 8, , 'WayneCampbell', 'WayneCampbell', 'DoorwaySynch1b', , false, , , , );
     Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
     Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
+    Subtitle(Localize("P_3_2_1_NPP_PistonEmployee", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_24_01', 1, , false, 0);
     Sleep(5);
     SendPatternEvent('PistonTech', 'TechDiaOne');
     End();
 EmpDiaOne:
     Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmBB0', false, , , , );
+    Subtitle(Localize("P_3_2_1_NPP_PistonEmployee", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_24_03', 1, , false, 0);
     Sleep(3.5);
     SendPatternEvent('PistonTech', 'TechDiaTwo');

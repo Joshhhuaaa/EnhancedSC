@@ -93,6 +93,7 @@ Synch:
     End();
 TechDiaOne:
     Goal_Set(1, GOAL_Action, 9, , 'GarthAlgar', 'GarthAlgar', , 'TalkStNmCC0', false, , , , );
+    Subtitle(Localize("P_3_2_1_NPP_Piston", "Speech_0003L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_24_02', 1, , false, 0);
     Sleep(3);
     SendPatternEvent('PistonEmployee', 'EmpDiaOne');
@@ -100,6 +101,7 @@ TechDiaOne:
     End();
 TechDiaTwo:
     Goal_Set(1, GOAL_Action, 9, , 'GarthAlgar', 'GarthAlgar', , 'ReacStNmAA0', false, , , , );
+    Subtitle(Localize("P_3_2_1_NPP_Piston", "Speech_0005L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_24_04', 1, , false, 0);
     Sleep(1.25);
     SendPatternEvent('PistonEmployee', 'EmpDiaTwo');

@@ -83,7 +83,9 @@ FirstTime:
     Log("First time that Sam walk on the roof");
     ChangeVariableValue(Pass2, 1, PEDVMT_SetTo);
 	SoundActors[0].PlaySound(Sound'S4_2_1Voice.Stop_42_35_01', SLOT_Barks);
+    Subtitle(Localize("P_4_2_1_Abt_RoofNoise", "Speech_0005L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_07_01', 3, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_RoofNoise", "Speech_0002L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_07_02', 3, , false, 0);
     SendPatternEvent('EGroupAI18', 'ResetPass1');
     End();
@@ -97,6 +99,7 @@ TimeAfter:
     DisableMessages(false, true);
 	SoundActors[0].PlaySound(Sound'S4_2_1Voice.Stop_42_35_01', SLOT_Barks);
 	SoundActors[0].PlaySound(Sound'S4_2_1Voice.Stop_42_07_02', SLOT_Barks);
+    Subtitle(Localize("P_4_2_1_Abt_RoofNoise", "Speech_0003L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_08_01', 3, , false, 0);
 jumpA:
     Log("The two guards are being sent to investigate the antenna, so they will not be teleported later.");
@@ -133,6 +136,7 @@ FlagAntennaSAFE:
     End();
 GrinkoTalk:
     Log("GrinkoTalk");
+    Subtitle(Localize("P_4_2_1_Abt_RoofNoise", "Speech_0006L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_35_01', 3, , true, 0);
     End();
 StopTalk:

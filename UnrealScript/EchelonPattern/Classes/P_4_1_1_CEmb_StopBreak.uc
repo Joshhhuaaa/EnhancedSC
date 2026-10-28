@@ -89,9 +89,13 @@ Milestone:
     Goal_Set(1, GOAL_Wait, 9, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(2, GOAL_Wait, 9, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(3, GOAL_Wait, 9, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_4_1_1_CEmb_StopBreak", "Speech_0002L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_14_01', 1, , true, 0);
+    Subtitle(Localize("P_4_1_1_CEmb_StopBreak", "Speech_0002L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_14_02', 2, , true, 0);
+    Subtitle(Localize("P_4_1_1_CEmb_StopBreak", "Speech_0003L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_14_03', 1, , true, 0);
+    Subtitle(Localize("P_4_1_1_CEmb_StopBreak", "Speech_0004L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_14_04', 2, , true, 0);
     Close();
     ResetGroupGoals();

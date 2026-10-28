@@ -61,6 +61,7 @@ HostageB:
     CheckVariables(FirstTalkDone, PEDOT_Equal, 1, 'HostageBBark');
     ChangeVariableValue(FirstTalkDone, 1, PEDVMT_SetTo);
     Goal_Set(1, GOAL_Action, 9, , , , , 'PrsoCrAlAA0', false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Subtitle(Localize("P_2_2_2_Ktech_HostageBTalks", "Speech_0002L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_34_05', 1, , true, 0);
     Close();
     End();
@@ -68,6 +69,7 @@ HostageBBark:
     Log("HostageBBark");
     Goal_Set(1, GOAL_Action, 9, , , , , 'PrsoCrAlBB0', false, , MOVE_CrouchJog, , MOVE_CrouchJog);
     Goal_Default(1, GOAL_Wait, 8, , , , , 'WaitCrAlFd0', false, , MOVE_CrouchJog, , MOVE_CrouchJog);
+    Subtitle(Localize("P_2_2_2_Ktech_HostageBTalks", "Speech_0001L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_34_06', 1, , true, 0);
     Close();
     EndConversation();

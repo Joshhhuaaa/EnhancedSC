@@ -235,7 +235,7 @@ var	float	SubtitleTotalTime;
 var	float	SubtitleTimer;
 var int		SubtitleDisplayFlag;
 var	string	SubtitleString;
-var int 	LastSubtitleSoundId;
+var EPattern	SubtitlePattern;
 
 var(EnhancedDebug) bool bEnableBTWThrow;
 var bool bBTWThrow; // Joshua - Player is using BTW throw, swap animations
@@ -13027,36 +13027,34 @@ native(2339) final function bool GetPlayingDialogueSound(out int EditorId, out f
 // Joshua - Subtitle support
 function DrawSubtitle(ECanvas Canvas)
 {
-	local int      SoundId;
-	local float    SoundLength;
+	local EPawn    Speaker;
 	local EMainHUD Hud;
 
-	if (eGame == None || !eGame.bEnableSubtitles)
+	if (eGame == None || !eGame.bEnableSubtitles || SubtitleDisplayFlag == 0)
 		return;
 
-	if (GetPlayingDialogueSound(SoundId, SoundLength))
-	{
-		if (SoundId != LastSubtitleSoundId)
-		{
-			LastSubtitleSoundId = SoundId;
-			SubtitleString      = Localize("Subtitle", string(SoundId), "Localization\\Subtitles");
-			SubtitleTotalTime   = SoundLength;
-			SubtitleStartTime   = Level.TimeSeconds;
-			SubtitleTimer       = 0.0;
+	if (SubtitlePattern != None)
+		Speaker = EPawn(SubtitlePattern.CurrentSpeaker);
 
-			SubtitleDisplayFlag = 0;
-			if (SubtitleString != "" && SoundLength > 0.0)
-				SubtitleDisplayFlag = 1;
+	// Joshua - SubtitleTotalTime stays 0 until the speaker is heard, so a line whose Talk never played expires
+	if (Speaker != None && Speaker.IsPawnTalking())
+	{
+		if (SubtitleTotalTime == 0.0)
+		{
+			SubtitleTotalTime = GetSoundDuration(SubtitlePattern.CurrentSound);
+			SubtitleStartTime = Level.TimeSeconds;
+			if (SubtitleTotalTime <= 0.0)
+				SubtitleTotalTime = 3.0;
 		}
 	}
-	else
+	else if (SubtitleTotalTime > 0.0 || Level.TimeSeconds - SubtitleStartTime > 0.5)
 	{
-		// Audio finished, clear immediately rather than waiting on the timer
 		SubtitleDisplayFlag = 0;
-		LastSubtitleSoundId = 0;
+		SubtitlePattern = None;
+		return;
 	}
 
-	if (SubtitleDisplayFlag == 0)
+	if (SubtitleTotalTime == 0.0)
 		return;
 
 	SubtitleTimer = Level.TimeSeconds - SubtitleStartTime;

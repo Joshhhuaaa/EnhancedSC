@@ -61,6 +61,7 @@ PhoneCall:
     Goal_Default(1, GOAL_Guard, 0, , 'KetevanLookOut', , 'KetevanGuard', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(1, GOAL_Action, 9, , 'KetevanLookOut', , , 'RdioStNmBg0', false, , , , );
     Goal_Set(1, GOAL_Stop, 8, , 'KetevanLookOut', , , 'RdioStNmNt0', false, 29, MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_1_1_1_Tbilisi_GrinkosMen", "Speech_0001L", "Localization\\P_1_1_1Tbilisi"));
     Talk(Sound'S1_1_1Voice.Play_11_10_01', 1, , true, 0);
     Goal_Set(1, GOAL_Action, 7, , 'KetevanLookOut', , 'KetevanGuard', 'RdioStNmEd0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Close();
@@ -75,10 +76,15 @@ Entree:
     CheckIfGrabbed(1, 'WhereDidHeGo');
     Goal_Set(2, GOAL_MoveTo, 8, , 'Ketevan', 'Ketevan', 'MakarChat', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(2, GOAL_Stop, 7, , 'Ketevan', 'Ketevan', 'MakarChat', , false, 16, MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_1_1_1_Tbilisi_GrinkosMen", "Speech_0017L", "Localization\\P_1_1_1Tbilisi"));
     Talk(Sound'S1_1_1Voice.Play_11_15_01', 1, , true, 0);
+    Subtitle(Localize("P_1_1_1_Tbilisi_GrinkosMen", "Speech_0019L", "Localization\\P_1_1_1Tbilisi"));
     Talk(Sound'S1_1_1Voice.Play_11_15_02', 2, , true, 0);
+    Subtitle(Localize("P_1_1_1_Tbilisi_GrinkosMen", "Speech_0011L", "Localization\\P_1_1_1Tbilisi"));
     Talk(Sound'S1_1_1Voice.Play_11_15_03', 1, , true, 0);
+    Subtitle(Localize("P_1_1_1_Tbilisi_GrinkosMen", "Speech_0012L", "Localization\\P_1_1_1Tbilisi"));
     Talk(Sound'S1_1_1Voice.Play_11_15_04', 2, , true, 0);
+    Subtitle(Localize("P_1_1_1_Tbilisi_GrinkosMen", "Speech_0013L", "Localization\\P_1_1_1Tbilisi"));
     Talk(Sound'S1_1_1Voice.Play_11_15_05', 1, , true, 0);
     ResetGroupGoals();
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'PathNode', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);

@@ -69,12 +69,16 @@ NikOut:
     CheckIfIsUnconscious(1, 'GetToDefaut');
     CheckIfIsDead(2, 'GetToDefaut');
     CheckIfIsUnconscious(2, 'GetToDefaut');
+    Subtitle(Localize("P_4_2_2_Abt_BasePatrolC", "Speech_0001L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_11_01', 1, , true, 0);
     Log("passed first line");
+    Subtitle(Localize("P_4_2_2_Abt_BasePatrolC", "Speech_0002L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_11_02', 2, , true, 0);
     Log("passed second line");
+    Subtitle(Localize("P_4_2_2_Abt_BasePatrolC", "Speech_0003L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_11_03', 1, , true, 0);
     Log("passed third line");
+    Subtitle(Localize("P_4_2_2_Abt_BasePatrolC", "Speech_0004L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_11_04', 2, , true, 0);
     Log("passed last line, ending conversation");
     End();

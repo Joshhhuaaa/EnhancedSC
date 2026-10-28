@@ -825,7 +825,7 @@ function SetSamMesh(int SamMeshType)
 				// JFP: Temp hack, following the Oct-30-2002 merge some maps didn't have the SamMesh set.
 				// Added this for backward compatibility.
 				Mesh = SkeletalMesh'ESam.samAMesh';
-				log("JFPDEBUG: Hardcoding the default Sam mesh, since no mesh appeared to be set in the Level. Fix this in UnrealEd. New mesh:"@Mesh);
+				log("JFPDEBUG: Hardcoding the default Sam mesh, since no mesh appeared to be set in the Level. Fix this in UnrealEd. New mesh:" @ Mesh);
 			}
 			break;
         case 1:

@@ -86,12 +86,18 @@ DeadKeyTech:
     CheckVariables(SecondPartAlreadyTriggered, PEDOT_Equal, 1, 'AlreadyTriggered');
     ChangeVariableValue(SecondPartAlreadyTriggered, 1, PEDVMT_SetTo);
     Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmBB0', false, , , , );
+    Subtitle(Localize("P_2_2_1_Ktech_DeadKeyTech", "Speech_0001L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_20_01', 2, , true, 0);
     Goal_Set(3, GOAL_Action, 9, , , , , 'TalkStNmCC0', false, , , , );
+    Subtitle(Localize("P_2_2_1_Ktech_DeadKeyTech", "Speech_0002L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_20_02', 3, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_DeadKeyTech", "Speech_0003L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_20_03', 2, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_DeadKeyTech", "Speech_0004L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_20_04', 2, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_DeadKeyTech", "Speech_0005L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_20_05', 3, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_DeadKeyTech", "Speech_0006L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_20_06', 2, , true, 0);
     Close();
     Goal_Set(2, GOAL_MoveTo, 9, , 'EFocusPoint', , 'DeadKeyTechTeleport', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);

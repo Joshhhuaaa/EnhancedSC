@@ -63,18 +63,23 @@ UShostage2:
 Talk1:
     Log("");
     ChangeVariableValue(pass1, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_4_2_2_Abt_TheHosTalk3", "Speech_0001L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_51_07', 1, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_TheHosTalk3", "Speech_0002L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_51_08', 0, , true, 0);
+    Subtitle(Localize("P_4_2_2_Abt_TheHosTalk3", "Speech_0003L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_51_09', 1, , true, 0);
     Close();
     End();
 Talk2:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheHosTalk3", "Speech_0004L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_51_10', 1, , true, 0);
     Close();
     End();
 Talk3:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheHosTalk3", "Speech_0005L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_51_11', 1, , true, 0);
     Close();
     End();

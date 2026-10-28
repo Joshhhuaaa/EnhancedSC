@@ -79,29 +79,45 @@ IvanIsSafe:
     CheckVariables(ConversationA, PEDOT_Equal, 1, 'BarkA');
     ChangeVariableValue(ConversationA, 1, PEDVMT_SetTo);
     Goal_Default(1, GOAL_Wait, 9, , 'PLAYER', , , 'IvanStAlNtA', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0001L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_16', 0, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'IvanStAlPrA', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0002L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_17', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0003L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_18', 0, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'IvanStAlPrA', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0004L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_19', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0005L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_20', 0, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'IvanStAlAA0', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0006L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_21', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0007L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_22', 0, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'IvanStAlAA0', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0008L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_23', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0009L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_24', 0, , true, 0);
     Goal_Default(1, GOAL_Wait, 9, , , , , 'IvanStAlNtB', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0010L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_25', 1, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'IvanStAlPrB', false, , MOVE_WalkAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0011L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_26', 0, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'IvanStAlBB0', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0012L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_27', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0013L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_28', 0, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'IvanStAlCC0', false, , MOVE_JogAlert, , MOVE_JogAlert);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0014L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_29', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0015L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_30', 0, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0016L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_50_31', 1, , true, 0);
     Close();
     ChangeVariableValue(V2_2_2_Kalinatek(Level.VarObject).FindIvanDone, 1, PEDVMT_SetTo);
@@ -115,6 +131,7 @@ TryAgain:
 BarkA:
     Log("");
     CheckVariables(BarkA, PEDOT_Equal, 1, 'BarkB');
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0017L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_51_01', 1, , true, 0);
     ChangeVariableValue(BarkA, 1, PEDVMT_SetTo);
     Close();
@@ -122,12 +139,14 @@ BarkA:
 BarkB:
     Log("");
     CheckVariables(BarkB, PEDOT_Equal, 1, 'BarkC');
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0018L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_51_02', 1, , true, 0);
     Close();
     ChangeVariableValue(BarkB, 1, PEDVMT_SetTo);
     End();
 BarkC:
     Log("");
+    Subtitle(Localize("P_2_2_2_Ktech_IvanIsSafe", "Speech_0019L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_51_03', 1, , true, 0);
     Close();
     End();

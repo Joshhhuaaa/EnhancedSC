@@ -100,6 +100,7 @@ OffHeard:
     Log("Off - Retinal04");
     DisableMessages(true, true);
     PlayerMove(false);
+    Subtitle(Localize("P_0_0_3_TrainingT3_Retinal04", "Speech_0003L", "Localization\\P_0_0_3_Training"));
     Talk(Sound'S0_0_3Voice.Play_00_25_09', 1, , true, 0);
     Sleep(3);
     Jump('Failed');
@@ -107,6 +108,7 @@ OffSaw:
     Log("");
     DisableMessages(true, true);
     PlayerMove(false);
+    Subtitle(Localize("P_0_0_3_TrainingT3_Retinal04", "Speech_0004L", "Localization\\P_0_0_3_Training"));
     Talk(Sound'S0_0_3Voice.Play_00_25_10', 1, , true, 0);
     Sleep(3);
     Jump('Failed');

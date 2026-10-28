@@ -87,10 +87,13 @@ SeenSam:
     Log("The prisoners saw sam");
     CheckVariables(Seen, PEDOT_Equal, 1, 'DoNothing');
     ChangeVariableValue(Seen, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_1_1_2_Tbilisi_Prisoners", "Speech_0001L", "Localization\\P_1_1_2Tbilisi"));
     Talk(Sound'S1_1_2Voice.Play_11_28_09', 1, , true, 0);
     Sleep(1);
+    Subtitle(Localize("P_1_1_2_Tbilisi_Prisoners", "Speech_0002L", "Localization\\P_1_1_2Tbilisi"));
     Talk(Sound'S1_1_2Voice.Play_11_28_10', 1, , true, 0);
     Sleep(1);
+    Subtitle(Localize("P_1_1_2_Tbilisi_Prisoners", "Speech_0003L", "Localization\\P_1_1_2Tbilisi"));
     Talk(Sound'S1_1_2Voice.Play_11_28_11', 1, , true, 0);
     Sleep(1);
     Close();

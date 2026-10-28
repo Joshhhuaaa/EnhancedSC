@@ -78,11 +78,15 @@ MasseAPart:
     Goal_Default(2, GOAL_Guard, 0, , 'PhillipMasse', , 'NikWatchMasse', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(3);
     Goal_Set(1, GOAL_Action, 9, , , , , '3447mss1', false, , , , );
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0005L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_46_01', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , , , , 'PrsoStNmBB0', false, , , , );
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0006L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_46_02', 2, , true, 0);
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0007L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_46_03', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , , , , 'PrsoStNmCC0', false, , , , );
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0008L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_46_04', 1, , true, 0);
     Close();
     CinCamera(1, , , );
@@ -92,14 +96,19 @@ MasseAPart:
 MasseBPart:
     Log("Masse yells at Nikolai some more.");
     Goal_Set(1, GOAL_Action, 9, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0009L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_47_01', 1, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0010L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_47_02', 2, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0011L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_47_03', 1, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0012L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_47_04', 2, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_2_Sev_MassePanic", "Speech_0013L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_47_05', 1, , true, 0);
     Sleep(0.1);
     Close();

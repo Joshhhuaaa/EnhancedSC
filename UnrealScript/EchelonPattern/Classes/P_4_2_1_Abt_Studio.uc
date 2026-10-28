@@ -99,11 +99,13 @@ start:
     CinCamera(0, 'EFocusPoint88', 'EFocusPoint85', );
     ResetGoals(2);
     Goal_Default(2, GOAL_Wait, 9, , , , , 'LstnStNmBB0', false, , , , );
+    Subtitle(Localize("P_4_2_1_Abt_Studio", "Speech_0012L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_10_01', 7, , true, 0);
     ResetGoals(6);
     Goal_Set(6, GOAL_Action, 9, , , , , 'TalkStNmCC0', false, , , , );
     Goal_Set(6, GOAL_Action, 8, , , , , 'TalkStNmBB0', false, , , , );
     CinCamera(0, 'EFocusPoint86', 'EFocusPoint87', );
+    Subtitle(Localize("P_4_2_1_Abt_Studio", "Speech_0003L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_10_02', 6, , true, 0);
     ResetGoals(2);
     Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmCC0', false, , , , );
@@ -111,6 +113,7 @@ start:
     ResetGoals(1);
     Goal_Default(1, GOAL_Wait, 9, , , , , , false, , , , );
     CinCamera(0, 'EFocusPoint81', 'EFocusPoint87', );
+    Subtitle(Localize("P_4_2_1_Abt_Studio", "Speech_0004L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_10_03', 2, , false, 0);
     Sleep(1);
     Goal_Set(1, GOAL_Guard, 8, , , , , 'ReacStNmFd0', false, , , , );
@@ -137,6 +140,7 @@ start:
     Goal_Default(3, GOAL_Wait, 8, , 'EFocusPoint84', 'PathNode395', , , true, , MOVE_WalkNormal, , MOVE_WalkNormal);
     ResetGoals(6);
     Goal_Set(6, GOAL_Action, 9, , , , , 'LstnStNmCC0', false, , , , );
+    Subtitle(Localize("P_4_2_1_Abt_Studio", "Speech_0005L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_10_04', 6, , true, 0);
     ResetGoals(1);
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'PathNode408', , false, , , , );
@@ -222,6 +226,7 @@ start2:
     Goal_Default(8, GOAL_Wait, 9, , , , 'PathNode203', , false, , , , );
     ResetGoals(9);
     Goal_Default(9, GOAL_Wait, 9, , , , 'PathNode203', , false, , , , );
+    Subtitle(Localize("P_4_2_1_Abt_Studio", "Speech_0019L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_31_01', 5, , true, 0);
     Sleep(2);
     ResetGoals(5);

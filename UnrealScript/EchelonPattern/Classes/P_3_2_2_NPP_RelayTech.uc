@@ -55,6 +55,7 @@ state Pattern
 Begin:
 Relay:
     Log("Mojo");
+    Subtitle(Localize("P_3_2_2_NPP_RelayTech", "Speech_0001L", "Localization\\P_3_2_2_PowerPlant"));
     Talk(Sound'S3_2_2Voice.Play_32_42_01', 1, , true, 0);
     Sleep(8);
     Close();

@@ -87,10 +87,15 @@ state Pattern
 Begin:
 Milestone:
     Log("Milestone");
+    Subtitle(Localize("P_4_1_2_CEmb_GateTalk", "Speech_0001L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_18_01', 1, , true, 0);
+    Subtitle(Localize("P_4_1_2_CEmb_GateTalk", "Speech_0002L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_18_02', 1, , true, 0);
+    Subtitle(Localize("P_4_1_2_CEmb_GateTalk", "Speech_0003L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_18_03', 1, , true, 0);
+    Subtitle(Localize("P_4_1_2_CEmb_GateTalk", "Speech_0004L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_18_04', 1, , true, 0);
+    Subtitle(Localize("P_4_1_2_CEmb_GateTalk", "Speech_0005L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_18_05', 1, , true, 0);
     Close();
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'GateGuard', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
@@ -100,6 +105,7 @@ Milestone:
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'GateGuard2', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Goal_Default(1, GOAL_Guard, 9, , 'ECS13', , 'GateGuard2', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(2);
+    Subtitle(Localize("P_4_1_2_CEmb_GateTalk", "Speech_0010L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_18_06', 1, , true, 0);
     Close();
     SendPatternEvent('BogusTruckPass', 'ClosingGate');

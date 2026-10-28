@@ -62,12 +62,16 @@ RoofTop:
     Log("Begins the pattern when Sam reaches the roof.");
     CheckVariables(Triggered, PEDOT_Equal, 1, 'Nada');
     ChangeVariableValue(Triggered, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_3_2_1_NPP_RoofTop", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_23_01', 1, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_2_1_NPP_RoofTop", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_23_02', 2, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_2_1_NPP_RoofTop", "Speech_0003L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_23_03', 1, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_2_1_NPP_RoofTop", "Speech_0004L", "Localization\\P_3_2_1_PowerPlant"));
     Talk(Sound'S3_2_1Voice.Play_32_23_04', 2, , true, 0);
     Sleep(0.1);
     Close();

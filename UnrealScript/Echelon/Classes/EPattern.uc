@@ -3605,6 +3605,25 @@ function SendNPCTransmission(string Text, sound SoundData)
 	EMainHUD(EPlayerController(Characters[0]).myHUD).CommunicationBox.AddTransmission(self, TR_NPCS, Text, SoundData);
 }
 
+//------------------------------------------------------------------------
+// Description:  Joshua - Subtitle for the Talk() on the next line. Talk is
+//               native with a fixed signature, so its text is set beside it.
+//------------------------------------------------------------------------
+function Subtitle(string Text)
+{
+	local EPlayerController EPC;
+
+	EPC = EPlayerController(Characters[0]);
+	if (EPC == None || Text == "" || Text == "(null)")
+		return;
+
+	EPC.SubtitlePattern     = self;
+	EPC.SubtitleString      = Text;
+	EPC.SubtitleStartTime   = Level.TimeSeconds;
+	EPC.SubtitleTotalTime   = 0.0;
+	EPC.SubtitleDisplayFlag = 1;
+}
+
 
 //--------------------------------------------------[Frederic Blais]-----
 //

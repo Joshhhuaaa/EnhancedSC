@@ -67,8 +67,11 @@ state Pattern
 Begin:
 IntroCinematicStart:
     Log("IntroStart");
+    Subtitle(Localize("P_4_3_0_IntroCinematic", "Speech_0001L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_03_01', 1, , true, 0);
+    Subtitle(Localize("P_4_3_0_IntroCinematic", "Speech_0002L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_03_02', 0, , true, 0);
+    Subtitle(Localize("P_4_3_0_IntroCinematic", "Speech_0003L", "Localization\\P_4_3_0ChineseEmbassy"));
     Talk(Sound'S4_3_0Voice.Play_43_03_03', 1, , true, 0);
     Close();
     EndConversation();

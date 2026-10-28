@@ -61,16 +61,25 @@ GuardGoingPee:
     Goal_Default(2, GOAL_Guard, 9, , 'GuardPeeWaitFocus01', , 'GuardPeeNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'GuardPeeNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Goal_Set(2, GOAL_InteractWith, 8, , , , 'KitchenLightSwitch', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0001L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_01', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0002L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_02', 2, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0001L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_03', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0002L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_04', 2, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0003L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_05', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0004L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_06', 2, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0005L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_07', 1, , true, 0);
     Close();
     Sleep(2);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0006L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_08', 1, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0007L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_09', 2, , true, 0);
     Close();
     ResetGroupGoals();
@@ -91,7 +100,9 @@ GuardGoingPee:
     Goal_Default(1, GOAL_Guard, 7, , 'GuardPeeFocus02', , 'GuardPeeNode05', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Goal_Default(2, GOAL_Guard, 9, , 'GuardPeeFocus02', , 'GuardPeeNode04', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     CheckIfIsDead(2, 'NoSpeech');
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0008L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_10', 2, , true, 0);
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0009L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_11', 1, , true, 0);
     Close();
 NoSpeech:

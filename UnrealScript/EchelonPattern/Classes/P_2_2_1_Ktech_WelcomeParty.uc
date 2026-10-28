@@ -88,11 +88,17 @@ WelcomePartyStart:
     SetExclusivity(false);
     Sleep(1);
     ChangeGroupState('s_default');
+    Subtitle(Localize("P_2_2_1_Ktech_WelcomeParty", "Speech_0002L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_64_01', 4, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_WelcomeParty", "Speech_0003L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_64_02', 3, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_WelcomeParty", "Speech_0004L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_64_03', 4, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_WelcomeParty", "Speech_0005L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_64_04', 3, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_WelcomeParty", "Speech_0006L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_64_05', 4, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_WelcomeParty", "Speech_0007L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_64_06', 3, , true, 0);
     Close();
     ResetGroupGoals();
