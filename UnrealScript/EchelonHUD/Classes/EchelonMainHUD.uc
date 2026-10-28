@@ -1089,7 +1089,7 @@ function DisplayInteractIconsPS2(ECanvas Canvas, bool bSetPos)
 
 			if (eGame.bUseController)
 			{
-				Canvas.SetPos(xPos + PS2_INTER_BOX_WIDTH - 25, yPos + (PS2_INTER_BOX_HEIGHT / 2) - 10);
+				Canvas.SetPos(xPos + PS2_INTER_BOX_WIDTH - 32, yPos + (PS2_INTER_BOX_HEIGHT / 2) - 10);
 				Canvas.SetDrawColor(92, 109, 76);
 				switch (Epc.ControllerIcon)
 				{
