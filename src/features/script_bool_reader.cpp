@@ -483,7 +483,7 @@ void ScriptBoolReader::OnTick(void* playerController)
 
     if (gameInfo != g_cachedGameInfo)
     {
-        spdlog::info("[SBR] GameInfo: 0x{:08x} → 0x{:08x}  "
+        spdlog::info("[SBR] GameInfo: 0x{:08x} -> 0x{:08x}  "
                      "(Level=0x{:08x} PC=0x{:08x})",
                      reinterpret_cast<uintptr_t>(g_cachedGameInfo),
                      reinterpret_cast<uintptr_t>(gameInfo),

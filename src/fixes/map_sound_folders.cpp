@@ -10,6 +10,8 @@
 #include <windows.h>
 #include <cstdio>
 #include <cstring>
+#include <mutex>
+#include <unordered_set>
 
 namespace
 {
@@ -488,11 +490,16 @@ namespace
         const uint32_t low = id & 0xFFFF;
         if ((low >= 0x5000 && low < 0x6000) || !r)
         {
-            spdlog::log(r ? spdlog::level::info : spdlog::level::warn,
-                         "DARE RESOLVE: editorId=0x{:08X} [{}] -> handle=0x{:08X}  {}",
-                         id, DareBandTag(id),
-                         reinterpret_cast<uintptr_t>(r),
-                         r ? "HIT" : "*** MISS (not in any loaded bank) ***");
+            // Each id once: a missing looping sound re-resolves every frame, also from the DARE sound thread
+            static std::mutex s_lock;
+            static std::unordered_set<uint32_t> s_logged;
+            std::lock_guard<std::mutex> lock(s_lock);
+            if (s_logged.insert(id).second)
+                spdlog::log(r ? spdlog::level::info : spdlog::level::warn,
+                             "DARE RESOLVE: editorId=0x{:08X} [{}] -> handle=0x{:08X}  {}",
+                             id, DareBandTag(id),
+                             reinterpret_cast<uintptr_t>(r),
+                             r ? "HIT" : "*** MISS (not in any loaded bank) ***");
         }
         return r;
     }
@@ -624,7 +631,7 @@ namespace
                 }
                 if (!g_hasOffset)
                     spdlog::warn("CameraRegion: 'Country' UByteProperty not found on "
-                                 "LevelInfo class 0x{:08x} (walked {}) — passthrough.",
+                                 "LevelInfo class 0x{:08x} (walked {}) - passthrough.",
                                  reinterpret_cast<uintptr_t>(uclass), walked);
             }
 
@@ -861,7 +868,7 @@ void MapSoundFolders::Initialize()
     }
     else
     {
-        spdlog::warn("MapSoundFolders: Hook 1 pattern not found — per-map sound folders inactive.");
+        spdlog::warn("MapSoundFolders: Hook 1 pattern not found - per-map sound folders inactive.");
     }
 }
 
@@ -950,12 +957,12 @@ void MapSoundFolders::InitDareAudioHooks()
         }
         else
         {
-            spdlog::warn("MapSoundFolders: StaticLoadObject pattern not found — per-map Special package fallback inactive.");
+            spdlog::warn("MapSoundFolders: StaticLoadObject pattern not found - per-map Special package fallback inactive.");
         }
     }
     else
     {
-        spdlog::warn("MapSoundFolders: Core.dll handle null — per-map Special package fallback inactive.");
+        spdlog::warn("MapSoundFolders: Core.dll handle null - per-map Special package fallback inactive.");
     }
 
     if (g_GameDLLs.SNDDSound3DDLL_VBR)
@@ -998,7 +1005,7 @@ void MapSoundFolders::InitDareAudioHooks()
     }
     else
     {
-        spdlog::warn("MapSoundFolders: Hook 2 pattern not found — per-map sound folders inactive.");
+        spdlog::warn("MapSoundFolders: Hook 2 pattern not found - per-map sound folders inactive.");
     }
 
     // UDareAudioSubsystem::LoadMap (DareAudio.dll 0x10001fd0)
@@ -1011,6 +1018,6 @@ void MapSoundFolders::InitDareAudioHooks()
     }
     else
     {
-        spdlog::warn("MapSoundFolders: Hook 3 pattern not found — cross-map fallback inactive.");
+        spdlog::warn("MapSoundFolders: Hook 3 pattern not found - cross-map fallback inactive.");
     }
 }

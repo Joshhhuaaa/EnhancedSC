@@ -206,7 +206,7 @@ namespace
         void* const engine = *reinterpret_cast<void* const*>(outer + 0x3c);
         if (!engine)
         {
-            spdlog::error("CustomMapSequence [2]: engine ptr null — aborting.");
+            spdlog::error("CustomMapSequence [2]: engine ptr null - aborting.");
             return;
         }
 
@@ -226,6 +226,14 @@ namespace
             *statePtr = 3;
         }
 
+        // Without <map>_complete.tga InitSplashDisplay fails and leaves state 1, which nothing advances
+        if (*statePtr != 3)
+        {
+            *statePtr = 5;
+            spdlog::info("CustomMapSequence [2]: no _complete.tga - straight to main menu");
+            return;
+        }
+
         // After the splash, the last index takes the last-map path back to menu/menu
         if (g_pCurrentMapIdx && g_pMapCount && *g_pMapCount > 0)
         {
@@ -235,7 +243,7 @@ namespace
         else
         {
             *statePtr = 5;
-            spdlog::warn("CustomMapSequence [2]: mapCount unreadable — forced state=5 (menu, no input wait)");
+            spdlog::warn("CustomMapSequence [2]: mapCount unreadable - forced state=5 (menu, no input wait)");
         }
     }
 }
@@ -265,7 +273,7 @@ void CustomMapSequence::Initialize()
     }
     else
     {
-        spdlog::warn("CustomMapSequence: Hook 1 pattern not found — custom map handling inactive.");
+        spdlog::warn("CustomMapSequence: Hook 1 pattern not found - custom map handling inactive.");
     }
 
     // FUN_103df5f0 _start splash FString copy-ctor, PUSH EAX at +8
@@ -278,7 +286,7 @@ void CustomMapSequence::Initialize()
     }
     else
     {
-        spdlog::warn("CustomMapSequence: Hook 4 pattern not found — _start.tga fix inactive.");
+        spdlog::warn("CustomMapSequence: Hook 4 pattern not found - _start.tga fix inactive.");
     }
 
     // FUN_103df7a0 _complete splash FString copy-ctor, PUSH EAX at +8
@@ -291,7 +299,7 @@ void CustomMapSequence::Initialize()
     }
     else
     {
-        spdlog::warn("CustomMapSequence: Hook 5 pattern not found — _complete.tga fix inactive.");
+        spdlog::warn("CustomMapSequence: Hook 5 pattern not found - _complete.tga fix inactive.");
     }
 }
 
@@ -315,6 +323,6 @@ void CustomMapSequence::InitEchelonHUDHooks()
     }
     else
     {
-        spdlog::warn("CustomMapSequence: Hook 2 pattern not found — custom map mission-complete inactive.");
+        spdlog::warn("CustomMapSequence: Hook 2 pattern not found - custom map mission-complete inactive.");
     }
 }

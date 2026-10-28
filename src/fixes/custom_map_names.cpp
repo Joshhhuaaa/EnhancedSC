@@ -82,6 +82,6 @@ void CustomMapNames::Initialize()
     }
     else
     {
-        spdlog::warn("CustomMapNames: pattern not found — custom map names will show the <?int?...?> marker.");
+        spdlog::warn("CustomMapNames: pattern not found - custom map names will show the <?int?...?> marker.");
     }
 }

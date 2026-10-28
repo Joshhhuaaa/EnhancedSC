@@ -32,7 +32,7 @@ namespace
             return;
 
         // With DLC KolaCell follows PresidentialPalace, so take the normal transition instead of the finale
-        spdlog::info("DLCMapSequence [A]: PP+DLC — state 4→3, queuing Sam&Shara.bik");
+        spdlog::info("DLCMapSequence [A]: PP+DLC - state 4->3, queuing Sam&Shara.bik");
         // PlayBink pumps the game loop until the movie ends, so the state must be written first
         *reinterpret_cast<int*>(ctx.edi + 0x1b4) = 3;
         g_PlayBink(reinterpret_cast<void*>(ctx.edi), g_SamSharaBik, 0, 1);
@@ -46,7 +46,7 @@ namespace
             return;
 
         // State 5 would go straight to the menu, 1 lets the loading sequence still attempt the transition
-        spdlog::info("DLCMapSequence [B]: PP+DLC+splash-fail — state 5→1");
+        spdlog::info("DLCMapSequence [B]: PP+DLC+splash-fail - state 5->1");
         ctx.ecx = 1;
     }
 
@@ -72,11 +72,11 @@ namespace
 
         if (!isVselkaFinale)
         {
-            spdlog::info("DLCMapSequence [C]: non-finale map — menu without credits.bik");
+            spdlog::info("DLCMapSequence [C]: non-finale map - menu without credits.bik");
             return;
         }
 
-        spdlog::info("DLCMapSequence [C]: Vselka finale — queuing credits.bik before menu");
+        spdlog::info("DLCMapSequence [C]: Vselka finale - queuing credits.bik before menu");
 
         // PlayBink pumps the game, and playing while the state is still 3 re-enters this hook (shutdown crash)
         *reinterpret_cast<int*>(ctx.ebp + 0x1b4) = 5;
@@ -114,14 +114,14 @@ void DLCMapSequence::Initialize()
     {
         g_hookStateSet4 = safetyhook::create_mid(pA + 10, HookA_StateSet4);
         if (g_hookStateSet4)
-            spdlog::info("DLCMapSequence: Hook A (state 4→3) installed @ 0x{:08x}",
+            spdlog::info("DLCMapSequence: Hook A (state 4->3) installed @ 0x{:08x}",
                          reinterpret_cast<uintptr_t>(pA + 10));
         else
             spdlog::error("DLCMapSequence: Hook A installation FAILED.");
     }
     else
     {
-        spdlog::warn("DLCMapSequence: Hook A pattern not found — PP+DLC transition fix inactive.");
+        spdlog::warn("DLCMapSequence: Hook A pattern not found - PP+DLC transition fix inactive.");
     }
 
     // m_vMapEndGameflowInit splash-failed path, state = isPP * 4 + 1: MOV [EDI+0x1b4],ECX at +14
@@ -131,14 +131,14 @@ void DLCMapSequence::Initialize()
     {
         g_hookStateSet5Splash = safetyhook::create_mid(pB + 14, HookB_StateSet5Splash);
         if (g_hookStateSet5Splash)
-            spdlog::info("DLCMapSequence: Hook B (state 5→1 splash-fail) installed @ 0x{:08x}",
+            spdlog::info("DLCMapSequence: Hook B (state 5->1 splash-fail) installed @ 0x{:08x}",
                          reinterpret_cast<uintptr_t>(pB + 14));
         else
             spdlog::error("DLCMapSequence: Hook B installation FAILED.");
     }
     else
     {
-        spdlog::warn("DLCMapSequence: Hook B pattern not found — PP+DLC splash-fail fix inactive.");
+        spdlog::warn("DLCMapSequence: Hook B pattern not found - PP+DLC splash-fail fix inactive.");
     }
 
     // FUN_103dfd70 last-map branch (currentMap == mapCount - 1): MOV [EBP+0x1b4],5 at +29
@@ -161,6 +161,6 @@ void DLCMapSequence::Initialize()
     }
     else
     {
-        spdlog::warn("DLCMapSequence: Hook C pattern not found — Vselka credits fix inactive.");
+        spdlog::warn("DLCMapSequence: Hook C pattern not found - Vselka credits fix inactive.");
     }
 }

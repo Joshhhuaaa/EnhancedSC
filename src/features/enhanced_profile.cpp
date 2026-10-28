@@ -833,14 +833,14 @@ namespace
     {
         if (!IsValidPtr(g_cachedGameInfo))
         {
-            spdlog::warn("EnhancedProfile: MergeAchievements — g_cachedGameInfo is null, skipping.");
+            spdlog::warn("EnhancedProfile: MergeAchievements - g_cachedGameInfo is null, skipping.");
             return;
         }
         __try
         {
             if (!g_achievementStatusProp.resolved || !g_achievementProgressProp.resolved)
             {
-                spdlog::warn("EnhancedProfile: MergeAchievements — props not yet resolved "
+                spdlog::warn("EnhancedProfile: MergeAchievements - props not yet resolved "
                              "(Status={} Progress={}); attempting resolve now.",
                              g_achievementStatusProp.resolved,
                              g_achievementProgressProp.resolved);
@@ -857,7 +857,7 @@ namespace
             {
                 if (newStatus[i] != 0)
                 {
-                    spdlog::info("EnhancedProfile: MergeAchievements — gi=0x{:08x} "
+                    spdlog::info("EnhancedProfile: MergeAchievements - gi=0x{:08x} "
                                  "status[{}] = {}",
                                  reinterpret_cast<uintptr_t>(g_cachedGameInfo),
                                  i, static_cast<int>(newStatus[i]));
@@ -865,7 +865,7 @@ namespace
                 }
             }
             if (!anyNonZero)
-                spdlog::info("EnhancedProfile: MergeAchievements — gi=0x{:08x} "
+                spdlog::info("EnhancedProfile: MergeAchievements - gi=0x{:08x} "
                              "all status slots are zero (UnrealScript hasn't written yet?)",
                              reinterpret_cast<uintptr_t>(g_cachedGameInfo));
 
@@ -878,7 +878,7 @@ namespace
         }
         __except (EXCEPTION_EXECUTE_HANDLER)
         {
-            spdlog::error("EnhancedProfile: MergeAchievements — SEH exception reading gi arrays.");
+            spdlog::error("EnhancedProfile: MergeAchievements - SEH exception reading gi arrays.");
         }
     }
 

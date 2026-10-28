@@ -28,7 +28,10 @@ std::string Settings::LogPath()
 	static const bool Enabled = []
 	{
 		const char *Val = Get("SC_LOG");
-		return Val != nullptr && Val[0] != '0';
+		const bool On = Val != nullptr && Val[0] != '0';
+		if (On)
+			std::ofstream(Path("sc_wrapper.log"), std::ios::trunc); // one session per file
+		return On;
 	}();
 	return Enabled ? Path("sc_wrapper.log") : std::string();
 }
