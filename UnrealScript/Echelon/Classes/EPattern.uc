@@ -3617,11 +3617,9 @@ function Subtitle(string Text)
 	if (EPC == None || Text == "" || Text == "(null)")
 		return;
 
-	EPC.SubtitlePattern     = self;
-	EPC.SubtitleString      = Text;
-	EPC.SubtitleStartTime   = Level.TimeSeconds;
-	EPC.SubtitleTotalTime   = 0.0;
-	EPC.SubtitleDisplayFlag = 1;
+	EPC.SubtitlePattern   = self;
+	EPC.SubtitlePending   = Text;
+	EPC.SubtitlePrevSound = CurrentSound;
 }
 
 

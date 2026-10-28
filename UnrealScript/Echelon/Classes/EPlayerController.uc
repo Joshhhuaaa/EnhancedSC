@@ -390,6 +390,11 @@ var(Enhanced) config ECrosshairStyle CrosshairStyle;
 
 var byte PlayerWaterVolumeCounter; // Joshua - NPCs can drown if unconscious in water
 
+// Joshua - Subtitle staged by EPattern.Subtitle() until its Talk actually plays
+var string	SubtitlePending;
+var Sound	SubtitlePrevSound;
+var EPawn	SubtitleSpeaker;
+
 native(1290) final function SetCameraFOV(actor Owner, float NewFOV);
 native(1291) final function SetCameraMode(actor Owner, int NewRendMap);
 native(1292) final function PopCamera(actor Owner);
@@ -13030,32 +13035,35 @@ function DrawSubtitle(ECanvas Canvas)
 	local EPawn    Speaker;
 	local EMainHUD Hud;
 
-	if (eGame == None || !eGame.bEnableSubtitles || SubtitleDisplayFlag == 0)
+	if (eGame == None || !eGame.bEnableSubtitles)
 		return;
 
-	if (SubtitlePattern != None)
-		Speaker = EPawn(SubtitlePattern.CurrentSpeaker);
-
-	// Joshua - SubtitleTotalTime stays 0 until the speaker is heard, so a line whose Talk never played expires
-	if (Speaker != None && Speaker.IsPawnTalking())
+	// Joshua - A staged line takes over only once its own Talk has played (CurrentSound changed), since Talk
+	// can be queued behind other dialogue or follow a line that is still being spoken
+	if (SubtitlePending != "" && SubtitlePattern != None && SubtitlePattern.CurrentSound != SubtitlePrevSound)
 	{
-		if (SubtitleTotalTime == 0.0)
+		Speaker = EPawn(SubtitlePattern.CurrentSpeaker);
+		if (Speaker != None && Speaker.IsPawnTalking())
 		{
-			SubtitleTotalTime = GetSoundDuration(SubtitlePattern.CurrentSound);
-			SubtitleStartTime = Level.TimeSeconds;
+			SubtitleString      = SubtitlePending;
+			SubtitleSpeaker     = Speaker;
+			SubtitleTotalTime   = GetSoundDuration(SubtitlePattern.CurrentSound);
 			if (SubtitleTotalTime <= 0.0)
 				SubtitleTotalTime = 3.0;
+			SubtitleStartTime   = Level.TimeSeconds;
+			SubtitleDisplayFlag = 1;
+			SubtitlePending     = "";
 		}
 	}
-	else if (SubtitleTotalTime > 0.0 || Level.TimeSeconds - SubtitleStartTime > 0.5)
+
+	if (SubtitleDisplayFlag == 0)
+		return;
+
+	if (SubtitleSpeaker == None || !SubtitleSpeaker.IsPawnTalking())
 	{
 		SubtitleDisplayFlag = 0;
-		SubtitlePattern = None;
 		return;
 	}
-
-	if (SubtitleTotalTime == 0.0)
-		return;
 
 	SubtitleTimer = Level.TimeSeconds - SubtitleStartTime;
 
