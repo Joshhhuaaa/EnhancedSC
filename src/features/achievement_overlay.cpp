@@ -366,6 +366,9 @@ namespace
                 height = static_cast<float>(d.Height);
             bb->Release();
         }
+        RECT rc{};
+        if (GetClientRect(g_hwnd, &rc) && rc.bottom > 0 && rc.bottom < height)
+            height = static_cast<float>(rc.bottom);
         return height > 1080.0f ? height / 1080.0f : 1.0f;
     }
 
@@ -996,7 +999,8 @@ namespace
         const float clientW = io.DisplaySize.x;
         const float clientH = io.DisplaySize.y;
 
-        // Draw in backbuffer pixels, not window client pixels (borderless / scaled).
+        // Backbuffer pixels when it is smaller than the client (scaled up). A larger windowed backbuffer is
+        // desktop-sized with only its client-sized top-left corner presented, so the client is the screen.
         float renderW = clientW, renderH = clientH;
         IDirect3DSurface9* bb = nullptr;
         if (SUCCEEDED(dev->GetBackBuffer(0, 0, D3DBACKBUFFER_TYPE_MONO, &bb)) && bb)
@@ -1004,8 +1008,10 @@ namespace
             D3DSURFACE_DESC d{};
             if (SUCCEEDED(bb->GetDesc(&d)) && d.Width > 0 && d.Height > 0)
             {
-                renderW = static_cast<float>(d.Width);
-                renderH = static_cast<float>(d.Height);
+                if (clientW <= 0.0f || clientW > d.Width)
+                    renderW = static_cast<float>(d.Width);
+                if (clientH <= 0.0f || clientH > d.Height)
+                    renderH = static_cast<float>(d.Height);
             }
             bb->Release();
         }
