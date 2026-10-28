@@ -167,6 +167,9 @@
     <ClCompile Include="src\fixes\laser_mic_session.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\save_music_volume.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\fixes\vision_grain.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
@@ -422,6 +425,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\laser_mic_session.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\save_music_volume.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\vision_grain.hpp">

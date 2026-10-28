@@ -56,6 +56,7 @@
 #include "mouse_look_coast.hpp"
 #include "crash_dialog.hpp"
 #include "laser_mic_session.hpp"
+#include "save_music_volume.hpp"
 #include "vision_grain.hpp"
 #include "glow_resolution.hpp"
 #include "shadow_resolution.hpp"
@@ -87,6 +88,7 @@ void InitDareAudio() //g_GameDLLs.DareAudio
     MapSoundFolders::InitDareAudioHooks();
     AudioVolumeCurve::Initialize();
     LaserMicSession::InitDareAudioHooks();
+    SaveMusicVolume::InitDareAudioHooks();
     FocusLoss::InitDareAudioHooks();
 }
 void Initeax() //g_GameDLLs.eax

@@ -109,6 +109,7 @@
     <ClCompile Include="src\fixes\mouse_look_coast.cpp" />
     <ClCompile Include="src\fixes\crash_dialog.cpp" />
     <ClCompile Include="src\fixes\laser_mic_session.cpp" />
+    <ClCompile Include="src\fixes\save_music_volume.cpp" />
     <ClCompile Include="src\fixes\vision_grain.cpp" />
     <ClCompile Include="src\fixes\thermal_backdrop.cpp" />
     <ClCompile Include="src\fixes\stale_lightmap.cpp" />
@@ -191,6 +192,7 @@
     <ClInclude Include="src\fixes\mouse_look_coast.hpp" />
     <ClInclude Include="src\fixes\crash_dialog.hpp" />
     <ClInclude Include="src\fixes\laser_mic_session.hpp" />
+    <ClInclude Include="src\fixes\save_music_volume.hpp" />
     <ClInclude Include="src\fixes\vision_grain.hpp" />
     <ClInclude Include="src\fixes\thermal_backdrop.hpp" />
     <ClInclude Include="src\fixes\stale_lightmap.hpp" />
