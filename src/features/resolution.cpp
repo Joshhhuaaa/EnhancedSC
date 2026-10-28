@@ -69,11 +69,23 @@ namespace
 
     bool MonitorResolution(void* viewport, int& width, int& height)
     {
-        MONITORINFO mi = { sizeof(mi) };
-        if (!GetMonitorInfo(ViewportMonitor(viewport), &mi))
+        MONITORINFOEXW mi = {};
+        mi.cbSize = sizeof(mi);
+        if (!GetMonitorInfoW(ViewportMonitor(viewport), &mi))
             return false;
-        width = mi.rcMonitor.right - mi.rcMonitor.left;
-        height = mi.rcMonitor.bottom - mi.rcMonitor.top;
+        // Leaving exclusive fullscreen, the monitor is still in the game's mode, the registry mode is the desktop's
+        DEVMODEW dm = {};
+        dm.dmSize = sizeof(dm);
+        if (EnumDisplaySettingsW(mi.szDevice, ENUM_REGISTRY_SETTINGS, &dm))
+        {
+            width = dm.dmPelsWidth;
+            height = dm.dmPelsHeight;
+        }
+        else
+        {
+            width = mi.rcMonitor.right - mi.rcMonitor.left;
+            height = mi.rcMonitor.bottom - mi.rcMonitor.top;
+        }
         return width > 0 && height > 0;
     }
 
@@ -147,8 +159,21 @@ namespace
 
         const bool ownedForeground = OwnsForeground();
 
+        MONITORINFO before = { sizeof(before) };
+        GetMonitorInfo(ViewportMonitor(viewport), &before);
+
         ++g_SetResDepth;
-        const int result = g_SetResHook.thiscall<int>(device, viewport, width, height, fullscreen);
+        int result = g_SetResHook.thiscall<int>(device, viewport, width, height, fullscreen);
+
+        // A windowed back buffer is sized from the adapter's current mode, read while the old fullscreen
+        // device still holds its mode; the desktop mode is only back once that device is released
+        MONITORINFO after = { sizeof(after) };
+        if (result && !fullscreen && GetMonitorInfo(ViewportMonitor(viewport), &after) && !EqualRect(&before.rcMonitor, &after.rcMonitor))
+        {
+            spdlog::info("[Resolution] display mode changed to {}x{} during SetRes, rebuilding the device",
+                         after.rcMonitor.right - after.rcMonitor.left, after.rcMonitor.bottom - after.rcMonitor.top);
+            result = g_SetResHook.thiscall<int>(device, viewport, width, height, fullscreen);
+        }
         --g_SetResDepth;
         if (result)
             Hud::OnSetRes(width, height);
