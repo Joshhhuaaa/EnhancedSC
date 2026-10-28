@@ -187,7 +187,7 @@ namespace
 		return (SCDOFPhase2Active & 2) != 0 && GetTickCount64() - SCDOFLastParamMs <= 10000;
 	}
 
-	bool ApplyChain(IDirect3DDevice9 *Device, IDirect3DSurface9 *BackBuffer, UINT Width, UINT Height)
+	bool ApplyChain(IDirect3DDevice9 *Device, IDirect3DSurface9 *BackBuffer, UINT Width, UINT Height, const RECT *Corner)
 	{
 		IDirect3DTexture9 *const Scene = PostFX::SceneCopy();
 		IDirect3DTexture9 *const Pass512 = Dof::BlurTarget(0);
@@ -199,7 +199,7 @@ namespace
 		IDirect3DSurface9 *SceneSurf = nullptr;
 		if (FAILED(Scene->GetSurfaceLevel(0, &SceneSurf)) || SceneSurf == nullptr)
 			return false;
-		const bool Copied = SUCCEEDED(Device->StretchRect(BackBuffer, nullptr, SceneSurf, nullptr, D3DTEXF_NONE));
+		const bool Copied = SUCCEEDED(Device->StretchRect(BackBuffer, Corner, SceneSurf, nullptr, D3DTEXF_NONE));
 		SceneSurf->Release();
 		if (!Copied)
 			return false;
@@ -246,6 +246,11 @@ namespace
 
 		if (FAILED(Device->SetRenderTarget(0, BackBuffer)))
 			return false;
+		if (Corner != nullptr)
+		{
+			const D3DVIEWPORT9 Viewport = { static_cast<DWORD>(Corner->left), static_cast<DWORD>(Corner->top), Width, Height, 0.0f, 1.0f };
+			Device->SetViewport(&Viewport);
+		}
 		Device->SetPixelShader(CombinePS);
 		Device->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
 		Device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
@@ -273,7 +278,7 @@ void Bloom::DisableForEditorHost()
 	BloomEnabled = false;
 }
 
-void Bloom::OnMidFrame(IDirect3DDevice9 *Device)
+void Bloom::OnMidFrame(IDirect3DDevice9 *Device, const UINT *WorldRect)
 {
 	if (!BloomEnabled || BloomInitFailed || BloomAppliedThisFrame || NightVisionNow())
 		return;
@@ -285,9 +290,17 @@ void Bloom::OnMidFrame(IDirect3DDevice9 *Device)
 		return;
 	D3DSURFACE_DESC BBDesc;
 	BackBuffer->GetDesc(&BBDesc);
+	// Windowed non-native presents only the world's corner. Nothing redraws the rest, so bloom added there
+	// builds up frame after frame and the blur carries it back over the corner's edges.
+	const RECT World = { static_cast<LONG>(WorldRect[0]), static_cast<LONG>(WorldRect[1]),
+		static_cast<LONG>(WorldRect[2]), static_cast<LONG>(WorldRect[3]) };
+	const bool Corner = Display::Mode() >= 1 && WorldRect[2] > WorldRect[0] && WorldRect[3] > WorldRect[1] &&
+		(WorldRect[2] - WorldRect[0] < BBDesc.Width || WorldRect[3] - WorldRect[1] < BBDesc.Height);
+	const UINT Width = Corner ? WorldRect[2] - WorldRect[0] : BBDesc.Width;
+	const UINT Height = Corner ? WorldRect[3] - WorldRect[1] : BBDesc.Height;
 	if (!PostFX::EnsureResources(Device, BBDesc.Width, BBDesc.Height, BBDesc.Format) ||
 		PostFX::StateBlock() == nullptr || PostFX::QuadDecl() == nullptr ||
-		!EnsureShaders(Device) || !EnsureTargets(Device, BBDesc.Width, BBDesc.Height, BBDesc.Format))
+		!EnsureShaders(Device) || !EnsureTargets(Device, Width, Height, BBDesc.Format))
 	{
 		BackBuffer->Release();
 		return;
@@ -302,7 +315,7 @@ void Bloom::OnMidFrame(IDirect3DDevice9 *Device)
 
 	// Nested BeginScene fails harmlessly; only end a scene we opened.
 	const bool OpenedScene = SUCCEEDED(Device->BeginScene());
-	const bool Applied = ApplyChain(Device, BackBuffer, BBDesc.Width, BBDesc.Height);
+	const bool Applied = ApplyChain(Device, BackBuffer, Width, Height, Corner ? &World : nullptr);
 	if (OpenedScene)
 		Device->EndScene();
 
@@ -321,7 +334,7 @@ void Bloom::OnMidFrame(IDirect3DDevice9 *Device)
 		BloomLoggedActive = true;
 		std::ofstream Log(Settings::LogPath(), std::ios::app);
 		if (Log)
-			Log << "SC_BLOOM: pre-HUD pyramid bloom engaged (" << BBDesc.Width << "x" << BBDesc.Height << ")\n";
+			Log << "SC_BLOOM: pre-HUD pyramid bloom engaged (" << Width << "x" << Height << (Corner ? " corner" : "") << ")\n";
 	}
 }
 

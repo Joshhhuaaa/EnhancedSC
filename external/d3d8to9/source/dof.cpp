@@ -1149,7 +1149,7 @@ void Dof::OnClearZ(IDirect3DDevice9 *Device, DWORD Count, DWORD Flags)
 		}
 		else if (FireMidFrame)
 		{
-			Bloom::OnMidFrame(Device); // BLOOM
+			Bloom::OnMidFrame(Device, DOFWorldRect); // BLOOM
 			ApplyDOFDepthMidFrame(Device);
 			static bool Logged = false;
 			if (!Logged && DOFAppliedThisFrame)
