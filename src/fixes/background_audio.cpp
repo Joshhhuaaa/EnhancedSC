@@ -15,11 +15,27 @@ namespace
 {
     using DirectSoundCreate8Fn = HRESULT(WINAPI*)(LPCGUID, LPDIRECTSOUND8*, LPUNKNOWN);
     using CreateSoundBufferFn  = HRESULT(STDMETHODCALLTYPE*)(IDirectSound8*, LPCDSBUFFERDESC, LPDIRECTSOUNDBUFFER*, LPUNKNOWN);
+    using PlayFn               = HRESULT(STDMETHODCALLTYPE*)(IDirectSoundBuffer*, DWORD, DWORD, DWORD);
 
     DirectSoundCreate8Fn g_origDirectSoundCreate8    = nullptr;
     DirectSoundCreate8Fn g_origEAXDirectSoundCreate8 = nullptr;
     CreateSoundBufferFn  g_origCreateSoundBuffer     = nullptr;
+    PlayFn               g_origPlay                  = nullptr;
     void**               g_patchedVtable             = nullptr;
+
+    // System DirectSound can restart a stopped buffer (SND's pause/resume around saves and focus loss) without
+    // its volume, so it plays silent. A static emitter never sets a different volume, so a real change is forced.
+    HRESULT STDMETHODCALLTYPE Play_Hook(IDirectSoundBuffer* self, DWORD reserved, DWORD priority, DWORD flags)
+    {
+        const HRESULT hr = g_origPlay(self, reserved, priority, flags);
+        LONG volume = 0;
+        if (SUCCEEDED(hr) && SUCCEEDED(self->GetVolume(&volume)))
+        {
+            self->SetVolume(volume > DSBVOLUME_MIN ? volume - 1 : volume + 1);
+            self->SetVolume(volume);
+        }
+        return hr;
+    }
 
     HRESULT STDMETHODCALLTYPE CreateSoundBuffer_Hook(IDirectSound8* self, LPCDSBUFFERDESC desc, LPDIRECTSOUNDBUFFER* buffer, LPUNKNOWN outer)
     {
@@ -30,7 +46,16 @@ namespace
         DSBUFFERDESC copy = {};
         memcpy(&copy, desc, std::min<size_t>(desc->dwSize, sizeof(copy)));
         copy.dwFlags = (copy.dwFlags & ~DSBCAPS_STICKYFOCUS) | DSBCAPS_GLOBALFOCUS;
-        return g_origCreateSoundBuffer(self, &copy, buffer, outer);
+        const HRESULT hr = g_origCreateSoundBuffer(self, &copy, buffer, outer);
+
+        if (SUCCEEDED(hr) && g_origPlay == nullptr && buffer != nullptr && *buffer != nullptr)
+        {
+            void** vtable = *reinterpret_cast<void***>(*buffer);
+            g_origPlay = reinterpret_cast<PlayFn>(vtable[12]); // IDirectSoundBuffer::Play
+            Memory::Write<void*>(reinterpret_cast<uintptr_t>(&vtable[12]), reinterpret_cast<void*>(&Play_Hook));
+            spdlog::info("[BackgroundAudio] Play patched, restarted buffers reapply their volume");
+        }
+        return hr;
     }
 
     void PatchDevice(LPDIRECTSOUND8 device)
