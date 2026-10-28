@@ -8,6 +8,32 @@
 class EPCComboControl extends UWindowComboControl
 				native;
 
+//=============================================================================
+// Enhanced Variables
+// Joshua - This is a native class. New variables must be added only after all original ones have been declared.
+// Do NOT add variables if this class is inherited by another native class, it will shift memory and cause issues!
+//=============================================================================
+var bool  bDisabled;         // Joshua - Grayed out, the list can't be opened
+var Color DisabledTextColor; // Joshua - Color for disabled combo boxes
+
+function SetDisabled(bool bNewDisabled)
+{
+	bDisabled = bNewDisabled;
+	Button.bDisabled = bNewDisabled;
+	if (bNewDisabled)
+		SetEditTextColor(DisabledTextColor);
+	else
+		SetEditTextColor(LookAndFeel.EditBoxTextColor);
+}
+
+// Joshua - Clicking the value text opens the list too
+function Notify(byte E)
+{
+	if (bDisabled && E == DE_LMouseDown)
+		return;
+	Super.Notify(E);
+}
+
 function CloseUp()
 {
 	Root.PlayClickSound();
@@ -97,4 +123,5 @@ function MouseWheelUp(FLOAT X, FLOAT Y)
 defaultproperties
 {
     ListClass=Class'EPCComboList'
+    DisabledTextColor=(R=96,G=96,B=96,A=255) // Joshua - Color for disabled combo boxes
 }

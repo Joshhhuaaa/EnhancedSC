@@ -536,6 +536,8 @@ function Refresh()
     if (m_ComboPauseOnFocusLoss != None && EPC != None)
         m_ComboPauseOnFocusLoss.SetSelectedIndex(Clamp(int(EPC.eGame.bPauseOnFocusLoss), 0, m_ComboPauseOnFocusLoss.List.Items.Count() - 1));
 
+    UpdateResolutionDisabled(); // Joshua
+
 	m_bModified     = false;
 	m_bFirstRefresh = false;
 }
@@ -736,6 +738,8 @@ function Notify(UWindowDialogControl C, byte E)
         case m_ComboMaxFPS:
         case m_ComboPauseOnFocusLoss:
             m_bModified = true;
+            if (C == m_ComboDisplayMode)
+                UpdateResolutionDisabled(); // Joshua
             // Joshua - Update value labels for scrollbars
             if (C == m_GammaScroll && m_LGammaValue != None)
                 m_LGammaValue.SetLabelText(string(int(m_GammaScroll.Pos)), TXT_LEFT);
@@ -902,6 +906,26 @@ function int GetTotalItemCount()
             Count++;
     }
     return Count;
+}
+
+// Joshua - Borderless always runs at the monitor resolution, so the resolution choice is grayed out
+function UpdateResolutionDisabled()
+{
+    local EPCEnhancedListBoxItem Item;
+    local bool bBorderless;
+
+    bBorderless = m_ComboDisplayMode.GetSelectedIndex() == 2; // Joshua - DM_Borderless, as in SaveOptions
+    m_ComboResolution.SetDisabled(bBorderless);
+    for (Item = EPCEnhancedListBoxItem(m_ListBox.Items.Next); Item != None; Item = EPCEnhancedListBoxItem(Item.Next))
+    {
+        if (Item.m_Control == m_ComboResolution)
+        {
+            if (bBorderless)
+                Item.m_TextColor = m_ComboResolution.DisabledTextColor;
+            else
+                Item.m_TextColor = Item.default.m_TextColor;
+        }
+    }
 }
 
 function EPCEnhancedListBoxItem GetItemAtIndex(int Index)
@@ -1186,7 +1210,7 @@ function HandleNavigationInput(int Key)
             {
                 // Combo box
                 CurrentCombo = GetComboAtIndex(m_selectedItemIndex);
-                if (CurrentCombo != None)
+                if (CurrentCombo != None && !CurrentCombo.bDisabled) // Joshua - Grayed out combos don't open
                 {
                     Root.PlayClickSound();
                     m_bComboFocused = true;
