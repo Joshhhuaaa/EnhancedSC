@@ -33,7 +33,7 @@ var depreciated float Specular;		// Specular lighting coefficient.
 
 // Texture flags.
 
-var(Surface) editconst	bool bMasked;
+var(Surface) 			bool bMasked; 			  // Joshua - Remove editconst to allow bMasked to be toggled after import in UnrealEd
 var(Surface)			bool bAlphaTexture;
 var(Quality) private	bool bHighColorQuality;   // High color quality hint.
 var(Quality) private	bool bHighTextureQuality; // High color quality hint.
