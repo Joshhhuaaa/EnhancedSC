@@ -11,37 +11,37 @@ var() bool AlignToSide, Hollow;
 
 function BuildCone(int Direction, bool AlignToSide, int Sides, float Height, float Radius, name Item)
 {
-	local int n,i,j,q,Ofs;
+	local int n, i, j, q, Ofs;
 	n = GetVertexCount();
 	if (AlignToSide)
 	{
-		Radius /= cos(pi/Sides);
+		Radius /= cos(pi / Sides);
 		Ofs = 1;
 	}
 
 	// Vertices.
-	for (i=0; i<Sides; i++)
-		Vertex3f(Radius*sin((2*i+Ofs)*pi/Sides), Radius*cos((2*i+Ofs)*pi/Sides), 0);
+	for (i = 0; i < Sides; i++)
+		Vertex3f(Radius * sin((2 * i + Ofs) * pi / Sides), Radius * cos((2 * i + Ofs) * pi / Sides), 0);
 	Vertex3f(0, 0, Height);
 
 	// Polys.
-	for (i=0; i<Sides; i++)
-		Poly3i(Direction, n+i, n+Sides, n+((i+1)%Sides), Item);
+	for (i = 0; i < Sides; i++)
+		Poly3i(Direction, n + i, n + Sides, n + ((i + 1) % Sides), Item);
 }
 
 function bool Build()
 {
 	local int i;
 
-	if (Sides<3)
+	if (Sides < 3)
 		return BadParameters();
-	if (Height<=0 || OuterRadius<=0)
+	if (Height <= 0 || OuterRadius <= 0)
 		return BadParameters();
-	if (Hollow && (InnerRadius<=0 || InnerRadius>=OuterRadius))
+	if (Hollow && (InnerRadius <= 0 || InnerRadius >= OuterRadius))
 		return BadParameters();
-	if (Hollow && CapHeight>Height)
+	if (Hollow && CapHeight > Height)
 		return BadParameters();
-	if (Hollow && (CapHeight==Height && InnerRadius==OuterRadius))
+	if (Hollow && (CapHeight == Height && InnerRadius == OuterRadius))
 		return BadParameters();
 
 	BeginBrush(false, GroupName);
@@ -49,14 +49,14 @@ function bool Build()
 	if (Hollow)
 	{
 		BuildCone(-1, AlignToSide, Sides, CapHeight, InnerRadius, 'Cap');
-		if (OuterRadius!=InnerRadius)
-			for (i=0; i<Sides; i++)
-				Poly4i(1, i, ((i+1)%Sides), Sides+1+((i+1)%Sides), Sides+1+i, 'Bottom');
+		if (OuterRadius != InnerRadius)
+			for (i = 0; i < Sides; i++)
+				Poly4i(1, i, ((i + 1) % Sides), Sides + 1 + ((i + 1) % Sides), Sides + 1 + i, 'Bottom');
 	}
 	else
 	{
 		PolyBegin(1, 'Bottom');
-		for (i=0; i<Sides; i++)
+		for (i = 0; i < Sides; i++)
 			Polyi(i);
 		PolyEnd();
 	}

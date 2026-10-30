@@ -7,7 +7,7 @@ function Material CreateMaterial(Object InOuter, string InPackage, string InGrou
 	if (MaterialClass == None)
 		return None;
 
-	return New(InOuter, InName, RF_Public+RF_Standalone) MaterialClass;
+	return New(InOuter, InName, RF_Public + RF_Standalone) MaterialClass;
 }
 
 defaultproperties

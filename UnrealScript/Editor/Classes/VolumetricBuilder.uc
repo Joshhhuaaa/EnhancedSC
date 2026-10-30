@@ -10,7 +10,7 @@ var() name GroupName;
 
 function BuildVolumetric(int Direction, int NumSheets, float Height, float Radius)
 {
-	local int n,x,y;
+	local int n, x, y;
 	local rotator RotStep;
 	local vector vtx, NewVtx;
 
@@ -20,7 +20,7 @@ function BuildVolumetric(int Direction, int NumSheets, float Height, float Radiu
 	// Vertices.
 	vtx.x = Radius;
 	vtx.z = Height / 2;
-	for (x = 0 ; x < (NumSheets * 2) ; x++)
+	for (x = 0; x < (NumSheets * 2); x++)
 	{
 		NewVtx = vtx >> (RotStep * x);
 		Vertex3f(NewVtx.x, NewVtx.y, NewVtx.z);
@@ -28,19 +28,19 @@ function BuildVolumetric(int Direction, int NumSheets, float Height, float Radiu
 	}
 
 	// Polys.
-	for (x = 0 ; x < NumSheets ; x++)
+	for (x = 0; x < NumSheets; x++)
 	{
-		y = (x*2) + 1;
+		y = (x * 2) + 1;
 		if (y >= (NumSheets * 2)) y -= (NumSheets * 2);
-		Poly4i(Direction, n+(x*2), n+y, n+y+(NumSheets*2), n+(x*2)+(NumSheets*2), 'Sheets', 0x00000108); // PF_TwoSided|PF_NotSolid.
+		Poly4i(Direction, n + (x * 2), n + y, n + y + (NumSheets * 2), n + (x * 2) + (NumSheets * 2), 'Sheets', 0x00000108); // PF_TwoSided|PF_NotSolid.
 	}
 }
 
 function bool Build()
 {
-	if (NumSheets<2)
+	if (NumSheets < 2)
 		return BadParameters();
-	if (Height<=0 || Radius<=0)
+	if (Height <= 0 || Radius <= 0)
 		return BadParameters();
 
 	BeginBrush(true, GroupName);

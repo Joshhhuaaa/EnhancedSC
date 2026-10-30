@@ -4,7 +4,9 @@
 class SheetBuilder
 	extends BrushBuilder;
 
-var() int Height, Width, HorizBreaks, VertBreaks;
+// Joshua - Renamed to X, Y and declared in that order, the builder dialog lists properties in declaration order
+//var() int Height, Width, HorizBreaks, VertBreaks;
+var() int X, Y, XSegments, YSegments;
 var() enum ESheetAxis
 {
 	AX_Horizontal,
@@ -15,43 +17,43 @@ var() name GroupName;
 
 event bool Build()
 {
-	local int x, y, XStep, YStep, idx, count;
+	local int i, j, XStep, YStep, idx, count;
 
-	if (Height<=0 || Width<=0 || HorizBreaks<=0 || VertBreaks<=0)
+	if (Y <= 0 || X <= 0 || XSegments <= 0 || YSegments <= 0)
 		return BadParameters();
 
 	BeginBrush(false, GroupName);
-	XStep = Width/HorizBreaks;
-	YStep = Height/VertBreaks;
+	XStep = X / XSegments;
+	YStep = Y / YSegments;
 
 	count = 0;
-	for (x = 0 ; x < HorizBreaks ; x++)
+	for (i = 0; i < XSegments; i++)
 	{
-		for (y = 0 ; y < VertBreaks ; y++)
+		for (j = 0; j < YSegments; j++)
 		{
-			if (Axis==AX_Horizontal)
+			if (Axis == AX_Horizontal)
 			{
-				Vertex3f((x*XStep)-Width/2, (y*YStep)-Height/2, 0);
-				Vertex3f((x*XStep)-Width/2, ((y+1)*YStep)-Height/2, 0);
-				Vertex3f(((x+1)*XStep)-Width/2, ((y+1)*YStep)-Height/2, 0);
-				Vertex3f(((x+1)*XStep)-Width/2, (y*YStep)-Height/2, 0);
+				Vertex3f((i * XStep) - X / 2, (j * YStep) - Y / 2, 0);
+				Vertex3f((i * XStep) - X / 2, ((j + 1) * YStep) - Y / 2, 0);
+				Vertex3f(((i + 1) * XStep) - X / 2, ((j + 1) * YStep) - Y / 2, 0);
+				Vertex3f(((i + 1) * XStep) - X / 2, (j * YStep) - Y / 2, 0);
 			}
-			else if (Axis==AX_XAxis)
+			else if (Axis == AX_XAxis)
 			{
-				Vertex3f(0, (x*XStep)-Width/2, (y*YStep)-Height/2);
-				Vertex3f(0, (x*XStep)-Width/2, ((y+1)*YStep)-Height/2);
-				Vertex3f(0, ((x+1)*XStep)-Width/2, ((y+1)*YStep)-Height/2);
-				Vertex3f(0, ((x+1)*XStep)-Width/2, (y*YStep)-Height/2);
+				Vertex3f(0, (i * XStep) - X / 2, (j * YStep) - Y / 2);
+				Vertex3f(0, (i * XStep) - X / 2, ((j + 1) * YStep) - Y / 2);
+				Vertex3f(0, ((i + 1) * XStep) - X / 2, ((j + 1) * YStep) - Y / 2);
+				Vertex3f(0, ((i + 1) * XStep) - X / 2, (j * YStep) - Y / 2);
 			}
 			else
 			{
-				Vertex3f((x*XStep)-Width/2, 0, (y*YStep)-Height/2);
-				Vertex3f((x*XStep)-Width/2, 0, ((y+1)*YStep)-Height/2);
-				Vertex3f(((x+1)*XStep)-Width/2, 0, ((y+1)*YStep)-Height/2);
-				Vertex3f(((x+1)*XStep)-Width/2, 0, (y*YStep)-Height/2);
+				Vertex3f((i * XStep) - X / 2, 0, (j * YStep) - Y / 2);
+				Vertex3f((i * XStep) - X / 2, 0, ((j + 1) * YStep) - Y / 2);
+				Vertex3f(((i + 1) * XStep) - X / 2, 0, ((j + 1) * YStep) - Y / 2);
+				Vertex3f(((i + 1) * XStep) - X / 2, 0, (j * YStep) - Y / 2);
 			}
 
-			Poly4i(+1,count,count+1,count+2,count+3,'Sheet',0x00000108); // PF_TwoSided|PF_NotSolid.
+			Poly4i(+1, count, count + 1, count + 2, count + 3, 'Sheet', 0x00000108); // PF_TwoSided|PF_NotSolid.
 			count = GetVertexCount();
 		}
 	}
@@ -61,10 +63,10 @@ event bool Build()
 
 defaultproperties
 {
-    Height=256
-    Width=256
-    HorizBreaks=1
-    VertBreaks=1
+    X=256
+    Y=256
+    XSegments=1
+    YSegments=1
     GroupName="Sheet"
     BitmapFilename="BBSheet"
     ToolTip="Sheet"

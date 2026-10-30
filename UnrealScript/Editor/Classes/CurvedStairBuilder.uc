@@ -25,7 +25,7 @@ function BuildCurvedStair(int Direction)
 	// Generate the inner curve points.
 	InnerStart = GetVertexCount();
 	vtx.x = InnerRadius;
-	for (x = 0 ; x < (NumSteps + 1) ; x++)
+	for (x = 0; x < (NumSteps + 1); x++)
 	{
 		if (x == 0)
 			Adjustment = AddToFirstStep;
@@ -43,7 +43,7 @@ function BuildCurvedStair(int Direction)
 	OuterStart = GetVertexCount();
 	vtx.x = InnerRadius + StepWidth;
 	vtx.z = 0;
-	for (x = 0 ; x < (NumSteps + 1) ; x++)
+	for (x = 0; x < (NumSteps + 1); x++)
 	{
 		if (x == 0)
 			Adjustment = AddToFirstStep;
@@ -61,7 +61,7 @@ function BuildCurvedStair(int Direction)
 	BottomInnerStart = GetVertexCount();
 	vtx.x = InnerRadius;
 	vtx.z = 0;
-	for (x = 0 ; x < (NumSteps + 1) ; x++)
+	for (x = 0; x < (NumSteps + 1); x++)
 	{
 		NewVtx = vtx >> (RotStep * x);
 		Vertex3f(NewVtx.x, NewVtx.y, vtx.z - AddToFirstStep);
@@ -70,13 +70,13 @@ function BuildCurvedStair(int Direction)
 	// Generate the bottom outer curve points.
 	BottomOuterStart = GetVertexCount();
 	vtx.x = InnerRadius + StepWidth;
-	for (x = 0 ; x < (NumSteps + 1) ; x++)
+	for (x = 0; x < (NumSteps + 1); x++)
 	{
 		NewVtx = vtx >> (RotStep * x);
 		Vertex3f(NewVtx.x, NewVtx.y, vtx.z - AddToFirstStep);
 	}
 
-	for (x = 0 ; x < NumSteps ; x++)
+	for (x = 0; x < NumSteps; x++)
 	{
 		Poly4i(Direction, InnerStart + (x * 2) + 2, InnerStart + (x * 2) + 1, OuterStart + (x * 2) + 1, OuterStart + (x * 2) + 2, 'steptop');
 		Poly4i(Direction, InnerStart + (x * 2) + 1, InnerStart + (x * 2), OuterStart + (x * 2), OuterStart + (x * 2) + 1, 'stepfront');
@@ -91,11 +91,11 @@ function BuildCurvedStair(int Direction)
 
 function bool Build()
 {
-	local int i,j,k;
+	local int i, j, k;
 
-	if (AngleOfCurve<1 || AngleOfCurve>360)
+	if (AngleOfCurve < 1 || AngleOfCurve > 360)
 		return BadParameters("Angle is out of range.");
-	if (InnerRadius<1 || StepWidth<1 || NumSteps<1)
+	if (InnerRadius < 1 || StepWidth < 1 || NumSteps < 1)
 		return BadParameters();
 
 	BeginBrush(false, GroupName);

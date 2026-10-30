@@ -25,7 +25,7 @@ function BuildCurvedStair(int Direction)
 	idx = 0;
 	VertexStart = GetVertexCount();
 	vtx.x = InnerRadius;
-	for (x = 0 ; x < 2 ; x++)
+	for (x = 0; x < 2; x++)
 	{
 		NewVtx = vtx >> (RotStep * x);
 
@@ -43,7 +43,7 @@ function BuildCurvedStair(int Direction)
 	}
 
 	vtx.x = InnerRadius + StepWidth;
-	for (x = 0 ; x < 2 ; x++)
+	for (x = 0; x < 2; x++)
 	{
 		NewVtx = vtx >> (RotStep * x);
 
@@ -61,7 +61,7 @@ function BuildCurvedStair(int Direction)
 	}
 
 	// Create steps from the template
-	for (x = 0 ; x < NumSteps - 1 ; x++)
+	for (x = 0; x < NumSteps - 1; x++)
 	{
 		if (SlopedFloor)
 		{
@@ -85,7 +85,7 @@ function BuildCurvedStair(int Direction)
 			Poly4i(Direction, VertexStart + 0, VertexStart + 2, VertexStart + 6, VertexStart + 4, 'stepbottom');
 
 		VertexStart = GetVertexCount();
-		for (y = 0 ; y < 8 ; y++)
+		for (y = 0; y < 8; y++)
 		{
 			NewVtx = Template[y] >> (RotStep * (x + 1));
 			Vertex3f(NewVtx.x, NewVtx.y, NewVtx.z + (Stepheight * (x + 1)));
@@ -95,7 +95,7 @@ function BuildCurvedStair(int Direction)
 
 function bool Build()
 {
-	if (InnerRadius<1 || StepWidth<1 || NumSteps<1 || NumStepsPer360<3)
+	if (InnerRadius < 1 || StepWidth < 1 || NumSteps < 1 || NumStepsPer360 < 3)
 		return BadParameters();
 
 	BeginBrush(false, GroupName);

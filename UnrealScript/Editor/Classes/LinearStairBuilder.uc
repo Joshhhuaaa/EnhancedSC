@@ -12,9 +12,9 @@ event bool Build()
 	local int i, LastIdx, CurrentX, CurrentY, CurrentZ, Adjustment;
 
 	// Check for bad input.
-	if (StepLength<=0 || StepHeight<=0 || StepWidth<=0)
+	if (StepLength <= 0 || StepHeight <= 0 || StepWidth <= 0)
 		return BadParameters();
-	if (Numsteps<=1 || Numsteps>45)
+	if (Numsteps <= 1 || Numsteps > 45)
 		return BadParameters("NumSteps must be greater than 1 and less than 45.");
 
 	//
@@ -45,7 +45,7 @@ event bool Build()
 	LastIdx += 4;
 
 	// Tops of steps.
-	for (i = 0 ; i < Numsteps ; i++)
+	for (i = 0; i < Numsteps; i++)
 	{
 		CurrentX = (i * StepLength);
 		CurrentZ = (i * StepHeight) + AddToFirstStep;
@@ -57,15 +57,15 @@ event bool Build()
 		Vertex3f(CurrentX + StepLength,	CurrentY,				CurrentZ);
 
 		Poly4i(1,
-			LastIdx+(i*4)+3,
-			LastIdx+(i*4)+2,
-			LastIdx+(i*4)+1,
-			LastIdx+(i*4), 'Step');
+			LastIdx + (i * 4) + 3,
+			LastIdx + (i * 4) + 2,
+			LastIdx + (i * 4) + 1,
+			LastIdx + (i * 4), 'Step');
 	}
-	LastIdx += (NumSteps*4);
+	LastIdx += (NumSteps * 4);
 
 	// Fronts of steps.
-	for (i = 0 ; i < Numsteps ; i++)
+	for (i = 0; i < Numsteps; i++)
 	{
 		CurrentX = (i * StepLength);
 		CurrentZ = (i * StepHeight) + AddToFirstStep;
@@ -81,33 +81,33 @@ event bool Build()
 		Vertex3f(CurrentX,		CurrentY + StepWidth,	CurrentZ);
 
 		Poly4i(1,
-			LastIdx+(i*12)+3,
-			LastIdx+(i*12)+2,
-			LastIdx+(i*12)+1,
-			LastIdx+(i*12), 'Rise');
+			LastIdx + (i * 12) + 3,
+			LastIdx + (i * 12) + 2,
+			LastIdx + (i * 12) + 1,
+			LastIdx + (i * 12), 'Rise');
 
 		// Sides of the step
 		Vertex3f(CurrentX,								CurrentY,		CurrentZ);
 		Vertex3f(CurrentX,								CurrentY,		CurrentZ - StepHeight - Adjustment);
-		Vertex3f(CurrentX + (StepLength*(Numsteps-i)),	CurrentY,		CurrentZ - StepHeight - Adjustment);
-		Vertex3f(CurrentX + (StepLength*(Numsteps-i)),	CurrentY,		CurrentZ);
+		Vertex3f(CurrentX + (StepLength * (Numsteps - i)),	CurrentY,		CurrentZ - StepHeight - Adjustment);
+		Vertex3f(CurrentX + (StepLength * (Numsteps - i)),	CurrentY,		CurrentZ);
 
 		Poly4i(1,
-			LastIdx+(i*12)+4,
-			LastIdx+(i*12)+5,
-			LastIdx+(i*12)+6,
-			LastIdx+(i*12)+7, 'Side');
+			LastIdx + (i * 12) + 4,
+			LastIdx + (i * 12) + 5,
+			LastIdx + (i * 12) + 6,
+			LastIdx + (i * 12) + 7, 'Side');
 
 		Vertex3f(CurrentX,								CurrentY + StepWidth,		CurrentZ);
 		Vertex3f(CurrentX,								CurrentY + StepWidth,		CurrentZ - StepHeight - Adjustment);
-		Vertex3f(CurrentX + (StepLength*(Numsteps-i)),	CurrentY + StepWidth,		CurrentZ - StepHeight - Adjustment);
-		Vertex3f(CurrentX + (StepLength*(Numsteps-i)),	CurrentY + StepWidth,		CurrentZ);
+		Vertex3f(CurrentX + (StepLength * (Numsteps - i)),	CurrentY + StepWidth,		CurrentZ - StepHeight - Adjustment);
+		Vertex3f(CurrentX + (StepLength * (Numsteps - i)),	CurrentY + StepWidth,		CurrentZ);
 
 		Poly4i(1,
-			LastIdx+(i*12)+11,
-			LastIdx+(i*12)+10,
-			LastIdx+(i*12)+9,
-			LastIdx+(i*12)+8, 'Side');
+			LastIdx + (i * 12) + 11,
+			LastIdx + (i * 12) + 10,
+			LastIdx + (i * 12) + 9,
+			LastIdx + (i * 12) + 8, 'Side');
 	}
 
 	return EndBrush();
