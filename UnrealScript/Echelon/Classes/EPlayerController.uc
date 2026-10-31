@@ -440,7 +440,7 @@ exec function bool LoadLastSave()
 
 	Console(C.Viewport.Console).PendingLoadSaveName = LastSaveName;
 
-	Error = ConsoleCommand("LOADGAME FILENAME=" $ LastSaveName $ ".en4");
+	Error = ConsoleCommand("LOADGAME FILENAME=" $ LastSaveName $ ".en5");
 	return (Error == "");
 }
 
