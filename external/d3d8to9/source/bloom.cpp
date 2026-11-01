@@ -259,6 +259,9 @@ namespace
 		Device->SetRenderState(D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
 		for (DWORD s = 0; s < 4; ++s)
 			Device->SetTexture(s, LevelTex[s * 2 + 1]);
+		// Override SMAA's point sampling to avoid drawing the 32^2 level as a block grid.
+		Device->SetSamplerState(3, D3DSAMP_MINFILTER, D3DTEXF_LINEAR);
+		Device->SetSamplerState(3, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR);
 		DrawQuad(Device, Width, Height);
 		Device->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
 		for (DWORD s = 0; s < 4; ++s)
