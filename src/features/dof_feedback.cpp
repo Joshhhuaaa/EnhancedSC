@@ -116,9 +116,11 @@ namespace
         const bool popObject   = interaction != nullptr &&
             ScriptEnumReader::ObjectIsA(interaction, L"EPopObjectInteraction") &&
             ScriptBoolReader::Read(L"bEnableObjectDOF");
-        // iRenderMask 1 = SniperMode, 5 = EnhancedSC binoculars
+        // iRenderMask 1 = SniperMode, 5 = Binoculars
+        // A cinematic keeps the scope's mask so sniping resumes after it
         const int  renderMask  = ScriptEnumReader::ReadInt(L"iRenderMask");
         const bool sniperScope = (renderMask == 1 || renderMask == 5) &&
+            !ScriptEnumReader::ReadBool(L"bInCinematic") &&
             ScriptBoolReader::Read(L"bEnableSniperDOF");
 
         const bool stopRender = ScriptEnumReader::ReadBool(L"bStopRenderWorld");
@@ -254,6 +256,7 @@ void DOFFeedback::Initialize()
     ScriptEnumReader::RegisterVector(L"m_targetLocation");
     ScriptEnumReader::RegisterVector(L"Location");
     ScriptEnumReader::RegisterInt(L"iRenderMask", 0);
+    ScriptEnumReader::RegisterBool(L"bInCinematic", false);
 
     ScriptBoolReader::RegisterBool(L"bEnableDOF", true);
     ScriptBoolReader::RegisterBool(L"bEnableVisionDOF", true);
