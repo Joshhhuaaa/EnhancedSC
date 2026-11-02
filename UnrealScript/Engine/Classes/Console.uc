@@ -160,7 +160,8 @@ state Typing
 		}
 		else if (Action != IST_Press)
 		{
-			return false;
+			// Joshua - Block mouse look while typing, releases still pass so a key held when the console opened can't stick
+			return Action != IST_Release;
 		}
 		else if (Key == IK_Enter)
 		{
