@@ -3620,6 +3620,10 @@ function Subtitle(string Text)
 	EPC.SubtitlePattern   = self;
 	EPC.SubtitlePending   = Text;
 	EPC.SubtitlePrevSound = CurrentSound;
+
+	// Joshua - Only wait for a new sound while the previous line is still being spoken, otherwise a repeated line never shows
+	if (EPawn(CurrentSpeaker) == None || !EPawn(CurrentSpeaker).IsPawnTalking())
+		EPC.SubtitlePrevSound = None;
 }
 
 

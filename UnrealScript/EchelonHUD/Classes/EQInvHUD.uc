@@ -244,6 +244,8 @@ function PostRender(Canvas C, optional bool bMinimal)
 	local ECanvas Canvas;
 	Canvas = ECanvas(C);
 
+	Epc.SubtitleMaxY = 0; // Joshua - Set again by DisplayCurrentGoal if the goal box is drawn this frame
+
 	if (Epc.bShowInventory && Epc.bShowHUD && !bMinimal)
 	{
 		// Joshua - PS2 HUD shows the rate of fire inside the item box
@@ -1851,6 +1853,7 @@ function DisplayCurrentGoal(ECanvas Canvas)
 	}
 
 	yPos += iCurrentPos;
+	Epc.SubtitleMaxY = yPos; // Joshua - Subtitles are drawn above the goal box
 
 	// Joshua - PS2 HUD
 	if (Epc.bPS2HUD)

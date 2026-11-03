@@ -116,9 +116,9 @@ final function name RestoreState()
 // Joshua - Ported from Korea version
 event DrawSubtitle(ECanvas Canvas)
 {
-	local String	sMsg, sRows[3];
-	local int		iLines, iFirst, iRows, i;
-	local float		xLen, yLen, yPos;
+	local String	sMsg, sRows[3], sPages[8], sRest;
+	local int		iLines, iFirst, iRows, i, iChars, iTotalChars, iPages, iPage;
+	local float		xLen, yLen, yPos, fSpokenChars, fStarts[8], fTimer, fTotal, fBottom;
 
 	Canvas.Font = Canvas.SubtitleFont;
 	Canvas.SetOrigin(20, 400);
@@ -126,13 +126,76 @@ event DrawSubtitle(ECanvas Canvas)
 	Canvas.SetClip(600, 480);
 	Canvas.TextSize("T", xLen, yLen);
 
-	sMsg = EPlayerController(Owner).SubtitleString;
+	// Joshua - | separates subtitle pages, |1| sets the next page to start
+	// after 1 second, while || splits the remaining time based on text length.
+	sRest = EPlayerController(Owner).SubtitleString;
+	fTotal = EPlayerController(Owner).SubtitleTotalTime;
+	while (true)
+	{
+		i = InStr(sRest, "|");
+		if (i < 0 || iPages == 7)
+			break;
+		sPages[iPages] = Left(sRest, i);
+		sRest = Mid(sRest, i + 1);
+		i = InStr(sRest, "|");
+		if (i < 0)
+		{
+			sRest = sPages[iPages] $ "|" $ sRest;
+			break;
+		}
+		fStarts[iPages + 1] = -1.0;
+		if (i > 0)
+			fStarts[iPages + 1] = float(Left(sRest, i));
+		sRest = Mid(sRest, i + 1);
+		iPages++;
+	}
+	sPages[iPages] = sRest;
+	iPages++;
+
+	for (i = 0; i < iPages; i++)
+		iTotalChars += Len(sPages[i]);
+	for (i = 1; i < iPages; i++)
+	{
+		iChars += Len(sPages[i - 1]);
+		if (fStarts[i] < 0.0)
+			fStarts[i] = fTotal * iChars / Max(iTotalChars, 1);
+	}
+
+	fTimer = EPlayerController(Owner).SubtitleTimer;
+	for (iPage = iPages - 1; iPage > 0; iPage--)
+	{
+		if (fTimer >= fStarts[iPage])
+			break;
+	}
+	if (iPage + 1 < iPages)
+		fTotal = fStarts[iPage + 1];
+	fTotal = FMax(fTotal - fStarts[iPage], 0.1);
+	fTimer -= fStarts[iPage];
+	sMsg = sPages[iPage];
+
+	iChars = 0;
+	iTotalChars = 0;
 	iLines = Canvas.GetNbStringLines(sMsg, 1.0f);
 
-	// Joshua - Only text longer than three rows pages, in three row chunks
+	// Joshua - Only text longer than three rows pages, in three row chunks timed by their share of the characters
 	iFirst = 1;
 	if (iLines > 3)
-		iFirst += 3 * Min((iLines - 1) / 3, int(EPlayerController(Owner).SubtitleTimer / EPlayerController(Owner).SubtitleTotalTime * ((iLines + 2) / 3)));
+	{
+		for (i = 1; i <= iLines; i++)
+		{
+			Canvas.SetPos(0, 0);
+			iTotalChars += Len(Canvas.GetStringAtPos(sMsg, i, 1.0f));
+		}
+		fSpokenChars = iTotalChars * fTimer / fTotal;
+		for (i = 1; i < iLines; i++)
+		{
+			Canvas.SetPos(0, 0);
+			iChars += Len(Canvas.GetStringAtPos(sMsg, i, 1.0f));
+			if (fSpokenChars < iChars)
+				break;
+		}
+		iFirst = ((i - 1) / 3) * 3 + 1;
+	}
 	iRows = Min(3, iLines - iFirst + 1);
 
 	for (i = 0; i < iRows; i++)
@@ -141,10 +204,16 @@ event DrawSubtitle(ECanvas Canvas)
 		sRows[i] = Canvas.GetStringAtPos(sMsg, iFirst + i, 1.0f);
 	}
 
+	// Joshua - A third row hangs below 440 instead of pushing the block up out of the letterbox bar,
+	// but the whole block rises above the current goal box when one is shown
+	fBottom = 440 + Max(iRows - 2, 0) * yLen;
+	if (EPlayerController(Owner).SubtitleMaxY > 0)
+		fBottom = FMin(fBottom, EPlayerController(Owner).SubtitleMaxY - yLen - 2);
+	EPlayerController(Owner).SubtitleMaxY = 0;
+
 	for (i = 0; i < iRows; i++)
 	{
-		// Joshua - A third row hangs below 440 instead of pushing the block up out of the letterbox bar
-		yPos = 440 - (Min(iRows, 2) - 1 - i) * yLen;
+		yPos = fBottom - (iRows - 1 - i) * yLen;
 
 		// Joshua - Drop shadow so the text stays readable over bright backgrounds
 		Canvas.DrawColor = Canvas.black;

@@ -394,6 +394,7 @@ var byte PlayerWaterVolumeCounter; // Joshua - NPCs can drown if unconscious in 
 var string	SubtitlePending;
 var Sound	SubtitlePrevSound;
 var EPawn	SubtitleSpeaker;
+var float	SubtitleMaxY; // Joshua - Top of the current goal box this frame, subtitles stay above it
 
 native(1290) final function SetCameraFOV(actor Owner, float NewFOV);
 native(1291) final function SetCameraMode(actor Owner, int NewRendMap);
