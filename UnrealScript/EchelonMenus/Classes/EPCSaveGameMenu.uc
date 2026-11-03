@@ -294,6 +294,20 @@ function FillListBox()
         L.Caption   = Name;
         L.m_bLocked = false; // Custom maps are always available
     }
+
+    // Joshua - Same as above but for the Enhanced\Maps directory
+    FileManager.DetailedFindFiles("Enhanced\\Maps\\*.scl");
+    for (i = 0; i < FileManager.m_pDetailedFileList.Length; i++)
+    {
+        Name = FileManager.m_pDetailedFileList[i].Filename;
+        Name = Left(Name, Len(Name) - 4);   // strip ".scl"
+        if (IsTempMapName(Name))   continue;
+        if (IsStockMap(Name))      continue;
+        if (IsMapInList(Name))     continue;
+        L = EPCListBoxItem(m_ListBox.Items.Append(class'EPCListBoxItem'));
+        L.Caption   = Name;
+        L.m_bLocked = false; // Custom maps are always available
+    }
 }
 
 // Joshua - List of stock maps so they aren't recognized as custom maps.
