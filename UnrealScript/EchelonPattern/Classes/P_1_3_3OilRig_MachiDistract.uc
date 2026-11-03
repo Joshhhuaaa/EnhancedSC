@@ -98,13 +98,17 @@ Machi:
     Goal_Default(2, GOAL_Wait, 2, , , , , , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(1, GOAL_Action, 8, , 'Abbott', 'Abbott', , 'TalkStNmBB0', false, , , , );
     Goal_Set(1, GOAL_Stop, 4, , 'Abbott', 'Abbott', , , false, 10, , , );
+    Subtitle(Localize("P_1_3_3OilRig_MachiDistract", "Speech_0006L", "Localization\\P_1_3_3CaspianOilRefinery"));
     Talk(Sound'S1_3_3Voice.Play_13_29_01', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , 'Costello', 'Costello', 'Abbott_0', 'TalkStNmAA0', false, , , , );
     Goal_Set(2, GOAL_Stop, 4, , 'Costello', 'Costello', 'Abbott_0', , false, 7, , , );
+    Subtitle(Localize("P_1_3_3OilRig_MachiDistract", "Speech_0007L", "Localization\\P_1_3_3CaspianOilRefinery"));
     Talk(Sound'S1_3_3Voice.Play_13_29_02', 2, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , 'Abbott', 'Abbott', , 'TalkStNmCC0', false, , , , );
+    Subtitle(Localize("P_1_3_3OilRig_MachiDistract", "Speech_0008L", "Localization\\P_1_3_3CaspianOilRefinery"));
     Talk(Sound'S1_3_3Voice.Play_13_29_03', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , 'Costello', 'Costello', , 'ReacStNmAA0', false, , , , );
+    Subtitle(Localize("P_1_3_3OilRig_MachiDistract", "Speech_0009L", "Localization\\P_1_3_3CaspianOilRefinery"));
     Talk(Sound'S1_3_3Voice.Play_13_29_04', 2, , true, 0);
     Sleep(1);
     Close();

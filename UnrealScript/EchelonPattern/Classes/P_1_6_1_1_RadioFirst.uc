@@ -67,6 +67,7 @@ RadioSlow:
 RadioFast:
     Log("RadioFast");
     Goal_Set(1, GOAL_Wait, 9, , , , , 'RdioStNmNt0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_RadioFirst", "Speech_0001L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_20_01', 1, , true, 0);
     JumpRandom('PostTalkA', 0.30, 'PostTalkB', 0.60, 'PostTalkC', 1.00, , , , );
     End();

@@ -55,9 +55,13 @@ state Pattern
 Begin:
 MilestoneInterro:
     Log("MilestoneInterro");
+    Subtitle(Localize("P_1_7_1_2_Interro", "Speech_0001L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_27_01', 0, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_Interro", "Speech_0002L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_27_02', 1, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_Interro", "Speech_0003L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_27_09', 0, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_Interro", "Speech_0004L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_27_12', 1, , true, 0);
     EndConversation();
     End();

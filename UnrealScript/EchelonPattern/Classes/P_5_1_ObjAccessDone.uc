@@ -70,14 +70,23 @@ Milestone:
     CheckVariables(Triggered, PEDOT_Equal, 1, 'End');
     ChangeVariableValue(Triggered, 1, PEDVMT_SetTo);
     Sleep(3); // Joshua - Making the guards speak sooner after Lambert's dialogue (originally 6)
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0002L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_01', 1, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0010L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_02', 2, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0003L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_03', 1, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0004L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_04', 2, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0005L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_05', 1, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0006L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_06', 2, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0007L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_07', 1, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0008L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_08', 2, , true, 0);
+    Subtitle(Localize("P_5_1_ObjAccessDone", "Speech_0009L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_15_09', 1, , true, 0);
     Close();
     End();

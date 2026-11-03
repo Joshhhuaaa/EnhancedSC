@@ -63,10 +63,15 @@ FeirongIntelA:
     Log("FeirongIntelA");
     CheckVariables(Once, PEDOT_Equal, 1, 'FeirongIntelB');
     ChangeVariableValue(Once, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0001L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_01', 0, , true, 0);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0002L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_02', 1, , true, 0);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0003L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_03', 0, , true, 0);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0004L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_04', 1, , true, 0);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0005L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_05', 0, , true, 0);
     Close();
     End();
@@ -74,9 +79,13 @@ FeirongIntelB:
     Log("FeirongIntelB");
     CheckVariables(Twice, PEDOT_Equal, 1, 'RandomCalisse');
     ChangeVariableValue(Twice, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0006L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_06', 0, , true, 0);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0007L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_07', 1, , true, 0);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0008L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_08', 0, , true, 0);
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0009L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_09', 1, , true, 0);
     Close();
     End();
@@ -88,11 +97,13 @@ RandomCalisse:
     End();
 FeirongIntelC:
     Log("FeirongIntelC");
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0010L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_10', 1, , true, 0);
     Close();
     End();
 FeirongIntelD:
     Log("FeirongIntelD");
+    Subtitle(Localize("P_4_3_2_FeirongInterro", "Speech_0011L", "Localization\\P_4_3_2ChineseEmbassy"));
     Talk(Sound'S4_3_2Voice.Play_43_46_11', 1, , true, 0);
     Close();
     End();

@@ -79,12 +79,16 @@ MilestoneMasse:
     Goal_Set(1, GOAL_Action, 9, , 'Nikolai', , , 'TalkStNmAA0', false, , , , );
     Goal_Set(1, GOAL_Action, 8, , 'Nikolai', , , 'LstnStNmCC0', false, , , , );
     Goal_Set(1, GOAL_Action, 7, , , , , 'TalkStNmBB0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_Masse", "Speech_0005L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_46_01', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , , , , 'LstnStNmBB0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_Masse", "Speech_0006L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_46_02', 2, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , 'Nikolai', , , 'LstnStNmCC0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_Masse", "Speech_0007L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_46_03', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmAA0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_Masse", "Speech_0008L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_46_04', 2, , true, 0);
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'BaffoonG', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     Goal_Default(2, GOAL_Patrol, 8, , , , 'BaffoonG', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);

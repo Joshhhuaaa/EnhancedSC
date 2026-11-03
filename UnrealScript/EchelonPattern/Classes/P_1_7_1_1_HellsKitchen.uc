@@ -68,11 +68,17 @@ MilestoneHellsKitchen:
     Goal_Default(3, GOAL_Patrol, 1, , , , 'KitdDownPathC', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(8);
     Close();
+    Subtitle(Localize("P_1_7_1_1_HellsKitchen", "Speech_0001L", "Localization\\P_1_7_1_1VselkaInfiltration"));
     Talk(Sound'S3_1_1Voice.Play_31_15_01', 1, , true, 0);
+    Subtitle(Localize("P_1_7_1_1_HellsKitchen", "Speech_0002L", "Localization\\P_1_7_1_1VselkaInfiltration"));
     Talk(Sound'S3_1_1Voice.Play_31_15_02', 2, , true, 0);
+    Subtitle(Localize("P_1_7_1_1_HellsKitchen", "Speech_0003L", "Localization\\P_1_7_1_1VselkaInfiltration"));
     Talk(Sound'S3_1_1Voice.Play_31_15_03', 3, , true, 0);
+    Subtitle(Localize("P_1_7_1_1_HellsKitchen", "Speech_0004L", "Localization\\P_1_7_1_1VselkaInfiltration"));
     Talk(Sound'S3_1_1Voice.Play_31_15_04', 1, , true, 0);
+    Subtitle(Localize("P_1_7_1_1_HellsKitchen", "Speech_0005L", "Localization\\P_1_7_1_1VselkaInfiltration"));
     Talk(Sound'S3_1_1Voice.Play_31_15_05', 3, , true, 0);
+    Subtitle(Localize("P_1_7_1_1_HellsKitchen", "Speech_0006L", "Localization\\P_1_7_1_1VselkaInfiltration"));
     Talk(Sound'S3_1_1Voice.Play_31_15_07', 1, , true, 0);
     Close();
     ChangeGroupState('s_investigate');

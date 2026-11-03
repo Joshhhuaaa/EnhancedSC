@@ -69,12 +69,16 @@ Milestone:
 Talk:
     Log("Talk");
     CheckVariables(TOne, PEDOT_Equal, 1, 'Talk2');
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0001L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_01', 0, , true, 0);
     Sleep(0.10);
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0002L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_02', 1, , true, 0);
     Sleep(0.10);
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0003L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_03', 0, , true, 0);
     Sleep(0.10);
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0004L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_04', 1, , true, 0);
     Sleep(0.10);
     Close();
@@ -83,16 +87,22 @@ Talk:
 Talk2:
     Log("Talk2");
     CheckVariables(TTwo, PEDOT_Equal, 1, 'Talk3');
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0005L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_05', 0, , true, 0);
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0006L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_06', 1, , true, 0);
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0007L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_07', 0, , true, 0);
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0008L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_08', 1, , true, 0);
     Close();
     ChangeVariableValue(TTwo, 1, PEDVMT_SetTo);
     End();
 Talk3:
     Log("Talk3");
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0009L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_09', 0, , true, 0);
+    Subtitle(Localize("P_5_2_NikoInterro", "Speech_0010L", "Localization\\P_5_1_2_PresidentialPalace"));
     Talk(Sound'S5_1_2Voice.Play_51_52_10', 1, , true, 0);
     Close();
     EndConversation();

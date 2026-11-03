@@ -70,9 +70,13 @@ Begin:
 IntroConversation:
     Log("IntroConversation");
     CheckVariables(PlayIntroOnce, PEDOT_Equal, 1, 'DontPlayIntro');
+    Subtitle(Localize("P_2_2_1_Ktech_IntroCinematic", "Speech_0014L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_02_01', 1, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_IntroCinematic", "Speech_0015L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_02_02', 0, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_IntroCinematic", "Speech_0016L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_02_03', 1, , true, 0);
+    Subtitle(Localize("P_2_2_1_Ktech_IntroCinematic", "Speech_0017L", "Localization\\P_2_2_1_Kalinatek"));
     Talk(Sound'S2_2_1Voice.Play_22_02_04', 0, , true, 0);
     Close();
     ChangeVariableValue(PlayIntroOnce, 1, PEDVMT_SetTo);

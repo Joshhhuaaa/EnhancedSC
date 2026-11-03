@@ -95,7 +95,9 @@ Start_SE2139:
     ChangeVariableValue(bdone, 1, PEDVMT_SetTo);
     Goal_Set(1, GOAL_Action, 9, , , , , 'SignStNmRt0', false, , , , );
     Goal_Set(1, GOAL_Action, 8, , , , , 'TalkStNmBB0', false, , , , );
+    Subtitle(Localize("P_2_1_2_CIA_SE2139", "Speech_0001L", "Localization\\P_2_1_2CIA"));
     Talk(Sound'S2_1_2Voice.Play_21_39_01', 1, , true, 0);
+    Subtitle(Localize("P_2_1_2_CIA_SE2139", "Speech_0002L", "Localization\\P_2_1_2CIA"));
     Talk(Sound'S2_1_2Voice.Play_21_39_02', 1, , true, 0);
     Goal_Set(1, GOAL_Action, 7, , , , , 'SignStNmRt0', false, , , , );
     Goal_Set(1, GOAL_Action, 6, , , , , 'TalkStNmAA0', false, , , , );

@@ -146,9 +146,9 @@ AfterRepeat:
     Log("The tech has said all he has to say");
     CheckVariables(GrinkoGravyPlayed, PEDOT_Equal, 1, 'BeforeRepeat');
     ChangeVariableValue(GrinkoGravyPlayed, 1, PEDVMT_SetTo);
-    Subtitle(Localize("P_1_1_2_Tbilisi_Coronary", "Speech_0028L", "Localization\\P_1_1_2Tbilisi"));
+    Subtitle(Localize("P_1_1_2_Tbilisi_Coronary", "Speech_0032L", "Localization\\P_1_1_2Tbilisi"));
     Talk(Sound'S1_1_2Voice.Play_11_32_20', 0, , true, 0);
-    Subtitle(Localize("P_1_1_2_Tbilisi_Coronary", "Speech_0029L", "Localization\\P_1_1_2Tbilisi"));
+    Subtitle(Localize("P_1_1_2_Tbilisi_Coronary", "Speech_0033L", "Localization\\P_1_1_2Tbilisi"));
     Talk(Sound'S1_1_2Voice.Play_11_32_21', 1, , true, 0);
     Subtitle(Localize("P_1_1_2_Tbilisi_Coronary", "Speech_0030L", "Localization\\P_1_1_2Tbilisi"));
     Talk(Sound'S1_1_2Voice.Play_11_32_22', 0, , true, 0);

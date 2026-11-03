@@ -61,7 +61,7 @@ RoofAmbushD:
     Log("");
     Subtitle(Localize("P_2_2_3_Ktech_RoofAmbushD", "Speech_0001L", "Localization\\P_2_2_3_Kalinatek"));
     Talk(Sound'S2_2_3Voice.Play_22_57_01', 1, , true, 0);
-    Subtitle(Localize("P_2_2_3_Ktech_RoofAmbushD", "Speech_0001L", "Localization\\P_2_2_3_Kalinatek"));
+    Subtitle(Localize("P_2_2_3_Ktech_RoofAmbushD", "Speech_0008L", "Localization\\P_2_2_3_Kalinatek"));
     Talk(Sound'S2_2_3Voice.Play_22_57_02', 2, , true, 0);
     Subtitle(Localize("P_2_2_3_Ktech_RoofAmbushD", "Speech_0002L", "Localization\\P_2_2_3_Kalinatek"));
     Talk(Sound'S2_2_3Voice.Play_22_57_03', 1, , true, 0);

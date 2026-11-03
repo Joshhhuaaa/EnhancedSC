@@ -107,6 +107,7 @@ FeirongConversationA:
     CinCamera(1, , , );
     Sleep(8);
     LaserMicSession(0, 'WindowMover', 0, '');
+    Subtitle(Localize("P_4_1_2_CEmb_FeirongGroup", "Speech_0048L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_20_01', 1, , true, 100);
     Close();
     LaserMicSession(1, , 80, 'FirstLaserMicDone');
@@ -154,8 +155,11 @@ FeirongConversationB:
 	SoundActors[0].PlaySound(Sound'Vehicules.Play_CadillacIdle', SLOT_SFX);
     Sleep(3);
     LaserMicSession(0, 'LaserMicLimo', 0, '');
+    Subtitle(Localize("P_4_1_2_CEmb_FeirongGroup", "Speech_0049L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_35_01', 3, , true, 34);
+    Subtitle(Localize("P_4_1_2_CEmb_FeirongGroup", "Speech_0050L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_35_02', 3, , true, 33);
+    Subtitle(Localize("P_4_1_2_CEmb_FeirongGroup", "Speech_0051L", "Localization\\P_4_1_2ChineseEmbassy"));
     Talk(Sound'S4_1_2Voice.Play_41_35_03', 3, , true, 33);
     LaserMicSession(1, , 50, 'MainGateCheck');
     SendPatternEvent('LambertBogus', 'LaserMicFailure');

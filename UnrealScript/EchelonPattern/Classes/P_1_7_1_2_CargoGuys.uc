@@ -69,9 +69,13 @@ ConversateCargoGuys:
     Goal_Set(1, GOAL_Guard, 8, , 'Jonny', 'Jonny', 'CargoPatD', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Default(1, GOAL_Patrol, 7, , , , 'CargoPatD', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     WaitForGoal(1, GOAL_MoveTo, 'End');
+    Subtitle(Localize("P_1_7_1_2_CargoGuys", "Speech_0002L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_06_02', 2, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_CargoGuys", "Speech_0003L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_06_03', 1, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_CargoGuys", "Speech_0004L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_06_04', 2, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_CargoGuys", "Speech_0005L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_1_1Voice.Play_31_06_05', 1, , true, 0);
     ResetGoals(1);
     End();

@@ -70,7 +70,7 @@ SewerPatrol:
     Goal_Set(3, GOAL_Guard, 9, , 'SoldierChat01Focus01', , 'SoldierChat02', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Subtitle(Localize("P_4_1_1CEmb_Sewer", "Speech_0001L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_12_01', 1, , true, 0);
-    Subtitle(Localize("P_4_1_1CEmb_Sewer", "Speech_0001L", "Localization\\P_4_1_1ChineseEmbassy"));
+    Subtitle(Localize("P_4_1_1CEmb_Sewer", "Speech_0038L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_12_02', 2, , true, 0);
     Subtitle(Localize("P_4_1_1CEmb_Sewer", "Speech_0002L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_12_03', 1, , true, 0);
@@ -84,7 +84,7 @@ EndOfFirstSpeech:
     Talk(Sound'S4_1_1Voice.Play_41_12_05', 1, , true, 0);
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'SoldierChat2Node02', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Goal_Default(2, GOAL_Guard, 8, , 'LookNervouslyA', , 'SoldierChat2Node02', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
-    Subtitle(Localize("P_4_1_1CEmb_Sewer", "Speech_0033L", "Localization\\P_4_1_1ChineseEmbassy"));
+    Subtitle(Localize("P_4_1_1CEmb_Sewer", "Speech_0039L", "Localization\\P_4_1_1ChineseEmbassy"));
     Talk(Sound'S4_1_1Voice.Play_41_12_06', 2, , true, 0);
     Goal_Set(3, GOAL_MoveTo, 9, , , , 'CheckPointA', , true, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Subtitle(Localize("P_4_1_1CEmb_Sewer", "Speech_0034L", "Localization\\P_4_1_1ChineseEmbassy"));

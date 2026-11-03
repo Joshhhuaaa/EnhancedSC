@@ -62,9 +62,13 @@ MilestoneTrapped:
     Teleport(2, 'PreContE');
     Goal_Set(1, GOAL_Guard, 9, , , , 'PreContF', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(2, GOAL_Guard, 9, , , , 'PreContE', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_1_7_1_2_Trapped", "Speech_0001L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_3_2Voice.Play_33_56_01', 2, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_Trapped", "Speech_0002L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_3_2Voice.Play_33_56_02', 1, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_Trapped", "Speech_0003L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_3_2Voice.Play_33_56_03', 2, , true, 0);
+    Subtitle(Localize("P_1_7_1_2_Trapped", "Speech_0004L", "Localization\\P_1_7_1_2Vselka"));
     Talk(Sound'S3_3_2Voice.Play_33_56_04', 1, , true, 0);
     Close();
     SetExclusivity(false);

@@ -59,15 +59,18 @@ Chi1:
     End();
 talk1:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheChinTalk1", "Speech_0001L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_52_01', 1, , true, 0);
     Close();
     End();
 talk2:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheChinTalk1", "Speech_0002L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_52_02', 1, , true, 0);
     End();
 talk3:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheChinTalk1", "Speech_0003L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_52_03', 1, , true, 0);
     Close();
     End();

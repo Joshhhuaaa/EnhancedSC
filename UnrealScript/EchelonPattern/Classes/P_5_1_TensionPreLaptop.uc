@@ -58,6 +58,7 @@ Milestone:
     Goal_Default(1, GOAL_Guard, 1, , 'LookOutsideMeka', 'LookOutsideMeka', 'AfterSearchOffOne', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'LookcrisPointCrisPointa', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Default(1, GOAL_Guard, 8, , 'ELaptopCriz', 'ELaptopCriz', 'LookcrisPointCrisPointa', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Subtitle(Localize("P_5_1_TensionPreLaptop", "Speech_0001L", "Localization\\P_5_1_1_PresidentialPalace"));
     Talk(Sound'S5_1_1Voice.Play_51_25_01', 1, , true, 0);
     Close();
     Sleep(3);

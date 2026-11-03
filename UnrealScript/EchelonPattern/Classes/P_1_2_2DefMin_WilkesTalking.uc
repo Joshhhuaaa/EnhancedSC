@@ -59,8 +59,11 @@ Milestone:
     SendPatternEvent('OutroAI', 'TalkToMe');
     SendPatternEvent('NikoOfficeWow', 'NoPlayIntComm');
     Sleep(0.50);
+    Subtitle(Localize("P_1_2_2DefMin_WilkesTalking", "Speech_0001L", "Localization\\P_1_2_2DefenseMinistry"));
     Talk(Sound'S1_2_2Voice.Play_12_60_01', 1, , true, 0);
+    Subtitle(Localize("P_1_2_2DefMin_WilkesTalking", "Speech_0002L", "Localization\\P_1_2_2DefenseMinistry"));
     Talk(Sound'S1_2_2Voice.Play_12_60_02', 0, , true, 0);
+    Subtitle(Localize("P_1_2_2DefMin_WilkesTalking", "Speech_0003L", "Localization\\P_1_2_2DefenseMinistry"));
     Talk(Sound'S1_2_2Voice.Play_12_60_03', 1, , true, 0);
     Close();
     EndConversation();

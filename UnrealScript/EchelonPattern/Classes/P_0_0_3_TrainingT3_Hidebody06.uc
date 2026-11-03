@@ -108,16 +108,19 @@ Completed:
 OffHeard:
     Log("OffHeard - Hidebody06");
     DisableMessages(true, true);
+    Subtitle(Localize("P_0_0_3_TrainingT3_Hidebody06", "Speech_0010L", "Localization\\P_0_0_3_Training"));
     Talk(Sound'S0_0_3Voice.Play_00_25_11', 1, , true, 0);
     Jump('Failed');
 OffSaw:
     Log("OffSaw - Hidebody06");
     DisableMessages(true, true);
+    Subtitle(Localize("P_0_0_3_TrainingT3_Hidebody06", "Speech_0011L", "Localization\\P_0_0_3_Training"));
     Talk(Sound'S0_0_3Voice.Play_00_25_12', 1, , true, 0);
     Jump('Failed');
 OffSawBody:
     Log("");
     DisableMessages(true, true);
+    Subtitle(Localize("P_0_0_3_TrainingT3_Hidebody06", "Speech_0012L", "Localization\\P_0_0_3_Training"));
     Talk(Sound'S0_0_3Voice.Play_00_25_13', 1, , true, 0);
     Jump('Failed');
 OffDamage:

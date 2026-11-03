@@ -73,7 +73,7 @@ BasePatrolA:
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'PathNode235', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Goal_Default(2, GOAL_Guard, 8, , 'EFocusPoint71', , 'PathNode235', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Sleep(1);
-    Subtitle(Localize("P_4_2_2_Abt_BasePatrolA", "Speech_0012L", "Localization\\P_4_2_2_Abattoir"));
+    Subtitle(Localize("P_4_2_2_Abt_BasePatrolA", "Speech_0013L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_41_02', 1, , true, 0);
     WaitForGoal(2, GOAL_MoveTo, );
     Subtitle(Localize("P_4_2_2_Abt_BasePatrolA", "Speech_0005L", "Localization\\P_4_2_2_Abattoir"));

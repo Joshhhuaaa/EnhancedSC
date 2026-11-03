@@ -81,12 +81,16 @@ OptionalConv:
     DisableMessages(true, true);
     ChangeVariableValue(Conv, 1, PEDVMT_SetTo);
     Goal_Set(1, GOAL_Action, 9, , , , , 'TalkStNmBB0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_BallroomGuys", "Speech_0005L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_38_01', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , , , , 'LstnStNmBB0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_BallroomGuys", "Speech_0006L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_38_02', 2, , true, 0);
     Goal_Set(1, GOAL_Action, 9, , , , , 'LstnStNmCC0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_BallroomGuys", "Speech_0007L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_38_03', 1, , true, 0);
     Goal_Set(2, GOAL_Action, 9, , , , , 'TalkStNmAA0', false, , , , );
+    Subtitle(Localize("P_1_6_1_1_BallroomGuys", "Speech_0008L", "Localization\\P_1_6_1_1KolaCell"));
     Talk(Sound'S3_4_2Voice.Play_34_38_04', 2, , true, 0);
     DisableMessages(false, false);
     End();

@@ -65,9 +65,9 @@ GuardGoingPee:
     Talk(Sound'S2_2_2Voice.Play_22_46_01', 1, , true, 0);
     Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0002L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_02', 2, , true, 0);
-    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0001L", "Localization\\P_2_2_2_Kalinatek"));
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0010L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_03', 1, , true, 0);
-    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0002L", "Localization\\P_2_2_2_Kalinatek"));
+    Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0011L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_04', 2, , true, 0);
     Subtitle(Localize("P_2_2_2_Ktech_GuardPee", "Speech_0003L", "Localization\\P_2_2_2_Kalinatek"));
     Talk(Sound'S2_2_2Voice.Play_22_46_05', 1, , true, 0);

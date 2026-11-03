@@ -97,6 +97,7 @@ Start:
     Log("PhStart");
     Goal_Set(1, GOAL_Wait, 9, , , , , 'CellStNmAA0', false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     Goal_Default(1, GOAL_Guard, 1, , 'elecmachinA', 'elecmachinA', 'MachinaL', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Subtitle(Localize("P_2_1_1_CIA_PhoneCall", "Speech_0001L", "Localization\\P_2_1_1CIA"));
     Talk(Sound'S2_1_1Voice.Play_21_15_01', 1, , true, 0);
     Close();
     ResetGoals(1);

@@ -104,9 +104,13 @@ Begin:
     WaitForGoal(1, GOAL_Attack, );
     ChangeState(1, 's_investigate');
     Goal_Default(1, GOAL_Guard, 9, , 'BasementSoldier02', , , , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0009L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_01', 2, , true, 0);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0010L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_02', 1, , true, 0);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0011L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_03', 2, , true, 0);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0012L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_04', 1, , true, 0);
     Close();
     Jump('DestroyingComputers');
@@ -160,9 +164,13 @@ FeirongComputer:
     Goal_Set(3, GOAL_PlaceWallMine, 7, , 'WallMineFocus01', , 'WallMineNode01', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
     WaitForGoal(3, GOAL_PlaceWallMine, );
     Goal_Default(3, GOAL_Guard, 9, , 'FeirongComputer', , 'BasementDataNode10', , false, , MOVE_WalkRelaxed, , MOVE_WalkRelaxed);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0013L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_05', 1, , true, 0);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0014L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_06', 2, , true, 0);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0015L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_07', 1, , true, 0);
+    Subtitle(Localize("P_4_3_1_BasementData", "Speech_0016L", "Localization\\P_4_3_1ChineseEmbassy"));
     Talk(Sound'S4_3_1Voice.Play_43_20_08', 2, , true, 0);
     Close();
     DisableMessages(false, true);

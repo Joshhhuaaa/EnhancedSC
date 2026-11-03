@@ -59,16 +59,19 @@ LongDan:
     End();
 talk1:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheChinTalk3", "Speech_0001L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_52_07', 1, , true, 0);
     Close();
     End();
 talk2:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheChinTalk3", "Speech_0002L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_52_08', 1, , true, 0);
     Close();
     End();
 talk3:
     Log("");
+    Subtitle(Localize("P_4_2_2_Abt_TheChinTalk3", "Speech_0003L", "Localization\\P_4_2_2_Abattoir"));
     Talk(Sound'S4_2_2Voice.Play_42_52_09', 1, , true, 0);
     Close();
     End();

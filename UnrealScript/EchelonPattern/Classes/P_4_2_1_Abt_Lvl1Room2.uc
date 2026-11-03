@@ -90,9 +90,13 @@ Talk1b:
     Log("");
     CheckVariables(pass2, PEDOT_Equal, 1, 'Talk2');
     ChangeVariableValue(pass2, 1, PEDVMT_SetTo);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0009L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_08', 0, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0010L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_09', 1, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0011L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_10', 0, , true, 0);
+    Subtitle(Localize("P_4_2_1_Abt_Lvl1Room2", "Speech_0012L", "Localization\\P_4_2_1_Abattoir"));
     Talk(Sound'S4_2_1Voice.Play_42_25_11', 1, , true, 0);
     Close();
     End();
