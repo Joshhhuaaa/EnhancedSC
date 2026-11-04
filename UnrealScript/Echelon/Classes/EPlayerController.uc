@@ -13035,6 +13035,7 @@ function DrawSubtitle(ECanvas Canvas)
 {
 	local EPawn    Speaker;
 	local EMainHUD Hud;
+	local EListNode Node;
 
 	if (eGame == None || !eGame.bEnableSubtitles)
 		return;
@@ -13072,8 +13073,10 @@ function DrawSubtitle(ECanvas Canvas)
 	if (Hud == None)
 		return;
 
-	// If a speech is already in the Communication Box, do not display subtitle
-	if (Hud.CommunicationBox != None && Hud.CommunicationBox.GetCurrentNode() != None)
+	// Joshua - Only give way to a spoken transmission, inventory and hints in the Communication Box have no voice
+	if (Hud.CommunicationBox != None)
+		Node = Hud.CommunicationBox.GetCurrentNode();
+	if (Node != None && ETransmissionObj(Node.Data) != None && ETransmissionObj(Node.Data).VoiceMessage != None)
 		return;
 
 	Hud.DrawSubtitle(Canvas);
