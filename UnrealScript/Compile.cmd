@@ -36,7 +36,7 @@ del ".\System\Enhanced.u"
 echo Compiling scripts for Enhanced SC
 
 cd .\System\
-UCC.exe make -nobind
+UCC.exe make -nobind -silent
 cd ..
 
 echo Finished compiling Enhanced SC
