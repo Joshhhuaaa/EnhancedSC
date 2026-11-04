@@ -25,6 +25,9 @@ namespace
     constexpr uint8_t CI_GameCube    = 2;
     constexpr uint8_t CI_None        = 3;
 
+    // EControllerScheme, must match EPlayerController.uc
+    constexpr uint8_t CS_User = 3;
+
     // DrawTrainingController(canvas), the Xbox controller overlay; it has no callers on PC
     using DrawTrainingController_t = void(__thiscall*)(void*, void*);
 
@@ -56,12 +59,13 @@ namespace
     {
         char* tData = GetCurrentTrainingData(self);
 
-        // The restored controller textures are Xbox button art
+        // The restored controller textures are Xbox button art, and the highlighted buttons assume a fixed layout
         const uint8_t icon = ScriptEnumReader::Read(L"ControllerIcon");
         const bool showController = tData &&
             (*reinterpret_cast<int*>(tData + kTData_ShowCtrl_Offset) != 0) &&
             ScriptBoolReader::Read(L"bUseController") &&
-            (icon == CI_Xbox || icon == CI_None);
+            (icon == CI_Xbox || icon == CI_None) &&
+            ScriptEnumReader::Read(L"ControllerScheme") != CS_User;
 
         if (!showController)
         {
@@ -85,6 +89,7 @@ void TrainingControllerRestore::Initialize()
     ScriptBoolReader::RegisterBool(L"bUseController", false);
 
     ScriptEnumReader::RegisterEnum(L"ControllerIcon", CI_None);
+    ScriptEnumReader::RegisterEnum(L"ControllerScheme", 0);
 
     uintptr_t base = reinterpret_cast<uintptr_t>(g_GameDLLs.EchelonHUD);
 

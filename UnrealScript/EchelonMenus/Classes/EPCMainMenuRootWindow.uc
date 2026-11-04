@@ -248,20 +248,35 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 {
 	local bool bWasControllerMode;
 	local bool bKeybindPopupActive;
+	local EPCControlsConfigArea KeybindArea;
 
 	bWasControllerMode = m_bControllerModeActive;
 
 	// Joshua - Check if keybind popup is active (in main menu or in-game settings)
 	bKeybindPopupActive = false;
 	if (m_OptionsWidget != None && m_OptionsWidget.m_ControlsArea != None && m_OptionsWidget.m_ControlsArea.m_MessageBox != None)
+	{
 		bKeybindPopupActive = true;
+		KeybindArea = m_OptionsWidget.m_ControlsArea;
+	}
 	if (m_InGameMenu != None && m_InGameMenu.m_SettingsArea != None && m_InGameMenu.m_SettingsArea.m_ControlsArea != None && m_InGameMenu.m_SettingsArea.m_ControlsArea.m_MessageBox != None)
+	{
 		bKeybindPopupActive = true;
+		KeybindArea = m_InGameMenu.m_SettingsArea.m_ControlsArea;
+	}
 
 	// Joshua - Block all controller input when keybind popup is active
 	// A or B button closes the popup, other controller keys are ignored
 	if (bKeybindPopupActive && Msg == WM_KeyDown && Key >= 196 && Key <= 215)
 	{
+		// Joshua - A controller binding capture takes the button itself
+		if (KeybindArea.m_CaptureRow >= 0)
+		{
+			if (Key >= 200)
+				KeybindArea.KeyDown(Key, X, Y);
+			return;
+		}
+
 		if (Key == 200 || Key == 201) // A or B button - close the popup
 		{
 			PlayClickSound();

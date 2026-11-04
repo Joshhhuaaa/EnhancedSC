@@ -32,6 +32,14 @@ var EPCComboControl      m_InputMode; // Joshua - Enhanced setting
 var EPCComboControl      m_ControllerScheme; // Joshua - Enhanced setting
 var EPCComboControl      m_ControllerIcon; // Joshua - Enhanced setting
 
+// Joshua - Custom controller layout
+var string               m_BindRoles[16];
+var string               m_UserJoyBinds[16];
+var EPCBindButton        m_BindButtons[16];
+var array<EPCOptionsKeyListBoxItem> m_BindItems;
+var int                  m_CaptureRow;
+var int                  m_SelectedBindRow;
+
 var bool                    m_bModified;    // A setting has changed
 var bool					m_bFirstRefresh;
 
@@ -253,6 +261,8 @@ function InitOptionControls()
     AddEnhancedCheckBoxControl("EnableRumble", m_bEnableRumble);
     AddCompactLineItem();
     AddEnhancedCheckBoxControl("BackgroundInput", m_bBackgroundInput);
+
+    AddControllerBindItems();
 }
 
 //==============================================================================
@@ -263,6 +273,7 @@ function SaveOptions()
     local EPCGameOptions GO;
     local UWindowList ListItem;
     local EPlayerController EPC; // Joshua - Enhanced saving controls
+    local int i;
 
     GO = class'Actor'.static.GetGameOptions();
     EPC = EPlayerController(GetPlayerOwner());
@@ -301,6 +312,10 @@ function SaveOptions()
         case 2:  EPC.ControllerIcon = CI_GameCube;    break;
         default: EPC.ControllerIcon = CI_None;        break;
     }
+    for (i = 0; i < 16; i++)
+        EPC.UserJoyBinds[i] = m_UserJoyBinds[i];
+    if (EPC.egi != None) // Joshua - Rebind on the next input even if the scheme didn't change
+        EPC.egi.bControllerBindsValid = false;
     EPC.fControllerSensitivity = m_ControllerSensitivityScroll.Pos;
     EPC.eGame.bEnableRumble = m_bEnableRumble.m_bSelected;
     EPC.eGame.bBackgroundInput = m_bBackgroundInput.m_bSelected;
@@ -323,7 +338,11 @@ function Refresh()
 {
     // Joshua - Enhanced
     local EPlayerController EPC;
+    local int i;
     EPC = EPlayerController(GetPlayerOwner());
+
+    for (i = 0; i < 16; i++)
+        m_UserJoyBinds[i] = EPC.UserJoyBinds[i];
 
     if (m_InitialSpeedScroll != None)
         m_InitialSpeedScroll.Pos = EPC.eGame.m_defautSpeed;
@@ -391,6 +410,7 @@ function ResetToDefault()
     local EPCGameOptions GO;
     local UWindowList ListItem;
     local EPlayerController EPC; // Joshua - Enhanced saving controls
+    local int i;
 
     // Reset all m_bDrawFlipped's
     for (ListItem = m_ListBox.Items.Next; ListItem != None ; ListItem = ListItem.Next)
@@ -421,6 +441,8 @@ function ResetToDefault()
     m_ControllerSensitivityScroll.Pos = 50;
     m_LControllerSensitivityValue.SetLabelText(string(int(m_ControllerSensitivityScroll.Pos)), TXT_LEFT);
     m_InputMode.SetSelectedIndex(0);
+    for (i = 0; i < 16; i++)
+        m_UserJoyBinds[i] = class'EPlayerController'.default.UserJoyBinds[i];
     m_ControllerScheme.SetSelectedIndex(0);
     m_ControllerIcon.SetSelectedIndex(0);
     m_bEnableRumble.m_bSelected = true;
@@ -573,6 +595,7 @@ function AddControllerSchemeControlsWithInfo()
     m_ControllerScheme.AddItem(Localize("Controls","CS_Default","Localization\\Enhanced"));
 	m_ControllerScheme.AddItem(Localize("Controls","CS_Xbox","Localization\\Enhanced"));
     m_ControllerScheme.AddItem(Localize("Controls","CS_PlayStation","Localization\\Enhanced"));
+    m_ControllerScheme.AddItem(Localize("Controls","CS_User","Localization\\Enhanced"));
 	m_ControllerScheme.SetSelectedIndex(0);
 
     NewItem.m_Control = m_ControllerScheme;
@@ -623,6 +646,180 @@ function AddControllerIconControls()
 
     NewItem.m_Control = m_ControllerIcon;
     m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = m_ControllerIcon;
+}
+
+//===============================================================================
+// AddControllerBindItems
+// Created by Joshua
+//===============================================================================
+function AddControllerBindItems()
+{
+    local EPCOptionsKeyListBoxItem NewItem;
+    local int i;
+
+    AddLineItem();
+    m_BindItems[m_BindItems.Length] = EPCOptionsKeyListBoxItem(m_ListBox.Items.Last);
+    AddTitleItem(Caps(Localize("Controls","ControllerBindings","Localization\\Enhanced")));
+    m_BindItems[m_BindItems.Length] = EPCOptionsKeyListBoxItem(m_ListBox.Items.Last);
+    AddLineItem();
+    m_BindItems[m_BindItems.Length] = EPCOptionsKeyListBoxItem(m_ListBox.Items.Last);
+
+    for (i = 0; i < 16; i++)
+    {
+        NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
+        NewItem.Caption = GetBindRoleCaption(m_BindRoles[i]);
+        NewItem.m_bIsNotSelectable = true;
+
+        m_BindButtons[i] = EPCBindButton(CreateControl(class'EPCBindButton', 0, 0, m_ListBox.m_IHighLightWidth * 5 / 7.0 - 1, m_ListBox.ItemHeight, self));
+        m_BindButtons[i].Font = F_Normal;
+        NewItem.m_Control = m_BindButtons[i];
+        m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = m_BindButtons[i];
+        m_BindItems[m_BindItems.Length] = NewItem;
+    }
+
+    UpdateBindRows();
+}
+
+// Joshua - Roles that change action with context show both names
+function string GetBindRoleCaption(string Role)
+{
+    switch (Role)
+    {
+        case "Interaction":    return Localize("Keys","K_Interaction","Localization\\HUD") @ "/" @ Localize("Keys","K_Reload","Localization\\HUD");
+        case "Duck":           return Localize("Keys","K_Duck","Localization\\HUD");
+        case "Scope":          return Localize("Keys","K_Scope","Localization\\HUD");
+        case "Jump":           return Localize("Keys","K_Jump","Localization\\HUD");
+        case "Whistle":        return Localize("Keys","K_Whistle","Localization\\Enhanced");
+        case "QuickInventory": return Localize("Keys","K_QuickInventory","Localization\\HUD");
+        case "AltFire":        return Localize("Keys","K_AltFire","Localization\\HUD");
+        case "Fire":           return Localize("Keys","K_Fire","Localization\\HUD");
+        case "PlayerStats":    return Localize("Keys","K_PlayerStats","Localization\\Enhanced");
+        case "FullInventory":  return Localize("Keys","K_FullInventory","Localization\\HUD");
+        case "BackToWall":     return Localize("Keys","k_BackToWall","Localization\\HUD") @ "/" @ Localize("Keys","K_SwitchROF","Localization\\HUD");
+        case "ResetCamera":    return Localize("Keys","K_ZoomToggle","Localization\\Enhanced");
+        case "DPadUp":         return Localize("Keys","K_PreviousGadget","Localization\\Enhanced");
+        case "DPadDown":       return Localize("Keys","K_NextGadget","Localization\\Enhanced");
+        case "DPadLeft":       return Localize("Keys","K_NightVision","Localization\\HUD");
+        case "DPadRight":      return Localize("Keys","K_HeatVision","Localization\\HUD");
+    }
+    return Role;
+}
+
+// Joshua - Links the binding rows into the list only while Custom is selected
+function UpdateBindRows()
+{
+    local int i;
+    local bool bShow;
+
+    if (m_BindItems.Length == 0)
+        return;
+
+    bShow = m_ControllerScheme.GetSelectedIndex() == 3;
+    if (bShow == (m_BindItems[0].Sentinel != None))
+    {
+        RefreshBindButtons();
+        return;
+    }
+
+    if (bShow)
+    {
+        for (i = 0; i < m_BindItems.Length; i++)
+            m_ListBox.Items.AppendItem(m_BindItems[i]);
+    }
+    else
+    {
+        for (i = m_BindItems.Length - 1; i >= 0; i--)
+            m_BindItems[i].Remove();
+    }
+
+    RefreshBindButtons();
+    if (m_bEnableArea)
+        CountSelectableItems();
+}
+
+function RefreshBindButtons()
+{
+    local int i, j;
+    local string ButtonName;
+
+    for (i = 0; i < 16; i++)
+    {
+        ButtonName = "";
+        for (j = 0; j < 16; j++)
+        {
+            if (m_UserJoyBinds[j] == m_BindRoles[i])
+            {
+                ButtonName = EPCConsole(Root.Console).ConvertKeyToLocalisation(200 + j, "Joy" $ (j + 1));
+                break;
+            }
+        }
+        m_BindButtons[i].SetButtonText(ButtonName, TXT_CENTER);
+    }
+}
+
+function int GetBindRow(EPCBindButton Button)
+{
+    local int i;
+
+    for (i = 0; i < 16; i++)
+    {
+        if (m_BindButtons[i] == Button)
+            return i;
+    }
+    return -1;
+}
+
+// Joshua - Copy the keybinds selected box with mouse selection, controller highlight or an open capture
+function bool IsBindRowSelected(EPCBindButton Button)
+{
+    local int Row;
+
+    Row = GetBindRow(Button);
+    if (Row < 0)
+        return false;
+    if (Row == m_CaptureRow)
+        return true;
+    if (EPCMainMenuRootWindow(Root).m_bControllerModeActive)
+        return m_BindItems[m_BindItems.Length - 16 + Row].bControllerSelected;
+    return Row == m_SelectedBindRow;
+}
+
+// Joshua - The item's bSelected makes the native RenderItem draw its caption in SelectionColor, as on a selected keyboard row
+function SelectBindRow(int Row)
+{
+    if (m_SelectedBindRow >= 0)
+        m_BindItems[m_BindItems.Length - 16 + m_SelectedBindRow].bSelected = false;
+    m_SelectedBindRow = Row;
+    if (m_SelectedBindRow >= 0)
+        m_BindItems[m_BindItems.Length - 16 + m_SelectedBindRow].bSelected = true;
+}
+
+function StartJoyCapture(int Row)
+{
+    m_CaptureRow = Row;
+    m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Controls","MapButtonTitle","Localization\\Enhanced"), Localize("Controls","MapButtonMessage","Localization\\Enhanced"), MB_Cancel, MR_Cancel, MR_None, true);
+
+    // Joshua - Every controller button binds, so Cancel is only for the mouse and never shown as the controller's selection
+    m_MessageBox.m_selectedButton = -1;
+}
+
+// Joshua - The role swaps with whatever held the pressed button, so every role keeps exactly one button
+function JoyPressed(int Key)
+{
+    local int Button, i;
+
+    Button = Key - 200;
+    for (i = 0; i < 16; i++)
+    {
+        if (m_UserJoyBinds[i] == m_BindRoles[m_CaptureRow])
+        {
+            m_UserJoyBinds[i] = m_UserJoyBinds[Button];
+            break;
+        }
+    }
+    m_UserJoyBinds[Button] = m_BindRoles[m_CaptureRow];
+
+    RefreshBindButtons();
 }
 
 //===============================================================================
@@ -803,7 +1000,14 @@ function KeyPressed(int Key)
     local BYTE KeyOld;                  // Key which will be replaced
     local BYTE OtherKey;
 
-    KeyOld = GetPlayerOwner().GetKey(EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, m_ListBox.m_bDoingAltMapping);
+    // Joshua - A mouse button during controller capture cancels it instead of binding a keyboard action
+    if (m_CaptureRow >= 0)
+    {
+        m_CaptureRow = -1;
+        return;
+    }
+
+    KeyOld =GetPlayerOwner().GetKey(EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, m_ListBox.m_bDoingAltMapping);
     OtherKey = GetPlayerOwner().GetKey(EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, !m_ListBox.m_bDoingAltMapping);
 	szKeyToReplace = GetPlayerOwner().GetEnumName(KeyOld);
 
@@ -831,6 +1035,20 @@ function KeyPressed(int Key)
 function KeyDown(int Key, float X, float Y)
 {
 	//local string szTemp, szKeyName;
+
+	// Joshua - Controller binding capture takes only Joy1-16
+	if (m_MessageBox != None && m_CaptureRow >= 0)
+	{
+		if (Key >= 200 && Key <= 215)
+		{
+			JoyPressed(Key);
+			m_bModified = true;
+			EPCMainMenuRootWindow(Root).m_MessageBoxCW.Close();
+			m_MessageBox = None;
+			m_CaptureRow = -1;
+		}
+		return;
+	}
 
 	if (m_MessageBox != None)
     {
@@ -1020,6 +1238,26 @@ function Notify(UWindowDialogControl C, byte E)
     else if (E == DE_Change && C == m_ControllerScheme)
     {
         m_bModified = true;
+        UpdateBindRows();
+    }
+    // Joshua - A click selects a controller binding and a double click opens the capture
+    else if (E == DE_Click && GetBindRow(EPCBindButton(C)) >= 0)
+    {
+        SelectBindRow(GetBindRow(EPCBindButton(C)));
+        if (m_ListBox.SelectedItem != None)
+        {
+            m_ListBox.SelectedItem.bSelected = false;
+            m_ListBox.SelectedItem = None;
+        }
+    }
+    else if (E == DE_DoubleClick && GetBindRow(EPCBindButton(C)) >= 0)
+    {
+        SelectBindRow(GetBindRow(EPCBindButton(C)));
+        StartJoyCapture(m_SelectedBindRow);
+    }
+    else if (E == DE_Click && C == m_ListBox)
+    {
+        SelectBindRow(-1);
     }
     else if (E == DE_Change && C == m_ControllerIcon)
     {
@@ -1041,6 +1279,7 @@ function Notify(UWindowDialogControl C, byte E)
 function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
 {
     m_MessageBox = None;
+    m_CaptureRow = -1;
 }
 
 // Joshua - Enable/disable this area for controller navigation
@@ -1295,6 +1534,7 @@ function RestoreHighlight()
         m_ListBox.SelectedItem.bSelected = false;
         m_ListBox.SelectedItem = None;
     }
+    SelectBindRow(-1);
 
     // Only restore if area is enabled
     if (m_bEnableArea)
@@ -1635,6 +1875,11 @@ function HandleKeyAction(int Key)
             Root.PlayClickSound();
             ToggleCurrentCheckbox();
         }
+        else if (GetSelectableItemAtIndex(m_selectedItemIndex) != None && GetBindRow(EPCBindButton(GetSelectableItemAtIndex(m_selectedItemIndex).m_Control)) >= 0)
+        {
+            Root.PlayClickSound();
+            StartJoyCapture(GetBindRow(EPCBindButton(GetSelectableItemAtIndex(m_selectedItemIndex).m_Control)));
+        }
     }
     else if (Key == 201) // B button - exit area
     {
@@ -1761,6 +2006,7 @@ function UpdateSelectionIfOffscreen()
     local UWindowList CurItem;
     local EPCOptionsKeyListBoxItem KeyItem;
     local int NewSelectableIndex;
+    local float HeightAccum;
 
     if (m_ListBox == None || m_ListBox.VertSB == None)
         return;
@@ -1771,11 +2017,26 @@ function UpdateSelectionIfOffscreen()
 
     ScrollPos = m_ListBox.VertSB.Pos;
 
-    // Calculate visible count based on listbox height and item height
-    // ItemHeight is typically 18-20 pixels, so divide window height by a safe minimum
-    VisibleCount = int(m_ListBox.WinHeight / m_ListBox.ItemHeight) + 2;
-    if (VisibleCount < 10)
-        VisibleCount = 10; // Minimum fallback
+    // Joshua - Count what fits from the scroll position by height, the compact lines are shorter than ItemHeight
+    VisibleCount = 0;
+    RawIndex = 0;
+    HeightAccum = m_ListBox.m_IFirstItemYOffset;
+    for (CurItem = m_ListBox.Items.Next; CurItem != None; CurItem = CurItem.Next)
+    {
+        RawIndex++;
+        if (RawIndex <= ScrollPos)
+            continue;
+
+        KeyItem = EPCOptionsKeyListBoxItem(CurItem);
+        if (KeyItem != None && KeyItem.bIsCompactLine)
+            HeightAccum += m_ListBox.m_ICompactLineItemHeight;
+        else
+            HeightAccum += m_ListBox.ItemHeight;
+
+        if (HeightAccum >= m_ListBox.WinHeight)
+            break;
+        VisibleCount++;
+    }
 
     // First, find the raw index of the currently selected item
     RawIndex = 0;
@@ -1823,4 +2084,22 @@ defaultproperties
 {
     m_initialDelay=0.5
     m_repeatRate=0.1
+    m_BindRoles(0)="Interaction"
+    m_BindRoles(1)="Duck"
+    m_BindRoles(2)="Jump"
+    m_BindRoles(3)="Scope"
+    m_BindRoles(4)="Fire"
+    m_BindRoles(5)="AltFire"
+    m_BindRoles(6)="BackToWall"
+    m_BindRoles(7)="ResetCamera"
+    m_BindRoles(8)="Whistle"
+    m_BindRoles(9)="QuickInventory"
+    m_BindRoles(10)="FullInventory"
+    m_BindRoles(11)="PlayerStats"
+    m_BindRoles(12)="DPadUp"
+    m_BindRoles(13)="DPadDown"
+    m_BindRoles(14)="DPadLeft"
+    m_BindRoles(15)="DPadRight"
+    m_CaptureRow=-1
+    m_SelectedBindRow=-1
 }

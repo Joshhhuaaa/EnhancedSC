@@ -271,6 +271,7 @@ enum EControllerScheme
 	CS_User
 };
 var(Enhanced) config EControllerScheme ControllerScheme;
+var(Enhanced) config string UserJoyBinds[16]; // Joshua - CS_User action for Joy1-16, EGameInteraction applies its aiming/binocular variants
 
 enum EControllerIcon
 {
@@ -13111,6 +13112,22 @@ defaultproperties
 	LastSaveName=""
 	InputMode=IM_Auto
 	ControllerScheme=CS_Default
+	UserJoyBinds(0)="Interaction"
+	UserJoyBinds(1)="Duck"
+	UserJoyBinds(2)="Scope"
+	UserJoyBinds(3)="Jump"
+	UserJoyBinds(4)="Whistle"
+	UserJoyBinds(5)="QuickInventory"
+	UserJoyBinds(6)="AltFire"
+	UserJoyBinds(7)="Fire"
+	UserJoyBinds(8)="PlayerStats"
+	UserJoyBinds(9)="FullInventory"
+	UserJoyBinds(10)="BackToWall"
+	UserJoyBinds(11)="ResetCamera"
+	UserJoyBinds(12)="DPadUp"
+	UserJoyBinds(13)="DPadDown"
+	UserJoyBinds(14)="DPadLeft"
+	UserJoyBinds(15)="DPadRight"
 	ControllerIcon=CI_Xbox
 	fControllerSensitivity=50.000000
 	bNormalizeMovement=True

@@ -962,7 +962,7 @@ function DisplayInteractIcons(ECanvas Canvas, bool bSetPos)
 
 			// Draw the X button
 			// Color given by the interface artist (Veronique)
-			if (eGame.bUseController)
+			if (eGame.bUseController && Epc.ControllerScheme != CS_User) // Joshua - A custom controller layout has no fixed button to show
 			{
 				// Joshua - Adjust anchor position for horizontal health bar
 				if (Epc.bHorizontalLifeBar)
@@ -1087,7 +1087,7 @@ function DisplayInteractIconsPS2(ECanvas Canvas, bool bSetPos)
 			Canvas.SetPos(xPos + 8, yPos + (PS2_INTER_BOX_HEIGHT / 2) - (yLen / 2));
 			Canvas.DrawTextAligned(Caps(Localize("HUD", "INTERACT", "Localization\\HUD")));
 
-			if (eGame.bUseController)
+			if (eGame.bUseController && Epc.ControllerScheme != CS_User) // Joshua - A custom controller layout has no fixed button to show
 			{
 				Canvas.SetPos(xPos + PS2_INTER_BOX_WIDTH - 32, yPos + (PS2_INTER_BOX_HEIGHT / 2) - 10);
 				Canvas.SetDrawColor(92, 109, 76);

@@ -161,7 +161,8 @@ function UpdateButtonSelection()
             m_OKButton.m_bSelected = true;
             break;
         case MB_Cancel:
-            m_CancelButton.m_bSelected = true;
+            if (m_selectedButton == 0) // Joshua - -1 leaves Cancel unhighlighted, for popups the controller can't navigate
+                m_CancelButton.m_bSelected = true;
             break;
     }
 }

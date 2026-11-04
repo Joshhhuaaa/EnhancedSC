@@ -177,7 +177,7 @@ function DrawButtons(ECanvas Canvas)
             Canvas.DrawText(Chr(0xD9)); // Circle
             Canvas.Font = Font'EHUDFont';
         }
-        else
+        else if (EPC.ControllerScheme != CS_User) // Joshua - A custom controller layout has no fixed button to show
         {
             Canvas.SetPos(xPos - BUTTON_EXIT_BOX_X + 5, yPos - BUTTON_BOX_HEIGHT + 2);
             // Joshua - Default controller scheme allows B to exit, otherwise R

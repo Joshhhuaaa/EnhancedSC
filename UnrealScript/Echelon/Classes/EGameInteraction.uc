@@ -18,6 +18,7 @@ var bool bLastBindCanInteract;
 function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 {
 	local string actionName;
+	local int i;
 	actionName = FindAction(Key);
 
 	if (Epc.Level.Pauser != None)
@@ -482,7 +483,19 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 			}
 			break;
 
-		case CS_User: // Joshua - No hardcoded binds, custom controller bindings using SplinterCellUser.ini
+		case CS_User: // Joshua - Custom layout from UserJoyBinds
+			for (i = 0; i < 16; i++)
+				Epc.SetKey("Joy" $ (i + 1) @ GetUserJoyAction(Epc.UserJoyBinds[i]), "");
+			Epc.SetKey("AnalogUp AnalogUp", "");
+			Epc.SetKey("AnalogDown AnalogDown", "");
+			Epc.SetKey("AnalogLeft AnalogLeft", "");
+			Epc.SetKey("AnalogRight AnalogRight", "");
+			Epc.SetKey("JoyX \"Axis aStrafe DeadZone=0.3\"", "");
+			Epc.SetKey("JoyY \"Axis aForward DeadZone=0.3\"", "");
+			Epc.SetKey("JoyZ \"Axis aTurn DeadZone=0.3\"", "");
+			Epc.SetKey("JoyV \"Axis aLookUp DeadZone=0.3\"", "");
+			Epc.SetKey("JoyR" @ GetUserTriggerAxis(Epc.UserJoyBinds[6]), "");
+			Epc.SetKey("JoyU" @ GetUserTriggerAxis(Epc.UserJoyBinds[7]), "");
 			break;
 
 	}
@@ -639,6 +652,50 @@ function bool ControllerBindsChanged()
 	bLastBindWhistle = Epc.bWhistle;
 	bLastBindCanInteract = bCanInteractNow;
 	return true;
+}
+
+// Joshua - Each CS_User button carries the same aiming/binocular variants as CS_Default, so a remapped role keeps them
+function string GetUserJoyAction(string Role)
+{
+	local name StateName;
+	local bool bAiming;
+
+	StateName = Epc.GetStateName();
+	bAiming = StateName == 's_FirstPersonTargeting' ||
+		StateName == 's_RappellingTargeting' ||
+		StateName == 's_HOHFUTargeting' ||
+		StateName == 's_PlayerSniping' ||
+		StateName == 's_SplitSniping' ||
+		StateName == 's_RappellingSniping';
+
+	switch (Role)
+	{
+		case "":
+			return "None";
+		case "Interaction":
+			if ((bAiming || StateName == 's_PlayerBTWTargeting') && !(Epc.IManager.GetNbInteractions() > 0 && Epc.CanInteract()))
+				return "ReloadGun";
+			break;
+		case "BackToWall":
+			if (bAiming)
+				return "SwitchROF";
+			break;
+		case "ResetCamera":
+			if (Epc.bBinoculars || bAiming || StateName == 's_PlayerBTWTargeting')
+				return "ZoomToggle";
+			break;
+	}
+	return Role;
+}
+
+// Joshua - The trigger axes (JoyR = Joy7, JoyU = Joy8) only fire when that trigger still holds a fire role
+function string GetUserTriggerAxis(string Role)
+{
+	if (Role == "Fire")
+		return "\"Axis aFire DeadZone=0.0\"";
+	if (Role == "AltFire")
+		return "\"Axis aAltFire DeadZone=0.0\"";
+	return "None";
 }
 
 // Joshua - Force exit the interaction menu when the player dies

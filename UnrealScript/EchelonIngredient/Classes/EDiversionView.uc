@@ -101,7 +101,8 @@ function DrawButtons(ECanvas Canvas)
 
         // Draw B button (NOISE)
         Canvas.DrawColor = Green;
-        if (EPC.ControllerIcon == CI_PlayStation) // Joshua - PlayStation controller prompts
+        // Joshua - A custom controller layout has no fixed button, so its boxes stay empty
+        if (EPC.ControllerIcon == CI_PlayStation && EPC.ControllerScheme != CS_User) // Joshua - PlayStation controller prompts
         {
             Canvas.SetPos(xPos + BUTTON_NOISE_BOX_X_XBOX + 5 - 1, yPos - BUTTON_BOX_HEIGHT + 2 - 1);
             Canvas.Font = Canvas.ETextFont;
@@ -112,7 +113,7 @@ function DrawButtons(ECanvas Canvas)
                 Canvas.DrawText(Chr(0xD9));
             Canvas.Font = Font'EHUDFont';
         }
-        else
+        else if (EPC.ControllerScheme != CS_User)
         {
             Canvas.SetPos(xPos + BUTTON_NOISE_BOX_X_XBOX + 5, yPos - BUTTON_BOX_HEIGHT + 2);
             // Joshua - Default controller sceheme uses X/Square to make noise
@@ -130,14 +131,14 @@ function DrawButtons(ECanvas Canvas)
 
         // Draw Y button (GAZ)
         Canvas.DrawColor = Green;
-        if (EPC.ControllerIcon == CI_PlayStation) // Joshua - PlayStation controller prompts
+        if (EPC.ControllerIcon == CI_PlayStation && EPC.ControllerScheme != CS_User) // Joshua - PlayStation controller prompts
         {
             Canvas.SetPos(xPos + BUTTON_GAS_BOX_X_XBOX + 5 - 2, yPos - BUTTON_BOX_HEIGHT + 2 - 1);
             Canvas.Font = Canvas.ETextFont;
             Canvas.DrawText(Chr(0xDB));
             Canvas.Font = Font'EHUDFont';
         }
-        else
+        else if (EPC.ControllerScheme != CS_User)
         {
             Canvas.SetPos(xPos + BUTTON_GAS_BOX_X_XBOX + 5, yPos - BUTTON_BOX_HEIGHT + 2);
             Canvas.DrawText("Y");
@@ -162,7 +163,7 @@ function DrawButtons(ECanvas Canvas)
             Canvas.DrawText(Chr(0xD9)); // Circle
             Canvas.Font = Font'EHUDFont';
         }
-        else
+        else if (EPC.ControllerScheme != CS_User)
         {
             Canvas.SetPos(xPos - BUTTON_EXIT_BOX_X + 5, yPos - BUTTON_BOX_HEIGHT + 2);
             // Joshua - Default controller scheme allows B to exit, otherwise R

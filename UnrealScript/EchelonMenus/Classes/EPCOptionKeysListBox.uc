@@ -22,6 +22,12 @@ var INT m_ITitleLineItemHeight;
 //==============================================================================
 function SetSelectedItem(UWindowListBoxItem NewSelected)
 {
+    // Joshua - A click anywhere on a controller binding row selects it like the keyboard rows
+    if (EPCOptionsKeyListBoxItem(NewSelected) != None && EPCBindButton(EPCOptionsKeyListBoxItem(NewSelected).m_Control) != None)
+    {
+        EPCBindButton(EPCOptionsKeyListBoxItem(NewSelected).m_Control).Notify(DE_Click);
+        return;
+    }
 
     if ((EPCOptionsKeyListBoxItem(NewSelected) != None) &&
         (SelectedItem != NewSelected) &&
@@ -36,6 +42,20 @@ function SetSelectedItem(UWindowListBoxItem NewSelected)
 
 		Notify(DE_Click);
 	}
+}
+
+// Joshua - Double clicking a controller binding row opens its capture, like the keyboard rows
+function DoubleClick(float X, float Y)
+{
+    local EPCOptionsKeyListBoxItem Item;
+
+    Item = EPCOptionsKeyListBoxItem(GetItemAt(X, Y));
+    if (Item != None && EPCBindButton(Item.m_Control) != None)
+    {
+        EPCBindButton(Item.m_Control).Notify(DE_DoubleClick);
+        return;
+    }
+    Super.DoubleClick(X, Y);
 }
 
 //==============================================================================
@@ -69,10 +89,10 @@ function BeforePaint(Canvas C, float MouseX, float MouseY)
         }
     }
 
-    // Count how many items actually fit in the visible window
+    // Joshua - Count how many items fit on the last page, so the range ends exactly on the last item
     VisibleItems = 0;
     HeightAccum = m_IFirstItemYOffset;
-    for (CurItem = Items.Next; CurItem != None; CurItem = CurItem.Next)
+    for (CurItem = Items.Last; CurItem != None && CurItem != Items; CurItem = CurItem.Prev)
     {
         if (CurItem.ShowThisItem())
         {
@@ -82,7 +102,7 @@ function BeforePaint(Canvas C, float MouseX, float MouseY)
             else
                 CurrentHeight = ItemHeight;
 
-            if (HeightAccum + CurrentHeight <= WinHeight)
+            if (HeightAccum + CurrentHeight < WinHeight)
             {
                 VisibleItems++;
                 HeightAccum += CurrentHeight;
@@ -91,9 +111,6 @@ function BeforePaint(Canvas C, float MouseX, float MouseY)
                 break;
         }
     }
-
-    // Add extra visible items to reduce over-scrolling
-    VisibleItems += 2;
 
     VertSB.SetRange(0, ItemCount, VisibleItems);
 }
