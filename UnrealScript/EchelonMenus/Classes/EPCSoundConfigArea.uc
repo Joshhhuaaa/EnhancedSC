@@ -22,7 +22,7 @@ var INT                     m_ILabelXPos, m_ILabelWidth, m_ILabelHeight, m_ILine
 
 var EPCComboControl         m_AudioVirtCombo;
 
-var EPCCheckBox             m_EaxButton, m_3DAccButton, m_DisableAlertSoundButton;
+var EPCCheckBox             m_EaxButton, m_3DAccButton, m_SubtitlesButton, m_DisableAlertSoundButton;
 
 var Color                   m_TextColor;
 var Color                   m_DisabledTextColor;
@@ -164,6 +164,10 @@ function InitSoundOptions()
 
     // Joshua - 3D Audio checkbox with EAX logo and checkbox on same row like original layout
     Add3DAudioWithEAXItem();
+    AddLineItem();
+
+    // Joshua - Subtitles checkbox
+    AddEnhancedCheckBoxItem("Subtitles", m_SubtitlesButton);
     AddLineItem();
 
     // Joshua - Disable Alert Sound checkbox with tooltip
@@ -408,6 +412,7 @@ function ResetToDefault()
     // Reset Enhanced audio options
     if (EPC != None && EPC.eGame != None)
     {
+        EPC.eGame.bEnableSubtitles = false;
         EPC.eGame.bDisableAlertSound = false;
         EPC.eGame.SaveEnhancedOptions();
     }
@@ -451,6 +456,9 @@ function Refresh()
     m_3DAccButton.m_bSelected = GO.Sound3DAcc;
 
     // Joshua - Refresh Enhanced audio options
+    if (EPC != None && EPC.eGame != None && m_SubtitlesButton != None)
+        m_SubtitlesButton.m_bSelected = EPC.eGame.bEnableSubtitles;
+
     if (EPC != None && EPC.eGame != None && m_DisableAlertSoundButton != None)
         m_DisableAlertSoundButton.m_bSelected = EPC.eGame.bDisableAlertSound;
 
@@ -486,6 +494,8 @@ function SaveOptions()
     // Joshua - Save Enhanced audio options
     if (EPC != None && EPC.eGame != None && m_DisableAlertSoundButton != None)
     {
+        if (m_SubtitlesButton != None)
+            EPC.eGame.bEnableSubtitles = m_SubtitlesButton.m_bSelected;
         EPC.eGame.bDisableAlertSound = m_DisableAlertSoundButton.m_bSelected;
         EPC.eGame.SaveEnhancedOptions();
     }
@@ -515,6 +525,7 @@ function Notify(UWindowDialogControl C, byte E)
         case m_3DAccButton:
             Verify3DSound();
         case m_EaxButton:
+        case m_SubtitlesButton:
         case m_DisableAlertSoundButton: // Joshua - Mark as modified when Disable Alert Sound is toggled
             log("EAX");
             m_bModified = true;
@@ -762,13 +773,14 @@ function EPCComboControl GetComboAtIndex(int Index)
 
 // Joshua - Get checkbox by index
 // Index 5 is the 3D Audio (EAX is handled separately)
-// Index 6 is Disable Alert Sound
+// Index 6 is Subtitles, 7 is Disable Alert Sound
 function EPCCheckBox GetCheckBoxAtIndex(int Index)
 {
     switch (Index)
     {
         case 5: return m_3DAccButton; // 3D Audio checkbox on combined row
-        case 6: return m_DisableAlertSoundButton;
+        case 6: return m_SubtitlesButton;
+        case 7: return m_DisableAlertSoundButton;
         default: return None;
     }
 }
@@ -1103,7 +1115,7 @@ function HandleNavigationInput(int Key)
                 Notify(m_3DAccButton, DE_Click);
             }
         }
-        else // Checkbox (index 6 = Disable Alert Sound)
+        else // Checkbox (index 6 = Subtitles, 7 = Disable Alert Sound)
         {
             CurrentCheckBox = GetCheckBoxAtIndex(m_selectedItemIndex);
             if (CurrentCheckBox != None && !CurrentCheckBox.bDisabled)
