@@ -350,10 +350,6 @@ function DrawIcon(ECanvas Canvas, int iconIndex, int xBoxPos, int yBoxPos, int b
     iconWidth = eLevel.TICON.GetWidth(iconIndex);
     iconHeight = eLevel.TICON.GetHeight(iconIndex);
 
-	// Joshua - PS2 HUD box is one pixel wider on each side
-	if (IsPS2HUD())
-		xBoxPos -= 1;
-
     // DRAW ICON IN THE CENTER //
     Canvas.SetDrawColor(64, 64, 64);
     Canvas.Style = ERenderStyle.STY_Modulated;
@@ -381,6 +377,17 @@ function DrawIcon(ECanvas Canvas, int iconIndex, int xBoxPos, int yBoxPos, int b
     // RIGHT //
     Canvas.SetPos(xBoxPos + boxWidth - 6 - (ICON_WIDTH - iconWidth) / 2, yBoxPos + 7 + (boxHeight - 14 - iconHeight) / 2);
     eLevel.TICON.DrawTileFromManager(Canvas, eLevel.TICON.com_ic_console, (ICON_WIDTH - iconWidth) / 2, iconHeight, 0, 0, 1, 1);
+
+	// Joshua - PS2 border is thicker than the PC one, so the icon is carried over it to reach the frame
+	if (IsPS2HUD())
+	{
+		Canvas.SetPos(xBoxPos + boxWidth - 6 - ICON_WIDTH, yBoxPos + 5);
+		eLevel.TICON.DrawTileFromManager(Canvas, eLevel.TICON.com_ic_console, ICON_WIDTH + 1, 2, 0, 0, 1, 1);
+		Canvas.SetPos(xBoxPos + boxWidth - 6 - ICON_WIDTH, yBoxPos + boxHeight - 7);
+		eLevel.TICON.DrawTileFromManager(Canvas, eLevel.TICON.com_ic_console, ICON_WIDTH + 1, 2, 0, 0, 1, 1);
+		Canvas.SetPos(xBoxPos + boxWidth - 6, yBoxPos + 7);
+		eLevel.TICON.DrawTileFromManager(Canvas, eLevel.TICON.com_ic_console, 2, boxHeight - 14, 0, 0, 1, 1);
+	}
 
     Canvas.Style = ERenderStyle.STY_Normal;
 }
