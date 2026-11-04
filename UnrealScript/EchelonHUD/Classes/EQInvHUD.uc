@@ -386,11 +386,11 @@ function DrawAlarmBox(ECanvas Canvas)
 	}
 
 	// Joshua - PS2 HUD, aligned with the corner of its wider goal box
-	if (Epc.bPS2HUD)
+	/*if (Epc.bPS2HUD)
 	{
 		DrawAlarmBoxPS2(Canvas, xPos - 2, yPos - 2, szText, AlarmAlpha);
 		return;
-	}
+	}*/
 
     Canvas.Style = ERenderStyle.STY_Alpha;
 
@@ -2398,7 +2398,7 @@ function DrawCurrentGoalPS2(ECanvas Canvas, int yPos, float yLen)
 
  Description:   Joshua - Alarm counter from the PS2 version
 -----------------------------------------------------------------------------*/
-function DrawAlarmBoxPS2(ECanvas Canvas, int xPos, int yPos, string szText, int AlarmAlpha)
+/*function DrawAlarmBoxPS2(ECanvas Canvas, int xPos, int yPos, string szText, int AlarmAlpha)
 {
 	Canvas.Style = ERenderStyle.STY_Alpha;
 
@@ -2422,7 +2422,7 @@ function DrawAlarmBoxPS2(ECanvas Canvas, int xPos, int yPos, string szText, int 
 	}
 
 	Canvas.Style = ERenderStyle.STY_Normal;
-}
+}*/
 
 // Joshua - Start of quick switch gadgets
 function bool HaveTheMainGun()
