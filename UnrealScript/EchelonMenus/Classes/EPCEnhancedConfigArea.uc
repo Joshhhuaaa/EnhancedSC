@@ -17,6 +17,9 @@ var EPCCheckBox             m_bCheckForUpdates,
 
 var EPCComboControl         m_LevelUnlock;
 
+var EPCComboControl         m_Preset;
+var bool                    m_bApplyingPreset;
+
 //=============================================================================
 // Gameplay
 //=============================================================================
@@ -200,9 +203,18 @@ function MarkTooltipViewed(string LocalizationKey)
 
 function InitEnhancedSettings()
 {
+    m_bApplyingPreset = true;
+
     AddLineItem();
     AddTitleItem(Caps(Localize("Enhanced", "Title_General", "Localization\\Enhanced")));
     AddLineItem();
+
+    AddComboBoxItemWithInfo("Preset", m_Preset);
+    m_Preset.AddItem(Localize("Enhanced", "Preset_Enhanced", "Localization\\Enhanced"));
+    m_Preset.AddItem(Localize("Enhanced", "Preset_Original", "Localization\\Enhanced"));
+    m_Preset.AddItem(Localize("Enhanced", "Preset_Custom", "Localization\\Enhanced"));
+    m_Preset.SetSelectedIndex(0);
+    AddCompactLineItem();
 
     AddCheckBoxItem("CheckForUpdates", m_bCheckForUpdates);
     AddCheckBoxItem("SkipIntroVideos", m_bSkipIntroVideos);
@@ -349,6 +361,8 @@ function InitEnhancedSettings()
     AddComboBoxItem("CustomMapSamMesh", m_CustomMapSamMesh);
     // Joshua - Custom maps have no known default suit, so pass -1 to list every suit
     AddSamMeshCombo(m_CustomMapSamMesh, -1);
+
+    m_bApplyingPreset = false;
 }
 
 function AddCheckBoxItem(string LocalizationKey, out EPCCheckBox CheckBox)
@@ -734,6 +748,150 @@ function Notify(UWindowDialogControl C, byte E)
                 break;
         }
     }
+
+    // Joshua - Picking a preset applies it, changing any option afterwards shows whichever preset still matches
+    if (m_bApplyingPreset || (E != DE_Click && E != DE_Change))
+        return;
+
+    if (C == m_Preset)
+    {
+        if (m_Preset.GetSelectedIndex() < 2)
+        {
+            m_bApplyingPreset = true;
+            ApplyPreset(m_Preset.GetSelectedIndex(), true);
+            m_bApplyingPreset = false;
+            m_bModified = true;
+        }
+    }
+    UpdatePresetCombo();
+}
+
+function UpdatePresetCombo()
+{
+    m_bApplyingPreset = true;
+    if (ApplyPreset(0, false))
+        m_Preset.SetSelectedIndex(0);
+    else if (ApplyPreset(1, false))
+        m_Preset.SetSelectedIndex(1);
+    else
+        m_Preset.SetSelectedIndex(2);
+    m_bApplyingPreset = false;
+}
+
+// Joshua - Sets the control when applying, otherwise reports whether it already holds the preset value
+function bool PresetCheckBox(EPCCheckBox CheckBox, bool bValue, bool bApply)
+{
+    if (bApply)
+        CheckBox.m_bSelected = bValue;
+    return CheckBox.m_bSelected == bValue;
+}
+
+function bool PresetCombo(EPCComboControl ComboBox, int Index, bool bApply)
+{
+    if (bApply)
+        ComboBox.SetSelectedIndex(Index);
+    return ComboBox.GetSelectedIndex() == Index;
+}
+
+// Joshua - Preset 0 is Enhanced (the default), 1 is Original (the stock game's behavior)
+function bool ApplyPreset(int Preset, bool bApply)
+{
+    local bool bEnhanced, bMatch;
+    local int EnhancedIndex;
+
+    bEnhanced = Preset == 0;
+    if (bEnhanced)
+        EnhancedIndex = 1;
+    bMatch = true;
+
+    //=============================================================================
+    // General
+    //=============================================================================
+    bMatch = PresetCheckBox(m_bSkipIntroVideos, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bDisableMenuIdleTimer, false, bApply) && bMatch;
+    bMatch = PresetCombo(m_LevelUnlock, 0, bApply) && bMatch;
+
+    //=============================================================================
+    // Gameplay
+    //=============================================================================
+    bMatch = PresetCheckBox(m_bWhistle, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bNewDoorInteraction, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bInteractionPause, !bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bQuickDataView, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bEnableCheckpoints, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bMissionFailedQuickMenu, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCombo(m_PlayerStatsMode, EnhancedIndex, bApply) && bMatch; // Ghost or Disabled
+
+    //=============================================================================
+    // Equipment
+    //=============================================================================
+    bMatch = PresetCheckBox(m_bBinoculars, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bF2000BurstFire, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bPS2FN7Accuracy, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bF2000ZoomLevels, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bLaserMicZoomLevels, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bLaserMicVisions, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bOpticCableVisions, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bEssentialsNightVision, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bThermalOverride, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bRandomizeLockpick, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bScaleGadgetDamage, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCombo(m_MineDelay, 0, bApply) && bMatch;
+
+    //=============================================================================
+    // HUD Settings
+    //=============================================================================
+    bMatch = PresetCheckBox(m_bPersistentHUD, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bHorizontalLifeBar, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bPS2HUD, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bInvertInteractionList, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bLetterBoxCinematics, true, bApply) && bMatch;
+    bMatch = PresetCombo(m_FontType, EnhancedIndex, bApply) && bMatch; // Xbox or PC
+    bMatch = PresetCombo(m_CrosshairStyle, 0, bApply) && bMatch;
+
+    //=============================================================================
+    // HUD Visibility
+    //=============================================================================
+    bMatch = PresetCheckBox(m_bShowHUD, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowLifeBar, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowInteractionBox, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowCommunicationBox, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowTimer, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowInventory, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowStealthMeter, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowCurrentGoal, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowKeypadGoal, bEnhanced, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowCurrentGadget, false, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowMissionInformation, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowCrosshair, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowScope, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bShowAlarms, bEnhanced, bApply) && bMatch;
+    if (bApply)
+    {
+        m_bShowKeypadGoal.bDisabled = false;
+        m_bShowCurrentGadget.bDisabled = false;
+    }
+
+    //=============================================================================
+    // Suits
+    //=============================================================================
+    bMatch = PresetCombo(m_TrainingSamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_TbilisiSamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_DefenseMinistrySamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_CaspianOilRefinerySamMesh, 1 - EnhancedIndex, bApply) && bMatch; // Default: Standard
+    bMatch = PresetCombo(m_CIASamMesh, 1 - EnhancedIndex, bApply) && bMatch; // Default: Standard
+    bMatch = PresetCombo(m_KalinatekSamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_ChineseEmbassySamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_AbattoirSamMesh, 1 - EnhancedIndex, bApply) && bMatch; // Default: Standard
+    bMatch = PresetCombo(m_ChineseEmbassy2SamMesh, 1 - EnhancedIndex, bApply) && bMatch; // Default: Standard
+    bMatch = PresetCombo(m_PresidentialPalaceSamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_KolaCellSamMesh, 1 - EnhancedIndex, bApply) && bMatch; // Default: Balaclava
+    bMatch = PresetCombo(m_VselkaSamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_PowerPlantSamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_SeveronickelSamMesh, 0, bApply) && bMatch;
+    bMatch = PresetCombo(m_CustomMapSamMesh, 0, bApply) && bMatch;
+
+    return bMatch;
 }
 
 function SaveOptions()
