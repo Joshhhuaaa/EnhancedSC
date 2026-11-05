@@ -1089,7 +1089,7 @@ function DisplayInteractIconsPS2(ECanvas Canvas, bool bSetPos)
 
 			if (eGame.bUseController && Epc.ControllerScheme != CS_User) // Joshua - A custom controller layout has no fixed button to show
 			{
-				Canvas.SetPos(xPos + PS2_INTER_BOX_WIDTH - 32, yPos + (PS2_INTER_BOX_HEIGHT / 2) - 10);
+				Canvas.SetPos(xPos + PS2_INTER_BOX_WIDTH - 32, yPos + (PS2_INTER_BOX_HEIGHT / 2) - 11);
 				Canvas.SetDrawColor(92, 109, 76);
 				switch (Epc.ControllerIcon)
 				{
