@@ -12,4 +12,10 @@ void RestoreEAX::Initialize()
         spdlog::info("Restore EAX: Patched instruction.");
     }
 
+    // Fixes the startup audio volume update calling the wrong vtable function
+    if (uint8_t* MenuSoundUpdateResult = Memory::PatternScan(baseModule, "FF 92 A8 00 00 00 8B 85", "Startup MenuSoundUpdate"))
+    {
+        Memory::PatchBytes(reinterpret_cast<uintptr_t>(MenuSoundUpdateResult) + 2, "\xAC", 1);
+        spdlog::info("Startup MenuSoundUpdate: Patched instruction.");
+    }
 }
