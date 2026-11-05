@@ -15,6 +15,7 @@ function Created()
     SetAcceptsFocus();
 
     m_ListBox = EPCOptionKeysListBox(CreateControl(class'EPCOptionKeysListBox', 0, 0, WinWidth, 176, self));
+    m_ListBox.bAlwaysBehind = true; // Joshua - Clicking the scrollbar brought the list in front of its controls, painting them twice for a frame
     InitOptionControls();
     m_ListBox.TitleFont = F_Normal;
 
