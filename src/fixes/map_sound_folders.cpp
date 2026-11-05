@@ -171,6 +171,8 @@ namespace
         }
     }
 
+    bool ActiveBigfileHasFix();
+
     int __cdecl LoadMapWorker_Detour(const char* name, uint32_t a, uint32_t b, uint32_t c, uint32_t d)
     {
         // Logged before the call so a fault still shows which bank was loading
@@ -178,6 +180,14 @@ namespace
                      name ? name : "(null)", a, b, c, d,
                      g_currentMapName[0] ? g_currentMapName : "(none)");
         spdlog::default_logger()->flush();
+
+        // A per-map bigfile without a fix bank can only fail this load, and DARE reports that with a modal popup
+        if (name && _stricmp(name, "Fix") == 0 && g_folderPrioritized && !ActiveBigfileHasFix())
+        {
+            spdlog::info("DARE LoadMap('Fix') skipped: the per-map MAPS.SM0 of '{}' has no fix bank",
+                         g_currentMapName[0] ? g_currentMapName : "(none)");
+            return 0;
+        }
 
         bool faulted = false;
         const int r = CallLoadMapWorkerGuarded(name, a, b, c, d, &faulted);
@@ -282,6 +292,41 @@ namespace
             return true;
         _snprintf_s(rel, sizeof(rel), _TRUNCATE, "Enhanced\\Sounds\\%s", mapName);
         return DirectoryExists(rel);
+    }
+
+    // DARE takes the first root holding MAPS.SM0 as its only maps bigfile, in InjectPerMapRoots order
+    bool ActiveBigfileHasFix()
+    {
+        const char* maps[2] = { _stricmp(g_soundMapName, g_currentMapName) != 0 ? g_soundMapName : "", g_currentMapName };
+        for (const char* map : maps)
+        {
+            if (!map[0] || !MapFolderExists(map))
+                continue;
+            char path[192];
+            FILE* f = nullptr;
+            _snprintf_s(path, sizeof(path), _TRUNCATE, "..\\Sounds\\%s\\MAPS.SM0", map);
+            if (fopen_s(&f, path, "rb") != 0)
+            {
+                _snprintf_s(path, sizeof(path), _TRUNCATE, "Enhanced\\Sounds\\%s\\MAPS.SM0", map);
+                if (fopen_s(&f, path, "rb") != 0)
+                    continue;
+            }
+            // Header +4 is the descriptor offset and +8 the bank count; a descriptor is 48 bytes, type 1 is fix
+            uint32_t head[3] = { 0 };
+            bool fix = false;
+            if (fread(head, sizeof(head), 1, f) == 1)
+            {
+                for (uint32_t i = 0; i < head[2] && i < 256 && !fix; ++i)
+                {
+                    int32_t type = 0;
+                    fix = fseek(f, static_cast<long>(head[1] + i * 48), SEEK_SET) == 0 &&
+                          fread(&type, sizeof(type), 1, f) == 1 && type == 1;
+                }
+            }
+            fclose(f);
+            return fix;
+        }
+        return true;
     }
 
     // _SND_fn_vAddRootDirectory skips directories already in the list
