@@ -117,7 +117,7 @@ exec function Summon(string ClassName)
 			SpawnLoc = Pawn.Location;
 		else
 			SpawnLoc = Location;
-		Spawn(NewClass,,,SpawnLoc + 72 * Vector(Rotation) + vect(0,0,1) * 15);
+		Spawn(NewClass, , , SpawnLoc + 72 * Vector(Rotation) + vect(0,0,1) * 15);
 	}
 }
 

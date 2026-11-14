@@ -145,7 +145,7 @@ auto state s_ProjectorPatrol
 
 		if (FollowUponDetection &&
 			(GroupsSeePlayer() && IsRotationValid(EchelonGameInfo(Level.Game).pPlayer.EPawn.Location)) ||
-			(FrustumScanning(Target,,,SensorDetectionType)) && IsRotationValid(Target.Location))
+			(FrustumScanning(Target, , , SensorDetectionType)) && IsRotationValid(Target.Location))
 		{
 			//Log("Alert form patrol tick");
 			GotoState('s_ProjectorAlert');
@@ -195,7 +195,7 @@ state s_ProjectorAlert
         }
 
         // If Target can not be seen, pause then go back to patrol
-		else if (FrustumScanning(Target,,,SensorDetectionType) && IsRotationValid(Target.Location))
+		else if (FrustumScanning(Target, , , SensorDetectionType) && IsRotationValid(Target.Location))
 		{
             //log("In frustum : "$Target);
 

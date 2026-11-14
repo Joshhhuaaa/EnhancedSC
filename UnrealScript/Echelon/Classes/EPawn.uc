@@ -869,7 +869,7 @@ singular event BaseChange()
 
 function plog(coerce string S)
 {
-	log(Name $ " - " $ Controller.Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S,,LAICONTROLLER);
+	log(Name $ " - " $ Controller.Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S, , LAICONTROLLER);
 }
 
 //---------------------------------------[David Kalina - 10 Apr 2001]-----
@@ -1062,7 +1062,7 @@ function SetVolumeZone(bool bEntering, EVolume Volume)
 					PlaySound(Sound'FisherFoley.Play_FisherFallSea', SLOT_SFX);
 
 				// Joshua - Replaced Vselka level hack with EVolume.WaterSplashTexture so designers set it per volume
-				Splash = Spawn(class'EWaterSplash', self,,Location + CollisionHeight * Vect(0,0,1));
+				Splash = Spawn(class'EWaterSplash', self, , Location + CollisionHeight * Vect(0,0,1));
 				if (Splash != None && Volume.WaterSplashTexture != None)
 				{
 					for (i = 0; i < Splash.Emitters.Length; i++)
@@ -1128,7 +1128,7 @@ function SurfaceNoiseInfo GetFootstepNoiseInfo(SurfaceNoiseType ntype)
 
 function SpawnDust(name Bone)
 {
-	spawn(class'ELedgeDust', self,,GetBoneCoords(Bone).Origin + (Vect(4,0,4)>>Rotation));
+	spawn(class'ELedgeDust', self, , GetBoneCoords(Bone).Origin + (Vect(4,0,4)>>Rotation));
 }
 
 //---------------------------------------[David Kalina - 25 Apr 2001]-----
@@ -1673,9 +1673,9 @@ event PlayBlend(SAnimBlend	anims,
 	if (bNoBlending)
 	{
 		if (noloop)
-			PlayAnimOnly(anims.m_forward,,tweenTime);
+			PlayAnimOnly(anims.m_forward, , tweenTime);
 		else
-			LoopAnimOnly(anims.m_forward,,tweenTime);
+			LoopAnimOnly(anims.m_forward, , tweenTime);
 
 		return;
 	}
@@ -1697,14 +1697,14 @@ event PlayBlend(SAnimBlend	anims,
 	{
 		if (noloop)
 		{
-			PlayAnim(anims.m_forward,,tweenTime);
+			PlayAnim(anims.m_forward, , tweenTime);
 		}
 		else
 		{
 			if (bPitchBlack)
-				LoopAnim(APitchBlackF,,tweenTime);
+				LoopAnim(APitchBlackF, , tweenTime);
 			else
-				LoopAnim(anims.m_forward,,tweenTime);
+				LoopAnim(anims.m_forward, , tweenTime);
 		}
 	}
 	else
@@ -1713,11 +1713,11 @@ event PlayBlend(SAnimBlend	anims,
 		{
 			if (noloop)
 			{
-				PlayAnim(anims.m_backward,,tweenTime);
+				PlayAnim(anims.m_backward, , tweenTime);
 			}
 			else
 			{
-				LoopAnim(anims.m_backward,,tweenTime);
+				LoopAnim(anims.m_backward, , tweenTime);
 			}
 		}
 	}
@@ -1820,7 +1820,7 @@ function PlayMove(SAnimBlend anims, Rotator lookDir, vector moveDir, float tween
 		else
 		{
 			if (LRNeg)
-				SynchAnim(anims.m_forwardRight, BLENDMOVEMENTCHANNEL, tweenTime, fRatio,,, true);
+				SynchAnim(anims.m_forwardRight, BLENDMOVEMENTCHANNEL, tweenTime, fRatio, , , true);
 			else
 				SynchAnim(anims.m_forwardLeft, BLENDMOVEMENTCHANNEL, tweenTime, fRatio);
 		}
@@ -1844,9 +1844,9 @@ function PlayFenceBlend()
 	vMoveDir = Normal(Velocity);
 
 	if (vMoveDir.Z > -0.1)
-		LoopAnim(ABlendFence.m_forward,,0.1);
+		LoopAnim(ABlendFence.m_forward, , 0.1);
 	else
-		LoopAnim(ABlendFence.m_forward,,0.1, , true);
+		LoopAnim(ABlendFence.m_forward, , 0.1, , true);
 
 	if (Abs(vMoveDir.Z) < 0.999)
 	{
@@ -1855,7 +1855,7 @@ function PlayFenceBlend()
 		if ((ToWorldDir(vect(0,1,0)) dot vMoveDir) > 0)
 			SynchAnim(ABlendFence.m_forwardRight, BLENDMOVEMENTCHANNEL, 0.1, fRatio);
 		else
-			SynchAnim(ABlendFence.m_forwardRight, BLENDMOVEMENTCHANNEL, 0.1, fRatio,,, true);
+			SynchAnim(ABlendFence.m_forwardRight, BLENDMOVEMENTCHANNEL, 0.1, fRatio, , , true);
 	}
 }
 
@@ -2213,12 +2213,12 @@ function PlayWait(float turnSpeed, optional float waitTween)
 			else if (WeaponStance != 0 && IsExtraWaiting())
 			{
 				IdleTime = 0;
-				LoopAnimOnly(AWaitCrouch,,0.2);
+				LoopAnimOnly(AWaitCrouch, , 0.2);
 			}
 			// Reverse progressively animation
 			else if (CurrentAnimSeq == AWaitCrouchIn && IsAnimBackward())
 			{
-				PlayAnim(AWaitCrouchIn,1.2,,,false,true);
+				PlayAnim(AWaitCrouchIn,1.2, , , false,true);
 			}
 		}
 	}
@@ -2239,7 +2239,7 @@ function PlayWait(float turnSpeed, optional float waitTween)
 				waitTween = 0.3;
 			else
 				waitTween = 0;
-			PlayAnim(AWaitCrouchIn,1.2,waitTween,,true);
+			PlayAnim(AWaitCrouchIn,1.2,waitTween, , true);
 		}
 		else
 		{
@@ -2281,12 +2281,12 @@ function PlayWait(float turnSpeed, optional float waitTween)
 			else if (WeaponStance != 0 && IsExtraWaiting())
 			{
 				IdleTime = 0;
-				LoopAnimOnly(AWait,,0.2);
+				LoopAnimOnly(AWait, , 0.2);
 			}
 			// Reverse progressively animation
 			else if (CurrentAnimSeq == AWaitCrouchIn && !IsAnimBackward())
 			{
-				PlayAnim(AWaitCrouchIn,1.2,,,true,true);
+				PlayAnim(AWaitCrouchIn,1.2, , , true,true);
 			}
 		}
 	}
@@ -2350,12 +2350,12 @@ event PlayWaitingBlend(vector ForwardDirection, vector FocusDirection, float Yaw
 	if (AWaitIn != '')
 	{
 		// special stop transition anim
-		AddTransition('s_Waiting', AWaitIn,, 0.45f, 0.3f,,true);
+		AddTransition('s_Waiting', AWaitIn, , 0.45f, 0.3f, , true);
 	}
 	else
 	{
 		// tweening to wait anims
-		AddTransition('s_Waiting', AWait,, 0.275f, 0.3f,,true);
+		AddTransition('s_Waiting', AWait, , 0.275f, 0.3f, , true);
 	}
 
 	if (TransitionQueue.Length > 0)
@@ -2366,7 +2366,7 @@ event PlayWaitingBlend(vector ForwardDirection, vector FocusDirection, float Yaw
 function PlayMoveTo(Rotator ViewRotation, optional Actor ViewTarget)
 {
 	if (!bIsCrouched)
-		LoopAnimOnly(AWalk,,0.2);
+		LoopAnimOnly(AWalk, , 0.2);
 //	else
 //		LoopAnim(AWalkCrouch,,0.2);
 }
@@ -2418,9 +2418,9 @@ function bool PlayJumpStart()
 		else
 			tweenTime = 0.03;
 		if (CurrentFrame < 0.10 || CurrentFrame > 0.70)
-			PlayAnimOnly(AJumpForwardR,,tweenTime);
+			PlayAnimOnly(AJumpForwardR, , tweenTime);
 		else
-			PlayAnimOnly(AJumpForwardL,,tweenTime);
+			PlayAnimOnly(AJumpForwardL, , tweenTime);
 	}
 
 	return false;
@@ -2455,7 +2455,7 @@ function PlayInAir()
 		{
 			EAIController(victime.Controller).bBlockJumpDetection = true;
 		}
-		PlayAnimOnly(ALandAttack, ,0.1);
+		PlayAnimOnly(ALandAttack, , 0.1);
 		return;
 	}
 
@@ -2463,7 +2463,7 @@ function PlayInAir()
 	{
 	case AJumpStart :
 		if (!IsAnimating())
-			LoopAnimOnly(AFall,,0.75);
+			LoopAnimOnly(AFall, , 0.75);
 		break;
 
 	case AJumpForwardR :
@@ -2472,9 +2472,9 @@ function PlayInAir()
 			return;
 
 		if (bWantsToCrouch)
-			LoopAnimOnly(AFallQuiet,,0.2);
+			LoopAnimOnly(AFallQuiet, , 0.2);
 		else
-			LoopAnimOnly(AFall,,0.2);
+			LoopAnimOnly(AFall, , 0.2);
 		break;
 
 	case AFall :
@@ -2488,14 +2488,14 @@ function PlayInAir()
 			{
 				PlaySound(Sound'FisherVoice.Play_SamFallDeath', SLOT_SFX);
 			}
-			LoopAnimOnly(AFallFree,,0.2);
+			LoopAnimOnly(AFallFree, , 0.2);
 			return;
 		}
 	default :
 		if (!bWantsToCrouch)
-			LoopAnimOnly(AFall,,0.2);
+			LoopAnimOnly(AFall, , 0.2);
 		else
-			LoopAnimOnly(AFallQuiet,,0.3);
+			LoopAnimOnly(AFallQuiet, , 0.3);
 		break;
 	}
 }
@@ -2537,7 +2537,7 @@ function bool PlayLanding()
 		Velocity = vect(0,0,0);
 		Acceleration = vect(0,0,0);
 
-		PlayAnimOnly(AnimName,,TweenTime,,,EPlayerController(Controller).bInGunTransition);
+		PlayAnimOnly(AnimName, , TweenTime, , , EPlayerController(Controller).bInGunTransition);
 		return true;
 	}
 	else
@@ -2549,16 +2549,16 @@ function PlayDoorOpen(optional bool RightSide)
 	if (RightSide)
 	{
 		if (!bIsCrouched)
-			PlayAnimOnly(ADoorOpenRt,,0.20);
+			PlayAnimOnly(ADoorOpenRt, , 0.20);
 		else
-			BlendAnimOverCurrent(ADoorOpenRt, 1, UpperBodyBoneName,,0.2);
+			BlendAnimOverCurrent(ADoorOpenRt, 1, UpperBodyBoneName, , 0.2);
 	}
 	else
 	{
 		if (!bIsCrouched)
-			PlayAnimOnly(ADoorOpenLt,,0.20);
+			PlayAnimOnly(ADoorOpenLt, , 0.20);
 		else
-			BlendAnimOverCurrent(ADoorOpenLt, 1, UpperBodyBoneName,,0.2);
+			BlendAnimOverCurrent(ADoorOpenLt, 1, UpperBodyBoneName, , 0.2);
 	}
 }
 
@@ -2574,9 +2574,9 @@ function PlayReload(optional bool upperOnly, optional bool bigTween)
 		BoneName = UpperBodyBoneName;
 
 	if (!bIsCrouched)
-		BlendAnimOverCurrent(AReload, 1, BoneName,,tweenTime);
+		BlendAnimOverCurrent(AReload, 1, BoneName, , tweenTime);
 	else
-		BlendAnimOverCurrent(AReloadCrouch, 1, BoneName,,tweenTime);
+		BlendAnimOverCurrent(AReloadCrouch, 1, BoneName, , tweenTime);
 }
 
 event bool IsReloading()
@@ -2962,7 +2962,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 	// Blood effect
 	if ((damageType == None) && (!bNoBlood))
     {
-		Spawn(class'EBloodSplat', self,, HitLocation, Rotator(Normal(momentum)));
+		Spawn(class'EBloodSplat', self, , HitLocation, Rotator(Normal(momentum)));
     }
 
 	if (instigatedBy == self)
@@ -3286,9 +3286,9 @@ function PlayHitE(int PillTag, Vector HitLocation, Vector Momentum)
 
 	//Log(self$" Playhit animation "$AnimName);
 	if (bInTransition)
-		PlayAnimOnly(AnimName,,0.30);
+		PlayAnimOnly(AnimName, , 0.30);
 	else
-		PlayAnimOnly(AnimName,,0.10);
+		PlayAnimOnly(AnimName, , 0.10);
 	//BlendAnimOverCurrent(AnimName, 0.7, UpperBodyBoneName,,0.2);
 }
 
@@ -3810,7 +3810,7 @@ event Transition_WeaponSelect()
 
 	if (WeaponStance > 0)
 	{
-	AddTransition('s_Waiting',,,,0.2f,,true,TRANN_WeaponSelect);
+	AddTransition('s_Waiting', , , , 0.2f, , true,TRANN_WeaponSelect);
 	plog("			Transition_WeaponSelect.");
 }
 }
@@ -3835,7 +3835,7 @@ event Transition_WeaponAway()
 			CurrentWeapon.StopLoopSound();
 		}
 
-		AddTransition('s_Waiting',,,,0.2f,,true,TRANN_WeaponAway);
+		AddTransition('s_Waiting', , , , 0.2f, , true,TRANN_WeaponAway);
 	}
 }
 
@@ -3852,7 +3852,7 @@ event Transition_ItemSelect(EInventoryItem NewItem)
 {
 	PendingItem = NewItem;
 	plog("			Transition_ItemSelect.");
-	AddTransition('s_Waiting',,,,0.2f,,true,TRANN_ItemSelect);
+	AddTransition('s_Waiting', , , , 0.2f, , true,TRANN_ItemSelect);
 }
 
 
@@ -4113,7 +4113,7 @@ state s_Falling
 
 	function BeginState()
 	{
-		PlayAnim(AFall,,0.2);
+		PlayAnim(AFall, , 0.2);
 		setPhysics(PHYS_Falling);
 	}
 
@@ -4140,13 +4140,13 @@ state s_Waiting
 		// play Wait to Move transition if it exists ..
 		if (AWaitOut != '')
 		{
-			AddTransition('DefaultState', AWaitOut,, 0.45f, 0.3f,,true);
+			AddTransition('DefaultState', AWaitOut, , 0.45f, 0.3f, , true);
 			GotoState('s_Transition');
 		}
 	    else
 	    {
 		    // tweening to wait anims
-		    AddTransition('DefaultState', AWait,, 0.275f, 0.3f,,true);
+		    AddTransition('DefaultState', AWait, , 0.275f, 0.3f, , true);
             GotoState('s_Transition');
 	    }
 
@@ -4178,7 +4178,7 @@ state s_Waiting
 
 		if (Abs(CurrentYawDiff) < 8192)
 		{
-			LoopAnim(AWait,,TweenTime);
+			LoopAnim(AWait, , TweenTime);
 
 			if (AWaitLeft != '' && AWaitRight != '' && !bCoverPeeking)
 			{
@@ -4309,7 +4309,7 @@ function AddTransition(name TargetState, optional name TransitionAnim, optional 
 function Transition_RootMotion(name TargetState, name TransitionAnim, name TargetAnim)
 {
 	plog("Transition RootMotion : " $ TargetState @ TransitionAnim @ TargetAnim);
-	AddTransition(TargetState, TransitionAnim, TargetAnim,,,true,false);
+	AddTransition(TargetState, TransitionAnim, TargetAnim, , , true,false);
 }
 
 
@@ -4323,7 +4323,7 @@ function Transition_RootMotion(name TargetState, name TransitionAnim, name Targe
 function Transition_Standard(name TransitionAnim, float TweenTime, bool bAllowRotation, optional bool bBackwards)
 {
 	plog("Transition Standard : " $ TransitionAnim @ TweenTime @ bAllowRotation @ bBackwards);
-	AddTransition('s_Waiting', TransitionAnim,,,TweenTime,,bAllowRotation,,bBackwards);
+	AddTransition('s_Waiting', TransitionAnim, , , TweenTime, , bAllowRotation, , bBackwards);
 }
 
 
@@ -4409,9 +4409,9 @@ state s_Transition
 
 			// Weapon Away Transitions are weapon select animations played backwards
 			if (TransitionQueue[0].NotifyType == TRANN_WeaponAway || TransitionQueue[0].bBackwards)
-				PlayAnimOnly(TransitionQueue[0].ATransition,,TransitionQueue[0].TransitionTween,true);
+				PlayAnimOnly(TransitionQueue[0].ATransition, , TransitionQueue[0].TransitionTween,true);
 			else
-				PlayAnimOnly(TransitionQueue[0].ATransition,,TransitionQueue[0].TransitionTween);
+				PlayAnimOnly(TransitionQueue[0].ATransition, , TransitionQueue[0].TransitionTween);
 		}
 	}
 
@@ -4558,7 +4558,7 @@ state s_Transition
 				// Blood effect
 				if ((damageType == None) && (!bNoBlood))
 				{
-					Spawn(class'EBloodSplat', self,, HitLocation, Rotator(Normal(momentum)));
+					Spawn(class'EBloodSplat', self, , HitLocation, Rotator(Normal(momentum)));
 				}
 
 				// Check to be sure there is a pill .. else, use body pill
@@ -4630,7 +4630,7 @@ state s_Sitting
 		// Blood effect
 		if ((damageType == None) && (!bNoBlood))
 		{
-			Spawn(class'EBloodSplat', self,, HitLocation, Rotator(Normal(momentum)));
+			Spawn(class'EBloodSplat', self, , HitLocation, Rotator(Normal(momentum)));
 		}
 
 
@@ -4757,7 +4757,7 @@ state s_Sitting
 			Anim = ADeathForward;
 
 		if (GetAnimName() != Anim)
-			PlayAnimOnly(Anim,, 0.1);
+			PlayAnimOnly(Anim, , 0.1);
 	}
 
 	function bool PlayAnimNoMovement(name Sequence, optional float Rate, optional float TweenTime, optional bool bBackward)
@@ -4920,12 +4920,12 @@ Begin:
 	// Play begin
 	if (AStunBegin != '')
 	{
-		PlayAnimOnly(AStunBegin,,0.1, AStunEnd == AStunBegin);
+		PlayAnimOnly(AStunBegin, , 0.1, AStunEnd == AStunBegin);
 		FinishAnim();
 	}
 
 	// Look cycle
-	LoopAnimOnly(AStunned,,0.05f);
+	LoopAnimOnly(AStunned, , 0.05f);
 
 RefreshTimer:
 	//Log("RefreshTimer");
@@ -4938,7 +4938,7 @@ End:
 	// Play End if not dying
 	if (AStunEnd != '')
 	{
-		PlayAnimOnly(AStunEnd,,0.1);
+		PlayAnimOnly(AStunEnd, , 0.1);
 		FinishAnim();
 	}
 
@@ -5000,7 +5000,7 @@ function RandInertStance()
 	else
 		PlayAnimOnly(ADeathRightNtrl);
 
-	PlayAnim(CurrentAnimSeq,,,BLENDMOVEMENTCHANNEL);									// Init channel
+	PlayAnim(CurrentAnimSeq, , , BLENDMOVEMENTCHANNEL);									// Init channel
 	AnimBlendParams(BLENDMOVEMENTCHANNEL, 1.0);											// Set Blend to 100%
 	ForceAnimParams(BLENDMOVEMENTCHANNEL, CurrentAnimSeq, CurrentFrame, CurrentRate);	// Set frame and rate
 	AnimBlendToAlpha(BLENDMOVEMENTCHANNEL, 0.0, 0.3);									// Fade to 0
@@ -5368,7 +5368,7 @@ state s_FallToDeath
 	event AnimEnd(int Channel)
 	{
 		if (GetAnimName() == ADeathLadder)
-			LoopAnimOnly('FallStNmBk0',,0.1f);
+			LoopAnimOnly('FallStNmBk0', , 0.1f);
 	}
 }
 
@@ -5399,7 +5399,7 @@ state s_Grabbed
 
 		if ((damageType == None) && (!bNoBlood))
 		{
-			Spawn(class'EBloodSplat', self,, HitLocation, Rotator(Normal(momentum)));
+			Spawn(class'EBloodSplat', self, , HitLocation, Rotator(Normal(momentum)));
 		}
 
 		if (PillTag == 0)
@@ -5499,7 +5499,7 @@ function SetupNPCCarry(EPawn p)
 
 	PlayAnimOnly('CaryCrAlUp0', , 0.1);
 
-	PlayAnim(CurrentAnimSeq,,,BLENDMOVEMENTCHANNEL);									// Init channel
+	PlayAnim(CurrentAnimSeq, , , BLENDMOVEMENTCHANNEL);									// Init channel
 	AnimBlendParams(BLENDMOVEMENTCHANNEL, 1.0);											// Set Blend to 100%
 	ForceAnimParams(BLENDMOVEMENTCHANNEL, CurrentAnimSeq, CurrentFrame, CurrentRate);	// Set frame and rate
 	AnimBlendToAlpha(BLENDMOVEMENTCHANNEL, 0.0, 0.5);									// Fade to 0
@@ -5569,7 +5569,7 @@ state s_Carried
 
 		// Blood effect
 		if ((damageType == None) && (!bNoBlood))
-			Spawn(class'EBloodSplat', self,, HitLocation, Rotator(Normal(momentum)));
+			Spawn(class'EBloodSplat', self, , HitLocation, Rotator(Normal(momentum)));
 
 		// Check to be sure there is a pill .. else, use body pill
 		if (PillTag == 0)
@@ -5657,7 +5657,7 @@ state s_Electrocuted extends s_Inert
 Begin:
     Bark_Type = BARK_HitElectric;
     PlaySound(Sounds_Barks,SLOT_Barks);
-	LoopAnimOnly('ElecStAlNt0',, 0.1);
+	LoopAnimOnly('ElecStAlNt0', , 0.1);
 	Sleep(1.0f);
 
 	// So fall on ground animation

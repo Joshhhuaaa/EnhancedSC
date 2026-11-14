@@ -77,7 +77,7 @@ function Destructed()
 	// make liquid disappear
 	for (i = 0; i < LiquidFlasks.Length; i++)
 	{
-		Spawn(class'ESmallFire', self,, LiquidFlasks[i].Location);
+		Spawn(class'ESmallFire', self, , LiquidFlasks[i].Location);
 
 		LiquidFlasks[i].Emitters[0].FadeOut = true;
 		LiquidFlasks[i].Emitters[0].FadeOutFactor.X = 1.0;
@@ -165,7 +165,7 @@ auto state s_Normal
 
 				// Spawn spill
 				Spills.Length = Spills.Length + 1;
-				Spills[Spills.Length - 1].Spill = spawn(SpillEmitterClass, self,, HitLocation, LiquidRotation);
+				Spills[Spills.Length - 1].Spill = spawn(SpillEmitterClass, self, , HitLocation, LiquidRotation);
 				Spills[Spills.Length - 1].Level = HitLevel;
 				// If a texture has been specified, change it
 				if (SpillTexture != None)
@@ -186,12 +186,12 @@ auto state s_Normal
 						//Log("traceNormal"@traceNormal@" hitactor"@hitActor);
 
 						LiquidFlasks.Length = LiquidFlasks.Length + 1;
-						LiquidFlasks[LiquidFlasks.Length - 1] = spawn(FlaskEmitterClass, self,, traceHit + traceNormal);
+						LiquidFlasks[LiquidFlasks.Length - 1] = spawn(FlaskEmitterClass, self, , traceHit + traceNormal);
 						// If a texture has been specified, change it
 						if (FlaskTexture != None)
 							LiquidFlasks[LiquidFlasks.Length - 1].Emitters[0].Texture = FlaskTexture;
 
-						FlaskVolume = spawn(class'EVolumeTrigger', self,, traceHit + traceNormal);
+						FlaskVolume = spawn(class'EVolumeTrigger', self, , traceHit + traceNormal);
 						FlaskVolume.TriggerType	 = TT_Shoot;
 						FlaskVolume.bHidden		 = false;
 						FlaskVolume.bLiquid		 = true;
@@ -220,7 +220,7 @@ auto state s_Normal
 				PlaySound(HitSound[0], SLOT_SFX);
 
 			if (HitEffectClass != None)
-				Spawn(HitEffectClass,,,HitLocation - Normal(HitLocation - Location));
+				Spawn(HitEffectClass, , , HitLocation - Normal(HitLocation - Location));
 		}
 
 		// Always send TakeDamage event for go msg

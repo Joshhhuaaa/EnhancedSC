@@ -75,7 +75,7 @@ function PostBeginPlay()
 
 	if (InitialState != 'BumpOpenTimed')
 	{
-		MyKnob = spawn(class'EKnob', self,, DoorPos);
+		MyKnob = spawn(class'EKnob', self, , DoorPos);
 		MyKnob.SetStaticMesh(None);
 		Myknob.setBase(self);
 	}

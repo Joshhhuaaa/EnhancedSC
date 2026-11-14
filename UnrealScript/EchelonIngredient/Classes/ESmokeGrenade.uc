@@ -35,7 +35,7 @@ state s_Flying
 
 		PlaySound(Sound'FisherEquipement.Play_GasGrenadeExplosion', SLOT_SFX);
 		AddSoundRequest(Sound'FisherEquipement.Stop_GasGrenadeExplosion', SLOT_SFX, 4.0f);
-		Smoke = spawn(class'ESmokeCloud', self,, Location + (vect(2,0,0)>>Rotation));
+		Smoke = spawn(class'ESmokeCloud', self, , Location + (vect(2,0,0)>>Rotation));
 
 		SetTimer(0.2f, true);
 	}

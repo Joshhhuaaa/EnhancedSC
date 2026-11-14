@@ -73,7 +73,7 @@ function bool IsAvailable()
 	local Actor TraceHit;
 
 	// Dont check pawns
-	TraceHit = Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.Location, Location, true,,,, true);
+	TraceHit = Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.Location, Location, true, , , , true);
 
 	//log("	IsAvailable 0 -- HitActor : " $ TraceHit $ "  HitLocation :  " $ HitLocation $ "  TRACE from : " $ InteractionPlayerController.Pawn.Location $ " to : " $ Location);
 
@@ -82,7 +82,7 @@ function bool IsAvailable()
 		return true;
 
 	// Else check with higher point on player's body
-	TraceHit = Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.ToWorld(0.7f * InteractionPlayerController.Pawn.CollisionHeight * Vect(0,0,1)), Location, true,,,, true);
+	TraceHit = Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.ToWorld(0.7f * InteractionPlayerController.Pawn.CollisionHeight * Vect(0,0,1)), Location, true, , , , true);
 
 	//log("	IsAvailable 1 -- HitActor : " $ TraceHit $ "  HitLocation :  " $ HitLocation $ "  TRACE from : " $ InteractionPlayerController.Pawn.Location $ " to : " $ Location);
 

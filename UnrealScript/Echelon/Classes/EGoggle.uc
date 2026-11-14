@@ -72,7 +72,7 @@ function bool ForceGoggleUp()
 
 	if (Epc.CanSwitchGoggleManually())
 	{
-		Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle',,,Epc.ePawn.PERSONALITYCHANNEL,true);
+		Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL,true);
 		Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.3);
 	}
 	else
@@ -105,7 +105,7 @@ auto state GoggleUp
 		//Log("Play anim goggle down");
 		if (Epc.CanSwitchGoggleManually())
 		{
-			Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle',,,Epc.ePawn.PERSONALITYCHANNEL);
+			Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL);
 			Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.3);
 		}
 		else
@@ -139,7 +139,7 @@ state GoggleDown
 			speed = 10;
 
 		// move goggle bone down on the eyes
-		Epc.ePawn.SetBoneRotation('BGoggles',Rot(0,0,-5400),,speed,,0.01);
+		Epc.ePawn.SetBoneRotation('BGoggles',Rot(0,0,-5400), , speed, , 0.01);
 	}
 
 	function EndState()
@@ -151,7 +151,7 @@ state GoggleDown
 			speed = 30;
 
 		// move goggles up on the head
-		Epc.ePawn.SetBoneRotation('BGoggles',Rot(0,0,-5400),,,speed,1);
+		Epc.ePawn.SetBoneRotation('BGoggles',Rot(0,0,-5400), , , speed,1);
 	}
 
 	function SwitchGoggle(int NewRenderingMode)
@@ -171,7 +171,7 @@ state GoggleDown
 			//Log("Play anim goggle up");
 			if (Epc.CanSwitchGoggleManually())
 			{
-				Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle',,,Epc.ePawn.PERSONALITYCHANNEL,true);
+				Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL,true);
 				Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.3);
 			}
 			else

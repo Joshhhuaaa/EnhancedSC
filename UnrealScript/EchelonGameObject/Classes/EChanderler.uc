@@ -24,7 +24,7 @@ function SpawnPart(vector Offset, float Scale)
 	local EChanderlerPart Part;
 	local int i;
 
-	Part = spawn(class'EChanderlerPart', self,, ToWorld(DrawScale * Offset));
+	Part = spawn(class'EChanderlerPart', self, , ToWorld(DrawScale * Offset));
 	Part.SetDrawScale(Scale);
 	Part.bAcceptsProjectors = false;
 

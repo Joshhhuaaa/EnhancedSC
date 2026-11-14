@@ -1040,7 +1040,7 @@ function DrawStealthMeter(ECanvas Canvas)
     xPos = SCREEN_END_X - eGame.HUD_OFFSET_X - ITEMBOX_WIDTH_L;
     yPos = SCREEN_END_Y - eGame.HUD_OFFSET_Y - ITEMBOX_HEIGHT_L * 2 - ITEMBOX_HEIGHT_B - SPACE_BETWEEN_BOX * 2 - SPACE_EXTRA_GOAL;
 
-	DrawBoxBorders(Canvas, xPos, yPos, ITEMBOX_WIDTH_L, ITEMBOX_HEIGHT_L,,true);
+	DrawBoxBorders(Canvas, xPos, yPos, ITEMBOX_WIDTH_L, ITEMBOX_HEIGHT_L, , true);
 
     xBkgPos = xPos + 5;
     yBkgPos = yPos + 6;

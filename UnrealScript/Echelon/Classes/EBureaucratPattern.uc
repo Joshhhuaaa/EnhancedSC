@@ -357,7 +357,7 @@ auto state idle
 
 SeePlayer:
 
-	log("SeePlayer -- Bureaucrat - "$Characters[1],,LPATTERN);
+	log("SeePlayer -- Bureaucrat - "$Characters[1], , LPATTERN);
 	PlayerIdentified();
     Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
@@ -369,7 +369,7 @@ SeePlayer:
 
 SeePlayerSurprised:
 
-	log("SeePlayerSurprised -- Bureaucrat - "$Characters[1],,LPATTERN);
+	log("SeePlayerSurprised -- Bureaucrat - "$Characters[1], , LPATTERN);
 	PlayerIdentified();
     Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
@@ -393,7 +393,7 @@ SeeUnconsciousBody:
     Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
 	Broadcast(1, BC_INFO_BARK_AWARE);
 	if (!ePawn(TriggerEvent.EventTarget).bNoUnconsciousRevival)
-		Goal(1, GOAL_InteractWith, 35,,,TriggerEvent.EventTarget,,,,,,MOVE_JogAlert);
+		Goal(1, GOAL_InteractWith, 35, , , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
 	Jump('Search_Location');
 
 
@@ -517,7 +517,7 @@ SeeObject:
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-	Reaction(1, 50,, REACT_MovingObject, TriggerEvent.EventTarget);
+	Reaction(1, 50, , REACT_MovingObject, TriggerEvent.EventTarget);
 	Broadcast(1, BC_SELF_DIRECTED);
 	Jump('Search_Location');
 
@@ -657,7 +657,7 @@ HearWallMineTick:
 
 TakeDamage:
 
-	log("TakeDamage -- Bureaucrat - "$Characters[1],,LPATTERN);
+	log("TakeDamage -- Bureaucrat - "$Characters[1], , LPATTERN);
 	PlayerIdentified();
 	ePawn(Characters[1].Pawn).StopAllVoicesActor();
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_HitByBullet;
@@ -683,10 +683,10 @@ FirstTimeAlerted:
 
 RunToAlarm:
 
-	log("EA1Npc - RunToAlarm"@Characters[1],,LPATTERN);
+	log("EA1Npc - RunToAlarm"@Characters[1], , LPATTERN);
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation,,TriggerEvent.EventTarget,,,,,,MOVE_JogAlert);
+	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
 	WaitForGoal(1,GOAL_InteractWith, 'RunAndHide_EnableMessages');
 	bRunningAlarm = false;
 	DisableMessages(false);
@@ -1048,14 +1048,14 @@ SearchFailed:
 	plog("SearchFailed");
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SearchFailedOther;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
-	Reaction(1, 50,, REACT_SearchFailed);
+	Reaction(1, 50, , REACT_SearchFailed);
 	GotoPatternState('Idle');
 
 
 SearchFailedAfterPlayerSeen:
 
 	plog("Search Failed after Player Already Seen.  Dammit.");
-	Reaction(1, 50,, REACT_SearchFailed);
+	Reaction(1, 50, , REACT_SearchFailed);
 	WaitForGoal(1, GOAL_Action);
 	ResetGoals(1);
 	GotoPatternState('Idle');
@@ -1066,7 +1066,7 @@ SearchFailedAfterPlayerSeen:
 ////////////////////////////////
 SeePlayer:
 
-	log("SeePlayer -- Bureaucrat - "$Characters[1],,LPATTERN);
+	log("SeePlayer -- Bureaucrat - "$Characters[1], , LPATTERN);
 	PlayerIdentified();
     ChangeState(1,'s_alert');
 	Broadcast(1, BC_BACKUP_RADIO_ATTACK);
@@ -1079,7 +1079,7 @@ SeePlayer:
 
 TakeDamage:
 
-	log("TakeDamage -- Bureaucrat - "$Characters[1],,LPATTERN);
+	log("TakeDamage -- Bureaucrat - "$Characters[1], , LPATTERN);
 	PlayerIdentified();
     ChangeState(1,'s_alert');
 	ePawn(Characters[1].Pawn).StopAllVoicesActor();
@@ -1090,7 +1090,7 @@ TakeDamage:
 
 SeePlayerSurprised:
 
-	log("SeePlayerSurprised -- Bureaucrat - "$Characters[1],,LPATTERN);
+	log("SeePlayerSurprised -- Bureaucrat - "$Characters[1], , LPATTERN);
 	PlayerIdentified();
     ChangeState(1,'s_alert');
 	Broadcast(1, BC_BACKUP_RADIO_ATTACK);
@@ -1150,7 +1150,7 @@ SeeUnconsciousBody:
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeUnconscious;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
-	Goal(1, GOAL_InteractWith, 35,,,TriggerEvent.EventTarget,,,,,,MOVE_JogAlert);
+	Goal(1, GOAL_InteractWith, 35, , , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
     Broadcast(1, BC_INFO_RADIO_AWARE);
 	Jump('UpdateSearch');
 
@@ -1285,11 +1285,11 @@ ReachArmedNPC:
 
 RunToAlarm:
 
-	log("EA1Npc - RunToAlarm"@Characters[1],,LPATTERN);
+	log("EA1Npc - RunToAlarm"@Characters[1], , LPATTERN);
 	ChangeState(1,'s_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation,,TriggerEvent.EventTarget,,,,,,MOVE_JogAlert);
+	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
 	WaitForGoal(1,GOAL_InteractWith, 'RunAndHide_EnableMessages');
 	bRunningAlarm = false;
 	DisableMessages(false);
@@ -1299,7 +1299,7 @@ RunToAlarm:
 Search_Location:
 
 	plog("Search_Location -- Search at Event Location THEN in Random Direction");
-	Goal_Search(1, 15, TriggerEvent.EventLocation,,false);
+	Goal_Search(1, 15, TriggerEvent.EventLocation, , false);
 	Jump('WaitSearch');
 
 RunAndHide_EnableMessages:
@@ -1322,7 +1322,7 @@ InfoBarkAware:
 
 	plog("InfoBarkAware");
 	ChangeState(1,'s_investigate');
-	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f),,,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
 
@@ -1330,7 +1330,7 @@ InfoBarkAlert:
 
 	plog("InfoBarkAlert");
 	ChangeState(1,'s_alert');
-	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f),,,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
 
@@ -1338,7 +1338,7 @@ InvestigateRequestFromGroupMember:
 
 	plog("InfoBarkAware");
 	ChangeState(1,'s_investigate');
-	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f),,,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
 
@@ -1566,7 +1566,7 @@ WaitRun:
 ReachArmedNPC:
 
 	plog("ReachArmedNPC");
-	Goal(1,GOAL_MoveTo, 15, GetNearestArmedNPC().Location,,,,,,,,MOVE_JogAlert);
+	Goal(1,GOAL_MoveTo, 15, GetNearestArmedNPC().Location, , , , , , , , MOVE_JogAlert);
 	//Goal_Charge(1,15,None,MOVE_JogAlert,true,GetNearestArmedNPC().Location,true);
 	WaitForGoal(1,GOAL_MoveTo,'AlarmBegin');
 	plog("Ask to another NPC for Help");
@@ -1598,11 +1598,11 @@ StartRun:
 
 RunToAlarm:
 
-	log("EA1Npc - RunToAlarm"@Characters[1],,LPATTERN);
+	log("EA1Npc - RunToAlarm"@Characters[1], , LPATTERN);
 	ChangeState(1,'s_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation,,TriggerEvent.EventTarget,,,,,,MOVE_JogAlert);
+	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
 	WaitForGoal(1,GOAL_InteractWith, 'RunAndHide_EnableMessages');
 	bRunningAlarm = false;
 	DisableMessages(false);

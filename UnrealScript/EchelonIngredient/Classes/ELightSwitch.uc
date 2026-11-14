@@ -11,7 +11,7 @@ function PostBeginPlay()
 {
     local int i;
 
-	Button = spawn(class'EGameplayObject', self,, ToWorld(ButtonOffset));
+	Button = spawn(class'EGameplayObject', self, , ToWorld(ButtonOffset));
 	if (Button == None)
 		log("Problem with ELightSwitch"@self@"spawning button");
 	Button.SetStaticMesh(ButtonMesh);

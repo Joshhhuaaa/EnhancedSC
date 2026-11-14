@@ -187,7 +187,7 @@ SeeDeadBody:
 MasterIncapacitated:
 
 	plog("MasterIncapacitated");
-    Goal(1, GOAL_Wait, 2, TriggerEvent.EventTarget.Location,,,,'LookStNmUp0',,,,MOVE_JogAlert);
+    Goal(1, GOAL_Wait, 2, TriggerEvent.EventTarget.Location, , , , 'LookStNmUp0', , , , MOVE_JogAlert);
     //Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
     //Broadcast(1, BC_BACKUP_BARK_INVESTIGATE);
     //ePawn(Characters[1].Pawn).PlayDogHit();
@@ -348,7 +348,7 @@ WaitSearch:
 SearchFailed:
 
 	plog("SearchFailed");
-	Goal_Stop(1, 14, 2.0f,, MOVE_WalkNormal);
+	Goal_Stop(1, 14, 2.0f, , MOVE_WalkNormal);
 	GotoPatternState('Idle');
 
 
@@ -356,8 +356,8 @@ SmellPointFound:
 
 	plog("SmellPointFound");
 	ResetGoals(1);
-	Goal_Stop(1, 14, 1.0f,, MOVE_Search,, AlertLocation);
-	Goal(1,GOAL_MoveTo, 9, AlertLocation,,,,,,,,MOVE_Search);
+	Goal_Stop(1, 14, 1.0f, , MOVE_Search, , AlertLocation);
+	Goal(1,GOAL_MoveTo, 9, AlertLocation, , , , , , , , MOVE_Search);
 	Jump('WaitSearch');
 
 
@@ -382,8 +382,8 @@ Search_Location:
 	plog("Search_Location -- Search at Smell Point Location");
 
 	ResetGoals(1);
-	Goal_Stop(1, 14, 1.0f,, MOVE_Search,, TriggerEvent.EventLocation);
-	Goal(1,GOAL_MoveTo, 9,TriggerEvent.EventLocation ,,,,,,,,MOVE_Search);
+	Goal_Stop(1, 14, 1.0f, , MOVE_Search, , TriggerEvent.EventLocation);
+	Goal(1,GOAL_MoveTo, 9,TriggerEvent.EventLocation , , , , , , , , MOVE_Search);
 	Jump('WaitSearch');
 
 
@@ -397,7 +397,7 @@ AttackRequest:
 MasterIncapacitated:
 
 	plog("MasterIncapacitated");
-    Goal(1, GOAL_Wait, 2, TriggerEvent.EventTarget.Location,,,,'LookStNmUp0',,,,MOVE_JogAlert);
+    Goal(1, GOAL_Wait, 2, TriggerEvent.EventTarget.Location, , , , 'LookStNmUp0', , , , MOVE_JogAlert);
     //Broadcast(1, BC_BACKUP_BARK_INVESTIGATE);
 	End();
 
@@ -565,7 +565,7 @@ AfterChargeFailed:
 		if ((VSize(Characters[0].Pawn.Location - Characters[1].Pawn.Location) > 500))
 		{
 			NumberOfTry = 0;
-			Goal_Charge(1,15,Characters[0].Pawn,MOVE_JogAlert,,BestDest);
+			Goal_Charge(1,15,Characters[0].Pawn,MOVE_JogAlert, , BestDest);
 	Jump('WaitCharge');
 		}
 		else
@@ -644,7 +644,7 @@ PlayerLost:
 	plog("PlayerLost");
 	ResetGoals(1);
 	bCharge = 1;
-	Goal_Charge(1,15,Characters[0].Pawn,MOVE_JogAlert,,,,);
+	Goal_Charge(1,15,Characters[0].Pawn,MOVE_JogAlert, , , ,);
 	Jump('WaitCharge');
 
 

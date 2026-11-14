@@ -366,7 +366,7 @@ function SpawnWallHit(Actor HitActor, vector HitLocation, vector HitNormal, Mate
 		BulletMaterial		= HitMaterial;
 		projRot				= Rotator(HitNormal);
 		projRot.Roll		= FRand() * 65536;
-		Spark				= spawn(class'EWallHit', self,, HitLocation + HitNormal, projRot);
+		Spark				= spawn(class'EWallHit', self, , HitLocation + HitNormal, projRot);
 		Spark.HitMaterial	= HitMaterial;
 		Spark.HitActor		= HitActor;
 		Spark.SndBullet		= BulletSound;

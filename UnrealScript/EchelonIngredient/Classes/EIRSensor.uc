@@ -26,7 +26,7 @@ function PostBeginPlay()
 			Log(self$" ERROR: EIRSensor Receiver's Type is not a IRT_Receiver");
 
 		// Create laser
-		Laser = spawn(class'EGameplayObject', self,,,Rotator(Receiver.Location - Location));
+		Laser = spawn(class'EGameplayObject', self, , , Rotator(Receiver.Location - Location));
 		if (Laser == None)
 			Log(self$" ERROR: Can't create Laser for EIRSensor");
 		Laser.SetStaticMesh(StaticMesh'EGO_OBJ.GenObjGO.GO_Laser');

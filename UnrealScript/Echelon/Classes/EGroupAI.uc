@@ -1215,9 +1215,9 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 	}
 
 	if (S == "")
-		log("GROUPAI RECEIVING Callback:  " $ Event.EventType @ " from AICONTROLLER(Pawn) : " $ Instigator.Pawn,,LPATTERN);
+		log("GROUPAI RECEIVING Callback:  " $ Event.EventType @ " from AICONTROLLER(Pawn) : " $ Instigator.Pawn, , LPATTERN);
 	else
-		log("GROUPAI RECEIVING Callback:  " $ S @ " from AICONTROLLER(Pawn) : " $ Instigator.Pawn,,LPATTERN);
+		log("GROUPAI RECEIVING Callback:  " $ S @ " from AICONTROLLER(Pawn) : " $ Instigator.Pawn, , LPATTERN);
 
 	//avoid greetings to break the scripted pattern
 	if ((Event.EventType == AI_SEE_NPC) && (ScriptedPattern != none))
@@ -1370,7 +1370,7 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 				bPlayerDeadSent = true;
 
 				//who's the nearest member from the player
-				AI = GetClosestMember(Instigator.eGame.pPlayer.EPawn.Location,,true);
+				AI = GetClosestMember(Instigator.eGame.pPlayer.EPawn.Location, , true);
 
 				if (AI.Pattern != None)
 				{

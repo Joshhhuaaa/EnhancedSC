@@ -720,7 +720,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector Hitlocation, vector Hi
 
 	// Blood effect
 	if (damageType == None)
-		Spawn(class'EBloodSplat', self,, HitLocation, Rotator(Normal(momentum)));
+		Spawn(class'EBloodSplat', self, , HitLocation, Rotator(Normal(momentum)));
 
 	// Check to be sure there is a pill .. else, use body pill
 	if (PillTag == 0)

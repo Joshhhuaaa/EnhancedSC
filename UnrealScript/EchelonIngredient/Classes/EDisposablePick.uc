@@ -23,7 +23,7 @@ function PlaceOnDoor()
 	if (Door.GetPawnSide(Controller.Pawn) != ESide_Front)
 		Y = -Y;
 
-	E = spawn(class'EBreakLockEmitter', self,,Door.MyKnob.Location - 10 * Y);
+	E = spawn(class'EBreakLockEmitter', self, , Door.MyKnob.Location - 10 * Y);
 	E.SetBase(Door);
 
 	E.PlaySound(Sound'FisherFoley.Play_DisposalPick', SLOT_SFX);

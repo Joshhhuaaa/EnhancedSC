@@ -274,7 +274,7 @@ final function FireWeapon()
 	//
 	if (MuzzleFlashClass != None)
 	{
-		f = Spawn(MuzzleFlashClass, self,, ToWorld(MuzzleOffset));
+		f = Spawn(MuzzleFlashClass, self, , ToWorld(MuzzleOffset));
 		f.SetBase(self);
 		// Make it live for 1 frame
 		f.LifeSpan = 0.01;
@@ -353,7 +353,7 @@ function SpawnWallHit(Actor HitActor, vector HitLocation, vector HitNormal, Mate
 		BulletMaterial		= HitMaterial;
 		projRot				= Rotator(HitNormal);
 		projRot.Roll		= FRand() * 65536;
-		Spark				= Spawn(class'EWallHit', Controller(owner).Pawn,, HitLocation+HitNormal, projRot);
+		Spark				= Spawn(class'EWallHit', Controller(owner).Pawn, , HitLocation+HitNormal, projRot);
 		Spark.hitMaterial	= HitMaterial;
         Spark.HitActor		= HitActor;
 		Spark.SndBullet		= BulletSound;

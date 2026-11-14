@@ -65,7 +65,7 @@ function UploadDataToPDA()
 	if (Goals.Length > 0)
 	{
 		for (i = 0; i < Goals.Length; i++)
-			Epc.AddGoal(Goals[i].GoalID, "", MemoryTextSection, Goals[i].GoalStringID, "Localization\\MemoryStick",, "", MemoryTextSection, Goals[i].GoalStringID, "Localization\\MemoryStick");
+			Epc.AddGoal(Goals[i].GoalID, "", MemoryTextSection, Goals[i].GoalStringID, "Localization\\MemoryStick", , "", MemoryTextSection, Goals[i].GoalStringID, "Localization\\MemoryStick");
 
         if (Goals.Length > 1)
 		    Epc.SendTransmissionMessage(Goals.Length $ " " $ Localize("HUD", "Goals", "Localization\\HUD") $ " " $ Localize("HUD", "Added", "Localization\\HUD"), TR_INVENTORY);

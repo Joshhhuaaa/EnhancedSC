@@ -620,7 +620,7 @@ RequestTakeCover:
 TakeCoverAndWait:
 
 	plog("TakeCoverAndWait");
-	Goal_MoveTo(1, 35, CoverLocation, MOVE_JogAlert,,MOVE_JogAlert);
+	Goal_MoveTo(1, 35, CoverLocation, MOVE_JogAlert, , MOVE_JogAlert);
 	Goal_Stop(1, 34,10f +  RandBias(0.85, 5.75f), Characters[0].Pawn, MOVE_JogAlert);
 	GotoPatternState('TakeCover', 'WaitCover');
 
@@ -832,7 +832,7 @@ SeeUnconsciousBody:
 	Broadcast(1, BC_INFO_RADIO_AWARE);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
 	if (!ePawn(TriggerEvent.EventTarget).bNoUnconsciousRevival)
-		Goal(1, GOAL_InteractWith, 35,,,TriggerEvent.EventTarget,,,,,,MOVE_JogAlert);
+		Goal(1, GOAL_InteractWith, 35, , , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
 	Jump('Search_Location');
 
 SeeDeadBody:
@@ -930,7 +930,7 @@ SeeDeadBodyCold:
 TurnSwitchOn:
 
 	plog("LightsShotOut -- bark and look around nervously, NO SEARCH.");
-	Goal(1, GOAL_InteractWith, 20,,,TriggerEvent.EventTarget,,,,,1.0);
+	Goal(1, GOAL_InteractWith, 20, , , TriggerEvent.EventTarget, , , , , 1.0);
 	Jump('Search_Location');
 
 
@@ -941,7 +941,7 @@ SeeObject:
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Broadcast(1, BC_SELF_DIRECTED);
-	Reaction(1, 50,, REACT_MovingObject, TriggerEvent.EventTarget);
+	Reaction(1, 50, , REACT_MovingObject, TriggerEvent.EventTarget);
 	if (VSize(TriggerEvent.EventTarget.Velocity) > 10.0f)
 		Jump('Search_Origin');
 	else
@@ -953,7 +953,7 @@ SeeAirCamera:
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-	Reaction(1, 51,, REACT_MovingObject, TriggerEvent.EventTarget);		// specify target so we 'watch' the object if it's moving
+	Reaction(1, 51, , REACT_MovingObject, TriggerEvent.EventTarget);		// specify target so we 'watch' the object if it's moving
 	Goal_MoveTo(1, 21, TriggerEvent.EventTarget.Location + vector(TriggerEvent.EventTarget.Rotation) * 100.0f, MOVE_WalkAlert);
 	Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeUnknownPerson);
 
@@ -980,7 +980,7 @@ SeeDisabledMachinery:
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
 	Broadcast(1, BC_INFO_RADIO_AWARE);
 	Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_BrokenObject);
-	Goal(1, GOAL_InteractWith, 35,,,TriggerEvent.EventTarget);
+	Goal(1, GOAL_InteractWith, 35, , , TriggerEvent.EventTarget);
 	End();
 
 
@@ -1053,7 +1053,7 @@ SeeWallMine:
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;               // Now replaces BARK_SeeWallMine
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
 	Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeWallMine);
-	Goal(1, GOAL_InteractWith, 35,,,TriggerEvent.EventTarget);			// TODO : Set MoveFlag so we move VERY slowly ...
+	Goal(1, GOAL_InteractWith, 35, , , TriggerEvent.EventTarget);			// TODO : Set MoveFlag so we move VERY slowly ...
 	Jump('Search_Directional');
 
 LightsTurnedOff:
@@ -1317,7 +1317,7 @@ AlarmSearch:
     ChangeState(1,'s_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 9,TriggerEvent.EventLocation,,TriggerEvent.EventTarget,,,,true,,MOVE_JogAlert);
+	Goal(1,GOAL_InteractWith, 9,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , true, , MOVE_JogAlert);
 	WaitForGoal(1,GOAL_InteractWith);
 	bRunningAlarm = false;
 	DisableMessages(false);
@@ -1329,7 +1329,7 @@ InvestigateRequestFromGroupMember:
 	plog("InvestigateRequestFromGroupMember");
 	ResetGoals(1);
 	ChangeState(1,'s_investigate');
-	Goal_Stop(1, 50, 1.0f +  RandBias(0.50, 2.0f),, MOVE_Search,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 1.0f +  RandBias(0.50, 2.0f), , MOVE_Search, , TriggerEvent.EventLocation);
     if (ePawn(Characters[1].Pawn).ICanBark())
 	{
 		ePawn(Characters[1].Pawn).Bark_Type = BARK_CombArea;
@@ -1346,10 +1346,10 @@ InfoBarkAware:
 
 	plog("InfoBarkAware");
 	ChangeState(1,'s_investigate');
-	Goal_Stop(1, 50, 2.5f +  RandBias(0.50, 2.5f),,,,TriggerEvent.EventLocation);
-	Goal(1,GOAL_Action, 7,,,,, 'LookStNmRt0',);
-	Goal(1,GOAL_Action, 8,,,,, 'LookStNmRt0',);
-	Goal(1,GOAL_Action, 9,,,,, 'LookStNmLt0',);
+	Goal_Stop(1, 50, 2.5f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
+	Goal(1,GOAL_Action, 7, , , , , 'LookStNmRt0',);
+	Goal(1,GOAL_Action, 8, , , , , 'LookStNmRt0',);
+	Goal(1,GOAL_Action, 9, , , , , 'LookStNmLt0',);
 
 	End();
 
@@ -1358,7 +1358,7 @@ InfoBarkAlert:
 
 	plog("InfoBarkAlert");
 	ChangeState(1,'s_alert');
-	Goal_Stop(1, 50, 2.5f +  RandBias(0.50, 2.5f),,,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 2.5f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	End();
 
 
@@ -1399,7 +1399,7 @@ AlarmAttack:
     ChangeState(1,'s_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation,,TriggerEvent.EventTarget,,,,true,,MOVE_JogAlert);
+	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , true, , MOVE_JogAlert);
 	WaitForGoal(1,GOAL_InteractWith);
 	bRunningAlarm = false;
 	DisableMessages(false);
@@ -2119,7 +2119,7 @@ SearchFailedAfterPlayerSeen:
 	plog("Search Failed after Player Already Seen.  Dammit.");
     ePawn(Characters[1].Pawn).Bark_Type = BARK_SearchFailedPlayer;
     Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
-    Reaction(1, 9,, REACT_SearchFailed);
+    Reaction(1, 9, , REACT_SearchFailed);
 	WaitForGoal(1, GOAL_Action);
 	ResetGoals(1);
 	SetPostAttackBehavior(1);
@@ -2138,7 +2138,7 @@ SearchFailed:
 	    ePawn(Characters[1].Pawn).Bark_Type = BARK_SearchFailedOther;
     bSearchWasDogTriggered = false;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
-	Reaction(1, 50,, REACT_SearchFailed);
+	Reaction(1, 50, , REACT_SearchFailed);
 	GotoPatternState('Idle');
 
 
@@ -2257,7 +2257,7 @@ InfoBarkAware:
 
 	plog("InfoBarkAware");
 	ChangeState(1,'s_investigate');
-	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f),,,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
 
@@ -2265,7 +2265,7 @@ InfoBarkAlert:
 
 	plog("InfoBarkAlert");
 	ChangeState(1,'s_alert');
-	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f),,,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
 
@@ -2336,7 +2336,7 @@ InvestigateRequestFromGroupMember:
 
     plog("InvestigateRequestFromGroupMember");
 	ChangeState(1,'s_investigate');
-	Goal_Stop(1, 50, 1.0f +  RandBias(0.50, 2.0f),, MOVE_Search,,TriggerEvent.EventLocation);
+	Goal_Stop(1, 50, 1.0f +  RandBias(0.50, 2.0f), , MOVE_Search, , TriggerEvent.EventLocation);
     if (ePawn(Characters[1].Pawn).ICanBark())
 	{
 		ePawn(Characters[1].Pawn).Bark_Type = BARK_CombArea;
@@ -2379,7 +2379,7 @@ SeeLiveGrenadeB:
 TakeCoverAndWait:
 
 	plog("TakeCoverAndWait");
-	Goal_MoveTo(1, 36, CoverLocation, MOVE_JogAlert,,MOVE_JogAlert);
+	Goal_MoveTo(1, 36, CoverLocation, MOVE_JogAlert, , MOVE_JogAlert);
 	Goal_Stop(1, 35,10f +  RandBias(0.85, 5.75f), Characters[0].Pawn, MOVE_JogAlert);
 	GotoPatternState('TakeCover', 'WaitCover');
 
@@ -2404,7 +2404,7 @@ SeeUnconsciousBody:
     if (!ePawn(TriggerEvent.EventTarget).bNoUnconsciousRevival)
 	{
 		LastRevive = Level.TimeSeconds;
-	    Goal(1, GOAL_InteractWith, 35,,,TriggerEvent.EventTarget,,,,,,MOVE_JogAlert);
+	    Goal(1, GOAL_InteractWith, 35, , , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
 	}
 	Broadcast(1, BC_INFO_RADIO_AWARE);
 	Jump('Search_Location');
@@ -2507,7 +2507,7 @@ SeeDeadBodyCold:
 TurnSwitchOn:
 
 	plog("TurnSwitchOn");
-	Goal(1, GOAL_InteractWith, 24,,,TriggerEvent.EventTarget,,,,,1.0);
+	Goal(1, GOAL_InteractWith, 24, , , TriggerEvent.EventTarget, , , , , 1.0);
 	Jump('Search_Location');
 
 
@@ -2518,7 +2518,7 @@ SeeWallMine:
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;               // Replaces BARK_SeeWallMine
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
 	Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeWallMine);
-	Goal(1, GOAL_InteractWith, 14,,,TriggerEvent.EventTarget);			// TODO : Set MoveFlag so we move VERY slowly ...
+	Goal(1, GOAL_InteractWith, 14, , , TriggerEvent.EventTarget);			// TODO : Set MoveFlag so we move VERY slowly ...
 	Jump('UpdateSearchTime');
 
 SeeFootprints:
@@ -2539,7 +2539,7 @@ SeeObject:
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-	Reaction(1, 50,, REACT_MovingObject, TriggerEvent.EventTarget);		// specify target so we 'watch' the object if it's moving
+	Reaction(1, 50, , REACT_MovingObject, TriggerEvent.EventTarget);		// specify target so we 'watch' the object if it's moving
 	Broadcast(1, BC_SELF_DIRECTED);
 	if (VSize(TriggerEvent.EventTarget.Velocity) > 10.0f)
 		Jump('Search_Origin');
@@ -2552,7 +2552,7 @@ SeeAirCamera:
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
 	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-	Reaction(1, 51,, REACT_MovingObject, TriggerEvent.EventTarget);		// specify target so we 'watch' the object if it's moving
+	Reaction(1, 51, , REACT_MovingObject, TriggerEvent.EventTarget);		// specify target so we 'watch' the object if it's moving
 	Goal_MoveTo(1, 36, TriggerEvent.EventTarget.Location + vector(TriggerEvent.EventTarget.Rotation) * 100.0f, MOVE_WalkAlert);
 	Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeUnknownPerson);
 	Broadcast(1, BC_SELF_DIRECTED);
@@ -2691,9 +2691,9 @@ Search_Location:
 
 	plog("Search_Location -- Search at Event Location THEN in Random Direction");
 	if (bExplosionStimuli)
-		Goal_Search(1, 15, TriggerEvent.EventLocation,,false,,MOVE_JogAlert);
+		Goal_Search(1, 15, TriggerEvent.EventLocation, , false, , MOVE_JogAlert);
 	else
-	Goal_Search(1, 15, TriggerEvent.EventLocation,,false);
+	Goal_Search(1, 15, TriggerEvent.EventLocation, , false);
 	bExplosionStimuli = false;
 
     CheckLightSwitchVolumeAndAdd(1, TriggerEvent.EventLocation);
@@ -2702,7 +2702,7 @@ Search_Location:
 Search_LocationFocus:
 
 	plog("Search_Location -- Search Location with focus switching");
-	Goal_Search(1, 15, TriggerEvent.EventLocation,,true);
+	Goal_Search(1, 15, TriggerEvent.EventLocation, , true);
     CheckLightSwitchVolumeAndAdd(1, TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
@@ -2710,7 +2710,7 @@ Search_LocationFocus:
 Search_Directional:
 
 	plog("Search_Directional -- Search in DIRECTION OF EVENT from current pawn location");
-	Goal_Search(1, 15,, TriggerEvent.EventLocation - Characters[1].Pawn.Location, false);
+	Goal_Search(1, 15, , TriggerEvent.EventLocation - Characters[1].Pawn.Location, false);
     CheckLightSwitchVolumeAndAdd(1, TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
@@ -2718,7 +2718,7 @@ Search_Directional:
 Search_Origin:
 
 	plog("Search_Origin -- Search at ORIGIN of the event");
-	Goal_Search(1, 15, TriggerEvent.EventTarget.Instigator.Location,, false);
+	Goal_Search(1, 15, TriggerEvent.EventTarget.Instigator.Location, , false);
     CheckLightSwitchVolumeAndAdd(1, TriggerEvent.EventTarget.Instigator.Location);
 	Jump('WaitSearch');
 
@@ -2726,7 +2726,7 @@ Search_Origin:
 Search_GeneralDirection:
 
 	plog("Search_GeneralDirection -- In Direction of Event");
-	Goal_Search(1, 15,, TriggerEvent.EventTarget.Instigator.Location - TriggerEvent.EventLocation, true);
+	Goal_Search(1, 15, , TriggerEvent.EventTarget.Instigator.Location - TriggerEvent.EventLocation, true);
     CheckLightSwitchVolumeAndAdd(1, TriggerEvent.EventTarget.Instigator.Location);
 	Jump('WaitSearch');
 
@@ -2734,14 +2734,14 @@ Search_GeneralDirection:
 Search_General:
 
 	plog("Search_General -- Use Last Known Player Location OR Forward Direction");
-	Goal_Search(1, 15,,, true);
+	Goal_Search(1, 15, , , true);
 	Jump('WaitSearch');
 
 
 Search_CHEAT:
 
 	plog("Search_CHEAT -- Using Current Player Location as search key.   ** REPLACE **");
-	Goal_Search(1, 15,GetNearestNavPointLocation(),,false,,,Characters[0].Pawn);
+	Goal_Search(1, 15,GetNearestNavPointLocation(), , false, , , Characters[0].Pawn);
 	Jump('WaitSearch');
 
 
@@ -2760,7 +2760,7 @@ AlarmAttack:
     ChangeState(1,'s_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation,,TriggerEvent.EventTarget,,,,true,,MOVE_JogAlert);
+	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , true, , MOVE_JogAlert);
 	WaitForGoal(1,GOAL_InteractWith);
 	bRunningAlarm = false;
 	DisableMessages(false);
@@ -2774,7 +2774,7 @@ AlarmSearch:
 	ChangeState(1,'s_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation,,TriggerEvent.EventTarget,,,,true,,MOVE_JogAlert);
+	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , true, , MOVE_JogAlert);
 	WaitForGoal(1,GOAL_InteractWith);
 	bRunningAlarm = false;
 	DisableMessages(false);
@@ -3356,7 +3356,7 @@ TakeCoverAndChargeB:
     // MClarke test
     if (ePawn(Characters[1].Pawn).ICanBark())
 	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);*/
-	Goal_MoveTo(1, 15, CoverLocation, MOVE_JogAlert,,MOVE_JogAlert);
+	Goal_MoveTo(1, 15, CoverLocation, MOVE_JogAlert, , MOVE_JogAlert);
 	Goal_Attack(1, 14,5f +  RandBias(0.5, 10.75f), Characters[0].Pawn, MOVE_JogAlert,false);
 	//Goal_Charge(1,13,Characters[0].Pawn,MOVE_JogAlert);
 	//Jump('WaitChargeAttack');
@@ -3381,7 +3381,7 @@ PlayerZoneSeq:
 	ResetGoals(1);
 	SetFlags(bRunForAttackPoint,false);
 	Goal_MoveTo(1, 12, GetTargetLocation(1), MOVE_JogAlert, Characters[0].Pawn.Location, MOVE_JogAlert,false);
-	Goal_Attack(1, 10,2f +  RandBias(0.85, 5.75f), Characters[0].Pawn, MOVE_JogAlert,false,,GetTargetLocation(1),true);
+	Goal_Attack(1, 10,2f +  RandBias(0.85, 5.75f), Characters[0].Pawn, MOVE_JogAlert,false, , GetTargetLocation(1),true);
 	CheckIfCanThrowGrenade('ThrowGrenade');
 	Jump('WaitPlayerInZone');
 
@@ -3640,7 +3640,7 @@ TakeCoverAndChargeAfter:
 	plog("TakeCoverAndCharge - CoverLocation:  " $ CoverLocation);
 	ResetGoals(1);
 	bRunningCoverPoint = 1;
-	Goal_MoveTo(1, 15, CoverLocation, MOVE_JogAlert,,MOVE_JogAlert,true);
+	Goal_MoveTo(1, 15, CoverLocation, MOVE_JogAlert, , MOVE_JogAlert,true);
 	Goal_Attack(1, 14,5f +  RandBias(0.5, 4.75f), Characters[0].Pawn, MOVE_JogAlert,false);
 	//Goal_Charge(1,13,Characters[0].Pawn,MOVE_JogAlert);
 	//Jump('WaitChargeAttack');
@@ -3690,7 +3690,7 @@ Blocked:
 
 AfterBlocked:
 	plog("AfterBlocked");
-	Goal_MoveTo(1, 15, GetTargetLocation(1), MOVE_WalkAlert,,MOVE_WalkAlert,false);
+	Goal_MoveTo(1, 15, GetTargetLocation(1), MOVE_WalkAlert, , MOVE_WalkAlert,false);
 	Jump('WaitAttack');
 
 TryAttackPoint:
@@ -3761,7 +3761,7 @@ ThrowGrenade:
 
 	if (VSize(Characters[1].Pawn.Location - GetTargetLocation(1)) < 50)
 	{
-	Goal(1,GOAL_ThrowGrenade, 11,GrenadeLocation,GetTargetLocation(1),,,,,false,GrenadeTime);
+	Goal(1,GOAL_ThrowGrenade, 11,GrenadeLocation,GetTargetLocation(1), , , , , false,GrenadeTime);
 	WaitForGoal(1,GOAL_ThrowGrenade);
 	log("------------------------------------------ after goal throw grenade -------------------------------");
 	}

@@ -223,7 +223,7 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 function plog(coerce string S)
 {
 	log("P => " $ Characters[1].Pawn.Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S $
-		" -- " $ " EventTarget : " $ TriggerEvent.EventTarget $ " -- EventActor : " $ TriggerEvent.EventActor,,LPATTERN);
+		" -- " $ " EventTarget : " $ TriggerEvent.EventTarget $ " -- EventActor : " $ TriggerEvent.EventActor, , LPATTERN);
 }
 
 //---------------------------------------[David Kalina - 28 Nov 2001]-----
@@ -565,7 +565,7 @@ function Goal_Set(int							_CharacterIndex,
 		}
 	}
 
-	AI.AddGoal(_Type,_Priority,_Location,Focus,Target,_Tag,_Anim,,_Flag,_value,_MoveFlags,_Direction,_WaitFlags,_UpdatePlayerPos);
+	AI.AddGoal(_Type,_Priority,_Location,Focus,Target,_Tag,_Anim, , _Flag,_value,_MoveFlags,_Direction,_WaitFlags,_UpdatePlayerPos);
 
 }
 
@@ -640,7 +640,7 @@ function Goal_Default(int					_CharacterIndex,
 	if (_Type == GOAL_Attack)
 		bCharge = 0;
 
-	AI.ReplaceDefaultGoal(_Type,_Priority,_Location,Focus,Target,_Tag,_Anim,,_Flag,_value,_MoveFlags,_Direction,_WaitFlags);
+	AI.ReplaceDefaultGoal(_Type,_Priority,_Location,Focus,Target,_Tag,_Anim, , _Flag,_value,_MoveFlags,_Direction,_WaitFlags);
 }
 
 //--------------------------------------------------[Frederic Blais]-----
@@ -729,7 +729,7 @@ function Goal_Action(int CharIndex, int Priority, optional vector Focus, optiona
 {
 	bCharge = 0;
 	//CurrentVolume = None;
-	Goal(CharIndex, GOAL_Action, Priority,, Focus,,, Anim, Sounds,,,_MoveFlags,,,,_MoveFlags);
+	Goal(CharIndex, GOAL_Action, Priority, , Focus, , , Anim, Sounds, , , _MoveFlags, , , , _MoveFlags);
 }
 
 //---------------------------------------[David Kalina - 25 Mar 2002]-----
@@ -752,7 +752,7 @@ function Reaction(int CharIndex, int Priority, optional vector Focus, optional e
 
 	// if AnimB is specified, Goal Action will use it for blending
 	Characters[CharIndex].GetReactionAnim(Anim, AnimB, BlendAlpha, ReactionType);
-	EAIController(Characters[CharIndex]).AddGoal(GOAL_Action, Priority,, Focus,Target,,Anim,,,BlendAlpha,,,,,AnimB);
+	EAIController(Characters[CharIndex]).AddGoal(GOAL_Action, Priority, , Focus,Target, , Anim, , , BlendAlpha, , , , , AnimB);
 }
 
 //---------------------------------------[David Kalina - 18 Sep 2001]-----
@@ -797,7 +797,7 @@ function Goal_Search(int CharIndex,
 			else
 			{
 				bCharge = 0;
-				Goal(CharIndex, GOAL_Search, Priority, SearchLocation,,SearchTarget,,,,bFocusSwitching, SearchTime, _MoveFlags,,,SearchDirection);
+				Goal(CharIndex, GOAL_Search, Priority, SearchLocation, , SearchTarget, , , , bFocusSwitching, SearchTime, _MoveFlags, , , SearchDirection);
 			}
 		}
 	}
@@ -845,7 +845,7 @@ function Goal_Attack(int CharIndex, int Priority, float TimeToStop , Actor Attac
 
 	bCharge = 0;
 	//Goal(CharIndex, GOAL_Attack, Priority, AttackLocation,, AttackTarget,,,,,,_MoveFlags,,,,WaitFlags);
-	Goal(CharIndex, GOAL_Attack, Priority,_Location,,AttackTarget,,Anim,,flag,TimeToStop,WaitFlags,,,,WaitFlags);
+	Goal(CharIndex, GOAL_Attack, Priority,_Location, , AttackTarget, , Anim, , flag,TimeToStop,WaitFlags, , , , WaitFlags);
 }
 
 //------------------------------------------------------------------------
@@ -857,7 +857,7 @@ function Goal_SprayFire(int CharIndex, int Priority, float TimeToStop , Actor At
 {
 	bCharge = 0;
 	//Goal(CharIndex, GOAL_Attack, Priority, AttackLocation,, AttackTarget,,,,,,_MoveFlags,,,,WaitFlags);
-	Goal(CharIndex, Goal_SprayFire, Priority,,,AttackTarget,,,,flag,TimeToStop,WaitFlags,,,,WaitFlags);
+	Goal(CharIndex, Goal_SprayFire, Priority, , , AttackTarget, , , , flag,TimeToStop,WaitFlags, , , , WaitFlags);
 }
 
 //------------------------------------------------------------------------
@@ -868,7 +868,7 @@ function Goal_SprayFire(int CharIndex, int Priority, float TimeToStop , Actor At
 function Goal_Stop(int CharIndex, int Priority, float TimeToStop, optional Actor FocusActor, optional MoveFlags WaitFlags, optional bool flag, optional Vector FocusLocation)
 {
 	bCharge = 0;
-	Goal(CharIndex, GOAL_Stop, Priority,,FocusLocation,FocusActor,,,,flag,TimeToStop,WaitFlags,,,,WaitFlags);
+	Goal(CharIndex, GOAL_Stop, Priority, , FocusLocation,FocusActor, , , , flag,TimeToStop,WaitFlags, , , , WaitFlags);
 }
 
 //------------------------------------------------------------------------
@@ -894,9 +894,9 @@ function Goal_MoveTo(int CharIndex, int Priority, vector Location, MoveFlags _Mo
 	//if (VSize(Location - EAIController(Characters[CharIndex]).ePawn.Location) > 100.0f)
 
 	if (_attack)
-		Goal(CharIndex, GOAL_MoveAndAttack, Priority, Location, Focus,characters[0].Pawn,,,,true,,_MoveFlags,,,,WaitFlags);
+		Goal(CharIndex, GOAL_MoveAndAttack, Priority, Location, Focus,characters[0].Pawn, , , , true, , _MoveFlags, , , , WaitFlags);
 	else
-		Goal(CharIndex, GOAL_MoveTo, Priority, Location, Focus,characters[0].Pawn,,,,true,,_MoveFlags,,,,WaitFlags);
+		Goal(CharIndex, GOAL_MoveTo, Priority, Location, Focus,characters[0].Pawn, , , , true, , _MoveFlags, , , , WaitFlags);
 
 }
 
@@ -1032,7 +1032,7 @@ function Goal_Charge(int _CharIndex, int _Priority, Actor _Target, MoveFlags _Mo
 
 	bCharge = 1;
 
-	Goal(_CharIndex,GOAL_Charge,_Priority,Loc,,_Target,,,,_flag,_value,_MoveFlags);
+	Goal(_CharIndex,GOAL_Charge,_Priority,Loc, , _Target, , , , _flag,_value,_MoveFlags);
 
 }
 
@@ -1602,7 +1602,7 @@ function PossiblyTakeCover(int _CharIndex, float distance, name Label, optional 
 	if (AI != none)
 	{
 		if (TargetLocation != vect(0,0,0))
-			CoverActor = AI.ChooseCoverPoint(distance,,TargetLocation);
+			CoverActor = AI.ChooseCoverPoint(distance, , TargetLocation);
 		else
 		{
 			CoverActor = AI.ChooseCoverPoint(distance);
@@ -1707,7 +1707,7 @@ function SetPostAttackBehavior(int _CharIndex)
 		plog("SetPostAttackBehavior : "$AI.ePawn.PostAttackPointTag);
 
 		//change the default behavior
-		Goal_Default(1,AI.ePawn.PostAttackGoalType,0,,AI.ePawn.PostAttackFocusTag,,AI.ePawn.PostAttackPointTag,AI.ePawn.PostAttackAnim,,,,,);
+		Goal_Default(1,AI.ePawn.PostAttackGoalType,0, , AI.ePawn.PostAttackFocusTag, , AI.ePawn.PostAttackPointTag,AI.ePawn.PostAttackAnim, , , , ,);
 	}
 
 }
@@ -1969,7 +1969,7 @@ function JumpRandom(name JumpLabel1, float Limit1,
 		return;
 	}
 
-	log("WARNING: JumpRandom failed in pattern: "$self,,LPATTERN);
+	log("WARNING: JumpRandom failed in pattern: "$self, , LPATTERN);
 }
 
 
@@ -2536,9 +2536,9 @@ function ResetAllNPCs(int iCharIndex)
                 //log("setting post attack for"@AI.EPawn);
 		        AI.Pattern.Goal_Default(iCharIndex,
                              AI.ePawn.PostAttackGoalType,
-                             0,,AI.ePawn.PostAttackFocusTag,,
+                             0, , AI.ePawn.PostAttackFocusTag, ,
                              AI.ePawn.PostAttackPointTag,
-                             AI.ePawn.PostAttackAnim,,,,,);
+                             AI.ePawn.PostAttackAnim, , , , ,);
 	        }
 
         }
@@ -2639,9 +2639,9 @@ function Radio()
 
 	MyEpawn = ePawn(Characters[1].Pawn);
 
-	Goal(1,GOAL_Action, 32,,,characters[0].Pawn,, MyEpawn.ARadioBegin,,,,MOVE_WalkNormal);
-	Goal(1,GOAL_Action, 31,,,characters[0].Pawn,, MyEpawn.ARadio,EPawn(Characters[1].Pawn).Sounds_Barks,,,MOVE_WalkNormal);
-	Goal(1,GOAL_Action, 30,,,characters[0].Pawn,, MyEpawn.ARadioEnd,,,,MOVE_WalkNormal);
+	Goal(1,GOAL_Action, 32, , , characters[0].Pawn, , MyEpawn.ARadioBegin, , , , MOVE_WalkNormal);
+	Goal(1,GOAL_Action, 31, , , characters[0].Pawn, , MyEpawn.ARadio,EPawn(Characters[1].Pawn).Sounds_Barks, , , MOVE_WalkNormal);
+	Goal(1,GOAL_Action, 30, , , characters[0].Pawn, , MyEpawn.ARadioEnd, , , , MOVE_WalkNormal);
 }
 
 //-------------------------------------------------[Frederic Blais]-----
@@ -2664,9 +2664,9 @@ function SetPlayerDeadAction(int	_Index)
 
 	//ePawn(Characters[_Index].Pawn).Bark_Type = BARK_PlayerKilled;
     //Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-    Goal(_Index,GOAL_MoveTo, 33,Tmp2,Tmp,,,,,,,MOVE_WalkNormal);
+    Goal(_Index,GOAL_MoveTo, 33,Tmp2,Tmp, , , , , , , MOVE_WalkNormal);
 	//Goal(_Index,GOAL_Action, 32,Tmp2,Tmp,,, MyEpawn.ARadioBegin,,,,MOVE_WalkNormal);
-	Goal(_Index,GOAL_Action, 31,Tmp2,Tmp,,, MyEpawn.ARadio, /*MyEpawn.Sounds_Barks*/,,,MOVE_WalkNormal);
+	Goal(_Index,GOAL_Action, 31,Tmp2,Tmp, , , MyEpawn.ARadio, /*MyEpawn.Sounds_Barks*/, , , MOVE_WalkNormal);
 	//Goal(_Index,GOAL_Action, 30,Tmp2,Tmp,,, MyEpawn.ARadioEnd,,,,MOVE_WalkNormal);
 }
 
@@ -3779,7 +3779,7 @@ function CheckSwitchAlreadyLocked(int CharIndex, Actor ASwitch)
 
     // Set switch as ours
     EAIController(Characters[CharIndex]).LockedSwitches[EAIController(Characters[CharIndex]).LockedSwitches.Length] = EGO;
-    Goal(1, GOAL_InteractWith, 24,,,ASwitch,,,,, 1.0);
+    Goal(1, GOAL_InteractWith, 24, , , ASwitch, , , , , 1.0);
 }
 
 /*-----------------------------------------------------------------------------
@@ -4264,7 +4264,7 @@ function SetHideGoal(int _CharacterIndex)
         oFocus = Characters[_CharacterIndex].Pawn.Location + (Vector(Characters[_CharacterIndex].Pawn.Rotation) * 300.0f);
     }
 
-	EAIController(Characters[_CharacterIndex]).AddGoal(Goal_Wait,14,,oFocus,,,'PrsoCrAlCC0',,,4.0f,MOVE_CrouchJog,,MOVE_CrouchJog);
+	EAIController(Characters[_CharacterIndex]).AddGoal(Goal_Wait,14, , oFocus, , , 'PrsoCrAlCC0', , , 4.0f,MOVE_CrouchJog, , MOVE_CrouchJog);
 }
 
 //--------------------------------[Matthew Clarke - August 25th 2002]-----

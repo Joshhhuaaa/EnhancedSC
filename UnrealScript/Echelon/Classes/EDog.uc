@@ -283,7 +283,7 @@ function PlayBlend(SAnimBlend	anims,
 		PlaySound(PlayBreath, SLOT_SFX);
 
 	// loop movement animation
-	LoopAnimOnly(anims.m_forward,,tweenTime);
+	LoopAnimOnly(anims.m_forward, , tweenTime);
 
 	// orient bones accordingly
 	SetMotionBones(moveDir, 30.0f);
@@ -338,7 +338,7 @@ function ResolveDamageType(int PillTag, vector Momentum, class<DamageType> Damag
 
 function PlayHitE(int PillTag, Vector HitLocation, Vector Momentum)
 {
-	PlayAnimOnly('PainStNmNt0',,0.10);
+	PlayAnimOnly('PainStNmNt0', , 0.10);
 }
 
 function name GetFireBone(int i)

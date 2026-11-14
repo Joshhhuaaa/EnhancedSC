@@ -1988,7 +1988,7 @@ native(512) final function MakeNoise(float Radius, optional NoiseType nType, opt
 //------------------------------------------------------------------------
 function plog(coerce string S)
 {
-	log(Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S,,LPATTERN);
+	log(Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S, , LPATTERN);
 }
 
 //---------------------------------------[David Kalina - 24 Jan 2002]-----

@@ -89,7 +89,7 @@ state s_Flying
 		{
 			Pos = Other.Location;
 			Pos.Z = fWaterPlanZ;
-			spawn(class'ELiquidElectricity', self,,Pos);
+			spawn(class'ELiquidElectricity', self, , Pos);
 		}
 	}
 

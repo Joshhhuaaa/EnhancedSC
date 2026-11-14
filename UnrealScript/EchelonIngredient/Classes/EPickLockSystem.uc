@@ -152,7 +152,7 @@ function ClickNext()
 		case 4 : Anim = 'Nt2'; break;
 		case 5 : Anim = 'Nt1'; break;
 		}
-		PlayAnim(Anim,,0.05);
+		PlayAnim(Anim, , 0.05);
 
 		// Get down to new pin
 		CurrentPin--;

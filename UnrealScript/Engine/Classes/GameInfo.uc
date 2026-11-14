@@ -227,7 +227,7 @@ event PlayerController Login
 
 	if (PlayerControllerClass == None)
 		PlayerControllerClass = class<PlayerController>(DynamicLoadObject(PlayerControllerClassName, class'Class'));
-	NewPlayer = spawn(PlayerControllerClass,,,StartSpot.Location,StartSpot.Rotation);
+	NewPlayer = spawn(PlayerControllerClass, , , StartSpot.Location,StartSpot.Rotation);
 
 	// Handle spawn failure.
 	if (NewPlayer == None)
@@ -304,12 +304,12 @@ function RestartPlayer(Controller aPlayer)
 	}
 
 	if (aPlayer.PawnClass != None)
-		aPlayer.Pawn = Spawn(aPlayer.PawnClass,,,StartSpot.Location,StartSpot.Rotation);
+		aPlayer.Pawn = Spawn(aPlayer.PawnClass, , , StartSpot.Location,StartSpot.Rotation);
 
 	if (aPlayer.Pawn == None)
 	{
 		DefaultPlayerClass = class<Pawn>(DynamicLoadObject(GetDefaultPlayerClassName(aPlayer), class'Class'));
-		aPlayer.Pawn = Spawn(DefaultPlayerClass,,,StartSpot.Location,StartSpot.Rotation);
+		aPlayer.Pawn = Spawn(DefaultPlayerClass, , , StartSpot.Location,StartSpot.Rotation);
 	}
 	if (aPlayer.Pawn == None)
 	{

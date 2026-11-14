@@ -91,7 +91,7 @@ function HitWall (vector HitNormal, actor Wall)
 
 	Explode(Location + ExploWallOut * HitNormal, HitNormal);
 	if ((ExplosionDecal != None))
-		Spawn(ExplosionDecal,self,,Location, rotator(-HitNormal));
+		Spawn(ExplosionDecal,self, , Location, rotator(-HitNormal));
 }
 
 function BlowUp(vector HitLocation)

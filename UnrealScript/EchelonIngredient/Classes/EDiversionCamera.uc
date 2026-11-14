@@ -47,7 +47,7 @@ state s_Camera
 				ResetInteraction();
 
 				// gaz
-				GazCloud = spawn(class'ECo2', self,,, Epc.Rotation);
+				GazCloud = spawn(class'ECo2', self, , , Epc.Rotation);
 
 				PlaySound(Sound'FisherEquipement.Play_StickyCamGas', SLOT_SFX);
 				AddSoundRequest(Sound'FisherEquipement.Stop_StickyCamGas', SLOT_SFX, 2.5f);
@@ -77,7 +77,7 @@ state s_Camera
 				ResetInteraction();
 
 				// gaz
-				GazCloud = spawn(class'ECo2', self,,, Epc.Rotation);
+				GazCloud = spawn(class'ECo2', self, , , Epc.Rotation);
 
 				PlaySound(Sound'FisherEquipement.Play_StickyCamGas', SLOT_SFX);
 				AddSoundRequest(Sound'FisherEquipement.Stop_StickyCamGas', SLOT_SFX, 2.5f);

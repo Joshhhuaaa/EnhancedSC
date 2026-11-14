@@ -612,7 +612,7 @@ function FindGroup()
 	{
 		foreach DynamicActors(class'EGroupAI', pGroup, ePawn.m_GroupTag)
 		{
-			Log("GROUP MATCH : " $ ePawn.m_GroupTag,,LAICONTROLLER);
+			Log("GROUP MATCH : " $ ePawn.m_GroupTag, , LAICONTROLLER);
 
 			pGroup.AddAIMember(self);	// add self to group
 			Group = pGroup;				// set member pointer
@@ -627,8 +627,8 @@ function FindGroup()
 	// if designer hasn't specified a group, create EGroupOfOne for myself
 	if (Group == none)
 	{
-		Log("FINDGROUP -- no match, spawning default EGroupAI object",,LAICONTROLLER);
-		Group = Spawn(class'EGroupAI',, ePawn.m_GroupTag);
+		Log("FINDGROUP -- no match, spawning default EGroupAI object", , LAICONTROLLER);
+		Group = Spawn(class'EGroupAI', , ePawn.m_GroupTag);
 		Group.AddAIMember(self);
 	}
 }
@@ -792,7 +792,7 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 
 function plog(coerce string S)
 {
-	log(Pawn.Name $ " - " $ Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S,,LAICONTROLLER);
+	log(Pawn.Name $ " - " $ Name $ " -- STATE:  " $ GetStateName() $ " -- " $ S, , LAICONTROLLER);
 }
 
 
@@ -2204,7 +2204,7 @@ event EchelonEnums.GoalStatus ExecGoal_QuickSearch(float deltaTime, EGoal goal)
 
 		// play initial anim if it exists
 		if (goal.GoalAnim != '')
-			ePawn.BlendAnimOverCurrent(goal.GoalAnim,0.5,'B Spine2',,0.2);
+			ePawn.BlendAnimOverCurrent(goal.GoalAnim,0.5,'B Spine2', , 0.2);
 
 		if (goal.GoalValue == 0.0f)
 			goal.GoalValue = 800.0f;		// TODO : add var QuickSearchVisibilityDistance??
@@ -3197,7 +3197,7 @@ event bool InitInteraction(Actor InteractObject)
 
 		Interaction.SetInteractLocation(ePawn);
 
-		log("   InitInteraction:   InteractObject " $ InteractObject $ "   is at location:  " $ InteractObject.Location $ "  Setting interaction location -> " $ ePawn.m_locationEnd,,LPATTERN);
+		log("   InitInteraction:   InteractObject " $ InteractObject $ "   is at location:  " $ InteractObject.Location $ "  Setting interaction location -> " $ ePawn.m_locationEnd, , LPATTERN);
 
 		return true;
 	}
@@ -3558,7 +3558,7 @@ FromTop:
 
 	// get on ladder
 	ePawn.SetPhysics(PHYS_Linear);					// PlayNarrowLadderInTop
-	ePawn.PlayAnimOnly(ePawn.ANLInTop,,0.3f);		// PlayNarrowLadderInTop
+	ePawn.PlayAnimOnly(ePawn.ANLInTop, , 0.3f);		// PlayNarrowLadderInTop
 	FinishAnim();
 
 	bIsOnLadder = true;								// set flag once actually climbing
@@ -3591,7 +3591,7 @@ FromGround:
 
 	WalkToDestination(ePawn.m_locationEnd);			// move to start point
 
-	ePawn.PlayAnimOnly(ePawn.ANLInBottom,,0.3f);	// PlayNarrowLadderInBottom
+	ePawn.PlayAnimOnly(ePawn.ANLInBottom, , 0.3f);	// PlayNarrowLadderInBottom
 	ePawn.SetPhysics(PHYS_RootMotion);				// PlayNarrowLadderInBottom
 	FinishAnim();
 	ePawn.ExitRootMotion(ePawn.ANLWaitRight);
@@ -4051,14 +4051,14 @@ begin:
 	WalkToDestination(ePawn.m_locationEnd);
 
 	// play interact animation
-	ePawn.PlayAnimNoMovement(ePawn.ARetinalScanBegin,,0.2);
+	ePawn.PlayAnimNoMovement(ePawn.ARetinalScanBegin, , 0.2);
 	FinishAnim();
 	Interaction.Interact(self);
-	ePawn.LoopAnimOnly(ePawn.ARetinalScan,,0.2);
+	ePawn.LoopAnimOnly(ePawn.ARetinalScan, , 0.2);
 	Stop;
 
 RetinalEnd:
-	ePawn.PlayAnimNoMovement(ePawn.ARetinalScanEnd,,0.2);
+	ePawn.PlayAnimNoMovement(ePawn.ARetinalScanEnd, , 0.2);
 	FinishAnim();
 	GotoState(m_LastStateName);
 }
@@ -4159,7 +4159,7 @@ begin:
 
 	Interaction.LockOwner(true);
 
-	ePawn.LoopAnimOnly('KpadStNmNt0',,0.2);
+	ePawn.LoopAnimOnly('KpadStNmNt0', , 0.2);
 }
 
 state s_ElevatorInteract
@@ -4234,7 +4234,7 @@ begin:
 
 	//Interaction.LockOwner(true);
 
-	ePawn.LoopAnimOnly('KpadStNmNt0',,0.2);
+	ePawn.LoopAnimOnly('KpadStNmNt0', , 0.2);
 }
 
 // ----------------------------------------------------------------------
@@ -4645,7 +4645,7 @@ begin:
 	// will call NotifyAction at correct moment in animation
 	ePawn.CurrentYawDiff = 0;
 
-	ePawn.PlayAnimNoMovement(ePawn.AReviveBody,,0.2f);
+	ePawn.PlayAnimNoMovement(ePawn.AReviveBody, , 0.2f);
 	FinishAnim();
 
 	GotoState(m_LastStateName);
@@ -4726,14 +4726,14 @@ state s_PlaceWallMine
 
 begin:
 	ePawn.CurrentYawDiff = 0;
-	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineBegin,,0.3);
+	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineBegin, , 0.3);
 	FinishAnim();
 
-	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMine,,0.2);
+	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMine, , 0.2);
 	FinishAnim();
 	ePawn.HandItem.GotoState('s_PawnPlacement','PlaceOnWall');
 
-	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd,,0.2);
+	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd, , 0.2);
 	FinishAnim();
 
 	GotoState(m_LastStateName);
@@ -4756,15 +4756,15 @@ state s_DisableWallMine
 
 Begin:
 	ePawn.CurrentYawDiff = 0;
-	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd,,0.1,true);
+	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd, , 0.1,true);
 	FinishAnim();
 
-	ePawn.LoopAnimOnly(ePawn.APlaceWallMine,,0.1);
+	ePawn.LoopAnimOnly(ePawn.APlaceWallMine, , 0.1);
 	Sleep(3);
 
 	Interaction.Interact(self);
 
-	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd,,0.3);
+	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd, , 0.3);
 	FinishAnim();
 
 	GotoState(m_LastStateName);
@@ -4799,7 +4799,7 @@ begin:
 	//log("    s_AlarmSwitch - BEGIN " $ Level.TimeSeconds);
 
 	WalkToDestination(ePawn.m_LocationEnd);
-	ePawn.PlayAnimNoMovement(ePawn.AAlarmInteract,,0.2f);
+	ePawn.PlayAnimNoMovement(ePawn.AAlarmInteract, , 0.2f);
 	FinishAnim();
 	Interaction.Interact(self);
 	GotoState(m_LastStateName);
@@ -5325,7 +5325,7 @@ begin:
 
     if (!ePawn.bKeepNPCAlive)          // This lets the NPC up on its feet real quick for E3 resets in DemoX
     {
-	    ePawn.PlayAnimNoMovement(ePawn.ARecover,,0.4);
+	    ePawn.PlayAnimNoMovement(ePawn.ARecover, , 0.4);
 	    FinishAnim();
     }
     else

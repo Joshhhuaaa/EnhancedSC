@@ -640,7 +640,7 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 			// spawn an object form a class name
 			if (SpawnableObjects[i].SpawnClass != None)
 			{
-				spawn(SpawnableObjects[i].SpawnClass, self,, SpawnLocation, SpawnRotation);
+				spawn(SpawnableObjects[i].SpawnClass, self, , SpawnLocation, SpawnRotation);
 				bObjectModifed = true; // Joshua - Only flag as modified if there's a SpawnClass
 			}
 
