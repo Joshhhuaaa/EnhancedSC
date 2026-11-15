@@ -27,6 +27,9 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
         case AI_TAKE_DAMAGE:
             EventJump('GuardWakeUp');
             break;
+        case AI_ALARM_ON_PRIMARY:
+            EventJump('GuardWakeUp');
+            break;
         default:
             break;
         }
