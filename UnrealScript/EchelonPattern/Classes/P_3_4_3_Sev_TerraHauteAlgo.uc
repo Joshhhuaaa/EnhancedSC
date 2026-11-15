@@ -87,7 +87,8 @@ state Pattern
 Begin:
 LambertGrimOrders:
     Log("Initial communication to begin level.");
-    DisableMessages(true, true);
+    // cazzhmir - leave triggers on so Masse's panic can cut the intro and a forced Masse is never ignored
+    DisableMessages(true, false);
     Sleep(1);
     Speech(Localize("P_3_4_3_Sev_TerraHauteAlgo", "Speech_0034L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_49_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
@@ -140,5 +141,11 @@ AttackEnds:
     End();
 DoNothing:
     Log("Do Nothing");
+    End();
+CutIntro:
+    Log("Masse panicked, cut what remains of the intro comms so the timer warning plays");
+    StopSpeech();
+    Close();
+    DisableMessages(true, false);
     End();
 }

@@ -5,6 +5,7 @@ class P_3_4_3_SevE3_TerraHauteB extends EPattern;
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
+var int CombatStarted;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -36,6 +37,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
+    strOutput = strOutput @ "CombatStarted =" @ CombatStarted $ "LINE_BREAK" ;
 
     return strOutput;
 }
@@ -67,6 +69,7 @@ function InitPattern()
     if (!bInit)
     {
         bInit = true;
+        CombatStarted = 0;
     }
 }
 
@@ -78,6 +81,7 @@ Begin:
     Log("This is NOT AN E3 Eclusive pattern. DO NOT DELETE");
 BeginCombat:
     Log("The guards come through the door and attack");
+    ChangeVariableValue(CombatStarted, 1, PEDVMT_SetTo);
     SendPatternEvent('E3OfficeAssistant', 'OCDisable');
     SendPatternEvent('BodyCount', 'Checking');
     CinCamera(0, 'FocusCamSource', 'FocusCamTarget', );
@@ -125,6 +129,8 @@ AttackLoopA:
     Goal_Set(2, GOAL_MoveAndAttack, 9, , 'PLAYER', 'PLAYER', 'SmallBalcR', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     WaitForGoal(2, GOAL_MoveAndAttack, );
     DisableMessages(false, false);
+    // cazzhmir - the scripted attack goals never end, so watch for Sam leaving and stand the guards down
+    Jump('SamLost');
     End();
 Upstairs:
     Log("Sam went upstairs");
@@ -134,6 +140,25 @@ DoNothing:
     End();
 StartDefault:
     Log("Start Default");
+    SetExclusivity(false);
+    // cazzhmir - a sighting cancels the stand-down watch, so start it again once the ambush has begun
+    CheckVariables(CombatStarted, PEDOT_Equal, 1, 'SamLost');
+    End();
+SamLost:
+    Log("Watch for Sam leaving the ballroom fight");
+    CheckIfIsDead(1, 'DoNothing');
+    CheckIfIsUnconscious(1, 'DoNothing');
+    Sleep(5);
+    CheckIfPlayerUnseenWithin(15, 'StandDown');
+    Jump('SamLost');
+    End();
+StandDown:
+    Log("The guards lost Sam, drop the scripted attack and hand them back to their default AI");
+    ResetGoals(1);
+    ResetGoals(2);
+    ChangeGroupState('s_default');
+    Goal_Default(1, GOAL_Search, 9, , , , , , false, , MOVE_Search, , MOVE_Search);
+    Goal_Default(2, GOAL_Search, 9, , , , , , false, , MOVE_Search, , MOVE_Search);
     SetExclusivity(false);
     End();
 }

@@ -11,7 +11,9 @@ class P_3_4_3_Sev_LambertComms extends EPattern;
 
 var int FinalePlayed;
 var int MoveEmOutPlayed;
+var int NearDisasterPlayed;
 var int ServerActive;
+var int SkippedSAMPlayed;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -33,7 +35,9 @@ function String GetVariableValueStrings()
 
     strOutput = strOutput @ "FinalePlayed =" @ FinalePlayed $ "LINE_BREAK" ;
     strOutput = strOutput @ "MoveEmOutPlayed =" @ MoveEmOutPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "NearDisasterPlayed =" @ NearDisasterPlayed $ "LINE_BREAK" ;
     strOutput = strOutput @ "ServerActive =" @ ServerActive $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SkippedSAMPlayed =" @ SkippedSAMPlayed $ "LINE_BREAK" ;
 
     return strOutput;
 }
@@ -57,7 +61,9 @@ function InitPattern()
         bInit = true;
         FinalePlayed = 0;
         MoveEmOutPlayed = 0;
+        NearDisasterPlayed = 0;
         ServerActive = 1;
+        SkippedSAMPlayed = 0;
     }
 }
 
@@ -111,6 +117,11 @@ SAMC:
     End();
 SkippedSAM:
     Log("Sam has skipped a SAM, this label might get cut.");
+    // cazzhmir - the main path and the sewer path each have a trigger for this comm, so it plays only once
+    CheckVariables(SkippedSAMPlayed, PEDOT_Equal, 1, 'DoNothing');
+    // cazzhmir - stay quiet once both courtyard SAMs are down, the third SAM is further on
+    CheckVariables(V3_4_3Severonickel(Level.VarObject).TwoSAMActive, PEDOT_Equal, 0, 'DoNothing');
+    ChangeVariableValue(SkippedSAMPlayed, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_4_3_Sev_LambertComms", "Speech_0069L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_68_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
@@ -123,6 +134,9 @@ ServerStillRemains:
     End();
 NearDisaster:
     Log("Algorithm Near Disaster");
+    // cazzhmir - the main path and the sewer path each have a volume for this comm, so it plays only once
+    CheckVariables(NearDisasterPlayed, PEDOT_Equal, 1, 'DoNothing');
+    ChangeVariableValue(NearDisasterPlayed, 1, PEDVMT_SetTo);
     Speech(Localize("P_3_4_3_Sev_LambertComms", "Speech_0006L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_54_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Speech(Localize("P_3_4_3_Sev_LambertComms", "Speech_0007L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_54_02', 0, 0, TR_HEADQUARTER, 0, false);
@@ -178,14 +192,25 @@ AlgoFail:
 TimerFailed:
     Log("Sam failed to get to Masse in time. Game Over.");
     DisableMessages(true, true);
-    Sleep(2);
+    PlayerMove(false);
+    // cazzhmir - both failure lines play straight away and back to back, the two Sleep(2) pauses were the gaps
     Speech(Localize("P_3_4_3_Sev_LambertComms", "Speech_0048L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_62_01', 2, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
+    // cazzhmir - what falling through into Executed used to do, minus its second pause
+    SetProfileDeletion();
+    Speech(Localize("P_3_4_3_Sev_LambertComms", "Speech_0025L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_62_02', 1, 0, TR_HEADQUARTER, 0, false);
+    Sleep(0.1);
+    Close();
+    GameOver(false, 6); // Joshua - Added Objective Opportunity Missed
+    End();
 Executed:
     Log("Sam killed Masse, game over.");
     SetProfileDeletion();
     DisableMessages(true, true);
-    Sleep(2);
+    PlayerMove(false);
+    // cazzhmir - he can be killed while the timer warning is still talking, the jump ends that label but not its line
+    StopSpeech(); // cazzhmir - Not in Pattern Editor, also used by TerraHaute's CutIntro
+    Close();
     Speech(Localize("P_3_4_3_Sev_LambertComms", "Speech_0025L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_62_02', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();

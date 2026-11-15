@@ -57,4 +57,15 @@ StartWarrenPatrol:
     Goal_Set(1, GOAL_MoveTo, 9, , , 'PLAYER', 'PathNode', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Default(1, GOAL_Patrol, 0, , , 'PLAYER', 'WSpecter_100', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
+SAMBlastsStart:
+    Log("The courtyard SAMs are about to explode during the Osprey cutscene, the courtyard guards must not react to the blasts");
+    // cazzhmir - taking the group's events and dropping them keeps the default AI from hearing the explosions
+    SetExclusivity(true);
+    DisableMessages(true, false);
+    End();
+SAMBlastsEnd:
+    Log("The courtyard SAM blasts are over, hand the courtyard guards back to their default AI");
+    DisableMessages(false, false);
+    SetExclusivity(false);
+    End();
 }
