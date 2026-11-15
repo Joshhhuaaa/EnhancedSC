@@ -44,7 +44,7 @@ namespace
         {
             wchar_t pkg[192];
             _snwprintf_s(pkg, _countof(pkg), _TRUNCATE, L"Localization\\%s", mapName);
-            const wchar_t* title = g_Localize(L"LevelSummary", L"Title", pkg, nullptr, 0);
+            const wchar_t* title = g_Localize(L"General", L"MapName", pkg, nullptr, 0);
             if (title && title[0] && !IsNotFoundMarker(title))
             {
                 ctx.eax = reinterpret_cast<uintptr_t>(title);
@@ -70,7 +70,7 @@ void CustomMapNames::Initialize()
 
     g_Localize = *reinterpret_cast<LocalizeFn*>(base + (kLocalizeIATAddr - kMenusGhidraBase));
     if (!g_Localize)
-        spdlog::warn("CustomMapNames: could not resolve Localize; LevelSummary titles disabled (raw-name fallback still active).");
+        spdlog::warn("CustomMapNames: could not resolve Localize; [General] MapName titles disabled (raw-name fallback still active).");
 
     // UEPCLevelListBox::RenderItem, just after the HUD Localize call (0x100295e5)
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.EchelonMenus,

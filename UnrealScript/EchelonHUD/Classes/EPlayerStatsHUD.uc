@@ -545,7 +545,7 @@ function string GetMissionDisplayName(string MapName)
     if (Left(S, 2) != "<?")
         return S;
 
-    S = Localize("LevelSummary", "Title", "Localization\\" $ MapName);
+    S = Localize("General", "MapName", "Localization\\" $ MapName);
     if (S != "" && Left(S, 2) != "<?")
         return S;
 
