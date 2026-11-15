@@ -233,7 +233,8 @@ namespace
             const float right = g_OffsetPx + g_LayoutPx;
             const bool atLeft  = std::fabs(x1 - g_OffsetPx) < kEdgeTolerance;
             const bool atRight = std::fabs(x2 - right) < kEdgeTolerance;
-            if (std::fabs(u2 - u1) <= kSolidFillTexels)
+            // Thin fills are meters (Camera Jammer charge) whose end can land on the boundary by chance
+            if (std::fabs(u2 - u1) <= kSolidFillTexels && y2 - y1 >= kMinBarHeight * g_UnitPx)
             {
                 if (atLeft)
                     x1 = 0.0f;
