@@ -194,8 +194,10 @@ state s_PickLocking
 
 	function Tick(float DeltaTime)
 	{
-		Level.RumbleShake(0.05f, FRand() / 5.f);
-		// Joshua - SCPT removed this ^
+		// Joshua - SCPT removed this, and through RumbleTrigger a pulse queued every frame stacks with framerate
+		// Level.RumbleShake(0.05f, FRand() / 5.f);
+
+		// Joshua - SCPT unused
 		// Level.RumbleTrigger(RUMBLE_LEFT, 3000, false, FRand(), FRand());
 		// Level.RumbleTrigger(RUMBLE_LEFT, 3000, false, 0.7, 0.1);
 
