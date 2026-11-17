@@ -389,8 +389,6 @@ enum ECrosshairStyle
 };
 var(Enhanced) config ECrosshairStyle CrosshairStyle;
 
-var byte PlayerWaterVolumeCounter; // Joshua - NPCs can drown if unconscious in water
-
 // Joshua - Subtitle staged by EPattern.Subtitle() until its Talk actually plays
 var string	SubtitlePending;
 var Sound	SubtitlePrevSound;
@@ -4383,10 +4381,6 @@ state s_Carry
 			m_AttackTarget.GoTostate('s_Unconscious');
 		else
 			m_AttackTarget.GoTostate('s_Dying');
-
-		// Joshua - NPCs can drown if unconscious in water
-		if (EAIController(m_AttackTarget.Controller) != None && EAIController(m_AttackTarget.Controller).WaterVolumeCounter > 0)
-			EAIController(m_AttackTarget.Controller).bIsUnderwater = true;
 
 		m_AttackTarget.m_locationEnd = vect(0,0,0);
 		if (halfTurn)

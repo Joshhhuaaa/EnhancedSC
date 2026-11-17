@@ -251,11 +251,9 @@ function PawnEnteredVolume(Pawn P)
 {
 	local EPawn ePawn;
 	local EAIController AIController;
-	local EPlayerController PCController;
 
 	ePawn = EPawn(P);
 	AIController = EAIController(ePawn.Controller);
-	PCController = EPlayerController(ePawn.Controller);
 
 	Super.PawnEnteredVolume(P);
 
@@ -263,18 +261,6 @@ function PawnEnteredVolume(Pawn P)
 	{
 		Log(self$" ERROR: Pawn entering volume is not a Pawn!"@P);
 		return;
-	}
-
-	// Joshua - NPCs can drown if unconscious in water
-	if (bWaterVolume)
-	{
-		if (AIController != None)
-		{
-			AIController.WaterVolumeCounter++;
-			AIController.bIsUnderwater = true;
-		}
-		else if (PCController != None)
-			PCController.PlayerWaterVolumeCounter++;
 	}
 
 	ePawn.SetVolumeZone(true, self);
@@ -295,12 +281,8 @@ function PawnEnteredVolume(Pawn P)
 function PawnLeavingVolume(Pawn P)
 {
 	local EPawn ePawn;
-	local EAIController AIController;
-	local EPlayerController PCController;
 
 	ePawn = EPawn(P);
-	AIController = EAIController(ePawn.Controller);
-	PCController = EPlayerController(ePawn.Controller);
 
 	Super.PawnLeavingVolume(P);
 
@@ -308,18 +290,6 @@ function PawnLeavingVolume(Pawn P)
 	{
 		Log(self$" ERROR: Pawn leaving volume is not a Pawn!"@P);
 		return;
-	}
-
-	// Joshua - NPCs can drown if unconscious in water
-	if (bWaterVolume)
-	{
-		if (AIController != None && AIController.WaterVolumeCounter > 0)
-		{
-			AIController.WaterVolumeCounter--;
-			AIController.bIsUnderwater = (AIController.WaterVolumeCounter > 0);
-		}
-		else if (PCController != None && PCController.PlayerWaterVolumeCounter > 0)
-			PCController.PlayerWaterVolumeCounter--;
 	}
 
 	ePawn.SetVolumeZone(false, self);

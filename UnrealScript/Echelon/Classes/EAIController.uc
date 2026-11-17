@@ -218,9 +218,6 @@ var Array<EAIController>         aoCloseControllers;
 //=============================================================================
 var(Enhanced) bool bIgnoreDamage; // Joshua - Prevent this NPC from taking damage
 
-var byte WaterVolumeCounter;	// Joshua - Number of overlapping water volumes this NPC is currently inside
-var bool bIsUnderwater;			// Joshua - Set when an inert NPC is left underwater
-
 // Joshua - Player stats
 var(Enhanced) bool bWasKnockedOut; // Joshua - Tracks if this NPC was ever knocked out
 var(Enhanced) bool bWasInjured; // Joshua - Tracks if this NPC has been injured
