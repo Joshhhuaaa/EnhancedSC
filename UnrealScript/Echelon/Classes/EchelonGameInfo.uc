@@ -322,13 +322,13 @@ function PostBeginPlay()
 		log("ECHELON LEVEL INFO COULD NOT BE SET");
 }
 
-// Joshua - Play Map Here functionality for UnrealEd
+// Joshua - Play From Here functionality for UnrealEd
 function NavigationPoint FindPlayerStart(Controller Player, optional byte InTeam, optional string incomingName)
 {
     local PlayerStart P;
 
     foreach AllActors(class'PlayerStart', P)
-        if (P.Tag == 'UnrealEd_PlayMapHere')
+        if (P.Tag == 'UnrealEd_PlayFromHere')
             return P;
 
     return Super.FindPlayerStart(Player, InTeam, incomingName);
