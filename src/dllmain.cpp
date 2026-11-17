@@ -62,6 +62,7 @@
 #include "shadow_resolution.hpp"
 #include "thermal_backdrop.hpp"
 #include "stale_lightmap.hpp"
+#include "fog_echelon_lights.hpp"
 #include "texture_tick.hpp"
 #include "light_effect_tick.hpp"
 #include "tex_modifier_tick.hpp"
@@ -201,6 +202,7 @@ void InitializeSubsystems()
         INITIALIZE(VisionGrain::Initialize());
         INITIALIZE(ThermalBackdrop::Initialize());
         INITIALIZE(StaleLightmap::Initialize());
+        INITIALIZE(FogEchelonLights::Initialize());
         INITIALIZE(TextureTick::Initialize());
         INITIALIZE(LightEffectTick::Initialize());
         INITIALIZE(TexModifierTick::Initialize());

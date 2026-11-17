@@ -113,6 +113,7 @@
     <ClCompile Include="src\fixes\vision_grain.cpp" />
     <ClCompile Include="src\fixes\thermal_backdrop.cpp" />
     <ClCompile Include="src\fixes\stale_lightmap.cpp" />
+    <ClCompile Include="src\fixes\fog_echelon_lights.cpp" />
     <ClCompile Include="src\fixes\texture_tick.cpp" />
     <ClCompile Include="src\fixes\light_effect_tick.cpp" />
     <ClCompile Include="src\fixes\tex_modifier_tick.cpp" />
@@ -196,6 +197,7 @@
     <ClInclude Include="src\fixes\vision_grain.hpp" />
     <ClInclude Include="src\fixes\thermal_backdrop.hpp" />
     <ClInclude Include="src\fixes\stale_lightmap.hpp" />
+    <ClInclude Include="src\fixes\fog_echelon_lights.hpp" />
     <ClInclude Include="src\fixes\texture_tick.hpp" />
     <ClInclude Include="src\fixes\light_effect_tick.hpp" />
     <ClInclude Include="src\fixes\tex_modifier_tick.hpp" />

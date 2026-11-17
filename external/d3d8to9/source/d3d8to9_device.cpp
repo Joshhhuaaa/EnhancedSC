@@ -2031,8 +2031,10 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawPrimitive(D3DPRIMITIVETYPE Primit
 	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
 	Fog::State FogSaved; // FOG
 	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
-		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend, CurrentVSIsSpecPass);
+	Fog::DrawFogOnly(ProxyInterface, FogSaved, D3DBLENDOP_REVSUBTRACT, PrimitiveType, StartVertex, PrimitiveCount); // FOG
 	ProxyInterface->DrawPrimitive(PrimitiveType, StartVertex, PrimitiveCount);
+	Fog::DrawFogOnly(ProxyInterface, FogSaved, D3DBLENDOP_ADD, PrimitiveType, StartVertex, PrimitiveCount); // FOG
 	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
 	EndSpecFixDraw(SpecSaved);
 	EndCasterBSPDraw(CasterBSPOverridden);
@@ -2066,7 +2068,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawIndexedPrimitive(D3DPRIMITIVETYPE
 	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
 	Fog::State FogSaved; // FOG
 	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
-		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend, CurrentVSIsSpecPass);
 	ProxyInterface->DrawIndexedPrimitive(PrimitiveType, CurrentBaseVertexIndex, MinIndex, NumVertices, StartIndex, PrimitiveCount);
 	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
 	EndSpecFixDraw(SpecSaved);
@@ -2099,7 +2101,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawPrimitiveUP(D3DPRIMITIVETYPE Prim
 	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
 	Fog::State FogSaved; // FOG
 	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
-		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend, CurrentVSIsSpecPass);
 	ProxyInterface->DrawPrimitiveUP(PrimitiveType, PrimitiveCount, pVertexStreamZeroData, VertexStreamZeroStride);
 	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
 	EndSpecFixDraw(SpecSaved);
@@ -2134,7 +2136,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DrawIndexedPrimitiveUP(D3DPRIMITIVETY
 	// SC_FOGNEUTRAL last in, first out: it must observe the FINAL blend state.
 	Fog::State FogSaved; // FOG
 	Fog::OnBeginDraw(ProxyInterface, FogSaved, IsRecordingState,
-		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
+		MirrorFogEnable, MirrorFogColor, MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend, CurrentVSIsSpecPass);
 	ProxyInterface->DrawIndexedPrimitiveUP(PrimitiveType, MinVertexIndex, NumVertexIndices, PrimitiveCount, pIndexData, IndexDataFormat, pVertexStreamZeroData, VertexStreamZeroStride);
 	Fog::OnEndDraw(ProxyInterface, FogSaved); // FOG
 	EndSpecFixDraw(SpecSaved);

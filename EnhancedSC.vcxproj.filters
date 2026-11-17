@@ -179,6 +179,9 @@
     <ClCompile Include="src\fixes\stale_lightmap.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\fog_echelon_lights.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\fixes\texture_tick.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
@@ -437,6 +440,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\stale_lightmap.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\fog_echelon_lights.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\texture_tick.hpp">

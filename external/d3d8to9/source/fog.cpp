@@ -12,6 +12,7 @@ namespace
 {
 	// bit0 = modulate family (white/grey), bit1 = additive family (black).
 	int NeutralMask = 3;
+	bool Multipass = true;
 }
 
 void Fog::Configure()
@@ -22,6 +23,8 @@ void Fog::Configure()
 		if (NeutralMask < 0 || NeutralMask > 3)
 			NeutralMask = 3;
 	}
+	if (const char *Val = Settings::Get("SC_FOGMULTIPASS"))
+		Multipass = (Val[0] != '0');
 }
 
 bool Fog::DumpEnabled()
@@ -102,9 +105,10 @@ int Fog::NeutralColorForBlend(DWORD BlendEnable, DWORD Src, DWORD Dst)
 }
 
 void Fog::OnBeginDraw(IDirect3DDevice9 *Device, Fog::State &S, bool IsRecordingState,
-	DWORD FogEnable, DWORD FogColor, DWORD BlendEnable, DWORD Src, DWORD Dst)
+	DWORD FogEnable, DWORD FogColor, DWORD BlendEnable, DWORD Src, DWORD Dst, bool ModulatePassVS)
 {
 	S.Overridden = false;
+	S.Multipass = false;
 	// A SetRenderState mid-record would be captured into the game's state block.
 	if (NeutralMask == 0 || IsRecordingState)
 		return;
@@ -115,9 +119,31 @@ void Fog::OnBeginDraw(IDirect3DDevice9 *Device, Fog::State &S, bool IsRecordingS
 	if (!BlendEnable)
 		return;
 
+	if (Multipass && ModulatePassVS && Src == D3DBLEND_DESTCOLOR && Dst == D3DBLEND_SRCCOLOR)
+	{
+		S.Multipass = true;
+		return;
+	}
+
 	const int Neutral = Fog::NeutralColorForBlend(BlendEnable, Src, Dst);
 	if (Neutral < 0)
+	{
+		if (Fog::DumpEnabled())
+		{
+			static std::set<std::pair<DWORD, DWORD>> SeenUnhandled;
+			static int Logged = 0;
+			const std::pair<DWORD, DWORD> Key((Src << 8) | Dst, FogColor & 0xFFFFFF);
+			if (Logged < 32 && SeenUnhandled.insert(Key).second)
+			{
+				++Logged;
+				std::ofstream Log(Settings::LogPath(), std::ios::app);
+				if (Log)
+					Log << "SC_FOGNEUTRAL: blend " << Src << ":" << Dst << " fogged with 0x" << std::hex
+					    << (FogColor & 0xFFFFFF) << std::dec << " left as is (no neutral color for it)\n";
+			}
+		}
 		return;
+	}
 
 	// Classify by the neutral color, not Src: DESTCOLOR:ONE is additive despite its Src.
 	const int Bit = (Neutral != 0x000000) ? 1 : 2;
@@ -155,4 +181,50 @@ void Fog::OnEndDraw(IDirect3DDevice9 *Device, const Fog::State &S)
 {
 	if (S.Overridden)
 		Device->SetRenderState(D3DRS_FOGCOLOR, S.SavedColor);
+}
+
+void Fog::DrawFogOnly(IDirect3DDevice9 *Device, const Fog::State &S, D3DBLENDOP Op,
+	D3DPRIMITIVETYPE PrimitiveType, UINT StartVertex, UINT PrimitiveCount)
+{
+	if (!S.Multipass)
+		return;
+
+	IDirect3DPixelShader9 *PS = nullptr;
+	DWORD Factor = 0, ColorOp0 = 0, ColorArg0 = 0, ColorOp1 = 0, Src = 0, Dst = 0, BlendOp = 0, Write = 0;
+	Device->GetPixelShader(&PS);
+	Device->GetRenderState(D3DRS_TEXTUREFACTOR, &Factor);
+	Device->GetTextureStageState(0, D3DTSS_COLOROP, &ColorOp0);
+	Device->GetTextureStageState(0, D3DTSS_COLORARG1, &ColorArg0);
+	Device->GetTextureStageState(1, D3DTSS_COLOROP, &ColorOp1);
+	Device->GetRenderState(D3DRS_SRCBLEND, &Src);
+	Device->GetRenderState(D3DRS_DESTBLEND, &Dst);
+	Device->GetRenderState(D3DRS_BLENDOP, &BlendOp);
+	Device->GetRenderState(D3DRS_COLORWRITEENABLE, &Write);
+
+	// A black source leaves only the fog term, (1 - f) * FOGCOLOR.
+	Device->SetPixelShader(nullptr);
+	Device->SetRenderState(D3DRS_TEXTUREFACTOR, 0);
+	Device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+	Device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TFACTOR);
+	Device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
+	Device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
+	Device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
+	Device->SetRenderState(D3DRS_BLENDOP, Op);
+	Device->SetRenderState(D3DRS_COLORWRITEENABLE, Write & ~static_cast<DWORD>(D3DCOLORWRITEENABLE_ALPHA));
+	Device->SetRenderState(D3DRS_FOGENABLE, TRUE);
+	Device->DrawPrimitive(PrimitiveType, StartVertex, PrimitiveCount);
+
+	// The modulate draw between the two calls runs unfogged.
+	Device->SetRenderState(D3DRS_FOGENABLE, Op == D3DBLENDOP_ADD);
+	Device->SetRenderState(D3DRS_COLORWRITEENABLE, Write);
+	Device->SetRenderState(D3DRS_BLENDOP, BlendOp);
+	Device->SetRenderState(D3DRS_DESTBLEND, Dst);
+	Device->SetRenderState(D3DRS_SRCBLEND, Src);
+	Device->SetTextureStageState(1, D3DTSS_COLOROP, ColorOp1);
+	Device->SetTextureStageState(0, D3DTSS_COLORARG1, ColorArg0);
+	Device->SetTextureStageState(0, D3DTSS_COLOROP, ColorOp0);
+	Device->SetRenderState(D3DRS_TEXTUREFACTOR, Factor);
+	Device->SetPixelShader(PS);
+	if (PS != nullptr)
+		PS->Release();
 }
