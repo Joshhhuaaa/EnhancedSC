@@ -69,6 +69,7 @@ namespace
 	// Separate slope bias for BSP fans: the mesh value pushes grazing BSP faces past the far plane.
 	float ShadowSlopeBiasBSP = 0.0f;
 	int   ShadowLightIDSolo = -1; // -1 = all lights
+	bool  ShadowFlush = true;
 }
 
 const char *ShadowPSKindName(unsigned char Kind)
@@ -932,6 +933,8 @@ namespace Shadow
 			ShadowSlopeBiasBSP = static_cast<float>(std::atof(Val));
 		if (const char *Val = Settings::Get("SC_SHADOW_BIASCONST"))
 			ShadowBiasConst = static_cast<float>(std::atof(Val));
+		if (const char *Val = Settings::Get("SC_SHADOW_FLUSH"))
+			ShadowFlush = (Val[0] != '0');
 	}
 
 	void LogConfig(std::ostream &Log, bool IsEditorHost)
@@ -1070,5 +1073,15 @@ namespace Shadow
 
 	int  LightPassIndex()        { return ShadowLightPassIndex; }
 	void BeginCasterPass()       { ++ShadowLightPassIndex; }
+
+	void FlushBeforeCasterPass(IDirect3DDevice9 *Device)
+	{
+		IDirect3DQuery9 *Query = nullptr;
+		if (!ShadowFlush || !ShadowUseINTZ || FAILED(Device->CreateQuery(D3DQUERYTYPE_EVENT, &Query)) || Query == nullptr)
+			return;
+		Query->Issue(D3DISSUE_END);
+		Query->GetData(nullptr, 0, D3DGETDATA_FLUSH);
+		Query->Release();
+	}
 	void ResetLightPassIndex()   { ShadowLightPassIndex = 0; }
 }

@@ -69,5 +69,8 @@ namespace Shadow
 	// One caster pass per shadow light, in frame order; reset each Present.
 	int  LightPassIndex();
 	void BeginCasterPass();
+	// The driver may apply the next light's clear to the shared INTZ map before batched receive draws
+	// that still sample it (lit 16x16 screen tiles in shadow), so a flush preserves the ordering.
+	void FlushBeforeCasterPass(IDirect3DDevice9 *Device);
 	void ResetLightPassIndex();
 }

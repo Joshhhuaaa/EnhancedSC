@@ -1201,6 +1201,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetRenderTarget(IDirect3DSurface8 *pR
 			// Light-ID diagnostic: one caster pass per shadow light, in frame order.
 			if (CasterPass && !Shadow::InCasterPass()) // SHADOW
 			{
+				Shadow::FlushBeforeCasterPass(ProxyInterface); // SHADOW
 				Shadow::BeginCasterPass(); // SHADOW
 				// Seed only; the light view is read at the pass's first draw (state blocks bypass SetTransform).
 				Beam::OnCasterPassEnter(LastSetViewMatrix); // BEAM
