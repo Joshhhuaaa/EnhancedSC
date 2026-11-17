@@ -222,6 +222,7 @@ var(Enhanced) bool bIgnoreDamage; // Joshua - Prevent this NPC from taking damag
 var(Enhanced) bool bWasKnockedOut; // Joshua - Tracks if this NPC was ever knocked out
 var(Enhanced) bool bWasInjured; // Joshua - Tracks if this NPC has been injured
 var(Enhanced) bool bWasFound; // Joshua - Tracks if this NPC has been found as a body
+var bool bGrabFall; // Joshua - Dropped from Sam's grab while falling, so a dying zone death is his kill
 var(Enhanced) bool bAllowKill;  // Joshua - Allows NPC to be killed without affecting the Stealth Rating
 var(Enhanced) bool bAllowKnockout;  // Joshua - Allows NPC to be knocked out without affecting the Stealth Rating
 var(Enhanced) bool bBlockDetection;  // Joshua - Allows NPC to detect the player without affecting the Stealth Rating
@@ -5121,6 +5122,7 @@ state s_Grabbed
 	}
 
 Fall:
+	bGrabFall = true;
 	if (ePawn.Interaction != None)
 		ENpcZoneInteraction(ePawn.Interaction).Release();
 	ePawn.GotoState('s_Falling');

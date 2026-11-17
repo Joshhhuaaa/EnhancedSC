@@ -137,6 +137,8 @@ function Touch(actor Other)
 	local EGroupAI Group;
 	local EGameplayObject EGO;
 	local string CheckpointName;
+	local EAIController AIController;
+	local EPawn Killer;
 
 	Super.Touch(Other);
 
@@ -208,6 +210,17 @@ function Touch(actor Other)
 		EchelonGameInfo(Level.Game).pPlayer.bInvincible = true;
 		EchelonGameInfo(Level.Game).pPlayer.m_camera.GotoState('s_Fixed');
 		EchelonGameInfo(Level.Game).pPlayer.EndMission(false, 0);
+	}
+	// Joshua - NPCs die in a dying zone too, counted against Sam if he knocked them out or dropped them from a grab
+	else if (bDyingZone && EPawn(Other) != None && EPawn(Other).Health > 0)
+	{
+		AIController = EAIController(EPawn(Other).Controller);
+		if (AIController != None)
+		{
+			if ((AIController.bWasKnockedOut || AIController.bGrabFall) && EchelonGameInfo(Level.Game).pPlayer != None)
+				Killer = EchelonGameInfo(Level.Game).pPlayer.ePawn;
+			EPawn(Other).TakeDamage(1000, Killer, Other.Location, vect(0,0,0), vect(0,0,0), class'EAmbientPain', 0);
+		}
 	}
 
 	EGO = EGameplayObject(Other);
