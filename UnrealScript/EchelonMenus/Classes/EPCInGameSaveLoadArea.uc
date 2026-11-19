@@ -73,9 +73,10 @@ function Created()
     m_SaveGameButton.Font       = EPCMainMenuRootWindow(Root).TitleFont;
     m_LoadConfirmationButton.Font       = F_Normal;
 
-    m_ListBox           = EPCLevelListBox(CreateControl(class'EPCLevelListBox', m_IListBoxXPos, m_IListBoxYPos, m_IListBoxWidth, m_IListBoxHeight, self));
+    m_ListBox           = EPCLevelListBox(CreateControl(class'EPCLevelListBox', m_IListBoxXPos, m_ISaveListBoxYPos, m_IListBoxWidth, m_ISaveListBoxHeight, self)); // Joshua - Below the shared header
     m_ListBox.Font      = F_Normal;
-    m_ListBox.Align     = TXT_CENTER;
+    m_ListBox.NameWidth = m_NameWidth;
+    m_ListBox.DateWidth = m_LDateWidth;
 
     m_FileListBox           = EPCFileListBox(CreateControl(class'EPCFileListBox', m_IListBoxXPos, m_ISaveListBoxYPos, m_IListBoxWidth, m_ISaveListBoxHeight, self));
     m_FileListBox.Font      = F_Normal;
@@ -119,12 +120,11 @@ function ShowWindow()
     {
         case 0:
             m_FileListBox.ShowWindow();
-            m_LName.ShowWindow();
-            m_LDate.ShowWindow();
-            m_LTime.ShowWindow();
+            ShowListHeader(false);
             break;
         case 1:
             m_ListBox.ShowWindow();
+            ShowListHeader(true);
             break;
         case 2:
             if (m_SaveArea != None)
@@ -136,6 +136,8 @@ function ShowWindow()
 function Paint(Canvas C, FLOAT X, FLOAT Y)
 {
     Render(C, X, Y);
+    if (m_ListBox.bWindowVisible)
+        m_ListBox.DrawHeader(C, m_IListBoxXPos, m_IListBoxYPos + 1, m_ILabelHeight); // Joshua - Native draws this one at the list's Y, not Y - 1
     // Joshua - Hide PC LOAD button in controller mode (for Load Game and Levels tabs)
     // Keep it visible on Save tab (already hidden by ChangeMenuSection)
     if (EPCMainMenuRootWindow(Root).m_bControllerModeActive)
@@ -155,7 +157,7 @@ function Paint(Canvas C, FLOAT X, FLOAT Y)
 function FillListBox()
 {
     local int i;
-    local EPCListBoxItem L;
+    local EPCListBoxItem L, NextL;
     local EPCFileManager FileManager;
     local EPlayerInfo    PlayerInfo;
     local String         Path;    //Do something
@@ -268,6 +270,16 @@ function FillListBox()
             L.m_bLocked = false;
         else
             L.m_bLocked = !EPC.eGame.bVselkaCompleted;
+    }
+
+    // Joshua - List only unlocked levels
+    L = EPCListBoxItem(m_ListBox.Items.Next);
+    while (L != None)
+    {
+        NextL = EPCListBoxItem(L.Next);
+        if (L.m_bLocked)
+            L.Remove();
+        L = NextL;
     }
 
     // Joshua - Dynamically append custom maps found in ..\Maps so custom maps
@@ -555,6 +567,24 @@ function MakeSaveLoadMessageBox(bool saving)
 	m_SavingLoadingMessageBox.SetupForSave();
 }
 
+// Joshua - Both lists share the header, the Levels list shows the best rating and time
+function ShowListHeader(bool bLevels)
+{
+    if (bLevels)
+    {
+        m_LDate.SetLabelText(Caps(m_ListBox.GetRatingLabel()), TXT_LEFT);
+        m_LTime.SetLabelText(Caps(m_ListBox.GetBestTimeLabel()), TXT_LEFT);
+    }
+    else
+    {
+        m_LDate.SetLabelText(Caps(Localize("HUD","DATE","Localization\\HUD")), TXT_LEFT);
+        m_LTime.SetLabelText(Caps(Localize("HUD","TIME","Localization\\HUD")), TXT_LEFT);
+    }
+    m_LName.ShowWindow();
+    m_LDate.ShowWindow();
+    m_LTime.ShowWindow();
+}
+
 function ChangeMenuSection(UWindowButton _SelectMe)
 {
 
@@ -566,9 +596,7 @@ function ChangeMenuSection(UWindowButton _SelectMe)
         m_SaveGameButton.m_bSelected    =  false;
         m_ListBox.HideWindow();
         m_FileListBox.ShowWindow();
-        m_LName.ShowWindow();
-        m_LDate.ShowWindow();
-        m_LTime.ShowWindow();
+        ShowListHeader(false);
         m_SaveArea.HideWindow();
         m_LoadConfirmationButton.ShowWindow();  // Joshua - Show LOAD button for Load Game tab
         m_selectedTabIndex = 0;  // Joshua - Keep m_selectedTabIndex in sync
@@ -580,9 +608,7 @@ function ChangeMenuSection(UWindowButton _SelectMe)
         m_SaveGameButton.m_bSelected    =  false;
         m_ListBox.ShowWindow();
         m_FileListBox.HideWindow();
-        m_LName.HideWindow();
-        m_LDate.HideWindow();
-        m_LTime.HideWindow();
+        ShowListHeader(true);
         m_SaveArea.HideWindow();
         m_LoadConfirmationButton.ShowWindow();  // Joshua - Show LOAD button for Levels tab
         m_selectedTabIndex = 1;  // Joshua - Keep m_selectedTabIndex in sync

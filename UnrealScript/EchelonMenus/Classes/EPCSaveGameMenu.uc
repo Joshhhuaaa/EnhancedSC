@@ -78,9 +78,10 @@ function Created()
     m_LevelsButton.Font         = F_Normal;
     m_ConfirmationButton.Font   = F_Normal;
 
-    m_ListBox           = EPCLevelListBox(CreateControl(class'EPCLevelListBox', m_IListBoxXPos, m_IListBoxYPos, m_IListBoxWidth, m_IListBoxHeight, self));
+    m_ListBox           = EPCLevelListBox(CreateControl(class'EPCLevelListBox', m_IListBoxXPos, m_ISaveListBoxYPos, m_IListBoxWidth, m_ISaveListBoxHeight, self)); // Joshua - Below the shared header
     m_ListBox.Font      = F_Normal;
-    m_ListBox.Align     = TXT_CENTER;
+    m_ListBox.NameWidth = m_NameWidth;
+    m_ListBox.DateWidth = m_LDateWidth;
 
     m_FileListBox           = EPCFileListBox(CreateControl(class'EPCFileListBox', m_IListBoxXPos, m_ISaveListBoxYPos, m_IListBoxWidth, m_ISaveListBoxHeight, self));
     m_FileListBox.Font      = F_Normal;
@@ -88,19 +89,19 @@ function Created()
     m_FileListBox.DateWidth = m_LDateWidth;
 
     m_LName       = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IListBoxXPos, m_IListBoxYPos, m_NameWidth, m_ILabelHeight, self));
-    m_LName.SetLabelText(Localize("HUD","NAME","Localization\\HUD"),TXT_LEFT);
+    m_LName.SetLabelText(Caps(Localize("HUD","NAME","Localization\\HUD")),TXT_LEFT); // Joshua - All caps, matching the in-game load area
     m_LName.Font       = F_Normal;
     m_LName.TextColor  = m_TextColor;
     m_LName.m_fLMarge  = 2;
 
     m_LDate       = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_LName.WinLeft + m_LName.WinWidth, m_IListBoxYPos, m_LDateWidth, m_ILabelHeight, self));
-    m_LDate.SetLabelText(Localize("HUD","DATE","Localization\\HUD"),TXT_LEFT);
+    m_LDate.SetLabelText(Caps(Localize("HUD","DATE","Localization\\HUD")),TXT_LEFT);
     m_LDate.Font       = F_Normal;
     m_LDate.TextColor  = m_TextColor;
     m_LDate.m_fLMarge  = 2;
 
     m_LTime       = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_LDate.WinLeft + m_LDate.WinWidth, m_IListBoxYPos, m_IListBoxWidth - m_LDateWidth - m_NameWidth, m_ILabelHeight, self));
-    m_LTime.SetLabelText(Localize("HUD","TIME","Localization\\HUD"),TXT_LEFT);
+    m_LTime.SetLabelText(Caps(Localize("HUD","TIME","Localization\\HUD")),TXT_LEFT);
     m_LTime.Font       = F_Normal;
     m_LTime.TextColor  = m_TextColor;
     m_LTime.m_fLMarge  = 2;
@@ -121,6 +122,7 @@ function ShowWindow()
 {
     Super.ShowWindow();
     FillListBox();
+    ShowListHeader(m_selectedTab == 1); // Joshua - The rating header follows Mission Statistics, which can change while this page is closed
 
     // Joshua - Hide button labels in controller mode
     UpdateButtonLabelsForInputMode();
@@ -156,7 +158,7 @@ function OnControllerModeChanged(bool bControllerMode)
 function FillListBox()
 {
     local int i;
-    local EPCListBoxItem L;
+    local EPCListBoxItem L, NextL;
     local EPCFileManager FileManager;
     local EPlayerInfo    PlayerInfo;
     local String         Path;    //Do something
@@ -277,6 +279,16 @@ function FillListBox()
             L.m_bLocked = !EPC.eGame.bVselkaCompleted;
     }
 
+    // Joshua - List only unlocked levels
+    L = EPCListBoxItem(m_ListBox.Items.Next);
+    while (L != None)
+    {
+        NextL = EPCListBoxItem(L.Next);
+        if (L.m_bLocked)
+            L.Remove();
+        L = NextL;
+    }
+
     // Joshua - Dynamically append custom maps found in ..\Maps so custom maps
     // appear without editing this list.
     // Any .scl that isn't already listed above (excluding Auto0-9, Autoplay)
@@ -378,6 +390,8 @@ function bool IsMapInList(string Name)
 function Paint(Canvas C, float MouseX, float MouseY)
 {
     Render(C , MouseX, MouseY);
+    if (m_ListBox.bWindowVisible)
+        m_ListBox.DrawHeader(C, m_IListBoxXPos, m_IListBoxYPos, m_ILabelHeight);
 
     // Joshua - Draw controller button prompts when in controller mode
     if (EPCMainMenuRootWindow(Root).m_bControllerModeActive)
@@ -636,20 +650,34 @@ function ChangeTopButtonSelection(EPCTextButton _SelectMe)
     case m_SaveGamesButton:
         m_ListBox.HideWindow();
         m_FileListBox.ShowWindow();
-        m_LName.ShowWindow();
-        m_LDate.ShowWindow();
-        m_LTime.ShowWindow();
+        ShowListHeader(false);
         m_selectedTab = 0; // Joshua - Track selected tab
         break;
     case m_LevelsButton:
         m_ListBox.ShowWindow();
         m_FileListBox.HideWindow();
-        m_LName.HideWindow();
-        m_LDate.HideWindow();
-        m_LTime.HideWindow();
+        ShowListHeader(true);
         m_selectedTab = 1; // Joshua - Track selected tab
         break;
     }
+}
+
+// Joshua - Both lists share the header, the Levels list shows the best rating and time
+function ShowListHeader(bool bLevels)
+{
+    if (bLevels)
+    {
+        m_LDate.SetLabelText(Caps(m_ListBox.GetRatingLabel()), TXT_LEFT);
+        m_LTime.SetLabelText(Caps(m_ListBox.GetBestTimeLabel()), TXT_LEFT);
+    }
+    else
+    {
+        m_LDate.SetLabelText(Caps(Localize("HUD","DATE","Localization\\HUD")), TXT_LEFT);
+        m_LTime.SetLabelText(Caps(Localize("HUD","TIME","Localization\\HUD")), TXT_LEFT);
+    }
+    m_LName.ShowWindow();
+    m_LDate.ShowWindow();
+    m_LTime.ShowWindow();
 }
 
 // Joshua - Highlight the selected tab
@@ -679,17 +707,13 @@ function SelectTab(int tabIndex)
     {
         m_ListBox.HideWindow();
         m_FileListBox.ShowWindow();
-        m_LName.ShowWindow();
-        m_LDate.ShowWindow();
-        m_LTime.ShowWindow();
+        ShowListHeader(false);
     }
     else
     {
         m_ListBox.ShowWindow();
         m_FileListBox.HideWindow();
-        m_LName.HideWindow();
-        m_LDate.HideWindow();
-        m_LTime.HideWindow();
+        ShowListHeader(true);
     }
 }
 
