@@ -494,6 +494,10 @@ final function Explode()
 			if (EchelonGameInfo(Level.Game).pPlayer.playerInfo.Difficulty > 0 && EchelonGameInfo(Level.Game).bScaleGadgetDamage)
 				dam *= 1.5f;
 
+			// Joshua - Achievement support
+			if (Pawn(Victims) != None && EAIController(Pawn(Victims).Controller) != None)
+				EAIController(Pawn(Victims).Controller).bLastHitByGrenade = IsA('EFragGrenade');
+
 			Victims.TakeDamage
 			(
 				dam, // Joshua - Scaling damage as NPCs have 150 HP on Hard diffculty

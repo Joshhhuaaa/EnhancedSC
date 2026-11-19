@@ -3480,7 +3480,7 @@ function DiedE(Controller Killer, int PillTag, vector momentum)
 					AchObj.UnlockAchievement(Achievement_Bronze_Execution);
 			}
 
-            if (LastDamageType != None && LastDamageType.name == 'Crushed')
+            if (LastDamageType != None && LastDamageType.name == 'Crushed' && EAIController(Controller) != None && EAIController(Controller).bLastHitByGrenade)
             {
 				if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Afterwinds))
 				{

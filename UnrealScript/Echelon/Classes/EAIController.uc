@@ -233,6 +233,7 @@ var(Enhanced) bool bBlockJumpDetection; // Joshua - Workaround so drop attacking
 var bool bRunningToAlarm;
 var bool bRunningAchievementIncrease;
 var	bool bStickyAchievementIncrease;
+var bool bLastHitByGrenade; // Joshua - Frag grenades share Crushed with mines and explosive objects
 
 
 
