@@ -15,22 +15,22 @@ Speech_0055L=LAMBERT- Si je vous donne cette arme, ce n'est pas pour vous en ser
 Speech_0058L=LAMBERT- Fisher, d'après le GPS, vous n'êtes plus très loin du serveur. Grimsdottir est prête à détecter d'où vient la fuite dès que vous nous donnerez accès.
 Goal_0066L=Insérez un programme de surveillance dans l'ordinateur de Dougherty afin de remonter la trace de la fuite jusqu'aux Georgiens.
 Goal_0067L=Poser un mouchard dans le PC de Dougherty.
-Note_0068L=Le code d'ouverture manuelle de la porte du service d'essai des armes est le suivant : 110700.                                                               
+Note_0068L=Le code d'ouverture manuelle de la porte du service d'essai des armes est le suivant : 110700.
 Speech_0024L=FISHER- C'est bon, Lambert, on est dedans.
 Speech_0059L=LAMBERT- Bon. Grim ?
 Speech_0063L=GRIMSDOTTIR- Je suis dedans. Ça vient... voilà. La fuite vient d'un PC basse sécurité, celui d'un certain Mitchell Dougherty.
 Speech_0064L=LAMBERT- Super. Le PC de Dougherty est votre nouvel objectif, Fisher. Je télécharge les détails sur votre montre-terminal.
 Goal_0046L=Accédez au serveur central de la CIA afin de repérer d'où vient la fuite.
 Goal_0047L=Accédez au serveur central de la CIA.
-Goal_0048L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.                                                          
+Goal_0048L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.
 Goal_0049L=Mission terminée si vous tuez du personnel.
 Note_0050L=Une pause dans le fonctionnement de l'aérateur vous permettra d'entrer discrètement. 
-Note_0052L=Le conduit d'air conditionné ne se prête plus à une insertion.                                                                    
+Note_0052L=Le conduit d'air conditionné ne se prête plus à une insertion.
 Goal_0056L=Allez chercher le SC-20K dans le rangement situé derrière le générateur de secours.
 Goal_0057L=Allez chercher le SC-20K.
 Goal_0060L=Insérez un programme de surveillance dans l'ordinateur de Dougherty afin de remonter la trace de la fuite jusqu'aux Georgiens.
 Goal_0061L=Poser un mouchard dans le PC de Dougherty.
-Note_0062L=Le code d'ouverture manuelle du service d'essai des armes est le suivant : 110700.                                                                           
+Note_0062L=Le code d'ouverture manuelle du service d'essai des armes est le suivant : 110700.
 
 [P_2_1_1_CIA_CpuRoomBackup]
 
@@ -54,8 +54,10 @@ Speech_0009L=(null)
 [P_2_1_1_CIA_LevelOBJS]
 Goal_0001L=Accédez au serveur central de la CIA afin de repérer d'où vient la fuite.
 Goal_0002L=Accédez au serveur central de la CIA.
-Goal_0003L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.                                                          
+Goal_0003L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.
 Goal_0004L=Mission terminée si vous tuez du personnel.
+Goal_0005L=La mission se soldera par un échec si vous déclenchez l’alerte avant d’accéder au serveur central de la CIA.
+Goal_0006L=La mission se soldera par un échec si vous déclenchez l’alerte
 Note_0005L=Une pause dans le fonctionnement de l'aérateur vous permettra d'entrer discrètement. 
 
 [P_2_1_1_CIA_Levelpattern]

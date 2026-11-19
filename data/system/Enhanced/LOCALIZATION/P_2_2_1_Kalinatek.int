@@ -1,11 +1,11 @@
 [P_2_2_1_Ktech_BridgeAIDialog]
-Speech_0001L=MAFIOSO_A- You have blood on your shoes.
-Speech_0002L=MAFIOSO_B- So I do.
-Speech_0003L=MAFIOSO_A- This is terrible work.
-Speech_0004L=MAFIOSO_B- The order came down directly from Grinko.
-Speech_0005L=MAFIOSO_A- Yes. If I didn't fear him like the reaper I'd be long gone.
-Speech_0006L=MAFIOSO_B- He told me to think of them as sheep. He says we're 'thinning the flock.'
-Speech_0007L=MAFIOSO_A- Hmph.
+Speech_0001L=MAFIOSO_A - You have blood on your shoes.
+Speech_0002L=MAFIOSO_B - So I do.
+Speech_0003L=MAFIOSO_A - This is terrible work.
+Speech_0004L=MAFIOSO_B - The order came down directly from Grinko.
+Speech_0005L=MAFIOSO_A - Yes. If I didn't fear him like the reaper I'd be long gone.
+Speech_0006L=MAFIOSO_B - He told me to think of them as sheep. He says we're 'thinning the flock.'
+Speech_0007L=MAFIOSO_A - Hmph.
 
 [P_2_2_1_Ktech_Communications]
 Goal_0023L=Infiltrate Kalinatek.
@@ -14,48 +14,52 @@ Goal_0020L=Find Ivan before the Russian Mafiosos kill him.
 Goal_0025L=Find Ivan before the Russian Mafiosos kill him
 Goal_0021L=Access Kalinatek's fire emergency system to open the fire doors surrounding Ivan.
 Goal_0026L=Open the fire doors surrounding Ivan
-Speech_0001L=LAMBERT- Fisher, your mission is a man named Ivan.  When Grimsdottir got made in Kalinatek's server, Nikoladze's mercenaries got spooked.  They're pulling up stakes, wiping out all evidence of their presence. Including Ivan and his comrades.
-Speech_0002L=FISHER- Who's Ivan?
-Speech_0003L=LAMBERT- One of Nikoladze's geeks. A programmer.
-Speech_0004L=FISHER- They're killing their own men?
-Speech_0005L=LAMBERT- It's all evidence. Let's pray you find him first. Details on your OPSAT.
+Speech_0001L=LAMBERT - Fisher, your mission is a man named Ivan. When Grimsdottir got made in Kalinatek's server, Nikoladze's mercenaries got spooked. They're pulling up stakes, wiping out all evidence of their presence. Including Ivan and his comrades.
+Speech_0002L=FISHER - Who's Ivan?
+Speech_0003L=LAMBERT - One of Nikoladze's geeks. A programmer.
+Speech_0004L=FISHER - They're killing their own men?
+Speech_0005L=LAMBERT - It's all evidence. Let's pray you find him first. Details on your OPSAT.
 
 [P_2_2_1_Ktech_DeadKeyTech]
-Speech_0001L=MAFIOSO_A- Are you sure he's dead?
-Speech_0002L=MAFIOSO_B- Come on, you can see his brain, of course he's dead.
-Speech_0003L=MAFIOSO_A- What about his encryption thing?
-Speech_0004L=MAFIOSO_B- The key?
-Speech_0005L=MAFIOSO_A- Yes, the encryption key.
-Speech_0006L=MAFIOSO_B- I got it, it's destroyed.  Let's move on.
+Speech_0001L=MAFIOSO_A - Are you sure he's dead?
+Speech_0002L=MAFIOSO_B - Come on, you can see his brain, of course he's dead.
+Speech_0003L=MAFIOSO_A - What about his encryption thing?
+Speech_0004L=MAFIOSO_B - The key?
+Speech_0005L=MAFIOSO_A - Yes, the encryption key.
+Speech_0006L=MAFIOSO_B - I got it, it's destroyed. Let's move on.
 
 [P_2_2_1_Ktech_InterceptedComms]
-Speech_0001L=MAFIOSO 1- West wing of the Fifth floor is clear, moving on to six.
-Speech_0002L=MAFIOSO 2- How many encryption keys did you retrieve?
-Speech_0003L=MAFIOSO 1- This is our seventh.
-Speech_0004L=MAFIOSO 1- East wing of the Fourth clear, three encryption keys retrieved.
-Speech_0005L=MAFIOSO 2- And the Ark files?
-Speech_0006L=MAFIOSO 1- Destroyed, every one of them.
-Speech_0007L=MAFIOSO 2- Thank god. Make sure you leave the bodies where the fire will get them.
-Speech_0008L=MAFIOSO 1- Of course.
+Speech_0001L=MAFIOSO 1 - West wing of the Fifth floor is clear, moving on to six.
+Speech_0002L=MAFIOSO 2 - How many encryption keys did you retrieve?
+Speech_0003L=MAFIOSO 1 - This is our seventh.
+Speech_0004L=MAFIOSO 1 - East wing of the Fourth clear, three encryption keys retrieved.
+Speech_0005L=MAFIOSO 2 - And the Ark files?
+Speech_0006L=MAFIOSO 1 - Destroyed, every one of them.
+Speech_0007L=MAFIOSO 2 - Thank God. Make sure you leave the bodies where the fire will get them.
+Speech_0008L=MAFIOSO 1 - Of course.
 
 [P_2_2_1_Ktech_IntroCinematic]
-Speech_0009L=WILKES- This is as close as we get.  Are you sure you're cool with the details?  This last minute stuff bugs me out.
-Speech_0010L=FISHER- I'll figure it out.
-Speech_0011L=WILKES- Well, be careful.
-Speech_0012L=FISHER- I've already got a mother, Wilkes.
+Speech_0009L=WILKES - This is as close as we get. Are you sure you're cool with the details? This last minute stuff bugs me out.
+Speech_0010L=FISHER - I'll figure it out.
+Speech_0011L=WILKES - Well, be careful.
+Speech_0012L=FISHER - I've already got a mother, Wilkes.
 
 
-Speech_0013L=LAMBERT - My God, Fisher! Have you gone insane? The mission is over.
+Speech_0013L=LAMBERT - My God, Fisher! Have you gone insane? The mission's over.
+Speech_0014L=WILKES - This is as close as we get. Are you sure you're cool with the details? This last minute stuff bugs me out.
+Speech_0015L=FISHER - I'll figure it out.
+Speech_0016L=WILKES - Well, be careful.
+Speech_0017L=FISHER - I've already got a mother, Wilkes.
 
 [P_2_2_1_Ktech_IntroGuard]
 
 [P_2_2_1_Ktech_MetalDetectorAmbush]
 
 [P_2_2_1_Ktech_WelcomeParty]
-Speech_0002L=MAFIOSO_A- ...last week it was those turrets, this week it's wall mines.
-Speech_0003L=MAFIOSO_B- So I use the tools they give me.
-Speech_0004L=MAFIOSO_A- You obsess over them.
-Speech_0005L=MAFIOSO_B- You have to admit these are cool.
-Speech_0006L=MAFIOSO_A- Yes, but if we plant too many it's dangerous.
-Speech_0007L=MAFIOSO_B- They're supposed to be dangerous, they're mines for god's sake.
+Speech_0002L=MAFIOSO_A - ...last week it was those turrets, this week it's wall mines.
+Speech_0003L=MAFIOSO_B - So I use the tools they give me.
+Speech_0004L=MAFIOSO_A - You obsess over them.
+Speech_0005L=MAFIOSO_B - You have to admit these are cool.
+Speech_0006L=MAFIOSO_A - Yes, but if we plant too many it's dangerous.
+Speech_0007L=MAFIOSO_B - They're supposed to be dangerous, they're mines for God's sake.
 

@@ -15,12 +15,12 @@
 [P_1_1_1_Tbilisi_DrunkTicker]
 
 [P_1_1_1_Tbilisi_GrinkosMen]
-Speech_0001L=Put Grinko on, etc
-Speech_0017L=Did you check under the bed?
-Speech_0019L=Yes, I'm telling you, there's nothing else here.
-Speech_0011L=Grinko says to do a final sweep and then wrap it up.
-Speech_0012L=We've checked everywhere, the place is clean.
-Speech_0013L=Don't cross Grinko.
+Speech_0001L=MAFIOSO - Put Grinko on. Because those are my orders, I speak to Vyacheslav Grinko or nobody.|8.0|MAFIOSO - Grinko, yes sir. This is Ketevan. We finished searching the American's apartment, there is nothing else there.|17.5|MAFIOSO - We found some bugs, two cameras, and some electronics we can't ID.|22.0|MAFIOSO - They are already on their way to the ministry. Of course, thank you sir.
+Speech_0017L=MAFIOSO - Did you check under the bed?
+Speech_0019L=MAFIOSO - Yes, I'm telling you, there's nothing else here.
+Speech_0011L=MAFIOSO - Grinko says to do a final sweep and then wrap it up.
+Speech_0012L=MAFIOSO - We've checked everywhere, the place is clean.
+Speech_0013L=MAFIOSO - Don't cross Grinko.
 
 [P_1_1_1_Tbilisi_LambertComms]
 Speech_0026L=LAMBERT - That was pretty tight. You still breathing?
@@ -32,14 +32,14 @@ Speech_0036L=LAMBERT - Dang.
 Speech_0038L=FISHER - What's the news?
 Speech_0039L=LAMBERT - Blaustein's heart stopped beating forty-three hours ago.
 Speech_0067L=FISHER - Any reason the CIA wouldn't know about this?
-Speech_0068L=LAMBERT- Nope.
-Speech_0069L=FISHER- Nice of them to share.
-Speech_0070L=LAMBERT- The subdermal went offline six hours after he died. Last active position was in a police station a few blocks away. Check your OPSAT.
-Speech_0040L=LAMBERT- Fisher, I'm rescinding my street level restriction. We've been monitoring the T'Bilisi police radio. These cops are crooked as a Virginia fence. They're not gonna want any more international attention than we do. Every road is open to you. Do whatever you gotta to find those missing spooks.
-Speech_0045L=LAMBERT - Dammit Sam, this mission is too sensitive to have you wandering around on the streets in public. I'm pulling the plug. The mission's over.
+Speech_0068L=LAMBERT - Nope.
+Speech_0069L=FISHER - Nice of them to share.
+Speech_0070L=LAMBERT - The subdermal went offline six hours after he died. Last active position was in a police station a few blocks away. Check your OPSAT.
+Speech_0040L=LAMBERT - Fisher, I'm rescinding my street level restriction. We've been monitoring the Tbilisi police radio. These cops are crooked as a Virginia fence. They're not gonna want any more international attention than we do. Every road is open to you. Do what you gotta do to find those missing spooks.
+Speech_0045L=LAMBERT - Dammit Sam, this mission is too sensitive to have you running around on the streets. I'm pulling the plug.
 Goal_0082L=Use the info in Gurgenidze's computer to gain access to the Police Precinct.
 Goal_0093L=Get into the Police Precinct
-Speech_0083L=LAMBERT - You know you just gunned down a civilian, right? One more mistake like that and the mission's finished.
+Speech_0083L=LAMBERT - Dang. You know you just gunned down a civilian, right? One more mistake like that and the mission's finished.
 Speech_0084L=LAMBERT - Dammit Fisher, we can't keep covering up these civilian corpses. Maybe you weren't the agent we were looking for. You and this mission are finished.
 
 [P_1_1_1_Tbilisi_LoneTeleport]
@@ -50,9 +50,9 @@ Speech_0084L=LAMBERT - Dammit Fisher, we can't keep covering up these civilian c
 Goal_0001L=Touching the street will result in Mission Failure.
 Goal_0002L=Stay off the streets
 Goal_0003L=Killing civilians will result in Mission Failure.
-Goal_0004L=Don't kill any civilians.
+Goal_0004L=Don't kill any civilians
 Goal_0005L=Find the black box hidden in Blaustein's apartment.
-Goal_0006L=Find the black box.
+Goal_0006L=Find the black box
 Goal_0007L=Rendezvous with local NSA informant Thomas Gurgenidze for information on Blaustein's area of operation.
 
 
@@ -62,27 +62,27 @@ Note_0009L=Blaustein's black box may be behind a fake painting or wall panel.
 [P_1_1_2_BreakWindow]
 
 [P_1_1_2_Tbilisi_FirstAlarm]
-Speech_0001L=What do you think youre doing. Prison cells dont come cheap these days. 
-Speech_0002L=The real estates closer to your rent in the morgue.
-Speech_0003L=Slabs are going for cheap.
-Speech_0004L=Yeah, I think we could set you up with a slab real easy.
-Speech_0005L=Ive done nothing. Please.
-Speech_0006L=Nothing? How about drunk and disorderly? Assaulting a police officer, slandering the badge.
-Speech_0007L=You said we associated with criminals.
-Speech_0008L=Then arrest me, I must sleep.
-Speech_0009L=Werent you listening?
-Speech_0010L=The rents gone up in jail.
-Speech_0011L=You want to die tonight, thats free. You want to sleep tonight, itll cost you 100 lari.
-Speech_0012L=Please, I dont...I dont....eeuuh
-Speech_0014L=Ugh, now what are we going to do with him?
-Speech_0015L=Check his pockets, I'll radio HQ.
-Speech_0016L=Sure.
-Speech_0019L=Unit Three to dispatch, we have a 10-53, possible assault, can you send an ambulance?
+Speech_0001L=COP - What do you think you're doing. Prison cells don't come cheap these days. 
+Speech_0002L=COP - The real estates closer to your rent in the morgue.
+Speech_0003L=COP - Slabs are going for cheap.
+Speech_0004L=COP - Yeah, I think we could set you up with a slab real easy.
+Speech_0005L=CIVILIAN - I've done nothing. Please.
+Speech_0006L=COP - Nothing? How about drunk and disorderly? Assaulting a police officer, slandering the badge.
+Speech_0007L=COP - You said we associated with criminals.
+Speech_0008L=CIVILIAN - Then arrest me, I must sleep.
+Speech_0009L=COP - Weren't you listening?
+Speech_0010L=COP - The rents gone up in jail.
+Speech_0011L=COP - You want to die tonight, that's free. You want to sleep tonight, it'll cost you 100 Lari.
+Speech_0012L=CIVILIAN - Please, I dont... I dont.... (groans)
+Speech_0014L=COP - Ugh, now what are we going to do with him?
+Speech_0015L=COP - Check his pockets, I'll radio HQ.
+Speech_0016L=COP - Sure.
+Speech_0019L=COP - Unit Three to dispatch, we have a 10-53, possible assault, can you send an ambulance?
 Speech_0020L=INTERCEPT - Copy that, unit three, but we're dealing with a warehouse fire so expect delay.
-Speech_0021L=Roger that, dispatch. Well wait with the victim. Unit Three out.
-Speech_0026L=Assault?
-Speech_0027L=Something we can pin on Kosta.
-Speech_0028L=Good thinking.
+Speech_0021L=COP - Roger that, dispatch. We'll wait with the victim. Unit Three out.
+Speech_0026L=COP - Assault?
+Speech_0027L=COP - Something we can pin on Kosta.
+Speech_0028L=COP - Good thinking.
 Speech_0022L=INTERCEPT - We've got a civilian report of a heavily armed man, doesn't sound like one of our associates. Cherkezi, I want you and your men to check it out.
 
 [P_1_1_2_Tbilisi_MaximWatch]

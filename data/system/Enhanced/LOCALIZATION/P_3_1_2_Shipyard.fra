@@ -1,22 +1,22 @@
 [P_3_1_2_Ship_Bridge]
-Speech_0001L=Wats that ?  (sound)
-Speech_0002L=attack him !
-Speech_0001L=Wats that ?  (sound)
+Speech_0001L=What's that?
+Speech_0002L=Attack him!
+Speech_0001L=What's that?
 Speech_0002L=Attack him!
 
 [P_3_1_2_Ship_DockPatrol]
 
 [P_3_1_2_Ship_GoalNote]
-Goal_0001L=Retrouvez et interrogez l'officier de la marine russe capturé.                         
-Goal_0015L=Détruisez le centre de communication du chantier naval.                                   
-Goal_0016L=Désactivez le compresseur de la salle de contrôle afin de ramener le sous-marin à la surface.         
-Goal_0005L=Infiltrez-vous à l'intérieur du sous-marin amarré au quai de l'entrepôt et accédez au SISSIXS.
-Speech_0012L=Okay... We ve got the signal.  Can you trace it, Grim?
-Speech_0013L=I might even be able to read it.  Looks like a video signal.  Yeah, there.
-Speech_0014L=Jesus.  Those are Americans.
+Goal_0001L=Retrouvez et interrogez l’officier de la marine russe capturé.
+Goal_0015L=Détruisez le centre de communication du chantier naval.
+Goal_0016L=Désactivez le compresseur de la salle de contrôle afin de ramener le sous-marin à la surface.
+Goal_0005L=Infiltrez-vous à l'intérieur du sous-marin amarré au quai de l’entrepôt et accédez au SISSIXS.
+Speech_0012L=Okay... We ve got the signal. Can you trace it, Grim?
+Speech_0013L=I might even be able to read it. Looks like a video signal. Yeah, there.
+Speech_0014L=Jesus. Those are Americans.
 Speech_0017L=Lambert?
-Speech_0018L=I ll tell you later, get out of there.  Meet Wilkes for extraction by Osprey.
-Goal_0019L=Retrouvez Wilkes sur les quais afin de procéder à votre extraction en Osprey.                  
+Speech_0018L=I ll tell you later, get out of there. Meet Wilkes for extraction by Osprey.
+Goal_0019L=Retrouvez Wilkes sur les quais afin de procéder à votre extraction en Osprey.
 
 [P_3_1_2_Ship_GuardCrane]
 
@@ -39,11 +39,10 @@ Goal_0019L=Retrouvez Wilkes sur les quais afin de procéder à votre extraction en
 [P_3_1_2_Ship_SubEnterCine]
 
 [P_3_1_2_Ship_WilkesZodiac]
-Speech_0003L=Hey, man.  Sounds like you raised some real hell back there.
-Speech_0004L=I don t think I m going to be making any friends on this job.
+Speech_0003L=Hey, man. Sounds like you raised some real hell back there.
+Speech_0004L=I don't think I'm going to be making any friends on this job.
 Speech_0005L=Hey, come on.
 Speech_0006L=Besides you.
 Speech_0007L=Damn straight.
 Speech_0008L=How far are we from Nadezhda?
-Speech_0009L=Nadez...?  Oh, the power plant.  A little under 200 kilometers.  We ll be there in no time.
-
+Speech_0009L=Nadez...? Oh, the power plant. A little under 200 kilometers. We'll be there in no time.

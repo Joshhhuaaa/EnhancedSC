@@ -1,127 +1,127 @@
 [P_3_2_2_NPP_Bathroom]
-Speech_0001L=FISHER -  Stay quiet, you don't want your life to end in the boy's room.  I want you to answer some questions.
-Speech_0002L=TECHNICIAN -  Okay.
-Speech_0003L=FISHER -  Why are you here?
-Speech_0004L=TECHNICIAN -  I had to make water GAH!
-Speech_0005L=FISHER -  Why is the Russian military here?
-Speech_0006L=TECHNICIAN -  We're assisting in the removal of waste, it's a government initiative for.. GAH!
-Speech_0007L=FISHER -  That's what happens when you lie.  Again, why are you here?
-Speech_0008L=TECHNICIAN -  We're not really military.  The uniforms are salvaged.
-Speech_0017L=FISHER -  Who do you work for?
-Speech_0018L=TECHNICIAN -  Georgians, Kombayn Nikoladze.  I answer to a Russian.  I... I don't want to say his name.
-Speech_0009L=FISHER -  Vyacheslav Grinko?
-Speech_0010L=TECHNICIAN -  I didn't tell you.
-Speech_0011L=FISHER -  What do you need a nuclear power plant for?
-Speech_0012L=TECHNICIAN -  At first it was just another microwave relay.  But now we've started shipping things to the East.  I don't know what we're shipping, not many people do.
-Speech_0013L=FISHER -  Where's it going?
-Speech_0014L=TECHNICIAN -  I don't know.  But the script on the receiving logs looks Chinese.
-Speech_0015L=TECHNICIAN -  I'm sorry I lied, please don't hurt me.
-Speech_0016L=TECHNICIAN -  I don't know anything else.
+Speech_0001L=FISHER - Stay quiet, you don't want your life to end in the boy's room. I want you to answer some questions.
+Speech_0002L=TECHNICIAN - Okay.
+Speech_0003L=FISHER - Why are you here?
+Speech_0004L=TECHNICIAN - I had to make water GAH!
+Speech_0005L=FISHER - Why is the Russian military here?
+Speech_0006L=TECHNICIAN - We're assisting in the removal of waste, it's a government initiative for.. GAH!
+Speech_0007L=FISHER - That's what happens when you lie. Again, why are you here?
+Speech_0008L=TECHNICIAN - We're not really military. The uniforms are salvaged.
+Speech_0017L=FISHER - Who do you work for?
+Speech_0018L=TECHNICIAN - Georgians, Kombayn Nikoladze. I answer to a Russian. I... I don't want to say his name.
+Speech_0009L=FISHER - Vyacheslav Grinko?
+Speech_0010L=TECHNICIAN - I didn't tell you.
+Speech_0011L=FISHER - What do you need a nuclear power plant for?
+Speech_0012L=TECHNICIAN - At first it was just another microwave relay. But now we've started shipping things to the East. I don't know what we're shipping, not many people do.
+Speech_0013L=FISHER - Where's it going?
+Speech_0014L=TECHNICIAN - I don't know. But the script on the receiving logs looks Chinese.
+Speech_0015L=TECHNICIAN - I'm sorry I lied, please don't hurt me.
+Speech_0016L=TECHNICIAN - I don't know anything else.
 
 [P_3_2_2_NPP_EphemeralChimp]
 
 [P_3_2_2_NPP_InventoryGuards]
-Speech_0001L=RSOLDA -  ...a day's pay.
-Speech_0002L=RSOLDB -  A day's pay that the shipment is plutonium?
-Speech_0003L=RSOLDA -  No, I'll bet you a day's pay that it's radioactive.
-Speech_0004L=RSOLDB -  Of course it's radioactive, everything in this godforsaken place is radioactive.
-Speech_0005L=RSOLDA -  So are you taking the bet?
-Speech_0006L=RSOLDB -  ...No.  I need to get back on the catwalks.
+Speech_0001L=RSOLDA - ...a day's pay.
+Speech_0002L=RSOLDB - A day's pay that the shipment is plutonium?
+Speech_0003L=RSOLDA - No, I'll bet you a day's pay that it's radioactive.
+Speech_0004L=RSOLDB - Of course it's radioactive, everything in this godforsaken place is radioactive.
+Speech_0005L=RSOLDA - So are you taking the bet?
+Speech_0006L=RSOLDB - ...No. I need to get back on the catwalks.
 
 [P_3_2_2_NPP_InventoryPanic]
 
 [P_3_2_2_NPP_InventoryTech]
-Speech_0003L=FISHER -  Not a sound.  If you talk when I'm not asking, your life becomes short and painful.  Understand?
-Speech_0004L=TECHNICIAN -  Y-Yes.
-Speech_0005L=FISHER -  Good.  What's being loaded onto the train?
-Speech_0006L=TECHNICIAN -  I don't know; something heavy, something dangerous.
-Speech_0007L=FISHER -  Convince me you don't know.
-Speech_0008L=TECHNICIAN -  I just monitor the dials, the contents are checked by network.  But...
-Speech_0009L=FISHER -  But what?
-Speech_0010L=TECHNICIAN -  I think they might contain nuclear waste.
-Speech_0011L=FISHER -  Why?
-Speech_0012L=TECHNICIAN -  The way they treat it.  I've seen one of the compartments empty, the walls were ten centimetres thick at least.
-Speech_0013L=FISHER -  Where is this train heading?
-Speech_0014L=TECHNICIAN -  I don't know.  China?  India?  Further into Russia?  The tracks branch.
-Speech_0015L=FISHER -  You don't know much.
-Speech_0016L=TECHNICIAN -  It's so true.
-Speech_0017L=FISHER -  Why do they trust somebody who knows so little to do so important a job?
-Speech_0018L=TECHNICIAN -  Higher security.  The less people know, the less information can escape.
-Speech_0019L=TECHNICIAN -  That's all I know, I swear.
-Speech_0020L=TECHNICIAN -  Please, don't kill me.  I don't know anything.
-Speech_0021L=TECHNICIAN -  That's all I know, I swear.
-Speech_0022L=TECHNICIAN -  Please, don't kill me.  I don't know anything.
-Speech_0023L=TECHNICIAN -  That's all I know, I swear.
-Speech_0024L=TECHNICIAN -  Please, don't kill me.  I don't know anything.
-Speech_0025L=TECHNICIAN -  That's all I know, I swear.
-Speech_0026L=TECHNICIAN -  Please, don't kill me.  I don't know anything.
+Speech_0003L=FISHER - Not a sound. If you talk when I'm not asking, your life becomes short and painful. Understand?
+Speech_0004L=TECHNICIAN - Y-Yes.
+Speech_0005L=FISHER - Good. What's being loaded onto the train?
+Speech_0006L=TECHNICIAN - I don't know; something heavy, something dangerous.
+Speech_0007L=FISHER - Convince me you don't know.
+Speech_0008L=TECHNICIAN - I just monitor the dials, the contents are checked by network. But...
+Speech_0009L=FISHER - But what?
+Speech_0010L=TECHNICIAN - I think they might contain nuclear waste.
+Speech_0011L=FISHER - Why?
+Speech_0012L=TECHNICIAN - The way they treat it. I've seen one of the compartments empty, the walls were ten centimetres thick at least.
+Speech_0013L=FISHER - Where is this train heading?
+Speech_0014L=TECHNICIAN - I don't know. China? India? Further into Russia? The tracks branch.
+Speech_0015L=FISHER - You don't know much.
+Speech_0016L=TECHNICIAN - It's so true.
+Speech_0017L=FISHER - Why do they trust somebody who knows so little to do so important a job?
+Speech_0018L=TECHNICIAN - Higher security. The less people know, the less information can escape.
+Speech_0019L=TECHNICIAN - That's all I know, I swear.
+Speech_0020L=TECHNICIAN - Please, don't kill me. I don't know anything.
+Speech_0021L=TECHNICIAN - That's all I know, I swear.
+Speech_0022L=TECHNICIAN - Please, don't kill me. I don't know anything.
+Speech_0023L=TECHNICIAN - That's all I know, I swear.
+Speech_0024L=TECHNICIAN - Please, don't kill me. I don't know anything.
+Speech_0025L=TECHNICIAN - That's all I know, I swear.
+Speech_0026L=TECHNICIAN - Please, don't kill me. I don't know anything.
 Speech_0027L=TECHNICIAN - That's all I know, I swear.
-Speech_0028L=TECHNICIAN -  Please, don't kill me.  I don't know anything.
-Speech_0029L=TECHNICIAN -  That's all I know, I swear.
-Speech_0001L=FISHER -  Say monkey.
-Speech_0002L=TECHNICIAN -  Monkey.
+Speech_0028L=TECHNICIAN - Please, don't kill me. I don't know anything.
+Speech_0029L=TECHNICIAN - That's all I know, I swear.
+Speech_0001L=FISHER - Say monkey.
+Speech_0002L=TECHNICIAN - Monkey.
 
 [P_3_2_2_NPP_LambertComm]
-Speech_0001L=LAMBERT -  You're close Fisher, but that's not our fleece.  That's a local relay.  You might be able to get some plant information out of it, but without a direct microwave link we can't trace the network.  Keep looking.
-Speech_0002L=LAMBERT -  Go ahead, Grim.
-Speech_0003L=GRIMSDOTTIR -  I took a look at the train yard on a lower spectrum.  Somehow those barrels of nuclear waste are the only part of this plant not emitting radiation.
-Speech_0004L=LAMBERT -  Needless to say, it's got our interest.  Objective updates on your OPSAT.
+Speech_0001L=LAMBERT - You're close Fisher, but that's not our fleece. That's a local relay. You might be able to get some plant information out of it, but without a direct microwave link we can't trace the network. Keep looking.
+Speech_0002L=LAMBERT - Go ahead, Grim.
+Speech_0003L=GRIMSDOTTIR - I took a look at the train yard on a lower spectrum. Somehow those barrels of nuclear waste are the only part of this plant not emitting radiation.
+Speech_0004L=LAMBERT - Needless to say, it's got our interest. Objective updates on your OPSAT.
 Goal_0005L=Retrieve the FlashRAM shipping log for the power plant's waste disposal train.
-Goal_0036L=Obtain the Data Stick from the Technician.
+Goal_0036L=Obtain the Data Stick from the Technician
 Goal_0012L=Locate the Georgian microwave relay.
-Goal_0037L=Locate the microwave relay.
+Goal_0037L=Locate the microwave relay
 Goal_0013L=Tap the Georgian microwave relay.
-Goal_0038L=Tap the microwave relay.
-Speech_0006L=LAMBERT -  Extraction just got problematic on account of the false meltdown.  Jr. Wilkes says he's not going to be able to get within 30 kilometres of the plant.  Keep your eyes peeled for local locomotion.
-Speech_0007L=LAMBERT -  The logs say they're shipping Americium 239.  A fine grade nuclear waste.  A study a few years back showed how it could be refined to weapons grade.  This isn't good.  I'll get back to you.
-Speech_0008L=LAMBERT -  We still can't detect reasonable amounts of radiation coming off that train.  Those containers must be lined with a couple good inches of lead.
-Speech_0009L=FISHER -  Meaning they're shipping it somewhere they expect to be followed.
-Speech_0010L=LAMBERT -  We'll keep picking apart the logs.  You need to find that relay.
-Speech_0011L=LAMBERT -  We want you to check out Nadezhda's communications center.  They've been broadcasting the same monotonous weather reports and production statistics despite the rest of the factory being on a state of alert.  Tap in and see what you can find.
+Goal_0038L=Tap the microwave relay
+Speech_0006L=LAMBERT - Extraction just got problematic on account of the false meltdown. Jr. Wilkes says he's not going to be able to get within 30 kilometres of the plant. Keep your eyes peeled for local locomotion.
+Speech_0007L=LAMBERT - The logs say they're shipping Americium 239. A fine grade nuclear waste. A study a few years back showed how it could be refined to weapons grade. This isn't good. I'll get back to you.
+Speech_0008L=LAMBERT - We still can't detect reasonable amounts of radiation coming off that train. Those containers must be lined with a couple good inches of lead.
+Speech_0009L=FISHER - Meaning they're shipping it somewhere they expect to be followed.
+Speech_0010L=LAMBERT - We'll keep picking apart the logs. You need to find that relay.
+Speech_0011L=LAMBERT - We want you to check out Nadezhda's communications center. They've been broadcasting the same monotonous weather reports and production statistics despite the rest of the factory being on a state of alert. Tap in and see what you can find.
 Note_0023L=Investigate the Nadezhda communications center.
-Speech_0015L=LAMBERT -  Is that our signal, Grim?
-Speech_0016L=GRIMSDOTTIR -  I don't think... wait.  There.  Jebus, that's clever.  Masse was using Wavelength Division Multiplexing.
-Speech_0017L=FISHER -  You don't say.
-Speech_0018L=GRIMSDOTTIR -  They were hiding their signal in the spaces between Nadezhda's.
-Speech_0019L=LAMBERT -  Then we got it.  Back to you in a second Fisher.
-Speech_0024L=LAMBERT -  Grimsdottir's got her trace on the relay.  These files look like they'll clear the Russian government of any involvement.  It's time you figure a way to get out of there.
-Speech_0025L=FISHER -  Lambert.  I've an extraction plan.
-Speech_0026L=LAMBERT -  Go ahead.
-Speech_0027L=FISHER -  I'll stow away on the disposal train.  Tell Wilkes to meet me 35 kilometers down the tracks.
-Speech_0028L=LAMBERT -  Will do.  There's a door down the hall that will take you right there.
-Speech_0029L=GRIMSDOTTIR -  Plant security says it's key code locked, but I think I can... Yeah, I just put the keypad code for the door on your OPSAT.
+Speech_0015L=LAMBERT - Is that our signal, Grim?
+Speech_0016L=GRIMSDOTTIR - I don't think... wait. There. Jesus, that's clever. Masse was using Wavelength Division Multiplexing.
+Speech_0017L=FISHER - You don't say.
+Speech_0018L=GRIMSDOTTIR - They were hiding their signal in the spaces between Nadezhda's.
+Speech_0019L=LAMBERT - Then we got it. Back to you in a second Fisher.
+Speech_0024L=LAMBERT - Grimsdottir's got her trace on the relay. These files look like they'll clear the Russian government of any involvement. It's time you figure a way to get out of there.
+Speech_0025L=FISHER - Lambert. I've an extraction plan.
+Speech_0026L=LAMBERT - Go ahead.
+Speech_0027L=FISHER - I'll stow away on the disposal train. Tell Wilkes to meet me 35 kilometers down the tracks.
+Speech_0028L=LAMBERT - Will do. There's a door down the hall that will take you right there.
+Speech_0029L=GRIMSDOTTIR - Plant security says it's key code locked, but I think I can... Yeah, I just put the keypad code for the door on your OPSAT.
 Goal_0035L=Stow away on the waste train for extraction.
 Goal_0039L=(null)
 Note_0030L=The keypad code for the maintenance shaft door is 795021.
-Speech_0031L=LAMBERT -  Thanks to your INTEL, we traced the Georgian signal relay.
-Speech_0032L=GRIMSDOTTIR -  The termination point is to the west, a defunct nickel smelting plant we're calling Nikoladze's information war room.
-Speech_0033L=FISHER -  That's where I find Philip Masse?
-Speech_0034L=LAMBERT -  Right.  We clip him, we clip Nikoladze's trigger finger.  Soon as you rendezvous with Wilkes, you're on your way.
+Speech_0031L=LAMBERT - Thanks to your intel, we traced the Georgian signal relay.
+Speech_0032L=GRIMSDOTTIR - The termination point is to the west, a defunct nickel smelting plant we're calling Nikoladze's information war room.
+Speech_0033L=FISHER - That's where I find Philip Masse?
+Speech_0034L=LAMBERT - Right. We clip him, we clip Nikoladze's trigger finger. Soon as you rendezvous with Wilkes, you're on your way.
 
 [P_3_2_2_NPP_RelayBackup]
 
 [P_3_2_2_NPP_RelayRoom]
 
 [P_3_2_2_NPP_RelayTech]
-Speech_0001L=TECHNICIAN -  Christ Yurchenko, you took your sweet time.  What was all that noise out there?  ...Fine, don't answer.  Christ, but this thing is complicated.
+Speech_0001L=TECHNICIAN - Christ Yurchenko, you took your sweet time. What was all that noise out there? ...Fine, don't answer. Christ, but this thing is complicated.
 
 [P_3_2_2_NPP_RelayTechConversatio]
-Speech_0001L=FISHER -  Stay quiet.  I want you to answer some questions.
-Speech_0002L=TECHNICIAN -  Okay.
-Speech_0003L=FISHER -  Why is the Russian military here?
-Speech_0004L=TECHNICIAN -  We're assisting in the removal of waste, it's a government initiative for... gah!
-Speech_0005L=FISHER -  That's what happens when you lie.  Again, why are you here?
-Speech_0006L=TECHNICIAN -  We're not really military.  The uniforms are salvaged.
-Speech_0007L=FISHER -  Who do you work for?
-Speech_0008L=TECHNICIAN -  Georgians.  Kombayn Nikoladze.  I answer to a Russian.  I... I don't want to say his name.
-Speech_0009L=FISHER -  Vyacheslav Grinko?
-Speech_0010L=TECHNICIAN -  I didn't tell you.
-Speech_0011L=FISHER -  What do you need a nuclear power plant for?
-Speech_0012L=TECHNICIAN -  At first it was just another microwave relay.  But now we've started shipping things East.  I don't know what we're shipping, not many people do.
-Speech_0013L=FISHER -  Where's it going?
-Speech_0014L=TECHNICIAN -  I don't know.  But the script on the receiving logs looks Chinese.
-Speech_0015L=TECHNICIAN -  I'm sorry I lied, please don't hurt me.
-Speech_0016L=TECHNICIAN -  I don't know anything else.
+Speech_0001L=FISHER - Stay quiet. I want you to answer some questions.
+Speech_0002L=TECHNICIAN - Okay.
+Speech_0003L=FISHER - Why is the Russian military here?
+Speech_0004L=TECHNICIAN - We're assisting in the removal of waste, it's a government initiative for... gah!
+Speech_0005L=FISHER - That's what happens when you lie. Again, why are you here?
+Speech_0006L=TECHNICIAN - We're not really military. The uniforms are salvaged.
+Speech_0007L=FISHER - Who do you work for?
+Speech_0008L=TECHNICIAN - Georgians. Kombayn Nikoladze. I answer to a Russian. I... I don't want to say his name.
+Speech_0009L=FISHER - Vyacheslav Grinko?
+Speech_0010L=TECHNICIAN - I didn't tell you.
+Speech_0011L=FISHER - What do you need a nuclear power plant for?
+Speech_0012L=TECHNICIAN - At first it was just another microwave relay. But now we've started shipping things East. I don't know what we're shipping, not many people do.
+Speech_0013L=FISHER - Where's it going?
+Speech_0014L=TECHNICIAN - I don't know. But the script on the receiving logs looks Chinese.
+Speech_0015L=TECHNICIAN - I'm sorry I lied, please don't hurt me.
+Speech_0016L=TECHNICIAN - I don't know anything else.
 
 [P_3_2_2_NPP_SassyPrimate]
 
@@ -130,7 +130,7 @@ Speech_0016L=TECHNICIAN -  I don't know anything else.
 [P_3_2_2_NPP_ShutterDudesDeux]
 
 [P_3_2_2_NPP_TurretDetector]
-Speech_0001L=RSOLD -  Intruder!  Help!
+Speech_0001L=RSOLD - Intruder! Help!
 
 [P_3_2_2_NPP_TurretMassacre]
 

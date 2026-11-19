@@ -10,7 +10,7 @@ Speech_0018L=LAMBERT - Wir lassen dich hier dein Ding durchziehen. Vor dir befin
 Speech_0019L=LAMBERT - Gute Arbeit, Fisher. Sobald du herausgefunden hast, wie du über das Tor kommst, beginnen wir mit dem Training für die Geheimoperationen.
 
 [P_0_0_2_Training_Description]
-Training_0013L=Um die Trainings-Tipps erneut abzurufen, müssen Sie "Aktion" für diese Objekte wählen.
+Training_0013L=Um die Einblendtipps erneut anzuzeigen, interagiere ({Interaction}) mit einem dieser Objekte.
 
 [P_0_0_2_Training_GrimChat]
 Speech_0001L=FISHER - Wer bist du?
@@ -59,21 +59,25 @@ Speech_0041L=LAMBERT - Verdammt, Fisher! Ich habe mir den Hintern aufgerissen, u
 [P_0_0_2_Training_T2_Comms]
 
 [P_0_0_2_Training_T2_Desc]
-Training_0033L=Benutzen Sie die Maus, um sich umzusehen.
-Training_0035L=Um die Kamera wieder hinter Sam zu positionieren, drücken Sie einfach X.
-Training_0036L=Benutzen Sie die Bewegungstasten (W, S, A, D), um sich mit Sam zu bewegen. Benutzen Sie da Mausrad, um Sams Geschwindigkeit zu ändern.
-Training_0001L=Drücken Sie unter einer Kante 'Springen' (Umschalt-Taste), hält sich Sam an der Kante fest.
-Training_0041L=Die normale Bewegungsgeschwindigkeit ist Gehen. Mit der Taste "Schneller" (Mausrad hoch) können Sie Sam sich schneller bewegen lassen und mit "Langsamer" (Mausrad runter) bewegt er sich langsamer.
-Training_0005L=Um eine Leiter zu benutzen, müssen Sie sich einfach darauf bewegen oder auf sie springen.
-Training_0009L=Um ein Seil zu benutzen, müssen Sie sich unter es stellen und 'Springen' (Umschalt-Taste) drücken.
-Training_0012L=Das Hochklettern an einem Rohr oder einem Balken funktioniert wie bei einer Leiter.
-Training_0039L=Zwischen eng stehenden Wänden ist es Sam möglich, einen Spagat-Sprung zu machen.
-Training_0040L=Um einen Spagat-Sprung machen zu können, müssen Sie sich an eine Wand stellen und die Sprung-Taste (Umschalt-Taste) drücken. Am Scheitelpunkt des Sprungs müssen Sie die Sprung-Taste erneut drücken und festhalten.
-Training_0014L=Um sich an einem Balken oder Rohr entlang zu hangeln, müssen Sie sich unter es stellen und 'Springen' (Umschalt-Taste) drücken.
-Training_0025L=Drücken Sie (C), um sich zu ducken. Sam bewegt sich dann langsamer, aber auch leiser.
-Training_0017L=Um eine enge Stelle passieren zu können, während Sie an einem Rohr hängen, müssen Sie C drücken, damit Sam die Beine um das Rohr schlingt. In diesem Fall ist er außerdem schlechter zu sehen.
-Training_0032L=Um Sam mit dem Rücken an eine Wand zu stellen, stellen Sie sich vor die Wand und drücken Sie Q. Wenn Sam eine Ecke erreicht, wird er um die Ecke spähen. Sam kann auch schießen, während er um die Ecke späht. Wenn Sie erneut Q drücken, wird sich Sam wieder von der Wand weg bewegen.
-Training_0023L=Wenn Sam eine sehr hohe Kante erreichen muss, kann er versuchen, diese durch den Sprung von einem nahegelegenen Punkt zu erreichen.
-Training_0024L=Versuchen Sie sich nahe an eine der Seitenwände zu stellen. Drücken Sie die Sprungtaste (Umschalt-Taste) und drücken Sie sie erneut, wenn Sie sich in der Luft befinden.
-Training_0028L=Sie überwinden einen Zaun oder ein Gitter genauso, wie Sie eine Leiter hochsteigen.
-
+Training_0033L=
+Training_0035L=
+Training_0036L=
+Training_0001L=Drücken Sie Springen ({Jump}) am Fuß einer Kante, um sich daran festzuhalten.
+Training_0041L=Verwenden Sie ({IncSpeed}) und ({DecSpeed}), um Sams Bewegungsgeschwindigkeit zu ändern. Sie können die Tastenbelegung im Reiter Steuerung in den Einstellungen ändern.
+Training_0005L=Um eine Leiter zu benutzen, gehen Sie einfach darauf zu oder springen Sie darauf, damit Sam zu klettern beginnt. Um abzusteigen, drücken Sie Ducken ({Duck}).
+Training_0006L=Um eine Leiter zu benutzen, gehen Sie einfach darauf zu oder springen Sie darauf, damit Sam zu klettern beginnt. Um abzusteigen, drücken Sie Springen ({Jump}).
+Training_0009L=Um eine Seilrutsche zu benutzen, stellen Sie sich darunter und drücken Sie Springen ({Jump}). Drücken Sie Ducken ({Duck}), um die Seilrutsche loszulassen.
+Training_1000L=Während Sie sich an einer Seilrutsche befinden, drücken Sie ({Jump}), um Sams Beine anzuheben oder abzusenken. Mit angehobenen Beinen bewegt sich Sam schneller und bietet eine kleinere Zielscheibe.
+Training_0010L=Um eine Seilrutsche zu benutzen, stellen Sie sich darunter und drücken Sie Springen ({Jump}). Drücken Sie Springen, um die Seilrutsche loszulassen.
+Training_1001L=Während Sie sich an einer Seilrutsche befinden, drücken Sie Ducken ({Duck}), um Sams Beine anzuheben oder abzusenken. Mit angehobenen Beinen bewegt sich Sam schneller und bietet eine kleinere Zielscheibe.
+Training_0012L=Das Klettern an einem vertikalen Rohr oder Balken funktioniert wie bei einer Leiter.
+Training_0039L=Zwischen engen Wänden kann Sam möglicherweise einen Spagatsprung ausführen.
+Training_0040L=Um einen Spagatsprung auszuführen, stellen Sie sich neben eine Wand und drücken Sie Springen ({Jump}). Drücken Sie am höchsten Punkt des Sprungs ein zweites Mal ({Jump}) und halten Sie die Taste gedrückt.
+Training_0014L=Um sich hangelnd unter einem Rohr oder Balken fortzubewegen, drücken Sie Springen ({Jump}), um es zu greifen.
+Training_0025L=Um sich zu ducken, drücken Sie ({Duck}). Sam ist langsamer, aber leiser, wenn er in der Hocke ist. Bei voller Geschwindigkeit löst das Halten von ({Duck}) eine Vorwärtsrolle aus.
+Training_0017L=Um die Sichtbarkeit zu verringern und Hindernisse auf einem Rohr zu überwinden, drücken Sie Springen ({Jump}), um Sams Beine anzuheben. Drücken Sie Ducken ({Duck}), um sie wieder abzusenken.
+Training_0018L=Um die Sichtbarkeit zu verringern und Hindernisse auf einem Rohr zu überwinden, drücken Sie Ducken ({Duck}), um Sams Beine anzuheben.
+Training_0032L=Um Sam an eine Wand zu stellen, richten Sie ihn zur Wand und drücken Sie ({BackToWall}). Wenn Sam eine Ecke erreicht, wird er um die Ecke schauen. Sam kann dabei auch schießen. Drücken Sie ({BackToWall}) ein zweites Mal, um die Wandposition zu verlassen.
+Training_0023L=Wenn Sam eine sehr hohe Kante erreichen muss, kann er möglicherweise von einer nahegelegenen Oberfläche abspringen.
+Training_0024L=Versuche, nahe an einer Seitenwand zu stehen. Drücke Springen ({Jump}), und während du in der Luft bist, drücke erneut ({Jump}).
+Training_0028L=Das Klettern über einen Zaun oder ein Gitter funktioniert wie das Klettern an einer Leiter oder einem Rohr.

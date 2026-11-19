@@ -10,7 +10,7 @@ Speech_0018L=LAMBERT- Dejaremos que hagas lo que tengas que hacer, estás frente 
 Speech_0019L=LAMBERT - Buen trabajo, Fisher. En cuanto encuentres un camino para cruzar la puerta continuaremos con el entrenamiento de Operaciones secretas.
 
 [P_0_0_2_Training_Description]
-Training_0013L=Para ver de nuevo estas sugerencias, pulsa la tecla Interactuar (Barra espaciadora) cuando estés junto a uno de estos objetos.
+Training_0013L=Para repetir los consejos emergentes de entrenamiento, interactúa ({Interaction}) con uno de estos objetos.
 
 [P_0_0_2_Training_GrimChat]
 Speech_0001L=FISHER- ¿Quién eres? 
@@ -59,21 +59,25 @@ Speech_0041L=LAMBERT- ¡Maldita sea, Fisher! ¡¡Me he complicado la vida para tene
 [P_0_0_2_Training_T2_Comms]
 
 [P_0_0_2_Training_T2_Desc]
-Training_0033L=Mueve el ratón para que Sam mire a su alrededor.
-Training_0035L=Para restablecer la cámara detrás de Sam, pulsa X.
-Training_0036L=Utiliza las teclas de movimiento (W, S, A, D) para mover a Sam. Utiliza la rueda del ratón para cambiar la velocidad de movimiento de Sam.
-Training_0001L=Pulsa Saltar (Mayús) junto al borde de una cornisa para agarrarte a ella.
-Training_0041L=Caminas a una velocidad predeterminada. Para aumentar la velocid de Sam, utiliza la tecla acelerar paso (rueda del ratón hacia arriba), y para que Sam camine mas despacio, utiliza la tecla decelerar paso (rueda del ratón hacia abajo).
-Training_0005L=Si te acercas a una escalera o saltas sobre ella, empezarás a subir por ella.
-Training_0009L=Para utilizar una tirolina, colócate debajo de ella y pulsa Saltar (Mayús).
-Training_0012L=Para trepar por una tubería o una viga vertical sigue el mismo procedimiento que para subir por una escalera.
-Training_0039L=Si Sam se encuentra en un pasillo estrecho puede realizar un salto con las piernas abiertas.
-Training_0040L=Para realizar un salto con las piernas abiertas, acércate a una pared y pulsa Saltar (Mayús). Cuando hayas alcanzado la máxima altura del salto, pulsa la tecla Mayús de nuevo y mantenla pulsada.
-Training_0014L=Para colgarte de una tubería o de una viga, pulsa Saltar (Mayús).
-Training_0025L=Para agacharte, pulsa (C). Sam se moverá más lentamente y más silenciosamente mientras está agachado.
-Training_0017L=Para que seas menos visible y para que puedas pasar por encima de obstáculos mientras estás colgado de una tubería, pulsa Agacharse (C) y Sam subirá las piernas.
-Training_0032L=Para que Sam se pegue a la pared, ponte de frente a la pared y pulsa Q. Cuando Sam se aproxima a una esquina, automáticamente echa una ojeada tras la esquina. Puede disparar mientras tanto. Pulsa Q por segunda vez para volver a la pared. 
-Training_0023L=Si Sam tiene que subirse a una cornisa muy alta puede saltar desde una superficie cercana.
-Training_0024L=Intenta colocarte cerca de una de las paredes laterales. Pulsa Saltar (Mayús) y, mientras estés en el aire, pulsa Saltar de nuevo.
-Training_0028L=El procedimiento para trepar por una valla o una reja es el mismo que para subir por una escalera o trepar por una tubería.
-
+Training_0033L=
+Training_0035L=
+Training_0036L=
+Training_0001L=Pulsa Salto ({Jump}) en la base de un saliente para agarrarte a él.
+Training_0041L=Usa ({IncSpeed}) y ({DecSpeed}) para modificar la velocidad de movimiento de Sam. Puedes cambiar la asignación de teclas en la pestaña Controles de las opciones.
+Training_0005L=Para usar una escalera, simplemente muévete hacia ella o salta sobre ella para que Sam empiece a subir. Para bajarte, pulsa Agacharse ({Duck}).
+Training_0006L=Para usar una escalera, simplemente muévete hacia ella o salta sobre ella para que Sam empiece a subir. Para bajarte, pulsa Saltar ({Jump}).
+Training_0009L=Para usar una tirolina, colócate debajo y pulsa Saltar ({Jump}). Pulsa Agacharse ({Duck}) para soltarte de la tirolina.
+Training_1000L=En una tirolina, pulsa ({Jump}) para subir o bajar las piernas de Sam. Con las piernas levantadas, Sam se moverá más rápido y será un objetivo más pequeño.
+Training_0010L=Para usar una tirolina, colócate debajo y pulsa Saltar ({Jump}). Pulsa Saltar para soltarte de la tirolina.
+Training_1001L=En una tirolina, pulsa Agacharse ({Duck}) para subir o bajar las piernas de Sam. Con las piernas levantadas, Sam se moverá más rápido y será un objetivo más pequeño.
+Training_0012L=Subir por un tubo o una viga vertical es como usar una escalera.
+Training_0039L=Entre paredes estrechas, Sam puede realizar un salto en apertura.
+Training_0040L=Para realizar un salto en apertura, colócate junto a una pared y pulsa Saltar ({Jump}). En el punto más alto del salto, pulsa ({Jump}) por segunda vez y mantén pulsado.
+Training_0014L=Para avanzar colgado bajo un tubo o una viga, pulsa Saltar ({Jump}) para agarrarte.
+Training_0025L=Para agacharte, pulsa ({Duck}). Sam será más lento, pero más sigiloso mientras está agachado. Al moverte a máxima velocidad, mantener ({Duck}) iniciará un giro hacia adelante.
+Training_0017L=Para reducir la visibilidad y pasar sobre obstáculos en un tubo, pulsa Saltar ({Jump}) para levantar las piernas de Sam. Pulsa Agacharse ({Duck}) para bajarlas de nuevo.
+Training_0018L=Para reducir la visibilidad y pasar sobre obstáculos en un tubo, pulsa Agacharse ({Duck}) para levantar las piernas de Sam.
+Training_0032L=Para que Sam se coloque junto a una pared, mírala y pulsa ({BackToWall}). Cuando Sam llegue a una esquina, echará un vistazo. Sam también puede disparar mientras mira. Pulsa ({BackToWall}) por segunda vez para salir de la pared.
+Training_0023L=Si Sam necesita alcanzar un saliente muy alto, puede que pueda saltar desde una superficie cercana.
+Training_0024L=Intenta colocarte cerca de una de las paredes laterales. Pulsa Saltar ({Jump}) y, mientras estés en el aire, pulsa de nuevo ({Jump}).
+Training_0028L=Subir por una valla o enrejado es como subir por una escalera o un tubo.

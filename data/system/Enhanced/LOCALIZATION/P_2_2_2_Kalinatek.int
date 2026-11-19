@@ -1,135 +1,135 @@
 [P_2_2_2_Ktech_BreakerRoomAmbush]
-Speech_0006L=MAFIOSO- I just spotted somebody in the auditorium, maybe our intruder.  I need backup, now!
-Speech_0007L=MAFIOSO A- Anybody see anything?
-Speech_0008L=MAFIOSO B- Nothing.
-Speech_0003L=MAFIOSO A- Stepan?
-Speech_0004L=MAFIOSO C- No.
-Speech_0005L=MAFIOSO A- There's nothing out here. Auditorium's clear. We're returning to our post.
+Speech_0006L=MAFIOSO - I just spotted somebody in the auditorium, maybe our intruder. I need backup, now!
+Speech_0007L=MAFIOSO A - Anybody see anything?
+Speech_0008L=MAFIOSO B - Nothing.
+Speech_0003L=MAFIOSO A - Stepan?
+Speech_0004L=MAFIOSO C - No.
+Speech_0005L=MAFIOSO A - There's nothing out here. Auditorium's clear. We're returning to our post.
 
 [P_2_2_2_Ktech_Communications]
-Speech_0001L=LAMBERT- We just sussed a little more out of Ivan.
-Speech_0020L=GRIMSDOTTIR- There's a group of mercenary programmers alive on the third floor.
-Speech_0019L=LAMBERT- They're trapped behind a cluster of wall mines.
-Speech_0024L=FISHER- You think they might have encryption keys?
-Speech_0025L=LAMBERT- It's worth checking.
-Speech_0046L=LAMBERT- You weren't supposed to let them die, Fisher.  The mission's over.
+Speech_0001L=LAMBERT - We just sussed a little more out of Ivan.
+Speech_0020L=GRIMSDOTTIR - There's a group of mercenary programmers alive on the third floor.
+Speech_0019L=LAMBERT - They're trapped behind a cluster of wall mines.
+Speech_0024L=FISHER - You think they might have encryption keys?
+Speech_0025L=LAMBERT - It's worth checking.
+Speech_0046L=LAMBERT - You weren't supposed to let them die, Fisher. The mission's over.
 Goal_0033L=Disarm the bomb planted in the Archives Room.
 Goal_0061L=Disarm the bomb planted in the Archives Room
-Speech_0034L=LAMBERT- Grim checked the building specs. That geek's story about gas pipes holds up.
-Speech_0035L=FISHER- I'm on my way.
-Speech_0036L=LAMBERT- Make it fast. You don't have a lot of time.
+Speech_0034L=LAMBERT - Grim checked the building specs. That geek's story about gas pipes holds up.
+Speech_0035L=FISHER - I'm on my way.
+Speech_0036L=LAMBERT - Make it fast. You don't have a lot of time.
 Goal_0041L=Restore power to the fire door circuit by accessing the fuse box behind the auditorium.
 Goal_0062L=Restore power to the fire door circuit
-Speech_0042L=LAMBERT- Great work, Fisher.  That could have been bad.
-Speech_0039L=GRIMSDOTTIR- But we've got a new twist for you.  I hacked into the power grid.  Somebody's thrown the breaker on the fire door circuit.
-Speech_0040L=LAMBERT- Meaning you won't be able to open the doors until you've found that breaker.  Details on your OPSAT
+Speech_0042L=LAMBERT - Great work, Fisher. That could have been bad.
+Speech_0039L=GRIMSDOTTIR - But we've got a new twist for you. I hacked into the power grid. Somebody's thrown the breaker on the fire door circuit.
+Speech_0040L=LAMBERT - Meaning you won't be able to open the doors until you've found that breaker. Details on your OPSAT
 Goal_0065L=Restore power to the fire door circuit by accessing the fuse box behind the auditorium.
 Goal_0066L=Restore power to the fire door circuit
-Speech_0037L=LAMBERT- Fisher, you're out of time!  You've gotta...
-Speech_0007L=LAMBERT- Good work Fisher.  Opening those fire doors cleared your path to Ivan, but it did the same thing for the Russians.  You better make damn sure you get to him first.
-Goal_0054L=Take Ivan's encryption key.  Leave Ivan behind for the FBI.
-Goal_0063L=Leave Ivan behind for the FBI.
-Speech_0047L=LAMBERT- Update on your situation.  To cover our asses politically we clued in the FBI, and we're gonna have to leave Ivan for them.
-Speech_0048L=FISHER- So what am I doing here?
-Speech_0049L=LAMBERT- Ivan's a technicality.  All we need to trace Nikoladze is his encryption key.  Get that and we're golden.
+Speech_0037L=LAMBERT - Fisher, you're out of time! You've gotta...
+Speech_0007L=LAMBERT - Good work Fisher. Opening those fire doors cleared your path to Ivan, but it did the same thing for the Russians. You better make damn sure you get to him first.
+Goal_0054L=Take Ivan's encryption key. Leave Ivan behind for the FBI.
+Goal_0063L=Leave Ivan behind for the FBI
+Speech_0047L=LAMBERT - Update on your situation. To cover our asses politically we clued in the FBI, and we're gonna have to leave Ivan for them.
+Speech_0048L=FISHER - So what am I doing here?
+Speech_0049L=LAMBERT - Ivan's a technicality. All we need to trace Nikoladze is his encryption key. Get that and we're golden.
 Goal_0050L=Rendezvous with the Osprey for extraction.
 Goal_0064L=Go to extraction
-Speech_0051L=LAMBERT- Fisher, you're gonna like this.
-Speech_0052L=FISHER- It makes me nervous when you say that.
-Speech_0053L=LAMBERT- The Russians are all over the top floor.  You're gonna have to do some cleaning before the Osprey can safely touch down for extraction.
-Speech_0043L=LAMBERT- I thought I told you to leave Ivan behind.
-Speech_0044L=FISHER- He's not going anywhere now.
-Speech_0045L=LAMBERT- That was a direct order, Fisher.  The mission's over.
+Speech_0051L=LAMBERT - Fisher, you're gonna like this.
+Speech_0052L=FISHER - It makes me nervous when you say that.
+Speech_0053L=LAMBERT - The Russians are all over the top floor. You're gonna have to do some cleaning before the Osprey can safely touch down for extraction.
+Speech_0043L=LAMBERT - I thought I told you to leave Ivan behind.
+Speech_0044L=FISHER - He's not going anywhere now.
+Speech_0045L=LAMBERT - That was a direct order, Fisher. The mission's over.
 
 [P_2_2_2_Ktech_GuardPee]
-Speech_0001L=MAFIOSO_A- We've already checked this hallway.
-Speech_0002L=MAFIOSO_B- We might have missed something, we'll check it again.
-Speech_0001L=MAFIOSO_A- How could we have missed somebody?
-Speech_0002L=MAFIOSO_B- Listen. This order came down directly from Vyacheslav Grinko. If just one of these geeks gets out of here alive, he'll skin us all.
-Speech_0003L=MAFIOSO_A- Yeah, well.
-Speech_0004L=MAFIOSO_B- Well, what?
-Speech_0005L=MAFIOSO_A- Nothing.
-Speech_0006L=MAFIOSO_A- Hold on a second, I need to visit the little boy's room.
-Speech_0007L=MAFIOSO_B- Make it fast.
-Speech_0008L=MAFIOSO_B- You took your sweet time.
-Speech_0009L=MAFIOSO_A- What small pleasures life affords me.
+Speech_0001L=MAFIOSO_A - We've already checked this hallway.
+Speech_0002L=MAFIOSO_B - We might have missed something, we'll check it again.
+Speech_0010L=MAFIOSO_A - How could we have missed somebody?
+Speech_0011L=MAFIOSO_B - Listen. This order came down directly from Vyacheslav Grinko. If just one of these geeks gets out of here alive, he'll skin us all.
+Speech_0003L=MAFIOSO_A - Yeah, well.
+Speech_0004L=MAFIOSO_B - Well, what?
+Speech_0005L=MAFIOSO_A - Nothing.
+Speech_0006L=MAFIOSO_A - Hold on a second, I need to visit the little boy's room.
+Speech_0007L=MAFIOSO_B - Make it fast.
+Speech_0008L=MAFIOSO_B - You took your sweet time.
+Speech_0009L=MAFIOSO_A - What small pleasures life affords me.
 
 [P_2_2_2_Ktech_HostageAndGuards]
 
 [P_2_2_2_Ktech_HostageATalks]
-Speech_0001L=MTechA- Please help us.
-Speech_0002L=MercTechA- They're motion sensitive...nobody move...
+Speech_0001L=MTechA - Please help us.
+Speech_0002L=MercTechA - They're motion sensitive...nobody move...
 
 [P_2_2_2_Ktech_HostageBTalks]
-Speech_0002L=MercTechC- This ain't fair, man...
-Speech_0001L=MercTechC-  Oh, man, four more weeks before retirement and now I'm gonna die in this office...this isn't fair...
+Speech_0002L=MercTechC - This ain't fair, man...
+Speech_0001L=MercTechC - Oh, man, four more weeks before retirement and now I'm gonna die in this office...this isn't fair...
 
 [P_2_2_2_Ktech_HostageRescue]
-Speech_0012L=Please, disarm the bombs.
-Speech_0001L=FISHER- I need an encryption key.
-Speech_0003L=TECH_A- We don't have any.
-Speech_0004L=FISHER- Why should I believe...
-Speech_0005L=TECH_A- There's a bomb.
-Speech_0006L=FISHER- What?
-Speech_0007L=TECH_A- The spetsnaz planted it to destroy the data archives, but they put it right next to the gas pipes.  It'll take out this whole floor.
-Speech_0008L=FISHER- How do I get there?
-Speech_0009L=TECH_A- You'll need the keypad code for the door.  I think it's 33575.
+Speech_0012L=TECH_A - Please, disarm the bombs.
+Speech_0001L=FISHER - I need an encryption key.
+Speech_0003L=TECH_A - We don't have any.
+Speech_0004L=FISHER - Why should I believe...
+Speech_0005L=TECH_A - There's a bomb.
+Speech_0006L=FISHER - What?
+Speech_0007L=TECH_A - The spetsnaz planted it to destroy the data archives, but they put it right next to the gas pipes. It'll take out this whole floor.
+Speech_0008L=FISHER - How do I get there?
+Speech_0009L=TECH_A - You'll need the keypad code for the door. I think it's 33575.
 Note_0002L=The keypad code for the archives department is 33575.
-Speech_0013L=TECH_A- Can we come with you?
-Speech_0014L=FISHER- No
-Speech_0015L=FISHER- How do I know you don't have an encryption key.
-Speech_0016L=TECH_A- I'm a dead man, I've got no reason to lie.
-Speech_0017L=TECH_A- We don't have much time left.
+Speech_0013L=TECH_A - Can we come with you?
+Speech_0014L=FISHER - No.
+Speech_0015L=FISHER - How do I know you don't have an encryption key?
+Speech_0016L=TECH_A - I'm a dead man, I've got no reason to lie.
+Speech_0017L=TECH_A - We don't have much time left.
 
 [P_2_2_2_Ktech_HostagesWallMines]
 
 [P_2_2_2_Ktech_IvanAndMafioso]
-Speech_0001L=MAFIOSO_A- Who are you talking to?!  Who's on that phone?!
-Speech_0002L=IVAN- Please, don't.
-Speech_0003L=MAFIOSO_A- Tell me who!
-Speech_0004L=IVAN- Here...
-Speech_0005L=MAFIOSO_A- I don't want the damn phone, I want you to tell me who you're talking to.
-Speech_0006L=IVAN- I don't know, I thought it was the cops, but...
-Speech_0007L=MAFIOSO_A- Who are you talking to?!
-Speech_0008L=IVAN- I don't know.
-Speech_0009L=MAFIOSO_A- You have five seconds to give me a name you worthless slag!
-Speech_0010L=IVAN- Pleas...
-Speech_0011L=MAFIOSO_A- Five. Four.
-Speech_0012L=IVAN- I swear I don't know.
-Speech_0013L=MAFIOSO_A- Three. Two.
-Speech_0014L=IVAN- Oh god oh god oh god
-Speech_0015L=MAFIOSO_A- One.
+Speech_0001L=MAFIOSO_A - Who are you talking to?! Who's on that phone?!
+Speech_0002L=IVAN - Please, don't.
+Speech_0003L=MAFIOSO_A - Tell me who!
+Speech_0004L=IVAN - Here...
+Speech_0005L=MAFIOSO_A - I don't want the damn phone, I want you to tell me who you're talking to.
+Speech_0006L=IVAN - I don't know, I thought it was the cops, but...
+Speech_0007L=MAFIOSO_A - Who are you talking to?!
+Speech_0008L=IVAN - I don't know.
+Speech_0009L=MAFIOSO_A - You have five seconds to give me a name you worthless slag!
+Speech_0010L=IVAN - Pleas...
+Speech_0011L=MAFIOSO_A - Five. Four.
+Speech_0012L=IVAN - I swear I don't know.
+Speech_0013L=MAFIOSO_A - Three. Two.
+Speech_0014L=IVAN - Oh God, oh God, oh God.
+Speech_0015L=MAFIOSO_A - One.
 
 [P_2_2_2_Ktech_IvanIsSafe]
-Speech_0001L=FISHER- Are you Ivan?
-Speech_0002L=IVAN- I... Yes.  You are American?  You are police?
-Speech_0003L=FISHER- Yes and no.  The police are on their way. Until they get here I'm the only friend you've got, and I'm not a very good one.
-Speech_0004L=IVAN- We have to leave, we have to hurry, they'll find us soon.
-Speech_0005L=FISHER- That's not my job; I'm here for your encryption key.
-Speech_0006L=IVAN- That wasn't the deal.
-Speech_0007L=FISHER- The deal still stands, the Feds will get you out of here alive, but first you have to give me the key.
-Speech_0008L=IVAN- That's wasn't the deal I made with the woman on the phone.
-Speech_0009L=FISHER- Listen, do I come to your job and tell you how to murder civilians?
-Speech_0010L=IVAN- What?
-Speech_0011L=FISHER- No.  So don't come to my job and tell me how to do mine.  The Feds are on their way or here already, you're going to be fine.  You can give me the key or I can take it.
-Speech_0012L=IVAN- That wasn't the deal.
-Speech_0013L=FISHER- You're working from a limited phrase book.  Listen, just give me the key.  I'm tired, and I hate making people scream.  It gets me down.
-Speech_0014L=IVAN- Here.
-Speech_0015L=FISHER- Thanks.  And until the Feds get here, find a better hiding place.
-Speech_0016L=IVAN- God damnit.
-Speech_0017L=IVAN- Go away, I'm hiding.
-Speech_0018L=IVAN- What? Go!
-Speech_0019L=IVAN- You have the key, what do you want?
+Speech_0001L=FISHER - Are you Ivan?
+Speech_0002L=IVAN - I... Yes. You are American? You are police?
+Speech_0003L=FISHER - Yes and no. The police are on their way. Until they get here I'm the only friend you've got, and I'm not a very good one.
+Speech_0004L=IVAN - We have to leave, we have to hurry, they'll find us soon.
+Speech_0005L=FISHER - That's not my job; I'm here for your encryption key.
+Speech_0006L=IVAN - That wasn't the deal.
+Speech_0007L=FISHER - The deal still stands, the Feds will get you out of here alive, but first you have to give me the key.
+Speech_0008L=IVAN - That's wasn't the deal I made with the woman on the phone.
+Speech_0009L=FISHER - Listen, do I come to your job and tell you how to murder civilians?
+Speech_0010L=IVAN - What?
+Speech_0011L=FISHER - No. So don't come to my job and tell me how to do mine. The Feds are on their way or here already, you're going to be fine. You can give me the key or I can take it.
+Speech_0012L=IVAN - That wasn't the deal.
+Speech_0013L=FISHER - You're working from a limited phrase book. Listen, just give me the key. I'm tired, and I hate making people scream. It gets me down.
+Speech_0014L=IVAN - Here.
+Speech_0015L=FISHER - Thanks. And until the Feds get here, find a better hiding place.
+Speech_0016L=IVAN - God damnit.
+Speech_0017L=IVAN - Go away, I'm hiding.
+Speech_0018L=IVAN - What? Go!
+Speech_0019L=IVAN - You have the key, what do you want?
 
 [P_2_2_2_Ktech_MainServerRoom]
-Speech_0003L=MAFIOSO_A- Bolot, do you read me? Bolot, I think I found something useful. A computer with a window that says 'Fire Emergency System'. Bolot? Are you there?  ... Useless.
+Speech_0003L=MAFIOSO_A - Bolot, do you read me? Bolot, I think I found something useful. A computer with a window that says 'Fire Emergency System'. Bolot? Are you there? ...Useless.
 
 [P_2_2_2_Ktech_MapStartGoals]
 Goal_0001L=Find Ivan before the Russian Mafiosos kill him.
 Goal_0002L=Find Ivan before the Russian Mafiosos kill him
 Goal_0003L=Access Kalinatek's fire emergency system to open the fire doors surrounding Ivan.
 Goal_0004L=Open the fire doors surrounding Ivan
-Goal_0005L=A group of mercenary programmers are trapped behind wall mines on the third floor.  Deactivate the mines and check the programmers for encryption keys.
+Goal_0005L=A group of mercenary programmers are trapped behind wall mines on the third floor. Deactivate the mines and check the programmers for encryption keys.
 Goal_0006L=Deactivate the mines trapping the hostages
 Goal_0007L=Infiltrate Kalinatek.
 Goal_0008L=Infiltrate Kalinatek
@@ -142,16 +142,16 @@ Note_0011L=Security door keypad code is 97531.
 [P_2_2_2_Ktech_TechBonusRevived]
 
 [P_2_2_2_Ktech_TechDyingBonus]
-Speech_0001L=FISHER- Can you talk?
-Speech_0002L=TECH- ...I don't want to die here.
-Speech_0003L=FISHER- Are you Ivan?
-Speech_0004L=TECH- Who?  No.  It hurts.  Please, take me to the infirmary.
-Speech_0006L=TECH- Thank you... who are you?
-Speech_0007L=FISHER- Do you have an encryption key?
-Speech_0008L=TECH- They took it, destroyed it. They've gone mad, I don't know...
-Speech_0009L=FISHER- I need to find a man named Ivan. He's locked himself behind the building's fire doors.
+Speech_0001L=FISHER - Can you talk?
+Speech_0002L=TECH - ...I don't want to die here.
+Speech_0003L=FISHER - Are you Ivan?
+Speech_0004L=TECH - Who? No. It hurts. Please, take me to the infirmary.
+Speech_0006L=TECH - Thank you... who are you?
+Speech_0007L=FISHER - Do you have an encryption key?
+Speech_0008L=TECH - They took it, destroyed it. They've gone mad, I don't know...
+Speech_0009L=FISHER - I need to find a man named Ivan. He's locked himself behind the building's fire doors.
 Note_0015L=Ivan is on the fifth floor.
-Speech_0010L=TECH- Then... he must be on the fifth floor.
-Speech_0012L=FISHER- That helps. Thanks.
-Speech_0014L=TECH- So tired...
+Speech_0010L=TECH - Then... he must be on the fifth floor.
+Speech_0012L=FISHER - That helps. Thanks.
+Speech_0014L=TECH - So tired...
 

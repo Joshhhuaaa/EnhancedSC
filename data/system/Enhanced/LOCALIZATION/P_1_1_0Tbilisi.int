@@ -9,24 +9,24 @@
 [P_1_1_0_Tbilisi_GurgTicker]
 
 [P_1_1_0_Tbilisi_LambertComms]
-Goal_0073L=Touching the street will result in Mission Failure.
+Goal_0073L=Touching the street will result in mission failure.
 Goal_0086L=Stay off the streets
 Goal_0074L=Rendezvous with local NSA informant Thomas Gurgenidze for information on Blaustein's area of operation.
 Goal_0087L=Meet the contact
-Goal_0075L=Killing civilians will result in Mission Failure.
+Goal_0075L=Killing civilians will result in mission failure.
 Goal_0088L=Don't kill any civilians
 Speech_0001L=LAMBERT - Fisher. The sun's down. Time to go to work. Finding Agent Blaustein's our first priority. You're to locate him through a local NSA contact. 
 Speech_0002L=FISHER - I'm on my way.
 Speech_0003L=LAMBERT - And stay off the streets. There's a heavy cop presence in this town and we don't have Washington's backing if this turns into an incident. Details on your OPSAT.
-Speech_0009L=SAM - Don't tell me Gurgenidze's inside there.
-Speech_0010L=LAMBERT - Why would I tell you what you already know?  You're gonna have to hurry. Grimsdottir's comparing a Darkstar drone sonar to the warehouse blueprints. She'll be guiding you through.
+Speech_0009L=FISHER - Don't tell me Gurgenidze's inside there.
+Speech_0010L=LAMBERT - Why would I tell you what you already know? You're gonna have to hurry. Grimsdottir's comparing a Darkstar drone sonar to the warehouse blueprints. She'll be guiding you through.
 Speech_0015L=GRIMSDOTTIR - Sam, Grimsdottir here. I say jump, don't ask how high, just do it; you should get through this fine. There's a room directly across the hall. Go there now.
 Speech_0016L=GRIMSDOTTIR - Damn, sorry about that. Get back into the hall and go to the stairwell at the far end. Make it fast. You've only got a few seconds.
 Speech_0018L=GRIMSDOTTIR - Jesus but that was close. Take a left just ahead and cut through the room. You'll find a stairwell on the opposite corner. Take it to the top floor.
 Speech_0019L=GRIMSDOTTIR - The contact's in this room. Let's hope to God he's still alive.
-Speech_0089L=FISHER- Gurgenidze checked out.
-Speech_0090L=LAMBERT- Leave the corpse for the fire. It'll be less to explain to his family.
-Speech_0024L=GRIMSDOTTIR- You've got a safe exit by on the west side of the room. Take it.
+Speech_0089L=FISHER - Gurgenidze checked out.
+Speech_0090L=LAMBERT - Leave the corpse for the fire. It'll be less to explain to his family.
+Speech_0024L=GRIMSDOTTIR - You've got a safe exit by on the west side of the room. Take it.
 Speech_0025L=GRIMSDOTTIR - There's too much smoke. Shoot out the skylights.
 Speech_0045L=LAMBERT - Dammit Sam, this mission is too sensitive to have you wandering around on the streets in public. I'm pulling the plug. The mission's over.
 Speech_0083L=LAMBERT - You know you just gunned down a civilian, right? One more mistake like that and the mission's finished.
@@ -38,16 +38,16 @@ Speech_0084L=LAMBERT - Dammit Fisher, we can't keep covering up these civilian c
 
 [P_1_1_1_Tbilisi_Gurgenidze]
 Speech_0001L=FISHER - Gurgenidze?
-Speech_0002L=THOMAS - ...yeah...
+Speech_0002L=GURGENIDZE - ...yeah...
 Speech_0003L=FISHER - I'm NSA. We're gonna get you out of here.
-Speech_0004L=THOMAS - Don't bother, I'm good as dead. You're looking for Blaustein and Madison.
+Speech_0004L=GURGENIDZE - Don't bother, I'm good as dead. You're looking for Blaustein and Madison.
 Speech_0005L=FISHER - Yeah.
-Speech_0006L=THOMAS - Madison was deep into Nikoladze's cabinet, she was on to something big. Blaustein must have figured it out.
+Speech_0006L=GURGENIDZE - Madison was deep into Nikoladze's cabinet, she was on to something big.|5.0|GURGENIDZE - Blaustein must have figured it out.
 Speech_0007L=FISHER - How do I find him?
-Speech_0008L=THOMAS - Blaustein's black box, the tracking relay for his subdermals. It's stashed in his safe house just East of Morevi Square.
+Speech_0008L=GURGENIDZE - Blaustein's black box, the tracking relay for his subdermals.|4.75|GURGENIDZE - It's stashed in his safe house just East of Morevi Square.
 Goal_0012L=Find the black box hidden in Blaustein's apartment.
 Goal_0013L=Find the black box
 Note_0009L=Blaustein's apartment is East of Morevi Square.
 Speech_0010L=FISHER - Lambert, do we have resources to evac this guy?
-Speech_0011L=THOMAS - I said don't bother. Whatever Madison found, it's big. She kept saying 'proof would mean war.' I think Nikoladze wanted...
+Speech_0011L=GURGENIDZE - I said don't bother. Whatever Madison found, it's big.|5.0|GURGENIDZE - She kept saying proof would mean war. I think Nikoladze wanted...
 

@@ -1,41 +1,41 @@
 [P_1_2_2DefMin_ElevPattern]
 
 [P_1_2_2DefMin_GangwayRush]
-Speech_0003L=SOLDIER - Nikoladze's office is clear!  We're heading for the rear gangway!
+Speech_0003L=SOLDIER - Nikoladze's office is clear! We're heading for the rear gangway!
 
 [P_1_2_2DefMin_GoalUpdate]
 Speech_0022L=LAMBERT - Christ almighty.
 Speech_0023L=FISHER - What do you have?
-Speech_0024L=LAMBERT - Bad things.  Keep transmitting, we need to see how far this goes.
+Speech_0024L=LAMBERT - Bad things. Keep transmitting, we need to see how far this goes.
 Speech_0025L=FISHER - What's going on?
-Speech_0026L=LAMBERT - Corpses, refuge camps.  They've had commandos at work in Azerbaijan for weeks.  How the hell did we miss this? Keep transmitting.
+Speech_0026L=LAMBERT - Corpses, refuge camps. They've had commandos at work in Azerbaijan for weeks. How the hell did we miss this? Keep transmitting.
 Goal_0030L=Complete the data transfer from Nikoladze's computer.
-Goal_0031L=Access Nikoladze's computer again.
-Speech_0027L=LAMBERT - Fisher, we need the rest of the files from Nikoladze's computer.  This stuff is going straight to the president.  We might be headed for military action, and we're gonna need airtight proof.
+Goal_0031L=Access Nikoladze's computer again
+Speech_0027L=LAMBERT - Fisher, we need the rest of the files from Nikoladze's computer. This stuff is going straight to the president. We might be headed for military action, and we're gonna need airtight proof.
 
 [P_1_2_2DefMin_LevelInfoOBJS]
 Goal_0003L=Infiltrate the North Wing of the Georgian Defense Ministry.
-Goal_0004L=Infiltrate the North Wing.
+Goal_0004L=Infiltrate the North Wing
 Goal_0001L=Access Nikoladze's personal computer in his office.
-Goal_0002L=Find and access Nikoladze's computer.
+Goal_0002L=Find and access Nikoladze's computer
 
 [P_1_2_2DefMin_LightSwitchNiko]
 
 [P_1_2_2DefMin_NikoFilesDownload]
-Speech_0006L=LAMBERT - That's the end of it.  Thank God.
+Speech_0006L=LAMBERT - That's the end of it. Thank God.
 Speech_0007L=FISHER - What exactly is going on?
-Speech_0008L=LAMBERT - You wouldn't believe the numbers.  Nikoladze's been systematically murdering his way through Azerbaijan.
+Speech_0008L=LAMBERT - You wouldn't believe the numbers. Nikoladze's been systematically murdering his way through Azerbaijan.
 Speech_0009L=FISHER - And we didn't know about it?
 Speech_0010L=LAMBERT - Nobody did.
 Speech_0011L=FISHER - What does he want?
-Speech_0012L=LAMBERT - You can watch the news later.  Rendezvous with Junior Wilkes for extraction.
-Goal_0022L=Rendezvous with Jr. Wilkes in the basement parking garage for extraction.
-Goal_0023L=Reach extraction.
+Speech_0012L=LAMBERT - You can watch the news later. Rendezvous with Junior Wilkes for extraction.
+Goal_0022L=Rendezvous with Junior Wilkes in the basement parking garage for extraction.
+Goal_0023L=Reach extraction
 
 [P_1_2_2DefMin_ParkingRush]
 
 [P_1_2_2DefMin_PostWooRapel]
-Speech_0005L=GRINKO - I want an update.  Why hasn't the intruder been caught yet?  Do we have men on the rear stairwell?
+Speech_0005L=GRINKO - I want an update. Why hasn't the intruder been caught yet? Do we have men on the rear stairwell?
 Speech_0006L=SOLDIER - About to breach the stairwell, sir.
 
 [P_1_2_2DefMin_SecondPossAlarm]
@@ -45,14 +45,14 @@ Speech_0006L=SOLDIER - About to breach the stairwell, sir.
 [P_1_2_2DefMin_ThirdPossAlarm]
 
 [P_1_2_2DefMin_ThreeSomeNiko]
-Speech_0006L=GRINKO- Alert!  All men to full alert!  We have an intruder in Nikoladze's office!  Wake up, you bastards.  I want troops in there now!
-Speech_0001L=SOLDIER - Grinko, sir!  I've got three men about to breach Nikoladze's office!
+Speech_0006L=GRINKO- Alert! All men to full alert! We have an intruder in Nikoladze's office! Wake up, you bastards. I want troops in there now!
+Speech_0001L=SOLDIER - Grinko, sir! I've got three men about to breach Nikoladze's office!
 
 [P_1_2_2DefMin_WilkesExt]
-Speech_0005L=LAMBERT-  What in god's name do you think you're doing Fisher? The mission's over.
+Speech_0005L=LAMBERT - What in God's name do you think you're doing Fisher? The mission's over.
 
 [P_1_2_2DefMin_WilkesTalking]
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0003L=(null)
+Speech_0001L=WILKES - What the hell did you find in there, man? Lambert's flipping out big time!
+Speech_0002L=FISHER - What's he saying?
+Speech_0003L=WILKES - That we're going to war!
 

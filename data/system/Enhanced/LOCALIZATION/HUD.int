@@ -1,5 +1,5 @@
 [HUD]
-CTRLSecFire=Secondary\n Fire
+CTRLSecFire=Secondary\nFire
 CTRLPrimFire=Primary\nFire
 CTRLMove=Move
 CTRLView=View\nController
@@ -10,12 +10,11 @@ CTRLCam=Camera
 CTRLResetCam=Reset\nCamera\n(Click)
 CTRLAim=Aim
 CTRLJump=Jump
-CTRLSplitJump=Split Jump\n(Dbl. press)
+CTRLSplitJump=Split Jump\n(Double Press)
 CTRLCrouch=Crouch
 CTRLInteract=Interact
 CTRLQInv=Quick\nInventory
-CTRLBackWall=Back to\nthe wall
-
+CTRLBackWall=Back to\nWall
 
 IDENTITY=(IDENTITY
 ACCESS_DENIED=ACCESS DENIED
@@ -56,9 +55,9 @@ NOISE=NOISE
 GAS=GAS
 THERMAL=THERMAL
 NIGHT=NIGHT
-ZOOMPLUS=ZOOM+
-ZOOMMINUS=ZOOM-
-MAINMENU=Main menu
+ZOOMPLUS=ZOOM +
+ZOOMMINUS=ZOOM -
+MAINMENU=Main Menu
 PALMTITLE=ECHELON 3.0
 START=START GAME
 TRAINING=PLAY TRAINING
@@ -70,14 +69,14 @@ VIDEOTRAILER=TRAILER
 DOWNLOADONLINE= DOWNLOAD LEVELS
 CREDIT=CREDITS
 VIDEOWALKTHROUGH=WALKTHROUGH
-PLAYERNAME=Profile name
+PLAYERNAME=Profile Name
 ENTER=ENTER
 Select=Select
 Back=Back
 Create=Create
 Delete=Delete
 LEVELS_TITLE=Load Level
-SAVES_TITLE=Load Check Point
+SAVES_TITLE=Load Checkpoint
 LEVELS=LEVELS
 SAVES=SAVED GAMES
 LOADING=LOADING...
@@ -91,13 +90,13 @@ AUTOSAVENAME=AUTOSAVE
 SAVEFAILED=SAVEGAME FAILED
 LOADFAILED=LOADGAME FAILED
 MEMORYCARD=MEMORY CARD
-PLAYERS=START GAME
+PLAYERS=Start Game
 QUICK_LOAD=Quick Load
-PLAYINTRO=PLAY INTRO
+PLAYINTRO=Play Intro
 CONTROLS=Controls
 GRAPHICS=Graphics
 SOUNDS=Sounds
-WEBSITE=SPLINTER CELL WEB SITE
+WEBSITE=ENHANCED SPLINTER CELL
 LOAD=Load
 NAME=Name
 DATE=Date
@@ -107,16 +106,16 @@ YES=YES
 NO=NO
 OK=OK
 CONTROLLER=CONTROLLER
-NormalVibrate= Normal Vibration
-NormalNoVibrate= Normal No Vibration
-InvertVibrate= Invert Vibration
-InvertNoVibrate= Invert No Vibration
+NormalVibrate=Normal Vibration
+NormalNoVibrate=Normal No Vibration
+InvertVibrate=Invert Vibration
+InvertNoVibrate=Invert No Vibration
 OPTIONS=OPTIONS
 DIFFICULTY=Difficulty
 PLAYERSETTINGS=PROFILE SETTINGS
 SAVE=SAVE
-InvalidName=This profile name is INVALID or ALREADY ON THE LIST. Choose a different name. Press A to continue.
-Interact=Interact
+InvalidName=This profile name is invalid or already exists. Choose a different name.
+Interact=INTERACT
 Jump=Jump
 Duck=Duck
 Target=Target
@@ -125,7 +124,7 @@ Fire=Fire
 Default=Default
 Look=Look
 LOADGAME=LOAD GAME
-SAVEGAME=CHECK POINT
+SAVEGAME=CHECKPOINT...
 MU_TITLE=WHERE DO YOU WANT TO SAVE
 ConfirmLoadGame=Are you sure you want to load this game?
 Easy=Easy
@@ -133,22 +132,22 @@ Normal=Normal
 Hard=Hard
 VIDEO=VIDEO
 SOUND=SOUND
-SetPosition=Move your left thumbstick or directional pad to change the position of screen objects
+SetPosition=Move your left thumbstick or directional pad to change the position of screen objects.
 BRIGHTNESS=Brightness
 GAMMA=Gamma
 CONTRAST=Contrast
 POSITION=POSITION
 SHADOWFADEOUT=Shadow fade out distance
-MUSICVOLUME=Music volume
-VOICEVOLUME=Voice volume
-SFXVOLUME=SFX volume
-AMBIENTVOLUME=Ambient volume
-AUDIOVIRT=Audio virtualization
+MUSICVOLUME=Music Volume
+VOICEVOLUME=Voice Volume
+SFXVOLUME=Effects Volume
+AMBIENTVOLUME=Ambient Volume
+AUDIOVIRT=Audio Virtualization
 EAX=EAX
 AUDIO3D=3D Audio
-INVERTMOUSE=Invert Mouse
-FIRETODRAWGUN=Enable gun drawing by pressing the fire key
-MOUSESENSITIVITY=Mouse sensitivity
+INVERTMOUSE=Invert Y-Axis
+FIRETODRAWGUN=Equip weapon by pressing the Fire key
+MOUSESENSITIVITY=Mouse Sensitivity
 MOUSE=Mouse
 JAMMING=JAMMING
 RECHARGING=RECHARGING
@@ -166,43 +165,43 @@ QUANTITY=Quantity
 UploadData=Upload Data
 COPYING=COPYING...
 FILE=FILE:
-MEMORYSTICKDEST=FROM Data stick TO recons
+MEMORYSTICKDEST=From Data Stick to Recons
 From=From:
 To=To:
 Sent=Sent:
 Subject=Subject:
-Added=added from Data Stick.
-Goal=goal
-Goals=goals
-Note=note
-Notes=notes
+Added=added from Data Stick
+Goal=Goal
+Goals=Goals
+Note=Note
+Notes=Notes
 Foward=Forward
 TRAININGFOWARD=Space bar to continue
-HOW_TO_USE_ME=How to use me
-ITEM_INFO=ITEM INFO
+HOW_TO_USE_ME=How to Use
+ITEM_INFO=Item Info
 EMPTY= <EMPTY> 
 LOW=Low
 MEDIUM=Medium
 HIGH=High
-VERYHIGH=Very high
-GEOMETRY=Animated geometry
-SHADOWS=Shadow detail
-LIGHTMAPS=Light maps detail
-SHADOWRES=Shadow resolution
+VERYHIGH=Very High
+GEOMETRY=Animated Geometry
+SHADOWS=Shadow Detail
+LIGHTMAPS=Lightmaps Detail
+SHADOWRES=Shadow Resolution
 RESOLUTION=Resolution
-LOADPROFILE=Load profile
-CREATEPROFILE=New profile
-CLEARALL=Clear all
-DELETEPROFILE=Delete profile
-EFFECTSQUALITY=Effects quality
+LOADPROFILE=Load Profile
+CREATEPROFILE=New Profile
+CLEARALL=Clear All
+DELETEPROFILE=Delete Profile
+EFFECTSQUALITY=Effects Quality
 
 MissionFailed=MISSION FAILED
 MissionFailedNormal=NO MORE HEALTH
-MissionFailedAlarm=YOU SOUNDED TOO MANY ALARMS
+MissionFailedAlarm=YOU HAVE TRIGGERED TOO MANY ALARMS
 MissionFailedCivilian=YOU KILLED TOO MANY CIVILIANS
 MissionFailedTimer=TIME EXPIRED
 MissionFailedEscaped=OBJECTIVE ESCAPED
-MissionFailedDetected=YOU WERE DETECTED PREMATURELY
+MissionFailedDetected=YOU HAVE BEEN DETECTED
 MissionFailedMissed=OBJECTIVE OPPORTUNITY MISSED
 
 MissionComplete=MISSION COMPLETE
@@ -214,45 +213,45 @@ CONTINUE_TO_LOAD=CONTINUE
 BACK_TO_GAME=BACK TO GAME
 CANCEL=Cancel
 LOAD_WARNING=Current action will be lost. Select continue to load or cancel to go back.
-SAVE_WARNING=THE CHECK POINT WILL BE OVERWRITTEN. Select continue to overwrite check point or cancel to go back.
+SAVE_WARNING=The checkpoint will be overwritten. Select continue to overwrite checkpoint or cancel to go back.
 CD_WARNING=Please insert the game disc.
-SAVE_POPUP=Save Check Point?
+SAVE_POPUP=Save Checkpoint?
 
-ETHERNET_OFF=Ethernet link lost. Press A to continue.
-ETHERNET_ON=Ethernet link detected. Press A to continue.
+ETHERNET_OFF=Ethernet link lost.
+ETHERNET_ON=Ethernet link detected.
 VERIFYING=Checking downloaded package
 NOT_ENOUGH_MEM_1=Your Xbox does not have enough free blocks to create a profile. You need to free 
 NOT_ENOUGH_MEM_2= more block(s).\n\nDo you wish to free more block(s)\n\nSelect YES to free block(s)\nor\nNO to go back to the main menu.
-SAVING_GAME=Saving a check point in the game profile. Please don't turn off your Xbox console.
-SAVING_PROFILE=Saving profile info. Please don’t turn off your Xbox console.
-SAVING_GAME_BAD=Check Point Save Failed. Press A to Continue
-BAD_PROFILE_CREATION=Profile creation failed. Press A to continue.
+SAVING_GAME=Saving a checkpoint in the game profile. Please don't turn off your Xbox console.
+SAVING_PROFILE=Saving profile info. Please don't turn off your Xbox console.
+SAVING_GAME_BAD=Checkpoint save failed.
+BAD_PROFILE_CREATION=Profile creation failed.
 QUIT_GAME=Are you sure you want to exit the game to free up some space (You need to free at least 
-QUIT_GAME_END= blocks to save your game) ?
-LOADING_GAME=Loading a check point from the game profile. Please don’t turn off your Xbox console. 
-LOADING_GAME_BAD=Unable to load Splinter Cell Check Point.\nPress A to continue.
-LOADING_LEVEL_BAD=Unable to load Splinter Cell Level.\nPress A to continue.
-LOADING_PREF_BAD=Unable to load Splinter Cell settings.\nGame will use default settings.\nPress A to continue. 
+QUIT_GAME_END= blocks to save your game)?
+LOADING_GAME=Loading a checkpoint from the game profile. Please don't turn off your Xbox console. 
+LOADING_GAME_BAD=Unable to load Splinter Cell checkpoint.
+LOADING_LEVEL_BAD=Unable to load Splinter Cell level.
+LOADING_PREF_BAD=Unable to load Splinter Cell settings.\nGame will use default settings.
 DeletePlayer=Deleting profile.\n Select continue to delete or cancel to go back.
 DELETING_GAME=Deleting...
-DELETING_GAME_BAD=Delete failed. Press A to continue.
-MAX_SAVEGAME_REACH=You have reached the maximum amount of profiles. Press A to continue.
-CONTINUE_WITHOUT_SAVING_CONFIRM=Continue without saving\n select continue to confirm or cancel to go back.
+DELETING_GAME_BAD=Delete failed.
+MAX_SAVEGAME_REACH=You have reached the maximum amount of profiles.
+CONTINUE_WITHOUT_SAVING_CONFIRM=Continue without saving\nSelect continue to confirm or cancel to go back.
 CONTINUE_WITHOUT_SAVING_CONFIRM=Are you sure?
-LOADING_PROFILE_BAD=Unable to load Splinter Cell Game Data. Press A to continue.
-SELECTED_BAD_PROFILE=Unable to load profile. press A to continue.
-DISK_FULL_FREE_FILE=Exiting game\n . Select continue to exit or cancel to go back.
+LOADING_PROFILE_BAD=Unable to load Splinter Cell game data.
+SELECTED_BAD_PROFILE=Unable to load profile.
+DISK_FULL_FREE_FILE=Exiting game\nSelect continue to exit or cancel to go back.
 DISK_FULL=Your Xbox does not have enough space to create a new profile. Select continue to free space or cancel to go back.
 
-ERROR_CONTROLLER=Please reconnect the controller and press START to continue.
-ERROR_NOT_ENOUGH_MEM=Your Xbox doesn’t have enough free blocks to save games. press a to continue.
-ERROR_NO_DISK=Please insert the game disc and press A to continue.
-ERROR_BAD_DISK=There’s a problem with the disc you’re using. It may be dirty or damaged. Press A to continue.
-ERROR_UNSUPPORTED_CTRL=Unsupported controller. Please connect an XBOX Controller and press A to continue.
+ERROR_CONTROLLER=Please reconnect the controller and press Start to continue.
+ERROR_NOT_ENOUGH_MEM=Your PC doesn't have enough space to save games.
+ERROR_NO_DISK=Please insert the game disc.
+ERROR_BAD_DISK=There's a problem with the disc you're using. It may be dirty or damaged.
+ERROR_UNSUPPORTED_CTRL=Unsupported controller.
 
 HELP_TITLE=CREATING A PROFILE
 HELP_CREATE_PROFILE=\n1- Create a profile name.\n\n2- Choose a controller scheme\n\n3- Choose a difficulty level\n\n4- Save profile parameters
-HELP_BUTTON=Press the A Button to Select
+HELP_BUTTON=
 
 AVAILABLE=Available: 
 NEEDED=Needed: 
@@ -266,7 +265,6 @@ UBI_XBOX_GAME=UBI SOFT XBOX GAMES
 CRYSTAL_METHOD=CRYSTAL METHOD
 SAM_FISHER=PROFILE: SAM FISHER
 
-
 BEHIND_THE_SCENE_1=Production Notes
 BEHIND_THE_SCENE_2=Profile: Sam Fisher
 BEHIND_THE_SCENE_3=Character Animation
@@ -279,7 +277,6 @@ BEHIND_THE_SCENE_9=Music Composition
 BEHIND_THE_SCENE_10=Music integration
 BEHIND_THE_SCENE_11=Sam Fisher off duty
 
-
 UBI_GAME_1=ROCKY
 UBI_GAME_2=XIII
 
@@ -289,231 +286,209 @@ SAM_FISHER_2=Equipement
 OBJECTIVE=OBJECTIVE
 MEM_UNIT=MEMORY UNIT
 1_1_0Tbilisi=Police Station
-1_1_1Tbilisi=Police Station
-1_1_2Tbilisi=Police Station
+1_1_1Tbilisi=Police Station 2
+1_1_2Tbilisi=Police Station 3
 0_0_2_Training=Training
-0_0_3_Training=Training
+0_0_3_Training=Training 2
 1_2_1DefenseMinistry=Defense Ministry
-1_2_2DefenseMinistry=Defense Ministry
+1_2_2DefenseMinistry=Defense Ministry 2
 1_3_2CaspianOilRefinery=Oil Refinery
-1_3_3CaspianOilRefinery=Oil Refinery
+1_3_3CaspianOilRefinery=Oil Refinery 2
 2_1_0CIA=CIA HQ
-2_1_1CIA=CIA HQ
-2_1_2CIA=CIA HQ
+2_1_1CIA=CIA HQ 2
+2_1_2CIA=CIA HQ 3
 2_2_1_Kalinatek=Kalinatek
-2_2_2_Kalinatek=Kalinatek
-2_2_3_Kalinatek=Kalinatek
+2_2_2_Kalinatek=Kalinatek 2
+2_2_3_Kalinatek=Kalinatek 3
 3_2_1_PowerPlant=Nuclear Power Plant
-3_2_2_PowerPlant=Nuclear Power Plant
+3_2_2_PowerPlant=Nuclear Power Plant 2
 3_4_2Severonickel=Severonickel
-3_4_3Severonickel=Severonickel
+3_4_3Severonickel=Severonickel 2
 4_1_1ChineseEmbassy=Chinese Embassy
-4_1_2ChineseEmbassy=Chinese Embassy
+4_1_2ChineseEmbassy=Chinese Embassy 2
 4_2_1_Abattoir=Abattoir
-4_2_2_Abattoir=Abattoir
+4_2_2_Abattoir=Abattoir 2
 4_3_0ChineseEmbassy=Chinese Embassy
-4_3_1ChineseEmbassy=Chinese Embassy
-4_3_2ChineseEmbassy=Chinese Embassy
+4_3_1ChineseEmbassy=Chinese Embassy 2
+4_3_2ChineseEmbassy=Chinese Embassy 3
 5_1_1_PresidentialPalace=Presidential Palace
-5_1_2_PresidentialPalace=Presidential Palace
+5_1_2_PresidentialPalace=Presidential Palace 2
 1_6_1_1KolaCell=Kola Cell
-1_7_1_1VselkaInfiltration=Vselka Infiltration
-1_7_1_2Vselka=Vselka Submarine
+1_7_1_1VselkaInfiltration=Vselka
+1_7_1_2Vselka=Vselka 2
 		
 [Transmission]
 PickUp= picked up
 NoPickUp=You are carrying too many 
-SatchelFind= recovered from satchel
-BodyFound=A Body was found...Alarm stage increased
-ComputerPickUp=Data stick picked up from computer
+SatchelFind= recovered from Satchel
+BodyFound=A body was found, alarm stage increased
+ComputerPickUp=Data Stick picked up from computer
 DoorLock=Door locked
 DoorJam=Lock jammed
 DoorPick=Door picked
 ElevatorPower=Elevator not powered
 MedKitNotUsed=Already at full health
-MedKitUsed=Medkit used. Recovering health points
+MedKitUsed=Medkit used, recovering health points
 
 [Interaction]
-Exit=Back to game ...
+Exit=Back to Game
 NpcZone0=Grab
-NpcZone1=Grab character
+NpcZone1=Grab Character
 NpcZone2=Interrogate
-NpcZone3=Talk to
+NpcZone3=Talk To
 NpcZone4=...
-NpcZone5=FWD comm
-NpcZone6=body
-Alarm=Use alarm
-Bomb=Defuse bomb
+NpcZone5=Skip Ahead
+NpcZone6=Body
+Alarm=Use Alarm
+Bomb=Defuse Bomb
 Computer=Use Computer
-Door0=Open door
-Door1=Door peek
-Elevator=Use elevator
-KeyPad=Use KeyPad
-Rappel=Rappel on wall
-RetSafe=Use retinal safe
-RetScan=Use retinal scanner
-Trap=Open trap
-Switch=Switch object
-Turret=Interact with Turret
-WallMine=Disable wall mine
-Window=Slide open
+Door0=Open Door
+Door1=Open Door Stealth
+Elevator=Use Elevator
+KeyPad=Use Keypad
+Rappel=Rappel on Wall
+RetSafe=Use Retinal Safe
+RetScan=Use Retinal Scanner
+Trap=Open Trap
+Switch=Switch Object
+Turret=Use Turret
+WallMine=Disable Wall Mine
+Window=Slide Open
 		
 [GameplayObject]
 DefaultObject=Object
 Briefcase=Briefcase
-DataStick=Data stick
+DataStick=Data Stick
 Satchel=Satchel
 
 [InventoryItem]
-AK47=AK 47
+AK47=AK-47
 AK47Desc=The AK-47 is chambered in 7.62x39 and features hardwood furniture with a fixed stock.
 
 AmmoF2000=5.56mm Ammo
-AmmoFn7=5.72mm Ammo
+AmmoFn7=5.7mm Ammo
 
 Beretta=Beretta 92FS
-BerettaDesc=Hand Gun.
+BerettaDesc=Handgun
 
 CameraJammer=Camera Jammer
 CameraJammerDesc=A device that emits microwave pulses for disrupting cameras.
 CameraJammerHowToUseMe=1. Select the Camera Jammer from your Quick Inventory.\n2. Press and hold Fire to start using it.
 
-
 ChemFlare=Chemical Flare
 ChemFlareDesc=A break-open chemical flare for illuminating dark environments.
-ChemFlareHowToUseMe=1. Select the Chemical Flare from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. A series of reticules on screen will show your aiming trajectory.\n4. Using the mouse, move the reticule to aim.\n5. Press Fire to throw the object.\n6. Press the Equip key to abort the throw.
-
+ChemFlareHowToUseMe=1. Select the Chemical Flare from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. A series of reticles on screen will show your aiming trajectory.\n4. Using the mouse, move the reticle to aim.\n5. Press Fire to throw the object.\n6. Press the Equip key to abort the throw.
 
 ConcussionGrenade=Concussion Grenade
 ConcussionGrenadeDesc=A standard non-lethal stun grenade.
-ConcussionGrenadeHowToUseMe=ConcussionGrenadeHowToUseMe
+ConcussionGrenadeHowToUseMe=1. Select the Concussion Grenade from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. A series of reticles on screen will show your aiming trajectory.\n4. Using the mouse, move the reticle to aim.\n5. Press Fire to throw the object.\n6. Press the Use/Equip key to abort the throw.
 
 DisposablePick=Disposable Pick
 DisposablePickDesc=A device for quickly boring out the cylinder of a locked door.
 DisposablePickHowToUseMe=1. Select the Disposable Pick from your Quick Inventory.\n2. Press Fire to start using it.
 
-
 DiversionCamera=Diversion Camera
 DiversionCameraDesc=Adhesive camera with CO2 canister to distract and incapacitate.
 DiversionCameraHowToUseMe=1. Select the Diversion Camera from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press Alternate Fire to fire the Diversion Camera with the launcher.\n4. Move the mouse to look around.\n5. Press Interaction to make noise.\n6. Press Alternate Fire to spray gas.\n7. Press Fire to exit.
 
-
 Dragunov=Dragunov SVD
-DragunovDesc=Sniper riffle
-EA91=EA91
-EA91Desc=The A-91 Assault Rifle is designed to engage manpower even if in armor vests. It can deliver fire by bursts and single shots.
+DragunovDesc=Sniper Rifle
 
+EA91=EA91
+EA91Desc=The EA-91 Assault Rifle is designed to engage manpower even if in armor vests. It can deliver fire by bursts and single shots.
 
 Flare=Flare
 FlareDesc=A standard flare that emits both light and heat.
-FlareHowToUseMe=1. Select the Flare from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. A series of reticules on screen will show your aiming trajectory.\n4. Using the mouse, move the reticule to aim.\n5. Press Fire to throw the object.\n6. Press the Use/Equip key to abort the throw.
-
+FlareHowToUseMe=1. Select the Flare from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. A series of reticles on screen will show your aiming trajectory.\n4. Using the mouse, move the reticle to aim.\n5. Press Fire to throw the object.\n6. Press the Use/Equip key to abort the throw.
 
 Flashlight=Flashlight
-FlashlightDesc=Cop flashlight.
+FlashlightDesc=Cop Flashlight
 FlashlightHowToUseMe=FlashlightHowToUseMe
 
-
 FN2000=5.56mm SC-20K AR
-FN2000Desc=SC Pistol 5.56x45mm assault rifle, with scope, silencer and 40mm GL.
-FN2000HowToUseMe=1. Select the SC-20K from your Quick Inventory.\n2. Equip SC-20K (Press the Use/Equip key).\n3. Enter Sniper Mode (Wheel up to zoom in, wheel down to zoom out).\n4. Hold breath and steady aim (limited time) (Press the Alternate Fire key).\n5. Fire (Press the Fire key).
-
+FN2000Desc=SC-20K 5.56x45mm assault rifle, with scope, silencer and 40mm GL.
+FN2000HowToUseMe=1. Select the SC-20K from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press the Zoom In/Accelerate key to enter Sniper Mode and the Zoom Out/Decelerate key to exit.\n4. Hold breath and steady aim (limited time) (Press the Alternate Fire key).\n5. Press Fire to shoot.
 
 FN7=5.7mm Pistol
-FN7Desc=SC Pistol 5.7mm semi-auto pistol with  20 round magazine and silencer.
-FN7HowToUseMe=1. Select the Pistol from your Quick Inventory.\n2. Equip the Pistol (Press the Use/Equip key).\n3. Fire (Press the Fire key).
-
+FN7Desc=SC Pistol 5.7mm semi-auto pistol with 20 round magazine and silencer.
+FN7HowToUseMe=1. Select the Pistol from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press Fire to shoot.
 
 FragGrenade=Frag Grenade
 FragGrenadeDesc=A standard infantry issue high explosive fragmentation grenade.
-FragGrenadeHowToUseMe=1. Select the Frag Grenade from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. A series of reticules on screen will show your aiming trajectory.\n4. Using the mouse, move the reticule to aim.\n5. Press Fire to throw the object.\n6. Press the Use/Equip key to abort the throw.
-
+FragGrenadeHowToUseMe=1. Select the Frag Grenade from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. A series of reticles on screen will show your aiming trajectory.\n4. Using the mouse, move the reticle to aim.\n5. Press Fire to throw the object.\n6. Press the Use/Equip key to abort the throw.
 
 Franchi=Franchi SPAS-12
-FranchiDesc=Big mother fucker shotgun .. who wants some?
-Groza=Groza
-GrozaDesc=Multi-Purpose assault.
+FranchiDesc=Big mother fucker shotgun.. who wants some?
 
+Groza=Groza
+GrozaDesc=Multi-Purpose assault
 
 LaserMic=Laser Mic
 LaserMicDesc=A device to read surface vibration and translates it to speech.
-LaserMicHowToUseMe=1. Select the Laser Microphone from your Quick Inventory.\n2. Press and hold Fire to start using it.
-
+LaserMicHowToUseMe=1. Select the Laser Mic from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.
 
 LockPick=Lock Pick
 LockPickDesc=A set of picks for discreetly bypassing locked doors.
 LockPickHowToUseMe=1. Select the Lock Pick from your Quick Inventory.\n2. Press Fire to start using it.\n3. To release a pin, you must press the correct movement key (W or S or A or D by default). Once you hear and see the pin begin to move, press the same key repeatedly until it is released.\n4. Repeat operation until all the pins are released. 
 
-
 M16A2=M16A2
-M16A2Desc=Assault Rifle.
-Makarov=9mm Makarov PMM
-MakarovDesc=Hand Gun.
+M16A2Desc=Assault Rifle
 
+Makarov=9mm Makarov PMM
+MakarovDesc=Handgun
 
 MedKit=Medical Kit
 MedKitDesc=A standard field first aid kit used to recover lost health.
-MedKitHowToUseMe=1. Select the Medical Kit from your Quick Inventory.\n \n                  
-
+MedKitHowToUseMe=1. Select the Medical Kit from your Quick Inventory.
 
 NightGoggle=Night Goggle
 NightGoggleDesc=Goggles for amplifying very low levels of ambient light.
-NightGoggleHowToUseMe=1. Press your Night Vision key to activate or desactivate
-
+NightGoggleHowToUseMe=1. Press your Night Vision key to activate or deactivate
 
 OpticCable=Optic Cable
 OpticCableDesc=A simple light pipe for looking underneath closed doors.
-OpticCableHowToUseMe=1. Select the Optic Cable from your Quick Inventory.\n2. Press and Fire to start using it.\n3. Move the Mouse to change your view with the Optic Cable.
-
+OpticCableHowToUseMe=1. Select the Optic Cable from your Quick Inventory.\n2. Press Fire to start using it.\n3. Move the Mouse to change your view with the Optic Cable.
 
 QBZType95=QBZ Type 95
-QBZType95Desc=Assault Rifle.
-
+QBZType95Desc=Assault Rifle
 
 RingAirfoilRound=Ring Airfoil Round
 RingAirfoilRoundDesc=A high-impact, zero penetration round to knock out opponents.
 RingAirfoilRoundHowToUseMe=1. Select the Ring Airfoil Round from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press Alternate Fire to fire the Ring Airfoil Round with the launcher.
 
+Silencer=Gun Silencer
+SilencerDesc=This will reduce the gun's noise, but it will also lower its accuracy.
 
-Silencer=Gun silencer
-SilencerDesc=This will reduce gun noise as long as gun accuracy
 Skorpion=VZ-61 Skorpion
-SkorpionDesc=The vz.61 Skorpion (vz. means "vzor" in Chech, or model in English) submachine gun was designed as a dual-purpose weapon. SMG.
-
+SkorpionDesc=The VZ.61 Skorpion (VZ. means "vzor" in Czech, or model in English) submachine gun was designed as a dual-purpose weapon.
 
 SmokeGrenade=Smoke Grenade
 SmokeGrenadeDesc=A CS Gas Grenade for incapacitating groups of opponents.
 SmokeGrenadeHowToUseMe=1. Select the Smoke Grenade from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press Alternate Fire to fire the Smoke Grenade with the launcher.
 
-
 StickyCamera=Sticky Camera
 StickyCameraDesc=A reusable adhesive camera for advance scouting and recon.
-StickyCameraHowToUseMe=1. Select the Sticky Camera from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press Alternate Fire to fire the Sticky Camera with the launcher.\n4. Move the mouse to look around.\n5. Press the Accelerate key to zoom in.\n6. Press the Decelerate key to zoom out.\n7. Press Night Vision key to switch to night vision.\n8. Press Thermal Vision key to switch to thermal vision.\n9. Press Fire to exit.
-
+StickyCameraHowToUseMe=1. Select the Sticky Camera from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press Alternate Fire to fire the Sticky Camera with the launcher.\n4. Move the mouse to look around.\n5. Press the Zoom In/Accelerate key to zoom in.\n6. Press the Zoom Out/Decelerate key to zoom out.\n7. Press Night Vision key to switch to night vision.\n8. Press Thermal Vision key to switch to thermal vision.\n9. Press Fire to exit.
 
 StickyShocker=Sticky Shocker
 StickyShockerDesc=A non-lethal, high-voltage weapon for incapacitating opponents.
 StickyShockerHowToUseMe=1. Select the Sticky Shocker from your Quick Inventory.\n2. Press the Use/Equip key to equip Sam.\n3. Press Alternate Fire to fire the Sticky Shocker with the launcher.
 
-
 ThermalGoggle=Thermal Goggle
 ThermalGoggleDesc=Goggles that allow the wearer to see infrared heat sources.
-ThermalGoggleHowToUseMe=1. Press your Thermal Vision key to activate or desactivate
-
+ThermalGoggleHowToUseMe=1. Press your Thermal Vision key to activate or deactivate
 
 UMP=UMP
 UMPDesc=UMP Short Machine Gun.
 Uzi=IMI Uzi
 UziDesc=SMG
 
-
 WallMine=Wall Mine
 WallMineDesc=A motion sensitive high explosive adhesive mine.
-WallMineHowToUseMe=1. Select the Wall Mine from your Quick Inventory.\n2. Press Fire to place on a wall.\n\n1. To desactivate a wall mine, sneek to it.\n2. Select the desactivation interaction (light must be green when you make your selection).
-
+WallMineHowToUseMe=1. Select the Wall Mine from your Quick Inventory.\n2. Press Fire to place on a wall.\n\n1. To deactivate a wall mine, sneek to it.\n2. Select the deactivation interaction (light must be green when you make your selection).
 
 [Recon]
-DataStick=Data stick
+DataStick=Data Stick
 
 ReconMapTsiRoom1=Insertion
 ReconMapTsiRoom2=The Hotel Begurebi
@@ -536,35 +511,35 @@ ReconMapMinRoom2=Extraction
 
 ReconMapKaliRoom1=Parking
 ReconMapKaliRoom2=Bridge
-ReconMapKaliRoom3=Kalinatek building
+ReconMapKaliRoom3=Kalinatek Building
 ReconMapKaliRoom4=Crane
 ReconMapKaliRoom5=Ash Tree Lane
 ReconMapKaliRoom6=Chain Bridge Road
 
-ReconMapCIA1Room1=CIA Front gate
-ReconMapCIA1Room2=Maintenance area
+ReconMapCIA1Room1=CIA Front Gate
+ReconMapCIA1Room2=Maintenance Area
 ReconMapCIA1Room3=Main Hall
-ReconMapCIA1Room4=Elevator access
+ReconMapCIA1Room4=Elevator Access
 ReconMapCIA1Room5=Elevator
 ReconMapCIA1Room6=Security Post
-ReconMapCIA1Room7=Battery generator backup
+ReconMapCIA1Room7=Battery Generator Backup
 ReconMapCIA1Room8=CIA Main Server
 ReconMapCIA1Room9=War Room
 ReconMapCIA1Room10=Hall
-ReconMapCIA1Room11=Weapons testing departement
+ReconMapCIA1Room11=Weapons Testing Departement
 
-ReconMapCIA2Room1=Roof of building
-ReconMapCIA2Room2=Smoking area
+ReconMapCIA2Room1=Roof of Building
+ReconMapCIA2Room2=Smoking Area
 ReconMapCIA2Room3=Information Retrieval Departement
 ReconMapCIA2Room4=Extraction
 
-ReconMap3_2CoolingRoom1=Fully protected camera
-ReconMap3_2CoolingRoom2=Limited to target area
+ReconMap3_2CoolingRoom1=Fully Protected Camera
+ReconMap3_2CoolingRoom2=Limited to Target Area
 
 ReconMapChineRoom1=Signal Pagoda Road
 ReconMapChineRoom2=Alley
 ReconMapChineRoom3=Warehouse
-ReconMapChineRoom4=Rear gate
+ReconMapChineRoom4=Rear Gate
 ReconMapChineRoom5=Pyidaungsu Yeiktha Road
 ReconMapChineRoom6=Embassy
 ReconMapChineRoom7=Extraction
@@ -576,19 +551,19 @@ ReconNameMapMin=121_01/05
 ReconPTMapMin=Ministry Map
 
 ReconNameMapKali=221_02/02
-ReconPTMapKali=Map Kalinatek
+ReconPTMapKali=Kalinatek Map
 
 ReconNameMapCIA1=210_01/01
-ReconPTMapCIA1=Central Intelligence Agency level 1
+ReconPTMapCIA1=Central Intelligence Agency Level 1
 
 ReconNameMapCIA2=211_01/01
-ReconPTMapCIA2=Central Intelligence Agency level 2
+ReconPTMapCIA2=Central Intelligence Agency Level 2
 
 ReconNameMap3_2Cooling=321_02/02 
-ReconPTMap3_2Cooling=Nadezdha cooling room security
+ReconPTMap3_2Cooling=Nadezdha Cooling Room Security
 
 ReconNameMapChine=411_01/01
-ReconPTMapChine=Chinese embassy map
+ReconPTMapChine=Chinese Embassy Map
 
 ReconNamePicGrinko=121_03/05
 ReconPTPicGrinko=Grinko Picture
@@ -613,11 +588,11 @@ ReconPTPicDoug=Dougherty Picture
 
 ReconNameMasseToTitko=MasseTitko
 ReconPTMailFromMasseToTitko=E-MAIL\nFrom: Philip Masse\nTo: Titko de Boer
-ReconFTMailFromMasseToTitko=From: Philip Masse	To: Titko de Boer\n\nCc:\n\nSubject: \n\nImportance: High	Sent: 08/11/2004  22:19\n\nTits on a Boer,\n\nHeads up- New keypad code for the third floor doors from the barracks into the "Crusher Rooms," it's 53779.  Think you can remember that, tits? 
+ReconFTMailFromMasseToTitko=From: Philip Masse	To: Titko de Boer\n\nCc:\n\nSubject: \n\nImportance: High	Sent: 08/11/2004 22:19\n\nTits on a Boer,\n\nHeads up- New keypad code for the third floor doors from the barracks into the "Crusher Rooms," it's 53779. Think you can remember that, tits? 
 
 ReconNameKuoToSom=KuoToSom
 ReconPTMailFromKuoToSom=E-MAIL\nFrom: Kuo Sang Chen\nTo: Som-Ok Vongsamang
-ReconFTMailFromKuoToSom=From: Kuo Sang Chen	To: Som-Ok Vongsamang\n\nCc:\n\nSubject: Laos Passage\n\nImportance: Normal	Sent: 12/11/2004  00:47\n\nVongsamang,\n\nWe've been abandoned by Nikoladze, we're pulling out sooner than I thought.  We're being forced to move before we're ready, but at least we're going on the attack rather than sitting around babysitting these wide-eyed punching bags.  We have contacts enough to make it through Thailand with relative ease, but Laos could be another story.  Colonel To-Hoi is coordinating passage points at the borders, and needs corruptible contacts inside the Laotian military.  I figured you were the man to ask.  Money won't be a problem, but time is near zero.  I've got the sat phone, you know the number.\n\nChen
+ReconFTMailFromKuoToSom=From: Kuo Sang Chen	To: Som-Ok Vongsamang\n\nCc:\n\nSubject: Laos Passage\n\nImportance: Normal	Sent: 12/11/2004 00:47\n\nVongsamang,\n\nWe've been abandoned by Nikoladze, we're pulling out sooner than I thought. We're being forced to move before we're ready, but at least we're going on the attack rather than sitting around babysitting these wide-eyed punching bags. We have contacts enough to make it through Thailand with relative ease, but Laos could be another story. Colonel To-Hoi is coordinating passage points at the borders, and needs corruptible contacts inside the Laotian military. I figured you were the man to ask. Money won't be a problem, but time is near zero. I've got the sat phone, you know the number.\n\nChen
 
 ReconName5_1AF_A=511_01/03
 ReconPT5_1AF_A=SUBJECT:	Case file\nUPLOADED:	11/11/04\nSOURCE:		Grimsdottir\nNAME:Varlam V Cristavi\nAKA: 		None\n
@@ -626,7 +601,7 @@ ReconFT5_1AF_A1=29/10/04\nSeven former Ministers from Nikoladze's Cabinet oppose
 
 ReconNameAlek=342_04/06
 ReconPTAlek=SUBJECT:	Case file\nUPLOADED:	11/09/04\nSOURCE:		Grimsdottir\nNAME:Andrei V Alekseevich\nAKA: 		Bugor, Greshnik, Wladyslaw Efros\n
-ReconFTAlek=SUBJECT:	Case file\nUPLOADED:	11/09/04\nSOURCE:		Grimsdottir\nNAME:Andrei V Alekseevich\nAKA: 		Bugor, Greshnik, Wladyslaw Efros\nDOB:		07/06/53\nCITIZENSHIP:	Russian\nAO:		Kola Peninsula / Mobile\nASSOCIATIONS: 	Kombayn Nikoladze\nOCCUPATION: 	Mercenary\n\n\nRELEVANT HISTORY:\n\n02/09/04\nStarting here, weekly deposits to the Swedish bank account of Wladyslaw Efros (alias Alekseevich) made from one of Nikoladze's corporate fronts, amount undisclosed.\n\n10/10/04\nEvidence shows that Alekseevich was on-sight and instrumental in the organization of the raid on Gyumri, Armenia and surrounding villages.\n\n7/11/04\nOn-site at the Oktyabr shipyard.\n\nNOTES:\nSorry our intelligence on this guy is a little light, a lot of it's outside of your clearance.  Think of him as a Soviet Darth Vader, I don't know if anybody's had the guts yet to tell him that the USSR collapsed. (Author: Grimsdottir.)
+ReconFTAlek=SUBJECT:	Case file\nUPLOADED:	11/09/04\nSOURCE:		Grimsdottir\nNAME:Andrei V Alekseevich\nAKA: 		Bugor, Greshnik, Wladyslaw Efros\nDOB:		07/06/53\nCITIZENSHIP:	Russian\nAO:		Kola Peninsula / Mobile\nASSOCIATIONS: 	Kombayn Nikoladze\nOCCUPATION: 	Mercenary\n\n\nRELEVANT HISTORY:\n\n02/09/04\nStarting here, weekly deposits to the Swedish bank account of Wladyslaw Efros (alias Alekseevich) made from one of Nikoladze's corporate fronts, amount undisclosed.\n\n10/10/04\nEvidence shows that Alekseevich was on-sight and instrumental in the organization of the raid on Gyumri, Armenia and surrounding villages.\n\n7/11/04\nOn-site at the Oktyabr shipyard.\n\nNOTES:\nSorry our intelligence on this guy is a little light, a lot of it's outside of your clearance. Think of him as a Soviet Darth Vader, I don't know if anybody's had the guts yet to tell him that the USSR collapsed. (Author: Grimsdottir.)
 
 ReconNameBlaustAF=110_03/04
 ReconPTBlaustAF=SUBJECT:	Case file\nUPLOADED:	16/10/04\nSOURCE:		Grimsdottir\nNAME:William R Blaustein\nAKA: 		None\n
@@ -635,11 +610,11 @@ ReconFTBlaustAF1=14/10/04\nCIA-implanted tracking subdermal microchips go offlin
 
 ReconNameDougAF=212_01/04
 ReconPTDougAF=SUBJECT:	Case file\nUPLOADED:	31/10/04\nSOURCE:		Grimsdottir\nNAME:Mitchell D Dougherty\nAKA: 		None\n
-ReconFTDougAF=SUBJECT:	Case file\nUPLOADED:	31/10/04\nSOURCE:		Grimsdottir\nNAME:Mitchell D Dougherty\nAKA: 		None\nDOB:		12/05/59\nCITIZENSHIP:	American\nAO:		Langley, VA\nASSOCIATIONS: 	CIA\nOCCUPATION: 	Information Retrieval Technician\n\n\nRELEVANT HISTORY:\n\n04/06/97\nEmployment secured with the CIA\n\n05/05/01 - CURRENT\nInvolved in 12-step program "Letting Go of the Small Stuff" at the YMCA.\n\n02/10/02\nTicketed for "Recklessly Slow Driving" in Cheverly, MD.\n\n31/10/04\nSuspicions of treason relating to the Georgian information crisis.\n\n31/10/04\nECHELON search initiated, results pending.\n\nNOTES:\nAnal retentive mouth-breather. I'd hate to be stuck in an elevator with him. (Author: Grimsdottir.)
+ReconFTDougAF=SUBJECT:	Case file\nUPLOADED:	31/10/04\nSOURCE:		Grimsdottir\nNAME:Mitchell D Dougherty\nAKA: 		None\nDOB:		12/05/59\nCITIZENSHIP:	American\nAO:		Langley, VA\nASSOCIATIONS: 	CIA\nOCCUPATION: 	Information Retrieval Technician\n\n\nRELEVANT HISTORY:\n\n04/06/97\nEmployment secured with the CIA\n\n05/05/01 - CURRENT\nInvolved in 12-step program "Letting Go of the Small Stuff" at the YMCA.\n\n02/10/02\nTicketed for "Recklessly Slow Driving" in Cheverly, MD.\n\n31/10/04\nSuspicions of treason relating to the Georgian information crisis.\n\n31/10/04\nEchelon search initiated, results pending.\n\nNOTES:\nAnal retentive mouth-breather. I'd hate to be stuck in an elevator with him. (Author: Grimsdottir.)
 
 ReconNameGrinkoAF=121_02/05
 ReconPTGrinkoAF=SUBJECT:Case file\nUPLOADED:16/10/04\nSOURCE:Grimsdottir\nFULL NAME:Vyacheslav Grinko\nAKA:Numerous\n
-ReconFTGrinkoAF=SUBJECT:Case file\nUPLOADED:16/10/04\nSOURCE:Grimsdottir\nFULL NAME:Vyacheslav Grinko\nAKA:Numerous\nDOB:		10/30/59\nCITIZENSHIP:	Russian\nAO:		Georgia, Russia, Eastern Europe\nASSOCIATIONS: 	Ex-Spetsnaz\nOCCUPATION: 	Mercenary\n\n\nRELEVANT HISTORY:\n\n27/09/87\nAssassination of Bkhtiyer Farokh, Afghanistan (conjecture).\n\n19/01/90\nSniper in Operation UDAR, Azerbaijan. Seven confirmed kills.\n\n16/12/91\nAll funds liquidated, converted to U.S. currency.\n\n01/02/00\nFirst traceable payment from Nikoladze to the bank account of Albert Wentworth (alias Grinko)  Monthly payments continue until 01/11/01, at which point he assumes new alias.\n\n10/09/00\nDenis Galtsev (alias Grinko) receives 200 shares of Nikoladze's GFO Inc.\n\n30/04/04\nArmen Trofimov (alias Grinko) deposits $150,000 (U.S.) in a Swiss account.\n\n
+ReconFTGrinkoAF=SUBJECT:Case file\nUPLOADED:16/10/04\nSOURCE:Grimsdottir\nFULL NAME:Vyacheslav Grinko\nAKA:Numerous\nDOB:		10/30/59\nCITIZENSHIP:	Russian\nAO:		Georgia, Russia, Eastern Europe\nASSOCIATIONS: 	Ex-Spetsnaz\nOCCUPATION: 	Mercenary\n\n\nRELEVANT HISTORY:\n\n27/09/87\nAssassination of Bkhtiyer Farokh, Afghanistan (conjecture).\n\n19/01/90\nSniper in Operation UDAR, Azerbaijan. Seven confirmed kills.\n\n16/12/91\nAll funds liquidated, converted to U.S. currency.\n\n01/02/00\nFirst traceable payment from Nikoladze to the bank account of Albert Wentworth (alias Grinko) Monthly payments continue until 01/11/01, at which point he assumes new alias.\n\n10/09/00\nDenis Galtsev (alias Grinko) receives 200 shares of Nikoladze's GFO Inc.\n\n30/04/04\nArmen Trofimov (alias Grinko) deposits $150,000 (U.S.) in a Swiss account.\n\n
 ReconFTGrinkoAF1=NOTES:\nSorry about all the guess-work, but Grinko's slippery as an eel. It's been hard to track his connections, but we're confident he's been in Nikoladze's employment for at least four years. We've also got rumours of Grinko committing the kind of war crimes that would make Milosevic blush. Scary guy, be careful. (author: Grimsdottir)
 
 ReconNameGugenAF=110_02/04
@@ -678,11 +653,11 @@ ReconFTInfPetrolRes=Auxiliary Petroleum Reservoir\nManufacturer: Weylanda\nDesig
 
 ReconNameMissileDesc=342_06/06
 ReconPTMissileDesc=57E7-Y Surface to Air Missile Emplacement.
-ReconFTMissileDesc=SPECIFICATIONS:\nA surface-to-air missile armed with a 14 kg fragmentation rod warhead. The missile has a tandem, bicaliber body: separable booster and sustainer. The warhead, contact fuse, and proximity fuse are located in the sustainer. At launch, the missile weighs 55 kg.  With a range of 1 to 16 km, it has a maximum speed of 1,200 meters per second. The 57E7-Y is officially still in the prototype stage.
+ReconFTMissileDesc=SPECIFICATIONS:\nA surface-to-air missile armed with a 14 kg fragmentation rod warhead. The missile has a tandem, bicaliber body: separable booster and sustainer. The warhead, contact fuse, and proximity fuse are located in the sustainer. At launch, the missile weighs 55 kg. With a range of 1 to 16 km, it has a maximum speed of 1,200 meters per second. The 57E7-Y is officially still in the prototype stage.
 
 ReconName3_2AF_A=322_01/01
 ReconPT3_2AF_A=SUBJECT:	Americium 239\nUPLOADED:	6/11/04\nSOURCE:		Grimsdottir\n\nATOMIC NUMBER:	95\nATOMIC WEIGHT:	u243\nMELTING POINT:	K 1268\nBOILING POINT:	K 2880\nHEAT OF FUSION:	kJ/mol 14.4
-ReconFT3_2AF_A=SUBJECT:\nSummary of the weapons potentiality of Americium 239\n\nFound in trace amounts in most fire detectors, Americium is a man-made element that can be used in the construction of nuclear devices.  The principle isotope is Americium 241, created as a result of the decay of plutonium 241. Americium 239 is substantially less pure, but still within weapons grade.\n\nAmericium 239 has a high rate of spontaneous fission, meaning that it is continuously throwing off excess neutrons. A nuclear bomb is normally detonated by a pulse of neutrons. A lower-grade weapon, such as an Americium device, runs the risk of being prematurely detonated (by a few milliseconds) by background neutrons. This can substantially reduce the yield, but a 1-kiloton device could still result in a destructive radius roughly half the size of Hiroshima.(author: Grimsdottir)
+ReconFT3_2AF_A=SUBJECT:\nSummary of the weapons potentiality of Americium 239\n\nFound in trace amounts in most fire detectors, Americium is a man-made element that can be used in the construction of nuclear devices. The principle isotope is Americium 241, created as a result of the decay of plutonium 241. Americium 239 is substantially less pure, but still within weapons grade.\n\nAmericium 239 has a high rate of spontaneous fission, meaning that it is continuously throwing off excess neutrons. A nuclear bomb is normally detonated by a pulse of neutrons. A lower-grade weapon, such as an Americium device, runs the risk of being prematurely detonated (by a few milliseconds) by background neutrons. This can substantially reduce the yield, but a 1-kiloton device could still result in a destructive radius roughly half the size of Hiroshima.(author: Grimsdottir)
 
 ReconName3_2AF_B=321_01/02
 ReconPT3_2AF_B=SUBJECT:	Nadezhda\nUPLOADED:	------\nSOURCE:		Grimsdottir\n\n
@@ -690,8 +665,8 @@ ReconFT3_2AF_B=DESCRIPTION:\nA fragment of a message recovered from enemy data T
 
 ReconName5_1AF_B=511_03/03
 ReconPT5_1AF_B=SUBJECT:	Ark Interrogation File\nUPLOADED:	11/11/04\nSOURCE:		Grimsdottir\n
-ReconFT5_1AF_B=DESCRIPTION:\nCristavi's men interrogated one of Nikoladze's colonels for information on the Ark. The 8-hour ordeal was videotaped and transcribed.  I've pulled the most relevant bits from the resulting document.\n\nTEXT:\nHOUR 5\n\nINTERROGATOR 1:	We can't stop until you tell us.\n\nSUBJECT:	(scream) …blind.\n\nINTERROGATOR 2:	Just tell us what it is. What's the Ark? It won't hurt anything to talk. They're just words.\n\nSUB:		Oh God. Jesus Mary.\n\nINT2:		Listen, we only want\n\nSUB:		It's a SADM.\n\nINT2:		A Sadam?\n\nSUB:		Special Atomic Demolitions Munitions.\n\nINT2:		Good, that's very good.\n\nHOUR 7\n\nINT1:		Where?\n\nSUB:		There's a vault (scream) In the library. Just make it stop.\n\nHOUR 8\n\nSUB:		I swear! It's not!\n\nINT2:		Convince us.\n\n
-ReconFT5_1AF_B1=SUB:		What can I do? (scream)\n\nINT1:		Security only makes sense.\n\nSUB:		It's locked! Retinal scanner! (scream) I can't. Locked, but no booby traps. I can see my. God.  (scream)\n\nINT2:		I think we've lost him.\n\nEND TRANSCRIPTION
+ReconFT5_1AF_B=DESCRIPTION:\nCristavi's men interrogated one of Nikoladze's colonels for information on the Ark. The 8-hour ordeal was videotaped and transcribed. I've pulled the most relevant bits from the resulting document.\n\nTEXT:\nHOUR 5\n\nINTERROGATOR 1:	We can't stop until you tell us.\n\nSUBJECT:	(scream) ...blind.\n\nINTERROGATOR 2:	Just tell us what it is. What's the Ark? It won't hurt anything to talk. They're just words.\n\nSUB:		Oh God. Jesus Mary.\n\nINT2:		Listen, we only want\n\nSUB:		It's a SADM.\n\nINT2:		A Sadam?\n\nSUB:		Special Atomic Demolitions Munitions.\n\nINT2:		Good, that's very good.\n\nHOUR 7\n\nINT1:		Where?\n\nSUB:		There's a vault (scream) In the library. Just make it stop.\n\nHOUR 8\n\nSUB:		I swear! It's not!\n\nINT2:		Convince us.\n\n
+ReconFT5_1AF_B1=SUB:		What can I do? (scream)\n\nINT1:		Security only makes sense.\n\nSUB:		It's locked! Retinal scanner! (scream) I can't. Locked, but no booby traps. I can see my. God. (scream)\n\nINT2:		I think we've lost him.\n\nEND TRANSCRIPTION
 
 ReconNameCall911AF=221_01/02
 ReconPTCall911AF=SUBJECT:	Phone Transcript\nUPLOADED:	1/11/04\nSOURCE:		Grimsdottir\n\n
@@ -700,32 +675,29 @@ ReconFTCall911AF1=IVAN:	What? Um. Call me Ivan. Listen, tell your government I'm
 
 ReconNameProgDesc=342_03/06
 ReconPTProgDesc=SUBJECT:	Pickett Gap Program\nUPLOADED:	9/11/2004\nSOURCE:		Grimsdottir
-ReconFTProgDesc=DESCRIPTION:\nPhilip Masse' 'Pickett Gap' program is targeted to sabotage the water filtration system in the small town of Pickett Gap, Tennessee. The water filtration plant has bypassed several outdated sections of piping suspected of Cryptosporidium bacterium and installed a UV disinfectant system as backup. INTEL indicates that Masse has a logic bomb that could scramble the UV system and redirect the water supply through the tainted pipes.\n\nSince we know about it, we can be there as it happens. Masse' programs seem to share a few core components, but we haven't examined any yet because they're self-destructive on execution. If I can watch one in action, I think I should be able to see how it works then kill it before anybody gets hurt. And if we figure out one program, we've figured them all. It's a gamble, but I think it's one worth taking. (Author: Grimsdottir)
+ReconFTProgDesc=DESCRIPTION:\nPhilip Masse' 'Pickett Gap' program is targeted to sabotage the water filtration system in the small town of Pickett Gap, Tennessee. The water filtration plant has bypassed several outdated sections of piping suspected of Cryptosporidium bacterium and installed a UV disinfectant system as backup. Intel indicates that Masse has a logic bomb that could scramble the UV system and redirect the water supply through the tainted pipes.\n\nSince we know about it, we can be there as it happens. Masse' programs seem to share a few core components, but we haven't examined any yet because they're self-destructive on execution. If I can watch one in action, I think I should be able to see how it works then kill it before anybody gets hurt. And if we figure out one program, we've figured them all. It's a gamble, but I think it's one worth taking. (Author: Grimsdottir)
 
 ReconNameUSAF=133_04/04
 ReconPTUSAF=SUBJECT:	USAF SR-71 archived reports\nUPLOADED:	27/10/04\nSOURCE:		Grimsdottir\n
 ReconFTUSAF=DESCRIPTION:\nFollowing is a transcription of a fragment of a radio message intercepted by an SR-71 pilot and an AWACS control aircraft over the Caspian Sea.\n\n\nAWACS:	-any entrances to the hub?\n\nSR-71:	(static) some kind of automated blast door (static)\n\nAWACS:	(static) data hub (static)\n\nSR-71:	(static) appears to be one window into the hub (static)\n\nEND INTERCEPT
 ReconTip=Move the mouse over elements of the map to get its description.
 
-
 [OPTIONS]
-MAPKEYTITLE=Map key
+MAPKEYTITLE=Map Key
 MAPKEYMESSAGE=Press a key to change the current mapping or click the cancel button.
-RESETTODEFAULT=Reset to default
-QUITCURRENTGAME=Quit current game
+RESETTODEFAULT=Reset to Default
+QUITCURRENTGAME=Quit Current Game
 QUITCURRENTGAMEMESSAGE=Are you sure you want to return to main menu and quit the current game?
-DELETEPROFILE=Delete a profile
+DELETEPROFILE=Delete a Profile
 DELETEPROFILEMESSAGE=Are you sure you want to delete this profile?
 QUITSPLINTER=Exit Splinter Cell
 QUITSPLINTERMESSAGE=Are you sure you want to exit Splinter Cell?
-SETTINGSCHANGE=Settings modifications
+SETTINGSCHANGE=Settings Modifications
 SETTINGSCHANGEMESSAGE=You have made some settings change. Click Yes to apply changes or No to discard changes.
-PROFILEEXISTS=Error creating new profile
+PROFILEEXISTS=Error Creating New Profile
 PROFILEEXISTSMESSAGE=Profile creation failed. A profile with the same name already exists.
-SAVEGAMEEXISTS=Save game already exists
-SAVEGAMEEXISTSMESSAGE=A savegame with the same name already exists. Do you want to overwrite it?
-
-
+SAVEGAMEEXISTS=Save Game Already Exists
+SAVEGAMEEXISTSMESSAGE=A save game with the same name already exists. Do you want to overwrite it?
 
 [MESSAGEBOX]
 YES=YES
@@ -739,31 +711,30 @@ K_MoveForward=Move Forward
 K_MoveBackward=Move Backward
 K_StrafeLeft=Strafe Left
 K_StrafeRight=Strafe Right
-K_Duck=Crouch/Stand up
-K_Accel=Zoom in/Accelerate
-K_Decell=Zoom out/Decelerate
-k_BackToWall=Back to wall
+K_Duck=Crouch / Stand Up
+K_Accel=Zoom In / Accelerate
+K_Decell=Zoom Out / Decelerate
+k_BackToWall=Back to Wall
 
 Title_Actions=Actions
 K_Fire=Fire
 K_AltFire=Alternate Fire
-K_Scope=Use/Equip
-K_Jump=Jump/Split Jump
+K_Scope=Use / Equip
+K_Jump=Jump / Split Jump
 K_Interaction=Interaction
 K_Reload=Reload
 K_SwitchROF=Rate of Fire
 K_ResetCamera=Reset Camera
-K_QuickSave=Quick save
-K_QuickLoad=Quick load
-K_NightVision=Night vision
-K_HeatVision=Heat vision
+K_QuickSave=Quick Save
+K_QuickLoad=Quick Load
+K_NightVision=Night Vision
+K_HeatVision=Thermal Vision
 K_Pause=Pause
-
+K_ToggleHUD=Toggle HUD
 
 Title_Inventory=Inventory
 K_QuickInventory=Quick Inventory
 K_FullInventory=Full Inventory
-
 
 [Interactions]
 IK_None=NO LOCALIZATION
@@ -786,7 +757,7 @@ IK_Shift=Shift
 IK_Ctrl=Control
 IK_Alt=Alt
 IK_Pause=Pause
-IK_CapsLock=CapsLock
+IK_CapsLock=Caps Lock
 IK_Unknown15=Unknown15
 IK_Unknown16=Unknown16
 IK_Unknown17=Unknown17
@@ -810,7 +781,7 @@ IK_Down=Down
 IK_Select=Select
 IK_Print=Print
 IK_Execute=Execute
-IK_PrintScrn=PrintScrn
+IK_PrintScrn=Print Screen
 IK_Insert=Insert
 IK_Delete=Delete
 IK_Help=Help
@@ -850,8 +821,8 @@ IK_Unknown8C=Unknown8C
 IK_Unknown8D=Unknown8D
 IK_Unknown8E=Unknown8E
 IK_Unknown8F=Unknown8F
-IK_NumLock=NumLock
-IK_ScrollLock=ScrollLock
+IK_NumLock=Num Lock
+IK_ScrollLock=Scroll Lock
 IK_Unknown92=Unknown92
 IK_Unknown93=Unknown93
 IK_Unknown94=Unknown94
@@ -899,8 +870,8 @@ IK_Minus=-
 IK_Period=.
 IK_Slash=/
 IK_Tilde=~
-IK_UnknownC1=UnknownC1
-IK_UnknownC2=UnknownC2
+IK_UnknownC1=Mouse 4
+IK_UnknownC2=Mouse 5
 IK_UnknownC3=UnknownC3
 IK_UnknownC4=UnknownC4
 IK_UnknownC5=UnknownC5
@@ -934,6 +905,10 @@ IK_JoyX=Joy X Axis
 IK_JoyY=Joy Y Axis
 IK_JoyZ=Joy Z Axis
 IK_JoyR=Joy R
+IK_AnalogUp=LS Up
+IK_AnalogDown=LS Down
+IK_AnalogLeft=LS Left
+IK_AnalogRight=LS Right
 IK_MouseX=Mouse X Axis
 IK_MouseY=Mouse Y Axis
 IK_MouseZ=Mouse Z Axis
@@ -958,6 +933,6 @@ IK_ExSel=ExSel
 IK_ErEof=ErEof
 IK_Play=Play
 IK_Zoom=Zoom
-IK_NoName=NoName
+IK_NoName=No Name
 IK_PA1=PA1
-IK_OEMClear=OEMClear
+IK_OEMClear=OEM Clear

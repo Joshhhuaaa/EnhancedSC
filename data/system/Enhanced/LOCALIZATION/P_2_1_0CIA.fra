@@ -6,14 +6,16 @@
 Speech_0045L=LAMBERT- ª vous de jouer, Fisher. Et je vous le répète : on ne peut pas se permettre de victimes. La NSA n'opère pas aux États-Unis. On n'espionne pas les autres agences.
 Goal_0046L=Accédez au serveur central de la CIA afin de repérer d'où vient la fuite.
 Goal_0047L=Accédez au serveur central de la CIA.
-Goal_0048L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.                                                           
+Goal_0048L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.
 Goal_0049L=Mission terminée si vous tuez du personnel.
+Goal_0050L=La mission se soldera par un échec si vous déclenchez l’alerte avant d’accéder au serveur central de la CIA.
+Goal_0051L=La mission se soldera par un échec si vous déclenchez l’alerte
 Note_0050L=Une pause dans le fonctionnement de l'aérateur vous permettra d'entrer discrètement. 
 Note_0068L=Vous êtes désormais équipé de lunettes de vision thermique. 
 Speech_0002L=FISHER- Je suis pas là.
 Speech_0003L=LAMBERT- C'est ça. Vous n'existez plus jusqu'à la fin de la mission. On a synchronisé le minuteur de votre montre-terminal sur une pause dans les ventilateurs du système d'aération. Profitez de ce créneau pour votre insertion.
 Speech_0017L=LAMBERT- Bon sang ! Vous allez devoir entrer par un autre endroit que la bouche d'aération. Le ventilateur vient de repartir.
-Note_0052L=Le conduit d'air conditionné ne se prête plus à une insertion.                                                                    
+Note_0052L=Le conduit d'air conditionné ne se prête plus à une insertion.
 Note_0066L=Vous êtes désormais équipé de lunettes de vision thermique. 
 
 [P_2_1_0_CIA_LevelChange]

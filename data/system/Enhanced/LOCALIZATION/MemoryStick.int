@@ -1,6 +1,6 @@
 [Test]
-TextTest1=Ceci est un test. Ceci est un test. Ceci est un test. \n\nCeci est un test. Ceci est un test. 
-SubjectTest1=Ceci est sujet test
+TextTest1=This is a test. This is a test. This is a test.\n\nThis is a test. This is a test.
+SubjectTest1=This is test subject
 
 //------------------------0.0 Training Memory Sticks------------------------
 
@@ -177,68 +177,68 @@ MainText=It's unreal to think of what's coming, especially living here. They're 
 [134EMAILI]
 SubjectText=microwaves
 SentText=26/10/2004 01:34
-MainText=Sir,\n\nthe second leg of travel for both of my platoons is secure, we should arrive on sight at least ten hours ahead of schedule. They're outfitted for winter operations and moral is high. As requested, I've got tech people scouring for microwave relays and they've come up with many, many options. Communications should not pose a problem.\n\nRespectfully,\n\nColonel Amiran Urushadze
+MainText=Sir,\n\nthe second leg of travel for both of my platoons is secure, we should arrive on sight at least ten hours ahead of schedule. They're outfitted for winter operations and morale is high. As requested, I've got tech people scouring for microwave relays and they've come up with many, many options. Communications should not pose a problem.\n\nRespectfully,\n\nColonel Amiran Urushadze
 
 [134EMAILJ]
 SubjectText=RE:THEN GET ANOTHER JOB
 SentText=26/10/2004 22:49
-MainText=Mr.Masse,\n\nDon't get me wrong, I'm perfectly willing to try tapping little bird for Ark intelligence, but I don't think it'll do any good without the key. I'll get whatever I can, but I really think Nikoladze will need men inside the Presidential Palace, which is obviously impossible considering the current state of affairs. But I will do my best, and whatever is possible to retrieve from the oilrig, I'll get it.\n\nPiotr
+MainText=Mr. Masse,\n\nDon't get me wrong, I'm perfectly willing to try tapping little bird for Ark intelligence, but I don't think it'll do any good without the key. I'll get whatever I can, but I really think Nikoladze will need men inside the Presidential Palace, which is obviously impossible considering the current state of affairs. But I will do my best, and whatever is possible to retrieve from the oilrig, I'll get it.\n\nPiotr
 
 
 //------------------------2.1 CIA Memory Sticks------------------------
 
 [21EMAILA]
 SubjectText=Server Room Code Change
-SentText=31/10/2004  20:04
+SentText=31/10/2004 20:04
 MainText=Tom,\n\nThanks for staying on for the extra shift, we're all gonna have to pull a lot more than our weight until this thing blows over. While we're doing maintenance, the main server room door will be set to 2019. With the heightened security we'll be changing the codes three times daily. I'll get you on the mailing list before the next code change. Thanks again.\n\nReed.
 NoteText=The Main Server room code is 2019.
 
 [21EMAILB]
 SubjectText=Tech Services Keypad Installation
-SentText=30/10/2004  10:12
-MainText=Fonz,\n\nI'll get that keypad installed on the Technical Services room door before the end of the day today. I'll be right outside your window, let me know if I'm bugging you.  The default code will be 7687, but you should change it on 8 hour shifts until they cut down the level of alert.\n\nIf we get any days off this week (right) we should do something. God knows I'm gonna need a drink after all this.\n\nDan\nStaff Technician
+SentText=30/10/2004 10:12
+MainText=Fonz,\n\nI'll get that keypad installed on the Technical Services room door before the end of the day today. I'll be right outside your window, let me know if I'm bugging you. The default code will be 7687, but you should change it on 8 hour shifts until they cut down the level of alert.\n\nIf we get any days off this week (right) we should do something. God knows I'm gonna need a drink after all this.\n\nDan\nStaff Technician
 NoteText=The Technical Services room code is 7687.
 
 [21EMAILC]
 SubjectText=Coffee Break
-SentText=31/10/2004  19:36
+SentText=31/10/2004 19:36
 MainText=Looks like we're gonna be in for a long one again tonight, if you want to hit the cafeteria for a coffee later I'll be in the battery room next door. Let yourself in, I might not be able to hear you for the hum. The door code this shift is 110598.
 NoteText=The Backup Battery Power room code is 110598.
 
 [21EMAILD]
 SubjectText=Door Code Swap
 SentText=31/10/2004 15:59
-MainText=To all Information Retrieval Personnel:\n\nAs per upgraded security measures, door codes will be changed on eight-hour shifts.  The current code for the west entrance to Information Retrieval is 0614.  The next code change will occur at 2359 hours.\n\nCommit the current code to memory and destroy this message.  Transferring this message to paper or FlashRAM would represent a gross lapse in Agency security.  Thank you.\n\n-R. Allen
+MainText=To all Information Retrieval Personnel:\n\nAs per upgraded security measures, door codes will be changed on eight-hour shifts. The current code for the west entrance to Information Retrieval is 0614. The next code change will occur at 2359 hours.\n\nCommit the current code to memory and destroy this message. Transferring this message to paper or FlashRAM would represent a gross lapse in Agency security. Thank you.\n\n-R. Allen
 NoteText=The Information Retrieval Service Door code is 0614.
 
 [21EMAILE]
 SubjectText=Automated Turret
-SentText=28/10/2004  12:43
+SentText=28/10/2004 12:43
 MainText=Agent Tauger,\n\nThe turret was retrieved on a westbound road leading out of T'Bilisi two days ago, the identity of the drivers is still to be determined.\n\nApparently you were right, the turret is sensitive to both heat and motion. We're having trouble identifying the software, but there is definitely a very effective IFF recognition system at work in this thing. Anyone not preprogrammed as a friendly will be fired upon if in range. Disabling the IFF system simply makes it fire on anyone...friendly or not. A week ago I wouldn't have believed anything this advanced would exist anywhere close to that region. A dangerous time to be underestimating our enemies.\n\nS.A. S. Kerchner
 
 [21EMAILF]
 SubjectText=RE:
-SentText=27/10/2004  09:00
-MainText=JONATHAN SUTTON,\n\nATTACHED YOU WILL FIND TWO IMAGES CAPTURED FROM THE SECURITY SYSTEM AT THE 4TH PRECINT POLICE STATION IN T'BILISI, GEORGIA. THESE IMAGES SHOW THE CORPSES OF AGENT WILLIAM ROBERT BLAUSTEIN AND AGENT ALICE MADISON, DATED OCTOBER 16TH 2004  USE THIS INFORMATION AT YOUR DISCRETION, THEN DESTROY THIS MESSAGE AND DO NOT ATTEMPT TO TRACE IT.ATT:\n\nFILE041016047321\nFILE041016047322
+SentText=27/10/2004 09:00
+MainText=JONATHAN SUTTON,\n\nATTACHED YOU WILL FIND TWO IMAGES CAPTURED FROM THE SECURITY SYSTEM AT THE 4TH PRECINCT POLICE STATION IN T'BILISI, GEORGIA. THESE IMAGES SHOW THE CORPSES OF AGENT WILLIAM ROBERT BLAUSTEIN AND AGENT ALICE MADISON, DATED OCTOBER 16TH 2004. USE THIS INFORMATION AT YOUR DISCRETION, THEN DESTROY THIS MESSAGE AND DO NOT ATTEMPT TO TRACE IT.ATT:\n\nFILE041016047321\nFILE041016047322
 
 [21EMAILG]
 SubjectText=RE: Virginia is OK
-SentText=27/10/2004  08:32
-MainText=Darling,\n\nI don't know how you can't be frightened. Let's at least wait until next week, until we know that nothing else is going to happen. I know this'll make you mad, but you being with the agency just makes me more worried, it makes me worry that the kids will be a better target for the terrorists. D.J. asked me this morning if the terrorists knew his Aunty Virginia is a police officer.  I don't know, I can't think straight. Why haven't you called me yet? Call soon.\n\nSharon.
+SentText=27/10/2004 08:32
+MainText=Darling,\n\nI don't know how you can't be frightened. Let's at least wait until next week, until we know that nothing else is going to happen. I know this'll make you mad, but you being with the agency just makes me more worried, it makes me worry that the kids will be a better target for the terrorists. D.J. asked me this morning if the terrorists knew his Aunty Virginia is a police officer. I don't know, I can't think straight. Why haven't you called me yet? Call soon.\n\nSharon.
 
 [21EMAILH]
 SubjectText=RE: Respond and Destroy
-SentText=24/10/2004  20:12
-MainText=Mr. Sutton,\n\nWhere the hell did you manage to find those pics? That's the cleanest piece of intel I've seen in this corner of the world since forever. Regardless, our search for Blaustein and Madison's corpses isn't going anywhere fast.  We're trying to work with the Georgian police, but it's like working with vampires at a blood drive. Sergeant Lortkipanidze can lie faster than we can ask questions. I don't think we're ever going to see those bodies.\n\n- David T.
+SentText=24/10/2004 20:12
+MainText=Mr. Sutton,\n\nWhere the hell did you manage to find those pics? That's the cleanest piece of intel I've seen in this corner of the world since forever. Regardless, our search for Blaustein and Madison's corpses isn't going anywhere fast. We're trying to work with the Georgian police, but it's like working with vampires at a blood drive. Sergeant Lortkipanidze can lie faster than we can ask questions. I don't think we're ever going to see those bodies.\n\n- David T.
 
 [21EMAILI]
 SubjectText=Respond and Destroy 2
-SentText=25/10/2004  09:56
-MainText=Mr. Sutton,\n\nSorry it took me so long to respond, I'm having some digital signature trouble on this end, probably unavoidable with the step-up in encryption protocols.\n\nI'd bet a dollar to a dime Thomas Gurgenidze was in the warehouse fire, which would mean (surprise surprise) we'll never see that corpse. He could possibly have been one of 6 "nameless drunks" arrested October 16, especially considering that only 4 were released the next morning, no attempt was made to even account for the other two.  But my bet is on the warehouse fire.\n\n- D. Tanahill
+SentText=25/10/2004 09:56
+MainText=Mr. Sutton,\n\nSorry it took me so long to respond, I'm having some digital signature trouble on this end, probably unavoidable with the step-up in encryption protocols.\n\nI'd bet a dollar to a dime Thomas Gurgenidze was in the warehouse fire, which would mean (surprise surprise) we'll never see that corpse. He could possibly have been one of 6 "nameless drunks" arrested October 16, especially considering that only 4 were released the next morning, no attempt was made to even account for the other two. But my bet is on the warehouse fire.\n\n- D. Tanahill
 
 [21EMAILJ]
 SubjectText=Home for dinner?
-SentText=31/10/2004  18:17
+SentText=31/10/2004 18:17
 MainText=Hey Mom,\n\nWhat time will you be home? Should I wait for dinner? Everything I'm seeing on television is scaring me and I'd rather not be alone in the house tonight. Will you be home?\n\nLes
 
 [21EMAILX]
@@ -272,7 +272,7 @@ MainText=TIMOFEI YOU INCOMPETENT ASS,\n\nWHAT ARE YOU DOING SENDING ME INSECURE 
 [222EMAILE]
 SubjectText=Door Code
 SentText=31/10/2004 06:22 PM
-MainText=Arkasha,\n\nHad to make a last-minute change. The keypad code for the back door on floor 3 is 1250.\n\n-  Valera
+MainText=Arkasha,\n\nHad to make a last-minute change. The keypad code for the back door on floor 3 is 1250.\n\n- Valera
 NoteText1=The keypad code for the back door on floor 3 is 1250.
 
 [222EMAILF]
@@ -467,68 +467,68 @@ MainText=Slava,\n\nI still haven't heard anything about Valeriy. I cannot tell t
 
 [SEV11Text]
 SubjectText=Tighter Security
-SentText=09/11/2004  04:32
+SentText=09/11/2004 04:32
 MainText=Men,\n\nI know everybody's getting stir-crazy out here, but don't let that make you sloppy. The front line of this war is wherever we are, even out here in the middle of nowhere. I'm sure you've all heard the stories about the fatal security breaches in other cells. I can tell you that these are not rumors. A team (or teams) of American commandos is playing hell with our Kola cells. Hence the increased patrols, SAM units, and upgraded encryption protocols.\n\nA good example of the 'fatal security breaches' we've been experiencing is probably in your hand right now. Downloading emails to flashRAM is convenient, yes, but represents a huge lapse in encryption protocol. It's lazy and unprofessional.\n\nGrinko has taken a personal interest in the security of this cell, and he may be sending us some new local leadership.\n\nCol. Amiran Gabisonia
 Note=Severonickel is maintaining a high level of security.
 
 [SEV12Text]
 SubjectText=UPS and dish maintenance.
-SentText=08/11/2004  23:12
+SentText=08/11/2004 23:12
 MainText=Vasiline,\n\nSince I'm stuck down here in the smelting plant, I'm putting you in charge of repairing the Satellite Uplink Dish.\n\nThe dish will be vulnerable to power spikes as long as it is connected to the back-up generator. To protect it, THE UNINTERRUPTABLE POWER SUPPLY MUST BE TURNED ON. If the generator is running and the UPS is off, you'll fry the dish again, just like our favorite mouthbreather.\n\n- pHilip MAsSE - 
 Note=Power from the back-up generator can destroy the dish if the UPS is switched off.
 
 [SEV13Text]
 SubjectText=Where are you?
-SentText=05/11/2004  19:56
+SentText=05/11/2004 19:56
 MainText=Dearest Evgeny\n\nI don't know if this will ever find you, but if it does please get in touch with me. I know you would rather we didn't correspond while you're working, but this is important. Please, let me know that you are all right, and call me if you can. I have the most important news, I can only pray you will say it is good news.\n\nAll my love,\n\nKatja
 
 [SEV14Text]
 SubjectText=You have a stupid name.
-SentText=08/11/2004  22:19
+SentText=08/11/2004 22:19
 MainText=Tits on a Boer,\n\nHeads up. New keypad code for the third floor doors between the Conveyors and the Furnace room. It's 53779. Think you can remember that, tits?\n\n- pHilip MAsSE - 
 Note=The door code between the Conveyor Room and the Furnace Room is 53779.
 
 [SEV15Text]
 SubjectText=Foundry AC
-SentText=09/11/2004  16:00
+SentText=09/11/2004 16:00
 MainText=Filya,\n\nHave you checked on the air conditioning system over the foundry control room yet? If that A.C. craps out, our servers overheat and we're in a world of trouble. If you need access to or from the foundry floor and the control room, the door code is 1888.\n\nSergo Begalishvili
 Note=The door code between the Foundry and the Control Room is 1888.
 
 [SEV16Text]
 SubjectText=Masse and Nikolai
-SentText=09/11/2004  06:51
+SentText=09/11/2004 06:51
 MainText=Ulian,\n\nI need you and Stadnikov to secure the Control Room overlooking the foundry and help Nikolai protect Phillip Masse.\n\nBy 'help Nikolai protect Masse' I mean help Nikolai remain calm. Mr. Masse can be particularly annoying, I'm aware, but he is critical to our operations here. If Nikolai loses his temper, there is no telling what he might do.\n\nMr. Masse has informed me he will be in and out of the Control Room and the so-called 'People's Hall' throughout the day. If you need access to the Ballroom, the code is 82840.\n\nCol. Amiran Gabisonia
 Note=The door code between the Control Room and the Ballroom is 82840.
 
 [SEV21Text]
 SubjectText=RE: 'run run run'?
-SentText=06/11/2004  12:05
+SentText=06/11/2004 12:05
 MainText=Mr. Masse,\n\nOur interrogations of Slava Romashin were completely unproductive. He still refuses to name the source of the rumor that Nikoladze's own men were responsible for your programmers' deaths at Kalinatek. Still, Slava is one of the last of our men I would suspect of treason, (if the word even applies to mercenaries.)\n\nDo you think there is any truth to the rumors? Could it be possible that Nikoladze would order the deaths of men under his own employment? I'm terrified even typing this.\n\nCol. Shengelaya.
 
 [SEV22Text]
 SubjectText=
-SentText=09/11/2004  16:00
+SentText=09/11/2004 16:00
 MainText=Ivan,\n\nI'm getting serious doubts about Colonel Shengelaya's loyalty. We don't have room in this operation for loose ends. Not to beat around the bush-\n\nI think we should consider killing him. And by 'consider' I mean 'immediately.' ;)\n\n- pHilip MAsSE -
 
 [SEV23Text]
 SubjectText=See you soon.
-SentText=09/11/2004  14:29
+SentText=09/11/2004 14:29
 MainText=Ma-Xu Yuan,\n\nI'm looking forward to finally meeting you face to face.\n\nLooks like we might need to work faster than we had anticipated; there are rumors that the Americans are getting close.\n\nI hope the cattle aren't causing too much trouble. Ha-ha.\n\nLeri.
 
 [SEV24Text]
 SubjectText=Ballroom Doorcode
-SentText=09/10/2004  16:32 
+SentText=09/10/2004 16:32 
 MainText=Mr. Masse,\n\nI have no idea why you wouldn't be able to get through the rear entrance to the ballroom. I would never suggest you didn't know, but just to be sure, the keypad code is set for 62773.\n\n- Paprax
 Note=The door code for the rear entrance to the Ballroom is 62773.
 
 [SEV25Text]
 SubjectText=Next to godliness
-SentText=08/11/2004  22:36 
+SentText=08/11/2004 22:36 
 MainText=Grisha,\n\nI cannot continue making excuses to Alekseevich for your sloppiness and lack of discipline. The disorder of your living quarters is not only offensive to a military sensibility, but encourages a lack of discipline that could grow into a real security risk. If the situation does not improve by the 12th, I will be forced to report this to the Colonel. I'm sorry it has to come to this.\n\n- Nikolai
 
 [SEV26Text]
 SubjectText=RE: Next to godliness
-SentText=08/11/2004  23:56
+SentText=08/11/2004 23:56
 MainText=Nikolai,\n\nYou and Colonel Alekseevich both have better things to worry about than 'the disorder of my living quarters.' Haven't you heard the rumors about the submarine dock? About Simargl? I haven't been sleeping well since the Americans uncovered our Virginia cell. Waste your time shining your shoes if you like, I'm going to spend mine loading my guns.\n\nAnd by the way, Nikolai, we're not the military. We're mercenaries. The USSR's been gone more than a decade. Wake up.\n\n- Grisha
 
 
@@ -590,7 +590,7 @@ MainText=Gentlemen,\n\nI've been asked to arrange for Nikoladze's extraction sho
 [42emailC]
 SubjectText=RE: missing you
 SentText=06/11/2004 18:23
-MainText=Dearest David,\n\nI know you can't give me specifics, but please at least let me know you're not taking part in that awful business with the executions. I've seen some of their faces on the news. I know they're Americans and I know they're soldiers. I know they would kill you if they had the chance. But killing them for an audience is somehow too much. I keep seeing the Willard boy's face on the news.  He's barely older than my little Pavle.\n\nI miss you, too, but I want to do it with a pure heart. Please let me know you're not part of these barbaric executions.\n\nlove,\nAmaliya
+MainText=Dearest David,\n\nI know you can't give me specifics, but please at least let me know you're not taking part in that awful business with the executions. I've seen some of their faces on the news. I know they're Americans and I know they're soldiers. I know they would kill you if they had the chance. But killing them for an audience is somehow too much. I keep seeing the Willard boy's face on the news. He's barely older than my little Pavle.\n\nI miss you, too, but I want to do it with a pure heart. Please let me know you're not part of these barbaric executions.\n\nlove,\nAmaliya
 
 [42emailD]
 SubjectText=Not the Faces
@@ -605,17 +605,17 @@ MainText=It's come to my attention that one of you, in the course of your patrol
 [42emailF]
 SubjectText=Translation
 SentText=08/11/2004 04:28
-MainText=Sir,\n\nThe Chinese ambassadors keep talking to each other in Chinese. This probably isn't surprising, but it makes me worry since we can't understand them. I'm afraid they might be plotting something. Grinko has tried to force Long Dan to translate for us, but so far nothing has worked (and he has done some things I will not soon forget.)\n\nI was wondering, sir, if we could 'borrow' one of General Feirong's troops for the duration of our stay here, to watch over the ambassadors and translate for us if needed.  Thank you.\n\nRespectfully,\n\nDavid Sakandelidze
+MainText=Sir,\n\nThe Chinese ambassadors keep talking to each other in Chinese. This probably isn't surprising, but it makes me worry since we can't understand them. I'm afraid they might be plotting something. Grinko has tried to force Long Dan to translate for us, but so far nothing has worked (and he has done some things I will not soon forget.)\n\nI was wondering, sir, if we could 'borrow' one of General Feirong's troops for the duration of our stay here, to watch over the ambassadors and translate for us if needed. Thank you.\n\nRespectfully,\n\nDavid Sakandelidze
 
 [42emailG]
 SubjectText=Tonight's Event
 SentText=11/11/2004 09:21
-MainText=Guram,\n\nI just finished a conversation with Nikoladze himself.  He is very much determined that tonight's event should go off perfectly. Planning and promptness will be key. I'm sure all of the men know their roles, but I would still like to meet in the studio for a walk-through / rehearsal at 1400 hours.\n\nColonel Pavel Archvadze
+MainText=Guram,\n\nI just finished a conversation with Nikoladze himself. He is very much determined that tonight's event should go off perfectly. Planning and promptness will be key. I'm sure all of the men know their roles, but I would still like to meet in the studio for a walk-through / rehearsal at 1400 hours.\n\nColonel Pavel Archvadze
 
 [42emailH]
 SubjectText=RE: Aggressive surrender
 SentText=11/11/2004 12:45
-MainText=Frankly, I'm amazed that your loyalty runs so shallow. I have every faith that Nikoladze still has the power to force the Americans to back down. The 'Information Crisis' was just to get their attention, to throw them off guard and make everybody feel vulnerable. Nikoladze's real strength lies in the Ark and his plans for it, the threat it will imply.  The Ark will be the wound that will convince America that there are prices beyond which they are not willing to pay for world dominance.\n\nI know, I know, I'm 'preaching' again. But believe in this, Zurab, we can still win this thing.\n\nKarlo K.
+MainText=Frankly, I'm amazed that your loyalty runs so shallow. I have every faith that Nikoladze still has the power to force the Americans to back down. The 'Information Crisis' was just to get their attention, to throw them off guard and make everybody feel vulnerable. Nikoladze's real strength lies in the Ark and his plans for it, the threat it will imply. The Ark will be the wound that will convince America that there are prices beyond which they are not willing to pay for world dominance.\n\nI know, I know, I'm 'preaching' again. But believe in this, Zurab, we can still win this thing.\n\nKarlo K.
 
 [42emailI]
 SubjectText=RE: ???
@@ -679,13 +679,13 @@ Note1=The corridor doorcode is 70021.
 [KeypadThree]
 SubjectText=RE: our visitor
 SentText=12/11/2004 09:07
-MainText=President Cristavi,\n\nOf course you know best, and I will never question your orders, but I feel it's my duty to offer my advice. Making a play for the Ark is a huge risk, especially considering our relationship with the CIA. We will never know how closely they are watching us or what they know already. Tanahill asked a less-than-subtle question about the Ark. I wouldn't bet that they know what it is, but I'm sure it has their interest.  It makes me nervous.\n\nI know what you would say: 'It's your job to be nervous.' But please do not underestimate our enemies. As an initial security precaution, I'm having some of the doorcodes changed. If you want to get into your library, the code is now 66768. I'm also enforcing our normal palace guards with members of your elite.\n\nIn your mail you wrote rather cryptically about giving Nikoladze 'more than his bargain.' What did you mean?\n\nRespectfully,\nGivi Olbrychski
+MainText=President Cristavi,\n\nOf course you know best, and I will never question your orders, but I feel it's my duty to offer my advice. Making a play for the Ark is a huge risk, especially considering our relationship with the CIA. We will never know how closely they are watching us or what they know already. Tanahill asked a less-than-subtle question about the Ark. I wouldn't bet that they know what it is, but I'm sure it has their interest. It makes me nervous.\n\nI know what you would say: 'It's your job to be nervous.' But please do not underestimate our enemies. As an initial security precaution, I'm having some of the doorcodes changed. If you want to get into your library, the code is now 66768. I'm also enforcing our normal palace guards with members of your elite.\n\nIn your mail you wrote rather cryptically about giving Nikoladze 'more than his bargain.' What did you mean?\n\nRespectfully,\nGivi Olbrychski
 Note1=The library doorcode is 66768.
 
 [NikoEMail]
 SubjectText=Final Squirt Transmission from Feirong
 SentText=12/11/2004 11:02
-MainText=President Nikoladze,\n\nI'm having this hand-delivered. A slightly odd method for an email, but I believe it offers the safest combination of encryption and human security. This is our best translation of the final communication from Feirong. I did the best I could, but there are strings of words beyond my abilities. As follows:\n\n'Nikoladze, you (Untranslatable), you won't have a Chinese flunky to do your work for you anymore you arrogant wish-you-were-European. (<- Questionable translation.) I'm already on my way, sleep is coming.  We misunderstood America's strength. I thought their obesity, their laziness would make them an easy target. But being fat and lazy is their strength. My people, (Untranslatable). It's the inertia. They are easy to attack, hard to wound. My suicide should guarantee me a place in hell. (Untranslatable) will be waiting for you, Nikoladze. Talk to you soon.\n\nGeneral Kong Feirong.'\n\nThat's the best I can manage for the time. My deepest condolences for the loss of Grinko, he was a brilliant soldier.\n\nSincerely,\nColonel Dgebuadze
+MainText=President Nikoladze,\n\nI'm having this hand-delivered. A slightly odd method for an email, but I believe it offers the safest combination of encryption and human security. This is our best translation of the final communication from Feirong. I did the best I could, but there are strings of words beyond my abilities. As follows:\n\n'Nikoladze, you (Untranslatable), you won't have a Chinese flunky to do your work for you anymore you arrogant wish-you-were-European. (<- Questionable translation.) I'm already on my way, sleep is coming. We misunderstood America's strength. I thought their obesity, their laziness would make them an easy target. But being fat and lazy is their strength. My people, (Untranslatable). It's the inertia. They are easy to attack, hard to wound. My suicide should guarantee me a place in hell. (Untranslatable) will be waiting for you, Nikoladze. Talk to you soon.\n\nGeneral Kong Feirong.'\n\nThat's the best I can manage for the time. My deepest condolences for the loss of Grinko, he was a brilliant soldier.\n\nSincerely,\nColonel Dgebuadze
 
 [CIAHint]
 SubjectText=
@@ -796,7 +796,7 @@ MainText=Gentlemen,\n\nIn five days time, the Vselka will arrive at her berth. W
 [VSLK21Text]
 SubjectText=Vselka weapons locker
 SentText=19/01/2004 20:11
-MainText=Colonel Budanov,\n\nAs promised, Mr. Masse has penetrated the security network and discovered the door code to the Vselka's armoury. The code is 20387. Unfortunately, given the sad state of the bureauocracy of our former fatherland the contents of the armoury have not been properly tracked. Please be aware that it may contain weapons that should not be fired aboard a submarine. I will send a further email to this effect to your men.\n\nColonel Alekseevich
+MainText=Colonel Budanov,\n\nAs promised, Mr. Masse has penetrated the security network and discovered the door code to the Vselka's armoury. The code is 20387. Unfortunately, given the sad state of the bureaucracy of our former fatherland the contents of the armoury have not been properly tracked. Please be aware that it may contain weapons that should not be fired aboard a submarine. I will send a further email to this effect to your men.\n\nColonel Alekseevich
 Note1=The Vselka's armoury door code is 20387.
 
 [VSLK22Text]

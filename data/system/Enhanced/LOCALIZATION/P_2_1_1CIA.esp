@@ -56,6 +56,8 @@ Goal_0001L=Entra en el servidor central de la CIA para descubrir y localizar la 
 Goal_0002L=Entra en el servidor central de la CIA.
 Goal_0003L=Cualquier baja en la agencia supondrá fracasar en la misión.
 Goal_0004L=Las bajas en la agencia supondrán el fracaso.
+Goal_0005L=Disparar la alarma antes de acceder al servidor central de la CIA supondrá fracasar en la misión.
+Goal_0006L=Disparar la alarma supondrá fracasar en la misión
 Note_0005L=Si se detiene el ventilador habrá una oportunidad de entrar con mayor sigilo. 
 
 [P_2_1_1_CIA_Levelpattern]

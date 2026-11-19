@@ -6,8 +6,10 @@
 Speech_0045L=LAMBERT- ^ ora di tornare al lavoro, Fisher. E ricordati: non possiamo permetterci delle vittime. L'NSA non è operativa negli Stati Uniti. Non spiamo le altre agenzie.
 Goal_0046L=Accedi al server principale della CIA per individuare la fuga d'informazioni.
 Goal_0047L=Accedi al server principale della CIA.
-Goal_0048L=Se muore anche solo un agente, la missione fallirà.      
-Goal_0049L=Se muoiono degli agenti, la missione fallirà.     
+Goal_0048L=Se muore anche solo un agente, la missione fallirà.
+Goal_0049L=Se muoiono degli agenti, la missione fallirà.
+Goal_0050L=Se scatta un allarme prima di accedere al server centrale della CIA, la missione fallirà.
+Goal_0051L=Se scatta un allarme, la missione fallirà
 Note_0050L=Un blocco delle ventole del sistema di aerazione offre la possibilità di un'entrata furtiva.
 Note_0068L=Hai equipaggiato il Visore termico.
 Speech_0002L=FISHER- Sarà come se non ci fossi.

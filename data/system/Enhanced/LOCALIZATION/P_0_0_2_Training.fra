@@ -10,7 +10,7 @@ Speech_0018L=LAMBERT- Vous allez nous faire ça les doigts dans le nez, c'est un 
 Speech_0019L=LAMBERT - Bon travail Fisher. Dès que vous serez passé par-dessus la barrière nous entrons en mode d'entrainement aux opérations spéciales.
 
 [P_0_0_2_Training_Description]
-Training_0013L=Pour faire réapparaitre les fenêtres explicatives durant l'entraîment, appuyez sur la touche d'interaction (barre espace) lorsque vous êtes en face d'un objet.
+Training_0013L=Pour répéter les conseils de formation à l’écran, interagissez ({Interaction}) avec l’un de ces objets.
 
 [P_0_0_2_Training_GrimChat]
 Speech_0001L=FISHER- Qui êtes-vous ? 
@@ -59,21 +59,25 @@ Speech_0041L=LAMBERT- Nom de Dieu, Fisher ! Je me suis mouillé pour vous faire r
 [P_0_0_2_Training_T2_Comms]
 
 [P_0_0_2_Training_T2_Desc]
-Training_0033L=Déplacez la souris pour que Sam regarde autour de lui.
-Training_0035L=Pour recentrer la caméra derrière Sam, appuyez sur X.
-Training_0036L=Utilisez les touches de déplacement (Z,S,Q,D) pour diriger Sam. Utilisez la roulette de la souris pour changer sa vitesse de course.
-Training_0001L=Appuyez sur la touche de saut en bas d'un endroit élevé pour que Sam saute et s'y accroche.
-Training_0041L=Sam marche par défaut. Utilisez la touche d'accélération (roulette de la souris vers le haut) pour accroître la vitesse de Sam ou la touche de décélération (roulette de la souris vers le bas) pour décroître sa vitesse.
-Training_0005L=Pour utiliser une échelle, placez vous dessus ou sautez dessus pour que Sam commence à grimper.
-Training_0009L=Pour vous pendre à un câble, placez-vous sous ce dernier et appuyez sur la touche de saut (Shift).
-Training_0012L=Grimper à une poutre ou une canalisation verticale revient à utiliser une échelle.
-Training_0039L=Entre deux murs assez rapprochés, Sam peut faire un saut écart.
-Training_0040L=Pour réaliser un saut écart, tenez vous prêt du mur et appuyez sur la touche de saut (Shift). Lorsque vous êtes le plus haut possible, appuyez sur Shift une deuxième fois, et maintenez la touche enfoncée.
-Training_0014L=Pour vous pendre à une poutre ou une canalisation horizontale, placez-vous dessous et appuyez sur la touche de saut (Shift).
-Training_0025L=Pour vous accroupir, appuyez sur (C). Sam avancera alors plus lentement, mais en faisant moins de bruit.
-Training_0017L=Pour être le plus discret possible ou pour franchir un obstacle alors que vous êtes suspendu à une canalisation, appuyez sur la touche d'accroupissement (touche C).
-Training_0032L=Pour que Sam se colle contre un mur, faites face au mur et appuyez sur A. Quand Sam atteint un angle, il se penche. Sam peut aussi tirer en se penchant. Appuyez sur A une deuxième fois pour que Sam se remette en position normale. 
-Training_0023L=Pour atteindre un endroit surélevé, Sam peut prendre une impulsion sur des surfaces proches de lui.
-Training_0024L=Positionnez-vous près d'un mur. Appuyez une fois sur la touche de saut (Shift), puis une deuxième fois lorsque vous êtes dans les airs.
-Training_0028L=Grimper à une clôture ou à un grillage revient à grimper à une échelle ou à une canalisation.
-
+Training_0033L=
+Training_0035L=
+Training_0036L=
+Training_0001L=Appuyez sur Saut ({Jump}) au pied d’un rebord pour vous y agripper.
+Training_0041L=Utilisez ({IncSpeed}) et ({DecSpeed}) pour modifier la vitesse de déplacement de Sam. Vous pouvez modifier les touches dans l’onglet Contrôles des paramètres.
+Training_0005L=Pour utiliser une échelle, avancez simplement vers elle ou sautez dessus pour que Sam commence à grimper. Pour descendre, appuyez sur Accroupi ({Duck}).
+Training_0006L=Pour utiliser une échelle, avancez simplement vers elle ou sautez dessus pour que Sam commence à grimper. Pour descendre, appuyez sur Saut ({Jump}).
+Training_0009L=Pour utiliser une tyrolienne, placez-vous dessous et appuyez sur Saut ({Jump}). Appuyez sur Accroupi ({Duck}) pour lâcher la tyrolienne.
+Training_1000L=Sur une tyrolienne, appuyez sur ({Jump}) pour lever ou baisser les jambes de Sam. Jambes levées, Sam se déplacera plus vite et sera une cible plus petite.
+Training_0010L=Pour utiliser une tyrolienne, placez-vous dessous et appuyez sur Saut ({Jump}). Appuyez sur Saut pour lâcher la tyrolienne.
+Training_1001L=Sur une tyrolienne, appuyez sur Accroupi ({Duck}) pour lever ou baisser les jambes de Sam. Jambes levées, Sam se déplacera plus vite et sera une cible plus petite.
+Training_0012L=Grimper à un tuyau ou à une poutre verticale se fait comme sur une échelle.
+Training_0039L=Entre des murs étroits, Sam peut parfois effectuer un saut en écart.
+Training_0040L=Pour effectuer un saut en écart, placez-vous contre un mur et appuyez sur Saut ({Jump}). Au sommet du saut, appuyez une seconde fois sur ({Jump}) et maintenez.
+Training_0014L=Pour progresser à la force des bras sous un tuyau ou une poutre, appuyez sur Saut ({Jump}) pour vous y agripper.
+Training_0025L=Pour s’accroupir, appuyez sur ({Duck}). Sam sera plus lent, mais plus discret en position accroupie. En courant à pleine vitesse, maintenir ({Duck}) déclenchera un roulé avant.
+Training_0017L=Pour réduire la visibilité et passer par-dessus des obstacles sur un tuyau, appuyez sur Saut ({Jump}) pour relever les jambes de Sam. Appuyez sur Accroupi ({Duck}) pour les baisser à nouveau.
+Training_0018L=Pour réduire la visibilité et passer par-dessus des obstacles sur un tuyau, appuyez sur Accroupi ({Duck}) pour relever les jambes de Sam.
+Training_0032L=Pour que Sam se colle à un mur, faites-lui face et appuyez sur ({BackToWall}). Lorsqu’il atteint un coin, il jettera un coup d’œil. Sam peut également tirer en regardant. Appuyez une seconde fois sur ({BackToWall}) pour sortir du mur.
+Training_0023L=Si Sam doit atteindre un rebord très haut, il peut parfois sauter depuis une surface proche.
+Training_0024L=Essayez de vous placer près d’un des murs latéraux. Appuyez sur Saut ({Jump}), et en l’air, appuyez de nouveau sur ({Jump}).
+Training_0028L=Grimper une clôture ou une grille se fait comme grimper une échelle ou un tuyau.

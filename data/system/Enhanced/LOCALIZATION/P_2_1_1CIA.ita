@@ -22,8 +22,8 @@ Speech_0063L=GRIMSDOTTIR- Ci sono. Ecco! La fonte è un PC poco protetto, registr
 Speech_0064L=LAMBERT- Perfetto! Il PC di Dougherty è il tuo nuovo obiettivo, Fisher. Trasmetterò i dettagli al tuo OPSAT.
 Goal_0046L=Accedi al server principale della CIA per individuare la fuga d'informazioni.
 Goal_0047L=Accedi al server principale della CIA.
-Goal_0048L=Se muore anche solo un agente, la missione fallirà.     
-Goal_0049L=Se muoiono degli agenti, la missione fallirà.     
+Goal_0048L=Se muore anche solo un agente, la missione fallirà.
+Goal_0049L=Se muoiono degli agenti, la missione fallirà.
 Note_0050L=Un blocco delle ventole del sistema di aerazione offre la possibilità di un'entrata furtiva.
 Note_0052L=Il sistema d'aerazione non è più un punto sicuro di penetrazione.
 Goal_0056L=Recupera l'SC-20K nel deposito, dietro il generatore di energia di riserva.
@@ -54,8 +54,10 @@ Speech_0009L=(null)
 [P_2_1_1_CIA_LevelOBJS]
 Goal_0001L=Accedi al server principale della CIA per individuare la fuga d'informazioni.
 Goal_0002L=Accedi al server principale della CIA.
-Goal_0003L=Se muore anche solo un agente, la missione fallirà.     
-Goal_0004L=Se muoiono degli agenti, la missione fallirà.     
+Goal_0003L=Se muore anche solo un agente, la missione fallirà.
+Goal_0004L=Se muoiono degli agenti, la missione fallirà.
+Goal_0005L=Se scatta un allarme prima di accedere al server centrale della CIA, la missione fallirà.
+Goal_0006L=Se scatta un allarme, la missione fallirà
 Note_0005L=Un blocco delle ventole del sistema di aerazione offre la possibilità di un'entrata furtiva.
 
 [P_2_1_1_CIA_Levelpattern]

@@ -13,7 +13,7 @@ Speech_0003L=LAMBERT- Fantastique. Fisher, c'est le moment de faire votre sortie
 Goal_0007L=Rendezvous with Wilkes past the gates for extraction by car.
 Speech_0009L=LAMBERT- Grâce à vos infos, on a localisé le relais du signal en Géorgie.
 Speech_0010L=FISHER- C'est là que je trouverai Philip Masse ?
-Speech_0011L=LAMBERT- C'est ça. Si on le liquide, on paralyse Nikoladze. Dès que vous aurez rejoint Wilkes, vous repartez là-bas.  
+Speech_0011L=LAMBERT- C'est ça. Si on le liquide, on paralyse Nikoladze. Dès que vous aurez rejoint Wilkes, vous repartez là-bas.
 
 [P_3_3_2_Mine_LonerStartPatrol]
 Speech_0001L=(null)
@@ -22,15 +22,15 @@ Speech_0001L=(null)
 Speech_0001L=(null)
 Speech_0002L=(null)
 Speech_0005L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0006L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses.  I'm pulling you out of there before you make our Russia situation even worse.  The mission's over.
+Speech_0006L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_MinerFirst]
 Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses.  I'm pulling you out of there before you make our Russia situation even worse.  The mission's over.
+Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_MinerSecond]
 Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses.  I'm pulling you out of there before you make our Russia situation even worse.  The mission's over.
+Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_OreBottom]
 
@@ -44,10 +44,10 @@ Speech_0011L=(null)
 
 [P_3_3_2_Mine_TechGames]
 Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses.  I'm pulling you out of there before you make our Russia situation even worse.  The mission's over.
+Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_TempOutro]
-Speech_0003L=LAMBERT - My god, Fisher.  You knew the sensitivity of this assignment, how could you do that?  The mission's over.
+Speech_0003L=LAMBERT - My god, Fisher. You knew the sensitivity of this assignment, how could you do that? The mission's over.
 
 [P_3_3_2_Mine_ThirdCheck]
 Speech_0001L=(null)

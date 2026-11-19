@@ -10,7 +10,7 @@ Speech_0018L=LAMBERT- Qui ti lasceremo fare come ti pare; questo è un percorso d
 Speech_0019L=LAMBERT - Ottimo lavoro Fisher. Appena riesci a superare il cancello, passiamo all'esercitazione per le operazioni segrete.
 
 [P_0_0_2_Training_Description]
-Training_0013L=Per rivedere i consigli, premi Interagisci (Barra spaziatrice) con uno di questi oggetti.
+Training_0013L=Per ripetere i suggerimenti di addestramento a comparsa, interagisci ({Interaction}) con uno di questi oggetti.
 
 [P_0_0_2_Training_GrimChat]
 Speech_0001L=FISHER- Chi sei?
@@ -59,21 +59,25 @@ Speech_0041L=LAMBERT- Dannazione, Fisher! Ho fatto salti mortali per farti reclu
 [P_0_0_2_Training_T2_Comms]
 
 [P_0_0_2_Training_T2_Desc]
-Training_0033L=Muovi il mouse per far guardare Sam attorno.
-Training_0035L=Per riportare la visuale dietro Sam, premi X.
-Training_0036L=Usa i tasti di movimento (W,S,A,D) per muovere Sam. Usa la rotella del mouse per modificare la sua velocità.
-Training_0001L=Premi Salta (Maiusc) sotto una sporgenza per aggrapparti.
-Training_0041L=La velocità predefinita di Sam è la camminata. Premi il tasto Accelera (rotella mouse su) per aumentarne la velocità, premi il tasto Decelera (rotella mouse giù) per ridurla.
-Training_0005L=Per usare una scala, avvicinati o saltaci sopra: Sam inizierà a salire.
-Training_0009L=Per appenderti a un cavo, posizionati sotto e premi Salta (Maiusc).
-Training_0012L=Arrampicarsi su una tubatura o una trave verticale è come usare una scala.
-Training_0039L=Quando Sam si trova tra due pareti vicine potrà rimanere sospeso.
-Training_0040L=Per rimanere sospeso tra due pareti, avvicinati a un muro e premi Salta (Maiusc). Quando sei al massimo dell'elevazione, premi di nuovo Shift e tienilo premuto.
-Training_0014L=Per muovere una mano dopo l'altra su una tubatura o una trave, premi il tasto Salta (Maiusc) per aggrapparti.
-Training_0025L=Per accovacciarti, premi (C). Sam sarà più lento, ma anche più silenzioso.
-Training_0017L=Per ridurre la visibilità e oltrepassare ostacoli su una tubatura, premi il tasto per accovacciarti (C) per far sollevare a Sam le gambe.
-Training_0032L=Per posizionare Sam dietro un muro, ponilo di fronte e premi Q. Se c'è un angolo, Sam sbircerà oltre. Potrà anche sparare mentre lancia occhiate furtive. Premi Q una seconda volta per farlo uscire da dietro il muro.
-Training_0023L=Se Sam deve raggiungere una sporgenza molto alta, potrebbe saltare su una superficie vicina.
-Training_0024L=Prova a stare vicino a uno di questi muri. Premi il tasto Salta (Maiusc) e, in aria, premilo di nuovo.
-Training_0028L=Arrampicarsi su un recinto o una grata è lo stesso che arrampicarsi su una scala o una tubatura.
-
+Training_0033L=
+Training_0035L=
+Training_0036L=
+Training_0001L=Premi Salto ({Jump}) alla base di un bordo per aggrapparti.
+Training_0041L=Usa ({IncSpeed}) e ({DecSpeed}) per modificare la velocità di movimento di Sam. Puoi modificare l’assegnazione dei tasti nella scheda Comandi delle impostazioni.
+Training_0005L=Per usare una scala, avvicinati o saltaci sopra per far iniziare Sam a salire. Per scendere, premi Accovacciati ({Duck}).
+Training_0006L=Per usare una scala, avvicinati o saltaci sopra per far iniziare Sam a salire. Per scendere, premi Salto ({Jump}).
+Training_0009L=Per usare una teleferica, posizionati sotto e premi Salto ({Jump}). Premi Accovacciati ({Duck}) per lasciarla.
+Training_1000L=Sulla teleferica, premi ({Jump}) per sollevare o abbassare le gambe di Sam. Con le gambe sollevate, Sam si muoverà più velocemente ed è un bersaglio più piccolo.
+Training_0010L=Per usare una teleferica, posizionati sotto e premi Salto ({Jump}). Premi Salto per lasciarla.
+Training_1001L=Sulla teleferica, premi Accovacciati ({Duck}) per sollevare o abbassare le gambe di Sam. Con le gambe sollevate, Sam si muoverà più velocemente ed è un bersaglio più piccolo.
+Training_0012L=Arrampicarsi su un tubo o una trave verticale è come usare una scala.
+Training_0039L=Tra pareti strette, Sam può eseguire un salto in spaccata.
+Training_0040L=Per eseguire un salto in spaccata, posizionati accanto a un muro e premi Salto ({Jump}). Al punto più alto del salto, premi ({Jump}) una seconda volta e tieni premuto.
+Training_0014L=Per avanzare a braccia sotto un tubo o una trave, premi Salto ({Jump}) per afferrarla.
+Training_0025L=Per accovacciarti, premi ({Duck}). Sam sarà più lento, ma più silenzioso in posizione accovacciata. Muovendoti a tutta velocità, tenendo premuto ({Duck}) inizierai una capriola in avanti.
+Training_0017L=Per ridurre la visibilità e superare ostacoli su un tubo, premi Salto ({Jump}) per sollevare le gambe di Sam. Premi Accovacciati ({Duck}) per abbassarle di nuovo.
+Training_0018L=Per ridurre la visibilità e superare ostacoli su un tubo, premi Accovacciati ({Duck}) per sollevare le gambe di Sam.
+Training_0032L=Per far appoggiare Sam a un muro, guardare il muro e premi ({BackToWall}). Quando Sam raggiunge un angolo, sbircerà. Sam può anche sparare mentre sbircia. Premi ({BackToWall}) una seconda volta per uscire dalla posizione al muro.
+Training_0023L=Se Sam deve raggiungere un bordo molto alto, potrebbe riuscire a saltare da una superficie vicina.
+Training_0024L=Prova a posizionarti vicino a una delle pareti laterali. Premi Salto ({Jump}) e, mentre sei in aria, premi di nuovo ({Jump}).
+Training_0028L=Arrampicarsi su una recinzione o una griglia è come arrampicarsi su una scala o un tubo.

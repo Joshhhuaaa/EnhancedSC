@@ -3,43 +3,45 @@
 [P_2_1_0_CIA_BlackDude]
 
 [P_2_1_0_CIA_Comms]
-Speech_0045L=LAMBERT -  Time to get to work, Fisher.  Let me reiterate: we cannot afford any casualties. The NSA doesn't operate in the U.S.  We don't spy on other agencies.
-Goal_0046L=Access the CIA central server to identify and locate the information leak
+Speech_0045L=LAMBERT - Time to get to work, Fisher. Let me reiterate: we cannot afford any casualties. The NSA doesn't operate in the U.S. We don't spy on other agencies.
+Goal_0046L=Access the CIA central server to identify and locate the information leak.
 Goal_0047L=Access the CIA central server
-Goal_0048L=Any agency fatalities will result in mission failure 
+Goal_0048L=Any agency fatalities will result in mission failure.
 Goal_0049L=Agency fatalities will result in mission failure
+Goal_0050L=Tripping an alarm before accessing the CIA central server will result in mission failure.
+Goal_0051L=Tripping an alarm will result in mission failure
 Note_0050L=A pause in the ventilation system fan will present an opportunity for a more stealthy insertion.
-Note_0068L=You are now equipped with a thermal vision headset
-Speech_0002L=FISHER -  I'm not here.
-Speech_0003L=LAMBERT -  That's right.  You've lost existence privileges until the mission's over.  We've synced a timer on your OPSAT to a pause in the ventilation system fans, you'll have a limited window of opportunity to use it for insertion.
-Speech_0017L=LAMBERT -  Dang.  You're gonna have to find some way besides the AC vent to get inside.  The fan just kicked back in.
+Note_0068L=You are now equipped with a thermal vision headset.
+Speech_0002L=FISHER - I'm not here.
+Speech_0003L=LAMBERT - That's right. You've lost existence privileges until the mission's over. We've synced a timer on your OPSAT to a pause in the ventilation system fans, you'll have a limited window of opportunity to use it for insertion.
+Speech_0017L=LAMBERT - Dang. You're gonna have to find some way besides the AC vent to get inside. The fan just kicked back in.
 Note_0052L=The air conditioning shaft no longer offers a safe point of penetration.
 
 [P_2_1_0_CIA_LevelChange]
 
 [P_2_1_0_CIA_Levelpattern]
-Speech_0001L=LAMBERT - Good lord fisher, have you gone mad? I don't know what to say. The mission's over. Get out of there, you're finished.
+Speech_0001L=LAMBERT - Good lord Fisher, have you gone mad? I don't know what to say. The mission's over. Get out of there, you're finished.
 
 [P_2_1_0_CIA_Shaken]
-Speech_0001L=(null)
-Speech_0003L=(null)
-Speech_0007L=(null)
-Speech_0009L=(null)
-Speech_0011L=(null)
+Speech_0001L=GUARD - Are you going to be staying at the hospital?
+Speech_0003L=GUARD - You mean when she wakes up?
+Speech_0007L=GUARD - Listen, thanks for coming in. I know the last thing you wanna be doing at a time like this is answering questions.
+Speech_0009L=GUARD - We couldn't assume it was a coincidence.
+Speech_0011L=GUARD - Thanks for your understanding, let me know if there's anything we can do.
 
 [P_2_1_0_CIA_StairGuard]
 
 [P_2_1_0_CIA_Suspicions]
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0013L=(null)
-Speech_0014L=(null)
-Speech_0015L=(null)
-Speech_0016L=(null)
-Speech_0017L=(null)
-Speech_0018L=(null)
-Speech_0019L=(null)
-Speech_0020L=(null)
-Speech_0021L=(null)
-Speech_0022L=(null)
+Speech_0001L=SECURITY - We gotta follow the books, Vartavar.
+Speech_0002L=VARTAVAR - I've got a lot of work I could be doing.
+Speech_0013L=SECURITY - Just a few minutes more.
+Speech_0014L=VARTAVAR - Who was it that fingered me?
+Speech_0015L=SECURITY - Be reasonable, man.
+Speech_0016L=VARTAVAR - Of course. You can't tell me.
+Speech_0017L=SECURITY - It's regulations.
+Speech_0018L=VARTAVAR - I hope you're not wasting my time for having an Arabic grandmother.
+Speech_0019L=SECURITY - That's ridiculous!
+Speech_0020L=VARTAVAR - Is it? Guess what guys, I'm Islamic. Booga booga booga.
+Speech_0021L=SECURITY - Give it a rest.
+Speech_0022L=VARTAVAR - Whatever.
 

@@ -1,9 +1,9 @@
 [P_1_2_1DefMin_ColonelJob]
-Speech_0001L=LAMBERT-  What in god's name do you think you're doing Fisher? The mission's over.
+Speech_0001L=LAMBERT - What in God's name do you think you're doing Fisher? The mission's over.
 Speech_0002L=SOLDIER 1 - I need a colonel down here, we're trying to get through a retinal scanner.
 Note_0003L=Only Colonels can open retinal scanner-locked doors.
-Speech_0004L=SOLDIER 2 - I pass Colonel Kobiashvili on my patrol.  Want me to send him down?
-Speech_0005L=SOLDIER 1 - God no, I hate that guy.  We'll find somebody else with the rank.
+Speech_0004L=SOLDIER 2 - I pass Colonel Kobiashvili on my patrol. Want me to send him down?
+Speech_0005L=SOLDIER 1 - God no, I hate that guy. We'll find somebody else with the rank.
 
 [P_1_2_1DefMin_CookFirst]
 Speech_0001L=LAMBERT - Dang! You know you just gunned down a civilian, right? One more mistake like that and this mission's finished.
@@ -16,9 +16,9 @@ Speech_0002L=LAMBERT - Dammit, Fisher. We can't keep covering up these civilian 
 [P_1_2_1DefMin_CourtPatrols]
 
 [P_1_2_1DefMin_DeactivatedLaser]
-Speech_0002L=LAMBERT - You've got an incoming Colonel, Fisher, make the most of him.  You'll need him conscious and cooperative if you want to unlock the retinal scanner sealing the door to the courtyard.
+Speech_0002L=LAMBERT - You've got an incoming Colonel, Fisher, make the most of him. You'll need him conscious and cooperative if you want to unlock the retinal scanner sealing the door to the courtyard.
 Speech_0003L=FISHER - That's detailed intelligence.
-Speech_0004L=LAMBERT- Knowing everything is my job.
+Speech_0004L=LAMBERT - Knowing everything is my job.
 
 [P_1_2_1DefMin_FirstNPCPattern]
 
@@ -28,19 +28,19 @@ Speech_0004L=LAMBERT- Knowing everything is my job.
 
 [P_1_2_1DefMin_GrinkoMasse]
 Speech_0009L=GRIMSDOTTIR - The glass elevator's in motion.
-Speech_0010L=LAMBERT - Make with the laser mic, Fisher.  It's mission critical that we hear what Grinko and Masse say before they reach the top.
-Speech_0012L=(null)
-Speech_0005L=(null)
-Speech_0006L=(null)
-Speech_0007L=(null)
-Speech_0012L=(null)
-Speech_0013L=(null)
-Speech_0014L=(null)
-Speech_0015L=(null)
-Speech_0016L=(null)
-Speech_0017L=(null)
-Speech_0018L=(null)
-Speech_0001L=LAMBERT-  What in god's name do you think you're doing Fisher? The mission's over.
+Speech_0010L=LAMBERT - Make with the laser mic, Fisher. It's mission critical that we hear what Grinko and Masse say before they reach the top.
+Speech_0012L=MASSE - Savages. What did you rip it out with, pliers?
+Speech_0005L=GRINKO - We had some difficulty with Blaustein's chip.|3.0|GRINKO - You can see fibers of muscle tissue still attached.
+Speech_0006L=MASSE - Nasty.... Nasty!
+Speech_0007L=GRINKO - You are in the wrong line of work to avoid getting gore on your hands.
+Speech_0019L=MASSE - Whatever Nikoladze does in Azerbaijan is his own conscience's burden.
+Speech_0013L=GRINKO - You are just a tool?
+Speech_0014L=MASSE - You're a tool! I'm the technology. I'm the clean-up man.|4.0|MASSE - All the blood's on yours and Nikoladze's hands. I'm clean.
+Speech_0015L=GRINKO - And... It is?
+Speech_0016L=MASSE - It's what?
+Speech_0017L=GRINKO - Clean.
+Speech_0018L=MASSE - Azerbaijan? Yeah, man. This operation's goddamn immaculate.|4.25|MASSE - Except for the files Nikoladze insists on keeping on his own machine.|8.0|MASSE - You need to talk to that-
+Speech_0001L=LAMBERT - What in God's name do you think you're doing Fisher? The mission's over.
 Note_0011L=The evidence against Nikoladze is on his computer.
 
 [P_1_2_1DefMin_HallwayTeam]
@@ -48,71 +48,71 @@ Note_0011L=The evidence against Nikoladze is on his computer.
 [P_1_2_1DefMin_HamletBehavior]
 Speech_0001L=LAMBERT - Damnit, Fisher, what was that?
 Speech_0002L=FISHER - He was one of the bad guys.
-Speech_0003L=LAMBERT - It's sloppy work.  Don't do that anymore.
-Speech_0004L=LAMBERT-  What in god's name do you think you're doing Fisher? The mission's over.
+Speech_0003L=LAMBERT - It's sloppy work. Don't do that anymore.
+Speech_0004L=LAMBERT - What in God's name do you think you're doing Fisher? The mission's over.
 
 [P_1_2_1DefMin_HamletIntel]
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0003L=(null)
-Speech_0004L=(null)
-Speech_0005L=(null)
-Speech_0006L=(null)
-Speech_0007L=(null)
-Speech_0008L=(null)
-Speech_0009L=(null)
-Speech_0010L=(null)
-Speech_0011L=(null)
-Speech_0012L=(null)
-Speech_0013L=(null)
-Speech_0014L=(null)
-Speech_0015L=(null)
-Speech_0016L=(null)
-Speech_0019L=(null)
-Speech_0020L=(null)
-Speech_0021L=(null)
-Speech_0022L=(null)
-Speech_0023L=(null)
-Speech_0027L=(null)
+Speech_0001L=HAMLET - What the hell?
+Speech_0002L=FISHER - I'm going to ask you some questions. When I think you're lying, I'll do this.
+Speech_0003L=HAMLET - (groans)
+Speech_0004L=FISHER - Who do you work for?
+Speech_0005L=HAMLET - Vyacheslav Grinko.
+Speech_0006L=FISHER - Tell me about him.
+Speech_0007L=HAMLET - He used to be Spetsnaz, now he is mercenary. He works for President Nikoladze.
+Speech_0008L=FISHER - Where do I find Grinko?
+Speech_0009L=HAMLET - He is meeting Masse, in the elevator, by the courtyard.
+Speech_0010L=FISHER - Who's Masse?
+Speech_0011L=HAMLET - Philip Masse. Some computer guy. He has access to Nikoladze's office.
+Speech_0012L=FISHER - What's this meeting about?
+Speech_0013L=HAMLET - I don't know, I swear. It's gotta be something bad if Nikoladze is willing to see Grinko face to face.
+Speech_0014L=FISHER - I need you to understand that we never talked.
+Speech_0015L=HAMLET - I understand.
+Speech_0016L=FISHER - Good.
+Speech_0019L=FISHER - Convince me we never talked.
+Speech_0020L=HAMLET - If anybody finds out, Grinko will murder me.
+Speech_0021L=FISHER - And you're frightened of Grinko.
+Speech_0022L=HAMLET - God, yes.
+Speech_0023L=HAMLET - Please, don't hurt me, I'm just a driver.
+Speech_0027L=HAMLET - I swear, I've already forgotten you.
 
 [P_1_2_1DefMin_IntHintColonel]
-Speech_0008L=(null)
-Speech_0009L=(null)
-Speech_0010L=(null)
-Speech_0011L=(null)
-Speech_0015L=(null)
-Speech_0013L=(null)
-Speech_0014L=(null)
+Speech_0008L=SECURITY - I thought the kitchen was closed.
+Speech_0009L=CHEF - It's a special order for Colonel Kobiashvili.
+Speech_0010L=SECURITY - Ah, excellent. May I?
+Speech_0011L=CHEF - Please.
+Speech_0015L=SECURITY - (spits into the food)
+Speech_0013L=SECURITY - Thanks.
+Speech_0014L=CHEF - Thank you.
 
 [P_1_2_1DefMin_IntroCall]
-Speech_0001L=LAMBERT- ECHELON got a positive ID on your target from the morgue security cameras, a guy named Vyacheslav Grinko.
-Speech_0007L=FISHER- How do I find him?
-Speech_0008L=LAMBERT- By his license plate.
+Speech_0001L=LAMBERT - Echelon got a positive ID on your target from the morgue security cameras, a guy named Vyacheslav Grinko.
+Speech_0007L=FISHER - How do I find him?
+Speech_0008L=LAMBERT - By his license plate.
 Note_0019L=Vyacheslav Grinko's car is in the basement parking garage.
 Note_0020L=Vyacheslav Grinko's license plate number is 84 KP 214.
-Speech_0009L=FISHER- And if he's not with his car?
-Speech_0010L=LAMBERT- Then his driver will be.  Grab him and make him talk, don't be afraid to use force.
+Speech_0009L=FISHER - And if he's not with his car?
+Speech_0010L=LAMBERT - Then his driver will be. Grab him and make him talk, don't be afraid to use force.
 Goal_0021L=Infiltrate the East Wing of the Georgian Defense Ministry.
-Goal_0022L=Infiltrate the East Wing.
+Goal_0022L=Infiltrate the East Wing
 Goal_0023L=Discover Vyacheslav Grinko's whereabouts by interrogating his driver.
-Goal_0024L=Find and interrogate Grinko's driver.
-Speech_0011L=FISHER- Who, me?
-Speech_0012L=LAMBERT- Grimsdottir just pulled up the schematics on the ministry.  They've got a laser security grid online in the courtyard.
-Speech_0013L=FISHER- So I stay out of the courtyard.
-Speech_0014L=LAMBERT- Don't let them trigger any alarms at all.  We still don't have any official approval from the Joint Chiefs for this operation, so one slip-up and it's mission over.
+Goal_0024L=Find and interrogate Grinko's driver
+Speech_0011L=FISHER - Who, me?
+Speech_0012L=LAMBERT - Grimsdottir just pulled up the schematics on the ministry. They've got a laser security grid online in the courtyard.
+Speech_0013L=FISHER - So I stay out of the courtyard.
+Speech_0014L=LAMBERT - Don't let them trigger any alarms at all. We still don't have any official approval from the Joint Chiefs for this operation, so one slip-up and it's mission over.
 Goal_0025L=Tripping an alarm will result in mission failure.
-Goal_0026L=Additional objectives pending.
+Goal_0026L=Additional objectives pending
 
 [P_1_2_1DefMin_LambertWantsLaser]
-Speech_0001L=LAMBERT- I want to hear what Grinko and Masse talk about in that elevator.
-Goal_0013L=Laser-mic the Grinko and Masse conversation in the glass elevator leading to Nikoladze's office.
-Goal_0014L=Laser-mic the glass elevator.
-Speech_0006L=FISHER- I'll need to deactivate the courtyard laser grid to get in position.
+Speech_0001L=LAMBERT - I want to hear what Grinko and Masse talk about in that elevator.
+Goal_0013L=Laser mic the Grinko and Masse conversation in the glass elevator leading to Nikoladze's office.
+Goal_0014L=Laser mic the glass elevator
+Speech_0006L=FISHER - I'll need to deactivate the courtyard laser grid to get in position.
 Speech_0007L=LAMBERT - Then do it.
 Goal_0015L=Infiltrate the South Wing of the Georgian Defense Ministry.
-Goal_0016L=Infiltrate the South Wing.
+Goal_0016L=Infiltrate the South Wing
 Goal_0017L=Deactivate the courtyard security laser grid.
-Goal_0018L=Deactivate the laser grid.
+Goal_0018L=Deactivate the laser grid
 
 [P_1_2_1DefMin_LaserSecurity]
 
@@ -121,14 +121,14 @@ Speech_0001L=(null)
 
 [P_1_2_1DefMin_PostElevLambert]
 Goal_0010L=Infiltrate the North Wing of the Georgian Defense Ministry.
-Goal_0011L=Infiltrate the North Wing.
+Goal_0011L=Infiltrate the North Wing
 Goal_0012L=Access Nikoladze's personal computer in his office.
-Goal_0013L=Find and access Nikoladze's computer.
-Speech_0001L=LAMBERT- Sounds like we found the subdermals.
-Speech_0004L=FISHER- I get nervous when the bad guys start making 'blood' jokes.
-Speech_0005L=LAMBERT- That conversation's going straight to the Joint Chiefs, and we're gonna need more.
-Speech_0006L=FISHER- Nikoladze's computer?
-Speech_0007L=LAMBERT- You guessed it.  Get inside his office and access that machine.  Alarms aren't mission critical any more, we're moving into Fifth Freedom territory.
+Goal_0013L=Find and access Nikoladze's computer
+Speech_0001L=LAMBERT - Sounds like we found the subdermals.
+Speech_0004L=FISHER - I get nervous when the bad guys start making 'blood' jokes.
+Speech_0005L=LAMBERT - That conversation's going straight to the Joint Chiefs, and we're gonna need more.
+Speech_0006L=FISHER - Nikoladze's computer?
+Speech_0007L=LAMBERT - You guessed it. Get inside his office and access that machine. Alarms aren't mission critical any more, we're moving into Fifth Freedom territory.
 
 [P_1_2_1DefMin_ZoNextLeavel]
 

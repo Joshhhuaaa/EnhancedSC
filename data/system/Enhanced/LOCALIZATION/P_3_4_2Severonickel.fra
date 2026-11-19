@@ -18,7 +18,7 @@ Speech_0005L=SPETZ - The cable! For the uninteruptible power supply!
 Speech_0006L=TECH - I can't hear you !
 Speech_0007L=SPETZ - The generator is hooked up to the UPS!
 Speech_0008L=TECH - Oh, great, thanks!
-Note_0001L=Un câble relient l'ASC au générateur de secours.
+Note_0001L=Un câble relient l’ASC au générateur de secours.
 
 [P_3_4_1Sev_5]
 Speech_0001L=FISHER - Hello, Vasya.
@@ -41,43 +41,44 @@ Speech_0065L=FISHER- Qui ?
 Speech_0066L=WILKES- Ma voiture. 
 Speech_0067L=FISHER- On se retrouve dans l'Osprey ?
 Speech_0068L=WILKES- Ouais, de l'autre côté. Bonne chance.
-Goal_0037L=Interrogez le technicien qui sait comment mettre hors service l'antenne satellite de Severonickel.         
-Goal_0049L=Interrogez le technicien responsable du satellite.                                                             
-Goal_0033L=Ne déclenchez aucune alarme avant de mettre l'ASC hors service.             
-Goal_0050L=Ne déclenchez aucune alarme.                                                                        
-Goal_0034L=Localisez Phillip Masse, le programmeur.                                                              
-Goal_0051L=Localisez Phillip Masse                                                                              
+Goal_0037L=Interrogez le technicien qui sait comment mettre hors service l’antenne satellite de Severonickel.
+Goal_0049L=Interrogez le technicien responsable du satellite.
+Goal_0033L=Ne déclenchez aucune alarme avant de mettre l’ASC hors service.
+Goal_0050L=Ne déclenchez aucune alarme.
+Goal_0034L=Localisez Phillip Masse, le programmeur.
+Goal_0051L=Localisez Phillip Masse
 Speech_0022L=LAMBERT- Grimsdottir a repéré l'endroit : Severonickel est le centre stratégique d'information de Nikoladze. Il va falloir le raser.
 Speech_0023L=FISHER- Alors qu'est-ce que je fais là ? C'est pour ça que Dieu a inventé les missiles guidés !
 Speech_0024L=LAMBERT- Parce qu'on a besoin de récupérer un échantillon du code de Masse. Consultez votre montre-terminal. Soyez sage.
-Goal_0035L=Désactivez l'ASC protégeant l'antenne satellite des sautes de tension.                            
-Goal_0052L=Désactivez l'ASC.                                                                               
-Goal_0036L=Activez le générateur de secours portable afin de causer une surtension qui détruira l'antenne satellite.
-Goal_0053L=Activez le générateur de secours.                                                                   
+Goal_0035L=Désactivez l’ASC protégeant l’antenne satellite des sautes de tension.
+Goal_0052L=Désactivez l’ASC.
+Goal_0036L=Activez le générateur de secours portable afin de causer une surtension qui détruira l’antenne satellite.
+Goal_0053L=Activez le générateur de secours.
 Speech_0026L=LAMBERT - Fisher, Grim has a plan for taking out the satellite dish.
 Speech_0027L=FISHER - Way ahead of you. The UPS?
 Speech_0028L=GRIMSDOTTIR - Right. So that it looks like an accident.
 Speech_0029L=LAMBERT - Details on your OPSAT.
-Goal_0038L=Evitez tout contact avec le colonel Alekseevich.                                                        
-Goal_0054L=Evitez tout contact avec Alekseevich.                                                                
+Goal_0038L=Evitez tout contact avec le colonel Alekseevich.
+Goal_0054L=Evitez tout contact avec Alekseevich.
 Speech_0039L=LAMBERT - Fisher, you've got a Georgian Colonel named Alekseevich incoming.
 Speech_0040L=FISHER - Is he a target?
 Speech_0041L=LAMBERT - On the contrary. Stay out of his way until you've got Masse. Don't kill Alekseevich. Don't even let him see you.
 Speech_0042L=FISHER- Je peux vous demander pourquoi ?
 Speech_0043L=LAMBERT- Tant que vous n'attendez pas de réponse.
-Goal_0044L=Obligez Phillip Masse à se connecter sur son ordinateur et à lancer le programme de Pickett Gap.                  
-Goal_0055L=Obligez Masse utiliser son ordinateur.                                                                  
+Goal_0044L=Obligez Phillip Masse à se connecter sur son ordinateur et à lancer le programme de Pickett Gap.
+Goal_0055L=Obligez Masse utiliser son ordinateur.
 Speech_0045L=LAMBERT- Fisher, les chefs d'état-major ont donné leur accord pour le plan de Grimsdottir. 
 Speech_0046L=FISHER- C'est dingue.
 Speech_0047L=GRIMSDOTTIR- Tout ce que tu as à faire, c'est connecter Masse à son terminal. Je m'occupe du reste.
 Speech_0048L=LAMBERT- Soyez prêt à mettre les voiles. On risque la vie de quelques Américains, on ne peut pas se permettre d'échouer.
 Speech_0056L=LAMBERT- On a du nouveau. Grimsdottir a trouvé un moyen de décrypter leur code.
-Speech_0057L=GRIMSDOTTIR- Fais-lui lancer un programme appelé "Pickett Gap".
+Speech_0057L=GRIMSDOTTIR- Fais-lui lancer un programme appelé “Pickett Gap”.
 Speech_0058L=FISHER- Ça ressemble à une attaque contre les États-Unis.
 Speech_0059L=LAMBERT- C'est exactement ça. Mais on ne peut pas savoir comment il marche s'il ne tourne pas. Et Grimsdottir dit qu'elle peut le détruire avant qu'il fasse des dégâts.
 Speech_0060L=FISHER- Ça m'a l'air risqué.
 Speech_0061L=LAMBERT- Je dirais plutôt que c'est de la folie, mais c'est tout ce qu'on a. On vérifie avec les chefs d'état-major. Je vous recontacte.
 Speech_0069L=ALEKSEEVICH - Attention, this is Colonel Alekseevich, acting commander. All personnel to full alert, we have enemy forces on site. Possibly multiple hostiles, definitely armed. All personnel to full alert, we have an intruder and I want his head on a spike.
+Speech_0070L=LAMBERT- Nom de Dieu, Fisher, vous êtes devenu fou ? La mission est terminée.
 
 [P_3_4_2_Sev_MassePanic]
 Speech_0005L=MASSE - Crap crap crap! Just stay out of my way. Shoo! Shoo! You incompetent buffoons. Crap. I can't think surrounded by you drooling troglodyte communists.
@@ -134,19 +135,17 @@ Speech_0013L=FISHER - What's in the ballroom?
 Speech_0001L=TECHNICIAN - His office. He...
 Speech_0002L=FISHER - How do I get there?
 Speech_0003L=TECHNICIAN - You'll need a code. It's 1888.
-Note_0014L=The door code into the control room is 1888.
 Speech_0004L=FISHER - Thanks.
+Note_0005L=Le code de la porte de la salle de contrôle est le suivant : 1888.
 Speech_0006L=TECHNICIAN - Please, I swear that's all I know.
 Speech_0007L=TECHNICIAN - That's all I know. 1888.
-Note_0005L=Le code de la porte de la salle de contrôle est le suivant : 1888.
-
-[P_3_4_2_Sev_SubspaceConduit]
-Goal_0001L=Locate the programmer Phillip Masse.
-Goal_0002L=Locate Phillip Masse
-Goal_0003L=Do not allow any alarms to be triggered prior to disabling the Satellite Uplink Dish.
-Goal_0004L=Do not trigger any alarms.
-Goal_0005L=Interrogate the technician who knows how to disable Severonickel's Satellite Uplink Dish.
-Goal_0006L=Interrogate the satellite technician.
 
 [P_3_4_2_Sev_UPSandGenny]
 
+[P_3_4_2_Sev_SubspaceConduit]
+Goal_0001L=Interrogez le technicien qui sait comment mettre hors service l’antenne satellite de Severonickel.
+Goal_0002L=Interrogez le technicien responsable du satellite.
+Goal_0003L=Ne déclenchez aucune alarme avant de mettre l’ASC hors service.
+Goal_0004L=Ne déclenchez aucune alarme.
+Goal_0005L=Localisez Phillip Masse, le programmeur.
+Goal_0006L=Localisez Phillip Masse

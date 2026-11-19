@@ -3,10 +3,14 @@
 [P_4_1_2_CEmb_AvoidTruckPatrol]
 
 [P_4_1_2_CEmb_FeirongGroup]
-Speech_0033L=FEIRONG- Give me three more days.  The devices can be armed in one and placed the next...  Of course, the Ark.  But you know the details...  We need to strike together or we may as well not strike at all...  Nikoladze, listen to me.  Because you will reveal us...  That's ridiculous, how could they listen?... That's paranoia, but fine, fine... No, fine.  We'll have a 'safe' conversation.  I'll call you back from my car...
-Speech_0012L=FEIRONG- ...not the only ones I'm worries about eavesdropping, they are just the most capable. ...Of course.  ...How many times will the signal be rerouted?  You also believed your Kola Peninsula base untraceable.  ...I understand the psychology of war.  ...Yes, yes.  ...I've attended many executions, but never Americans.  Hold on a second.  Driver, how far away is Mouke Tsoe Bo Meats?
-Speech_0047L=DRIVER- Ten minutes, maybe more.  But we'll have to stand a police check along the way.
-Speech_0043L=FEIRONG- No, it's not worth the trouble.  I'll just watch the broadcast like everyone else... (laugh) yes, too true...  (laugh) You're a wicked man, Mr. Nikoladze.  I hope your performance goes well.  Take care.
+Speech_0033L=FEIRONG - Give me three more days. The devices can be armed in one and placed the next...|7.0|FEIRONG - Of course, the Ark. But you know the details...|13.5|FEIRONG - We need to strike together or we may as well not strike at all...|20.0|FEIRONG - Nikoladze, listen to me. Because you will reveal us...|27.0|FEIRONG - That's ridiculous, how could they listen?...|32.0| FEIRONG - That's paranoia, but fine, fine...|36.0|FEIRONG - No, fine. We'll have a 'safe' conversation. I'll call you back from my car...
+Speech_0012L=FEIRONG - ...not the only ones I'm worries about eavesdropping,|3.0|FEIRONG - they are just the most capable.|5.5|FEIRONG - ...Of course. ...How many times will the signal be rerouted?|11.0|FEIRONG - You also believed your Kola Peninsula base is untraceable.|17.0|FEIRONG - ...I understand the psychology of war.|21.0|FEIRONG - ...Yes, yes. ...I've attended many executions, but never Americans.|28.0|FEIRONG - Hold on a second. Driver, how far away is Mouke Tsoe Bo Meats?
+Speech_0047L=DRIVER - Ten minutes, maybe more. But we'll have to stand a police check along the way.
+Speech_0043L=FEIRONG - No, it's not worth the trouble. I'll just watch the broadcast like everyone else...|6.0|FEIRONG - (laugh) yes, too true... (laugh)|14.5|FEIRONG - You're a wicked man, Mr. Nikoladze.|17.0| FEIRONG - I hope your performance goes well. Take care.
+Speech_0048L=FEIRONG - Give me three more days. The devices can be armed in one and placed the next.|7.0|FEIRONG - Of course the Ark. But you know the details.|13.5|FEIRONG - We need to strike together or we may as well not strike at all.|20.0|FEIRONG - Nikoladze, listen to me. Because you will reveal us.|27.0|FEIRONG - That's ridiculous, how could they listen?|32.0|FEIRONG - That's paranoia, but fine, fine.|36.0|FEIRONG - No, fine. We will have a safe conversation. I will call you back from my car.
+Speech_0049L=FEIRONG - ...not the only ones I'm worried about eavesdropping.|3.0|FEIRONG - They are just the most capable.|5.5|FEIRONG - Of course. How many times will the signal be re-routed?|11.0|FEIRONG - You also believed your Kola Peninsula base is untraceable.|17.0|FEIRONG - I understand the psychology of war.|21.0|FEIRONG - Yes, yes. I've attended many executions, but never Americans.|28.0|FEIRONG - Hold on a second. Driver, how far away is Mouke Tsoe Bo Meats?
+Speech_0050L=DRIVER - Ten minutes, maybe more. But we'll have to scan the police chat along the way.
+Speech_0051L=FEIRONG - No, it's not worth the trouble. I will just watch the broadcast like everyone else.|6.0|FEIRONG - (laughs) Yes, too true. (laughs)|14.5|FEIRONG - You are a wicked man, Mr. Nikoladze.|17.0| FEIRONG - I hope your performance goes well. Take care.
 
 [P_4_1_2_CEmb_FeirongGuards]
 
@@ -21,12 +25,12 @@ Speech_0006L=FRANCES - Grab hold of something.
 [P_4_1_2_CEmb_GateFlag]
 
 [P_4_1_2_CEmb_GateTalk]
-Speech_0001L=CHISOLD_B- Hello.
-Speech_0002L=CHISOLD_A- Hey, it's me again.
-Speech_0003L=CHISOLD_B- May I see your papers?
-Speech_0004L=CHISOLD_A- This is the seventh time tonight, can't we give the papers a rest?
-Speech_0005L=CHISOLD_B- This protocol comes directly from Feirong.  Let me see your ID...  Thank you.  Authorization should only take a minute.
-Speech_0010L=CHISOLD_B- Very good, you're cleared.  Have a good night.
+Speech_0001L=CHISOLD_B - Hello.
+Speech_0002L=CHISOLD_A - Hey, it's me again.
+Speech_0003L=CHISOLD_B - May I see your papers?
+Speech_0004L=CHISOLD_A - This is the seventh time tonight, can't we give the papers a rest?
+Speech_0005L=CHISOLD_B - This protocol comes directly from Feirong. Let me see your ID... Thank you. Authorization should only take a minute.
+Speech_0010L=CHISOLD_B - Very good, you're cleared. Have a good night.
 
 [P_4_1_2_CEmb_LimoLoop]
 
@@ -46,33 +50,33 @@ Note_0009L=The CIA contact is standing beneath a large red sign.
 [P_4_1_2_CEmb_WaitECS001]
 
 [P_4_1_2_CEmb_WTF]
-Speech_0001L=LAMBERT - My God, Fisher, have you gone insane?  The mission's over.  
-Speech_0039L=LAMBERT- Word of caution, Fisher.  That truck's going to be your only chance to get inside the embassy. Don't blow it.
-Speech_0040L=FISHER- Is there something going on I don't know about?
-Speech_0041L=LAMBERT- All you need to know is this: If you do find Nikoladze in there, be ready to scramble.  One wrong step could mean war.  If anybody in the embassy triggers an alarm, we're pulling you out, the mission's over.
+Speech_0001L=LAMBERT - My God, Fisher, have you gone insane? The mission's over. 
+Speech_0039L=LAMBERT - Word of caution, Fisher. That truck's going to be your only chance to get inside the embassy. Don't blow it.
+Speech_0040L=FISHER - Is there something going on I don't know about?
+Speech_0041L=LAMBERT - All you need to know is this: If you do find Nikoladze in there, be ready to scramble. One wrong step could mean war. If anybody in the embassy triggers an alarm, we're pulling you out, the mission's over.
 Goal_0042L=Any alarm sounded will result in mission failure.
 Goal_0043L=(null)
 Goal_0028L=Trail Kong Feirong to his car and laser mic it to intercept his conversation.
-Goal_0035L=Trail Feirong to his car and laser mic it.
+Goal_0035L=Trail Feirong to his car and laser mic it
 Goal_0029L=Do not get seen or raise enemy suspicion at all until the conversation has been caught.
 Goal_0036L=(null)
 Speech_0008L=LAMBERT - Good lord, Fisher, that's General Kong Feirong.
-Speech_0009L=FISHER - Good lord.  Who's that?
-Speech_0010L=LAMBERT - He was Chairman of China's Central Military Commission until oh-one.  Very high PLA muckamuck.
+Speech_0009L=FISHER - Good lord. Who's that?
+Speech_0010L=LAMBERT - He was Chairman of China's Central Military Commission until oh-one. Very high PLA muckamuck.
 Speech_0013L=FISHER - A Chinese general talking to Nikoladze isn't good news.
-Speech_0014L=LAMBERT- Whatever he's going to say when that conversation resumes just became our highest priority.  Time to get invisible.  Anybody so much as sees you and the mission's over.
+Speech_0014L=LAMBERT - Whatever he's going to say when that conversation resumes just became our highest priority. Time to get invisible. Anybody so much as sees you and the mission's over.
 Goal_0030L=Rendezvous with Coen for transportation to Mouke Tsoe Bo Meats.
-Goal_0037L=Rendezvous with Coen.
-Speech_0017L=LAMBERT- They are going to execute the soldiers!
+Goal_0037L=Rendezvous with Coen
+Speech_0017L=LAMBERT - They are going to execute the soldiers!
 Speech_0018L=FISHER - Sounds like it.
-Speech_0019L=LAMBERT- You've got to stop them.  Rendezvous with Coen, I'll forward her the coordinates for Mooke...
+Speech_0019L=LAMBERT - You've got to stop them. Rendezvous with Coen, I'll forward her the coordinates for Mooke...
 Speech_0020L=FISHER - Mouke Tsoe Bo.
-Speech_0021L=LAMBERT- Right.
+Speech_0021L=LAMBERT - Right.
 Speech_0022L=FISHER - 'Auspicious hunting ground'.
-Speech_0023L=LAMBERT- Damn straight. The time for subtlety is past. Rendezvous with Coen, she's waiting on the far side of the wall behind the gatehouse.  I need to get this to the Joint Chiefs, see if this means war.
-Speech_0025L=LAMBERT - Oh my God.  We're not gonna be able to talk our way out of this.  I think this means war.  The mission's over, Fisher.  God help us all.
-Speech_0038L=LAMBERT- What the hell was that?  We only had one chance at solid intelligence and you fouled it up.  The mission's over.  God help us, this might mean war.  The mission's over.
-Speech_0044L=LAMBERT- Damnit, Fisher, that truck was our only chance at a quiet entry into the embassy.
+Speech_0023L=LAMBERT - Damn straight. The time for subtlety is past. Rendezvous with Coen, she's waiting on the far side of the wall behind the gatehouse. I need to get this to the Joint Chiefs, see if this means war.
+Speech_0025L=LAMBERT - Oh my God. We're not gonna be able to talk our way out of this. I think this means war. The mission's over, Fisher. God help us all.
+Speech_0038L=LAMBERT - What the hell was that? We only had one chance at solid intelligence and you fouled it up. The mission's over. God help us, this might mean war. The mission's over.
+Speech_0044L=LAMBERT - Damnit, Fisher, that truck was our only chance at a quiet entry into the embassy.
 Speech_0045L=FISHER - So I go in noisy.
-Speech_0046L=LAMBERT- No way.  The mission's over, get out of there.
+Speech_0046L=LAMBERT - No way. The mission's over, get out of there.
 

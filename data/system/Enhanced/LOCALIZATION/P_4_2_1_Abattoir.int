@@ -7,48 +7,48 @@
 [P_4_2_1_Abt_FakeStudio]
 
 [P_4_2_1_Abt_HostageSquad]
-Speech_0002L=SOLDIER B -  What about the broadcast?
-Speech_0003L=SOLDIER A -  It's not our place to question. Let's go.
+Speech_0002L=SOLDIER B - What about the broadcast?
+Speech_0003L=SOLDIER A - It's not our place to question. Let's go.
 
 [P_4_2_1_Abt_InterogRoomB]
 
 [P_4_2_1_Abt_LambertNote]
 Goal_0052L=Access the antenna on the abattoir roof and destroy its broadcast ability.
 Goal_0053L=Destroy the antenna broadcast ability
-Speech_0035L=LAMBERT -  Fisher, we're getting close to war. If Nikoladze kills these men on live broadcast, we're sunk.
-Speech_0036L=FISHER -  Are we worrying about the broadcast or the murders?
-Speech_0037L=LAMBERT -  For now, the broadcast. It'll buy us time to stop the killings.
-Speech_0003L=LAMBERT-  Nikoladze's broadcasting from an antenna on the roof.  That's your first objective, you'll find the rest on your OPSAT.
+Speech_0035L=LAMBERT - Fisher, we're getting close to war. If Nikoladze kills these men on live broadcast, we're sunk.
+Speech_0036L=FISHER - Are we worrying about the broadcast or the murders?
+Speech_0037L=LAMBERT - For now, the broadcast. It'll buy us time to stop the killings.
+Speech_0003L=LAMBERT - Nikoladze's broadcasting from an antenna on the roof. That's your first objective, you'll find the rest on your OPSAT.
 Goal_0054L=Locate the captured American soldiers and Chinese dignitaries.
 Goal_0055L=Locate the Hostages
-Speech_0011L=LAMBERT -  Sounds like you shook things up pretty well.  But it's only gonna buy us a few minutes.  Find those soldiers, Fisher.
+Speech_0011L=LAMBERT - Sounds like you shook things up pretty well. But it's only gonna buy us a few minutes. Find those soldiers, Fisher.
 Goal_0056L=Get to the captured U.S. soldiers before the executioners do.
 Goal_0057L=Beat the executioners to the hostages
-Speech_0041L=LAMBERT -  You copy that, Fisher?  The executions are going forward.
-Speech_0042L=FISHER -  I heard.  We got any more diversions?
-Speech_0043L=LAMBERT -  Your gun's full of them.  Make sure that escort doesn't reach our troops.
+Speech_0041L=LAMBERT - You copy that, Fisher? The executions are going forward.
+Speech_0042L=FISHER - I heard. We got any more diversions?
+Speech_0043L=LAMBERT - Your gun's full of them. Make sure that escort doesn't reach our troops.
 
 [P_4_2_1_Abt_Lvl1Room1]
 
 [P_4_2_1_Abt_Lvl1Room1b]
 
 [P_4_2_1_Abt_Lvl1Room2]
-Speech_0001L=SPETSNAZ -  What the hell?
-Speech_0002L=FISHER -  Where are you keeping the American soldiers?
-Speech_0003L=SPETSNAZ -  ...Grinko will kill me.
-Speech_0004L=FISHER -  He's not as creative as I am. Where are they?
-Speech_0005L=SPETSNAZ -  ...(pain) gah!
-Speech_0006L=FISHER -  Where?
-Speech_0007L=SPETSNAZ -  The basement.
-Speech_0009L=(null)
-Speech_0010L=(null)
-Speech_0011L=(null)
-Speech_0012L=(null)
-Speech_0008L=SPETSNAZ -  Kill me.
+Speech_0001L=SPETSNAZ - What the hell?
+Speech_0002L=FISHER - Where are you keeping the American soldiers?
+Speech_0003L=SPETSNAZ - ...Grinko will kill me.
+Speech_0004L=FISHER - He's not as creative as I am. Where are they?
+Speech_0005L=SPETSNAZ - ...(pain) gah!
+Speech_0006L=FISHER - Where?
+Speech_0007L=SPETSNAZ - The basement.
+Speech_0009L=FISHER - Where's Grinko?
+Speech_0010L=GUARD - He'll murder you. He'll kill you all.
+Speech_0011L=FISHER - Where do I find him?
+Speech_0012L=GUARD - He'll find you.
+Speech_0008L=SPETSNAZ - Kill me.
 
 [P_4_2_1_Abt_MineGuard]
 Note_0005L=Landmines can be detected using thermal goggles.
-Speech_0001L=SOLDIER A -  Colonel, this is Badri.  The landmines are in place; make sure nobody without a polarized thermal sensor enters the courtyard.
+Speech_0001L=SOLDIER A - Colonel, this is Badri. The landmines are in place; make sure nobody without a polarized thermal sensor enters the courtyard.
 
 [P_4_2_1_Abt_RoofBackMain]
 
@@ -59,27 +59,27 @@ Speech_0001L=SOLDIER A -  Colonel, this is Badri.  The landmines are in place; m
 [P_4_2_1_Abt_RoofListeners]
 
 [P_4_2_1_Abt_RoofNoise]
-Speech_0005L=MAFIA A -  There's something on the roof.  Should we check it out?
-Speech_0002L=MAFIA B -  Nah, It's probably another rat and I don't want to miss the executions.
-Speech_0003L=MAFIA -  That's not a rat, let's go.
-Speech_0006L=GRINKO -  I want all identifying details stricken from the room. Keep the lights off of the walls. Give them fuller eye-lights, we need to clearly see their faces when they die. Where's our soundman? Make sure we're close enough to hear prayers.
+Speech_0005L=MAFIA A - There's something on the roof. Should we check it out?
+Speech_0002L=MAFIA B - Nah, It's probably another rat and I don't want to miss the executions.
+Speech_0003L=MAFIA - That's not a rat, let's go.
+Speech_0006L=GRINKO - I want all identifying details stricken from the room. Keep the lights off of the walls. Give them fuller eye-lights, we need to clearly see their faces when they die. Where's our soundman? Make sure we're close enough to hear prayers.
 
 [P_4_2_1_Abt_Studio]
-Speech_0012L=SPETSNAZ -  What the hell just happened?  The broadcast antenna's down, we've got no outgoing signal.
-Speech_0003L=COLONEL -  We're under attack!  The Americans are here, they've taken out the broadcast antenna.
-Speech_0004L=GRINKO -  Get Nikoladze out of here. I want his helicopter airborne now.
-Speech_0005L=COLONEL -  Yes, sir.
-Speech_0006L=SOLDIER -  We have Nikoladze onboard, estimated departure in...
-Speech_0016L=NIKOLADZE -  Grinko, this is Nikoladze.  Kill the American soldiers.  Take them to the studio and kill them.  We'll release the footage whenever we can.  Tell Feirong we're moving ahead; I'll retrieve the Ark.
-Speech_0007L=GRINKO -  This is Grinko.  I want the American soldiers prepped and in studio; the executions are going forward as planned.
-Speech_0017L=SOLDIER -  Yes, sir.
-Speech_0019L=SOLDIER A -  That was Grinko.  He wants us to escort the soldiers to the studio.
+Speech_0012L=SPETSNAZ - What the hell just happened?|2.0|SPETSNAZ - The broadcast antenna's down, we've got no outgoing signal.
+Speech_0003L=COLONEL - We're under attack! The Americans are here, they've taken out the broadcast antenna.
+Speech_0004L=GRINKO - Get Nikoladze out of here. I want his helicopter airborne now.|4.5|GRINKO - I want a squad of technicians with an armed escort on the roof, and repairing that antenna.|10.50|GRINKO - I want the Americans found and killed.
+Speech_0005L=COLONEL - Yes, sir.
+Speech_0006L=SOLDIER - We have Nikoladze onboard, estimated departure in...
+Speech_0016L=NIKOLADZE - Grinko, this is Nikoladze. Kill the American soldiers. Take them to the studio and kill them. We'll release the footage whenever we can. Tell Feirong we're moving ahead; I'll retrieve the Ark.
+Speech_0007L=GRINKO - This is Grinko. I want the American soldiers prepped and in studio; the executions are going forward as planned.
+Speech_0017L=SOLDIER - Yes, sir.
+Speech_0019L=SOLDIER A - That was Grinko. He wants us to escort the soldiers to the studio.
 
 [P_4_2_1_Abt_WaterDraining]
-Speech_0005L=SOLDIER A -  Whats that?
-Speech_0001L=SOLDIER A -  I thought this was what made the pools drain.
-Speech_0002L=SOLDIER B -  It is, I think.  Maybe it's malfunctioning.
-Speech_0003L=SOLDIER A -  It doesn't effect us anyway.
+Speech_0005L=SOLDIER A - Whats that?
+Speech_0001L=SOLDIER A - I thought this was what made the pools drain.
+Speech_0002L=SOLDIER B - It is, I think. Maybe it's malfunctioning.
+Speech_0003L=SOLDIER A - It doesn't effect us anyway.
 
 [P_4_2_1_Abt_WDCounter]
 

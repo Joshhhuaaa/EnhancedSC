@@ -1,20 +1,20 @@
 [P_4_2_2_Abt_BasePatrolA]
-Speech_0012L=SOLDIER A -  ...That's sick.  I'm a soldier, not a sadist.
-Speech_0012L=SOLDIER B -  Come on, you know you want to watch.
-Speech_0005L=SOLDIER A -  I don t.  Broadcasting murder is barbaric.
-Speech_0006L=SOLDIER B -  You're naïve to think it's anything but history.
-Speech_0007L=SOLDIER A -  It's a pointless conversation.  We're on patrol until the alert quiets.
-Speech_0008L=SOLDIER B -  Don't tell me you believe those American super spy stories coming out of Kola.
-Speech_0009L=SOLDIER A -  If Nikoladze believes them I believe them.
-Speech_0010L=SOLDIER B -  Those stories are nothing but Russian winters and Russian vodka.  We should be with the others, watching the broadcast.
+Speech_0012L=SOLDIER A - ...That's sick. I'm a soldier, not a sadist.
+Speech_0013L=SOLDIER B - Come on, you know you want to watch.
+Speech_0005L=SOLDIER A - I don t. Broadcasting murder is barbaric.
+Speech_0006L=SOLDIER B - You're naÃ¯ve to think it's anything but history.
+Speech_0007L=SOLDIER A - It's a pointless conversation. We're on patrol until the alert quiets.
+Speech_0008L=SOLDIER B - Don't tell me you believe those American super spy stories coming out of Kola.
+Speech_0009L=SOLDIER A - If Nikoladze believes them I believe them.
+Speech_0010L=SOLDIER B - Those stories are nothing but Russian winters and Russian vodka. We should be with the others, watching the broadcast.
 
 [P_4_2_2_Abt_BasePatrolB]
 
 [P_4_2_2_Abt_BasePatrolC]
-Speech_0001L=GASOLD11A- Are you sure?
-Speech_0002L=GASOLD11B- They put him on a helicopter.  Nikoladze's left us.
-Speech_0003L=GASOLD11A- Grinko must think the Americans are here.
-Speech_0004L=GASOLD11B- God help us if they are.
+Speech_0001L=GASOLD11A - Are you sure?
+Speech_0002L=GASOLD11B - They put him on a helicopter. Nikoladze's left us.
+Speech_0003L=GASOLD11A - Grinko must think the Americans are here.
+Speech_0004L=GASOLD11B - God help us if they are.
 
 [P_4_2_2_Abt_GrinkoAttack]
 
@@ -39,94 +39,94 @@ Goal_0003L=Locate the captured American soldiers and Chinese dignitaries.
 Goal_0006L=Locate the Hostages
 
 [P_4_2_2_Abt_LambertNote]
-Speech_0013L=LONG DAN -  You are American.
-Speech_0014L=FISHER -  You're Chinese.
-Speech_0015L=LONG DAN - The PRC ambassador to Myanmar.  I must speak with a  representative of your government.
-Speech_0016L=FISHER -  They hear everything I do.  Shoot.
-Speech_0017L=LONG DAN -  Kong Feirong does not represent the will of China. His is a splinter faction of the Chinese army, all of them fanatics and fools.
-Speech_0018L=FISHER -  What does he want?
-Speech_0019L=LONG DAN -  First, Taiwan.  With others to follow.  ''Gifts'' to the PRC he thinks they will not be able to refuse.
-Speech_0020L=FISHER -  How is Nikoladze involved?
-Speech_0021L=LONG DAN -  Trade.  Feirong provides transport and munitions in exchange for weapons grade nuclear waste.
-Speech_0022L=FISHER -  Does China know?
-Speech_0023L=LONG DAN -  No.  And unless they are issued proof of Feirong's activities, I fear the certainty of war.
-Speech_0024L=FISHER -  What's the proof?
-Speech_0025L=LONG DAN -  On the computer in his office... my office.  He has overridden and reset the lock to his own retina.
-Speech_0026L=FISHER -  I force him to open his computer and forward the contents to the PRC and our countries don't go to war?
-Speech_0027L=LONG DAN -  Such is my hope.
+Speech_0013L=LONG DAN - You are American.
+Speech_0014L=FISHER - You're Chinese.
+Speech_0015L=LONG DAN - The PRC ambassador to Myanmar. I must speak with a representative of your government.
+Speech_0016L=FISHER - They hear everything I do. Shoot.
+Speech_0017L=LONG DAN - Kong Feirong does not represent the will of China. His is a splinter faction of the Chinese army, all of them fanatics and fools.
+Speech_0018L=FISHER - What does he want?
+Speech_0019L=LONG DAN - First, Taiwan. With others to follow. ''Gifts'' to the PRC he thinks they will not be able to refuse.
+Speech_0020L=FISHER - How is Nikoladze involved?
+Speech_0021L=LONG DAN - Trade. Feirong provides transport and munitions in exchange for weapons grade nuclear waste.
+Speech_0022L=FISHER - Does China know?
+Speech_0023L=LONG DAN - No. And unless they are issued proof of Feirong's activities, I fear the certainty of war.
+Speech_0024L=FISHER - What's the proof?
+Speech_0025L=LONG DAN - On the computer in his office... my office. He has overridden and reset the lock to his own retina.
+Speech_0026L=FISHER - I force him to open his computer and forward the contents to the PRC and our countries don't go to war?
+Speech_0027L=LONG DAN - Such is my hope.
 Note_0039L=Proof of Kong Feirong's disloyalty to the Chinese Government is stored on his computer.
-Goal_0054L=Kill Grinko
+Goal_0054L=Kill Grinko.
 Goal_0055L=Kill Grinko
-Speech_0029L=LAMBERT-  Fisher.  Kill Grinko.
-Speech_0030L=FISHER-  Okay.
-Speech_0031L=LAMBERT-  His men are mercenaries, their only cause is money and intimidation.
-Speech_0032L=FISHER-  So once Grinko's dead, they scatter.
-Speech_0033L=LAMBERT-  Let's hope so.
-Speech_0048L=LAMBERT -  Good lord, Fisher, what have you done?  Do you know what that murder will cost us?  The mission's over, get out of there.
-Speech_0060L=LAMBERT -  Oh god.  They killed the troops, didn't they?
-Speech_0061L=FISHER -  ...I'm sorry.
-Speech_0062L=LAMBERT -  We can't politic our way out of this any more.  The mission's over.
-Speech_0049L=LAMBERT -  Fisher, ECHELON just picked out an intercept. Feirong knows that Grinko's dead and Nikoladze's gone.
-Speech_0050L=FISHER -  That's not good.
-Speech_0051L=LAMBERT -  Get back to the embassy. He's trying to destroy the evidence that could keep us out of a war.
-Speech_0052L=FISHER -  Right.
+Speech_0029L=LAMBERT - Fisher. Kill Grinko.
+Speech_0030L=FISHER - Okay.
+Speech_0031L=LAMBERT - His men are mercenaries, their only cause is money and intimidation.
+Speech_0032L=FISHER - So once Grinko's dead, they scatter.
+Speech_0033L=LAMBERT - Let's hope so.
+Speech_0048L=LAMBERT - Good lord, Fisher, what have you done? Do you know what that murder will cost us? The mission's over, get out of there.
+Speech_0060L=LAMBERT - Oh God. They killed the troops, didn't they?
+Speech_0061L=FISHER - ...I'm sorry.
+Speech_0062L=LAMBERT - We can't politic our way out of this any more. The mission's over.
+Speech_0049L=LAMBERT - Fisher, Echelon just picked out an intercept. Feirong knows that Grinko's dead and Nikoladze's gone.
+Speech_0050L=FISHER - That's not good.
+Speech_0051L=LAMBERT - Get back to the embassy. He's trying to destroy the evidence that could keep us out of a war.
+Speech_0052L=FISHER - Right.
 
 [P_4_2_2_Abt_SpawnOrder]
 
 [P_4_2_2_Abt_Studio]
-Goal_0008L=Protect the U.S. soldiers and Chinese dignitaries
+Goal_0008L=Protect the U.S. soldiers and Chinese dignitaries.
 Goal_0018L=Protect the Hostages
-Speech_0009L=GRINKO -  Damnation.  The Americans have taken the basement.  I want all available men armed to converge on the basement.  We'll kill them all.  
-Speech_0010L=GRINKO -  Colonel Bagrat, report.  Colonel Bagrat.
-Speech_0011L=GRINKO -  Damnation.  I'm coming down there.  Nosenko, you're coming with me.
-Speech_0013L=SOLDIER 1 -  Grinko's dead!  He killed Grinko!
-Speech_0014L=SOLDIER 2 -  Repeat that.
-Speech_0015L=SOLDIER 1 -  Vyacheslav Grinko is dead.
+Speech_0009L=GRINKO - Damnation. The Americans have taken the basement. I want all available men armed to converge on the basement. We'll kill them all.
+Speech_0010L=GRINKO - Colonel Bagrat, report. Colonel Bagrat.
+Speech_0011L=GRINKO - Damnation. I'm going down there. Nosenko, you're coming with me.
+Speech_0013L=SOLDIER 1 - Grinko's dead! He killed Grinko!
+Speech_0014L=SOLDIER 2 - Repeat that.
+Speech_0015L=SOLDIER 1 - Vyacheslav Grinko is dead.
 
 [P_4_2_2_Abt_TalkingGuards]
 
 [P_4_2_2_Abt_TheChinTalk1]
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0003L=(null)
+Speech_0001L=CIVILIAN - I don't know why, they've let us live this long. They killed so many.
+Speech_0002L=CIVILIAN - I think, they know we know something.
+Speech_0003L=CIVILIAN - The things Grinko did to Long Dan, terrible.
 
 [P_4_2_2_Abt_TheChinTalk2]
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0003L=(null)
+Speech_0001L=CIVILIAN - How could one human do such things to another?
+Speech_0002L=CIVILIAN - You must tell your government. this is not the will of the Chinese people.
+Speech_0003L=CIVILIAN - I don't want to die.
 
 [P_4_2_2_Abt_TheChinTalk3]
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0003L=(null)
+Speech_0001L=SOLDIER - You've come to save us. Where are the others?
+Speech_0002L=FISHER - It's just me.
+Speech_0003L=SOLDIER - Oh crap.
 
 [P_4_2_2_Abt_TheHostage]
-Speech_0007L=US HOSTAGE -  Help us!
-Speech_0008L=US HOSTAGE -  They're going to kill us!
-Speech_0009L=US HOSTAGE -  Help!
-Speech_0010L=US HOSTAGE -  Jesus, they're about to shoot!
-Speech_0011L=US HOSTAGE -  Help!
-Speech_0012L=US HOSTAGE -  Oh god, don't let us die!
-Speech_0013L=DIPLOMAT -  No!
-Speech_0014L=DIPLOMAT  -  Please, don't!
-Speech_0015L=DIPLOMAT  -  Please, don't!
-Speech_0016L=DIPLOMAT -  No!
-Speech_0017L=LONG DAN -  End my suffering.
+Speech_0007L=US HOSTAGE - Help us!
+Speech_0008L=US HOSTAGE - They're going to kill us!
+Speech_0009L=US HOSTAGE - Help!
+Speech_0010L=US HOSTAGE - Jesus, they're about to shoot!
+Speech_0011L=US HOSTAGE - Help!
+Speech_0012L=US HOSTAGE - Oh God, don't let us die!
+Speech_0013L=DIPLOMAT - No!
+Speech_0014L=DIPLOMAT - Please, don't!
+Speech_0015L=DIPLOMAT - Please, don't!
+Speech_0016L=DIPLOMAT - No!
+Speech_0017L=LONG DAN - End my suffering.
 
 [P_4_2_2_Abt_TheHosTalk1]
-Speech_0001L=US HOSTAGE -  Thank god.  They were going to kill us.
-Speech_0002L=US HOSTAGE -  We haven't eaten in two days.  I'm not sure I can walk.
-Speech_0003L=US HOSTAGE -  Were are the other soldiers?
+Speech_0001L=US HOSTAGE - Thank God. They were going to kill us.
+Speech_0002L=US HOSTAGE - We haven't eaten in two days. I'm not sure I can walk.
+Speech_0003L=US HOSTAGE - Were are the other soldiers?
 
 [P_4_2_2_Abt_TheHosTalk2]
-Speech_0001L=US HOSTAGE -  Grinko wouldn't let them torture us.  He kept saying we had to look pretty for our execution.
-Speech_0002L=US HOSTAGE -  I want to go home.
-Speech_0003L=US HOSTAGE -  I don't want to die in this cesspit.
+Speech_0001L=US HOSTAGE - Grinko wouldn't let them torture us. He kept saying we had to look pretty for our execution.
+Speech_0002L=US HOSTAGE - I want to go home.
+Speech_0003L=US HOSTAGE - I don't want to die in this cesspit.
 
 [P_4_2_2_Abt_TheHosTalk3]
-Speech_0001L=US HOSTAGE -  You've come to save us.  Where are the others?
-Speech_0002L=FISHER -  It's just me.
-Speech_0003L=US HOSTAGE -  Oh.  Crap.
-Speech_0004L=US HOSTAGE -  I don't think we can help you, we're too weak to fight.
-Speech_0005L=US HOSTAGE -  They've treated the Chinese worse than us.  There was nothing we could do.
+Speech_0001L=US HOSTAGE - You've come to save us. Where are the others?
+Speech_0002L=FISHER - It's just me.
+Speech_0003L=US HOSTAGE - Oh. Crap.
+Speech_0004L=US HOSTAGE - I don't think we can help you, we're too weak to fight.
+Speech_0005L=US HOSTAGE - They've treated the Chinese worse than us. There was nothing we could do.
 

@@ -5,47 +5,47 @@
 [P_5_2_DoorOpened]
 
 [P_5_2_EmissionOne]
-Speech_0001L=GUARD - An intruder, an American, a spy is loose in the building.  All troops to full alert.
+Speech_0001L=GUARD - An intruder, an American, a spy is loose in the building. All troops to full alert.
 
 [P_5_2_EmissionThree]
 Speech_0002L=GUARD - All troops to full sweep for the American spy; he must be captured or killed at any cost.
 
 [P_5_2_EmissionTwo]
-Speech_0001L=GUARD - The American is carrying intelligence vital to the safety of our nation.  His capture or death is our highest imperative.
+Speech_0001L=GUARD - The American is carrying intelligence vital to the safety of our nation. His capture or death is our highest imperative.
 
 [P_5_2_GoalUpdate]
 Goal_0023L=Kill Kombayn Nikoladze.
-Goal_0024L=Kill Kombayn Nikoladze.
-Speech_0008L=LAMBERT- Fisher.  We can't let Nikoladze walk away.
-Speech_0009L=FISHER- You think he really knows where the ark is?
-Speech_0010L=LAMBERT- Yes.  We can't let him live with that information.
-Speech_0014L=LAMBERT - My god, Fisher, that was pure madness.  I don't know what to say.  Get out there, the mission's over.
+Goal_0024L=Kill Kombayn Nikoladze
+Speech_0008L=LAMBERT - Fisher. We can't let Nikoladze walk away.
+Speech_0009L=FISHER - You think he really knows where the ark is?
+Speech_0010L=LAMBERT - Yes. We can't let him live with that information.
+Speech_0014L=LAMBERT - My God, Fisher, that was pure madness. I don't know what to say. Get out there, the mission's over.
 
 [P_5_2_InterceptedBetray]
-Speech_0001L=ELITE - ...been betrayed!  They've turned on us!  Cristavi's men have opened fire!  We need back...
+Speech_0001L=ELITE - ...been betrayed! They've turned on us! Cristavi's men have opened fire! We need back...
 
 [P_5_2_InterceptedComm]
-Speech_0001L=ELITE - We've reached the library, Nikoladze's inside.  Everybody at alert, we're retrieving the Ark.  Be ready to get out of here.
+Speech_0001L=ELITE - We've reached the library, Nikoladze's inside. Everybody at alert, we're retrieving the Ark. Be ready to get out of here.
 
 [P_5_2_KitchenSweep]
 Speech_0002L=GUARD - The kitchen and dining hall are clear, the assassin vanished.
 
 [P_5_2_LevelOBJS]
-Goal_0001L=Recover the Ark Interrogation File, the record of an interrogation conducted by Georgian agents representing current Georgian President Cristavi.  The file details a interrogation of one of Nikoladze's high-ranking mercenaries, possibly revealing the identity of "The Ark."
-Goal_0002L=Recover the Ark Interrogation File.
+Goal_0001L=Recover the Ark Interrogation File, the record of an interrogation conducted by Georgian agents representing current Georgian President Cristavi. The file details a interrogation of one of Nikoladze's high-ranking mercenaries, possibly revealing the identity of "The Ark."
+Goal_0002L=Recover the Ark Interrogation File
 Goal_0003L=Use Nikoladze's retina to unlock the safe inside the vault in the library.
-Goal_0004L=Use Nikoladze to open the retinal safe.
+Goal_0004L=Use Nikoladze to open the retinal safe
 Goal_0005L=Retrieve the Ark from the safe inside a vault in the library.
-Goal_0006L=Obtain the Ark.
+Goal_0006L=Obtain the Ark
 Goal_0007L=The death of Nikoladze before retrieval of the Ark will result in mission failure.
-Goal_0008L=Additional objectives pending.
-Note_0009L=Nikoladze's successor, President Varlam Cristavi has taken residence in the Palace.  The death of President Cristavi will result in mission failure.
+Goal_0008L=Additional objectives pending
+Note_0009L=Nikoladze's successor, President Varlam Cristavi has taken residence in the Palace. The death of President Cristavi will result in mission failure.
 Note_0010L=The library doorcode is 66768.
 
 [P_5_2_LibraryAssault]
 
 [P_5_2_LibraryWelcomeComitee]
-Speech_0001L=ELITE - We have an intruder!  Some kind of American commando.  Get Nikoladze into the vault, keep his head down until we take care of this!
+Speech_0001L=ELITE - We have an intruder! Some kind of American commando. Get Nikoladze into the vault, keep his head down until we take care of this!
 
 [P_5_2_NikoBehavior]
 Speech_0001L=(null)
@@ -55,9 +55,9 @@ Speech_0028L=(null)
 Speech_0029L=(null)
 Speech_0030L=(null)
 Speech_0031L=(null)
-Speech_0003L=LAMBERT- What the hell was that, Fisher?
-Speech_0004L=FISHER- I killed Kombayn Nikoladze.
-Speech_0005L=LAMBERT- I can see that.  We can't get the Ark now.  The mission's over.  Get out of there.
+Speech_0003L=LAMBERT - What the hell was that, Fisher?
+Speech_0004L=FISHER - I killed Kombayn Nikoladze.
+Speech_0005L=LAMBERT - I can see that. We can't get the Ark now. The mission's over. Get out of there.
 Speech_0033L=(null)
 Speech_0034L=(null)
 Speech_0035L=(null)
@@ -78,11 +78,38 @@ Speech_0023L=(null)
 Speech_0024L=(null)
 Speech_0025L=(null)
 Speech_0026L=(null)
-Speech_0007L=LAMBERT - Don't talk, Fisher.  We're arranging for a blackout in five seconds.  Make the most of it.
+Speech_0007L=LAMBERT - Don't talk, Fisher. We're arranging for a blackout in five seconds. Make the most of it.
 Speech_0027L=(null)
+Speech_0036L=NIKOLADZE - Did you kill him?
+Speech_0037L=NIKOLADZE - My god! Who are you?
+Speech_0038L=NIKOLADZE - What are you doing? What do you want from me?
+Speech_0039L=NIKOLADZE - You're American. Have you come to kill me?
+Speech_0040L=NIKOLADZE - Talk to me god damnit. I can give you anything you want, just let me walk away.
+Speech_0041L=NIKOLADZE - What do you want! What do you want from me?
+Speech_0042L=NIKOLADZE - Fine, then we wait in silence. You are dead man without my help.
+Speech_0043L=ELITE - Nobody move!
+Speech_0044L=ELITE - Hands in the air!
+Speech_0045L=ELITE - Nobody move, nobody move!
+Speech_0046L=ELITE - Kombayn Nikoladze. And who's your friend? An American?
+Speech_0047L=NIKOLADZE - Ask him.
+Speech_0048L=ELITE - You will give us the Ark.
+Speech_0049L=NIKOLADZE - I am not God.
+Speech_0050L=ELITE - You will give us the Ark.
+Speech_0051L=NIKOLADZE - I honestly don't know what you are speaking of.
+Speech_0052L=ELITE - Cristavi knows. It is a nuclear suitcase bomb. And he knows you have it.
+Speech_0053L=NIKOLADZE - (scoffs) Clever man. Does he know that it is already in America?
+Speech_0054L=ELITE - What?
+Speech_0055L=NIKOLADZE - The Ark is not here.
+Speech_0056L=ELITE - Keep talking.
+Speech_0057L=NIKOLADZE - The only thing in this vault is the activation key.|4.0|NIKOLADZE - The bomb itself is in America.|6.75|NIKOLADZE - If Cristavi guarantees my freedom, I'll tell him where to find the Ark.
+Speech_0058L=ELITE - Give us the activation key.
+Speech_0059L=NIKOLADZE - This spy has the key. This American.|3.0|NIKOLADZE - You'll have to take it from him.|5.0|NIKOLADZE - I can give you the location.|7.0|NIKOLADZE - But only on the condition of my safety and freedom.
+Speech_0060L=ELITE - Agreed. You two, escort Mr. Nikoladze out of the library.
+Speech_0061L=ELITE - You. Who are you?
+Speech_0062L=ELITE - Give us the key to the Ark.|2.5|ELITE - You can hand it to me, or I can take it from your corpse.|7.0| ELITE - You have five seconds to decide.|10.0|ELITE - Four seconds.|11.5|ELITE - Three, two...
 
 [P_5_2_NikoCrisCurtain]
-Speech_0023L=LAMBERT - Let me be as clear as possible. Snipe Nikoladze from here. Do it now. Don't miss. You probably won't get a second chance at this.
+Speech_0023L=LAMBERT - Let me be as clear as possible. Snipe Nikoladze from there. Do it now. Don't miss. You probably won't get a second chance at this.
 Speech_0025L=(null)
 Speech_0026L=(null)
 Speech_0027L=(null)
@@ -104,37 +131,58 @@ Speech_0042L=(null)
 Speech_0043L=(null)
 Speech_0044L=(null)
 Speech_0045L=(null)
-Speech_0001L=LAMBERT- Sharp work, Fisher.  It's time to get scarce.  That data you're carrying is the last of it.
+Speech_0001L=LAMBERT - Sharp work, Fisher. It's time to get scarce. That data you're carrying is the last of it.
 Speech_0008L=FISHER - The last of what?
-Speech_0009L=LAMBERT- Nikoladze's threat against the US.  Our highest priority right now is keeping what you're carrying out of enemy hands.  The Osprey's waiting.
+Speech_0009L=LAMBERT - Nikoladze's threat against the US. Our highest priority right now is keeping what you're carrying out of enemy hands. The Osprey's waiting.
 Goal_0002L=Rendezvous with the Osprey for extraction.
-Goal_0022L=Reach extraction.
+Goal_0022L=Reach extraction
 Speech_0010L=GUARD 1 - Shots fired in Cristavi's office!
 Speech_0011L=GUARD 2 - What's Cristavi's status?
 Speech_0012L=GUARD 3 - Cover President Cristavi!
 Speech_0013L=GUARD 1 - Get the president to a secure location!
-Speech_0014L=GUARD 4 - ...assassin in the palace.  I need all men...
+Speech_0014L=GUARD 4 - ...assassin in the palace. I need all men...
 Speech_0015L=GUARD 4 - ...possible multiple shooters.
 Speech_0024L=GUARD 3 - Direct order from President Cristavi, find the assassin.
 Speech_0016L=GUARD 3 - ...don't let the shooter leave the palace.
-Speech_0017L=GUARD 3 - ...use lethal force.  The assassin is top priority.
-Speech_0018L=ELITE 1 - Where's Nikoladze?  Who's guarding Nikoladze?
+Speech_0017L=GUARD 3 - ...use lethal force. The assassin is top priority.
+Speech_0018L=ELITE 1 - Where's Nikoladze? Who's guarding Nikoladze?
 Speech_0019L=ELITE 2 - ...unconfirmed report that Nikoladze has been shot...
-Speech_0020L=ELITE 3 - Nikoladze's dead!  Repeat, Nikoladze is down!
-Speech_0021L=ELITE 1 - ...find the assassin.  
-Speech_0005L=LAMBERT- Oh, crap.  Fisher, you just killed the wrong Georgian.  That was Varlam Cristavi.  The mission's over, get out of there.
+Speech_0020L=ELITE 3 - Nikoladze's dead! Repeat, Nikoladze is down!
+Speech_0021L=ELITE 1 - ...find the assassin. 
+Speech_0005L=LAMBERT - Oh, crap. Fisher, you just killed the wrong Georgian. That was Varlam Cristavi. The mission's over, get out of there.
+Speech_0046L=NIKOLADZE - ...that way a month ago.
+Speech_0047L=CRISTAVI - It's difficult to deliver. You have a way out once we're finished?
+Speech_0048L=NIKOLADZE - I vanished once! I can vanish again, easily enough.
+Speech_0049L=CRISTAVI - Good.|1.25|CRISTAVI - I don't want the Americans to get too curious|4.0|CRISTAVI - until the Ark is safely accounted for.
+Speech_0050L=NIKOLADZE - Of course.
+Speech_0051L=CRISTAVI - Make it fast, you can't stay long.
+Speech_0052L=NIKOLADZE - Don't worry, as soon as my escort arrives I will leave you.|4.0|NIKOLADZE - Providing we have come to an understanding regarding the Ark.
+Speech_0053L=CRISTAVI - Of course, do not imagine I underestimate the value of a weapon,|4.50|CRISTAVI - whose creators cannot admit exists.
+Speech_0054L=NIKOLADZE - Allow me one of your cigars?
+Speech_0055L=CRISTAVI - Be my guest, Nikoladze. The humidor was, after all, once yours.
+Speech_0056L=NIKOLADZE - My thanks.|1.75|NIKOLADZE - And how do you estimate the value of an ally|4.25|NIKOLADZE - your enemies cannot prove is dead?
+Speech_0057L=CRISTAVI - I don't intend to make an enemy of the Americans.
+Speech_0058L=NIKOLADZE - Then, you will hold the Ark as a threat against your friends?
+Speech_0059L=CRISTAVI - I never called the Americans my friends ...merely neighbors.
+Speech_0060L=NIKOLADZE - What is it they say... nukes make good neighbors.
+Speech_0061L=CRISTAVI - (chuckles)
+Speech_0062L=NIKOLADZE - You know my conditions.|2.0|NIKOLADZE - Safe passage and American dollars... the figure is before you.
+Speech_0063L=CRISTAVI - Yes agreed. You will have your money.
+Speech_0064L=NIKOLADZE - Then I will make my exit.|2.25|NIKOLADZE - I will forward you the Ark's coordinates when the money is in my account.
+Speech_0065L=CRISTAVI - Agreed, your company is a pleasure. But I hope we never meet again.
+Speech_0066L=NIKOLADZE - Not in this life. Good luck.
 
 [P_5_2_NikoInterro]
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0003L=(null)
-Speech_0004L=(null)
-Speech_0005L=(null)
-Speech_0006L=(null)
-Speech_0007L=(null)
-Speech_0008L=(null)
-Speech_0009L=(null)
-Speech_0010L=(null)
+Speech_0001L=FISHER - Tell me about the Ark.
+Speech_0002L=NIKOLADZE - Let me walk away. I can make you rich.
+Speech_0003L=FISHER - I know what it is. I wanna know where it came from.
+Speech_0004L=NIKOLADZE - This gets you nowhere.
+Speech_0005L=FISHER - What are you going to do with it?
+Speech_0006L=NIKOLADZE - With what?
+Speech_0007L=FISHER - The Ark. Where are you going to detonate it?
+Speech_0008L=NIKOLADZE - Kill me, or let me go. What you're doing now is pointless.
+Speech_0009L=FISHER - Tell me about the Ark.
+Speech_0010L=NIKOLADZE - This is puerile. I'll say no more.
 
 [P_5_2_SamCantMove]
 

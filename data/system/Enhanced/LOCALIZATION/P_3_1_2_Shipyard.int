@@ -1,21 +1,21 @@
 [P_3_1_2_Ship_Bridge]
-Speech_0001L=Wats that ?  (sound)
-Speech_0002L=attack him !
-Speech_0001L=Wats that ?  (sound)
+Speech_0001L=What's that?
+Speech_0002L=Attack him!
+Speech_0001L=What's that?
 Speech_0002L=Attack him!
 
 [P_3_1_2_Ship_DockPatrol]
 
 [P_3_1_2_Ship_GoalNote]
 Goal_0001L=Locate and question the captured Russian naval officer.
-Goal_0015L=Destroy the shipyard s communications center.
+Goal_0015L=Destroy the shipyard's communications center.
 Goal_0016L=Deactivate the compressor in the control room to surface the submarine.
-Goal_0005L=Infiltrate the submarine docked in the shipyard warehouse and access the SISSIXS
-Speech_0012L=Okay... We ve got the signal.  Can you trace it, Grim?
-Speech_0013L=I might even be able to read it.  Looks like a video signal.  Yeah, there.
-Speech_0014L=Jesus.  Those are Americans.
-Speech_0017L=Lambert?
-Speech_0018L=I ll tell you later, get out of there.  Meet Wilkes for extraction by Osprey.
+Goal_0005L=Infiltrate the submarine docked in the shipyard warehouse and access the SISSIXS.
+Speech_0012L=LAMBERT - Okay... We've got the signal. Can you trace it, Grim?
+Speech_0013L=GRIMSDOTTIR - I might even be able to read it. Looks like a video signal. Yeah, there.
+Speech_0014L=LAMBERT - Jesus. Those are Americans.
+Speech_0017L=FISHER - Lambert?
+Speech_0018L=LAMBERT - I'll tell you later, get out of there. Meet Wilkes for extraction by Osprey.
 Goal_0019L=Rendezvous with Wilkes on the docks for extraction via Osprey.
 
 [P_3_1_2_Ship_GuardCrane]
@@ -39,11 +39,10 @@ Goal_0019L=Rendezvous with Wilkes on the docks for extraction via Osprey.
 [P_3_1_2_Ship_SubEnterCine]
 
 [P_3_1_2_Ship_WilkesZodiac]
-Speech_0003L=Hey, man.  Sounds like you raised some real hell back there.
-Speech_0004L=I don t think I m going to be making any friends on this job.
-Speech_0005L=Hey, come on.
-Speech_0006L=Besides you.
-Speech_0007L=Damn straight.
-Speech_0008L=How far are we from Nadezhda?
-Speech_0009L=Nadez...?  Oh, the power plant.  A little under 200 kilometers.  We ll be there in no time.
-
+Speech_0003L=WILKES - Hey, man. Sounds like you raised some real hell back there.
+Speech_0004L=FISHER - I don't think I m going to be making any friends on this job.
+Speech_0005L=WILKES - Hey, come on.
+Speech_0006L=FISHER - Besides you.
+Speech_0007L=WILKES - Damn straight.
+Speech_0008L=FISHER - How far are we from Nadezhda?
+Speech_0009L=WILKES - Nadez...? Oh, the power plant. A little under 200 kilometers. We'll be there in no time.

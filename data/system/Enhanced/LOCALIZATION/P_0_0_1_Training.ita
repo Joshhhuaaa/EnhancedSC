@@ -1,6 +1,6 @@
 [P_0_0_1_Training_Comms]
 Speech_0001L=LAMBERT - Alright Sam lets get started. Can your hear me clearly?
-Speech_0002L=SAM - Sure!
+Speech_0002L=FISHER - Sure!
 Speech_0007L=LAMBERT - Good, that means the implanted speaker is working correctly. Now, the technicians here want to calibrate your equipment.
 Speech_0008L=LAMBERT - Can you turn to the monitor on your left and look to the camera on the wall? 
 Speech_0009L=LAMBERT - Great, now to the camera on your right?
@@ -8,12 +8,12 @@ Speech_0010L=LAMBERT - Okay, same thing for pitch, look for a camera on the ceil
 Speech_0011L=LAMBERT - Finally, look at the limousine on the ground.
 Speech_0012L=LAMBERT - Really good.
 Speech_0003L=GRIMSDOTTIR - Hey Sam, Grimsdottir here. Now we're going to test the GPS beacon. We'll need to you to move around a little and see if it shows up on the tracking program here.
-Speech_0013L=SAM - Alright!
+Speech_0013L=FISHER - Alright!
 Speech_0004L=GRIMSDOTTIR - Looks good, he's all your Lambert.
-Speech_0014L=LAMBERT - Thanks, grim. Fisher, you can come into control until we're ready to start.  It's on the corridor behind the door.
+Speech_0014L=LAMBERT - Thanks, grim. Fisher, you can come into control until we're ready to start. It's on the corridor behind the door.
 Speech_0015L=GRIMSDOTTIR - Let me go over your PDA functions. We have no direct feedback when you use this, so you'll need to be comfortable using it in the field.
 Speech_0016L=GRIMSDOTTIR - Okay, power it up and you'll see the category list on the left.
-Speech_0017L=GRIMSDOTTIR - That's all about your PDA.  Now you can go to the next area to learn the basic moves.
+Speech_0017L=GRIMSDOTTIR - That's all about your PDA. Now you can go to the next area to learn the basic moves.
 
 [P_0_0_1_Training_ConvLambert]
 Speech_0007L=LAMBERT - Sam Fisher, I can't believe you beat me here.
@@ -34,25 +34,25 @@ Speech_0017L=LAMBERT - Sure, but tradecraft is something you don't forget, like 
 Speech_0018L=FISHER - Or wearing high heels.
 Speech_0019L=LAMBERT - [chuckle] Be careful, Fisher, everything we say is being monitored. You know how nervous the brass is about excercising the Fifth Freedom.
 Speech_0020L=FISHER - I'll be good.
-Speech_0021L=LAMBERT - Be better than good. Third Echelon is a brand new initiative; the role aggressive intelligence operations will play in NSA's futur will depend largely on your performance. I'll see you on the far side of the course.
+Speech_0021L=LAMBERT - Be better than good. Third Echelon is a brand new initiative; the role aggressive intelligence operations will play in NSA's future will depend largely on your performance. I'll see you on the far side of the course.
 Goal_0005L=Completa la sessione dell'Addestramento fisico.
-Note_0006L=Il corso di Addestramento fisico è al livello di base. Aspetta all'inizio del percorso per ulteriori istruzioni.
+Note_0006L=Il corso di Addestramento fisico al livello di base. Aspetta all'inizio del percorso per ulteriori istruzioni.
 
 [P_0_0_1_Training_Desc_Speech]
-Speech_0001L=GRIMSDOTTIR - The first section is your inventory.  Here you will find all information about your weapons and high-tech equipement.
-Speech_0002L=GRIMSDOTTIR - The second section is your mission information.  Here you will find your missions objectives and notes.
-Speech_0003L=GRIMSDOTTIR - The third section is the agent information.  Here you will find your current status in the organisation and your...
+Speech_0001L=GRIMSDOTTIR - The first section is your inventory. Here you will find all information about your weapons and high-tech equipement.
+Speech_0002L=GRIMSDOTTIR - The second section is your mission information. Here you will find your missions objectives and notes.
+Speech_0003L=GRIMSDOTTIR - The third section is the agent information. Here you will find your current status in the organisation and your...
 Speech_0004L=GRIMSDOTTIR - Finaly, the last section is the PDA configuration menu.
 
 [P_0_0_1_Training_Description]
-Training_0001L=Muovi il mouse per far guardare Sam nella direzione desiderata.
-Training_0002L=Muovi il mouse su è giù per far guardare Sam in quella direzione.
-Training_0003L=Premi X per riportare la visuale dietro Sam.
-Training_0004L=Usa W per muoverti in avanti e S per muoverti indietro. Regola la velocità di Sam con la rotella del mouse: se la ruoti in su aumenterà, se la ruoti in giù diminuirà.
-Training_0005L=Usa A per muoverti lateralmente a sinistra e D a destra.
-Training_0006L=Premi ESC per accedere al tuo PDA.
-Training_0007L=Usa il mouse per muoverti nel menu del PDA.
-Training_0008L=La legenda nella parte inferiore del PDA indica... 
+Training_0001L=Muovi la levetta analogica a sinistra e destra per far guardare Sam in quella direzione.
+Training_0002L=Muovi la levetta analogica in su e in gi per far guardare Sam in alto e in basso.
+Training_0003L=Per posizionare la telecamera dietro Sam, premi la levetta analogica.
+Training_0004L=Usa la levetta analogica per muoverti in avanti. Pi avanti la spingi, pi veloce si muover Sam. Tirala indietro, invece, per dirigere Sam alla telecamera.
+Training_0005L=Muovi la levetta analogica a sinistra e destra per far camminare Sam a sinistra e destra della telecamera.
+Training_0006L=Per accedere al tuo PDA, premi il tasto Start.
+Training_0007L=Per spostarti nei menu, usa la levetta analogica.
+Training_0008L=La legenda nella parte inferiore del PDA ti d ... 
 
 [P_0_0_1_Training_Excercise]
 

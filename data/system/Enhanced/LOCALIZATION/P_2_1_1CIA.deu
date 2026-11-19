@@ -56,6 +56,8 @@ Goal_0001L=Verschaffen Sie sich Zugriff auf den Zentralserver der CIA, um die Si
 Goal_0002L=Zugriff auf Zentralserver der CIA erzwingen
 Goal_0003L=Verluste der CIA führen zum Missionsende.
 Goal_0004L=Verluste der CIA führen zum Missionsende.
+Goal_0005L=Wenn der Alarm ausgelöst wird, bevor der CIA-Zentralserver erreicht wird, ist die Mission gescheitert.
+Goal_0006L=Wenn der Alarm ausgelöst wird, ist die Mission gescheitert
 Note_0005L=Eine Unterbrechung der Ventilatoren des Lüftungssystems bietet Gelegenheit, für ein unauffälliges Eindringen. 
 
 [P_2_1_1_CIA_Levelpattern]

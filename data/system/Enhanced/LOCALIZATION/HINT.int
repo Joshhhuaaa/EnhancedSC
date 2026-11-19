@@ -1,8 +1,8 @@
-[HINT]
-TestHint=this is a hint test!!!
+[Hint]
+TestHint=This is a hint test!
 
 [LambertWarnings]
-Speech_0001L=LAMBERT- This operation is based around stealth, watch the alarms.
-Speech_0002L=LAMBERT- This operation is based around stealth, watch the alarms.
-Speech_0003L=LAMBERT- That's our limit, one more alarm and I'm aborting the mission.
-Speech_0004L=LAMBERT- That's one alarm too many, the mission's over.
+Speech_0001L=LAMBERT - This operation is based around stealth, watch the alarms.
+Speech_0002L=LAMBERT - This operation is based around stealth, watch the alarms.
+Speech_0003L=LAMBERT - That's our limit, one more alarm and I'm aborting the mission.
+Speech_0004L=LAMBERT - That's one alarm too many, the mission's over.
