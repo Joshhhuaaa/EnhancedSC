@@ -1,0 +1,991 @@
+[HUD]
+CTRLSecFire=FUOCO\nSEC.
+CTRLPrimFire=FUOCO\nPRIMARIO
+CTRLMove=MUOVITI
+CTRLView=MOSTRA\nCONTROLLER
+CTRLInventory=INVENTARIO
+CTRLNightVision=VISORE\nNOTTURNO
+CTRLThermalVision=VISORE\nTERMICO
+CTRLCam=TELECAMERA
+CTRLResetCam=RESETTA\nTELECAMERA\n(PREMI)
+CTRLAim=MIRA
+CTRLJump=SALTA
+CTRLSplitJump=SOSPESO\n(PREMI 2 V.)
+CTRLCrouch=ACCOVAC.
+CTRLInteract=INTERAZ.
+CTRLQInv=INVENTARIO\nRAPIDO
+CTRLBackWall=VAI DIETRO\nAL MURO
+
+
+IDENTITY=(IDENTITY
+ACCESS_DENIED=ACCESS DENIED
+KNOWN=KNOWN
+UNKNOWN=UNKNOWN)
+GRANT_ACCESS=GRANT ACCESS
+COLONEL=COLONEL
+DECODING=-DECODING-
+SEARCHING=-SEARCHING-
+ZOOM_4X=ZOOM 4X
+
+Move=Muoviti 
+Unequip=Disarma
+Equip=Equipaggia 
+Drop=Lascia
+BACKPACK=ZAINO 
+FN2000=SC-20K 
+GADGETS=DISPOSITIVI
+ITEMS=OGGETTI
+JANUARY=GENNAIO
+FEBRUARY=FEBBRAIO 
+MARCH=MARZO
+APRIL=APRILE 
+MAY=MAGGIO
+JUNE=GIUGNO
+JULY=LUGLIO 
+AUGUST=AGOSTO  
+SEPTEMBER=SETTEMBRE 
+OCTOBER=OTTOBRE 
+NOVEMBER=NOVEMBRE 
+DECEMBER=DICEMBRE 
+DEACTIVATE=DISATTIVA
+DISABLEIFF=DISATTIVA ID
+EXIT=ESCI
+Exit_Menu=Esci
+HackingTurret=                    SOFTWARE HACKERAGGIO                                          
+NOISE=RUMORE
+GAS=GAS 
+THERMAL=INFRA R.
+NIGHT=NOTTE
+ZOOMPLUS=Zoom +
+ZOOMMINUS=Zoom -
+MAINMENU=MENU PRINCIPALE 
+PALMTITLE=ECHELON 3.0 
+START=INIZIA PARTITA 
+TRAINING=PARTITA DI ADDESTRAMENTO 
+DEMOX=GIOCA DEMO 
+SETTINGS=IMPOSTAZIONI
+SETTINGSMENU=IMPOSTAZIONI
+DVDFEATURE=EXTRA
+VIDEOTRAILER=TRAILER 
+DOWNLOADONLINE= DOWNLOAD LEVELS
+CREDIT=TITOLI
+VIDEOWALKTHROUGH=GUIDA
+PLAYERNAME=NOME GIOCATORE 
+ENTER=DIGITA
+Select=Selez.
+Back=Indietro
+Create=Crea 
+Delete=Elimina
+LEVELS_TITLE=CARICA LIVELLO
+SAVES_TITLE=Carica checkpoint
+LEVELS=LIVELLI
+SAVES=CHECK POINTS
+LOADING=CARICAMENTO IN CORSO... 
+SAVING=SALVATAGGIO IN CORSO...
+QUICKLOADING=CARIC. RAPIDO…
+QUICKSAVING=SALV. RAPIDO…
+AUTOLOADING=CARIC. AUTO…
+AUTOSAVING=SALV. AUTO...
+QUICKSAVENAME=SALV.RAP
+AUTOSAVENAME=SALV.AUTO
+SAVEFAILED=SALVATAGGIO FALLITO
+LOADFAILED=CARICAMENTO FALLITO
+MEMORYCARD=MEMORY UNIT
+PLAYERS=PROFILI
+QUICK_LOAD=Caricamento rapido
+PLAYINTRO=VEDI INTRO
+CONTROLS=COMANDI DI GIOCO
+GRAPHICS=GRAFICA
+SOUNDS=AUDIO
+WEBSITE=SITO WEB DI SPLINTER CELL
+LOAD=CARICA
+NAME=NOME 
+DATE=DATA
+TIME=TEMPO
+
+YES=S{
+NO=NO 
+OK=OK 
+CONTROLLER=CONTROLLER 
+NormalVibrate=Vibr. normale
+NormalNoVibrate=No vibra. normale
+InvertVibrate=Inverti vibr.
+InvertNoVibrate=Inverti No vibr.
+OPTIONS=OPZIONI
+DIFFICULTY=DIFFICOLTª
+PLAYERSETTINGS=IMPOSTAZIONI PROFILO
+SAVE=SALVA 
+InvalidName=Questo nome NON è VALIDO o ESISTE GIª NELL'ELENCO. Scegline un altro. Premi A per continuare.
+Interact=Interagisci
+Jump=Salta 
+Duck=Accovacciati 
+Target=Mira
+QuickInventory=Inventario rapido
+Fire=Spara
+Default=Predef.
+Look=Guarda
+LOADGAME=CARICA PARTITA 
+SAVEGAME=SALVA PARTITA 
+MU_TITLE=DOVE VUOI SALVARE?
+ConfirmLoadGame=Sei sicuro di voler caricare questa partita? 
+Easy=Facile 
+Normal=Normale
+Hard=Difficile 
+VIDEO=VIDEO
+SOUND=AUDIO
+SetPosition=Muovi la levetta sinistra o il tasto direzionale per cambiare posizione oggetti.
+BRIGHTNESS=Luminosità
+GAMMA=Gamma
+CONTRAST=CONTRASTO 
+POSITION=POSIZIONE 
+SHADOWFADEOUT=Distanza dissolvenza ombre
+MUSICVOLUME=Volume musica 
+VOICEVOLUME=Volume voci
+SFXVOLUME=Volume effetti spec.
+AMBIENTVOLUME=Audio Amb.
+AUDIOVIRT=Visualiz. Audio
+EAX=EAX
+AUDIO3D=3D Audio
+INVERTMOUSE=Inverti mouse
+FIRETODRAWGUN=Per estrarre l’arma premi Spara
+MOUSESENSITIVITY=Sensibilità mouse
+MOUSE=Mouse
+JAMMING=INTERFERENZA 
+RECHARGING=RICARICA 
+ExitGame=Sei sicuro di voler uscire dalla partita in corso? 
+RECONS=DATI
+PROFILE=PROFILO 
+STATS=STAT. 
+INVENTORY=INVENTARIO 
+SAVELOAD=SALVARE E CARICARE
+MISSIONINFORMATION=INFO MISSIONE
+AGENTINFORMATION=INFO AGENTE 
+AMMO=Munizioni 
+CLIPS=Caricatori
+QUANTITY=Quantità 
+UploadData=Carica dati 
+COPYING=COPIA IN CORSO... 
+FILE=FILE: 
+MEMORYSTICKDEST=DA modulo di memoria A ricognitori                                                                                       
+From=Da: 
+To=A: 
+Sent=Inviato: 
+Subject=Oggetto: 
+Added=aggiunto da modulo di memoria
+Goal=META
+Goals=OBIETTIVI
+Note=NOTA 
+Notes=NOTE 
+Foward=Forward
+TRAININGFOWARD=Barra spaziatrice per continuare
+HOW_TO_USE_ME=COME SI USA
+ITEM_INFO=INFO OGGETTO
+EMPTY=<VUOTO>  
+LOW=BASSO
+MEDIUM=MEDIO
+HIGH=ALTO
+VERYHIGH=MOLTO ALTO
+GEOMETRY=Geometria animata
+SHADOWS=Dettaglio ombre
+LIGHTMAPS=Dettaglio light map
+SHADOWRES=Risoluzione ombre
+RESOLUTION=Risoluzione video
+LOADPROFILE=CARICA PROFILO
+CREATEPROFILE=NUOVO PROFILO
+CLEARALL=ANNULLA TUTTO
+DELETEPROFILE=Elimina profilo
+EFFECTSQUALITY=Qualità Effetti
+
+MissionFailed=MISSIONE FALLITA 
+MissionFailedNormal=SALUTE ESAURITA
+MissionFailedAlarm=HAI FATTO SCATTARE TROPPI ALLARMI
+MissionFailedCivilian=HAI UCCISO TROPPI CIVILI
+MissionFailedTimer=TEMPO SCADUTO
+MissionFailedEscaped=OBIETTIVO FUGGITO
+MissionFailedDetected=SEI STATO INDIVIDUATO TROPPO PRESTO
+MissionFailedMissed=OPPORTUNIT¦ OBIETTIVO PERSA
+
+MissionComplete=MISSIONE COMPLETATA 
+Press=PREMI 
+WALKTHROUGH=Guida
+CONTINUE=Continua
+E3WALKTHROUGHDIALOGTITLE=Seleziona un'opzione 
+CONTINUE_TO_LOAD=CONTINUA
+BACK_TO_GAME=TORNA AL GIOCO
+CANCEL=Annulla
+LOAD_WARNING=L'azione in corso verrà persa. Seleziona Continua per caricare o Annulla per tornare al gioco.
+SAVE_WARNING=IL CHECKPOINT VERRª SOVRASCRITTO. Seleziona Continua per sovrascriverlo o Annulla per tornare al gioco.
+CD_WARNING=Inserisci il DVD di gioco.
+SAVE_POPUP=Vuoi salvare checkpoint?
+
+ETHERNET_OFF=Ethernet link lost. Press A to continue.
+ETHERNET_ON=Ethernet link detected. Press A to continue.
+VERIFYING=Verifica materiale scaricato
+NOT_ENOUGH_MEM_1=Xbox non ha sufficienti blocchi liberi per salvare la partita. Devi liberarne di 
+NOT_ENOUGH_MEM_2= più blocchi.\n\nVuoi liberare altri blocchi?\n\nSeleziona SÌ per liberare blocchi\no\nNO per tornare al Menu principale.
+SAVING_GAME=Salvataggio checkpoint nel profilo di gioco in corso.\nNon spegnere la console Xbox.
+SAVING_PROFILE=Salvataggio info profilo in corso. Non spegnere la console Xbox.
+SAVING_GAME_BAD=Salvataggio fallito. Premi A per continuare.
+BAD_PROFILE_CREATION=Profile creation failed. Press A to continue.
+QUIT_GAME=Uscita dal gioco in corso\n Devi liberare almeno 
+QUIT_GAME_END=blocchi per salvare la tua partita. Seleziona Continua per eliminare o Annulla per tornare al gioco.
+LOADING_GAME=Caricamento checkpoint nel profilo di gioco in corso.\nNon spegnere la console Xbox. 
+LOADING_GAME_BAD=Impossibile caricare checkpoint di Splinter Cell.\nPremi A per continuare.
+LOADING_LEVEL_BAD=Impossibile caricare livello di Splinter Cell.\nPremere A per continuare.
+LOADING_PREF_BAD=Impossibile caricare impostazioni di Splinter Cell.\nIl gioco userà quelle predefinite.\nPremi A per continuare. 
+DeletePlayer=Eliminazione profilo in corso.\n Seleziona Continua per eliminare o Annulla per tornare al gioco.
+DELETING_GAME=Eliminazione profilo. Non spegnere la console Xbox.
+DELETING_GAME_BAD=Eliminazione fallita. Premi A per continuare.
+MAX_SAVEGAME_REACH=Hai raggiunto il profilo massimo. Premi A per continuare.
+CONTINUE_WITHOUT_SAVING_CONFIRM=Sei sicuro?
+CONTINUE_WITHOUT_SAVING_CONFIRM=Are you sure?
+LOADING_PROFILE_BAD=Creazione dati Splinter Cell fallita. Premi A per continuare.
+SELECTED_BAD_PROFILE=Impossibile caricare profilo. \nPremere A per continuare.
+DISK_FULL_FREE_FILE=Exiting game\n . Select continue to exit or cancel to go back.
+DISK_FULL=Your Xbox does not have enough space to create a new profile. Select continue to free space or cancel to go back.
+
+ERROR_CONTROLLER=Ricollega il controller e premi il tasto START per continuare.
+ERROR_NOT_ENOUGH_MEM=Xbox non ha sufficienti blocchi liberi per salvare. Premi A per continuare.
+ERROR_NO_DISK=Inserisci il DVD di gioco e premi Spara per continuare.
+ERROR_BAD_DISK=Il disco in uso ha qualche problema. Potrebbe essere sporco o danneggiato. Premere A per continuare.
+ERROR_UNSUPPORTED_CTRL=Controller non supportato. Collegane uno per XBOX e premi A per continuare.
+
+HELP_TITLE=CREAZIONE PROFILO
+HELP_CREATE_PROFILE=1- Crea nome\n\n2- Scegli config. controller\n\n3- Scegli livello di difficoltà\n\n4- Salva profilo
+HELP_BUTTON=Premi A per selezionare
+
+AVAILABLE=Available: 
+NEEDED=Needed: 
+BLOCK=Block(s)
+
+EXTRA_FEATURE=EXTRA
+BEHIND_THE_SCENE=DIETRO LE QUINTE
+UBI_MONTREAL=UBI SOFT MONTREAL
+RANDOM_FACT=CURIOSITª
+UBI_XBOX_GAME=GIOCHI DI UBI SOFT SU XBOX
+CRYSTAL_METHOD=METODO CRYSTAL
+SAM_FISHER=SAM FISHER
+
+
+BEHIND_THE_SCENE_1=PRODUZIONE
+BEHIND_THE_SCENE_2=SAM FISHER
+BEHIND_THE_SCENE_3=ANIMAZIONE PERSONAGGIO
+BEHIND_THE_SCENE_4=DISPOSITIVI HI-TECH
+BEHIND_THE_SCENE_5=GAME DESIGN
+BEHIND_THE_SCENE_6=CREAZIONE LIVELLI
+BEHIND_THE_SCENE_7=USO DI LUCI E OMBRE
+BEHIND_THE_SCENE_8=LA VOCE DI SAM FISHER
+BEHIND_THE_SCENE_9=COMPOSIZIONE MUSICA
+BEHIND_THE_SCENE_10=INTEGRAZIONE MUSICA
+BEHIND_THE_SCENE_11=SAM FISHER A RIPOSO
+
+
+UBI_GAME_1=ROCKY
+UBI_GAME_2=XIII
+
+SAM_FISHER_1=Character
+SAM_FISHER_2=Equipement
+ 
+OBJECTIVE=OBIETTIVO
+MEM_UNIT=MEMORY UNIT
+1_1_0Tbilisi=Stazione polizia
+1_1_1Tbilisi=Stazione polizia
+1_1_2Tbilisi=Stazione polizia
+0_0_2_Training=Addestramento
+0_0_3_Training=Addestramento
+1_2_1DefenseMinistry=Ministero Difesa
+1_2_2DefenseMinistry=Ministero Difesa
+1_3_2CaspianOilRefinery=Raffineria Petrolio
+1_3_3CaspianOilRefinery=Raffineria Petrolio
+2_1_0CIA=QG CIA
+2_1_1CIA=QG CIA
+2_1_2CIA=QG CIA
+2_2_1_Kalinatek=Kalinatek
+2_2_2_Kalinatek=Kalinatek
+2_2_3_Kalinatek=Kalinatek
+3_2_1_PowerPlant=Centrale Nucleare 
+3_2_2_PowerPlant=Centrale Nucleare 
+3_4_2Severonickel=Severonickel
+3_4_3Severonickel=Severonickel
+4_1_1ChineseEmbassy=Ambasciata cinese
+4_1_2ChineseEmbassy=Ambasciata cinese
+4_2_1_Abattoir=Mattatoio
+4_2_2_Abattoir=Mattatoio
+4_3_0ChineseEmbassy=Ambasciata cinese
+4_3_1ChineseEmbassy=Ambasciata cinese
+4_3_2ChineseEmbassy=Ambasciata cinese
+5_1_1_PresidentialPalace=Palazzo Presidenziale
+5_1_2_PresidentialPalace=Palazzo Presidenziale
+1_6_1_1KolaCell=Kola Cell
+1_7_1_1VselkaInfiltration=Vselka Infiltrazione
+1_7_1_2Vselka=Vselka Sottomarino
+
+TEXTUREDETAIL=Dettaglio texture
+INFO=INFO 
+SETTINGS2=IMPOSTAZIONI
+PLAYDEMO=GIOCA DEMO 
+MemCardWarning=Non toccare la memory unit o il tasto di accensione! 
+INVERT=INVERTI 
+LOADING_PROFILE=Creazione dati Splinter Cell in corso. Non spegnere la console Xbox.
+Training1=0_0_2_Addestramento
+Training2=0_0_3_Addestramento
+Tbilisi=1_1_1Tbilisi
+DefenseMinistry=1_2_1MinisteroDifesa
+CaspianOilRefinery=1_3_2RaffineriaPetrolioCaspio
+CIA=2_1_1CIA
+Kalinatek=2_2_1_Kalinatek
+PowerPlant=3_2_1_CentraleNucleare 
+SeveronNickel=3_4_1Severonickel
+ChineseEmbassy=4_1_1AmbasciataCinese
+Abattoir=4_2_1_Mattatoio 
+ChineseEmbassy2=4_3_1AmbasciataCinese
+PresidentialPalace=5_1_1_PalazzoPresidenziale
+		
+[Transmission]
+PickUp= raccolto/a
+NoPickUp=Stai portando troppi 
+SatchelFind= recuperato dal porta-modulo
+BodyFound=Cadavere rilevato dal sistema di sicurezza!
+ComputerPickUp=Modulo di memoria preso dal PC
+DoorLock=Porta bloccata
+DoorJam=Scasso bloccato
+DoorPick=Porta scassinata
+ElevatorPower=Ascensore non funzionante
+MedKitNotUsed=Massima salute
+MedKitUsed=Medkit usato. Recupero Punti Salute 
+ComputerNothing=Niente sul PC
+
+[Interaction]
+Exit=Torna al gioco...
+NpcZone0=Afferra 
+NpcZone1=Afferra persona
+NpcZone2=Interroga
+NpcZone3=Parla a
+NpcZone4=...
+NpcZone5=Avanti
+NpcZone6=corpo
+Alarm=Usa allarme
+Bomb=Disinnesca bomba
+Computer=Usa Computer
+Door0=Apri porta
+Door1=Occhiata Da Porta
+Elevator=Usa ascensore
+KeyPad=Usa codice d'accesso
+Rappel=Avviso su muro
+RetSafe=Usa protez. retina
+RetScan=Usa scanner retina
+Trap=Apri botola
+Switch=Attiva/Disattiva
+Turret=Interagisci torretta
+WallMine=Disinnesca mina
+Window=Aprir
+		
+[GameplayObject]
+DefaultObject=Oggetto
+Briefcase=Valigetta 
+DataStick=Mod. mem.
+Satchel=Porta-modulo
+
+[InventoryItem]
+AK47=AK 47 
+AK47Desc=Il calibro di questo fucile d'assalto è 7,62x39. Presenta un telaio in legno duro con calcio fisso. 
+
+AmmoF2000=Munizioni 5.56mm
+AmmoFn7=Munizioni 5.72mm
+
+Beretta=Beretta 92FS 
+BerettaDesc=Pistola. 
+
+CameraJammer=Jammer
+CameraJammerDesc=Un dispositivo che emette impulsi a microonde per disturbare i segnali delle telecamere.
+CameraJammerHowToUseMe=1. Seleziona Jammer da Inventario rapido.\n2. Tieni premuto Spara per utilizzarlo.
+
+
+ChemFlare=Illuminante
+ChemFlareDesc=Un illuminante per rischiarare gli ambienti scuri.
+ChemFlareHowToUseMe=1. Seleziona Illuminante chimico da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam. \n3. Una serie di reticoli su schermo mostrerà la traiettoria di mira. \n4. Usa il mouse, sposta il reticolo e mira.\n5. Premi Spara per lanciare l'oggetto. \n6. Premi Equipaggia per annullare il lancio.\n
+
+
+ConcussionGrenade=Granata a conc.
+ConcussionGrenadeDesc=Una granata stordente standard non-letale.
+ConcussionGrenadeHowToUseMe=ConcussionGrenadeHowToUseMe
+
+DisposablePick=Kit di scasso
+DisposablePickDesc=Un dispositivo per distruggere il cilindro di una porta chiusa a chiave.
+DisposablePickHowToUseMe=1. Seleziona Kit di scasso monouso da Inventario rapido. \n2. Premi Spara per utilizzarlo.\n
+
+
+DiversionCamera=Telec. az. divers.
+DiversionCameraDesc=Telecamera adesiva con proiettili a CO2 per distrarre e mettere KO.
+DiversionCameraHowToUseMe=1. Seleziona Telecamera az. diversiva da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam.\n3. Premi Alterna fuoco per sparare la telecamera col lanciatore.\n4. Muovi il mouse per guardarti attorno.\n5. Premi Interazione per far rumore.\n6. Premi Alterna fuoco per attivare gas.\n7. Premi Spara per uscire.\n
+
+
+Dragunov=Dragunov SVD 
+DragunovDesc=Fucile da cecchino
+EA91=EA91 
+EA91Desc=Il fucile d'assalto A-91 è efficace anche contro nemici protetti da giubbotti antiproiettile. Può sparare a colpo singolo e a raffica.
+
+
+Flare=Razzo
+FlareDesc=Un razzo standard che emette luce e calore.
+FlareHowToUseMe=1. Seleziona Illuminante da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam. \n3. Una serie di reticoli su schermo mostrerà la tua traiettoria di mira. \n4. Usa il mouse, sposta il reticolo e mira. \n5. Premi Spara per lanciare l'oggetto. \n6. Premi Equipaggia per annullare il lancio.
+
+
+Flashlight=Torcia
+FlashlightDesc=Torcia polizia. 
+FlashlightHowToUseMe=FlashlightHowToUseMe
+
+
+FN2000=FA SC-20K 5,56mm
+FN2000Desc=Fucile d'assalto 5,56x45mm della SC, con mirino, silenziatore e lanciagranate 40mm.
+FN2000HowToUseMe=1. Seleziona l'SC-20K da Inventario rapido. \n2. Equipaggia l'SC-20K (Premi Usa/Equipaggia).\n3. Attiva modalità Cecchino (Rotella mouse in su per zoomare, in giù per uscire dallo zoom).\n4. Tieni il respiro e mira (tempo limitato) (Premi Alterna fuoco).\n5. Spara (Premi Spara).\n
+
+
+FN7=Pistola SC 5,72mm
+FN7Desc=Pistola semi-automatica 5,72mm dell'SC con caricatori da 20 colpi e silenziatore.
+FN7HowToUseMe=1. Seleziona Pistola da Inventario rapido. \n2. Equipaggia la Pistola (Premi Equipaggia).\n3. Spara (Premi Spara).\n
+
+
+FragGrenade=Granata a framm.
+FragGrenadeDesc=Una granata a frammentazione ad alto esplosivo, usata in fanteria.
+FragGrenadeHowToUseMe=1. Seleziona Granata a frammentazione da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam. \n3. Una serie di reticoli su schermo mostrerà la tua traiettoria di mira. \n4. Usa il mouse, sposta il reticolo e mira.\n5. Premi Spara per lanciare l'oggetto. \n6. Premi Equipaggia per annullare il lancio.\n
+
+
+Franchi=Franchi SPAS-12 
+FranchiDesc=Fucili a pompa dannatamente grossi... sotto ragazzi, chi ne vuole?
+Groza=Groza
+GrozaDesc=Fucile d'assalto multiuso. 
+
+
+LaserMic=Mic. laser 
+LaserMicDesc=Un dispositivo per leggere le vibrazioni delle superfici e tradurle in parole.
+LaserMicHowToUseMe=1. Seleziona Microfono laser da Inventario rapido. \n2. Tieni premuto Spara per utilizzarlo.\n
+
+
+LockPick=Grimaldello
+LockPickDesc=Un kit di scasso monouso per oltrepassare le porte senza essere individuati.
+LockPickHowToUseMe=1. Seleziona Grimaldello da Inventario rapido. \n2. Premi Spara per utilizzarlo. \n3. Per rilasciare un perno, devi premere il corretto tasto di movimento (predefiniti: W, S, A, D). Quando vedi e senti il primo perno cominciare a muoversi, premi lo stesso tasto ripetutamente, finché non verrà rilasciato il perno.\n4. Ripeti l'operazione fino all'ultimo perno. 
+
+
+M16A2=M16A2 
+M16A2Desc=Fucile d'assalto. 
+Makarov=Makarov PMM 9mm
+MakarovDesc=Pistola. 
+
+
+MedKit=Kit medico
+MedKitDesc=Un kit standard di pronto intervento su campo per recuperare l'energia persa.
+MedKitHowToUseMe=1. Seleziona Kit medico da Inventario rapido.                  
+
+
+NightGoggle=Visore notturno 
+NightGoggleDesc=Visore notturno per amplificare le luci ambientali molto basse.
+NightGoggleHowToUseMe=1. Premi Visore notturno per attivarlo o disattivarlo.
+
+
+OpticCable=Cavo ottico 
+OpticCableDesc=Un semplice cavo ottico per sbirciare sotto le porte.
+OpticCableHowToUseMe=1. Seleziona Cavo ottico da Inventario rapido. \n2. Tieni premuto Spara per utilizzarlo.\n3. Muovi il mouse per modificare la tua visuale col Cavo ottico.
+
+
+QBZType95=QBZ Tipe 95 
+QBZType95Desc=Fucile d'assalto. 
+
+
+RingAirfoilRound=Proiettile di gomma
+RingAirfoilRoundDesc=Un proiettile di gomma a coefficiente di penetrazione nullo per mettere KO i nemici.
+RingAirfoilRoundHowToUseMe=1. Seleziona Proiettile di gomma da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam.\n3. Premi Alterna fuoco per sparare il Proiettile col lanciatore.
+
+
+Silencer=Silenziatore
+SilencerDesc=Riduce il rumore e la precisione di tiro. 
+Skorpion=VZ-61 Skorpion
+SkorpionDesc=Il fucile mitragliatore vz.61 Skorpion (vz. sta per vzor in Ceco e significa modello) è stato ideato come arma bivalente. SMG.
+
+
+SmokeGrenade=Granata fumogena
+SmokeGrenadeDesc=Una granata lacrimogena per inabilitare gruppi di nemici.
+SmokeGrenadeHowToUseMe=1. Seleziona Granata fumogena da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam.\n3. Premi Alterna fuoco per sparare la granata col lanciatore.
+
+
+StickyCamera=Microcam. adesiva
+StickyCameraDesc=Una telecamera adesiva riutilizzabile per perlustratori e ricognitori.
+StickyCameraHowToUseMe=1. Seleziona Microcamera adesiva da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam.\n3. Premi Alterna fuoco per sparare la Microcamera adesiva col lanciatore.\n4. Muovi il mouse per guardarti attorno.\n5. Premi Accelera per zoomare.\n6. Premi Decelera per uscire dallo zoom.\n7. Premi Visore notturno per attivare la relativa modalità.\n8. Premi Visore termico per attivare la relativa modalità.\n9. Premi Spara per uscire.\n
+
+
+StickyShocker=Proiettile Elettrico
+StickyShockerDesc=Un'arma non-letale ad alto voltaggio per inabilitare i nemici.
+StickyShockerHowToUseMe=1. Seleziona Proiettile elettrico da Inventario rapido. \n2. Premi Usa/Equipaggia per equipaggiare Sam.\n3. Premi Alterna fuoco per lanciare il proiettile col lanciatore.
+
+
+ThermalGoggle=Visore termico
+ThermalGoggleDesc=Visore che consente di individuare fonti di calore a infrarossi.
+ThermalGoggleHowToUseMe=1. Premi Visore termico per attivarlo o disattivarlo.
+
+
+UMP=UMP 
+UMPDesc=UMP fucile mitragliatore corto. 
+Uzi=IMI Uzi 
+UziDesc=SMG
+
+
+WallMine=Mina a muro
+WallMineDesc=Una mina adesiva ad alta carica esplosiva sensibile al movimento.
+WallMineHowToUseMe=1. Seleziona Mina a muro da Inventario rapido. \n2. Premi Spara per piazzare la mina.\n\n1. Per disattivare una mina a muro, avvicinati.\n2. Seleziona interazione Disattiva (la luce dev'essere verde quando effettui la selezione)
+MemoryStick=DA modulo di memoria A ricognitori                                                                                                                                                                                            
+
+
+[Recon]
+DataStick=Mod. mem.
+
+ReconMapTsiRoom1=Infiltraz.
+ReconMapTsiRoom2=Hotel Begurebi
+ReconMapTsiRoom3=Pushkin Street
+ReconMapTsiRoom4=Ak Tendeba Inc.
+ReconMapTsiRoom5=Shroshi Street
+ReconMapTsiRoom6=App. di Blaustein
+ReconMapTsiRoom7=Piazza Morevi
+ReconMapTsiRoom8=Gamis Svelka Music
+ReconMapTsiRoom9=Bazaleti Lane
+ReconMapTsiRoom10=Kutateladze Street
+ReconMapTsiRoom11=Kobuleti Lane
+ReconMapTsiRoom12=Shatberashvili Street
+ReconMapTsiRoom13=Shatberashvili Alley
+ReconMapTsiRoom14=Chavchavadze Avenue
+ReconMapTsiRoom15=Distr. pol. 4th T'Bilisi
+
+ReconMapMinRoom1=Ascens.
+ReconMapMinRoom2=Estrazione
+
+ReconMapKaliRoom1=Parcheggio 
+ReconMapKaliRoom2=Ponte 
+ReconMapKaliRoom3=Sede della Kalinatek
+ReconMapKaliRoom4=Gru
+ReconMapKaliRoom5=Ash Tree Lane
+ReconMapKaliRoom6=Chain Bridge Road
+
+ReconMapCIA1Room1=Entrata principale CIA
+ReconMapCIA1Room2=Area manutenzione
+ReconMapCIA1Room3=Sala principale 
+ReconMapCIA1Room4=Accesso ascensore
+ReconMapCIA1Room5=Ascensore
+ReconMapCIA1Room6=Avamposto di sicurezza 
+ReconMapCIA1Room7=Generatori di riserva
+ReconMapCIA1Room8=Server principale CIA
+ReconMapCIA1Room9=Quartier Generale
+ReconMapCIA1Room10=Corridoio
+ReconMapCIA1Room11=Dipartimento verifica armi 
+
+ReconMapCIA2Room1=Tetto edificio 
+ReconMapCIA2Room2=Area fumatori 
+ReconMapCIA2Room3=Dipartimento recupero informazioni
+ReconMapCIA2Room4=Estrazione 
+
+ReconMap3_2CoolingRoom1=Telecamera protetta
+ReconMap3_2CoolingRoom2=Limitato all'area bersaglio
+
+ReconMapChineRoom1=Signal Pagoda Road
+ReconMapChineRoom2=Vicolo
+ReconMapChineRoom3=Magazzino
+ReconMapChineRoom4=Cancello retro
+ReconMapChineRoom5=Pyidaungsu Yeiktha Road
+ReconMapChineRoom6=Ambasciata
+ReconMapChineRoom7=Estrazione
+
+ReconNameMapTsi=110_01/04
+ReconPTMapTsi=Mappa di T'Bilisi
+
+ReconNameMapMin=121_01/05
+ReconPTMapMin=Mappa Ministero
+
+ReconNameMapKali=221_02/02
+ReconPTMapKali=Mappa Kalinatek 
+
+ReconNameMapCIA1=210_01/01
+ReconPTMapCIA1=CIA 1
+
+ReconNameMapCIA2=211_01/01
+ReconPTMapCIA2=CIA 2
+
+ReconNameMap3_2Cooling=321_02/02 
+ReconPTMap3_2Cooling=Sicurezza sistema raffreddamento di Nadezdha
+
+ReconNameMapChine=411_01/01
+ReconPTMapChine=Mappa dell'ambasciata cinese 
+
+ReconNamePicGrinko=121_03/05
+ReconPTPicGrinko=Foto di Grinko 
+
+ReconNamePicMasse=121_05/05 
+ReconPTPicMasse=Foto di Masse
+
+ReconNamePicAlek=342_05/06
+ReconPTPicAlek=Foto di Alek
+
+ReconNamePicIvan=Ivan 1
+ReconPTPicIvan=Foto di Ivan 
+
+ReconNamePicCritavi=511_02/03
+ReconPTPicCritavi=Foto di Cristavi
+
+ReconNamePicBaxter=212_04/04
+ReconPTPicBaxter=Foto di Baxter
+
+ReconNamePicDoug=212_02/04
+ReconPTPicDoug=Foto di Dougherty
+
+ReconNameMasseToTitko=MasseTitko
+ReconPTMailFromMasseToTitko=E-MAIL\nDa: Philip Masse\nA: Titko de Boer
+ReconFTMailFromMasseToTitko=Da: Philip Masse\nA: Titko de Boer\nCc:\nOggetto: \nImportanza: Invio prioritario: 08/11/2004 22:19\nTits on a Boer,\nAttenzione! Il nuovo codice di accesso per le porte del terzo piano, che conducono dalla caserma al "Frantoio", è 53779. Credi di farcela a memorizzarlo, Tits? 
+
+ReconNameKuoToSom=KuoToSom
+ReconPTMailFromKuoToSom=E-MAIL\nDa: Kuo Sang Chen\nA: Som-Ok Vongsamang\nDa: Kuo Sang Chen
+ReconFTMailFromKuoToSom=A: Som-Ok Vongsamang\nCc:\nOggetto: Laos Passage\nImportanza: Invio ordinario: 12/11/2004 00:47\nVongsamang,\nSiamo stati abbandonati da Nikoladze e ora ci stiamo ritirando prima di quanto pensassi. Siamo stati obbligati a muoverci senza nemmeno essere pronti, ma almeno passeremo all'attacco, invece che restarcene qui seduti a fare da babysitter a questi stupidi bambocci imbambolati. Abbiamo sufficienti contatti per cavarcela anche in Tailandia abbastanza facilmente, ma il Laos potrebbe rivelarsi tutt'altra storia. Il Colonnello To-Hoi sta coordinando i punti di passaggio sui confini e ha bisogno di contatti corruttibili all'interno dell'Esercito del Laos. Ho pensato che tu fossi la persona adatta a cui chiedere. I soldi non saranno un problema, ma il tempo sì! Ho il telefono satellitare... conosci il mio numero.\nChen
+
+ReconName5_1AF_A=511_01/03
+ReconPT5_1AF_A=OGGETTO: Dossier\nINVIATO: 11/11/04\nFONTE: Grimsdottir\n\nNOME: Varlam Vissarionovich Cristavi\nPSEUDONIMI: Nessuno
+ReconFT5_1AF_A=OGGETTO: Dossier\nINVIATO: 11/11/04\nFONTE: Grimsdottir\n\nNOME: Varlam Vissarionovich Cristavi\nPSEUDONIMI: Nessuno\nNATO IL: 05/11/48\nCITTADINANZA: Georgiana\nOPERATIVO IN: T'Bilisi, Georgia\nRELAZIONI: Corpo esecutivo della Georgia\nIMPIEGO: Capo di Stato\n\nCRONOLOGIA ESSENZIALE:\n\n03/01/01\nCristavi occupa la posizione di Ministro nel Gabinetto di Nikoladze, che rappresenta il distretto di Marneulis.\n12/09/01 - OGGI\nCristavi vende informazioni sulla strategia del commercio di petrolio di Nikoladze all'Agente della CIA Tanahill. I dati pervengono con frequenza irregolare, ogni due/dieci settimane.\n20/10/04\nDopo due giorni rasenti l'anarchia nel Governo georgiano, Cristavi assume il potere, promettendo di indire le elezioni entro un mese.
+ReconFT5_1AF_A1=\n29/10/04\nSette ex-Ministri del Gabinetto di Nikoladze, contro l'autorità di Cristavi, scompaiono.\n\nNOTE:\nForse "Pedina della CIA" è troppo spregiativo... chiamiamolo la "marionetta della CIA". Sospettiamo che la CIA sia implicata nella scomparsa dei 7 Ministri il 29 Ottobre. (Autore: Grímsdóttir)
+
+ReconNameAlek=342_04/06
+ReconPTAlek=OGGETTO: Dossier\nINVIATO: 11/09/04\nFONTE: Grimsdottir\n\nNOME: Andrei Ville Alekseevich\nPSEUDONIMI: Bugor, Greshnik, Wladyslaw Efros
+ReconFTAlek=OGGETTO: Dossier\nINVIATO: 11/09/04\nFONTE: Grimsdottir\n\nNOME: Andrei Ville Alekseevich\nPSEUDONIMI: Bugor, Greshnik, Wladyslaw Efros\nNATO IL: 07/06/53\nCITTADINANZA: Russa\nOPERATIVO IN: Penisola di Kola / Mobile\nRELAZIONI: Kombayn Nikoladze\nIMPIEGO: Mercenario\n\nCRONOLOGIA ESSENZIALE:\n\n02/09/04\nDa questa data, una società di copertura di Nikoladze effettua depositi settimanali sul conto bancario svedese di Wladyslaw Efros (pseudonimo di Alekseevich); ammontare sconosciuto.\n10/10/04\nAlcune prove dimostrano che Alekseevich ha partecipato attivamente all'organizzazione del raid in Gyumri, Armenia e i villaggi circostanti.\n7/11/04\nNel cantiere navale di Oktyabr.\n\nNOTE:\nSpiacente per la scarsità di dati su questo tizio, ma molte fonti sono oltre la nostra portata. Pensa a lui come a un Darth Vader sovietico. Non so se qualcuno abbia avuto il coraggio di rivelargli che l'URSS è crollata. (Autore: Grímsdóttir)
+
+ReconNameBlaustAF=110_03/04
+ReconPTBlaustAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: William Robert Blaustein\nPSEUDONIMI: Nessuno
+ReconFTBlaustAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: William Robert Blaustein\nPSEUDONIMI: Nessuno\nNATO IL: 04/08/62\nCITTADINANZA: Americana\nOPERATIVO IN: T'Bilisi, Georgia\nRELAZIONI: CIA\nIMPIEGO: Agente speciale\n\nCRONOLOGIA ESSENZIALE:\n\n07/10/04\nArriva a T'Bilisi per indagare sulla scomparsa dell'Agente Madison.\n08/10/04\nPrimo contatto con Thomas Gurgenidze.\n10/10/04\nRapporto sugli attacchi dalla polizia e rischia la prigione. (Rif: Serg. Lortkipanidze)\n10/10/04\nRapporto su possibile falla nella sicurezza della base di Blaustein.\n11/10/04\nRapporto giornaliero non pervenuto a Langley.\n11/10/04\nMovimento rilevato dai ricetrasmettitori della CIA ridotto a meno di 10 metri al giorno.\n12/10/04\nRapporto giornaliero non pervenuto a Langley.\n13/10/04\nRapporto giornaliero non pervenuto a Langley.
+ReconFTBlaustAF1=\n14/10/04\nRicetrasmettitori di rilevamento della CIA disattivati.\n\nNOTE: \nSenza scrupoli, un esemplare della vecchia guardia a Langley. (Autore: Grímsdóttir)
+
+ReconNameDougAF=212_01/04
+ReconPTDougAF=OGGETTO: Dossier\nINVIATO: 31/10/04\nFONTE: Grimsdottir\n\nNOME: Mitchell Donald Dougherty\nPSEUDONIMI: Nessuno
+ReconFTDougAF=OGGETTO: Dossier\nINVIATO: 31/10/04\nFONTE: Grimsdottir\n\nNOME: Mitchell Donald Dougherty\nPSEUDONIMI: Nessuno\nNATO IL: 12/05/59\nCITTADINANZA: Americana \nOPERATIVO IN: Langley, VA\nRELAZIONI: CIA (Central Intelligence Agency)\nIMPIEGO: Tecnico recupero informazioni\n\nCRONOLOGIA ESSENZIALE:\n\n04/06/97\nImpiego assicurato con la CIA.\n05/05/01 - CURRENT\nCoinvolto nel programma in 12 fasi "Letting Go of the Small Stuff" alla YMCA.\n02/10/02\nMultato per guida pericolosamente lenta a Cheverly (ML).\n31/10/04\nSospettato di essere immischiato nella crisi informatica georgiana.\n31/10/04\nAvviata ricerca ECHELON, in attesa di risultati.\n\nNOTE:\nUn maniaco compulsivo. Preferirei morire piuttosto che ritrovarmi in ascensore da sola con lui. (Autore: Grímsdóttir) 
+
+ReconNameGrinkoAF=121_02/05
+ReconPTGrinkoAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: Vyacheslav Grinko\nPSEUDONIMI: Koshchei, Albert Wentworth, Zmei Gorynych, Paul Gaylord
+ReconFTGrinkoAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: Vyacheslav Grinko\nPSEUDONIMI: Koshchei, Albert Wentworth, Zmei Gorynych, Paul Gaylord\nNATO IL: 10/30/59\nCITTADINANZA: Russa\nOPERATIVO IN: Georgia / Russia / Europa orientale\nRELAZIONI: Ex-Spetzialnoga Naznacheniya (Corpi speciali russi)\nIMPIEGO: Mercenario\n\nCRONOLOGIA ESSENZIALE:\n\n27/09/87\nOmicidio di Bkhtiyer Farokh a Towraghondi, in Afghanistan. (Congettura)\n19/01/90\nCecchino nell'Operazione UDAR, a Baku, in Azerbaijan. Sette uccisioni. (Decorato)\n16/12/91\nLiquidati tutti i fondi, convertiti in valuta americana.\n01/02/00\nPrimo pagamento percepito da Nikoladze sul conto bancario di Albert Wentworth (ossia Grinko). Pagamenti mensili fino al 01/11/01, quando Grinko assume un nuovo pseudonimo. (Congettura)\n10/09/00\nDenis Galtsev (ossia Grinko) riceve 200 azioni della GFO Inc. di Nikoladze.\n30/04/04\nArmen Trofimov (ossia Grinko) deposita $150.000 (americani) su un conto svizzero.
+ReconFTGrinkoAF1=\nNOTE: \nMi spiace che il dossier sia pieno di congetture, ma Grinko è sfuggente. ^ stato difficile trovare connessioni fondate, ma è certo che Grinko abbia lavorato per Nikoladze per almeno quattro anni. Abbiamo raccolto una dozzina di pagine di prove, secondo cui Grinko avrebbe commesso tanti crimini di guerra da far sfigurare persino un Milosevic... ^ terrificante. Attenzione. (Autore: Grímsdóttir)
+
+ReconNameGugenAF=110_02/04
+ReconPTGugenAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: Thomas Goldoni Gurgenidze\nPSEUDONIMI: Nessuno
+ReconFTGugenAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: Thomas Goldoni Gurgenidze\nPSEUDONIMI: Nessuno\nNATO IL: 08/11/60\nCITTADINANZA: Georgiana\nOPERATIVO IN: T'Bilisi, Georgia\nRELAZIONI:\nIMPIEGO: Incaricato registr. al distretto di polizia 4th T'Bilisi\n\nCRONOLOGIA ESSENZIALE:\n\n05/12/96\nReclutato dall'Agente speciale Tanahill.\n23/02/97\nIncarico impiegatizio presso la Polizia di T'Bilisi.\n14/03/97\nPrimo contatto con il Sergente Lortkipanidze\n02/11/97\nPromozione.\n23/04/98\nPromozione, ottiene l'accesso al PC di Lortkipanidze tramite server.\n24/04/98\nACCORDATA richiesta Agente Tanahill: Aumentati fondi per salario di Gurgenidze.\n25/04/98\nTrasmissione settimanale dei file del Sergente Lortkipanidze.\n08/10/04\nRapporto negativo sull'Agente della CIA Alice Madison.\n\nNOTE: Nessuna
+
+ReconNameJackAF=212_03/04
+ReconPTJackAF=OGGETTO: Dossier \nINVIATO: 31/10/04\nFONTE: Grimsdottir\n\nNOME: John Edward Baxter\nPSEUDONIMI: Jack Baxter
+ReconFTJackAF=OGGETTO: Profilo\nINVIATO: 31/10/04\nFONTE: Grimsdottir\n\nNOME: Dott.. John Edward Baxter\nPSEUDONIMI: Jack Baxter\nNATO IL: 13/02/67\nCITTADINANZA: Americana\nOPERATIVO IN: Langley, VA\nRELAZIONI: NSA (National Security Agency)\nIMPIEGO: Specialista interrogatori\n\nCRONOLOGIA ESSENZIALE:\n\nNessuna\n\nNOTE:\nInformazioni poco interessanti su questo individuo. ^ viscido. Usa prodotti farmaceutici per ottenere informazioni da chi non vuole collaborare. L'ho incontrato alla festa di Natale a Fort Meade un anno fa, dove mi ha offerto un bicchiere di punch. Non mi sono fidata al punto di berlo... credo di averlo dato a Wilkes. (Autore: Grímsdóttir)
+
+ReconNameMadAF=110_04/04
+ReconPTMadAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: Alice McCarthy Madison\nPSEUDONIMI: Nessuno
+ReconFTMadAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE: Grimsdottir\n\nNOME: Alice McCarthy Madison\nPSEUDONIMI: Nessuno\nNATO IL: 29/08/68\nCITTADINANZA: Americana \nOPERATIVO IN: T'Bilisi, Georgia\nRELAZIONI: CIA\nIMPIEGO: Agente speciale \n\nCRONOLOGIA ESSENZIALE:\n\n24/05/02\nTrasferita da Normal (Illinois) in Georgia.\n07/07/02\nPosizione amministrativa nel gabinetto del Segretario della Difesa georgiano Chokheli.\n03/05/04\nSostanziosa "donazione alla campagna" di Kombayn Nikoladze assicura all'Agente Madison l'impiego nel palazzo di Stato di T'Bilisi.\n28/09/04\nRapporto sul "traffico dati sospetti" tra i deputati di Nikoladze. I protocolli di cifratura trascendono le possibilità crittografiche della CIA.\n29/09/04\nDocumentazione per trasferire i file cifrati di Nikoladze agli analisti dell'NSA. (Richiesta di trasferimento non approvata)\n03/10/04\nRapporto giornaliero non pervenuto a Langley.\n04/10/04\nRapporto giornaliero non pervenuto a Langley.\n04/10/04\nMovimento rilevato dai ricetr
+ReconFTMadAF1=\n05/10/04\nRapporto giornaliero non pervenuto a Langley.\n06/10/04\nRicetrasmettitori sottocutanei impiantati dalla CIA disattivati. \n07/10/04\nRichiesta informazioni dalla polizia di T'Bilisi al contatto Thomas Gurgenidze. (Rif: S.A. Tanahill)\n08/10/04\nRapporto negativo da Thomas Gurgenidze.\n\nNOTE:\n^ molto intelligente, ma timida. Si è assicurata un'ottima posizione nel Governo di Nikoladze in pochissimo, tanto da suscitare qualche dubbio sui metodi adottati. (Autore: Grímsdóttir)
+
+ReconNameMasseAF=121_04/05
+ReconPTMasseAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE:  Grimsdottir\n\nNOME: Philip Frankel Masse\nPSEUDONIMI: crYSTaL*NinJA, Cerbere, Marvin Kurzweil
+ReconFTMasseAF=OGGETTO: Dossier\nINVIATO: 16/10/04\nFONTE:  Grimsdottir\n\nNOME: Philip Frankel Masse\nPSEUDONIMI: crYSTaL*NinJA, Cerbere, Marvin Kurzweil\nNATO IL: 21/08/72\nCITTADINANZA: Canadese\nOPERATIVO IN: Georgia\nRELAZIONI: GFO Inc. (di proprietà di Kombayn Nikoladze)\nIMPIEGO: Capo programmatore \n\nCRONOLOGIA ESSENZIALE:\n\n27/05/94\nAbbandona il Canada dopo che l'RCMP blocca una sua truffa con carte di credito.\n31/12/97\nTentata violazione della rete interna della CIA, riuscita per 114 secondi (entità dei danni sconosciuta). \n02/06/99\nAssunto dalla famiglia reale dell'Arabia Saudita nella sicurezza digitale/spionaggio industriale per varie società petrolifere.\n14/11/99\nChiede asilo all'Ambasciata canadese in Arabia Saudita, sotto l'accusa di "crimini contro la natura".\n21/09/01\nSecondo tentativo di violazione della rete della CIA.\n09/12/02\nPrima paga percepita dalla GFO Inc. di Nikoladze, che diventa bisettimanale.\n28/03/03\nDiffusione del virus "U. S. gAy". (Congettura)
+ReconFTMasseAF1=\n30/04/04\nMarvin Kurzweil (ossia Masse) deposita $80.000 (americani) su un conto bancario delle Isole Cayman.\n\nNOTE:\nNe ho sentito parlare per la prima volta nel '98, dopo l'attacco hacker alla CIA. Era diventato una vera leggenda tra gli hacker. Credo che abbia ricevuto una menzione su Wired e in alcuni libri di Stephen Levy. I nostri strizzacervelli a Fort Meade hanno un ampio profilo psichiatrico su Masse, che si riduce a: insicuro, immaturo, amorale, un genio del computer. (Autore: Grímsdóttir) 
+
+ReconNameInfCrudeOilCircuit=133_01/04
+ReconPTInfCrudeOilCircuit=Pompa second. circuito petrolio
+ReconFTInfCrudeOilCircuit=Pompa secondaria circuito petrolio\nProduttore: InessA Eng.\nPompa second. filtrazione petrolio.\n\nATTENZIONE: \nIl petrolio nelle tubature rosse è sotto pressione. Brucerà, se perforate.
+
+ReconNameInfCrudeOilRegulator=133_02/04
+ReconPTInfCrudeOilRegulator=Regolatore flusso petr.
+ReconFTInfCrudeOilRegulator=Regolatore flusso petr.\nProduttore: InessA Eng.\nRegola pressione petrolio.\n\nATTENZIONE:\nIl petrolio nelle tubature rosse è sotto pressione. Brucerà, se perforate.
+
+ReconNameInfWaterValve=133_05/05
+ReconPTInfWaterValve=Pompa idrica industr.
+ReconFTInfWaterValve=Pompa idrica industr.\nProduttore: Yutani Systems, Inc.\n\nATTENZIONE:\nDanni all'involucro cilindrico causano perdite.
+
+ReconNameInfPetrolRes=133_03/04
+ReconPTInfPetrolRes=Serbatoio ausiliario di petr.
+ReconFTInfPetrolRes=Serbatoio ausiliario di petrolio\nProduttore: Weylanda\nSerbatoio per piattaforme di trivellazione offshore.
+
+ReconNameMissileDesc=342_06/06
+ReconPTMissileDesc=Ubicaz. missili superficie-aria 57E7-Y.
+ReconFTMissileDesc=SPECIFICHE:\nUn missile superficie-aria equipaggiato di una testata a frammentazione di 14 kg. Il missile ha una struttura bicalibro: propulsore e razzo ausiliario separabili. Testata, spolette a contatto e di prossimità sono nel propulsore. Al lancio, il missile pesa 55 kg. Ha una gittata che varia da 1 a 16 km e una velocità massima di 1.200 metri al secondo. Il 57E7-Y è ancora un prototipo.
+
+ReconName3_2AF_A=322_01/01
+ReconPT3_2AF_A=OGGETTO: Americio 239\nINVIATO: 6/11/04\nFONTE: Grimsdottir\n\nNUM. ATOMICO: 95\nPESO ATOMICO: u 243\nP. DI FUSIONE: K 1268\nP. DI EBOLLIZ.: K 2880\nCALORE DI FUS.: kJ/mol 14.4
+ReconFT3_2AF_A=OGGETTO:\nSommario potenzialità balistica dell'Americio 239.\n\nPresente in quantità minime in quasi tutti i rivelatori d'incendio, l'Americio è stato creato dall'uomo e usato per costruire dispositivi nucleari. L'isotopo principale è l'Americio 241, ricavato dal decadimento del Plutonio 241. L'Americio 239 è meno puro, ma utile per creare armi.\n\nL'Americio 239 ha un alto grado di fissione spontanea, emana cioè neutroni in eccesso continuamente. Una bomba nucleare di solito detona per un impulso di neutroni. Un'arma di qualità inferiore, come un congegno a base di Americio, potrebbe detonare in anticipo (di pochi millisecondi) per i neutroni in eccesso. Questo può ridurre molto il rendimento, ma un dispositivo da 1 Kilotone potrebbe avere un raggio distruttivo pari a \ncirca la metà di quello di Hiroshima. (Autore: Grímsdóttir)
+
+ReconName3_2AF_B=321_01/02
+ReconPT3_2AF_B=OGGETTO: Nadezhda\nINVIATO: ------\nFONTE: Grimsdottir
+ReconFT3_2AF_B=DESCRIZIONE:\n\nMessaggio recuperato dai dati nemici dalla direzione di Nadezhda a tutti i dipendenti, in cui si spiega che l'Esercito russo farà un sopralluogo per un periodo di tempo indeterminato.\n\nTESTO:\n\nCentr. nucleare Nadezhda Co.\n\nAl personale:\nCi scusiamo per un sopralluogo dell'Esercito russo nelle prossime settimane. I direttori della centrale hanno ricevuto una comunicazione da Mosca. ^ richiesta la nostra piena collaborazione e ci adegueremo.\nSebbene la presenza dei nostri soldati a Nadezhda non sia top-secret, ci è stato chiesto di parlarne il meno possibile. Cercate di non fare alcun riferimento alle attività militari con i vostri famigliari, colleghi e altri. \nTutto il personale dovrà soddisfare le richieste dei militari russi, evitando conversazioni con loro, se non espressamente sollecitati a farlo. \nGrazie per la comprensione.\n\n - La Direzione
+
+ReconName5_1AF_B=511_03/03
+ReconPT5_1AF_B=OGGETTO: Documenti sull'interrogatorio sull'Arca\nINVIATO: 11/11/04\nFONTE: Grimsdottir
+ReconFT5_1AF_B=DESCRIZIONE:\n\nGli uomini di Cristavi hanno interrogato per 8 ore un colonnello di Nikoladze, per avere informazioni sull'Arca. Hanno registrato tutto. Ecco gli estratti più rilevanti. \n\nTESTO:\n\nV ora\n\nINT1: Non ci fermeremo, finché non parlerai.\nOGGETTO: (illeggibile) ...non so niente. \nINT2: Dicci solo cos'è. Cos'è l'Arca? Non farai male a nessuno dicendocelo. Sono solo parole.\nSUB: Oddio! Santa Maria...\nINT2: Ascolta, vogliamo...\nSUB: ^ un SADM.\nINT2: Un Sadam?\nSUB: Un SADM, ordigno nucleare portatile.\nINT2: Bene, molto bene.
+ReconFT5_1AF_B1=\n\nVII ora\n\nINT. 1: Dove?\nSUB: C'è un caveau (grida) nella libreria. Ma fallo smettere!\nVIII ora\nSUB: Lo giuro! Non...\nINT2: Convincici.\nSUB: E come? (urla)\nINT1: Solo la sicurezza ha senso.\nSUB: ^ bloccata! Scanner della retina! (illeggibile) Non posso... Non ci sono trappole. Riesco a vedere... Oddio!\nINT2: L'abbiamo perso... credo.\n\nFINE TRASCRIZIONE
+
+ReconNameCall911AF=221_01/02
+ReconPTCall911AF=OGGETTO: Trascr. conversaz. telefonica\nINVIATO: 1/11/04\nFONTE: Grimsdottir
+ReconFTCall911AF=DESCRIZIONE:\n\nOGGETTO - Trascrizione di una conversazione telefonica tra Anna Grímsdóttir e un mercenario (non identificato) georgiano, alias Ivan. \n\nTESTO:\n\nAG: Emergenza 911.\nIVAN: Cosa diavolo sta succedendo? Sono stato trasferito 3 volte. Emergenza!\nAG: La aiuterò io, signore. Si trova in pericolo immediato?\nIVAN: Sì! Altro che! Mi uccideranno! Mi ucci... (scarica statica)\nAG: ^ ancora lì, signore?\nIVAN: Sì! Devi aiutarmi! Ho informazioni sul vostro governo.\nAG: Dove si trova? \nIVAN: Alla sede della Kalinatek. Sulla Chain Bridge Road. Dovete fare alla svelta. Ho attivato un allarme antincendio. Hanno tagliato le linee telefoniche, ma il sistema interno funziona.\nAG: Signore?\nIVAN: Diciamo che, per ora, sono al sicuro, ma non per molto... Non possono superare le porte antincendio, ma quando capiranno come farlo... sarò un uomo morto!\nAG: Come si chiama, signore?
+ReconFTCall911AF1=\nIVAN: Cosa? Chiamami... Ivan. Comunica al tuo governo delle informazioni.\nAG: Signore?\nIVAN: Lavoro per questa gente. I Georgiani. Kombayn Nikoladze. So tutto.\nAG: Se vuole confidarsi...\nIVAN: Ah! Tirami fuori di qui vivo e parlerò. Fino ad allora, niente! Conosco i nomi, i protocolli, so...\n\nFINE TRASCRIZIONE
+
+ReconNameProgDesc=342_03/06
+ReconPTProgDesc=OGGETTO: Pickett Gap\nINVIATO: 9/11/2004\nFONTE: Grimsdottir
+ReconFTProgDesc=DESCRIZIONE:\n\nPickett Gap (di Philip Masse) potrebbe sabotare il sistema di filtrazione idrica dell'omonima cittadina nel Tennessee. L'impianto di depurazione di PG ha disinfestato le tubature contaminate dal batterio Cryptosporidium. Ha anche un sistema di disinfezione UV di riserva. I dati recuperati da Simargl indicano che Masse possiede una bomba logica, in grado di bloccare il sistema UV di PG e reindirizzare la fornitura d'acqua nelle tubature infette. \nDovremo impedire che ciò accada. Tutti i programmi di Masse hanno pochi componenti di base, ma non li abbiamo mai esaminati, perché si auto-distruggono al lancio. Se potessi vederne uno in uso, potrei isolarlo, vedere come funziona e interromperne l'esecuzione prima che sia troppo tardi. Se riusciremo a capire un programma, li capiremo tutti! Credo che valga la pena correre questo rischio! (Autore: Grímsdóttir)
+
+ReconNameUSAF=133_04/04
+ReconPTUSAF=OGGETTO: Rapporti archiviati USAF SR-71\nINVIATO: 27/10/04\nFONTE: Grimsdottir
+ReconFTUSAF=DESCRIZIONE:\n\nSegue una trascrizione di un messaggio radio intercettato, una comunicazione tra un pilota SR-71 e un AWACS, sul Mar Caspio.\n\n\nAWACS: -accessi alla centrale dati?\nSR-71: (scarica statica) portelli a tenuta stagna automatizzati... (scarica statica)\nAWACS: (scarica statica) la centrale dati (scarica statica)\nSR-71: (scarica statica) una finestra nella centrale dati... (scarica statica)\n\nFINE INTERCETTAZIONE
+ReconTip=Posiziona il cursore del mouse sui vari scenari della mappa per visualizzarne una descrizione. 
+
+
+[OPTIONS]
+MAPKEYTITLE=MODIFICA MAPPATURA TASTI
+MAPKEYMESSAGE=Premi un tasto per modificare l’attuale mappatura dei tasti o clicca su ANNULLA per uscire.
+RESETTODEFAULT=RESETTA A PREDEFINITO
+QUITCURRENTGAME=ESCI DA PARTITA IN CORSO 
+QUITCURRENTGAMEMESSAGE=Sei sicuro di voler uscire dalla partita in corso?
+DELETEPROFILE=ELIMINA PROFILO
+DELETEPROFILEMESSAGE=Sei sicuro di voler eliminare questo profilo?
+QUITSPLINTER=ESCI DA SPLINTER CELL 
+QUITSPLINTERMESSAGE=Sei sicuro di voler uscire da Splinter Cell?
+SETTINGSCHANGE=MODIFICA IMPOSTAZIONI
+SETTINGSCHANGEMESSAGE=Hai effettuato alcune modifiche nelle tue impostazioni. Clicca su Sì per attivarle o su No per annullarle. 
+PROFILEEXISTS=Errore nella creazione di un Nuovo profilo
+PROFILEEXISTSMESSAGE=Questo nome esiste già! 
+SAVEGAMEEXISTS=Salvataggio già esistente
+SAVEGAMEEXISTSMESSAGE=Esiste già un salvataggio. Clicca su OK per sovrascriverlo o su ANNULLA per tornare indietro. 
+
+
+
+[MESSAGEBOX]
+YES=S{
+NO=NO 
+OK=OK 
+CANCEL=ANNULLA
+
+[Keys]
+Title_Move=Movimento
+K_MoveForward=In avanti
+K_MoveBackward=Indietro
+K_StrafeLeft=Movimento lat. Sinistra
+K_StrafeRight=Movimento lat. Destra
+K_Duck=Accovacciarsi
+K_Accel=Zoom +/Accelera
+K_Decell=Zoom - /Decelera
+k_BackToWall=Nascondersi dietro un muro
+
+Title_Actions=AZIONI
+K_Fire=Spara
+K_AltFire=Alterna fuoco
+K_Scope=Usa/Equipaggia
+K_Jump=Salta/sospeso
+K_Interaction=Interaz.
+K_Reload=Ricarica
+K_SwitchROF=Cadenza di fuoco
+K_ResetCamera=Resetta telecamera
+K_QuickSave=Salvataggio rapido
+K_QuickLoad=Caricamento rapido
+K_NightVision=Visore notturno
+K_HeatVision=Visore termico
+K_Pause=Pausa
+
+
+Title_Inventory=INVENTARIO
+K_QuickInventory=Inventario rapido
+K_FullInventory=Inventario completo
+K_Zoom=Zoom
+Title_Gadget=DISPOSITIVI E INVENTARIO
+K_DPadLeft=Visore notturno
+K_DPadRight=Visore termico
+K_Loadgame=Caricamento rapido
+
+
+[Interactions]
+IK_None=NO LOCALIZATION
+IK_LeftMouse=Mouse: p. sin
+IK_RightMouse=Mouse: p. dx
+IK_Cancel=Cancel
+IK_MiddleMouse=Mouse: p. centr
+IK_Unknown05=Unknown05
+IK_Unknown06=Unknown06
+IK_Unknown07=Unknown07
+IK_Backspace=Backspace
+IK_Tab=Tab
+IK_Unknown0A=Unknown0A
+IK_Unknown0B=Unknown0B
+IK_Unknown0C=Unknown0C
+IK_Enter=Invio
+IK_Unknown0E=Unknown0E
+IK_Unknown0F=Unknown0F
+IK_Shift=Maiusc
+IK_Ctrl=Crtl
+IK_Alt=Alt
+IK_Pause=Pausa
+IK_CapsLock=Bloc maiusc
+IK_Unknown15=Unknown15
+IK_Unknown16=Unknown16
+IK_Unknown17=Unknown17
+IK_Unknown18=Unknown18
+IK_Unknown19=Unknown19
+IK_Unknown1A=Unknown1A
+IK_Escape=Esc
+IK_Unknown1C=Unknown1C
+IK_Unknown1D=Unknown1D
+IK_Unknown1E=Unknown1E
+IK_Unknown1F=Unknown1F
+IK_Space=Barra spaz.
+IK_PageUp=Pgsu
+IK_PageDown=Pggiù
+IK_End=Fine
+IK_Home=Home
+IK_Left=Sinistra
+IK_Up=Su
+IK_Right=Destra
+IK_Down=Giù
+IK_Select=Select
+IK_Print=Print
+IK_Execute=Execute
+IK_PrintScrn=Stampa
+IK_Insert=Ins
+IK_Delete=Canc
+IK_Help=Help
+IK_Unknown3A=Unknown3A
+IK_Unknown3B=Unknown3B
+IK_Unknown3C=Unknown3C
+IK_Unknown3D=Unknown3D
+IK_Unknown3E=Unknown3E
+IK_Unknown3F=Unknown3F
+IK_Unknown40=Unknown40
+IK_Unknown5B=Unknown5B
+IK_Unknown5C=Unknown5C
+IK_Unknown5D=Unknown5D
+IK_Unknown5E=Unknown5E
+IK_Unknown5F=Unknown5F
+IK_NumPad0=KP 0
+IK_NumPad1=KP 1
+IK_NumPad2=KP 2
+IK_NumPad3=KP 3
+IK_NumPad4=KP 4
+IK_NumPad5=KP 5
+IK_NumPad6=KP 6
+IK_NumPad7=KP 7
+IK_NumPad8=KP 8
+IK_NumPad9=KP 9
+IK_GreyStar=KP *
+IK_GreyPlus=KP +
+IK_Separator=Separator
+IK_GreyMinus=KP -
+IK_NumPadPeriod=KP .
+IK_GreySlash=KP /
+IK_Unknown88=Unknown88
+IK_Unknown89=Unknown89
+IK_Unknown8A=Unknown8A
+IK_Unknown8B=Unknown8B
+IK_Unknown8C=Unknown8C
+IK_Unknown8D=Unknown8D
+IK_Unknown8E=Unknown8E
+IK_Unknown8F=Unknown8F
+IK_NumLock=Bloc num
+IK_ScrollLock=Bloc scorr
+IK_Unknown92=Unknown92
+IK_Unknown93=Unknown93
+IK_Unknown94=Unknown94
+IK_Unknown95=Unknown95
+IK_Unknown96=Unknown96
+IK_Unknown97=Unknown97
+IK_Unknown98=Unknown98
+IK_Unknown99=Unknown99
+IK_Unknown9A=Unknown9A
+IK_Unknown9B=Unknown9B
+IK_Unknown9C=Unknown9C
+IK_Unknown9D=Unknown9D
+IK_Unknown9E=Unknown9E
+IK_Unknown9F=Unknown9F
+IK_LShift=Left Shift
+IK_RShift=Right Shift
+IK_LControl=Left Control
+IK_RControl=Right Control
+IK_UnknownA4=UnknownA4
+IK_UnknownA5=UnknownA5
+IK_UnknownA6=UnknownA6
+IK_UnknownA7=UnknownA7
+IK_UnknownA8=UnknownA8
+IK_UnknownA9=UnknownA9
+IK_UnknownAA=UnknownAA
+IK_UnknownAB=UnknownAB
+IK_UnknownAC=UnknownAC
+IK_UnknownAD=UnknownAD
+IK_UnknownAE=UnknownAE
+IK_UnknownAF=UnknownAF
+IK_UnknownB0=UnknownB0
+IK_UnknownB1=UnknownB1
+IK_UnknownB2=UnknownB2
+IK_UnknownB3=UnknownB3
+IK_UnknownB4=UnknownB4
+IK_UnknownB5=UnknownB5
+IK_UnknownB6=UnknownB6
+IK_UnknownB7=UnknownB7
+IK_UnknownB8=UnknownB8
+IK_UnknownB9=UnknownB9
+IK_Semicolon=;
+IK_Equals==
+IK_Comma=,
+IK_Minus=-
+IK_Period=.
+IK_Slash=/
+IK_Tilde=~
+IK_UnknownC1=UnknownC1
+IK_UnknownC2=UnknownC2
+IK_UnknownC3=UnknownC3
+IK_UnknownC4=UnknownC4
+IK_UnknownC5=UnknownC5
+IK_UnknownC6=UnknownC6
+IK_UnknownC7=UnknownC7
+IK_Joy1=Joy 1
+IK_Joy2=Joy 2
+IK_Joy3=Joy 3
+IK_Joy4=Joy 4
+IK_Joy5=Joy 5
+IK_Joy6=Joy 6
+IK_Joy7=Joy 7
+IK_Joy8=Joy 8
+IK_Joy9=Joy 9
+IK_Joy10=Joy 10
+IK_Joy11=Joy 11
+IK_Joy12=Joy 12
+IK_Joy13=Joy 13
+IK_Joy14=Joy 14
+IK_Joy15=Joy 15
+IK_Joy16=Joy 16
+IK_UnknownD8=UnknownD8
+IK_UnknownD9=UnknownD9
+IK_UnknownDA=UnknownDA
+IK_LeftBracket={
+IK_Backslash=\
+IK_RightBracket=}
+IK_SingleQuote= ' 
+IK_UnknownDF=UnknownDF
+IK_JoyX=Joy X Axis
+IK_JoyY=Joy Y Axis
+IK_JoyZ=Joy Z Axis
+IK_JoyR=Joy R
+IK_MouseX=Mouse X Axis
+IK_MouseY=Mouse Y Axis
+IK_MouseZ=Mouse Z Axis
+IK_MouseW=Mouse W
+IK_JoyU=Joy U
+IK_JoyV=Joy V
+IK_UnknownEA=UnknownEA
+IK_UnknownEB=UnknownEB
+IK_MouseWheelUp=Rotella su
+IK_MouseWheelDown=Rotella giù
+IK_Unknown10E=Unknown10E
+IK_Unknown10F=Unknown10F
+IK_UnknownF0=UnknownF0
+IK_UnknownF1=UnknownF1
+IK_UnknownF2=UnknownF2
+IK_UnknownF3=UnknownF3
+IK_UnknownF4=UnknownF4
+IK_UnknownF5=UnknownF5
+IK_Attn=Attn
+IK_CrSel=CrSel
+IK_ExSel=ExSel
+IK_ErEof=ErEof
+IK_Play=Play
+IK_Zoom=Zoom
+IK_NoName=NoName
+IK_PA1=PA1
+IK_OEMClear=OEMClear

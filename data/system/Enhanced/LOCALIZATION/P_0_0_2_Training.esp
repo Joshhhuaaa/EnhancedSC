@@ -1,0 +1,79 @@
+[P_0_0_2_Training_Comms]
+Speech_0001L=LAMBERT - De acuerdo, Sam. Comencemos. ¿Me oyes bien?
+Speech_0002L=FISHER- Hola.
+Speech_0007L=LAMBERT - Bien, eso significa que el altavoz implantado funciona correctamente. Ahora, los especialistas quieren probar tu equipo. ¿Puedes girarte hacia la luz roja de emergencia que está en la pared a tu izquierda?
+Speech_0009L=LAMBERT - Bien, ahora a la que está a tu derecha.
+Speech_0010L=LAMBERT - De acuerdo. La misma maniobra en inclinación. Busca una luz en las vigas del techo.  
+Speech_0011L=LAMBERT - Excelente, ahora busca una en el suelo frente a ti.
+Speech_0012L=LAMBERT- Muy bien, Fisher, haremos esto lo más rápidamente posible. Empezamos ya; sube hasta el reborde de esta piscina. 
+Speech_0018L=LAMBERT- Dejaremos que hagas lo que tengas que hacer, estás frente a tu ruta de asalto básica. Contactaré contigo de nuevo cuando la hayas superado.
+Speech_0019L=LAMBERT - Buen trabajo, Fisher. En cuanto encuentres un camino para cruzar la puerta continuaremos con el entrenamiento de Operaciones secretas.
+
+[P_0_0_2_Training_Description]
+Training_0013L=Para ver de nuevo estas sugerencias, pulsa la tecla Interactuar (Barra espaciadora) cuando estés junto a uno de estos objetos.
+
+[P_0_0_2_Training_GrimChat]
+Speech_0001L=FISHER- ¿Quién eres? 
+Speech_0002L=GRIMSDOTTIR- Tú debes de ser Sam Fisher.
+Speech_0003L=GRIMSDOTTIR- Me llamo Anna Grimsdottir, encantada de conocerte.
+Speech_0004L=FISHER- Programador jefe de Third Echelon.
+Speech_0005L=GRIMSDOTTIR- Has hecho los deberes.
+Speech_0006L=FISHER- Algunos. Sigo un poco confuso con mi SATÉLITE OPERACIONAL.
+Speech_0007L=GRIMSDOTTIR- El Enlace ascendente con el satélite operacional. Básicamente es una PDA que ha costado muchísimo dinero, pero se encarga de darte toda la información necesaria para que completes tus misiones, así que procura familiarizarte con la interfaz.
+Speech_0008L=GRIMSDOTTIR- No hace falta que te presentes. Lambert ya me ha hablado de ti.
+Speech_0009L=FISHER- No soy tan malo como dice.
+Speech_0010L=GRIMSDOTTIR- Al contrario, el tío piensa que deberían canonizarte.
+Speech_0011L=FISHER- Ja. ¿Como el santo de las causas sospechosas? 
+Speech_0012L=GRIMSDOTTIR- No sé. ¿Qué te parece el santo de los pecados bien dirigidos?
+Speech_0013L=FISHER - You were involved with Second Echelon, right?
+Speech_0014L=GRIMSDOTTIR- Bueno, un poco, tuve algunas diferencias ideológicas.
+Speech_0015L=FISHER- ¿Por ejemplo?
+Speech_0016L=GRIMSDOTTIR- No respeté el elemento humano.
+Speech_0017L=FISHER- ¿Estuviste en la extinción en el 2000? 
+Speech_0018L=GRIMSDOTTIR- Sí. Pero ni siquiera puedo permitirme pensar en ello.
+Speech_0019L=GRIMSDOTTIR- Buena suerte en el proyecto.
+Speech_0020L=GRIMSDOTTIR- Me alegro de haberte conocido.
+
+[P_0_0_2_Training_ScriptedEvents]
+Speech_0001L=LAMBERT- Sam Fisher. No puedo creer que me hayas encontrado aquí.
+Speech_0002L=FISHER- Me gusta llegar pronto. Hola Coronel.
+Speech_0004L=LAMBERT- Puedes usar mi nombre, la sala es segura. 
+Speech_0005L=FISHER- Lambert. 
+Speech_0006L=LAMBERT- Me alegro de volver a verte. ¿Has visto el simulacro?
+Speech_0007L=FISHER- Va bien. Todo el mundo está siendo muy evasivo sobre lo que puedo saber exactamente.
+Speech_0008L=LAMBERT- Son las normas de la agencia. No permitimos que nadie lo sepa todo, lo que implica que todos tenemos que trabajar en equipo.
+Speech_0009L=FISHER- Aunque vaya a estar solo ahí fuera.
+Speech_0010L=LAMBERT- Tus transmisiones se harán con más medios de los que imaginas. Y nosotros estaremos conectados a través de tu auricular y el SATÉLITE OPERACIONAL.
+Speech_0011L=FISHER- ¿Y es así como se hacen los entrenamientos?
+Speech_0012L=LAMBERT- Sí. Siento que tengas que hacerlo todo tan rápido, sé que te has estado cuidando.
+Speech_0013L=FISHER- Llevo fuera de esto muchos años.
+Speech_0014L=LAMBERT- Claro. Pero este oficio es algo que no se olvida, como montar en bici.
+Speech_0015L=FISHER- O como llevar tacones.
+Speech_0016L=LAMBERT- (risita) Mm. Ten cuidado, Fisher, todo lo que digamos está siendo escuchado. Ya sabes lo nervioso que se pone el jefe con lo de ejercer la Quinta Libertad. 
+Speech_0017L=FISHER- Seré bueno.
+Speech_0018L=LAMBERT- Mejor que bueno. El Third Echelon es una nueva iniciativa, el papel que las operaciones de la inteligencia agresiva desempeñen en el futuro de la NSA, dependerán en gran medida de tu trabajo. Te veré cuando llegues.
+
+
+Speech_0041L=LAMBERT- ¡Maldita sea, Fisher! ¡¡Me he complicado la vida para tenerte en este destacamento!! ¿Quién demonios crees que eres? Estás despedido. Estás fuera de la agencia. Fin del juego.
+
+[P_0_0_2_Training_T2_Comms]
+
+[P_0_0_2_Training_T2_Desc]
+Training_0033L=Mueve el ratón para que Sam mire a su alrededor.
+Training_0035L=Para restablecer la cámara detrás de Sam, pulsa X.
+Training_0036L=Utiliza las teclas de movimiento (W, S, A, D) para mover a Sam. Utiliza la rueda del ratón para cambiar la velocidad de movimiento de Sam.
+Training_0001L=Pulsa Saltar (Mayús) junto al borde de una cornisa para agarrarte a ella.
+Training_0041L=Caminas a una velocidad predeterminada. Para aumentar la velocid de Sam, utiliza la tecla acelerar paso (rueda del ratón hacia arriba), y para que Sam camine mas despacio, utiliza la tecla decelerar paso (rueda del ratón hacia abajo).
+Training_0005L=Si te acercas a una escalera o saltas sobre ella, empezarás a subir por ella.
+Training_0009L=Para utilizar una tirolina, colócate debajo de ella y pulsa Saltar (Mayús).
+Training_0012L=Para trepar por una tubería o una viga vertical sigue el mismo procedimiento que para subir por una escalera.
+Training_0039L=Si Sam se encuentra en un pasillo estrecho puede realizar un salto con las piernas abiertas.
+Training_0040L=Para realizar un salto con las piernas abiertas, acércate a una pared y pulsa Saltar (Mayús). Cuando hayas alcanzado la máxima altura del salto, pulsa la tecla Mayús de nuevo y mantenla pulsada.
+Training_0014L=Para colgarte de una tubería o de una viga, pulsa Saltar (Mayús).
+Training_0025L=Para agacharte, pulsa (C). Sam se moverá más lentamente y más silenciosamente mientras está agachado.
+Training_0017L=Para que seas menos visible y para que puedas pasar por encima de obstáculos mientras estás colgado de una tubería, pulsa Agacharse (C) y Sam subirá las piernas.
+Training_0032L=Para que Sam se pegue a la pared, ponte de frente a la pared y pulsa Q. Cuando Sam se aproxima a una esquina, automáticamente echa una ojeada tras la esquina. Puede disparar mientras tanto. Pulsa Q por segunda vez para volver a la pared. 
+Training_0023L=Si Sam tiene que subirse a una cornisa muy alta puede saltar desde una superficie cercana.
+Training_0024L=Intenta colocarte cerca de una de las paredes laterales. Pulsa Saltar (Mayús) y, mientras estés en el aire, pulsa Saltar de nuevo.
+Training_0028L=El procedimiento para trepar por una valla o una reja es el mismo que para subir por una escalera o trepar por una tubería.
+

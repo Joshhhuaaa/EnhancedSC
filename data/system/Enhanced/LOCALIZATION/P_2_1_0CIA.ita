@@ -1,0 +1,46 @@
+[P_2_1_0_CIA_BasementTech]
+
+[P_2_1_0_CIA_BlackDude]
+
+[P_2_1_0_CIA_Comms]
+Speech_0045L=LAMBERT- ^ ora di tornare al lavoro, Fisher. E ricordati: non possiamo permetterci delle vittime. L'NSA non è operativa negli Stati Uniti. Non spiamo le altre agenzie.
+Goal_0046L=Accedi al server principale della CIA per individuare la fuga d'informazioni.
+Goal_0047L=Accedi al server principale della CIA.
+Goal_0048L=Se muore anche solo un agente, la missione fallirà.      
+Goal_0049L=Se muoiono degli agenti, la missione fallirà.     
+Note_0050L=Un blocco delle ventole del sistema di aerazione offre la possibilità di un'entrata furtiva.
+Note_0068L=Hai equipaggiato il Visore termico.
+Speech_0002L=FISHER- Sarà come se non ci fossi.
+Speech_0003L=LAMBERT- Bene. Per tutta la missione, dovrai essere come inesistente. Abbiamo sincronizzato un timer sul tuo OPSAT per segnalarti quando si bloccheranno le ventole del sistema di aerazione. Solo allora ti infiltrerai! 
+Speech_0017L=LAMBERT- Dannazione! Devi trovare un'alternativa al condotto di ventilazione: la ventola è tornata in funzione!
+Note_0052L=Il sistema d'aerazione non è più un punto sicuro di penetrazione.
+Note_0066L=Hai equipaggiato il Visore termico.
+
+[P_2_1_0_CIA_LevelChange]
+
+[P_2_1_0_CIA_Levelpattern]
+Speech_0001L=LAMBERT- Santiddio, Fisher! Sei forse impazzito? Sono senza parole. La missione è fallita. Vattene da lì! Il tuo compito è finito.
+
+[P_2_1_0_CIA_Shaken]
+Speech_0001L=(null)
+Speech_0003L=(null)
+Speech_0007L=(null)
+Speech_0009L=(null)
+Speech_0011L=(null)
+
+[P_2_1_0_CIA_StairGuard]
+
+[P_2_1_0_CIA_Suspicions]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0013L=(null)
+Speech_0014L=(null)
+Speech_0015L=(null)
+Speech_0016L=(null)
+Speech_0017L=(null)
+Speech_0018L=(null)
+Speech_0019L=(null)
+Speech_0020L=(null)
+Speech_0021L=(null)
+Speech_0022L=(null)
+

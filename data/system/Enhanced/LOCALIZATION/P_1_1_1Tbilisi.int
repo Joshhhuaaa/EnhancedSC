@@ -1,0 +1,93 @@
+[P_1_1_1_Tbilisi_BGAnton]
+
+[P_1_1_1_Tbilisi_BGLazar]
+
+[P_1_1_1_Tbilisi_BGOsip]
+
+[P_1_1_1_Tbilisi_BGQuarterBack]
+
+[P_1_1_1_Tbilisi_BGTaras]
+
+[P_1_1_1_Tbilisi_BGVenedict]
+
+[P_1_1_1_Tbilisi_Clint]
+
+[P_1_1_1_Tbilisi_DrunkTicker]
+
+[P_1_1_1_Tbilisi_GrinkosMen]
+Speech_0001L=Put Grinko on, etc
+Speech_0017L=Did you check under the bed?
+Speech_0019L=Yes, I'm telling you, there's nothing else here.
+Speech_0011L=Grinko says to do a final sweep and then wrap it up.
+Speech_0012L=We've checked everywhere, the place is clean.
+Speech_0013L=Don't cross Grinko.
+
+[P_1_1_1_Tbilisi_LambertComms]
+Speech_0026L=LAMBERT - That was pretty tight. You still breathing?
+Speech_0027L=FISHER - Doing my best.
+Speech_0028L=LAMBERT - Good, Blaustein's black box is your next objective. If he's running standard Agency tradecraft, you'll find the box behind a fake bookshelf or wall panel.
+Goal_0079L=Find Gurgenidze's dead drop in Morevi square to figure out how to get into the Police Precinct.
+Goal_0092L=Find Gurgenidze's dead drop
+Speech_0036L=LAMBERT - Dang.
+Speech_0038L=FISHER - What's the news?
+Speech_0039L=LAMBERT - Blaustein's heart stopped beating forty-three hours ago.
+Speech_0067L=FISHER - Any reason the CIA wouldn't know about this?
+Speech_0068L=LAMBERT- Nope.
+Speech_0069L=FISHER- Nice of them to share.
+Speech_0070L=LAMBERT- The subdermal went offline six hours after he died. Last active position was in a police station a few blocks away. Check your OPSAT.
+Speech_0040L=LAMBERT- Fisher, I'm rescinding my street level restriction. We've been monitoring the T'Bilisi police radio. These cops are crooked as a Virginia fence. They're not gonna want any more international attention than we do. Every road is open to you. Do whatever you gotta to find those missing spooks.
+Speech_0045L=LAMBERT - Dammit Sam, this mission is too sensitive to have you wandering around on the streets in public. I'm pulling the plug. The mission's over.
+Goal_0082L=Use the info in Gurgenidze's computer to gain access to the Police Precinct.
+Goal_0093L=Get into the Police Precinct
+Speech_0083L=LAMBERT - You know you just gunned down a civilian, right? One more mistake like that and the mission's finished.
+Speech_0084L=LAMBERT - Dammit Fisher, we can't keep covering up these civilian corpses. Maybe you weren't the agent we were looking for. You and this mission are finished.
+
+[P_1_1_1_Tbilisi_LoneTeleport]
+
+[P_1_1_1_Tbilisi_Sniper]
+
+[P_1_1_1_Tbilisi_TravelGoals]
+Goal_0001L=Touching the street will result in Mission Failure.
+Goal_0002L=Stay off the streets
+Goal_0003L=Killing civilians will result in Mission Failure.
+Goal_0004L=Don't kill any civilians.
+Goal_0005L=Find the black box hidden in Blaustein's apartment.
+Goal_0006L=Find the black box.
+Goal_0007L=Rendezvous with local NSA informant Thomas Gurgenidze for information on Blaustein's area of operation.
+
+
+Goal_0008L=Meet the contact
+Note_0009L=Blaustein's black box may be behind a fake painting or wall panel.
+
+[P_1_1_2_BreakWindow]
+
+[P_1_1_2_Tbilisi_FirstAlarm]
+Speech_0001L=What do you think youre doing. Prison cells dont come cheap these days. 
+Speech_0002L=The real estates closer to your rent in the morgue.
+Speech_0003L=Slabs are going for cheap.
+Speech_0004L=Yeah, I think we could set you up with a slab real easy.
+Speech_0005L=Ive done nothing. Please.
+Speech_0006L=Nothing? How about drunk and disorderly? Assaulting a police officer, slandering the badge.
+Speech_0007L=You said we associated with criminals.
+Speech_0008L=Then arrest me, I must sleep.
+Speech_0009L=Werent you listening?
+Speech_0010L=The rents gone up in jail.
+Speech_0011L=You want to die tonight, thats free. You want to sleep tonight, itll cost you 100 lari.
+Speech_0012L=Please, I dont...I dont....eeuuh
+Speech_0014L=Ugh, now what are we going to do with him?
+Speech_0015L=Check his pockets, I'll radio HQ.
+Speech_0016L=Sure.
+Speech_0019L=Unit Three to dispatch, we have a 10-53, possible assault, can you send an ambulance?
+Speech_0020L=INTERCEPT - Copy that, unit three, but we're dealing with a warehouse fire so expect delay.
+Speech_0021L=Roger that, dispatch. Well wait with the victim. Unit Three out.
+Speech_0026L=Assault?
+Speech_0027L=Something we can pin on Kosta.
+Speech_0028L=Good thinking.
+Speech_0022L=INTERCEPT - We've got a civilian report of a heavily armed man, doesn't sound like one of our associates. Cherkezi, I want you and your men to check it out.
+
+[P_1_1_2_Tbilisi_MaximWatch]
+
+[P_1_1_2_Tbilisi_SecondAlarm]
+
+[P_1_1_2_Tbilisi_ThirdAlarm]
+

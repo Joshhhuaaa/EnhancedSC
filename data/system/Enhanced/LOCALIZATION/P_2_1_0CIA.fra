@@ -1,0 +1,46 @@
+[P_2_1_0_CIA_BasementTech]
+
+[P_2_1_0_CIA_BlackDude]
+
+[P_2_1_0_CIA_Comms]
+Speech_0045L=LAMBERT- ª vous de jouer, Fisher. Et je vous le répète : on ne peut pas se permettre de victimes. La NSA n'opère pas aux États-Unis. On n'espionne pas les autres agences.
+Goal_0046L=Accédez au serveur central de la CIA afin de repérer d'où vient la fuite.
+Goal_0047L=Accédez au serveur central de la CIA.
+Goal_0048L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.                                                           
+Goal_0049L=Mission terminée si vous tuez du personnel.
+Note_0050L=Une pause dans le fonctionnement de l'aérateur vous permettra d'entrer discrètement. 
+Note_0068L=Vous êtes désormais équipé de lunettes de vision thermique. 
+Speech_0002L=FISHER- Je suis pas là.
+Speech_0003L=LAMBERT- C'est ça. Vous n'existez plus jusqu'à la fin de la mission. On a synchronisé le minuteur de votre montre-terminal sur une pause dans les ventilateurs du système d'aération. Profitez de ce créneau pour votre insertion.
+Speech_0017L=LAMBERT- Bon sang ! Vous allez devoir entrer par un autre endroit que la bouche d'aération. Le ventilateur vient de repartir.
+Note_0052L=Le conduit d'air conditionné ne se prête plus à une insertion.                                                                    
+Note_0066L=Vous êtes désormais équipé de lunettes de vision thermique. 
+
+[P_2_1_0_CIA_LevelChange]
+
+[P_2_1_0_CIA_Levelpattern]
+Speech_0001L=LAMBERT- Nom de Dieu, Fisher, vous êtes devenu fou ? Je ne sais pas quoi vous dire. La mission est terminée. Sortez de là, vous êtes viré.
+
+[P_2_1_0_CIA_Shaken]
+Speech_0001L=(null)
+Speech_0003L=(null)
+Speech_0007L=(null)
+Speech_0009L=(null)
+Speech_0011L=(null)
+
+[P_2_1_0_CIA_StairGuard]
+
+[P_2_1_0_CIA_Suspicions]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0013L=(null)
+Speech_0014L=(null)
+Speech_0015L=(null)
+Speech_0016L=(null)
+Speech_0017L=(null)
+Speech_0018L=(null)
+Speech_0019L=(null)
+Speech_0020L=(null)
+Speech_0021L=(null)
+Speech_0022L=(null)
+

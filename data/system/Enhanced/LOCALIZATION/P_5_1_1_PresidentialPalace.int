@@ -1,0 +1,67 @@
+[P_5_1_AlarmLaserOne]
+
+[P_5_1_AlarmLaserThree]
+
+[P_5_1_AlarmLaserTwo]
+
+[P_5_1_CanOpenerGuy]
+
+[P_5_1_GallerySweep]
+
+[P_5_1_IntroCall]
+Speech_0001L=LAMBERT- Welcome back to Georgia, Fisher.  Our cleanest path to the Ark is President Cristavi's records.  Details on you OPSAT.
+Goal_0011L=Recover the Ark Interrogation File, the record of an interrogation conducted by Georgian agents representing current Georgian President Cristavi.  The file details a interrogation of one of Nikoladze's high-ranking mercenaries, possibly revealing the identity of "The Ark."
+Goal_0012L=Recover the Ark Interrogation File
+Speech_0006L=FISHER- What if Cristavi gets in my way?
+Speech_0007L=LAMBERT- Don't touch him.  He's copacetic with the CIA.  If Cristavi dies, the mission's over.
+Note_0013L=Nikoladze's successor, President Varlam Cristavi has taken residence in the Palace.  The death of President Cristavi will result in mission failure.
+
+[P_5_1_LambertComments]
+Speech_0001L=FISHER - Those aren't palace guards.  Some kind of special forces.
+Speech_0002L=LAMBERT - Georgian Elite, probably Cristavi's men.  Which would suggest Nikoladze is local.
+Speech_0003L=FISHER- Does that effect my game?
+Speech_0004L=LAMBERT- No, find those interrogation files.  And Cristavi's men aren't going to be much friendlier than Nikoladze's.  You're authorized for lethal force.
+
+[P_5_1_LaptopUsed]
+Speech_0006L=LAMBERT- I hate this kind of thing.
+Speech_0007L=FISHER- What do you have?
+Speech_0008L=LAMBERT- Interrogation, torture, and... Oh christ.
+Speech_0009L=FISHER- What?
+Speech_0010L=LAMBERT- The Ark is a SADM.
+Speech_0011L=FISHER - A what?
+Speech_0012L=LAMBERT- A Special Atomic Demolition Munitions.
+Speech_0013L=FISHER- You mean a nuclear suitcase bomb?
+Speech_0014L=LAMBERT- Yeah.  I'll get back to you.
+Speech_0015L=LAMBERT- The Ark is the mission, Fisher.  Get it.  It's in a safe inside a vault in the library, locked by scanner to Nikoladze's retina.
+Speech_0016L=FISHER- So I'm going to need Nikoladze alive to get the Ark.
+Speech_0017L=LAMBERT- That's right.
+Goal_0003L=Use Nikoladze's retina to unlock the safe inside the vault in the library.
+Goal_0020L=Use Nikoladze to open the retinal safe.
+Goal_0004L=Retrieve the Ark from the safe inside a vault in the library.
+Goal_0021L=Obtain the Ark.
+Goal_0018L=The death of Nikoladze before retrieval of the Ark will result in mission failure.
+Goal_0022L=Additional objectives pending.
+
+[P_5_1_ObjAccessDone]
+Speech_0002L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+
+[P_5_1_SnipersGarden]
+Speech_0001L=GUARD 1 - Avtandil.  Why don't you clean up after your dog?
+Speech_0002L=GUARD 2 - Who is that?  Get that damn spotlight out of my eyes you filthy sniper.
+Speech_0003L=GUARD 3 - Avtandil, Bandry.  Keep the chitchat off the airwaves.
+Speech_0004L=GUARD 1 - Yes, sir.
+Speech_0005L=GUARD 2 - Sorry, sir.
+
+[P_5_1_TensionPreLaptop]
+Speech_0001L=(null)
+
+[P_5_1_WarpNextLevel]
+

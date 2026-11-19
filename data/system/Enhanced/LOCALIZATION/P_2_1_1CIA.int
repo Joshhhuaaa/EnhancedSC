@@ -1,0 +1,64 @@
+[P_2_1_1_CIA_AmbientVoice]
+
+[P_2_1_1_CIA_BasementSecurity]
+
+[P_2_1_1_CIA_BreakRoom]
+Speech_0001L=(null)
+Speech_0003L=(null)
+
+[P_2_1_1_CIA_Comms]
+Goal_0069L=Retrieve the SC-20K from the storage room behind the battery generator backup.
+Goal_0070L=Retrieve the SC-20K.
+Speech_0053L=LAMBERT -  Just got word from our man inside, he says your SC-20K's in place.  You can retrieve it in the storage room behind the generator backup.
+Speech_0054L=FISHER -  Goody.
+Speech_0055L=LAMBERT -  I'd be ignorant not to arm you, but keep it holstered.  One agency fatality means the mission's over.
+Speech_0058L=LAMBERT -  Fisher, GPS shows you within sight of the server.  Grímsdóttir's standing by, she'll be ready to trace the leak soon as you can get us access.
+Goal_0066L=Tap Dougherty's computer to trace the intelligence leak to the Georgians.
+Goal_0067L=Tap Dougherty's computer.
+Note_0068L=The door override code for the weapons testing department is 110700.
+Speech_0024L=FISHER -  All right, Lambert, we're in.
+Speech_0059L=LAMBERT -  Good.  Grim?
+Speech_0063L=GRIMSDOTTIR -  I'm inside.  Just... there.  The leak is a low security PC registered to one Mitchell Dougherty.
+Speech_0064L=LAMBERT -  Great.   Dougherty's PC is your new objective, Fisher.  I'll upload the details to your OPSAT.
+
+[P_2_1_1_CIA_CpuRoomBackup]
+
+[P_2_1_1_CIA_Doorfix]
+Speech_0010L=(null)
+Speech_0011L=(null)
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+
+[P_2_1_1_CIA_GuardPost]
+
+[P_2_1_1_CIA_LevelChange]
+
+[P_2_1_1_CIA_LevelOBJS]
+Goal_0001L=Access the CIA central server to identify and locate the information leak.
+Goal_0002L=Access the CIA central server.
+Goal_0003L=Any agency fatalities will result in mission failure.
+Goal_0004L=Agency fatalities will result in mission failure.
+Note_0005L=A pause in the ventilation system fan will present an opportunity for a more stealthy insertion.
+
+[P_2_1_1_CIA_Levelpattern]
+Speech_0001L=LAMBERT - Good lord fisher, have you gone mad? I don't know what to say. The mission's over. Get out of there, you're finished.
+
+[P_2_1_1_CIA_OutOfElevator]
+
+[P_2_1_1_CIA_PhoneCall]
+Speech_0001L=(null)
+
+[P_2_1_1_CIA_PowerTech]
+Speech_0001L=(null)
+
+[P_2_1_1_CIA_PowerTechBackup]
+
+[P_2_1_1CIA_Walkby1]
+

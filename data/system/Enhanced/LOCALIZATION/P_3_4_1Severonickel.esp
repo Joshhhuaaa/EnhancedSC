@@ -1,0 +1,91 @@
+[P_3_4_1_Sev_LambertOrdersB]
+
+[P_3_4_1_Sev_SatAlarm]
+
+[P_3_4_1_Sev_SkycarTech]
+
+[P_3_4_1_Sev_TowerGuard]
+Speech_0001L=(null)
+
+[P_3_4_1_Sev_UPSInterrogation]
+Speech_0001L=TECHNICIAN - Ah! Help!
+Speech_0002L=FISHER - Shhh. Door code. UPS room. What is it?
+Speech_0003L=TECHNICIAN - No. I will not tell you.
+Speech_0004L=FISHER - That isnt how this works Evgeny. Tell me the door code. Now!
+Speech_0005L=TECHNICIAN - Never. I am the only one who knows it. If you kill me you will never get in that room.
+Speech_0006L=FISHER - A door wont stop me Evgeny. But if you give me the code, you might be able to convince me not to hurt you.
+Speech_0007L=TECHNICIAN - I am more afraid of Philip Masse than of you.
+Speech_0008L=FISHER - Are you not aware of your immediate predicament?
+Speech_0009L=TECHNICIAN - Do as you will. I will not cooperate.
+Speech_0010L=FISHER - Fine. Ill do it the hard way.
+
+[P_3_4_1_Sev_Wilkes]
+Speech_0001L=WILKES- Man, Im gonna hate to leave her.
+Speech_0002L=FISHER- Who?
+Speech_0003L=WILKES- My Lada.
+Speech_0004L=FISHER- Itll be sad to see her go.
+Speech_0005L=WILKES- Oh well. Were men of danger; we cant afford to get emotional.
+Speech_0006L=FISHER- Ill see you in the Osprey?
+Speech_0007L=WILKES- Yeah, down at the smelting plant. Good luck.
+
+[P_3_4_1Sev_2]
+Speech_0005L=LAMBERT- Grimsdottir pegged this place, Severonickel is Nikoladze's information war room. So we need to flatten it.
+Speech_0008L=FISHER- So why send me in? Thats what god invented smart missiles for.
+Speech_0009L=LAMBERT- Because we need a sample of Masse's code. You've got the objectives on your OPSAT. Be good.
+Goal_0020L=Entra en las instalaciones del sat lite.
+Goal_-001L=(null)
+Goal_0021L=Destruye el receptor v a sat lite antes de que suene la alarma.
+Goal_-001L=(null)
+Goal_0022L=Baja a la planta de fundici n de Severonickel.
+Goal_-001L=(null)
+Speech_0023L=LAMBERT- Fisher, Grim tiene un plan para extraer el transmisor v a sat lite. 
+Speech_0024L=FISHER- Delante de ti. El UPS?
+Speech_0025L=GRIMSDOTTIR- Eso es, para que parezca un accidente.
+Speech_0032L=LAMBERT- Detalles en tu SAT LITE OPERACIONAL.
+Goal_0035L=Activa el generador de reserva del edificio.
+Goal_-001L=(null)
+Goal_0036L=Desconecta el suministro continuo de energ a en la sala del servidor.
+Goal_-001L=(null)
+Goal_0037L=Neutraliza al guardia de la sala de comunicaciones.
+Goal_-001L=(null)
+Goal_0038L=Dispara la alarma general. La transmisi n de la alarma crear un pico de energ a que destruir el transmisor de enlace ascendente.
+Goal_-001L=(null)
+Note_0049L=Algunos cables de alimentaci n conectan el UPS con el generador de reserva. 
+Speech_0041L=LAMBERT- Fisher, tienes a un Coronel georgiano llamado Alekseevich acerc ndose a ti.
+Speech_0042L=FISHER- Es un objetivo?
+Speech_0044L=LAMBERT- Al contrario. Mantente alejado de l hasta que tengas a Masse. No mates a Alekseevich, ni siquiera dejes que te vea.
+Goal_0045L=No te cruces con el coronel Alekseevich de ninguna manera.
+Goal_-001L=(null)
+Speech_0046L=LAMBERT- S que te has enterado de eso, Fisher. Aseg rate de subirte a ese telef rico. 
+Speech_0047L=FISHER- Voy para all .
+Goal_0048L=Viaja de poliz n en el telef rico.
+Goal_-001L=(null)
+
+[P_3_4_1Sev_3]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+Speech_0010L=(null)
+Speech_0011L=(null)
+Speech_0012L=(null)
+Speech_0013L=(null)
+Speech_0014L=(null)
+Speech_0015L=(null)
+Speech_0016L=(null)
+Speech_0017L=(null)
+Speech_0018L=(null)
+Speech_0019L=(null)
+Speech_0020L=(null)
+Speech_0021L=(null)
+Speech_0022L=(null)
+Speech_0023L=(null)
+Speech_0024L=(null)
+Speech_0025L=(null)
+Speech_0026L=(null)
+

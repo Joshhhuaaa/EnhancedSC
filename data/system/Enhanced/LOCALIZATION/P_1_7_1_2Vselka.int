@@ -1,0 +1,68 @@
+[P_1_7_1_2_BeforeCargo]
+
+[P_1_7_1_2_BottomThree]
+
+[P_1_7_1_2_BreachTeam]
+
+[P_1_7_1_2_BridgeLazies]
+
+[P_1_7_1_2_CargoGuys]
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+
+[P_1_7_1_2_DormsTeam]
+
+[P_1_7_1_2_FirstPatrol]
+
+[P_1_7_1_2_Flashers]
+
+[P_1_7_1_2_GoodDorms]
+
+[P_1_7_1_2_Interro]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+
+[P_1_7_1_2_Kitchen]
+
+[P_1_7_1_2_LambertGoals]
+Goal_0039L=Unlock the access to the lower decks.
+Goal_0040L=Unlock the access to the lower decks.
+Goal_0018L=Tap into the Vselka's central server.
+Goal_0019L=Access the Vselka's server.
+Note_0042L=The Vselka's servers are located on the lower decks.
+Note_0043L=The lower decks access controls are located on the bridge.
+Speech_0020L=LAMBERT - Fisher. Grimsdottir needs you to get inside the communication room. There's a central server inside you'll need to tap into.
+Speech_0021L=FISHER - Can I ask why?
+Speech_0022L=LAMBERT - As long as you don't expect an answer. Nature of the agency. Be good.
+Speech_0037L=LAMBERT - Okay, we've got the signal. Can you trace it Grim?
+Speech_0038L=GRIMSTODDIR - I might even be able to read it. Looks like a video signal. Yeah, there.
+Speech_0025L=FISHER - Lambert?
+Speech_0028L=LAMBERT - Fantastic. Fisher, time for you to make yourself scarce.
+Note_0032L=The submarine seems to have submerged.
+Goal_0033L=Initiate a launch sequence for a torpedo.
+Goal_0034L=Initiate a launch sequence for a torpedo.
+Goal_0035L=Exfiltrate the submarine through a torpedo hatch.
+Goal_0036L=Exfiltrate the submarine.
+
+[P_1_7_1_2_PreControl]
+
+[P_1_7_1_2_TorpedoDefendA]
+
+[P_1_7_1_2_TorpedoDefendC]
+Speech_0001L=EX-SPETSNAZ 1 - Requesting backup!
+Speech_0002L=EX-SPETSNAZ 2 - Acknowledged.
+
+[P_1_7_1_2_TorpedoGizmo]
+Speech_0001L=LAMBERT - Watch out Fisher, you've got incoming!
+Speech_0002L=FISHER - You sound surprised.
+
+[P_1_7_1_2_Trapped]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+

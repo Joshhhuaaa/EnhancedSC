@@ -1,0 +1,123 @@
+[P_3_2_1_NPP_CameraAscension]
+Speech_0001L=RSOLD- The automated cameras have detected something outside.  The trapdoor has been closed automatically.
+
+[P_3_2_1_NPP_CatwalkGuards]
+Speech_0001L=RSOLD -  Intruder outside the main building!
+
+[P_3_2_1_NPP_ElevatorMonkeys]
+Speech_0001L=PLANT21A: ...En los ochenta venían soldados a la central. Escoltaban a científicos militares, creo.
+Speech_0002L=PLANT21B: Eso era en los ochenta.
+Speech_0003L=PLANT21A: Y se trataba sólo de una docena de soldados.
+Speech_0004L=PLANT21B: Y no he visto ningún científico. Aunque sus papeles están en orden.
+Speech_0005L=PLANT21A: Supongo. Pero es raro.
+Speech_0006L=PLANT21B: Si nuestros militares necesitan la central, bien. Yo no discuto con hombres armados.
+Speech_0007L=PLANT21A: Tengo que irme. Nos vemos.
+Speech_0008L=PLANT21B: Claro, hasta luego.
+
+[P_3_2_1_NPP_EmployeeEvac1]
+
+[P_3_2_1_NPP_EmployeeEvac2]
+
+[P_3_2_1_NPP_EmployeeEvac3]
+
+[P_3_2_1_NPP_EmployeeEvac4]
+
+[P_3_2_1_NPP_EmployeeEvac5]
+
+[P_3_2_1_NPP_EmployeeEvac6]
+
+[P_3_2_1_NPP_EmployeeEvac7]
+
+[P_3_2_1_NPP_EmployeeEvac8]
+
+[P_3_2_1_NPP_HallwayAlarm]
+
+[P_3_2_1_NPP_LambertComms]
+Speech_0001L=FISHER:¿Le has echado un vistazo a esos fiambres, Lambert?
+Speech_0002L=LAMBERT: Sí. ¿Esos uniformes parecen tan rusos en persona como a través de las cámaras?
+Speech_0003L=FISHER: ¿Puedes pensar en alguna buena razón para que el ejército ruso se encuentre aquí?
+Speech_0004L=LAMBERT: Ninguna que me convenza.
+Speech_0027L=LAMBERT -  All right, Fisher, we're hunting an antenna.  You're gonna have to cut down on the background noise before we'll be able to pull any electronic intell out of the ether, hence the meltdown alert.  Details on your OPSAT.
+Goal_0020L=Infíltrate en la Sala de barras de refrigeración y dispara la alerta de fusión.
+Goal_0024L=Dispara la alerta de fusión de la Sala de barras de refrigeración.
+Goal_0021L=Localiza el repetidor por microondas de los georgianos.
+Goal_0025L=Busca el repetidor por microondas.
+Goal_0022L=Pincha el repetidor por microondas de los georgianos.
+Goal_0026L=Pincha el repetidor por microondas.
+Note_0023L=La alerta de fusión anulará todas las cámaras de seguridad.
+Speech_0007L=LAMBERT: Adelante. Alrededor de dos tercios de Nadezhda siguen activos, suministrando energía a la Madre Rusia. Así que cuidado con los daños colaterales.
+Speech_0008L=FISHER: ¿Por qué iban los rusos a permitir que la gente de Nikoladze utilice la central?
+Speech_0009L=LAMBERT: Nosotros nos encargamos de la política, Fisher. Tu misión es la antena.
+Note_0011L=Hay civiles trabajando en la central nuclear. Evita daños colaterales.
+Speech_0006L=LAMBERT: Vaya, Fisher. Esos empleados son civiles. Estamos metiendo la pata. No podemos permitirnos hacer peor las cosas.
+Speech_0005L=LAMBERT: Dios Santo, Fisher. Deja de matar civiles. Tú no tienes que preocuparte de la parte política, pero yo sí, y nuestra relación con Rusia no es buena. Un error más como este y la misión habrá acabado.
+Speech_0014L=LAMBERT: Maldita sea, Fisher. No podemos seguir ocultando los cadáveres de estos civiles. Voy a sacarte de ahí antes de que empeores aun más nuestra relación con Rusia. La misión ha acabado.
+Speech_0015L=LAMBERT: Las tropas rusas están ignorando la alarma.
+Speech_0016L=FISHER: ¿Crees que saben que es una trampa?
+Speech_0017L=LAMBERT: O eso o es que les pagan un montón de dinero. Hay una gran actividad alrededor de los trenes de evacuación residual. Te mantendré informado.
+Speech_0018L=LAMBERT- Nom de Dieu, mais à quoi vous jouez, Fisher ? Vous connaissez l'importance de cette mission. Comment avez-vous pu faire ça ? Votre mission est terminée.
+Speech_0019L=LAMBERT: De acuerdo, Fisher, estamos buscando otro repetidor. Tendrás que reducir el ruido de fondo antes de que podamos extraer alguna información del éter. Esa es la razón de la alerta de fusión. Detalles en tu SATÉLITE OPERACIONAL. 
+
+[P_3_2_1_NPP_MeltdownAlert]
+Speech_0002L=Meltdown immenent.  Evacuate personnel.
+Speech_0005L=(null)
+Speech_0001L=Cooling system at 25
+Speech_0003L=Cooling system at 50
+Speech_0004L=Cooling system at 75
+
+[P_3_2_1_NPP_MeltdownHalfway]
+Speech_0001L=RSOLD28: (estático) ...Tengo a un empleado de la central histérico por una posible fusión. Fyodor y yo nos dirigimos a la sala de barras de refrigeración para ver lo que pasa.
+
+[P_3_2_1_NPP_MeltdownRoomAlarm]
+
+[P_3_2_1_NPP_MeltdownRoomEmp]
+
+[P_3_2_1_NPP_OutsideMaxNPCFilter]
+
+[P_3_2_1_NPP_Piston]
+Speech_0003L=ESFIR -  Oh, right Lev.  I'll do that straight away.
+Speech_0005L=ESFIR -  Consider it done.
+Goal_0006L=Obtén el código de la Sala de barras de refrigeración del técnico mercenario "Esfir".
+Goal_0023L=(null)
+Speech_0001L=TECH24: Oh, vale, Lev. Ahora mismo lo hago.
+Speech_0002L=TECH24: Dalo por hecho. 
+
+[P_3_2_1_NPP_PistonEmployee]
+Speech_0001L=PLANT24: Eh Esfir, te estaba buscando. Te has deshecho de ese FlashRAM con el código de acceso a la sala de barras de refrigeración, ¿verdad?
+Speech_0002L=PLANT24: Tienes que hacerlo. Si alguien averigua que te lo he dado, me echan.
+
+[P_3_2_1_NPP_PistonHostiles]
+
+[P_3_2_1_NPP_PistonInterro]
+Speech_0007L=FISHER: Eh, Esfir, te estaba buscando.
+Speech_0008L=TECH24: ¿Qué demonios...?
+Speech_0009L=FISHER: (interrumpiendo) No te muevas hasta que oigas una pregunta. Tengo que entrar en la Sala de control de refrigeración.
+Speech_0010L=TECH24: No sé...(¡ah!)
+Speech_0011L=FISHER: Espera a la pregunta. ¿Preparado? Ahí va: ¿cuál es el código de acceso de la sala?
+Speech_0012L=TECH24: 560627
+Note_0023L=The Cooling Rod Control Room access code is 560627.
+Speech_0013L=FISHER: Bien.  
+Speech_0014L=FISHER: ¿Cuál es tu relación con los militares? 
+Speech_0015L=TECH24: ¿Qué? ¡No me hagas daño! No entiendo.
+Speech_0016L=FISHER: Este lugar está lleno de soldados rusos. ¿Qué están haciendo aquí? 
+Speech_0017L=TECH24: No lo sé. Esto es Rusia. Tal vez vivan aquí.
+Speech_0018L=FISHER: No eres de gran ayuda.
+Speech_0019L=TECH24: Por favor, no me hagas daño.
+Speech_0020L=TECH24: Eso es todo lo que sé, lo juro.
+Speech_0021L=TECH24: No me mates. 
+Note_0022L=El código de la Sala de barras de refrigeración es 56027.
+
+[P_3_2_1_NPP_Reinforcements1]
+
+[P_3_2_1_NPP_Reinforcements2]
+
+[P_3_2_1_NPP_RoofTop]
+Speech_0001L=RSOLD23A: ...bueno, si alguien resulta demasiado sospechoso, podemos tirarle al lago.
+Speech_0002L=RSOLD23B: Supongo que nadie va a buscarles en esta enorme nada.
+Speech_0003L=RSOLD23A: Tengo que volver a mi puesto.
+Speech_0004L=RSOLD23B: Vale, más tarde.
+
+[P_3_2_1_NPP_Shpdoinkle]
+
+[P_3_2_1_NPP_StairCrash]
+

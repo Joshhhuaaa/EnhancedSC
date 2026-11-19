@@ -1,0 +1,121 @@
+[P_3_2_1_NPP_CameraAscension]
+Speech_0001L=RSOLD- The automated cameras have detected something outside.  The trapdoor has been closed automatically.
+
+[P_3_2_1_NPP_CatwalkGuards]
+Speech_0001L=RSOLD -  Intruder outside the main building!
+
+[P_3_2_1_NPP_ElevatorMonkeys]
+Speech_0001L=PLANT EMPLOYEE A -  ...We had soldiers come to the plant in the eighties.  Escorting military scientists, I think.
+Speech_0002L=PLANT EMPLOYEE B -  That was the eighties.
+Speech_0003L=PLANT EMPLOYEE A -  And it was only a dozen soldiers.
+Speech_0004L=PLANT EMPLOYEE B -  And I haven't seen any scientists.  But their paper work is in order.
+Speech_0005L=PLANT EMPLOYEE A -  I guess.  But it's strange.
+Speech_0006L=PLANT EMPLOYEE B -  If our military needs the plant, fine.  I don't argue with armed men.
+Speech_0007L=PLANT EMPLOYEE B -  I gotta take off, see you around.
+Speech_0008L=PLANT EMPLOYEE A -  Sure, see you later.
+
+[P_3_2_1_NPP_EmployeeEvac1]
+
+[P_3_2_1_NPP_EmployeeEvac2]
+
+[P_3_2_1_NPP_EmployeeEvac3]
+
+[P_3_2_1_NPP_EmployeeEvac4]
+
+[P_3_2_1_NPP_EmployeeEvac5]
+
+[P_3_2_1_NPP_EmployeeEvac6]
+
+[P_3_2_1_NPP_EmployeeEvac7]
+
+[P_3_2_1_NPP_EmployeeEvac8]
+
+[P_3_2_1_NPP_HallwayAlarm]
+
+[P_3_2_1_NPP_LambertComms]
+Speech_0001L=FISHER- Vous avez vu les macchabées, Lambert ?
+Speech_0002L=LAMBERT- Ouais. Les uniformes avaient l'air aussi russes en vrai qu'à l'image ?
+Speech_0003L=FISHER- Vous avez des explications à la présence de l'armée russe ici ?
+Speech_0004L=LAMBERT- Aucune qui m'enchante.
+Speech_0027L=LAMBERT -  All right, Fisher, we're hunting an antenna.  You're gonna have to cut down on the background noise before we'll be able to pull any electronic intell out of the ether, hence the meltdown alert.  Details on your OPSAT.
+Goal_0020L=Infiltrez-vous à l'intérieur de la salle de refroidissement et déclenchez une alerte de fusion du réacteur.                     
+Goal_0024L=Déclenchez une alerte de fusion du réacteur depuis la salle de refroidissement.                               
+Goal_0021L=Localisez le relais à micro-ondes des Georgiens.                                              
+Goal_0025L=Trouvez le relais à micro-ondes.                                                         
+Goal_0022L=Mettez un enregistreur sur le relais à micro-ondes des Georgiens.                                                 
+Goal_0026L=Mettez un enregistreur sur le relais à micro-ondes.                                                          
+Note_0023L=L'alerte de fusion du réacteur mettra toutes les caméras hors service.                             
+Speech_0007L=LAMBERT- Faites gaffe. Nadezhda est encore en activité à 70 % pour envoyer de l'électricité à la Mère Russie. Alors faites attention aux civils.
+Speech_0008L=FISHER- Pourquoi les Russes permettraient à Nikoladze d'utiliser la centrale ?
+Speech_0009L=LAMBERT- La politique, c'est notre rayon, Fisher. Votre mission, c'est l'antenne.
+Note_0011L=Il y a de nombreux civils à l'intérieur de la centrale. Evitez de leur faire du mal.
+Speech_0006L=LAMBERT- Du calme, Fisher. Ces employés sont des civils. On marche déjà sur des oeufs avec les Russes. Surtout, n'allez pas envenimer la situation.
+Speech_0005L=LAMBERT- Bon Dieu, Fisher, arrêtez de tuer des civils ! Moi, je dois gérer les implications politiques de la situation, et c'est loin d'être l'entente cordiale. Encore une erreur de ce genre et votre mission est terminée.
+Speech_0014L=LAMBERT- Nom de Dieu, Fisher, on peut plus couvrir le meurtre de tous ces civils. Vous allez pourrir définitivement nos relations avec la Russie. Votre mission est terminée. 
+Speech_0015L=LAMBERT- Les Russes ne répondent pas à l'alerte.
+Speech_0016L=FISHER- Ils sauraient que c'est un traquenard ?
+Speech_0017L=LAMBERT- Ou alors ils sont très bien payés. Il y a beaucoup d'activité autour des trains d'évacuation des déchets tout d'un coup. Je vous tiens au courant.
+Speech_0018L=LAMBERT -  What in God's name do you think you're doing, Fisher?  The mission's over.
+Speech_0019L=LAMBERT- Bon, Fisher, on cherche une antenne. Vous allez devoir supprimer le bruit de fond pour qu'on puisse récupérer des infos électroniques par satellite, d'où l'alerte de fusion du réacteur. Consultez votre montre-terminal. 
+
+[P_3_2_1_NPP_MeltdownAlert]
+Speech_0002L=Meltdown immenent.  Evacuate personnel.
+Speech_0005L=(null)
+Speech_0001L=Cooling system at 25
+Speech_0003L=Cooling system at 50
+Speech_0004L=Cooling system at 75
+
+[P_3_2_1_NPP_MeltdownHalfway]
+Speech_0001L=RSOLD- ...I've got a plant employee freaking out about a potential meltdown.  My and Fyodor are heading for the Cooling Rod Room to check it out.
+
+[P_3_2_1_NPP_MeltdownRoomAlarm]
+
+[P_3_2_1_NPP_MeltdownRoomEmp]
+
+[P_3_2_1_NPP_OutsideMaxNPCFilter]
+
+[P_3_2_1_NPP_Piston]
+Speech_0003L=ESFIR -  Oh, right Lev.  I'll do that straight away.
+Speech_0005L=ESFIR -  Consider it done.
+Goal_0006L=Obtenez le code d'accès à la salle de refroidissement auprès du technicien mercenaire appelé "Esfir."
+Goal_0023L=(null)                                                                                  
+
+[P_3_2_1_NPP_PistonEmployee]
+Speech_0001L=PLANT EMPLOYEE -  Hey Esfir, I was looking for you.  You got rid of that FlashRAM with the Cooling Rod access code on it, right?
+Speech_0002L=PLANT EMPLOYEE -  You've got to.  Anybody finds out I gave that to you and I'm out of a job.
+
+[P_3_2_1_NPP_PistonHostiles]
+
+[P_3_2_1_NPP_PistonInterro]
+Speech_0007L=FISHER -  Hey, Esfir, I was looking for you.
+Speech_0008L=ESFIR -  What the...?
+Speech_0009L=FISHER -  Stay quiet until you hear a question.  I need to get inside the Cooling Rod control room.
+Speech_0010L=ESFIR -  I don't know... (agh!)
+Speech_0011L=FISHER -  Wait for the question.  Ready?  Here it is: What's the access code for the control room?
+Speech_0012L=ESFIR -  560627.
+Note_0023L=The Cooling Rod Control Room access code is 560627.
+Speech_0013L=FISHER -  Good.
+Speech_0014L=FISHER -  What's your connection to the military?
+Speech_0015L=ESFIR -  What?  Don't hurt me!  I don't understand.
+Speech_0016L=FISHER -  This place is crawling with Russian Soldiers.  What are they doing here?
+Speech_0017L=ESFIR -  I don't know.  This is Russia.  Maybe they live here.
+Speech_0018L=FISHER -  You're not very helpful.
+Speech_0019L=ESFIR -  Please don't hurt me.
+Speech_0020L=ESFIR -  That's all I know, I swear.
+Speech_0021L=ESFIR -  Don't kill me.
+Note_0022L=Le code d'accès à la salle de refroidissement est le suivant : 560627.
+
+[P_3_2_1_NPP_Reinforcements1]
+
+[P_3_2_1_NPP_Reinforcements2]
+
+[P_3_2_1_NPP_RoofTop]
+Speech_0001L=RSOLDA -  ...well if anybody gets too suspicious, we can just go dump them in the lake.
+Speech_0002L=RSOLDB -  I guess nobody's gonna look for them in this big nowhere.
+Speech_0003L=RSOLDA -  I gotta get back to my patrol.
+Speech_0004L=RSOLDB -  Right, later.
+
+[P_3_2_1_NPP_Shpdoinkle]
+
+[P_3_2_1_NPP_StairCrash]
+

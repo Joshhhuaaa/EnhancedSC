@@ -1,0 +1,172 @@
+[P_0_0_3_Training_ScriptedEvents]
+Speech_0001L=WILKES- Tiene que ser él.
+Speech_0002L=LAMBERT- Sí. Sam Fisher, permíteme que te presente a Vernon Wilkes, Jr. 
+Speech_0003L=FISHER- Hola.
+Speech_0004L=WILKES- Hola. He oído maravillas sobre tu trabajo.
+Speech_0005L=LAMBERT- Espero que no te importe que le haya contado algunas de tus historias de Kuwait. 
+Speech_0006L=FISHER- Estamos entre amigos.
+Speech_0007L=WILKES- Cierto.
+Speech_0008L=LAMBERT- Jr. Wilkes lleva trabajando mucho tiempo para la NSA, él será tus ruedas, tus alas y tus armas. Se encargará de la coordinación del transporte y el equipamiento.
+Speech_0009L=FISHER- Estupendo.
+Speech_0010L=WILKES- Por supuesto. Tío, debes de estar deseando volver a la acción, ¿verdad?
+Speech_0011L=FISHER- Es lo único que se me da bien. 
+Speech_0012L=WILKES- Es todo lo que necesitamos. Bienvenido a la NSA.
+Speech_0013L=LAMBERT- Estoy seguro de que las cosas van a salir bien. El Third Echelon es una iniciativa nueva y tenemos muchas cosas que demostrar.
+Speech_0014L=FISHER- Sí.
+Speech_0015L=LAMBERT- Los dos componéis el primer equipo terrestre del Third Echelon. Preparaos y hacednos sentir orgullosos. Bienvenidos a la NSA. 
+
+[P_0_0_3_Training_T3_Comms]
+Speech_0005L=LAMBERT- Te diriges hacia Operaciones secretas. El objetivo es infiltrarte en la zona sin que te detecten. Ahí dentro hay cuerpos con vida; algunos de los mejores instructores de la CIA se han ofrecido amablemente para ser tus víctimas. Están armados con un sistema de aviso, así que te darás cuenta si te alcanzan.
+Goal_0021L=Abre la puerta para acceder a la siguiente área de entrenamiento.
+Goal_0034L=Abre la puerta.
+Goal_0023L=Abre la cerradura de la puerta.
+Goal_0035L=Abre la cerradura.
+Speech_0051L=LAMBERT - La siguiente puerta está cerrada, Sam. Tendrás que utilizar tus ganzúas para atravesarla. 
+Speech_0008L=LAMBERT- La siguiente puerta está cerrada electrónicamente. El hombre que la custodia tiene el código para abrirla, pero ha recibido órdenes de no cooperar. A pesar de ello, convéncele.
+Goal_0009L=Pregunta a tu oponente el código de la puerta.
+Goal_0036L=Pregunta a tu oponente...
+Speech_0010L=LAMBERT- La siguiente puerta está protegida con un escáner de retina. Estas cosas son baratas y casi imposibles de engañar. Por suerte, sólo se trata de conseguir los ojos apropiados para el escáner y normalmente es un oficial. El caballero que está ahí delante está registrado en el escáner, así que convéncele para que te abra la puerta.
+Goal_0013L=Obliga a tu oponente a usar el escáner de retina.
+Goal_0037L=Obliga al oponente a usar el escáner de retina.
+Speech_0014L=LAMBERT- Vamos a trabajar tu sigilo. Tu arma debería ser siempre el último recurso, la invisibilidad es tu mejor arma. Contamos con una red de fotocélulas en tu equipo conectada a un contador de invisibilidad en el SATÉLITE OPERACIONAL. Si el contador está a 4, te ven más que a un anuncio de neón, a 0 eres la sombra de un fantasma.
+Goal_0018L=Dispara a las luces para pasar por delante de la cámara hacia la salida.
+Goal_0038L=Dispara a las luces para evitar la cámara.
+Speech_0045L=LAMBERT - Ahora probemos otra táctica para evitar la cámara. Dispara a la caja de controles que está conectada a la cámara. 
+Goal_0046L=Dispara a la cámara para desactivarla.
+Goal_0047L=Dispara a la cámara.
+Speech_0048L=LAMBERT - A veces, el único modo de evitar una cámara es pegándose a las sombras del entorno y calculando los movimientos.
+Goal_0049L=Pasa por delante de la cámara sin disparar.
+Goal_0050L=Pasa por delante de la cámara.
+Speech_0024L=LAMBERT - Deja fuera de combate al guardia del pasillo y oculta su cuerpo antes de que el guardia que patrulla lo encuentre. 
+Goal_0025L=Deja sin sentido a tu oponente y ocúltalo de la vista del guarda.
+Goal_0039L=Deja sin sentido a tu oponente y ocúltalo.
+Speech_0019L=LAMBERT- El siguiente pasillo tiene las mismas características, pero con relación al sonido. Yo estaré escuchando a través de unos micrófonos ocultos.
+Goal_0020L=Vete a la salida sin hacer ruido.
+Goal_0040L=Cruza la habitación silenciosamente.
+Speech_0052L=LAMBERT- ¡Maldita sea, Fisher! ¡¡Me he complicado la vida para tenerte en este destacamento!! ¿Quién demonios crees que eres? Estás despedido. Estás fuera de la agencia. Fin del juego.
+Goal_0027L=Dispara a los blancos.
+Goal_0041L=Dispara a los blancos.
+Goal_0029L=Usa el cable óptico para ver bajo la puerta.
+Goal_0042L=Usa el cable óptico.
+Goal_0031L=Reduce a este guarda con un proyectil de larga distancia.
+Goal_0043L=Utiliza el proyectil de larga distancia.
+Goal_0033L=Pasa la cámara adherente por encima del muro para conseguir el código de la puerta.
+Goal_0044L=Consigue el código con la cámara adherente.
+Speech_0026L=LAMBERT- La violencia es un potencial definitivo para las operaciones de Third Echelon, pero sólo como último recurso. La Quinta Libertad no te da licencia para matar. Al menos sin una buena razón. A pesar de todo, el campo que tienes delante te dará la oportunidad de poner a prueba a tu equipo.
+Speech_0032L=LAMBERT- Ésta es la "Cámara de seguimiento", uno de los posibles proyectiles para el lanzagranadas del SC-20K. Se trata de una cámara situada dentro de una envoltura de granada a prueba de choques, cubierta con un fuerte adhesivo. Te enviaré imágenes en tiempo real a tu SATÉLITE OPERACIONAL. Asegúrate de recuperarla después de usarla, ni te imaginas lo que vale cada unidad.
+Speech_0030L=LAMBERT- El Proyectil de larga distancia... éste es divertido. La carga es pequeña y se expande en el vuelo, como si fuera alcanzado por un saco de harina. Un impacto en la cabeza derrumba a cualquiera, aunque por debajo de la cabeza pueden ser necesarios un par de disparos.
+Speech_0028L=LAMBERT - Este pequeño dispositivo es un cable de fibra óptica que se puede deslizar por debajo de las puertas para inspeccionar el camino antes de entrar en una sala.
+
+[P_0_0_3_Training_T3_Desc]
+Training_0057L=Los iconos que aparecen encima del indicador de sigilo, en la parte derecha, te indican que hay información nueva en tu SATÉLITE OPERACIONAL.
+Training_0058L=La Barra de objetivos, que aparece en la parte inferior de tu SATÉLITE OPERACIONAL, te informa de tu objetivo en ese momento.
+Training_0059L=Pulsa Esc para acceder a tu SATÉLITE OPERACIONAL y comprobar si hay información nueva o más detallada sobre tus objetivos.
+Training_0011L=Para abrir una puerta, colócate delante de ella y pulsa la tecla Interactuar (Barra espaciadora).
+Training_0033L=También puedes echar un vistazo tras la puerta seleccionando Echar un vistazo después de pulsar la tecla Interactuar (Barra espaciadora).
+Training_0001L=Para equiparte con la ganzúa, mantén pulsada la tecla del Inventario rápido (Ctrl) y utiliza el ratón para navegar por el menú. Selecciona la ganzúa en la sección de artilugios.  
+Training_0056L=Para soltar un tornillo, debes pulsar al tecla de movimiento correcta (W, S, A o D como preconfiguradas). Cuando oigas y veas que el tornillo comienza a moverse, pulsa la misma tecla repetidas veces hasta que se suelte.    
+Training_0066L=Repite la combinación hasta que todos los tornillos se suelten.  
+Training_0038L=Acércate sigilosamente a tu oponente por la espalda y selecciona la tecla Interactuar (Barra espaciadora) para agarrarle.
+Training_0005L=Si el personaje dispone de información útil, aparecerá la interacción Interrogar. Selecciona esta interacción para hacerle hablar.
+Training_0006L=Cuando hayas obtenido la información que necesitas, pulsa Disparar (Botón izquierdo del ratón) para dejar inconsciente a tu oponente y soltarlo.
+Training_0040L=Para obligar a un oponente a cooperar, acércate sigilosamente a él por la espalda y agárrale.
+Training_0041L=Mientras tienes agarrado a tu oponente, arrástralo hasta el objeto que quieres que utilice y pulsa la tecla Interactuar (Barra espaciadora) para obligarle a utilizarlo. 
+Training_0042L=El indicador de sigilo, que se encuentra en la esquina inferior derecha, indica lo visible que eres.
+Training_0043L=Si la señal del indicador está a la derecha, eres visible. Si la señal está a la izquierda, eres prácticamente invisible.
+Training_0060L=Tendrás que disparar a las luces para pasar por delante de la cámara. Selecciona la pistola en el Inventario rápido. Pulsa la tecla Equipar (E). Disparar (Botón Izquierdo Del Ratón).
+Training_0050L=Algunas cámaras no están protegidas con revestimientos a prueba de balas. Si disparas contra ellas podrás destruirlas y pasar sin ser visto.
+Training_0065L=Para que sea más difícil verte puedes pegarte a la pared. Pulsa la tecla Equipar (E) para equiparte con un arma mientras echas una ojeada tras la esquina. Podrás disparar al otro lado de la esquina sin arriesgarte.
+Training_0051L=Muévete lentamente y permanece en la sombra para evitar que te grabe la cámara.
+Training_0013L=Para acabar con tu enemigo en un ataque cuerpo a cuerpo, acércate a él y pulsa Disparar (Botón izquierdo del ratón)
+Training_0014L=Colócate junto al cuerpo de tu enemigo y selecciona la interacción Coger cuerpo (Barra espaciadora). 
+Training_0015L=Lleva el cuerpo de tu enemigo a algún lugar oscuro y apartado. Pulsa la tecla Interactuar (Barra espaciadora) de nuevo para dejarlo caer.
+Training_0010L=Para no hacer ruido al moverte intenta andar por superficies acolchadas o sólidas, como alfombras o cemento, y evita pasar por superficies huecas o poco firmes, como madera o grava. Recuerda que cuanto más despacio andes, menos ruido harás. 
+Training_0064L=Para agacharte, pulsa (C). Si te agachas y te mueves despacio serás más silencioso. Puedes caer silenciosamente si te agachas antes de saltar desde una altura. 
+Training_0062L=Para equipar a Sam con las gafas de visión nocturna, pulsa (2). Para volver a la visión normal, pulsa (2) de nuevo.
+Training_0035L=Repite la combinación hasta que todos los tornillos se suelten. 
+Training_0018L=Pulsa la tecla Equipar (E) para activar o desactivar el modo Disparo. Pulsa después el botón izquierdo del ratón para disparar un arma.
+Training_0052L=Mientras estés en el modo Disparo puedes cambiar el índice de disparo de tu arma pulsando (Z).
+Training_0053L=Puedes cambiar de modo Disparo a modo Francotirador moviendo la rueda del ratón.
+Training_0021L=Para apuntar con tu arma en modo Disparo, centra la retícula en tu objetivo. La retícula se contraerá si Sam está quieto y el disparo será más certero.
+Training_0019L=Para disparar un arma en modo Disparo sólo tienes que hacer clic en Disparar (Botón izquierdo del ratón).
+Training_0020L=Para utilizar el zoom con el SC-20K y acercar tu objetivo, mueve la rueda del ratón (hacia arriba) en modo Disparo.
+Training_0055L=En modo Francotirador el visor no estará estable. Si mantienes pulsada la tecla Fuego alterno (Botón derecho del ratón) en modo Francotirador, Sam contendrá la respiración y apuntará con precisión durante un breve período de tiempo.
+Training_0054L=En modo Disparo puedes cambiar el índice de disparo de tu arma pulsando R. En modo Francotirador ten en cuenta que el SC-20K sólo lanza una bala cada vez que disparas.
+Training_0023L=Equipa a Sam con el cable óptico y pulsa Disparar (Botón izquierdo del ratón) cuando te encuentres enfrente de una puerta para utilizarlo.
+Training_0024L=Puedes mover la vista del cable óptico hacia la izquierda o la derecha moviendo el ratón. Pulsa Disparar (Botón izquierdo del ratón) de nuevo para sacar el cable óptico.
+Training_0025L=Para cargar un proyectil de larga distancia en la lanzadera del SC-20K sólo tienes que seleccionar el proyectil de larga distancia en el Inventario rápido (Ctrl). El proyectil se cargará automáticamente en el SC-20K aunque Sam no esté equipado con él en ese momento.
+Training_0045L=Para disparar un proyectil de larga distancia, pulsa primero la tecla Equipar (E) para entrar en modo Disparo. Después, pulsa la tecla Fuego alterno (Botón derecho del ratón) para lanzar el proyectil.
+Training_0046L=El gatillo derecho sigue disparando munición normal, pero no puedes disparar nada con la lanzadera en modo Francotirador.
+Training_0027L=La cámara de seguimiento se puede disparar con la lanzadera, igual que el proyectil de larga distancia.
+Training_0029L=Cuando estés equipado con la cámara de seguimiento, muévela con el ratón.
+Training_0030L=Mueve la rueda del ratón hacia arriba para acercar el zoom y hacia abajo para alejarlo. Pulsa 2 para activar la Visión nocturna y 3 para activar la Visión térmica.
+Training_0031L=Para salir de la vista de la cámara de seguimiento pulsa Disparar (Botón izquierdo del ratón).
+Training_0047L=Ten en cuenta que no puedes volver a la vista de la cámara de seguimiento cuando dejes de usarla. Sin embargo, si vuelves a encontrarla puedes utilizarla de nuevo.
+Training_0063L=Cuando Sam esté equipado con la ganzúa, colócate delante de la puerta y pulsa Disparar (Botón izquierdo del ratón) para empezar a forzar la cerradura.
+
+[P_0_0_3_Training_T3_Interrog_Conv]
+Speech_0007L=FISHER- Hola.
+Speech_0016L=CIA AGENT - Good Lord! Where did you come from?
+Speech_0009L=FISHER - You're not going easy on me are you?
+Speech_0010L=CIA AGENT - Urk! Not so tight, that hurts!
+Speech_0011L=FISHER - Sorry about that. What's the door code?
+Speech_0012L=CIA Agent - 28469
+Note_0017L=El código de la puerta es 28469.
+Speech_0014L=FISHER - It was a pleasure working with you.
+Speech_0018L=CIA Agent - Likewise.
+Speech_0015L=CIA Agent - 28469.
+
+[P_0_0_3_TrainingT3_Camera05]
+Speech_0001L=LAMBERT - Te he visto en el monitor, Sam. Probemos de nuevo. 
+
+[P_0_0_3_TrainingT3_Camera05A]
+Speech_0001L=LAMBERT - Te he visto en el monitor, Sam. Probemos de nuevo. 
+
+[P_0_0_3_TrainingT3_Camera05B]
+Speech_0003L=LAMBERT - Te he visto en el monitor, Sam. Probemos de nuevo. 
+
+[P_0_0_3_TrainingT3_Hidebody06]
+Speech_0009L=LAMBERT - Buen trabajo, Sam. Recuerda que la discreción es vital en nuestras operaciones. Eliminar las huellas que dejes a tu paso será de mucha ayuda para demostrar nuestra utilidad en el campo. 
+Speech_0003L=CIA TRAINERS - We heard you Sam.
+Speech_0004L=CIA TRAINERS - We saw you Sam.
+Speech_0005L=CIA TRAINER - I saw the body you were supposed to hide.
+Speech_0006L=LAMBERT - Sam, éste no es el objetivo de esta parte del entrenamiento. Probemos de nuevo.
+Goal_0010L=Ocúltate del guardia mientras esté de patrulla.
+Goal_0011L=Escóndete del guardia.
+Speech_0007L=LAMBERT - De acuerdo, Fisher, traigamos al otro guardia para evaluar tu trabajo.
+
+[P_0_0_3_TrainingT3_Keypad03]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming
+Speech_0005L=LAMBERT - Sam, éste no es el objetivo de esta parte del entrenamiento. Probemos de nuevo.
+
+[P_0_0_3_TrainingT3_LockPick02]
+
+[P_0_0_3_TrainingT3_OpenDoor01]
+
+[P_0_0_3_TrainingT3_OpticCable09]
+
+[P_0_0_3_TrainingT3_Retinal04]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming.
+Speech_0001L=LAMBERT - Sam, éste no es el objetivo de esta parte del entrenamiento. Probemos de nuevo.
+
+[P_0_0_3_TrainingT3_Shooting08]
+Speech_0010L=LAMBERT - Sam, dispara en modo semiautomático, sin el visor.
+Speech_0011L=LAMBERT - Sam, utiliza el visor para alcanzar este blanco.
+Speech_0012L=LAMBERT - Sam, dispara una ráfaga en modo automático a este blanco.
+Speech_0001L=LAMBERT - Parece que necesitamos un poco más de práctica. Probemos de nuevo.
+Speech_0013L=LAMBERT - Buen trabajo, Sam. Avancemos.
+
+[P_0_0_3_TrainingT3_Sound07]
+Speech_0003L=LAMBERT- ¿Ya has empezado? ¿Fisher? Dios Santo, has llegado al final. Un trabajo estupendo, sigamos.
+Speech_0001L=LAMBERT- No lo bastante silencioso, inténtalo otra vez.
+
+[P_0_0_3_TrainingT3_StickyCamera11]
+
+[P_0_0_3_TrainingT3_StickyShocker10]
+Speech_0001L=LAMBERT- Volvamos a intentarlo, Fisher. 
+Speech_0006L=LAMBERT - Intenta usar el Proyectil de larga distancia desde una posición más alejada, Sam. 
+
+[P_0_0_3_TrainingT3_Ticker]
+

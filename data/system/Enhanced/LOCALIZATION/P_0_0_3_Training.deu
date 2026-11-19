@@ -1,0 +1,172 @@
+[P_0_0_3_Training_ScriptedEvents]
+Speech_0001L=WILKES - Das muss er sein.
+Speech_0002L=LAMBERT - Ja. Sam Fisher, darf ich dir Vernon Wilkes Jr. vorstellen.
+Speech_0003L=FISHER - Hallo.
+Speech_0004L=WILKES - Hey. Ich habe Geschichten über dich gehört.
+Speech_0005L=LAMBERT - Hoffe, du bist nicht sauer... Hab ihm von deinen Kuweit Missionen erzählt.
+Speech_0006L=FISHER - Sind doch eine Familie.
+Speech_0007L=WILKES - Genau.
+Speech_0008L=LAMBERT - Vernon arbeitet schon lange für die NSA. Er wird Fahrzeuge, Flugzeuge und Waffen für dich organisieren. Er ist für deine Versorgung verantwortlich.
+Speech_0009L=FISHER - Gut.
+Speech_0010L=WILKES - Ja, Mann. Kannst es bestimmt nicht erwarten, wieder in den Einsatz zu gehen, was?
+Speech_0011L=FISHER - Ist halt meine Spezialität.
+Speech_0012L=WILKES - Genau was wir brauchen. Willkommen bei der NSA.
+Speech_0013L=LAMBERT - Ich bin mir sicher, dass wir fabelhaft zusammenpassen werden. Third Echelon ist ein neues Projekt. Wir müssen vielen Leuten etwas beweisen.
+Speech_0014L=FISHER - OK.
+Speech_0015L=LAMBERT - Ihr Beiden seid unser erstes Team im Bodeneinsatz. Gebt alles, wir wollen stolz auf euch sein. Willkommen bei der NSA.
+
+[P_0_0_3_Training_T3_Comms]
+Speech_0005L=LAMBERT - Weiter geht es mit Verdeckten Operationen. Dein Ziel ist es, das Areal zu durchqueren, ohne entdeckt zu werden. Netterweise haben sich einige der CIA-Ausbilder bereiterklärt, Opfer zu spielen.
+Goal_0021L=Öffnen Sie die Tür zum nächsten Trainingsgelände.
+Goal_0034L=Öffnen Sie die Tür.
+Goal_0023L=Knacken Sie das Türschloss.
+Goal_0035L=Knacken Sie das Schloss.
+Speech_0051L=LAMBERT - Die nächste Tür ist verschlossen, Sam. Du musst deine Dietriche benutzen, um da rein zu kommen.
+Speech_0008L=LAMBERT - Die nächste Tür verfügt über einen Sicherheitscode. Der Mann, der die Tür bewacht, hat den Code und den Befehl nicht zu kooperieren. Überzeuge ihn vom Gegenteil.
+Goal_0009L=Befragen Sie Ihren Gegner nach dem Code.
+Goal_0036L=Befragen Sie Ihren Gegner.
+Speech_0010L=LAMBERT - Die nächste Tür verfügt über ein Retina-Scan-Schloss. Die Dinger sind nicht teuer und fast unmöglich zu hacken. Glücklicherweise braucht man nur das richtige Auge vor'm Scanner. Für gewöhnlich das eines Offiziers. Bewege den Herren vor dir dazu, die Tür für dich zu öffnen.
+Goal_0013L=Gegner zwingen, den Retina-Scanner zu benutzen.
+Goal_0037L=Gegner zwingen, Retina-Scanner zu benutzen.
+Speech_0014L=LAMBERT - Nun zum Thema Unauffälligkeit. Die erste Waffe deiner Wahl sollte Unauffälligkeit und erst die letzte deine Kanone sein. Auf deinem Anzug befinden sich Fotozellen, die mit deinem OPSAT verbunden sind. Bei einem Wert von 0 bist du ein Schatten, bei 4 ein Weihnachtsbaum.
+Goal_0018L=Lampen zerschießen, um Kamera zu passieren
+Goal_0038L=Lampen zerschießen, um Kamera zu passieren
+Speech_0045L=LAMBERT - Einige der Kameras sind sehr empfindlich. Du musst sie nur zerschießen, um vorbei zu kommen.
+Goal_0046L=Schießen Sie auf die Kamera, um sie zu deaktivieren.
+Goal_0047L=Zerschießen Sie die Kamera
+Speech_0048L=LAMBERT - Manchmal musst du dich um Dunkel der Schatten halten und deine Bewegungen exakt abstimmen, um an Kameras vorbeizukommen.
+Goal_0049L=Passieren Sie die Kamera, ohne zu schießen.
+Goal_0050L=Schleichen Sie an der Kamera vorbei.
+Speech_0024L=LAMBERT - Schalte die Wache im Korridor aus und verstecke sie, bevor eine der anderen Wachen sie entdeckt.
+Goal_0025L=Schlagen Sie Ihren Gegner KO und verstecken Sie seinen Körper vor der Wache.
+Goal_0039L=Gegner ausschalten und Körper verstecken.
+Speech_0019L=LAMBERT - Im nächsten Gang versuchen wir dasselbe mit Geräuschen. Wir haben einige Mikros versteckt.
+Goal_0020L=Begeben Sie sich lautlos zum Ausgang.
+Goal_0040L=Durchqueren Sie den Raum leise.
+Speech_0052L=LAMBERT - Verdammt, Fisher! Ich habe mir den Hintern aufgerissen, um dich für den Job zu kriegen! Was bildest du dir ein? Du bist raus aus der ganzen Geschichte. Game Over.
+Goal_0027L=Schießen Sie auf die Ziele.
+Goal_0041L=Schießen Sie auf die Ziele.
+Goal_0029L=Mit der flexiblen Optik unter der Tür durchsehen.
+Goal_0042L=Verwenden Sie die flexible Optik.
+Goal_0031L=Wache mit Ringflächen-Projektil kampfunfähig machen.
+Goal_0043L=Verwenden Sie das Ringflächen-Projektil.
+Goal_0033L=Mit Klebekamera Schlüsselcode herausfinden.
+Goal_0044L=Besorgen Sie den Code mit der Klebe-Kamera.
+Speech_0026L=LAMBERT - Fischer, Gewalt sollte immer dein allerletztes Mittel sein. Die Fifth Freedom ist schließlich kein Freischein zum Morden. Wende nur Gewalt an, wenn es einen verdammt guten Grund dafür gibt. Der Schießstand vor dir, wird dir Gelegenheit geben, deine Ausrüstung zu testen.
+Speech_0032L=LAMBERT - Das ist die "Klebe-Kamera" eines der möglichen Projektile für den Granatwerfer der SC-20K. Es ist im Grunde genommen eine stoßsicher verpackte Kamera umhüllt von einem starken Klebstoff. Die Kamera sendet Bilder in Echtzeit zu deinem OPSAT. Kannst dir denken, wie teuer die Dinger sind, also sammel sie nach Gebrauch ein.
+Speech_0030L=LAMBERT - Das sind Ringflächengeschosse. Eine kleine Ladung, die sich in der Luft ausbreitet. Von der Trefferwirkung durchaus mit einem fliegenden Sack Mehl zu vergleichen ist. Kopftreffer wirken sofort, bei Körpertreffern brauchst du mehrere Schuss.
+Speech_0028L=LAMBERT - Das ist eine Glasfaser-Optik. Mit ihr kannst du unter Türen hindurchsehen und Räume auskundschaften, bevor du sie betrittst.
+
+[P_0_0_3_Training_T3_Desc]
+Training_0057L=Die Symbole über der Schleichen-Anzeige zeigen an, dass Sie neue Informationen auf dem OPSAT haben.
+Training_0058L=Die Anzeige am unteren Rand des HUD liefert Ihnen Informationen zu Ihrem aktuellen Missionsziel.
+Training_0059L=Drücken Sie ESC, um Ihren OPSAT zu öffnen und neue Informationen oder Details zu Ihren Missionszielen abzurufen.
+Training_0011L=Um eine Tür zu öffnen, stellen Sie sich vor die Tür und drücken Sie die Aktionstaste (Leertaste).
+Training_0033L=Sie können durch Türen spähen, indem Sie 'Durch Tür spähen' wählen, während Sie die Aktionstaste (Leertaste) drücken.
+Training_0001L=Um die Dietriche auszuwählen, müssen Sie die Taste für das Schnell-Inventar (Strg) drücken und mit der Maus die Dietriche wählen. 
+Training_0056L=Benutzen Sie die Bewegungstasten (normalerweise W, S, A, D), um die Bolzen zu lösen. Drücken Sie eine dieser Tasten, bis Sie sehen, dass sich der erste Bolzen bewegt. Eine der vier Kombinationen wird den Bolzen bewegen.
+Training_0066L=Wiederholen Sie den Vorgang, bis sich alle Bolzen gelöst haben. 
+Training_0038L=Nähern Sie sich Ihrem Gegner leise von hinten und drücken Sie die Aktionstaste (Leertaste), um ihn zu greifen.
+Training_0005L=Wenn der Charakter nützliche Informationen für Sie hat, können Sie ihn verhören. Wählen Sie die entsprechende Aktion, um den Charakter zum Reden zu zwingen.
+Training_0006L=Nachdem Sie die Informationen haben, die Sie brauchen, drücken Sie die Feuertaste (linke Maustaste), um Ihren Gegner kampfunfähig zu schlagen.
+Training_0040L=Sie zwingen einen Gegner, zu kooperieren, indem Sie sich von hinten an ihn heranschleichen und ihn so greifen, wie Sie es vorhin getan haben.
+Training_0041L=Während Sie den Gegner festhalten, ziehen Sie ihn zu dem Objekt, das er benutzen soll und zwingen Sie ihn durch Drücken der Aktionstaste (Leertaste) dazu, es zu benutzen.
+Training_0042L=Die Schleichen-Anzeige, die sich rechts unten befindet, zeigt an, wie gut Sie die Schatten ausnutzen.
+Training_0043L=Wenn sich der Regler rechts befindet, sind Sie gut zu sehen. Wenn der Regler sich links befindet, sind Sie fast unsichtbar.
+Training_0060L=Sie werden die Lichter ausschießen müssen, um an dieser Kamera vorbei kommen zu können. Wählen Sie die Pistole aus Ihrem Schnell-Inventar. \nDrücken Sie die Benutzen-Taste, um sie Sam in die Hand nehmen zu lassen (E). Feuer (Linke Maustaste).
+Training_0050L=Einige Kameras sind nicht durch Stahlgehäuse geschützt. Solche Kameras können Sie zerschießen, um unentdeckt zu passieren.
+Training_0065L=Wenn Sie sich mit dem Rücken zur Wand stellen, sind Sie schwerer zu sehen. Drücken Sie die Taste E, um Ihre Waffe zu ziehen, während Sie um eine Ecke spähen. Auf diese Weise können Sie sie schießen, ohne gesehen zu werden.
+Training_0051L=Passen Sie Ihre Bewegungen zeitlich ab und bleiben Sie in den Schatten, damit die Kamera Sie nicht entdeckt.
+Training_0013L=Um einen  Gegner im Nahkampf auszuschalten, gehen Sie nahe an ihn heran und drücken Sie die Feuertaste (linke Maustaste).
+Training_0014L=Stellen Sie sich über den am Boden liegenden Gegner und wählen Sie aus dem Aktionsmenü die Option "Körper".
+Training_0015L=Tragen Sie den Körper in eine dunkle, abgelegene Ecke. Drücken Sie die Aktionstaste (Leertaste) erneut, um ihn hinzulegen.
+Training_0010L=Wenn Sie sich leise bewegen wollen, laufen Sie am Besten auf weichen, soliden Belägen, wie Teppich oder Beton, und meiden hohle oder lockere Beläge wie Holz oder Kiesel. Und denken Sie außerdem daran: Je langsamer Sie sich bewegen, desto leiser sind Sie.
+Training_0064L=Drücken Sie die (C-Taste), um sich zu ducken. In geduckter Haltung bewegen Sie sich leiser und sind schwieriger zu entdecken. Wenn Sie aus der Hocke nach unten springen, machen Sie eine weiche, und vor allem leise, Landung.
+Training_0062L=Um das Nachtsichtgerät zu aktivieren, müssen Sie nur die Taste (2) drücken. Drücken Sie die Taste (2) erneut, um wieder die normale Sicht zu aktivieren.
+Training_0035L=Wiederholen Sie den Vorgang, bis sich alle Bolzen gelöst haben.
+Training_0018L=Wenn Sie Ihre Waffe in der Hand haben, drücken Sie die Taste E, um in den Feuer-Modus zu wechseln. Sie können dann die linke Maustaste verwenden, um zu schießen.
+Training_0052L=Wenn Sie im Feuer-Modus die Y-Taste drücken, ändert sich  der Schussmodus der benutzten Waffe.
+Training_0053L=Mit dem Mausrad wechseln Sie vom einfachen Feuer-Modus in den Scharfschützen-Modus.
+Training_0021L=Um im Feuer-Modus auf einen Gegner zu zielen, zentrieren Sie das Fadenkreuz auf ihn. Wenn Sam sich nicht bewegt, zieht sich das Fadenkreuz zusammen, wodurch die Schüsse präziser werden.
+Training_0019L=Wenn Sie sich im Feuer-Modus befinden und auf einen Gegner schießen möchten, drücken Sie die linke Maustaste.
+Training_0020L=Um mit der F2000 ein Ziel heranzuzoomen, müssen Sie das Mausrad nach oben bewegen, während Sie sich im Feuer-Modus befinden.
+Training_0055L=Im Scharfschützenmodus bewegt sich das Zielfernrohr hin- und her. Wenn Sie im Scharfschützen-Modus die Taste für Sekundärfeuer (rechte Maustaste) gedrückt halten, hält Sam seinen Atem an und zielt für kurze Zeit genau.
+Training_0054L=Sie können im Feuer-Modus durch Drücken der Taste R ändern, in welchem Modus die Waffe feuert.  Im Scharfschützen-Modus feuert das SC-20K nur einzelne Schüsse ab.
+Training_0023L=Wenn Sie die flexible Optik an einer Tür verwenden wollen, müssen Sie sie in die Hand nehmen und die linke Maustaste drücken.
+Training_0024L=Die flexible Optik kann nach links und rechts bewegt werden, indem Sie die Maus verwenden. Wenn Sie Feuer erneut drücken, ziehen Sie die flexible Optik wieder zurück.
+Training_0025L=Wenn Sie den Werfer des SC-20K mit einem Ringflächen-Projektil laden möchten, wählen Sie es einfach aus dem Schnellinventar. Dadurch wird gleichzeitig automatisch auch das SC-20K ausgewählt, wenn Sie nicht in der Hand haben.
+Training_0045L=Um ein Ringflächen-Projektil abzufeuern, drücken Sie zuerst die Taste E, um in den Feuer-Modus zu wechseln und drücken Sie dann die rechte Maustaste, um zu feuern.
+Training_0046L=Beachten Sie, dass Sie mit der linken Maustaste noch immer reguläre Munition verwenden können, der Werfer aber im Scharfschützen-Modus nicht verwendet werden kann.
+Training_0027L=Die Haftkamera wird auch mit dem Werfer gefeuert, genauso wie das Ringflächen-Projektil.
+Training_0029L=Sobald die Kamera abgefeuert wurde, bewegen Sie sie mit der Maus.
+Training_0030L=Mit dem Mausrad kontrollieren Sie die Zoom-Funktionen. Außerdem können Sie die Kamera ggf. mit der Taste 2 bzw. 3 auf Restlichtverstärker oder Infrarot umschalten.
+Training_0031L=Wenn Sie wieder zur normalen Sicht wechseln möchten, drücken Sie die Feuertaste (linke Maustaste).
+Training_0047L=Beachten Sie, dass Sie anschließend nicht wieder zum Haftkamera-Modus zurückkehren können. Wenn Sie allerdings die Kamera wiederbeschaffen können, können Sie sie erneut verwenden.
+Training_0063L=Sie öffnen eine verschlossene Tür, indem Sie sich mit einem Dietrich in der Hand vor die Tür stellen und den Feuer drücken, um das Schloss zu knacken.
+
+[P_0_0_3_Training_T3_Interrog_Conv]
+Speech_0007L=FISHER - Huhu.
+Speech_0016L=CIA AGENT - Good Lord! Where did you come from?
+Speech_0009L=FISHER - You're not going easy on me are you?
+Speech_0010L=CIA AGENT - Urk! Not so tight, that hurts!
+Speech_0011L=FISHER - Sorry about that. What's the door code?
+Speech_0012L=CIA Agent - 28469
+Note_0017L=Der Schlüsselcode für die Tür lautet 28469.
+Speech_0014L=FISHER - It was a pleasure working with you.
+Speech_0018L=CIA Agent - Likewise.
+Speech_0015L=CIA Agent - 28469.
+
+[P_0_0_3_TrainingT3_Camera05]
+Speech_0001L=LAMBERT - Hab dich auf dem Monitor gesehen, Sam. Versuch's nochmal.
+
+[P_0_0_3_TrainingT3_Camera05A]
+Speech_0001L=LAMBERT - Hab dich auf dem Monitor gesehen, Sam. Versuch's nochmal.
+
+[P_0_0_3_TrainingT3_Camera05B]
+Speech_0003L=LAMBERT - Hab dich auf dem Monitor gesehen, Sam. Versuch's nochmal.
+
+[P_0_0_3_TrainingT3_Hidebody06]
+Speech_0009L=LAMBERT - Gut, Sam. Es ist wichtig, dass wir unentdeckt bleiben. Wenn es uns gelingt Beweise für deine Aktivitäten verschwinden zu lassen, ist dies von größtem Nutzen für uns alle.
+Speech_0003L=CIA TRAINERS - We heard you Sam.
+Speech_0004L=CIA TRAINERS - We saw you Sam.
+Speech_0005L=CIA TRAINER - I saw the body you were supposed to hide.
+Speech_0006L=LAMBERT - Sam, das stand nicht auf dem Trainingsplan. Versuch es nochmal.
+Goal_0010L=Bleiben Sie unentdeckt, bis die Wache ihre Runde abgeschlossen hat.
+Goal_0011L=Verstecken Sie sich vor der Wache.
+Speech_0007L=LAMBERT - Okay, Fischer. Wir schicken die andere Wache, um deine Arbeit zu beurteilen.
+
+[P_0_0_3_TrainingT3_Keypad03]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming
+Speech_0005L=LAMBERT - Sam, das stand nicht auf dem Trainingsplan. Versuch es nochmal.
+
+[P_0_0_3_TrainingT3_LockPick02]
+
+[P_0_0_3_TrainingT3_OpenDoor01]
+
+[P_0_0_3_TrainingT3_OpticCable09]
+
+[P_0_0_3_TrainingT3_Retinal04]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming.
+Speech_0001L=LAMBERT - Sam, das stand nicht auf dem Trainingsplan. Versuch es nochmal.
+
+[P_0_0_3_TrainingT3_Shooting08]
+Speech_0010L=LAMBERT - Sam, schieß im halbautomatischen Modus, ohne Zielfernrohr.
+Speech_0011L=LAMBERT - Sam, setz das Zielfernrohr ein, um das Ziel zu treffen.
+Speech_0012L=LAMBERT - Sam, gib einen vollautomatischen Feuerstoß auf das Ziel ab.
+Speech_0001L=LAMBERT - Scheint als bräuchten wir ein bisschen mehr Übung. Versuchen wir's nochmal.
+Speech_0013L=LAMBERT - Gute Arbeit, Sam. Weiter geht's.
+
+[P_0_0_3_TrainingT3_Sound07]
+Speech_0003L=LAMBERT - Hast du schon angefangen? Fisher? Alter Schwede, du bist am Ende. Großartig, wir machen weiter.
+Speech_0001L=LAMBERT - Nicht ruhig genug. Versuch es nochmal.
+
+[P_0_0_3_TrainingT3_StickyCamera11]
+
+[P_0_0_3_TrainingT3_StickyShocker10]
+Speech_0001L=LAMBERT - Versuchen wir's noch mal, Fisher.
+Speech_0006L=LAMBERT - Setze das Ringflächengeschoß aus größerer Entfernung ein.
+
+[P_0_0_3_TrainingT3_Ticker]
+

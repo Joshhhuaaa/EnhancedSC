@@ -1,0 +1,145 @@
+[P_3_4_3_Sev_CourtyardReinforcement]
+
+[P_3_4_3_Sev_DefendComputer]
+
+[P_3_4_3_Sev_DoNotDisturb]
+Speech_0001L=MAFIA - Out of my way, I need to see Alekseevich.
+Speech_0002L=SPETS - No admittance.
+Speech_0003L=MAFIA - This is important.
+Speech_0004L=SPETS - I have instructions. Nothing is important enough. The Colonel is not to be disturbed any further.
+
+[P_3_4_3_Sev_Finale]
+
+[P_3_4_3_Sev_Gates]
+
+[P_3_4_3_Sev_HearSomething]
+
+[P_3_4_3_Sev_IntruderBroadcast]
+
+[P_3_4_3_Sev_LambertComms]
+Goal_0023L=Zwingen Sie Phillip Masse dazu, sich an seinem Computer anzumelden und Pickett Gap zu starten.
+Goal_0061L=Zwingen Sie Masse dazu, seinen Computer zu nutzen.
+Goal_0056L=Behindern Sie Oberst Alekseevich nicht.
+Goal_0062L=Behindern Sie Oberst Alekseevich nicht.
+Goal_0055L=Sabotieren Sie die Luftabwehrstellungen, die Severonickel schützen.
+Goal_0063L=Sabotieren Sie die Raketenstellungen.
+Speech_0050L=LAMBERT - Neue Probleme.
+Speech_0051L=FISHER - Die Boden-Luft-Raketen?
+Speech_0052L=LAMBERT - Genau. Wir können die Osprey nicht schicken, solange Raketen auf sie warten.
+Speech_0053L=FISHER - 57E7-Y Raketen… Soll ich das so machen, wie in Kuweit?
+Speech_0054L=LAMBERT - Kannst Gedanken lesen. Hack dich in die Sicherungen der Annährungszünder, damit sie beim Start explodieren.
+Speech_0057L=LAMBERT - Gut gemacht, Fisher. Das ist ein nettes Abschiedsgeschenk für unsere Gastgeber. Noch zwei Stellungen.
+Speech_0058L=LAMBERT - Gut, Fisher. Nur noch eine 57E7 ist übrig.
+Speech_0059L=LAMBERT - Gut gemacht, Fisher. Zeit zu verschwinden. Treff dich mit der Osprey. Die sabotierten Raketenstellungen werden ein oderntliches Feuerwerk abgeben.
+Speech_0069L=LAMBERT - GPS shows you well past the Surface-to-Air units. You'll need to double back and take care of those before we can get you out of there.
+Speech_0060L=LAMBERT - Klasse, Fisher. Soviel zu den Raketenstellungen. Das dürfte ein nettes Feuerwerk für unsere Satelliten sein. Jetzt begib dich zu dem Server. Die Zeit wird langsam knapp.
+Speech_0006L=LAMBERT - Wie weit bist du vom Server weg?
+Speech_0007L=FISHER - Arbeite daran.
+Speech_0008L=LAMBERT- Well work faster, damnit. Youve got moments before we poison a few hundred Americans.
+Speech_0038L=GRIMSDOTTIR - Das war's. Das Programm ist tot.
+Speech_0039L=LAMBERT - Und Pickett Gap?
+Speech_0040L=GRIMSDOTTIR - Alles OK.
+Speech_0041L=LAMBERT - Klasse. Was ist mit den Verschlüsslungsprotokollen?
+Speech_0042L=GRIMSDOTTIR - Wir haben sie.
+Speech_0043L=LAMBERT - Dann haben wir auch Nikoladze. Fisher, du bist immer noch im Feindgebiet. Suche den Rest der Boden-Luft-Einheiten, damit wir dich holen können.
+Speech_0044L=LAMBERT - Dann können wir Nikoladze finden. Du solltest verschwinden, Fisher. Treff dich mit der Osprey.
+Goal_0045L=Gehen Sie zur Osprey, um das Einsatzgebiet zu verlassen.
+Goal_0064L=Begeben Sie sich zur Abholzone.
+Speech_0070L=LAMBERT- Oh Christ.
+Speech_0020L=LAMBERT - Die Schleusen haben sich geöffnet. Mission gescheitert.
+Speech_0048L=GRIMSDOTTIR - Es bleibt keine Zeit, die Programme laufen.
+Speech_0025L=LAMBERT - Oh, mein Gott. Die Mission ist vorbei, Fisher. Du brauchst nicht nach Hause zu kommen, du hast kein's mehr.
+Speech_0065L=LAMBERT - Verdammt, Fisher.
+Speech_0066L=GRIMSDOTTIR - Er startet... Mist, er startet mehr als ich prüfen kann. Wir haben ein paar Sekunden, aber ich kann hinter dieser Firewall nichts tun.
+Speech_0067L=LAMBERT - Beweg dich, Fisher. Schnapp ihn dir am Computer, LOS.
+Speech_0068L=LAMBERT - Oh, Gott.
+
+[P_3_4_3_Sev_MafiaHallPatrol]
+Speech_0001L=Thank you Tvarich
+Speech_0002L=No problem.
+Speech_0003L=I'm heading back downstairs.
+
+[P_3_4_3_Sev_Masse]
+Speech_0001L=MASSE - (Schrei der Angst/Wut)
+Speech_0002L=FISHER - Sei schlau und lebe.
+Speech_0003L=MASSE - Wer sind ...
+Speech_0004L=FISHER - (Unterbricht) Schnautze. Ich will, dass du Pickett Gap startest. Ich schieße bei "Eins". Vier. Drei. Zwei. (während Masse wie wild tippt)
+Speech_0005L=MASSE - Es läuft. Es läuft!!
+Speech_0007L=MASSE - Huh? Who's there? This is my office. It's off limits.
+Speech_0008L=MASSE - I must be letting Nikoladze make me paranoid.
+Speech_0006L=MASSE - Who the hell are you?
+
+[P_3_4_3_Sev_SAMdeactivations]
+
+[P_3_4_3_Sev_SentinelleA]
+
+[P_3_4_3_Sev_SentinelleB]
+
+[P_3_4_3_Sev_SentinelleC]
+
+[P_3_4_3_Sev_SentinelleD]
+
+[P_3_4_3_Sev_SniperSAM]
+Speech_0001L=INTERCEPT - Colonel Alekseevich wants to know if our Surface-to-Air units in the courtyard are covered.
+Speech_0002L=INTERCEPT - They're fine. We have a sniper tower overlooking both of them.
+Speech_0003L=INTERCEPT - Copy that.
+
+
+
+[P_3_4_3_Sev_StairPatrol]
+
+[P_3_4_3_Sev_TerraHauteAlgo]
+Speech_0034L=LAMBERT - Laut GPS bist du fast in Position.
+Speech_0035L=GRIMSDOTTIR - Ich bin bereit. Lass Masse Pickett Gap starten, ich kümmere mich um den Rest.
+Speech_0036L=LAMBERT - Sorg dafür, dass er dich nicht bemerkt. Wer weiß, was der Knabe sonst noch alles starten würde.
+Speech_0037L=GRIMSDOTTIR - Startet er ein Programm, auf das wir nicht vorbereitet sind, kann es Tausende von Toten geben.
+Speech_0038L=LAMBERT - Sei also sehr, sehr leise.
+Speech_0001L=FISHER - Grim?
+Speech_0002L=LAMBERT - Er sagt die Wahrheit.
+Speech_0003L=GRIMSDOTTIR - Ich bin drin. Schöner Sourcecode. Ich glaube das klappt, ich werde... Nein! Er hat uns ausgetrickst.
+Speech_0032L=FISHER - Was ist passiert?
+Speech_0042L=GRIMSDOTTIR - Das Programm ist auf den Server übergesprungen. Ich kann nicht...
+Speech_0033L=LAMBERT - (unterbricht) Achtung, Fisher. Du bekommst Besuch... !
+Speech_0010L=LAMBERT - Grímsdóttir hat einen Weg gefunden, wie du Pickett Gap ausschalten kannst.
+Speech_0012L=GRIMSDOTTIR - Es läuft über ein Netzwerk. Zerstöre den Server und wir können das Programm stoppen.
+Speech_0013L=LAMBERT - An die Arbeit, Fisher. Wir können uns den Tod unschuldiger Menschen nicht leisten
+Goal_0039L=Deaktivieren Sie Severonickels Hauptserver, um die Logikbombe Pickett Gap zu stoppen.
+Goal_0041L=Deaktivieren Sie Severonickels Server.
+Note_0040L=Severonickels Hauptserver befinden sich im Nordwesten, in einem niedrigen Gebäude Halten Sie nach den Dachgeneratoren Ausschau.
+
+[P_3_4_3_Sev_TrainYard]
+Speech_0001L=ALEKSEEVICH - He sends the Cross, but He also sends the strength to bear it...
+
+[P_3_4_3_SevE3_Help]
+Training_0012L=E3 Demo Tip: Move Sam using the Left Analog stick. The Right Analog controls the camera.
+Training_0001L=E3 Demo Tip: To equip your weapon press the X button. Double tap the X button for sniper view. Right trigger fires.
+Training_0002L=Sometimes a more subtle route is preferable to the obvious path.
+Training_0003L=E3 Demo Tip: Quietly sneak up on Phillip Masse and push Interact to force him to use his computer.
+Training_0006L=Codes are needed to unlock key pad doors. You can often find these codes by searching fallen enemies for memory sticks.
+Training_0007L=E3 Demo Tip: Hold the Black Button to open the Quick Inventory. Navigate with the D-Pad to select Night Vision and then release.
+Training_0010L=The optic cable can be slipped under the door to see if there are enemies on the other side. Simply equip the camera from your inventory and press the Right Trigger to activate it when you are within the interaction radius of a door.
+Training_0008L=Fuel drums can explode, killing or injuring people nearby. To blow up a fuel barrel, shoot it to create a leak, and then generate a spark in the pool of gasoline by shooting the puddle that forms.
+Training_0009L=E3 Demo Tip: To climb a pipe, simply walk forward into it, then move up or down.
+Training_0011L=This is the end of the demo...more to come at E3
+Training_0016L=E3 Demo Tip: To search a body, hold down A and select the search interaction icon using the D-Pad.
+Training_0017L=E3 Demo Tip: Phillip Masse has detected you! Grab him within the next 30 seconds.
+Training_0018L=Blind corners can be very dangerous, especially when alert guards are known to be nearby.
+Training_0019L=The Sticky Camera, which can be launched from the F2000, can provide an excellent view of the area ahead, while allowing Sam to remain in the safety of the shadows.
+Training_0037L=To load a Sticky Cam into the F2000 launcher, simply select it from the Quick Inventory. Hold down the Black Button and use the D-Pad to move through the inventory to select the Sticky Cam
+Training_0044L=Use the Left Trigger to fire the F2000 launcher.
+Training_0020L=E3 Demo Tip: By walking squarely at a wall, Sam can turn and place his back to the wall. Sam will automatically peek around corners, and the X button draws your side arm.
+Training_0022L=E3 Demo Tip: Push A over a fallen enemy to pick him up. Move to a dark area and push A again to hide the body.
+Training_0027L=Some enemies carry flashlights. Needless to say that, when alerted, such enemies can be extremely dangerous, as they are able to virtually eliminate your ability to hide.
+Training_0028L=Sam can set a pick line and rappell from objects near the edges of buildings or other steep drops.
+Training_0029L=To do this, simply stand next to the object and interact with it. This will swing Sam around into the rappelling position over the edge of the building.
+Training_0030L=In addition to his regular night vision gear, Sam also has a thermal vision attachment.
+Training_0031L=Thermal vision is useful for spotting enemies or when looking for distinct heat sources such as hot water mains...
+Training_0032L=...or servers.
+Training_0039L=E3 Demo Tip: Push Y under a zip line to jump up and catch it.
+Note_0046L=The code to the back door of the server room is 62773.
+Training_0047L=E3 Demo Tip: You have found a Memory Stick revealing that the code to the hidden back door of this room is 62773. To access the Notes in your PDA press the Start Button.
+
+[P_3_4_3_SevE3_KillCount]
+
+[P_3_4_3_SevE3_TerraHauteB]
+

@@ -1,0 +1,94 @@
+[P_4_3_2_Communications]
+Speech_0001L=LAMBERT- What the hell were you waiting for, Fisher?  Those trucks were carrying Feirong's nuke.  God help Taiwan.  The mission's over.  God help us all.
+Note_0022L=Use Feirong to unlock the data stored on his personal computer.
+Goal_0003L=Access Feirong's computer to transmit the data back to Fort Meade.
+Goal_0023L=Use Feirong to unlock his computer
+Goal_0004L=Feirong's death before the computer has been unlocked will result in mission failure.
+Goal_0024L=(null)
+Speech_0005L=LAMBERT- Great work, Fisher. Those nukes aren't going anywhere.
+Speech_0006L=FISHER- Now the general.
+Speech_0007L=LAMBERT- Right.  We think he and his computer are both in the ambassador's office.  You'll need Feirong alive to access his data.
+Goal_0008L=Meet Coen for Osprey extraction at the helicopter pad by the garden.
+Goal_0025L=Meet Coen for Osprey extraction
+Speech_0009L=LAMBERT- Fantastic work, Fisher.
+Speech_0010L=FISHER- I see more suicides on this job...
+Speech_0011L=LAMBERT- Grim, how does the data look?
+Speech_0012L=GRIMSDOTTIR- Solid.  This completely separates Feirong from the Chinese government.
+Speech_0013L=LAMBERT- Fantastic.  Get the relevant stuff to the Joint Chiefs. We'll forward the same to China through the CIA.  Fisher, we're done in Myanmar.  Meet Coen and get the hell out of there.
+Speech_0014L=LAMBERT- Aw hell, Fisher, that was a bigger screw-up than you would think.  That guard was our only way to get past that keypad lock.  You're stuck. Mission's over.
+Speech_0015L=LAMBERT- Find yourself a fallout shelter, Fisher.  You've wasted too much time. That thermal goggle trick was our only way in.  Mission's over.
+Speech_0026L=LAMBERT- My god, Fisher, have you gone insane?  The mission's over.
+
+[P_4_3_2_FeirongEnding]
+Speech_0003L=FEIRONG- I'm going to shoot myself.
+Speech_0004L=FISHER- Not in the face.
+Speech_0029L=FEIRONG- You are American. You are the cause of all my sorrows, yes? Perhaps you will do me the favor of killing me.
+Speech_0006L=FEIRONG- Chinese Special Forces are coming for me. I want them to find a corpse.
+Speech_0007L=FEIRONG- I will not be a key unlocking the way to peace with the Americans.
+Speech_0008L=FEIRONG- I've drowned a bottle of poison with a bottle of the ambassador's good liquor. But I would rather die a soldier's death.
+Speech_0009L=FEIRONG- Perhaps you will do me the favor.
+Speech_0010L=FEIRONG- China is strong. The republic is strong. It only needs to be pushed into war. The empire... Taiwan... It only needs to be pushed a little bit.
+Speech_0011L=FEIRONG- Nikoladze abandoned me. Fled. Weak.
+Speech_0012L=FEIRONG- Come on, American.
+Speech_0013L=FEIRONG- We are an empire.
+Speech_0014L=FEIRONG- Kill me.
+Speech_0015L=FEIRONG- Murder me, you coward.
+Speech_0016L=FEIRONG- Our war will come.
+Speech_0017L=FEIRONG- Shoot me, I'm all ready dead.
+
+[P_4_3_2_FeirongInterro]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+Speech_0010L=(null)
+Speech_0011L=(null)
+
+[P_4_3_2_InterceptedComms]
+Speech_0001L=SOLDIER- We've got an alarm from inside the warehouse!  Get those trucks on the road, now!
+Speech_0002L=SOLDIER A- Peng, what's our status on the convoy?
+Speech_0003L=SOLDIER B- All ready, we're pulling out.
+Speech_0004L=SOLDIER- Yen!  We lost control of a document fire!  It's already past the...
+
+[P_4_3_2_MapStartGoals]
+Goal_0001L=Access Feirong's communications archives from the Embassy's server in the basement.
+Goal_0002L=Access Feirong's data in the basement
+Goal_0003L=Killing Kong Feirong will result in Mission Failure.
+Goal_0004L=Killing Kong Feirong will result in Mission Failure
+Goal_0005L=Detonate their gas tanks to destroy the trucks carrying Feirong's nuclear weapons.
+Goal_0006L=Destroy the trucks carrying nuclear weapons
+Goal_0008L=Infiltrate the Embassy via the upper floor.
+Goal_0009L=Infiltrate the Embassy via the upper floor
+Note_0007L=Memory sticks won't be available for bypassing keypad-locked doors.
+Note_0010L=Thermal goggles can be used to recreate keypad codes based on handprint heat signatures.
+
+[P_4_3_2_OspreyExtraction]
+
+[P_4_3_2_RebelArmyPanics]
+
+[P_4_3_2_ThermalKeypadB]
+
+[P_4_3_2_ThermalKeypadBCheckFlags]
+
+[P_4_3_2_ThermalKeypadBSetFlags]
+
+[P_4_3_2_ThermalKeypadC]
+
+[P_4_3_2_ThermalKeypadCCheckFlags]
+
+[P_4_3_2_ThermalKeypadCSetFlags]
+
+[P_4_3_2_ThermalKeypadCStart]
+Speech_0002L=SOLDIER- Goa!  I need help!  The general is trying to kill himself!
+Speech_0003L=COLONEL- Where are you?
+Speech_0001L=SOLDIER- His office, hurry!
+
+[P_4_3_2_WarehouseTrucks]
+Speech_0003L=SOLDIER_A- That's enough, Peng.  We've got more than enough fuel on board and we need to get moving
+Speech_0002L=CHISOLD_B- Okay.
+

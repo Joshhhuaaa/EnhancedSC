@@ -1,0 +1,46 @@
+[P_2_1_0_CIA_BasementTech]
+
+[P_2_1_0_CIA_BlackDude]
+
+[P_2_1_0_CIA_Comms]
+Speech_0045L=LAMBERT- Hora de ponerse a trabajar, Fisher. Te lo repito: no podemos permitirnos ninguna baja. La NSA no opera en los Estados Unidos. Nosotros no espiamos a otras agencias.
+Goal_0046L=Entra en el servidor central de la CIA para descubrir y localizar la fuga de información.
+Goal_0047L=Entra en el servidor central de la CIA.
+Goal_0048L=Cualquier baja en la agencia supondrá fracasar en la misión. 
+Goal_0049L=Las bajas en la agencia supondrán el fracaso.
+Note_0050L=Si se detiene el ventilador habrá una oportunidad de entrar con mayor sigilo. 
+Note_0068L=Ahora estás equipado con gafas de visión térmica
+Speech_0002L=FISHER- Yo no estoy aquí.
+Speech_0003L=LAMBERT- Eso es. Pierdes tus privilegios hasta que la misión haya acabado. Hemos puesto en marcha un cronómetro en tu SATÉLITE OPERACIONAL para detener los aparatos del sistema de ventilación, tendrás muy poco tiempo para utilizarlos para la inserción.
+Speech_0017L=LAMBERT: Tendrás que encontrar alguna otra forma además de la salida del aire acondicionado para entrar. El ventilador acaba de romperse.
+Note_0052L=El sistema del aire acondicionado ya no representa una vía de penetración segura.
+Note_0066L=Ahora estás equipado con gafas de visión térmica
+
+[P_2_1_0_CIA_LevelChange]
+
+[P_2_1_0_CIA_Levelpattern]
+Speech_0001L=LAMBERT- Dios mío, Fisher, ¿te has vuelto loco? No sé qué decir. La misión ha finalizado. Sal de ahí, has acabado.
+
+[P_2_1_0_CIA_Shaken]
+Speech_0001L=(null)
+Speech_0003L=(null)
+Speech_0007L=(null)
+Speech_0009L=(null)
+Speech_0011L=(null)
+
+[P_2_1_0_CIA_StairGuard]
+
+[P_2_1_0_CIA_Suspicions]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0013L=(null)
+Speech_0014L=(null)
+Speech_0015L=(null)
+Speech_0016L=(null)
+Speech_0017L=(null)
+Speech_0018L=(null)
+Speech_0019L=(null)
+Speech_0020L=(null)
+Speech_0021L=(null)
+Speech_0022L=(null)
+

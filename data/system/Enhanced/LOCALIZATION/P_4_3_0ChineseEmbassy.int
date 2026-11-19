@@ -1,0 +1,28 @@
+[P_4_3_0_Communications]
+Goal_0030L=Access Feirong's communications archives from the Embassy's server in the basement.
+Goal_0031L=Access Feirong's data in the basement
+Goal_0037L=Infiltrate the Embassy via the upper floor.
+Goal_0038L=Infiltrate the Embassy via the upper floor
+Goal_0032L=Killing Kong Feirong will result in Mission Failure.
+Goal_0033L=(null)
+Speech_0001L=LAMBERT- We'll make this fast, Fisher. We need proof that Feirong represents a splinter faction opposed to the Chinese government.
+Speech_0003L=FISHER- Am I still on leash inside the embassy?
+Speech_0004L=LAMBERT- Not at all.  You're fully authorized to use lethal force.  Fifth Freedom with everybody except Feirong.  We can't risk killing him until we've got proof.  We're done with politics. This is war.
+Speech_0023L=LAMBERT- Fisher, you're gonna have a whole mess of keypad-locked doors to get around, and we won't be able to count on captured intelligence for the codes.  You'll need to improvise.
+Speech_0036L=LAMBERT- My God, Fisher, have you gone insane?  The mission's over.
+
+[P_4_3_0_FeirongWatching]
+
+[P_4_3_0_IntroCinematic]
+Speech_0001L=FRANCES- This as close as we get, Lambert's worried about spooking Feirong.
+Speech_0002L=FISHER- We'll make it work.
+Speech_0003L=FRANCES- Do good, agent. I don't want to go to war.
+
+[P_4_3_0_RestaurantCook]
+Speech_0002L=CHISOLD_A- What if it detonates on the way?
+Speech_0003L=CHISOLD_B- The colonel told me that's impossible.
+Speech_0004L=CHISOLD_A- Why?  Everything's in place.
+Speech_0005L=CHISOLD_B- But it's not armed.  It's actually a very delicate machine.
+Speech_0006L=CHISOLD_A- It's still possible...
+Speech_0007L=CHISOLD_B- Quiet, just eat your food.  We have to be ready to go in a few minutes.
+

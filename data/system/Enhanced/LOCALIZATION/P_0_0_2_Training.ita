@@ -1,0 +1,79 @@
+[P_0_0_2_Training_Comms]
+Speech_0001L=LAMBERT - Bene Sam, cominciamo. Mi senti forte e chiaro?
+Speech_0002L=FISHER- Ehilà!
+Speech_0007L=LAMBERT - Bene, vuol dire che l'altoparlante funziona correttamente. Adesso i tecnici vogliono calibrare il tuo equipaggiamento. Potresti girarti verso la luce rossa di emergenza sul muro alla tua sinistra?
+Speech_0009L=LAMBERT - Bene, adesso quella alla tua destra.
+Speech_0010L=LAMBERT - Okay, la stessa cosa per l'angolazione. Cerca un'altra luce sulle travi del soffitto. 
+Speech_0011L=LAMBERT - Ottimo. Adesso cercane una per terra davanti a te.
+Speech_0012L=LAMBERT- Bene, Fisher! Non durerà molto... Cominciamo dalle cose più semplici: arrampicati sulla tettoia sopra quella piscina.
+Speech_0018L=LAMBERT- Qui ti lasceremo fare come ti pare; questo è un percorso d'assalto di base. Ti ricontatto quando avrai finito. 
+Speech_0019L=LAMBERT - Ottimo lavoro Fisher. Appena riesci a superare il cancello, passiamo all'esercitazione per le operazioni segrete.
+
+[P_0_0_2_Training_Description]
+Training_0013L=Per rivedere i consigli, premi Interagisci (Barra spaziatrice) con uno di questi oggetti.
+
+[P_0_0_2_Training_GrimChat]
+Speech_0001L=FISHER- Chi sei?
+Speech_0002L=GRIMSDOTTIR- Tu devi essere Sam Fisher.
+Speech_0003L=GRIMSDOTTIR- Mi chiamo Anna Grímsdóttir. Piacere di conoscerti.
+Speech_0004L=FISHER- Capo programmatori di Third Echelon.
+Speech_0005L=GRIMSDOTTIR- Tutto chiaro allora?
+Speech_0006L=FISHER- Mmh... ho ancora qualche dubbio sul mio OPSAT.
+Speech_0007L=GRIMSDOTTIR- Il trasmettitore satellitare delle operazioni. ^ praticamente un assistente digitale personale da milioni di dollari, in grado di registrare tutto quello che ti servirà per completare le missioni. Prendi dimestichezza con l'interfaccia.
+Speech_0008L=GRIMSDOTTIR- Non c'è bisogno che ti presenti. Lambert mi ha già raccontato tutto di te!
+Speech_0009L=FISHER- Non sono cattivo come dice lui!
+Speech_0010L=GRIMSDOTTIR- Al contrario! Lambert dice che dovrebbero farti santo!
+Speech_0011L=FISHER- Il santo delle cause perse?!
+Speech_0012L=GRIMSDOTTIR- Non saprei... Che ne dici di "santo dei peccati a fin di bene"?
+Speech_0013L=FISHER - You were involved with Second Echelon, right?
+Speech_0014L=GRIMSDOTTIR- Sì, ma per poco tempo... divergenze ideologiche.
+Speech_0015L=FISHER- Tipo?
+Speech_0016L=GRIMSDOTTIR- L'aspetto umano non veniva considerato. 
+Speech_0017L=FISHER- Hai assistito al disastro nel 2000?
+Speech_0018L=GRIMSDOTTIR- Certo! Ma non sono nemmeno autorizzata a pensarci...
+Speech_0019L=GRIMSDOTTIR- Buona fortuna, allora!
+Speech_0020L=GRIMSDOTTIR- ^ stato un piacere. 
+
+[P_0_0_2_Training_ScriptedEvents]
+Speech_0001L=LAMBERT- Sam Fisher. Non posso crederci... mi hai battuto!
+Speech_0002L=FISHER- Mi piace arrivare in anticipo! Salve, Colonnello.
+Speech_0004L=LAMBERT- Puoi chiamarmi per nome. La stanza è protetta.
+Speech_0005L=FISHER- Lambert!
+Speech_0006L=LAMBERT- Sono felice di rivederti. Ti sei ambientato all'NSA?
+Speech_0007L=FISHER- Abbastanza. Ma nessuno mi ha voluto dire con precisione cosa sono autorizzato a sapere.
+Speech_0008L=LAMBERT- ^ la nostra politica: nessuno deve avere il quadro completo della situazione. Così, siamo tutti costretti a collaborare.
+Speech_0009L=FISHER- ...anche se sarò da solo laggiù.
+Speech_0010L=LAMBERT- Potrai comunicare con noi in vari modi... non puoi immaginare quanti! E saremo sempre collegati tramite il tuo auricolare e l'OPSAT. 
+Speech_0011L=FISHER- Ed è così che verrà gestito l'addestramento?
+Speech_0012L=LAMBERT- Esatto. Mi dispiace farti seguire nuovamente il corso... so che ti sei tenuto in esercizio.
+Speech_0013L=FISHER- Ormai non scendo in campo da anni!
+Speech_0014L=LAMBERT- ^ vero, ma certe cose non si dimenticano... un po' come andare in bicicletta!
+Speech_0015L=FISHER- Il lupo perde il pelo... 
+Speech_0016L=LAMBERT- (ridacchiando) Eh, eh... ricorda, Fisher! Controllano ogni singola parola. Sai quanto s'innervosiscano i pezzi grossi riguardo alla Quinta Libertà...
+Speech_0017L=FISHER- Farò il bravo!
+Speech_0018L=LAMBERT- Bravo non basta: dovrai essere eccellente! Third Echelon è un'iniziativa nuova; il futuro ruolo delle operazioni segrete all'NSA dipenderà in gran parte dalle tue prestazioni. Ci vediamo alla fine del percorso.
+
+
+Speech_0041L=LAMBERT- Dannazione, Fisher! Ho fatto salti mortali per farti reclutare in questa squadra! A cosa diavolo stavi pensando? Sei licenziato, sei fuori dall'NSA! Fine del gioco. 
+
+[P_0_0_2_Training_T2_Comms]
+
+[P_0_0_2_Training_T2_Desc]
+Training_0033L=Muovi il mouse per far guardare Sam attorno.
+Training_0035L=Per riportare la visuale dietro Sam, premi X.
+Training_0036L=Usa i tasti di movimento (W,S,A,D) per muovere Sam. Usa la rotella del mouse per modificare la sua velocità.
+Training_0001L=Premi Salta (Maiusc) sotto una sporgenza per aggrapparti.
+Training_0041L=La velocità predefinita di Sam è la camminata. Premi il tasto Accelera (rotella mouse su) per aumentarne la velocità, premi il tasto Decelera (rotella mouse giù) per ridurla.
+Training_0005L=Per usare una scala, avvicinati o saltaci sopra: Sam inizierà a salire.
+Training_0009L=Per appenderti a un cavo, posizionati sotto e premi Salta (Maiusc).
+Training_0012L=Arrampicarsi su una tubatura o una trave verticale è come usare una scala.
+Training_0039L=Quando Sam si trova tra due pareti vicine potrà rimanere sospeso.
+Training_0040L=Per rimanere sospeso tra due pareti, avvicinati a un muro e premi Salta (Maiusc). Quando sei al massimo dell'elevazione, premi di nuovo Shift e tienilo premuto.
+Training_0014L=Per muovere una mano dopo l'altra su una tubatura o una trave, premi il tasto Salta (Maiusc) per aggrapparti.
+Training_0025L=Per accovacciarti, premi (C). Sam sarà più lento, ma anche più silenzioso.
+Training_0017L=Per ridurre la visibilità e oltrepassare ostacoli su una tubatura, premi il tasto per accovacciarti (C) per far sollevare a Sam le gambe.
+Training_0032L=Per posizionare Sam dietro un muro, ponilo di fronte e premi Q. Se c'è un angolo, Sam sbircerà oltre. Potrà anche sparare mentre lancia occhiate furtive. Premi Q una seconda volta per farlo uscire da dietro il muro.
+Training_0023L=Se Sam deve raggiungere una sporgenza molto alta, potrebbe saltare su una superficie vicina.
+Training_0024L=Prova a stare vicino a uno di questi muri. Premi il tasto Salta (Maiusc) e, in aria, premilo di nuovo.
+Training_0028L=Arrampicarsi su un recinto o una grata è lo stesso che arrampicarsi su una scala o una tubatura.
+

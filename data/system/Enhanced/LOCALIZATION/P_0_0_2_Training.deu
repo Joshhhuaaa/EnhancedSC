@@ -1,0 +1,79 @@
+[P_0_0_2_Training_Comms]
+Speech_0001L=LAMBERT - Okay, Sam, fangen wir an. Kannst du mich hören?
+Speech_0002L=FISHER - Huhu.
+Speech_0007L=LAMBERT - Gut, dann scheinen die Implantate ja zu funktionieren. Also... Die Techniker wollen jetzt deine Ausrüstung kalibrieren. Kannst du dich in Richtung der Notbeleuchtungs-Lampe an der Wand zu deiner Linken drehen?
+Speech_0009L=LAMBERT - Klasse, jetzt die zu deiner Rechten.
+Speech_0010L=LAMBERT - OK. Das gleiche Spiel jetzt vertikal. Such an der Decke nach einer weiteren Lampe. 
+Speech_0011L=LAMBERT - Ausgezeichnet. Jetzt such auf dem Boden nach einer Lampe.
+Speech_0012L=LAMBERT - OK, Fisher, bringen wir das so schnell wie möglich hinter uns. Wir fangen langsam an. Kletter auf das Becken.
+Speech_0018L=LAMBERT - Wir lassen dich hier dein Ding durchziehen. Vor dir befinden sich ein einfacher Angriffskurs. Ich melde mich, wenn du durch bist.
+Speech_0019L=LAMBERT - Gute Arbeit, Fisher. Sobald du herausgefunden hast, wie du über das Tor kommst, beginnen wir mit dem Training für die Geheimoperationen.
+
+[P_0_0_2_Training_Description]
+Training_0013L=Um die Trainings-Tipps erneut abzurufen, müssen Sie "Aktion" für diese Objekte wählen.
+
+[P_0_0_2_Training_GrimChat]
+Speech_0001L=FISHER - Wer bist du?
+Speech_0002L=GRIMSDOTTIR - Du musst Sam Fisher sein.
+Speech_0003L=GRIMSDOTTIR - Anna Grímsdóttir, schön dich kennenzulernen.
+Speech_0004L=FISHER - Die Third Echelon Chefprogrammiererin.
+Speech_0005L=GRIMSDOTTIR - Hast deine Hausaufgaben gemacht.
+Speech_0006L=FISHER - Ein paar davon. Das OPSAT versteh ich noch nicht.
+Speech_0007L=GRIMSDOTTIR - Operations Satellite Uplink. Mach dich damit vertraut. Es ist ein Art PDA, das Millionen von Steuergeldern gekostet hat. Es wird dir alle Informationen geben, die du für deine Missionen brauchst.
+Speech_0008L=GRIMSDOTTIR - Du brauchst dich nicht vorstellen. Lambert hat mir schon einiges von dir erzählt.
+Speech_0009L=FISHER - Bestimmt nur schlechtes.
+Speech_0010L=GRIMSDOTTIR - Im Gegenteil, wenn's nach ihm ginge, würde man dich heilig sprechen.
+Speech_0011L=FISHER - Hah, dem brennen vor Kirchen doch die Füße!
+Speech_0012L=GRIMSDOTTIR - Vielleicht ist er ja der Schutzheilige der gezielten Sünden.
+Speech_0013L=FISHER - You were involved with Second Echelon, right?
+Speech_0014L=GRIMSDOTTIR - Ja. Ich hatte ein paar ideologisch bedingte Differenzen.
+Speech_0015L=FISHER - Welche?
+Speech_0016L=GRIMSDOTTIR - Habe den Faktor "Mensch" nicht respektiert.
+Speech_0017L=FISHER - Warst du beim Burnout im Jahr 2000 dabei?
+Speech_0018L=GRIMSDOTTIR - Ja. Aber meine Sicherheitsstufe verbietet mir daran zu denken.
+Speech_0019L=GRIMSDOTTIR - Viel Glück auf dem Kurs.
+Speech_0020L=GRIMSDOTTIR - Schön dich zu sehen.
+
+[P_0_0_2_Training_ScriptedEvents]
+Speech_0001L=LAMBERT - Fisher. Du warst ja schneller hier, als ich.
+Speech_0002L=FISHER - Ich bin gern früh da. Hallo Colonel.
+Speech_0004L=LAMBERT - Keine Sorge. Der Raum ist absolut sauber.
+Speech_0005L=FISHER - Lambert.
+Speech_0006L=LAMBERT - Schön dich zu sehen. Hast du die Simulation gesehen?
+Speech_0007L=FISHER - Es geht. Die sind sich irgendwie nie einig, was ich wissen darf und was nicht.
+Speech_0008L=LAMBERT - Das liegt in der Natur der Sache. Wir lassen nie eine Person alles wissen. Daher müssen wir alle zusammenarbeiten.
+Speech_0009L=FISHER - Obwohl ich da draußen allein bin?
+Speech_0010L=LAMBERT - Du wirst uns mehr Daten senden, als du es dir vorstellen kannst. Wir stehen über dein Ohr-Implantat und das OPSAT in Verbindung.
+Speech_0011L=FISHER - Läuft das Training auch so ab?
+Speech_0012L=LAMBERT - Ja. Sorry dafür, dass ich dich über den Kurs hetze. Ich weiß, dass du gut trainiert bist.
+Speech_0013L=FISHER - War seit Jahren nicht im aktiven Dienst.
+Speech_0014L=LAMBERT - Mag sein, aber so was verlernt man nicht. Ist wie mit dem Radfahren.
+Speech_0015L=FISHER - Oder mit den hohen Äbsätzen.
+Speech_0016L=LAMBERT - (Kichern) Sei vorsichtig, Fisher. Jedes unserer Worte wird überwacht werden. Du weißt wie nervös die hohen Tiere im Bezug auf die Fifth Freedom sind.
+Speech_0017L=FISHER - Geb mir Mühe.
+Speech_0018L=LAMBERT - Geb dir VIEL Mühe. Third Echelon ist ein Experiment. Deine Missionen werden entscheidend dafür sein, ob die NSA in Zukunft weiter Offensivmissionen durchführt. Wir sehen uns auf der anderen Seite des Kurses.
+
+
+Speech_0041L=LAMBERT - Verdammt, Fisher! Ich habe mir den Hintern aufgerissen, um dich für den Job zu kriegen! Was bildest du dir ein? Du bist raus aus der ganzen Geschichte. Game Over.
+
+[P_0_0_2_Training_T2_Comms]
+
+[P_0_0_2_Training_T2_Desc]
+Training_0033L=Benutzen Sie die Maus, um sich umzusehen.
+Training_0035L=Um die Kamera wieder hinter Sam zu positionieren, drücken Sie einfach X.
+Training_0036L=Benutzen Sie die Bewegungstasten (W, S, A, D), um sich mit Sam zu bewegen. Benutzen Sie da Mausrad, um Sams Geschwindigkeit zu ändern.
+Training_0001L=Drücken Sie unter einer Kante 'Springen' (Umschalt-Taste), hält sich Sam an der Kante fest.
+Training_0041L=Die normale Bewegungsgeschwindigkeit ist Gehen. Mit der Taste "Schneller" (Mausrad hoch) können Sie Sam sich schneller bewegen lassen und mit "Langsamer" (Mausrad runter) bewegt er sich langsamer.
+Training_0005L=Um eine Leiter zu benutzen, müssen Sie sich einfach darauf bewegen oder auf sie springen.
+Training_0009L=Um ein Seil zu benutzen, müssen Sie sich unter es stellen und 'Springen' (Umschalt-Taste) drücken.
+Training_0012L=Das Hochklettern an einem Rohr oder einem Balken funktioniert wie bei einer Leiter.
+Training_0039L=Zwischen eng stehenden Wänden ist es Sam möglich, einen Spagat-Sprung zu machen.
+Training_0040L=Um einen Spagat-Sprung machen zu können, müssen Sie sich an eine Wand stellen und die Sprung-Taste (Umschalt-Taste) drücken. Am Scheitelpunkt des Sprungs müssen Sie die Sprung-Taste erneut drücken und festhalten.
+Training_0014L=Um sich an einem Balken oder Rohr entlang zu hangeln, müssen Sie sich unter es stellen und 'Springen' (Umschalt-Taste) drücken.
+Training_0025L=Drücken Sie (C), um sich zu ducken. Sam bewegt sich dann langsamer, aber auch leiser.
+Training_0017L=Um eine enge Stelle passieren zu können, während Sie an einem Rohr hängen, müssen Sie C drücken, damit Sam die Beine um das Rohr schlingt. In diesem Fall ist er außerdem schlechter zu sehen.
+Training_0032L=Um Sam mit dem Rücken an eine Wand zu stellen, stellen Sie sich vor die Wand und drücken Sie Q. Wenn Sam eine Ecke erreicht, wird er um die Ecke spähen. Sam kann auch schießen, während er um die Ecke späht. Wenn Sie erneut Q drücken, wird sich Sam wieder von der Wand weg bewegen.
+Training_0023L=Wenn Sam eine sehr hohe Kante erreichen muss, kann er versuchen, diese durch den Sprung von einem nahegelegenen Punkt zu erreichen.
+Training_0024L=Versuchen Sie sich nahe an eine der Seitenwände zu stellen. Drücken Sie die Sprungtaste (Umschalt-Taste) und drücken Sie sie erneut, wenn Sie sich in der Luft befinden.
+Training_0028L=Sie überwinden einen Zaun oder ein Gitter genauso, wie Sie eine Leiter hochsteigen.
+

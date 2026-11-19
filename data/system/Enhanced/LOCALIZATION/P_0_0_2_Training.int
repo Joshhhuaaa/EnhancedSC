@@ -1,0 +1,79 @@
+[P_0_0_2_Training_Comms]
+Speech_0001L=LAMBERT - Alright Sam let's get started. Can your hear me clearly?
+Speech_0002L=FISHER - Hi there.
+Speech_0007L=LAMBERT - Good, that means the implanted speaker is working correctly. Now, the technicians here want to calibrate your equipment. Can you turn to the red emergency light on the wall to your left?
+Speech_0009L=LAMBERT - Great, now the one on your right.
+Speech_0010L=LAMBERT - Okay, same thing for pitch. Look for another light up in the rafters on the ceiling. 
+Speech_0011L=LAMBERT - Excellent. Now look for one on the ground in front of you.
+Speech_0012L=LAMBERT - All right, Fisher, we'll get through this as quickly as possible. We'll start simple; climb up onto the ledge over that pool.
+Speech_0018L=LAMBERT - We'll let you do your thing here, you're looking at your basic assault course. I'll chime back in once you've passed it.
+Speech_0019L=LAMBERT - Good job Fisher. As soon as you can find a way over the gate we'll move on to Covert Ops training.
+
+[P_0_0_2_Training_Description]
+Training_0013L=To repeat pop-up training tips, Interact (Space Bar) with one of these objects.
+
+[P_0_0_2_Training_GrimChat]
+Speech_0001L=FISHER - Who are you?
+Speech_0002L=GRIMSDOTTIR - You must be Sam Fisher.
+Speech_0003L=GRIMSDOTTIR - I'm Anna Grimsdottir, pleased to meet you.
+Speech_0004L=FISHER - Third Echelon lead programmer.
+Speech_0005L=GRIMSDOTTIR - You've done your homework.
+Speech_0006L=FISHER - Some of it. I'm still a little foggy on my OPSAT.
+Speech_0007L=GRIMSDOTTIR - The Operations Satellite Uplink. Basically just a multi-million tax dollar PDA, but it'll tally everything you'll need to know to complete your missions, so make sure you're comfortable with the interface.
+Speech_0008L=GRIMSDOTTIR - No need to introduce yourself. I've already got an earful of your history from Lambert.
+Speech_0009L=FISHER - I'm not as mean as he says.
+Speech_0010L=GRIMSDOTTIR - On the contrary, the man thinks you should be canonized.
+Speech_0011L=FISHER - Ha. What, the saint of shady causes?
+Speech_0012L=GRIMSDOTTIR - I don't know. How about the saint of well-directed sins?
+Speech_0013L=FISHER - You were involved with Second Echelon, right?
+Speech_0014L=GRIMSDOTTIR - Yeah, briefly. I had some ideological differences.
+Speech_0015L=FISHER - Like what?
+Speech_0016L=GRIMSDOTTIR - It didn't respect the human element.
+Speech_0017L=FISHER - Were you there for the burnout in 2000?
+Speech_0018L=GRIMSDOTTIR - Yep. But I don't even have clearance to think about it.
+Speech_0019L=GRIMSDOTTIR - Good luck on the course.
+Speech_0020L=GRIMSDOTTIR - Good to meet you.
+
+[P_0_0_2_Training_ScriptedEvents]
+Speech_0001L=LAMBERT - Sam Fisher. I can't believe you beat me here.
+Speech_0002L=FISHER - I like to be early. Hello Colonel.
+Speech_0004L=LAMBERT - You can use my name, the room's safe.
+Speech_0005L=FISHER - Lambert.
+Speech_0006L=LAMBERT - Good to see you again. I trust NSA orientation is going well?
+Speech_0007L=FISHER - Well enough. Everybody's been real coy about what exactly I'm allowed to know.
+Speech_0008L=LAMBERT - It's the nature of the agency. We don't let any one person know everything, which means we've all got to work together.
+Speech_0009L=FISHER - Even though I'll be out there alone.
+Speech_0010L=LAMBERT - You'll be transmitting to us in more ways than you can imagine.  And we'll be online through your earpiece and OPSAT.
+Speech_0011L=FISHER - And that's how we're handling training?
+Speech_0012L=LAMBERT - Yep. Sorry to make you run the course, I know you've been taking care of yourself.
+Speech_0013L=FISHER - I haven't been in the field in years.
+Speech_0014L=LAMBERT - Sure. But tradecraft is something you don't forget, like riding a bicycle.
+Speech_0015L=FISHER - Or wearing high heels.
+Speech_0016L=LAMBERT - (chuckle) Um. Be careful, Fisher, everything we say is being monitored. You know how nervous the brass is about exercising the Fifth Freedom.
+Speech_0017L=FISHER - I'll be good.
+Speech_0018L=LAMBERT - Be better than good. Third Echelon is a brand new initiative; the role aggressive intelligence operations will play in NSA's future will depend largely on your performance  I'll see you on the far side of the course.
+
+
+Speech_0041L=LAMBERT - God damnit Fisher! I went out on a limb to get you recruited for this detail! What the hell are you thinking? You're fired. You're out of the agency, game over.
+
+[P_0_0_2_Training_T2_Comms]
+
+[P_0_0_2_Training_T2_Desc]
+Training_0033L=Move the mouse around to make Sam look in the desired direction.
+Training_0035L=To reset camera behind Sam, simply press (X).
+Training_0036L=Use (W) to move Forward. Use (S) to move Backwards. Adjust Sam's speed with the mouse wheel. Wheeling up will accelerate. Wheeling down will decelerate.
+Training_0001L=Press Jump (Shift) at the base of a ledge to grab onto it.
+Training_0041L=Your default speed is walking. Use the accelerate key (Mouse Wheel Up) to increase Sam's speed. Use the decelerate key (Mouse Wheel Down) to decrease Sam's speed.
+Training_0005L=To use a ladder, simply move onto it, or jump onto it, to make Sam start climbing.
+Training_0009L=To use a zip line, stand under it and press Jump (Shift).
+Training_0012L=Climbing on a vertical pipe or beam is like using a ladder.
+Training_0039L=When between narrow walls it may be possible for Sam to do a Split Jump.
+Training_0040L=To Split Jump, stand next to wall and press the Jump (Shift). When at the top of the jump, press (Shift) a second time, and hold.
+Training_0014L=To hand-over-hand under a pipe or beam, press Jump (Shift) to grab it.
+Training_0025L=To Crouch, press (C). Sam will be slower, but quieter while crouched.
+Training_0017L=To decrease visibility, and to pass over obstacles while on a pipe, press Crouch (C) to bring Sam's legs up.
+Training_0032L=To put Sam's back to a wall, face the wall and press (Q). When Sam reaches a corner he will peek. Sam can also shoot while peeking. Press (Q) a second time to exit back to wall.
+Training_0023L=If Sam needs to reach a very high ledge, it may be possible for him to jump off a nearby surface.
+Training_0024L=Try standing close to one of the side walls. Press Jump (Shift) and, while in the air, press the Jump again.
+Training_0028L=Climbing a fence or lattice is the same as climbing a ladder or pipe.
+

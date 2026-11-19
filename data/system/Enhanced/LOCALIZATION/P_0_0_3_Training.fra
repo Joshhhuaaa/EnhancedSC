@@ -1,0 +1,172 @@
+[P_0_0_3_Training_ScriptedEvents]
+Speech_0001L=WILKES- Ça doit être lui.
+Speech_0002L=LAMBERT- Ouais. Sam Fisher, laissez-moi vous présenter Vernon Wilkes, Jr.
+Speech_0003L=FISHER- Bonjour.
+Speech_0004L=WILKES- Salut. On m'a raconté des trucs dingues sur vous.
+Speech_0005L=LAMBERT- Je lui ai raconté quelques anecdotes du Koweït. Ça ne vous dérange pas, j'espère.
+Speech_0006L=FISHER- On est entre copains, ici.
+Speech_0007L=WILKES- Et comment !
+Speech_0008L=LAMBERT- Jr. Wilkes travaille à la NSA depuis très longtemps. Il sera vos roues, vos ailes, et vos armes. C'est lui qui coordonne le transport et le matériel.
+Speech_0009L=FISHER- Génial.
+Speech_0010L=WILKES- C'est clair. Ça doit te démanger de retourner sur le terrain, hein, mec ?
+Speech_0011L=FISHER- Je sais rien faire d'autre. 
+Speech_0012L=WILKES- C'est juste ce qu'il nous faut. Bienvenue à la NSA.
+Speech_0013L=LAMBERT- Je suis sûr que tout va se passer à merveille. Echelon 3 est une initiative toute récente, on va avoir beaucoup de choses à prouver.
+Speech_0014L=FISHER- Ouais.
+Speech_0015L=LAMBERT- Tous les deux, vous serez la première unité de Echelon 3 sur le terrain. Soyez prêts et faites-nous honneur. Bienvenue à la NSA.
+
+[P_0_0_3_Training_T3_Comms]
+Speech_0005L=LAMBERT- Vous passez aux opérations spéciales. Vous devez traverser la zone sans vous faire repérer. On a des cibles vivantes là-dedans : les meilleurs instructeurs de la CIA se sont portés volontaires pour être vos victimes. 
+Goal_0021L=Ouvrez la porte menant à la prochaine zone d'entraînement.
+Goal_0034L=Ouvrez la porte.
+Goal_0023L=Crochetez la serrure de cette porte.
+Goal_0035L=Crochetez la serrure.
+Speech_0051L=LAMBERT - La prochaine porte est fermée Sam. Utilisez vos passes-partout pour la crocheter. 
+Speech_0008L=LAMBERT- La prochaine porte est protégée par un code. L'homme qui garde la porte le connaît, mais on lui a ordonné de ne pas coopérer. Persuadez-le de faire le contraire.
+Goal_0009L=Interrogez votre adversaire afin d'obtenir le code de la porte.
+Goal_0036L=Interrogez votre adversaire.
+Speech_0010L=LAMBERT- La prochaine porte est verrouillée par un scanner rétinien. Pas cher et pratiquement inviolable. Heureusement, il suffit d'amener les bons yeux jusqu'au scanner, en général ceux d'un officier. Ce monsieur devant vous est enregistré sur ce scanner, persuadez-le de vous ouvrir la porte.
+Goal_0013L=Forcez votre adversaire à utiliser le scanner rétinien
+Goal_0037L=Forcez l'adversaire à utiliser le scanner.
+Speech_0014L=LAMBERT- Il faut retravailler la furtivité. Ne sortez votre arme qu'en dernier recours, l'invisibilité est votre meilleur atout. Sur vos vêtements, il y a un réseau de photocellules relié à un compteur de visibilité sur votre montre-terminal. ª quatre vous êtes un vrai sapin de Noël, et à zéro vous êtes un fantôme.
+Goal_0018L=Tirez sur les lampes afin de ne pas vous faire repérer par les caméras.
+Goal_0038L=Visez les lampes pour échapper à la caméra.
+Speech_0045L=LAMBERT - Certaines caméras de surveillance sont plus fragiles que les autres. Vous pouvez les détruire en leur tirant dessus.
+Goal_0046L=Détruire la caméra en tirant dessus.
+Goal_0047L=Tirer sur la caméra.
+Speech_0048L=LAMBERT - Parfois le seul moyen de passer une caméra est de se déplacer rapidement d'une zone d'ombre à une autre.
+Goal_0049L=Passez sans vous faire repérer par la caméra et sans tirer sur quoi que ce soit.
+Goal_0050L=Passez sans être repéré par la caméra.
+Speech_0024L=LAMBERT - Assommez-le garde qui est dans le couloir et cachez son corps avant que la patrouille ne vous découvre. 
+Goal_0025L=Assommez votre adversaire et cachez-le afin que le garde ne le voie pas.
+Goal_0039L=Assommez votre adversaire et cachez-le.
+Speech_0019L=LAMBERT- Le prochain couloir, c'est pareil, mais pour les sons. Je vous surveille grâce à des micros cachés.
+Goal_0020L=Allez jusqu'à la sortie sans faire de bruit.
+Goal_0040L=Traversez la pièce en silence.
+Speech_0052L=LAMBERT- Nom de Dieu, Fisher ! Je me suis mouillé pour vous faire recruter sur cette mission ! ª quoi vous jouez, enfin ? Vous êtes viré. Oubliez l'agence, c'est terminé.
+Goal_0027L=Abattez les cibles.
+Goal_0041L=Abattez les cibles.
+Goal_0029L=Utilisez le câble optique pour y voir sous la porte.
+Goal_0042L=Utilisez le câble optique.
+Goal_0031L=Mettez le garde hors de combat à l'aide de votre anneau aérodynamique.
+Goal_0043L=Utilisez votre anneau aérodynamique.
+Goal_0033L=Tirez la caméra-glu par-dessus le mur afin d'obtenir le code de la porte.
+Goal_0044L=Obtenez le code grâce à la caméra-glu.
+Speech_0026L=LAMBERT- La violence est une option certaine dans les opérations de Echelon 3, mais seulement en dernier recours. La cinquième liberté ne vous donne pas un permis de tuer. Pas sans une bonne raison. Quoi qu'il en soit, le champ de tir va vous permettre de tester votre quincaillerie.   
+Speech_0032L=LAMBERT- Voici la "Caméra-glu", un des projectiles possibles pour le lance-grenades du SC-20K. En gros, c'est une caméra dans une enveloppe de grenade antichoc recouverte d'un adhésif très puissant. Elle enverra des images en temps réel sur votre montre-terminal. Essayez de la récupérer après coup. Elle coûte une petite fortune.
+Speech_0030L=LAMBERT- L'anneau aérodynamique. J'aime bien celle-là. Elle prend pas de place et se déploie en vol, comme si tu te prenais un sac de farine. En pleine tête, elle descend n'importe qui. Mais plus bas, il t'en faut au moins deux.
+Speech_0028L=LAMBERT - Ce petit engin est un câble en fibre optique que l'on peut glisser sous les portes, pour s'assurer que la voie est libre avant d'ouvrir une porte.
+
+[P_0_0_3_Training_T3_Desc]
+Training_0057L=Les icones au dessus de votre compteur de visibilité vous indiquent que vous avez de nouvelles informations sur votre montre-terminal.
+Training_0058L=La barre des objectifs en bas de l'écran vous tient informé de votre objectif actuel.
+Training_0059L=Appuyez sur la touche ECHAP pour aller voir de nouvelles informations ou obtenir un descriptif plus détaillé de vos objectifs.
+Training_0011L=Pour ouvrir une porte, mettez-vous devant et appuyez sur la touche d'interaction (barre espace).
+Training_0033L=Pour entrouvrir les portes, il suffit de sélectionner Entrouvrir porte lorsque vous appuyez sur la touche d'interaction (barre espace).
+Training_0001L=Pour vous équiper de vos crochets à serrures, maintenez la touche Inventaire Express enfoncée (Ctrl) et utilisez la souris pour naviguer dans le menu. Choisissez crochets à serrures, dans la section Gadgets. 
+Training_0056L=Pour qu'une des goupilles de la serrure que vous crochetez cède vous devez appuyer sur la bonne touche de déplacement (Z ou S ou Q ou D par défaut). Lorsque vous entendez une des goupilles émettre un cliquetis, appuyez sur la même touche plusieurs fois jusqu'à ce que la goupille de la serrure cède.
+Training_0066L=Répétez l'opération jusqu'à ce que toutes les goupilles cèdent. 
+Training_0038L=Approchez-vous de votre adversaire discrètement et par derrière, puis appuyez sur la touche d'interaction (barre espace) pour vous saisir de lui.
+Training_0005L=Si le personnage détient des informations intéressantes, l'interaction Interroger s'affiche. Sélectionnez-la pour forcer le personnage à parler.
+Training_0006L=Une fois que vous avez obtenu toutes les informations voulues, appuyez sur la touche de tir (touche gauche de la souris) pour assommer et relâcher votre adversaire.
+Training_0040L=Afin de forcer un adversaire à coopérer, approchez-vous de lui par derrière et attrapez-le comme indiqué précédemment.
+Training_0041L=Sans lâcher votre adversaire, amenez-le jusqu'à l'objet que vous souhaitez le forcer à utiliser et appuyez sur la touche d'interaction pour qu'il l'utilise (barre espace).
+Training_0042L=Le compteur de visibilité, situé en bas à droite, indique votre degré de discrétion.
+Training_0043L=Si l'encoche se trouve vers la droite, c'est que vous êtes visible. Si elle est sur la gauche, vous êtes virtuellement invisible.
+Training_0060L=Il vous faudra tirer sur les lumières pour passer cette caméra de surveillance. Sélectionner le Pistolet dans l'inventaire express.  Appuyez sur la touche Equiper (E). Tirez (Touche gauche de la souris).
+Training_0050L=Certaines caméras ne sont pas blindées. Vous pouvez les mettre hors circuit en leur tirant dessus.
+Training_0065L=Pour vous cacher, vous pouvez vous mettre dos au mur. Appuyez sur la touche Equiper (E) en vous penchant afin de sortir votre arme de son étui. Cela vous permet d'éliminer un ennemi sans vous exposer.
+Training_0051L=Avancez au bon moment et restez autant que possible dans l'ombre pour ne pas vous faire repérer par les caméras.
+Training_0013L=Pour assommer un ennemi au corps à corps, approchez-vous de lui et appuyez sur la touche de tir (touche gauche de la souris).
+Training_0014L=Postez-vous au-dessus de l'adversaire à terre et sélectionnez l'interaction Corps (barre espace).
+Training_0015L=Transportez votre adversaire dans un endroit sombre et peu fréquenté. Il suffit d'appuyer une nouvelle fois sur la touche d'interaction (barre espace) pour l'abandonner là.
+Training_0010L=Pour faire le moins de bruit possible, essayez de marcher sur des surfaces souples ou solides telles que les tapis ou le béton, en évitant celles qui sont creuses ou meubles (bois et graviers, par exemple). Et n'oubliez pas que, moins vous allez vite, plus vous êtes discret.
+Training_0064L=Pour vous accroupir, appuyez sur (C). Vous serez ainsi plus discret et votre vitesse sera décrue.  Si vous sautez d'un endroit élevé dans cette position votre chute sera plus amortie et moins bruyante.
+Training_0062L=Pour vous équiper de vos lunettes de vision nocturne, appuyez sur (2). Pour revenir en vision normale appuyez à nouveau (2).
+Training_0035L=Répétez l'opération jusqu'à ce que toutes les goupilles cèdent.
+Training_0018L=Appuyez sur la touche Equiper (E) pour accéder ou quitter le mode tir. Il vous suffit alors d'appuyer sur le bouton gauche de la souris pour faire feu.
+Training_0052L=Lorsque vous êtes en mode tir, appuyez sur (W) pour changer la cadence de tir de l'arme que vous utilisez.
+Training_0053L=La roulette de la souris vous permet de passer du mode tir au mode sniper.
+Training_0021L=Pour viser en mode tir, centrez le réticule sur la cible. Le réticule se contracte lorsque Sam ne bouge pas, ce qui lui permet de faire feu avec une bien plus grande précision.
+Training_0019L=Pour faire feu en mode tir, appuyez sur la touche de tir (touche gauche de la souris).
+Training_0020L=Pour zoomer avec votre SC-20K, utilisez la roulette de la souris (roulette vers le haut) en mode tir.
+Training_0055L=En mode sniper, votre visée bouge en permanence. Maintenez la touche tir auxiliaire (touche droite de la souris) appuyée pour que Sam retienne sa respiration, ce qui lui permettra de mieux viser pendant quelques instants.
+Training_0054L=En mode tir, vous pouvez changer la cadence de tir de votre arme en appuyant sur R. En mode sniper, le SC-20K tire au coup par coup.
+Training_0023L=Equipez-vous de votre câble optique et appuyez sur la touche de tir (touche gauche de la souris) lorsque vous vous trouvez devant une porte.
+Training_0024L=Vous pouvez orienter le câble optique en bougeant la souris. Appuyez de nouveau sur la touche de tir (touche gauche de la souris) pour récupérer le câble optique.
+Training_0025L=Pour charger un anneau aérodynamique dans le lanceur du SC-20K, sélectionnez-le à partir de l'inventaire rapide (Ctrl). Votre SC-20K est sélectionné automatiquement si vous n'étiez pas équipé avec.
+Training_0045L=Pour tirer un anneau aérodynamique, appuyez sur la touche Equiper (E) pour passer en mode tir, puis sur la touche de tir auxiliaire (touche droite de la souris) pour faire feu.
+Training_0046L=Notez que la touche droite de la souris permet toujours de tirer des munitions normales, mais qu'il est impossible d'utiliser le lanceur en mode sniper.
+Training_0027L=La caméra-glu est tirée à l'aide du lanceur, tout comme l'anneau aérodynamique.
+Training_0029L=Une fois la caméra-glu lancée, faites-la bouger en déplaçant la souris.
+Training_0030L=Faites bouger la roulette de la souris pour contrôler le zoom. Appuyez sur 2 pour passer en vision thermique ou sur 3 pour passer en vision nocturne.
+Training_0031L=Appuyez sur la touche de tir (touche gauche de la souris) pour quitter la vue caméra-glu.
+Training_0047L=Notez qu'il vous sera impossible de retourner à la vue de la caméra-glu une fois que vous l'aurez quittée. Cela étant, rien ne vous empêche de récupérer votre caméra et de la réutiliser (pour peu qu'elle soit à portée).
+Training_0063L=Restez en face d'une porte avec les crochets et appuyez sur la touche de tir (touche gauche de la souris) pour crocheter la serrure.
+
+[P_0_0_3_Training_T3_Interrog_Conv]
+Speech_0007L=FISHER- Salut, mec.
+Speech_0016L=CIA AGENT - Good Lord! Where did you come from?
+Speech_0009L=FISHER - You're not going easy on me are you?
+Speech_0010L=CIA AGENT - Urk! Not so tight, that hurts!
+Speech_0011L=FISHER - Sorry about that. What's the door code?
+Speech_0012L=CIA Agent - 28469
+Note_0017L=Le code de la porte est le suivant : 28469.
+Speech_0014L=FISHER - It was a pleasure working with you.
+Speech_0018L=CIA Agent - Likewise.
+Speech_0015L=CIA Agent - 28469.
+
+[P_0_0_3_TrainingT3_Camera05]
+Speech_0001L=LAMBERT - Je vous vois sur le moniteur Sam. On recommence.
+
+[P_0_0_3_TrainingT3_Camera05A]
+Speech_0001L=LAMBERT - Je vous vois sur le moniteur Sam. On recommence.
+
+[P_0_0_3_TrainingT3_Camera05B]
+Speech_0003L=LAMBERT - Je vous vois sur le moniteur Sam. On recommence.
+
+[P_0_0_3_TrainingT3_Hidebody06]
+Speech_0009L=LAMBERT - Bien joué Sam. Gardez à l'esprit que la discrétion est vitale dans nos opérations. Votre efficacité peut prouver aux yeux du monde notre importance tactique sur le terrain. 
+Speech_0003L=CIA TRAINERS - We heard you Sam.
+Speech_0004L=CIA TRAINERS - We saw you Sam.
+Speech_0005L=CIA TRAINER - I saw the body you were supposed to hide.
+Speech_0006L=LAMBERT - Sam, ce n'est pas le but de l'exercice. On y retourne.
+Goal_0010L=Restez caché pendant la patrouille du garde.
+Goal_0011L=Ne pas être repéré par le garde.
+Speech_0007L=LAMBERT - Ok Fisher, laissons entrer l'autre garde pour qu'il vous évalue.
+
+[P_0_0_3_TrainingT3_Keypad03]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming
+Speech_0005L=LAMBERT - Sam, ce n'est pas le but de l'exercice. On y retourne.
+
+[P_0_0_3_TrainingT3_LockPick02]
+
+[P_0_0_3_TrainingT3_OpenDoor01]
+
+[P_0_0_3_TrainingT3_OpticCable09]
+
+[P_0_0_3_TrainingT3_Retinal04]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming.
+Speech_0001L=LAMBERT - Sam, ce n'est pas le but de l'exercice. On y retourne.
+
+[P_0_0_3_TrainingT3_Shooting08]
+Speech_0010L=LAMBERT - Sam, tirez en mode semi-automatique sans le zoom.
+Speech_0011L=LAMBERT -Utilisez le zoom pour toucher cette cible.
+Speech_0012L=LAMBERT - Tirez une rafale en automatique sur la cible. 
+Speech_0001L=LAMBERT - On dirait qu'on manque d'entrainement. Allez, on y retourne.
+Speech_0013L=LAMBERT - Bon boulot, on continue.
+
+[P_0_0_3_TrainingT3_Sound07]
+Speech_0003L=LAMBERT- Ça y est, Fisher, vous êtes parti ? Nom d'un chien, vous êtes déjà arrivé ! Excellent travail. On continue.
+Speech_0001L=LAMBERT- Pas encore assez léger, on essaie encore une fois.
+
+[P_0_0_3_TrainingT3_StickyCamera11]
+
+[P_0_0_3_TrainingT3_StickyShocker10]
+Speech_0001L=LAMBERT- On recommence, Fisher.
+Speech_0006L=LAMBERT - Essayez d'utiliser l'anneau aérodynamique de plus loin. 
+
+[P_0_0_3_TrainingT3_Ticker]
+

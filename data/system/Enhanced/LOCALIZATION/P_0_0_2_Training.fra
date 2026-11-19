@@ -1,0 +1,79 @@
+[P_0_0_2_Training_Comms]
+Speech_0001L=LAMBERT - Ok Sam, on y va. Vous me recevez?
+Speech_0002L=FISHER- Salut, mec.
+Speech_0007L=LAMBERT - Bon, ça prouve que votre micro interne a bien été implanté.  Les techniciens vont maintenant procéder au calibrage de votre équipement. Pouvez-vous vous tourner en direction de la lumière rouge sur le mur à votre gauche?
+Speech_0009L=LAMBERT - Ok maintenant la lumière à votre droite.
+Speech_0010L=LAMBERT - Les angles de caméra... Cherchez une lumière au plafond dans les structures métalliques. 
+Speech_0011L=LAMBERT - Maintenant cherchez en une au sol en face de vous.
+Speech_0012L=LAMBERT- Bon, Fisher, on va faire ça aussi vite que possible. On commence facile : grimpez sur la corniche au-dessus de la piscine.
+Speech_0018L=LAMBERT- Vous allez nous faire ça les doigts dans le nez, c'est un parcours du combattant classique. Je vous reparle quand vous l'aurez franchi.
+Speech_0019L=LAMBERT - Bon travail Fisher. Dès que vous serez passé par-dessus la barrière nous entrons en mode d'entrainement aux opérations spéciales.
+
+[P_0_0_2_Training_Description]
+Training_0013L=Pour faire réapparaitre les fenêtres explicatives durant l'entraîment, appuyez sur la touche d'interaction (barre espace) lorsque vous êtes en face d'un objet.
+
+[P_0_0_2_Training_GrimChat]
+Speech_0001L=FISHER- Qui êtes-vous ? 
+Speech_0002L=GRIMSDOTTIR- Toi, t'es sûrement Sam Fisher.
+Speech_0003L=GRIMSDOTTIR- Je suis Anna Grimsdottir. Ravie de te rencontrer.
+Speech_0004L=FISHER- La programmeuse numéro un de Echelon 3.
+Speech_0005L=GRIMSDOTTIR- Tu as révisé avant de venir.  
+Speech_0006L=FISHER- Un peu. Je sais pas encore à quoi sert mon terminal.
+Speech_0007L=GRIMSDOTTIR- Ah, ta montre-terminal. En gros, c'est un ordinateur de poche à plusieurs millions, mais il te transmettra toutes les infos nécessaires pour tes missions, alors familiarise-toi avec le logiciel.
+Speech_0008L=GRIMSDOTTIR- Pas la peine de te présenter. Lambert m'a déjà raconté ta vie en long, en large et en travers.
+Speech_0009L=FISHER- Je suis pas aussi méchant qu'il le dit.  
+Speech_0010L=GRIMSDOTTIR- Au contraire, si on l'écoutait, il faudrait te canoniser.
+Speech_0011L=FISHER- Ha ! Le saint patron des causes douteuses !
+Speech_0012L=GRIMSDOTTIR- Je sais pas. Pourquoi pas le patron des péchés bien ordonnés ?
+Speech_0013L=FISHER - You were involved with Second Echelon, right?
+Speech_0014L=GRIMSDOTTIR- Pas longtemps. Disons qu'on avait des divergences d'opinions. 
+Speech_0015L=FISHER- Par exemple ?
+Speech_0016L=GRIMSDOTTIR- Aucun respect pour l'élément humain.
+Speech_0017L=FISHER- Vous étiez là-bas pour la crise de 2000 ?
+Speech_0018L=GRIMSDOTTIR- Ouais. Mais j'ai même pas l'autorisation d'y penser.
+Speech_0019L=GRIMSDOTTIR- Bonne chance sur le parcours.
+Speech_0020L=GRIMSDOTTIR- Ravie de te connaître.
+
+[P_0_0_2_Training_ScriptedEvents]
+Speech_0001L=LAMBERT- Sam Fisher. Vous êtes arrivé avant moi, bravo !
+Speech_0002L=FISHER- J'aime être en avance. Bonjour, Colonel.
+Speech_0004L=LAMBERT- Vous pouvez dire mon nom, la pièce est sécurisée.
+Speech_0005L=FISHER- Lambert. 
+Speech_0006L=LAMBERT- Heureux de vous revoir. Votre initiation à la NSA se passe bien ?
+Speech_0007L=FISHER- Pas trop mal. Ils font tous leur coquette au sujet de ce qu'ils ont le droit de me dire.
+Speech_0008L=LAMBERT- C'est dans la nature de cette agence. On évite qu'une seule personne sache tout, ça nous force à travailler tous ensemble.
+Speech_0009L=FISHER- Mais c'est moi qui serai sur le terrain tout seul. 
+Speech_0010L=LAMBERT- Vous nous transmettrez plus d'infos que vous ne le croyez. Et on sera reliés à vous grâce à vos implants et à votre montre-terminal.
+Speech_0011L=FISHER- C'est comme ça que l'entraînement va se passer ? 
+Speech_0012L=LAMBERT- Oui. Désolé de devoir vous imposer ce parcours, je sais que vous vous maintenez en forme.
+Speech_0013L=FISHER- Ça fait des années que je suis pas allé sur le terrain. 
+Speech_0014L=LAMBERT- Je sais. Mais le métier, ça ne s'oublie pas, c'est comme faire du vélo.
+Speech_0015L=FISHER- Ou porter des talons aiguilles.  
+Speech_0016L=LAMBERT- (petit rire) Hum. Attention, Fisher, tout ce qu'on dit est contrôlé. Vous savez que la hiérarchie n'aime pas qu'on abuse de la cinquième liberté. 
+Speech_0017L=FISHER- Je serai sage.
+Speech_0018L=LAMBERT- Faites mieux que ça. Echelon 3 est une initiative toute récente. Le rôle que joueront les opérations de renseignement offensif dans l'avenir de la NSA dépendra de vos performances. Je vous retrouve à l'autre bout du parcours.
+
+
+Speech_0041L=LAMBERT- Nom de Dieu, Fisher ! Je me suis mouillé pour vous faire recruter sur cette mission ! ª quoi vous jouez, enfin ? Vous êtes viré. Oubliez l'agence, c'est terminé.
+
+[P_0_0_2_Training_T2_Comms]
+
+[P_0_0_2_Training_T2_Desc]
+Training_0033L=Déplacez la souris pour que Sam regarde autour de lui.
+Training_0035L=Pour recentrer la caméra derrière Sam, appuyez sur X.
+Training_0036L=Utilisez les touches de déplacement (Z,S,Q,D) pour diriger Sam. Utilisez la roulette de la souris pour changer sa vitesse de course.
+Training_0001L=Appuyez sur la touche de saut en bas d'un endroit élevé pour que Sam saute et s'y accroche.
+Training_0041L=Sam marche par défaut. Utilisez la touche d'accélération (roulette de la souris vers le haut) pour accroître la vitesse de Sam ou la touche de décélération (roulette de la souris vers le bas) pour décroître sa vitesse.
+Training_0005L=Pour utiliser une échelle, placez vous dessus ou sautez dessus pour que Sam commence à grimper.
+Training_0009L=Pour vous pendre à un câble, placez-vous sous ce dernier et appuyez sur la touche de saut (Shift).
+Training_0012L=Grimper à une poutre ou une canalisation verticale revient à utiliser une échelle.
+Training_0039L=Entre deux murs assez rapprochés, Sam peut faire un saut écart.
+Training_0040L=Pour réaliser un saut écart, tenez vous prêt du mur et appuyez sur la touche de saut (Shift). Lorsque vous êtes le plus haut possible, appuyez sur Shift une deuxième fois, et maintenez la touche enfoncée.
+Training_0014L=Pour vous pendre à une poutre ou une canalisation horizontale, placez-vous dessous et appuyez sur la touche de saut (Shift).
+Training_0025L=Pour vous accroupir, appuyez sur (C). Sam avancera alors plus lentement, mais en faisant moins de bruit.
+Training_0017L=Pour être le plus discret possible ou pour franchir un obstacle alors que vous êtes suspendu à une canalisation, appuyez sur la touche d'accroupissement (touche C).
+Training_0032L=Pour que Sam se colle contre un mur, faites face au mur et appuyez sur A. Quand Sam atteint un angle, il se penche. Sam peut aussi tirer en se penchant. Appuyez sur A une deuxième fois pour que Sam se remette en position normale. 
+Training_0023L=Pour atteindre un endroit surélevé, Sam peut prendre une impulsion sur des surfaces proches de lui.
+Training_0024L=Positionnez-vous près d'un mur. Appuyez une fois sur la touche de saut (Shift), puis une deuxième fois lorsque vous êtes dans les airs.
+Training_0028L=Grimper à une clôture ou à un grillage revient à grimper à une échelle ou à une canalisation.
+

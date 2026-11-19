@@ -1,0 +1,75 @@
+[P_2_1_1_CIA_AmbientVoice]
+
+[P_2_1_1_CIA_BasementSecurity]
+
+[P_2_1_1_CIA_BreakRoom]
+Speech_0001L=(null)
+Speech_0003L=(null)
+
+[P_2_1_1_CIA_Comms]
+Goal_0069L=Allez chercher le SC-20K dans le rangement situé derrière le générateur de secours.
+Goal_0070L=Allez chercher le SC-20K.
+Speech_0053L=LAMBERT- Notre agent à l'intérieur vient d'appeler. Votre SC-20K est à sa place. Vous le récupérerez dans le magasin derrière le générateur de secours.
+Speech_0054L=FISHER- Chouette !
+Speech_0055L=LAMBERT- Si je vous donne cette arme, ce n'est pas pour vous en servir. Une seule victime et la mission est terminée.
+Speech_0058L=LAMBERT- Fisher, d'après le GPS, vous n'êtes plus très loin du serveur. Grimsdottir est prête à détecter d'où vient la fuite dès que vous nous donnerez accès.
+Goal_0066L=Insérez un programme de surveillance dans l'ordinateur de Dougherty afin de remonter la trace de la fuite jusqu'aux Georgiens.
+Goal_0067L=Poser un mouchard dans le PC de Dougherty.
+Note_0068L=Le code d'ouverture manuelle de la porte du service d'essai des armes est le suivant : 110700.                                                               
+Speech_0024L=FISHER- C'est bon, Lambert, on est dedans.
+Speech_0059L=LAMBERT- Bon. Grim ?
+Speech_0063L=GRIMSDOTTIR- Je suis dedans. Ça vient... voilà. La fuite vient d'un PC basse sécurité, celui d'un certain Mitchell Dougherty.
+Speech_0064L=LAMBERT- Super. Le PC de Dougherty est votre nouvel objectif, Fisher. Je télécharge les détails sur votre montre-terminal.
+Goal_0046L=Accédez au serveur central de la CIA afin de repérer d'où vient la fuite.
+Goal_0047L=Accédez au serveur central de la CIA.
+Goal_0048L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.                                                          
+Goal_0049L=Mission terminée si vous tuez du personnel.
+Note_0050L=Une pause dans le fonctionnement de l'aérateur vous permettra d'entrer discrètement. 
+Note_0052L=Le conduit d'air conditionné ne se prête plus à une insertion.                                                                    
+Goal_0056L=Allez chercher le SC-20K dans le rangement situé derrière le générateur de secours.
+Goal_0057L=Allez chercher le SC-20K.
+Goal_0060L=Insérez un programme de surveillance dans l'ordinateur de Dougherty afin de remonter la trace de la fuite jusqu'aux Georgiens.
+Goal_0061L=Poser un mouchard dans le PC de Dougherty.
+Note_0062L=Le code d'ouverture manuelle du service d'essai des armes est le suivant : 110700.                                                                           
+
+[P_2_1_1_CIA_CpuRoomBackup]
+
+[P_2_1_1_CIA_Doorfix]
+Speech_0010L=(null)
+Speech_0011L=(null)
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+
+[P_2_1_1_CIA_GuardPost]
+
+[P_2_1_1_CIA_LevelChange]
+
+[P_2_1_1_CIA_LevelOBJS]
+Goal_0001L=Accédez au serveur central de la CIA afin de repérer d'où vient la fuite.
+Goal_0002L=Accédez au serveur central de la CIA.
+Goal_0003L=Votre mission se soldera par un échec si vous tuez ne serait-ce qu'un membre de l'Agence.                                                          
+Goal_0004L=Mission terminée si vous tuez du personnel.
+Note_0005L=Une pause dans le fonctionnement de l'aérateur vous permettra d'entrer discrètement. 
+
+[P_2_1_1_CIA_Levelpattern]
+Speech_0001L=LAMBERT- Nom de Dieu, Fisher, vous êtes devenu fou ? Je ne sais pas quoi vous dire. La mission est terminée. Sortez de là, vous êtes viré.
+
+[P_2_1_1_CIA_OutOfElevator]
+
+[P_2_1_1_CIA_PhoneCall]
+Speech_0001L=(null)
+
+[P_2_1_1_CIA_PowerTech]
+Speech_0001L=(null)
+
+[P_2_1_1_CIA_PowerTechBackup]
+
+[P_2_1_1CIA_Walkby1]
+

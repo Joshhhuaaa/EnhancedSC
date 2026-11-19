@@ -1,0 +1,75 @@
+[P_2_1_1_CIA_AmbientVoice]
+
+[P_2_1_1_CIA_BasementSecurity]
+
+[P_2_1_1_CIA_BreakRoom]
+Speech_0001L=(null)
+Speech_0003L=(null)
+
+[P_2_1_1_CIA_Comms]
+Goal_0069L=Holen Sie die SC-20K vom Lagerraum, der sich hinter dem Notstromaggregat befindet.
+Goal_0070L=Besorgen Sie die SC-20K.
+Speech_0053L=LAMBERT - Unser Mann dort sagt, dass deine SC-20K an ihrem Platz ist. Du kannst sie dir im Lagerraum hinter dem Notstromagregat abholen.
+Speech_0054L=FISHER - Gut.
+Speech_0055L=LAMBERT - Wir geben dir eine Waffe. Lass sie aber im Holster. Ein Toter innerhalb der Agentur und deine Mission ist beendet.
+Speech_0058L=LAMBERT - Fisher, dem GPS zufolge bist du in der Nähe des Servers. Grímsdóttir wartet und wird das Leck verfolgen, sobald du uns Zugriff verschafft hast.
+Goal_0066L=Klinken Sie sich in Doughertys Computer ein, um die Sicherheitslücke zu den Georgiern zu finden.
+Goal_0067L=Klinken Sie sich in Doughertys Computer ein.
+Note_0068L=Der Code für die Aufzugstür zur Waffentest-Abteilung lautet 110700.
+Speech_0024L=FISHER - Lambert. Kann los gehen.
+Speech_0059L=LAMBERT - Gut. Grim?
+Speech_0063L=GRIMSDOTTIR - Bin drin. Ja... da. Das Leck ist ein PC der unteren Sicherheitsstufe. Registriert auf einen Mitchell Dougherty.
+Speech_0064L=LAMBERT - Großartig. Doughertys PC ist dein neues Missionsziel. Ich sende die Details auf das OPSAT.
+Goal_0046L=Verschaffen Sie sich Zugriff auf den Zentralserver der CIA, um die Sicherheitslücke zu finden.
+Goal_0047L=Zugriff auf Zentralserver der CIA erzwingen
+Goal_0048L=Verluste der CIA führen zum Missionsende.
+Goal_0049L=Verluste der CIA führen zum Missionsende.
+Note_0050L=Eine Unterbrechung der Ventilatoren des Lüftungssystems bietet Gelegenheit, für ein unauffälliges Eindringen. 
+Note_0052L=Man kann durch den Lüftungsschacht nicht länger eindringen.
+Goal_0056L=Holen Sie die SC-20K vom Lagerraum, der sich hinter dem Notstromaggregat befindet.
+Goal_0057L=Besorgen Sie die SC-20K.
+Goal_0060L=Klinken Sie sich in Doughertys Computer ein, um die Sicherheitslücke zu den Georgiern zu finden.
+Goal_0061L=Klinken Sie sich in Doughertys Computer ein.
+Note_0062L=Code für die Waffentestabteilung lautet 110700
+
+[P_2_1_1_CIA_CpuRoomBackup]
+
+[P_2_1_1_CIA_Doorfix]
+Speech_0010L=(null)
+Speech_0011L=(null)
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+
+[P_2_1_1_CIA_GuardPost]
+
+[P_2_1_1_CIA_LevelChange]
+
+[P_2_1_1_CIA_LevelOBJS]
+Goal_0001L=Verschaffen Sie sich Zugriff auf den Zentralserver der CIA, um die Sicherheitslücke zu finden.
+Goal_0002L=Zugriff auf Zentralserver der CIA erzwingen
+Goal_0003L=Verluste der CIA führen zum Missionsende.
+Goal_0004L=Verluste der CIA führen zum Missionsende.
+Note_0005L=Eine Unterbrechung der Ventilatoren des Lüftungssystems bietet Gelegenheit, für ein unauffälliges Eindringen. 
+
+[P_2_1_1_CIA_Levelpattern]
+Speech_0001L=LAMBERT - Um Himmels Willen, Fisher! Bist du verrückt geworden? Mir fehlen die Worte. Deine Mission ist beendet! Verschwinde, du bist erledigt.
+
+[P_2_1_1_CIA_OutOfElevator]
+
+[P_2_1_1_CIA_PhoneCall]
+Speech_0001L=(null)
+
+[P_2_1_1_CIA_PowerTech]
+Speech_0001L=(null)
+
+[P_2_1_1_CIA_PowerTechBackup]
+
+[P_2_1_1CIA_Walkby1]
+

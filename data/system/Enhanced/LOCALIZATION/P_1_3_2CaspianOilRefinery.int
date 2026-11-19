@@ -1,0 +1,17 @@
+[P_1_3_2OilRig_BridgeDudes]
+Speech_0005L=GSOLD - Visual on hostile forces! We're blowing the bridge immediately!  Repeat, blowing the bridge!
+Speech_0003L=GSOLD - Everybody look lively.  Our computer technician is returning with the encryption key.  I need two men to meet him at the docking station, and escort him to the data hub.  Let's get this finished quickly, we're a sitting duck out here!
+
+[P_1_3_2OilRig_LambertComm]
+Speech_0007L=LAMBERT -  Fisher, we've uploaded your mission objectives. Grímsdóttir says the rig's encryption protocols are bulletproof, so we're going to have to let one of Nikoladze's geeks log on before we get a chance at any intelligence.
+Speech_0008L=FISHER -  Why would they be holding onto this rig?  It's not Nikoladze's smartest play. 
+Speech_0009L=LAMBERT -  That's what got our attention.  Nikoladze's sacrificing several cells to hold onto it, so whatever's coming over that network must be critical.  Mission objectives on your OPSAT. 
+Goal_0004L=Infiltrate the oil refinery by the main pipeline.
+Goal_0013L=Infiltrate the refinery by the main pipeline.
+Goal_0005L=Trail the mercenary technician.
+Goal_0014L=Trail the mercenary technician.
+Note_0006L=Avoid coming into contact with the mercenary technician and his escort at all costs before he uses his encryption key.  Revealing your presence will compromise the mission.
+Speech_0010L=LAMBERT -  Bad news, Fisher.  Something got the military's attention.
+Speech_0011L=FISHER -  Oh boy.
+Speech_0012L=LAMBERT -  The oilrig just got bumped into the single digits on NATO's strike list.  Find yourself a technician and get that data, time just got scarce.
+

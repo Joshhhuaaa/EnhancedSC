@@ -1,0 +1,96 @@
+[P_1_3_3OilRig_Blindside]
+
+[P_1_3_3OilRig_BoomShakalaka]
+
+[P_1_3_3OilRig_BoomTimer]
+
+[P_1_3_3OilRig_ChopperExplosion]
+
+[P_1_3_3OilRig_ColonialMarine]
+
+[P_1_3_3OilRig_DannyCarey]
+
+[P_1_3_3OilRig_DasBoot]
+
+[P_1_3_3OilRig_DispatcherHacker]
+
+[P_1_3_3OilRig_Escort]
+Speech_0011L=PIOTR -  Suffering Christ!  What the hell was that?
+Speech_0012L=GSOLD -  We're being attacked. 
+Speech_0013L=PIOTR -  We have to get off this...
+Speech_0014L=GSOLD -  (interrupting) We're going to the data hub.  Double time.  
+Speech_0005L=GSOLD45A -  It won't open.
+Speech_0006L=GSOLD45B -  Unlock it, you nit.
+Speech_0007L=GSOLD45A -  I did, I think it's broken.
+Speech_0008L=PIOTR -  What's the hold-up?
+Speech_0009L=GSOLD435A -  It's this damn rig, everything's...
+Speech_0010L=GSOLD45B -  (interrupting) Never mind.  We'll go around.
+
+[P_1_3_3OilRig_FireRoom]
+
+[P_1_3_3OilRig_FireRoom2]
+
+[P_1_3_3OilRig_JustinChancellor]
+
+[P_1_3_3OilRig_LambertComm]
+Speech_0015L=LAMBERT -  GPS shows you trailing dangerously behind Piotr.  If you don't get closer, we're going to lose him.
+Speech_0016L=LAMBERT -  Hurry up, Fisher.  We need you close to Piotr when he logs in.  We're getting dangerously close to aborting the mission.
+Speech_0002L=LAMBERT -  That's our friends from the airforce.  Ground troops are imminent, we'll keep you updated. 
+Speech_0004L=LAMBERT -  Attack update.  Our planes are going to keep pounding from the air until they take out the electricity, then it's open season.
+Speech_0005L=FISHER -  Does my mission change?
+Speech_0006L=LAMBERT -  Nope.  But avoid U.S. troops.  They don't know to expect you and we can't guarantee they'll be polite.
+Speech_0007L=LAMBERT -  Change of plans Fisher.  You're going after that technician, Piotr.  We want the briefcase chained to his wrist.
+Speech_0008L=FISHER -  He downloaded the data to that?
+Speech_0009L=LAMBERT -  To the laptop inside it.  Use whatever force necessary.
+Goal_0010L=Retrieve the laptop from the mercenary technician's briefcase.
+Goal_0021L=Get the technician's briefcase by any means.
+Speech_0014L=LAMBERT -  What in God's name do you think you're doing Fisher?  The mission's over!
+Speech_0017L=LAMBERT -  That's it, you're too far off course.  The mission's over, get out of there.
+Speech_0018L=LAMBERT -  Great job, Fisher.  Time to make yourself scarce.
+
+[P_1_3_3OilRig_MachiDistract]
+Speech_0001L=GSOLD29A -  See?  It's still spraying!
+Speech_0003L=GSOLD29B -  I swear, I turned it off.
+Speech_0004L=GSOLD29A -  Sure you did.
+Speech_0005L=GSOLD29B -  I did!
+
+[P_1_3_3OilRig_MachiWater]
+
+[P_1_3_3OilRig_PiotrInterrogation]
+Speech_0001L=FISHER -  What makes this worth the risk?
+Speech_0002L=PIOTR -  Who the hell are you?  Agh!  (pain) 
+Speech_0003L=FISHER -  Don't ask any more questions.  Answers only and fast.  
+Speech_0004L=PIOTR -  I understand.
+Speech_0005L=FISHER -  Why risk manually extracting data from a battle zone? 
+Speech_0006L=PIOTR -  It was the only way.  We encrypted with a non-transferable destroy-on-use hard key.  
+Speech_0007L=FISHER -  What's the data?
+Speech_0008L=PIOTR -  I'm just a messenger, I don't know.  Something about an Ark.
+Speech_0009L=FISHER -  What's that?
+Speech_0010L=PIOTR -  I don't know.  What Nikoladze wants most.
+Speech_0011L=FISHER -  Where were you going to take the briefcase?
+Speech_0012L=PIOTR -  I don't know.  I wasn't going to find out until I was onboard the escape ship.  Masse is a complete control freak.  
+Speech_0013L=FISHER -  Masse?
+Speech_0014L=PIOTR -  Please, I don't want to, Agh!  (pain) Philip Masse.  Nikoladze's lead programmer. 
+Speech_0015L=PIOTR -  I swear that's all I know.
+Speech_0016L=PIOTR -  You might as well kill me.  Otherwise Nikoladze's men will.   
+
+[P_1_3_3OilRig_PostHubOthers]
+
+[P_1_3_3OilRig_PostHubOthers2]
+
+[P_1_3_3OilRig_PostHubTech]
+
+[P_1_3_3OilRig_SubspaceComm]
+Goal_0001L=Infiltrate the oil refinery by the main pipeline.
+Goal_0002L=(null)
+Goal_0003L=Trail the mercenary technician.
+Goal_0004L=Trail the mercenary technician.
+Note_0005L=Avoid coming into contact with the mercenary technician and his escort at all costs before he uses his encryption key.  Revealing your presence will compromise the mission.
+
+[P_1_3_3OilRig_TopDudes]
+Speech_0007L=SOLDIER - Relay alert from Phillip Masse!  We have incoming American warplanes!
+Speech_0001L=SOLDIER -  Every free man with a gun report topside, the Americans are here!
+Speech_0002L=SOLDIER -  We're under attack!  We've sustained heavy damage to...
+Speech_0003L=SOLDIER -  American fighter planes!  They're coming in again.  Reports of incoming troop transport.
+Speech_0005L=GSOLD -  The Americans just destroyed Piotr's chopper!  Get him to the docking station for... (STATIC BURST)
+

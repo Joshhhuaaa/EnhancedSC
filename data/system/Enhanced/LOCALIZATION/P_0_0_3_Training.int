@@ -1,0 +1,133 @@
+[P_0_0_3_Training_ScriptedEvents]
+Speech_0001L=WILKES - That's gotta be him.
+Speech_0002L=LAMBERT - Yep. Sam Fisher, let me introduce you to Vernon Wilkes, Jr.
+Speech_0003L=FISHER - Hello.
+Speech_0004L=WILKES - Hey. I've heard crazy things about your work.
+Speech_0005L=LAMBERT - I hope you don't mind I told him some of your stories from Kuwait.
+Speech_0006L=FISHER - We're all friends here.
+Speech_0007L=WILKES - Right on.
+Speech_0008L=LAMBERT - Jr. Wilkes is a longtime NSA employee. He'll be your wheels, wings, and weapons. He coordinates transportation and equipment.
+Speech_0009L=FISHER - Great.
+Speech_0010L=WILKES - For sure. Man, you must be itching to get back out in the field, huh?
+Speech_0011L=FISHER - It's all I'm good at.
+Speech_0012L=WILKES - Well it's all we need. Welcome to the NSA.
+Speech_0013L=LAMBERT - I'm sure things are going to come together famously. Third Echelon is a brand new initiative, and we're going to have a lot to prove.
+Speech_0014L=FISHER - Right.
+Speech_0015L=LAMBERT - The two of you will be Third Echelon's first team on the ground. Be ready for it, and do us proud. Welcome to the NSA.
+
+[P_0_0_3_Training_T3_Comms]
+Speech_0005L=LAMBERT - You're moving on into Covert Ops. The objective is to sneak through the area without being detected. We've got live bodies in there; some of the top CIA instructors have kindly volunteered to be your victims.
+Goal_0021L=Open the door to the next training area
+Goal_0034L=Open the door.
+Goal_0023L=Pick the lock on the door.
+Goal_0035L=Pick the lock.
+Speech_0051L=LAMBERT - The next door is locked, Sam. You'll need to use your lock picks to get through it.
+Speech_0008L=LAMBERT - This next door is keypad locked. The man guarding the door has the code to open it, but he's been instructed not to cooperate. Convince him otherwise.
+Goal_0009L=Interrogate your opponent for the keypad code.
+Goal_0036L=Interrogate your opponent.
+Speech_0010L=LAMBERT - This next door is retinal-scanner locked. These things are cheap and near-impossible to hack. Fortunately, it's just a matter of getting the right eyes to the scanner, usually an officer. The gentleman ahead is registered for the scanner, convince him to open the door for you.
+Goal_0013L=Force your opponent to use the retinal scanner.
+Goal_0037L=Force opponent to use retinal scanner.
+Speech_0014L=LAMBERT - Let's work on stealth. Your gun should always be a last resort. Invisibility is your best weapon. We've got a network of photocells on your outfit connected to a visibility meter on your OPSAT. If the meter's at 4, you're lit up like a Dutch brothel. At 0 you're a ghost's shadow.
+Goal_0018L=Shoot the lights to sneak past the camera to the exit.
+Goal_0038L=Shoot the lights to pass the camera.
+Speech_0045L=LAMBERT - Some cameras are more fragile, and all you need to do to get past them is shoot them.
+Goal_0046L=Shoot the camera to disable it.
+Goal_0047L=Shoot the camera.
+Speech_0048L=LAMBERT - Sometimes the only way to pass a camera will be to stick to existing shadows and time your movements.
+Goal_0049L=Pass by the camera without shooting anything.
+Goal_0050L=Sneak past the camera.
+Speech_0024L=LAMBERT - Knock out the guard in the corridor and hide his body before the patrolling guard finds it.
+Goal_0025L=Knock out and hide your opponent's body from the guard.
+Goal_0039L=Knock out and hide your opponent.
+Speech_0019L=LAMBERT - The next hallway's the same idea, but for sound. I'll be monitoring a few hidden mics.
+Goal_0020L=Make your way to the exit without making noise.
+Goal_0040L=Cross the room silently.
+Speech_0052L=LAMBERT - God damn it Fisher! I went out on a limb to get you recruited for this detail! What the hell are you thinking? You're fired! You're out of the agency, game over!
+
+[P_0_0_3_Training_T3_Desc]
+Training_0057L=The Icons above the Stealth Meter on the right indicate that you have new information in your OPSAT.
+Training_0058L=The Objective Bar at the bottom of your HUD keeps you informed of your current Objective.
+Training_0059L=Press (ESC) to open your OPSAT and check new information or get more detailed information on Objectives.
+Training_0011L=To open a door, stand in front of it and press the Interaction Key (Space Bar).
+Training_0033L=You can also peek through doors by selecting Door Peek when pressing the Interaction key (Space Bar).
+Training_0001L=To equip your lock picks, press and hold the Quick Inventory key (Ctrl) and use your mouse to naviguate in the menu. Select the lock picks from the gadgets section. 
+Training_0056L=To release a pin, you must press the correct movement key (W or S or A or D by default). Once you hear and see the pin begin to move, press the same key repeatedly until it is released.
+Training_0066L=Repeat operation until all the pins are released. 
+Training_0038L=Approach your opponent quietly from behind and press the Interaction key (Space Bar) to grab him.
+Training_0005L=If the character has any useful information, the Interrogate interaction will appear. Select this interaction to force the character to talk.
+Training_0006L=After you get the information you need, press Fire (Left mouse button) to knock out and release your opponent.
+Training_0040L=To force an opponent to cooperate, sneak up from behind and grab him as before.
+Training_0041L=While still holding the opponent, drag him to the object that you want them to use and press the Interaction key (Space Bar) to force them to use it.
+Training_0042L=The Stealth Meter in the bottom right hand corner indicates how well lit you are.
+Training_0043L=When the tab is at the right side of the meter, you are well lit. When the tab is at the left side of the meter, you are practically invisible.
+Training_0060L=You will need to shoot the lights to get past this camera. Select the Pistol from your Quick Inventory. Press the Equip key (E). Fire (Left mouse button).
+Training_0050L=Some cameras are not protected with armored casings. Shooting these cameras will destroy them, allowing you to pass.
+Training_0065L=To make yourself harder to see, you can go back to the wall. Press the Equip key (E) to equip your sidearm when peeking and you can shoot around the corner without exposing yourself.
+Training_0051L=Time your movements and keep to the shadows to avoid being seen by the camera.
+Training_0013L=To knock out an enemy with a hand-to-hand attack, get close to them and press Fire (Left mouse button).
+Training_0014L=Stand over the fallen enemy and select the Pick Up Body interaction.
+Training_0015L=Carry the opponent to somewhere dark and out of the way. And press the Interaction key (Space Bar) again to drop them.
+Training_0010L=To move quietly, try to keep to softer or more solid textures like carpet or concrete, and avoid hollow or loose surfaces like wood or gravel. Also remember that the slower you move the quieter you are.
+Training_0064L=To Crouch, press (C). You will be much quieter while crouched and moving slowly. You will also perform a Quiet Landing if you drop from a height while crouched.
+Training_0062L=To equip your Night Vision Goggles, simply press (2). To return to normal vision, press (2) again.
+
+[P_0_0_3_Training_T3_Interrog_Conv]
+Speech_0007L=FISHER - Hi there.
+Speech_0016L=CIA AGENT - Good Lord! Where did you come from?
+Speech_0009L=FISHER - You're not going easy on me are you?
+Speech_0010L=CIA AGENT - Urk! Not so tight, that hurts!
+Speech_0011L=FISHER - Sorry about that. What's the door code?
+Speech_0012L=CIA Agent - 28469
+Note_0017L=The code to the keypad door is 28469.
+Speech_0014L=FISHER - It was a pleasure working with you.
+Speech_0018L=CIA Agent - Likewise.
+Speech_0015L=CIA Agent - 28469.
+
+[P_0_0_3_TrainingT3_Camera05]
+Speech_0001L=LAMBERT - I saw you on the monitor Sam. Let's try that again.
+
+[P_0_0_3_TrainingT3_Camera05A]
+Speech_0001L=LAMBERT - I saw you on the monitor Sam. Let's try that again.
+
+[P_0_0_3_TrainingT3_Camera05B]
+Speech_0003L=LAMBERT - I saw you on the monitor Sam, let's try that again.
+
+[P_0_0_3_TrainingT3_Hidebody06]
+Speech_0009L=LAMBERT - Good work Sam. Remember that discretion is critical to our operations. Covering up the evidence of your passing through will go a long way towards proving our usefulness in the field.
+Speech_0003L=CIA TRAINERS - We heard you Sam.
+Speech_0004L=CIA TRAINERS - We saw you Sam.
+Speech_0005L=CIA TRAINER - I saw the body you were supposed to hide.
+Speech_0006L=LAMBERT - Sam, that's not the purpose of this part of the training. Let's try again.
+Goal_0010L=Remain undetected until the guard completes his patrol.
+Goal_0011L=Remain hidden from the guard.
+Speech_0007L=LAMBERT - OK now Fisher, let's bring  in another guard to evaluate your work.
+
+[P_0_0_3_TrainingT3_Keypad03]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming
+Speech_0005L=LAMBERT - Sam, that's not the purpose of this part of the training. Let's try again.
+
+[P_0_0_3_TrainingT3_LockPick02]
+
+[P_0_0_3_TrainingT3_OpenDoor01]
+
+[P_0_0_3_TrainingT3_OpticCable09]
+
+[P_0_0_3_TrainingT3_Retinal04]
+Speech_0003L=CIA ROOKIE - I heard you.
+Speech_0004L=CIA ROOKIE - I saw you coming.
+Speech_0001L=LAMBERT - Sam, that's not the purpose of this part of the training. Let's try again.
+
+[P_0_0_3_TrainingT3_Shooting08]
+
+[P_0_0_3_TrainingT3_Sound07]
+Speech_0003L=LAMBERT - Have you started yet? Fisher? Holy Christmas, you're at the end. Phenomenal work. Let's move on.
+Speech_0001L=LAMBERT - Not quite soft enough. Give it another shot.
+
+[P_0_0_3_TrainingT3_StickyCamera11]
+
+[P_0_0_3_TrainingT3_StickyShocker10]
+
+[P_0_0_3_TrainingT3_Ticker]
+

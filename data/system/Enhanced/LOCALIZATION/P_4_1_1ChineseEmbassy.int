@@ -1,0 +1,102 @@
+[P_4_1_1_CEmb_Alley]
+
+[P_4_1_1_CEmb_CIAContact]
+Speech_0013L=FISHER - It's a bright cold day in April.
+Speech_0001L=CONTACT - Good, good.  Take this, okay.
+Speech_0002L=CONTACT - You're late, but you're here.  Okay.  We need to do this quickly.
+Speech_0003L=FISHER - Go ahead.
+Speech_0004L=CONTACT - That map will show you the general's office in the courtyard.
+Speech_0005L=FISHER - I thought it was an ambassador's office.
+Speech_0006L=CONTACT - It was, but some Chinese general has been using it.  Okay.  You can see for yourself.  You'll get into the embassy grounds through the rear service entrance. 
+Speech_0007L=FISHER - Is there a gate?
+Speech_0008L=CONTACT - Yes, but a delivery trucks have been driving in and out all night, you can slip in okay no problem. 
+Goal_0022L=Follow the truck into the embassy grounds from the warehouse.
+Goal_0023L=Follow the truck into the embassy grounds
+Speech_0009L=FISHER - Solid work.
+Speech_0010L=CONTACT - I'm very good at my job.  I'm leaving now.  Okay, bye-bye.
+Speech_0014L=FISHER- Who's this Chinese General?
+Speech_0015L=CONTACT- I don't know.  But he brought a whole battalion with him.
+Speech_0016L=FISHER- What do the locals know?
+Speech_0017L=CONTACT- Things aren't so good here.  We've learned not to ask questions.
+Speech_0018L=CONTACT- I'll stay up here, I don't want to get caught breaking curfew.
+Speech_0019L=CONTACT- Please go.  The more we talk, the more danger.
+
+[P_4_1_1_CEmb_ContactLeaving]
+
+[P_4_1_1_CEmb_Frances1]
+Speech_0012L=FRANCES - Okay, pal, we're here.
+Speech_0013L=FRANCES - This is as close as we can safely get in a vehicle.  I can't overemphasize how sensitive this mission is; we can't have a single casualty.
+Speech_0014L=FISHER - Shouldn't be a problem.
+Speech_0015L=FRANCES - Lambert will give you a position for our contact as you get closer.  He's had to stay mobile to avoid detection.
+Speech_0016L=FISHER - I'll find you when the job's done.
+Speech_0017L=FRANCES - Good luck.  And my condolences for Lieutenant Wilkes.  I understand he was a good man.
+Speech_0018L=FISHER - I'll find you when the job's done.
+Speech_0009L=FRANCES- I do hope we'll get along.  Your profile at The Fort said you wouldn't have trouble working with a woman.
+Speech_0010L=FISHER - It doesn't worry me.  Don't bring up Wilkes again.
+Speech_0011L=FRANCES - Uh, sure, sure.  Good luck.
+
+[P_4_1_1_CEmb_GameOver]
+Speech_0001L=LAMBERT - My God Fisher! Have you gone insane! The mission is over.
+
+[P_4_1_1_CEmb_Lambert1]
+Note_0027L=The CIA contact is standing beneath a large red sign.
+Goal_0028L=Rendezvous with the agency contact.
+Goal_0029L=Rendezvous with the agency contact.
+Goal_0030L=Collect intelligence from the Embassy with the laser mic.
+Goal_0031L=Collect intelligence with the laser mic.
+Goal_0032L=Any Embassy fatalities will result in mission failure.
+Goal_0033L=(null)
+Speech_0003L=LAMBERT - Your contact is in place.  Our man in Burma.  Or Myanmar.
+Speech_0005L=FISHER - Whatever.  Where do I find him?
+Speech_0007L=LAMBERT - A rooftop a few blocks from the embassy. Says he's under a large red sign.  He'll respond to the phrase, 'a bright cold day in April'.
+Speech_0011L=LAMBERT - We've updated your OPSAT.  To be clear: if you kill anybody, this mission's over.  If you slip up on this one...
+Speech_0017L=FISHER - I'll find a fallout shelter and learn some prayers.
+Speech_0018L=LAMBERT - I'm glad you understand.  Be good.
+
+[P_4_1_1_CEmb_StopBreak]
+Speech_0002L=CHISOLD_A- Hey, Pong.  I heard about that kid you shot.
+Speech_0002L=CHISOLD_B- He was breaking the curfew.  Those are the rules.
+Speech_0003L=CHISOLD_A- Pretty heartless.  I'll see you back at the warehouse.
+Speech_0004L=CHISOLD_A- See you there.
+
+[P_4_1_1_CEmb_TempIntro]
+
+[P_4_1_1_CEmb_WaitECS005]
+
+[P_4_1_1_CEmb_ZetsGoToNextLevel]
+
+[P_4_1_1CEmb_Sewer]
+Speech_0001L=CHISOLD_A- Do you think the Americans will bite?
+Speech_0001L=CHISOLD_B- They won't have a choice.  We're not baiting them, we're fishing with dynamite.
+Speech_0002L=CHISOLD_A- Nuclear dynamite?
+Speech_0003L=CHISOLD_B- America is a big fish.
+Speech_0033L=CHISOLD_A- I hope the General has the nerve to follow this through.
+Speech_0033L=CHISOLD_B- The General would skin himself alive for the Empire.
+Speech_0034L=CHISOLD_C- And it's not wise to question him.
+Speech_0035L=CHISOLD_A- Who's questioning?  I've come this far, I'd follow him to my grave.
+Speech_0036L=CHISOLD_B- I too would follow him to your grave.
+Speech_0037L=CHISOLD_C- Me too.
+Speech_0010L=CHISOLD_A- Though the Georgians are another story.
+Speech_0011L=CHISOLD_B- Nikoladze is a great man.
+Speech_0012L=CHISOLD_A- Yes, of course.  But his deputies...
+Speech_0013L=CHISOLD_B- The colonels I could do without.
+Speech_0014L=CHISOLD_C- What about Grinko?
+Speech_0015L=CHISOLD_A- He frightens me.
+Speech_0016L=CHISOLD_B- Me too.
+Speech_0017L=CHISOLD_A- The man has eyes like a reptile.
+Speech_0018L=CHISOLD_C- He is a good soldier, he'll be an excellent sacrifice.
+Speech_0019L=CHISOLD_A- Sacrifice?
+Speech_0020L=CHISOLD_C- Yes.
+Speech_0021L=CHISOLD_A- I don't get it.
+Speech_0022L=CHISOLD_C- I don't think we can beat the Americans.
+Speech_0023L=CHISOLD_B- But what about the Ark?  What about the General's device?  We've got...
+Speech_0024L=CHISOLD_C- Of course, we can hurt them.  But America has spread too far, we could never crush all the cells.
+Speech_0025L=CHISOLD_A- Not this again.
+Speech_0026L=CHISOLD_B- What?
+Speech_0027L=CHISOLD_A- Tang's got this idea about fast food restaurants and amusement parks.
+Speech_0028L=CHISOLD_C- They're the American version of terrorist cells.
+Speech_0029L=CHISOLD_A- You know: small, widely scattered, independent, high-tech, coordinated propaganda centers.
+Speech_0030L=CHISOLD_B- Aren't you clever.
+Speech_0031L=CHISOLD_C- You'll see.  We can kill their soldiers and flatten their capitals, but we'll never beat their hamburger stands.
+Speech_0032L=CHISOLD_A- This is why I hate being on patrol with Tang.
+

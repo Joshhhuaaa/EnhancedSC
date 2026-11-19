@@ -1,0 +1,144 @@
+[P_5_2_CourtyardAfterShot]
+
+[P_5_2_CSToNiko]
+
+[P_5_2_DoorOpened]
+
+[P_5_2_EmissionOne]
+Speech_0001L=GUARD - An intruder, an American, a spy is loose in the building.  All troops to full alert.
+
+[P_5_2_EmissionThree]
+Speech_0002L=GUARD - All troops to full sweep for the American spy; he must be captured or killed at any cost.
+
+[P_5_2_EmissionTwo]
+Speech_0001L=GUARD - The American is carrying intelligence vital to the safety of our nation.  His capture or death is our highest imperative.
+
+[P_5_2_GoalUpdate]
+Goal_0023L=Kill Kombayn Nikoladze.
+Goal_0024L=Kill Kombayn Nikoladze.
+Speech_0008L=LAMBERT- Fisher.  We can't let Nikoladze walk away.
+Speech_0009L=FISHER- You think he really knows where the ark is?
+Speech_0010L=LAMBERT- Yes.  We can't let him live with that information.
+Speech_0014L=LAMBERT - My god, Fisher, that was pure madness.  I don't know what to say.  Get out there, the mission's over.
+
+[P_5_2_InterceptedBetray]
+Speech_0001L=ELITE - ...been betrayed!  They've turned on us!  Cristavi's men have opened fire!  We need back...
+
+[P_5_2_InterceptedComm]
+Speech_0001L=ELITE - We've reached the library, Nikoladze's inside.  Everybody at alert, we're retrieving the Ark.  Be ready to get out of here.
+
+[P_5_2_KitchenSweep]
+Speech_0002L=GUARD - The kitchen and dining hall are clear, the assassin vanished.
+
+[P_5_2_LevelOBJS]
+Goal_0001L=Recover the Ark Interrogation File, the record of an interrogation conducted by Georgian agents representing current Georgian President Cristavi.  The file details a interrogation of one of Nikoladze's high-ranking mercenaries, possibly revealing the identity of "The Ark."
+Goal_0002L=Recover the Ark Interrogation File.
+Goal_0003L=Use Nikoladze's retina to unlock the safe inside the vault in the library.
+Goal_0004L=Use Nikoladze to open the retinal safe.
+Goal_0005L=Retrieve the Ark from the safe inside a vault in the library.
+Goal_0006L=Obtain the Ark.
+Goal_0007L=The death of Nikoladze before retrieval of the Ark will result in mission failure.
+Goal_0008L=Additional objectives pending.
+Note_0009L=Nikoladze's successor, President Varlam Cristavi has taken residence in the Palace.  The death of President Cristavi will result in mission failure.
+Note_0010L=The library doorcode is 66768.
+
+[P_5_2_LibraryAssault]
+
+[P_5_2_LibraryWelcomeComitee]
+Speech_0001L=ELITE - We have an intruder!  Some kind of American commando.  Get Nikoladze into the vault, keep his head down until we take care of this!
+
+[P_5_2_NikoBehavior]
+Speech_0001L=(null)
+Speech_0032L=(null)
+Speech_0006L=(null)
+Speech_0028L=(null)
+Speech_0029L=(null)
+Speech_0030L=(null)
+Speech_0031L=(null)
+Speech_0003L=LAMBERT- What the hell was that, Fisher?
+Speech_0004L=FISHER- I killed Kombayn Nikoladze.
+Speech_0005L=LAMBERT- I can see that.  We can't get the Ark now.  The mission's over.  Get out of there.
+Speech_0033L=(null)
+Speech_0034L=(null)
+Speech_0035L=(null)
+Note_0033L=The Elite Forces tasked with capturing Nikoladze and reclaiming the Ark have been issued night vision gear by President Cristavi.
+Speech_0011L=(null)
+Speech_0012L=(null)
+Speech_0013L=(null)
+Speech_0014L=(null)
+Speech_0015L=(null)
+Speech_0016L=(null)
+Speech_0017L=(null)
+Speech_0018L=(null)
+Speech_0019L=(null)
+Speech_0020L=(null)
+Speech_0021L=(null)
+Speech_0022L=(null)
+Speech_0023L=(null)
+Speech_0024L=(null)
+Speech_0025L=(null)
+Speech_0026L=(null)
+Speech_0007L=LAMBERT - Don't talk, Fisher.  We're arranging for a blackout in five seconds.  Make the most of it.
+Speech_0027L=(null)
+
+[P_5_2_NikoCrisCurtain]
+Speech_0023L=LAMBERT - Let me be as clear as possible. Snipe Nikoladze from here. Do it now. Don't miss. You probably won't get a second chance at this.
+Speech_0025L=(null)
+Speech_0026L=(null)
+Speech_0027L=(null)
+Speech_0028L=(null)
+Speech_0029L=(null)
+Speech_0030L=(null)
+Speech_0031L=(null)
+Speech_0032L=(null)
+Speech_0033L=(null)
+Speech_0034L=(null)
+Speech_0035L=(null)
+Speech_0036L=(null)
+Speech_0037L=(null)
+Speech_0038L=(null)
+Speech_0039L=(null)
+Speech_0040L=(null)
+Speech_0041L=(null)
+Speech_0042L=(null)
+Speech_0043L=(null)
+Speech_0044L=(null)
+Speech_0045L=(null)
+Speech_0001L=LAMBERT- Sharp work, Fisher.  It's time to get scarce.  That data you're carrying is the last of it.
+Speech_0008L=FISHER - The last of what?
+Speech_0009L=LAMBERT- Nikoladze's threat against the US.  Our highest priority right now is keeping what you're carrying out of enemy hands.  The Osprey's waiting.
+Goal_0002L=Rendezvous with the Osprey for extraction.
+Goal_0022L=Reach extraction.
+Speech_0010L=GUARD 1 - Shots fired in Cristavi's office!
+Speech_0011L=GUARD 2 - What's Cristavi's status?
+Speech_0012L=GUARD 3 - Cover President Cristavi!
+Speech_0013L=GUARD 1 - Get the president to a secure location!
+Speech_0014L=GUARD 4 - ...assassin in the palace.  I need all men...
+Speech_0015L=GUARD 4 - ...possible multiple shooters.
+Speech_0024L=GUARD 3 - Direct order from President Cristavi, find the assassin.
+Speech_0016L=GUARD 3 - ...don't let the shooter leave the palace.
+Speech_0017L=GUARD 3 - ...use lethal force.  The assassin is top priority.
+Speech_0018L=ELITE 1 - Where's Nikoladze?  Who's guarding Nikoladze?
+Speech_0019L=ELITE 2 - ...unconfirmed report that Nikoladze has been shot...
+Speech_0020L=ELITE 3 - Nikoladze's dead!  Repeat, Nikoladze is down!
+Speech_0021L=ELITE 1 - ...find the assassin.  
+Speech_0005L=LAMBERT- Oh, crap.  Fisher, you just killed the wrong Georgian.  That was Varlam Cristavi.  The mission's over, get out of there.
+
+[P_5_2_NikoInterro]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+Speech_0010L=(null)
+
+[P_5_2_SamCantMove]
+
+[P_5_2_TempOutro]
+
+[P_5_2_ZeLastEchelonGamePattern]
+

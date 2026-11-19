@@ -1,0 +1,153 @@
+[P_3_3_1_Mine_BackUpsTalk]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+
+[P_3_3_1_Mine_BridgeAction]
+Speech_0001L=1st SPETSNAZ - Requesting backup!
+Speech_0004L=2nd SPETSNAZ - Acknowledged.  I need a squad to hit the Barracks, now!
+
+[P_3_3_1_Mine_CivilFear]
+Speech_0002L=(null)
+Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
+
+[P_3_3_1_Mine_CivilHint]
+Speech_0002L=RUSSIAN - Who are you?
+Speech_0003L=FISHER - Nobody.  The snow is getting to you.  I want to know about the Georgians.
+Speech_0004L=RUSSIAN - I'm not one of them, I just live here, I'm a miner.
+Speech_0005L=FISHER - Then you won't have to tell me about yourself.  The Georgians.
+Speech_0006L=RUSSIAN - They got here maybe a week ago, they moved into the mines.
+Speech_0007L=FISHER - And the mines shut down?
+Speech_0008L=RUSSIAN - Right.  The Georgians bribed who they could and killed who they couldn't.  Please, I'm just a simple man.  I have three children, and I have a...
+Speech_0009L=FISHER - We've established that I don't want to know anything about you.  Where does this town get it's electricity?
+Speech_0010L=RUSSIAN - What?
+Speech_0011L=FISHER - There must be a local transformer for the electricity.
+Speech_0012L=RUSSIAN - It's up the street, at the top of the road.
+Speech_0013L=FISHER - And it's guarded by Georgians?
+Speech_0014L=RUSSIAN - Yes.  Russians, too. They put up fences with barbed wire, but I think there's a break.
+Note_0017L=Le transformateur se trouve en haut de la rue.              
+Note_0024L=Il y a un petit trou dans la clôture entourant le transformateur.
+Speech_0021L=RUSSIAN - Please, that's all I know, I'm just a simple man.
+Speech_0022L=RUSSIAN - Don't hurt me.
+Speech_0023L=RUSSIAN - That's everything I know, I swear.
+
+[P_3_3_1_Mine_ColonelEvents]
+Speech_0002L=LAMBERT- My god, Fisher.  You knew the sensitivity of this assignment, how could you do that?  The mission's over.
+
+[P_3_3_1_Mine_Dormitory]
+Speech_0004L=1st SPETSNAZ - Our barracks just went dark.  Anybody know what's going on?
+Speech_0005L=2nd SPETSNAZ - No idea.
+Speech_0006L=1st SPETSNAZ - What's the status on the fence?
+Speech_0007L=3rd SPETSNAZ - Come again.
+Speech_0008L=1st SPETSNAZ - The electric fence, is it still live?
+Speech_0009L=1st SPETSNAZ - Do you read me?  I need a status on the fence...  Fine.  I'm going to investigate the electric fence, cover my patrol.
+Speech_0001L=1st SPETSNAZ - I'm standing next to the fence, it isn't humming.  This thing's dead as Lenin, no electricity.
+Speech_0002L=2nd SPETSNAZ - Hold you're position, we're on our way.
+Speech_0003L=(null)
+
+[P_3_3_1_Mine_FirstIntercept]
+Speech_0001L=WILKES- Salut, mec.
+Speech_0002L=FISHER- On y va, Wilkes.
+
+[P_3_3_1_Mine_GeeksSleeping]
+Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
+Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses.  I'm pulling you out of there before you make our Russia situation even worse.  The mission's over.
+
+[P_3_3_1_Mine_GhettoArrival]
+Speech_0001L=1st SPETSNAZ - ...are you in position?
+Speech_0002L=2nd SPETSNAZ - We're moving into the lower residential sector now.
+Speech_0003L=1st SPETSNAZ - Copy.
+
+[P_3_3_1_Mine_HQGoingOut]
+
+[P_3_3_1_Mine_HQLazyOnes]
+
+[P_3_3_1_Mine_LambertStartComm]
+Speech_0001L=LAMBERT- Bonne nouvelle, Fisher. C'est sûrement la dernière antenne que vous cherchez. Nos analystes sont bluffés : cette ville avale tous les signaux. Il faudrait une parabole de 500 mètres de diamètre pour faire ça.
+Goal_0013L=Mettez le transformateur électrique de la ville hors service.                  
+Goal_0014L=Localisez et infiltrez la base georgienne.      
+Goal_0015L=Localisez le relais satellite des Georgiens et placez un enregistreur dessus.                
+Speech_0018L=LAMBERT- Voici vos nouveaux objectifs. Une fois l'électricité de la ville coupée, les lumières que vous repérerez devraient être les Géorgiens. Ils ont sûrement des groupes électrogènes. Consultez votre montre-terminal. 
+Speech_0019L=Objective updated.
+Goal_0020L=Placez un enregistreur sur le relais satellite des Georgiens au niveau de l'antenne extérieure.
+
+[P_3_3_1_Mine_MTBehavior]
+Speech_0001L=(null)
+Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
+Speech_0002L=LAMBERT- My god, Fisher.  You knew the sensitivity of this assignment, how could you do that?  The mission's over.
+Speech_0003L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses.  I'm pulling you out of there before you make our Russia situation even worse.  The mission's over.
+
+[P_3_3_1_Mine_PowerHouse]
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0001L=1st SPETSNAZ - We've got unidentified footprints here.  Investigating.
+
+[P_3_3_1_Mine_PowerHouseOut]
+
+[P_3_3_1_Mine_PowerTransformerDisabled]
+Speech_0001L=Objective completed.
+
+[P_3_3_1_Mine_StartSecPatrol]
+
+[P_3_3_1_Mine_TechInfoUpdate]
+Speech_0002L=LAMBERT- ECHELON vient de repérer un programmeur qui entrait dans les puits de la mine. Vous devez découvrir ce qu'il sait.  
+Speech_0003L=FISHER- Au niveau de ce que les Géorgiens utilisent comme récepteur ?
+Speech_0004L=LAMBERT- Exactement. Et bien sûr, ne vous sentez pas obligé de rester poli avec lui.
+Speech_0017L=Objective completed.
+Goal_0012L=Interrogez le technicien mercenaire de la mine qui s'étend sous la ville.
+Speech_0015L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
+Speech_0016L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses.  I'm pulling you out of there before you make our Russia situation even worse.  The mission's over.
+
+[P_3_3_1_Mine_TechInterro]
+Speech_0001L=FISHER - Don't say anything except to answer questions.
+Speech_0002L=TECHNICIAN - Okay.
+Speech_0003L=FISHER - That wasn't a question.
+Speech_0004L=TECHNICIAN - ...
+Speech_0005L=FISHER - Good.  Somewhere in this town there is an antenna receiving a signal from Kombayn Nikoladze's network.  Do you know where it is?
+Speech_0006L=TECHNICIAN - Yes.
+Speech_0007L=FISHER - Where is it?
+Speech_0008L=TECHNICIAN - The whole mine.  All the tunnels are lined with wires for underground communication systems.  It's like a huge underground net, we're using the whole thing like a satellite dish.
+Speech_0009L=FISHER - How do you transmit?
+Speech_0010L=TECHNICIAN - There's an antenna outside of town, where the rocks get piled until they can be hauled off.  We ran cables up the ore elevator from the bottom of the mines.
+Speech_0012L=FISHER - Good.
+Speech_0014L=TECHNICIAN - I swear, that's all I know.
+Speech_0015L=TECHNICIAN - Honest to god, I don't know anything else.
+Speech_0016L=TECHNICIAN - Please don't kill me.
+Speech_0017L=(null)
+
+[P_3_3_1_Mine_TempIntro]
+Speech_0001L=LAMBERT- My god, Fisher.  You knew the sensitivity of this assignment, how could you do that?  The mission's over.  
+
+[P_3_3_1_Mine_WilkesIn]
+Speech_0001L=WILKES- Hé, désolé pour l'extraction, tout à l'heure.
+Speech_0002L=FISHER- C'est rien, laisse tomber.
+Speech_0003L=WILKES- Je suis pas fier de moi. Mais ça devrait mieux se passer cette fois-ci. On va se servir de ce joujou.
+Speech_0004L=FISHER- Bien sûr.
+Speech_0011L=WILKES- Super caisse. Tu cherches une autre antenne ?
+Speech_0012L=FISHER- Ouais. Grimsdottir aime pas cette ville, elle dit qu'elle avale les ondes.
+Speech_0013L=WILKES- C'est super bizarre, mec. 
+Speech_0014L=FISHER - You sure extraction's going to be easier this time?
+Speech_0015L=JR WILKES - Yeah, man, for sure.  We're in the middle of nowhere, long as I don't get eaten by wolves and these wheels hold out, we're golden.
+Speech_0016L=FISHER - And you have confidence in the wheels?
+Speech_0017L=JR WILKES - Are you kidding me?  This is pure communist era quality, my man.  I have stolen a lot of good cars in my time, but this one... This one's got personality.
+Speech_0005L=JR WILKES- J'attends que tu sois parti avant de démarrer, pour pas attirer l'attention.
+Speech_0006L=JR WILKES- Allez, mon pote. Bonne chance.
+Speech_0008L=JR WILKES- Écoute. Va faire ton boulot d'espion. Le mien, c'est d'écouter la radio en attendant que tu sois prêt à partir.
+Speech_0009L=JR WILKES- Allez, va espionner. Je te récupère de l'autre côté.
+
+[P_3_3_1_Mine_ZoNextLeavel]
+
+[P_3_3_2_Mine_ElevIntro]
+Goal_0001L=Mettez le transformateur électrique de la ville hors service.                  
+Goal_0002L=Localisez  la base georgienne. Et infiltrez-vous à l'intérieur.
+Goal_0003L=Localisez le relais satellite des Georgiens et placez un enregistreur dessus.                
+Goal_0004L=Interrogez le technicien mercenaire de la mine qui s'étend sous la ville.
+Goal_0005L=Placez un enregistreur sur le relais satellite des Georgiens au niveau de l'antenne extérieure.
+[P_3_3_2_Mine_ExtractionComm]
+Goal_0007L=Retrouvez Wilkes de l'autre côté du portail afin de procéder à votre extraction en voiture.
+[_3_3_1_Mine_WilkesI]
+Speech_0014L=FISHER- T'es sûr que l'extraction sera plus facile, cette fois ?
+Speech_0015L=JR WILKES- Ouais, mec, pas de lézard. On est au milieu de nulle part ici ! Tant que les loups me bouffent pas et que la bagnole tient le coup, on est peinards. 
+Speech_0016L=FISHER- Et tu fais confiance à cette bagnole ?
+Speech_0017L=JR WILKES- Tu rigoles ? C'est de la bonne came communiste, mon pote. J'ai volé pas mal de belles caisses dans ma vie, mais celle-là... Elle a vraiment de la classe.

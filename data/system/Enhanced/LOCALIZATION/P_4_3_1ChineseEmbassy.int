@@ -1,0 +1,73 @@
+[P_4_3_1_BasementData]
+Speech_0001L=Idiot!
+Speech_0002L=What?  It's in a thousand pieces.
+Speech_0003L=They can retrieve data from the fragments. The drives must be wiped and broken.
+Speech_0004L=Yes, sir.
+Speech_0005L=Sir, if we wipe this tower we'll lose Feirong's financial...
+Speech_0006L=Feirong said destroy everything.
+Speech_0007L=But this would cut off our...
+Speech_0008L=Everything! He said destroy it all.
+
+[P_4_3_1_Communications]
+Speech_0012L=LAMBERT- Grim, how does it look?
+Speech_0013L=GRIMSDOTTIR- I don't know how much of this we can use.  They've wiped clean most...  Lambert.  Take a look.
+Speech_0014L=LAMBERT- Oh.  Dang.  We just found the missing Americium 239.  Back in a second, Fisher.
+Goal_0034L=Detonate their gas tanks to destroy the trucks carrying Feirong's nuclear weapons.
+Goal_0035L=Destroy the trucks carrying nuclear weapons
+Speech_0015L=LAMBERT- New objective, Fisher.  There's a convoy of trucks in a warehouse on the Embassy grounds.  You need to make sure they never leave.  I know you're not equipped with enough explosives, but...
+Speech_0016L=FISHER- But anything with a full tank of gas is a bomb waiting for a fuse. Do I need to worry about radiation?
+Speech_0017L=LAMBERT- The components aren't assembled. You won't trigger anything nuclear.
+Speech_0011L=LAMBERT- Damn, we're too late.  They've destroyed Feirong's data and our chances of avoiding war.  The mission's over, Fisher.
+Speech_0021L=LAMBERT- Aw hell, Fisher, that was a bigger screw-up than you would think.  That guard was our only way to get past that keypad lock.  You're stuck. Mission's over.
+Speech_0022L=LAMBERT- Find yourself a fallout shelter, Fisher.  You've wasted too much time. That thermal goggle trick was our only way in.  Mission's over.
+Note_0024L=Memory sticks won't be available for bypassing keypad-locked doors.
+Speech_0025L=LAMBERT- We've got an idea for the keypad locked doors.  Go ahead, Grim.
+Speech_0026L=GRIMSDOTTIR- The average temperature in the embassy might be cool enough that you could sense a heat difference on the keypads.
+Speech_0027L=LAMBERT- It's worth a try. These doors are our only way forward.
+Note_0028L=Thermal goggles can be used to recreate keypad codes based on handprint heat signatures.
+Speech_0029L=GRIMSDOTTIR- Use the thermal goggles, Fisher. They should allow you to see the heat signatures on the keypads.
+Speech_0036L=LAMBERT- My god, Fisher, have you gone insane?  The mission's over.
+
+[P_4_3_1_DummyA]
+
+[P_4_3_1_DummyB]
+
+[P_4_3_1_DummyC]
+
+[P_4_3_1_EntraceFight]
+
+[P_4_3_1_GuardSleeping]
+
+[P_4_3_1_HallTurretAttackA]
+Speech_0001L=CHISOLD_A- ...he's panicking, I haven't seen him act like this before.
+Speech_0002L=CHISOLD_B- He knows what he's doing.
+Speech_0003L=CHISOLD_A- I don't know.  Since Nikoladze ran...
+Speech_0004L=CHISOLD_B- We don't need Nikoladze, we've got the device.
+Speech_0005L=CHISOLD_A- What about the Ark?
+Speech_0006L=CHISOLD_B- We don't need it.  I'm sure Feirong has a plan.
+Speech_0007L=CHISOLD_A- He's talking like a lunatic.
+Speech_0008L=CHISOLD_27B- I'm sure there is a plan.
+
+[P_4_3_1_InterceptedComms]
+Speech_0001L=FEIRONG- This is Kong Feirong.  Relay condition red to all troops.  Repeat, condition red.  Nikoladze has abandoned us.  All men to full alert, I want that convoy ready to move.
+Speech_0002L=TECHNICIAN- Colonel, we've wiped the last of the memory sticks, we're moving on to hard drives.
+
+[P_4_3_1_MainHallRetinalScanner]
+Speech_0001L=COLONEL_A- ...you should have an official order for this.
+Speech_0002L=CHISOLD_A- There's no time.  I have to see the convoy before it leaves.
+Speech_0003L=COLONEL_A- I understand, but this is the only time.
+Speech_0004L=CHISOLD_A- Thank you.
+Speech_0005L=COLONEL_A- You're welcome.
+
+[P_4_3_1_MapStartGoals]
+Goal_0001L=Access Feirong's communications archives from the Embassy's server in the basement.
+Goal_0002L=Access Feirong's data in the basement
+Goal_0003L=Killing Kong Feirong will result in Mission Failure.
+Goal_0004L=Killing Kong Feirong will result in Mission Failure
+Goal_0005L=Infiltrate the Embassy via the upper floor.
+Goal_0006L=Infiltrate the Embassy via the upper floor
+
+[P_4_3_1_ThermalKeypadA]
+Speech_0001L=COLONEL- Zheng, Liang.  We'll be pulling out soon, relocate your patrol to the main hall.
+Speech_0002L=SOLDIER- Yes, sir.
+

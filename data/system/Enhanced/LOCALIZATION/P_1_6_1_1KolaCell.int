@@ -1,0 +1,90 @@
+[P_1_6_1_1_Alek]
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0009L=LAMBERT - Fisher, you've got a georgian Colonel named Alekseevich incoming.
+Speech_0001L=ALEKSEEVICH - Attention, this is Colonel Alekseevich, acting commander. All personel to full alert. We have enemy forces on sight. Possibly multiple hostiles, definitely armed. All personel to full alert, we have an intruder. And I want his head on a spike.
+
+[P_1_6_1_1_BallroomGuys]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+
+[P_1_6_1_1_BasementAmbush]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+Speech_0010L=(null)
+Speech_0011L=(null)
+
+[P_1_6_1_1_BeforeLast]
+
+[P_1_6_1_1_Craters]
+
+[P_1_6_1_1_ExtincteurConv]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+
+[P_1_6_1_1_FlashPath]
+
+[P_1_6_1_1_IntroCall]
+Speech_0007L=LAMBERT - Fisher, we've got an OK from the Joint Chiefs for Grìmstoddir's plan.
+Speech_0008L=FISHER - Crazy.
+Speech_0009L=GRIMSTODDIR - All you'll need to do is get Masse logged on to his terminal, I'll take care of the rest.
+Goal_0003L=Locate and access Masse's server.
+Goal_0004L=Access Masse's server.
+Goal_0010L=Force Masse to download his personal source code from his office PC.
+Goal_0011L=Force Masse to access his computer.
+Goal_0012L=Kill Phillip Masse after downloading his source code.
+Goal_0013L=Kill Phillip Masse.
+Note_0014L=Do not kill or incapacitate Phillip Masse prior to forcing him to download his source code.
+Goal_0005L=Make it back alive to the insertion point for extraction.
+Goal_0006L=Reach extraction.
+
+[P_1_6_1_1_Last]
+
+[P_1_6_1_1_LoneWanderer]
+
+[P_1_6_1_1_Masse]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+
+[P_1_6_1_1_NVServerSweep]
+
+[P_1_6_1_1_QuickInterro]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+
+[P_1_6_1_1_RadioFirst]
+Speech_0001L=(null)
+
+[P_1_6_1_1_ServerAccessed]
+Goal_0001L=Use Alekseevich's retinal pattern to reach Masse.
+Goal_0002L=Use Alekseevich's retinal pattern.
+Note_0003L=Do not kill or incapacitate Colonel Alekseevich prior to gaining access to Masse's office.
+
+[P_1_6_1_1_Tension]
+

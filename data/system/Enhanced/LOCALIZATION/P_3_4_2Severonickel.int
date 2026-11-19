@@ -1,0 +1,151 @@
+[P_3_4_1_Sev_Alekseevich]
+Speech_0004L=ALEKSEEVICH - Why have we not passed a checkpoint?
+Speech_0005L=SPETSNAZ - Sir?
+Speech_0006L=ALEKSEEVICH - We've come from open ground through three points of entry into a highly secure area without being stopped once.
+Speech_0007L=SPETSNAZ - You have an escort.
+Speech_0008L=ALEKSEEVICH - Don't second guess me Tovarich.
+Speech_0009L=SPETSNAZ - Yes, sir, Alekseevich, sir.
+
+[P_3_4_1_Sev_PhoneCall]
+Speech_0001L=SPETZ - Alekseevich? How close is he?...What sort of stories?...God help us all. The Georgians are in a panic over the reports from Oktyabr, the colonels are at each other's throats...I can hardly wait. If nothing else, he has a good Russian name. 'Alekseevich'. I like him already...you too.
+
+[P_3_4_1Sev_4]
+Speech_0001L=SPETZ - Vasya!
+Speech_0002L=TECH - What?
+Speech_0003L=SPETZ - I hooked up the generator cable!
+Speech_0004L=TECH - What?
+Speech_0005L=SPETZ - The cable! For the uninteruptible power supply!
+Speech_0006L=TECH - I can't hear you !
+Speech_0007L=SPETZ - The generator is hooked up to the UPS!
+Speech_0008L=TECH - Oh, great, thanks!
+Note_0001L=A cable connects the UPS at one end, with the back-up generator at the other end.
+
+[P_3_4_1Sev_5]
+Speech_0001L=FISHER - Hello, Vasya.
+Speech_0002L=TECHNICIAN - Who...who are you?
+Speech_0003L=FISHER - I want you to tell me about the UPS.
+Speech_0004L=TECHNICIAN - The...the Uniterruptable Power Supply?
+Speech_0005L=FISHER - What's it for?
+Speech_0006L=TECHNICIAN - Communications. It protects the satellite dish from power spikes. Last week we had to power the dish directly from the generator while we tested the alarm system. A power surge completely burnt out the dishes microwave transistors. Took two days to repair.
+Speech_0008L=FISHER - And the UPS will keep that from happening again?
+Speech_0009L=TECHNICIAN - Y...yes.
+Speech_0016L=FISHER - Thank you.
+
+[P_3_4_2_Sev_AlekseevichExit]
+
+[P_3_4_2_Sev_LambertOrders]
+Speech_0062L=WILKES - This is it, man. If you make this work, we find Nikoladze. 
+Speech_0063L=FISHER - Could be.
+Speech_0064L=WILKES - I'm gonna hate to leave her.
+Speech_0065L=FISHER - Who?
+Speech_0066L=WILKES - My car.
+Speech_0067L=FISHER - I'll see you in the Osprey?
+Speech_0068L=WILKES - Yeah, on the far side. Good luck.
+Goal_0037L=Interrogate the technician who knows how to disable Severonickel's Satellite Uplink Dish.
+Goal_0049L=Interrogate the satellite technician.
+Goal_0033L=Do not allow any alarms to be triggered prior to disabling the Satellite Uplink Dish.
+Goal_0050L=Do not trigger any alarms.
+Goal_0034L=Locate the programmer Phillip Masse.
+Goal_0051L=Locate Phillip Masse
+Speech_0022L=LAMBERT - Grimsdottir pegged this place. Severonickel is Nikoladze's information war room. So we need to flatten it.
+Speech_0023L=FISHER - Then why send me in? That's what god invented smart missiles for.
+Speech_0024L=LAMBERT - Because we need to retrieve a sample of Masse's code. You've got the objectives on your OPSAT. Be good.
+Goal_0035L=Deactivate the UPS that protects the Satellite dish from power surges.
+Goal_0052L=Deactivate the UPS.
+Goal_0036L=Activate the portable back-up generator to cause a power surge that will destoy the Satellite dish.
+Goal_0053L=Activate the back-up generator.
+Speech_0026L=LAMBERT - Fisher, Grim has a plan for taking out the satellite dish.
+Speech_0027L=FISHER - Way ahead of you. The UPS?
+Speech_0028L=GRIMSDOTTIR - Right. So that it looks like an accident.
+Speech_0029L=LAMBERT - Details on your OPSAT.
+Goal_0038L=Do not interfere with Colonel Alekseevich.
+Goal_0054L=Do not interfere with Alekseevich.
+Speech_0039L=LAMBERT - Fisher, you've got a Georgian Colonel named Alekseevich incoming.
+Speech_0040L=FISHER - Is he a target?
+Speech_0041L=LAMBERT - On the contrary. Stay out of his way until you've got Masse. Don't kill Alekseevich. Don't even let him see you.
+Speech_0042L=FISHER - Can I ask why?
+Speech_0043L=LAMBERT - If you don't expect and answer.
+Goal_0044L=Force Phillip Masse to log onto his computer and launch the Pickett Gap program.
+Goal_0055L=Force Masse to use his computer.
+Speech_0045L=LAMBERT - Fisher, we got an OK from the Joint Chiefs for Grimsdottir's plan.
+Speech_0046L=FISHER - Crazy.
+Speech_0047L=GRIMSDOTTIR - All you'll need to do is get Masse logged on to his terminal, I'll take care of the rest.
+Speech_0048L=LAMBERT - Just be ready to scramble. We're risking the health of a few Americans, we can't afford for anything to go wrong.
+Speech_0056L=LAMBERT - Mission update. Grimsdottir figured out a way to suss their code.
+Speech_0057L=GRIMSDOTTIR - Make him launch a program called 'Pickett Gap.'
+Speech_0058L=FISHER - That sounds like launching an attack on the U.S.
+Speech_0059L=LAMBERT - That's what it is exactly. But we can't see how it works if it's not running, and Grimsdottir says she'll be able to kill it before any harm's done.
+Speech_0060L=FISHER - Sounds risky.
+Speech_0061L=LAMBERT - Lunacy is a better word, but it's the only angle we've got. We're checking it with the JCOS. I'll get back to you.
+Speech_0069L=ALEKSEEVICH - Attention, this is Colonel Alekseevich, acting commander. All personnel to full alert, we have enemy forces on site. Possibly multiple hostiles, definitely armed. All personnel to full alert, we have an intruder and I want his head on a spike.
+
+[P_3_4_2_Sev_MassePanic]
+Speech_0005L=MASSE - Crap crap crap! Just stay out of my way. Shoo! Shoo! You incompetent buffoons. Crap. I can't think surrounded by you drooling troglodyte communists.
+Speech_0006L=SPETZ - Idi na khuy.
+Speech_0007L=MASSE - What? What was that Nikolai? Did you say something?
+Speech_0008L=SPETZ - Nothing.
+Speech_0009L=MASSE - Oh, Christ. Where are my files on the Ark? Bad, bad, bad. Did I already torch those? Does anybody see my Ark files? Nikolai?
+Speech_0010L=SPETZ - Nothing.
+Speech_0011L=MASSE - What?
+Speech_0012L=SPETZ - I see nothing, tovarich.
+Speech_0013L=MASSE - Nothing. Crap. Nikolai the wooden Ruskie. You sabby the English you illiterate red? Talk the lingua franca, commie. God damn Nikoladze. 'We'll hire Russians. The Mafia, ex-Spetsnaz. Cheap and professional labor. 'Yeah, knuckle head, and they really did a classy job. God damn a-hole.
+
+[P_3_4_2_Sev_MercLife]
+Speech_0001L=SPETSNAZ1 - You're a professional criminal. The only treatment you should count on is money.
+Speech_0002L=SPETSNAZ2 - And we know how well you're being paid.
+Speech_0003L=SPETSNAZ1 - In American dollars, no less.
+Speech_0004L=MAFIOSO - What good is all this money if we have to live in squalor?
+Speech_0005L=SPETSNAZ1 - What do you know about squalor?
+Speech_0006L=MAFIOSO - An abandoned nickel smelting plant? A thin mattress on a concrete floor. I haven't seen toilet paper in two weeks.
+Speech_0007L=SPETSNAZ2 - The food is good.
+Speech_0008L=MAFIOSO - The food is good, I'll give you that. But I'm tired of wiping my ass with newspaper.
+Speech_0009L=SPETSNAZ1 - So put all those American dollars to good use.
+Speech_0010L=MAFIOSO - I'll admit they are more absorbent than rubles.
+Speech_0030L=(null)
+Speech_0021L=TECHNICIAN - Seriously?
+Speech_0022L=SPETSNAZ - Yeah, I was just a kid at the time, I think my second year with the Spetsnaz.
+Speech_0023L=TECHNICIAN - Was Grinko new?
+Speech_0024L=SPETSNAZ - No, no. That guy saw action in Afghanistan, he's been in the game since the eighties.
+Speech_0025L=TECHNICIAN - So the first two drunks...
+Speech_0026L=SPETSNAZ - Well the first ended up in a coma, the other one Grinko broke off three of his fingers.
+Speech_0027L=TECHNICIAN - Jesus. And the third?
+Speech_0028L=SPETSNAZ - Blinded him with a spoon.
+Speech_0029L=TECHNICIAN - Gross.
+Speech_0011L=MAFIOSO1 - Alekseevich thinks the Americans are coming.
+Speech_0012L=MAFIOSO2 - They will eventually.
+Speech_0013L=MAFIOSO1 - Let them.
+Speech_0014L=MAFIOSO2 - Don't be an ass.
+Speech_0015L=MAFIOSO1 - Haven't you seen our missile batteries?
+Speech_0016L=MAFIOSO2 - Sure, I helped assemble all four.
+Speech_0017L=MAFIOSO1 - Those things are no joke, tovarich. I watched them install the two in the courtyard. Very strong ordinance.
+Speech_0018L=MAFIOSO2 - Yes, I'm sure.
+Speech_0019L=MAFIOSO1 - You don't sound sincere.
+Speech_0020L=MAFIOSO2 - I'm sure it's a wonderful weapon. But if it comes to a contest of technology with the Americans we're screwed.
+
+[P_3_4_2_Sev_Reinforcements]
+
+[P_3_4_2_Sev_SAMTechnician]
+Speech_0008L=FISHER - Where's Phillip Masse?
+Speech_0009L=TECHNICIAN - Who are you?
+Speech_0010L=TECHNICIAN - Gack!
+Speech_0011L=FISHER - Where's Masse?
+Speech_0012L=TECHNICIAN - I don't know. I saw him go into the foundry, he was probably heading towards the ballroom.
+Speech_0013L=FISHER - What's in the ballroom?
+Speech_0001L=TECHNICIAN - His office. He...
+Speech_0002L=FISHER - How do I get there?
+Speech_0003L=TECHNICIAN - You'll need a code. It's 1888.
+Note_0014L=The door code into the control room is 1888.
+Speech_0004L=FISHER - Thanks.
+Speech_0006L=TECHNICIAN - Please, I swear that's all I know.
+Speech_0007L=TECHNICIAN - That's all I know. 1888.
+
+[P_3_4_2_Sev_SubspaceConduit]
+Goal_0001L=Locate the programmer Phillip Masse.
+Goal_0002L=Locate Phillip Masse
+Goal_0003L=Do not allow any alarms to be triggered prior to disabling the Satellite Uplink Dish.
+Goal_0004L=Do not trigger any alarms.
+Goal_0005L=Interrogate the technician who knows how to disable Severonickel's Satellite Uplink Dish.
+Goal_0006L=Interrogate the satellite technician.
+
+[P_3_4_2_Sev_UPSandGenny]
+

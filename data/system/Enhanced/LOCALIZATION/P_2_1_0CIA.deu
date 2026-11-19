@@ -1,0 +1,46 @@
+[P_2_1_0_CIA_BasementTech]
+
+[P_2_1_0_CIA_BlackDude]
+
+[P_2_1_0_CIA_Comms]
+Speech_0045L=LAMBERT - Zeit an die Arbeit zu gehen, Fisher. Fassen wir zusammen: Keine Verletzten, die NSA operiert nicht innerhalb der USA. Wir spionieren nicht die eigenen Leute aus.
+Goal_0046L=Verschaffen Sie sich Zugriff auf den Zentralserver der CIA, um die Sicherheitslücke zu finden.
+Goal_0047L=Zugriff auf Zentralserver der CIA erzwingen
+Goal_0048L=Verluste der CIA führen zum Missionsende. 
+Goal_0049L=Verluste der CIA führen zum Missionsende.
+Note_0050L=Eine Unterbrechung der Ventilatoren des Lüftungssystems bietet Gelegenheit, für ein unauffälliges Eindringen. 
+Note_0068L=Sie verfügen jetzt über ein Wärmebildgerät.
+Speech_0002L=FISHER - Bin gar nicht hier.
+Speech_0003L=LAMBERT - Genau. Du bist für uns nicht existent, bis deine Mission beendet ist. Wir haben den Timer auf deinem OPSAT mit einer Pause der Ventilatoren des Lüftungssystems synchronisiert. Du hast nur begrenzte Zeit zum Zutritt.
+Speech_0017L=LAMBERT - Mist. Du wirst nach einem anderen Weg suchen müssen, um hinein zu kommen. Die Ventilation ist soeben angesprungen.
+Note_0052L=Man kann durch den Lüftungsschacht nicht länger eindringen.
+Note_0066L=Sie verfügen jetzt über ein Wärmebildgerät.
+
+[P_2_1_0_CIA_LevelChange]
+
+[P_2_1_0_CIA_Levelpattern]
+Speech_0001L=LAMBERT - Um Himmels Willen, Fisher! Bist du verrückt geworden? Mir fehlen die Worte. Deine Mission ist beendet! Verschwinde, du bist erledigt.
+
+[P_2_1_0_CIA_Shaken]
+Speech_0001L=(null)
+Speech_0003L=(null)
+Speech_0007L=(null)
+Speech_0009L=(null)
+Speech_0011L=(null)
+
+[P_2_1_0_CIA_StairGuard]
+
+[P_2_1_0_CIA_Suspicions]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0013L=(null)
+Speech_0014L=(null)
+Speech_0015L=(null)
+Speech_0016L=(null)
+Speech_0017L=(null)
+Speech_0018L=(null)
+Speech_0019L=(null)
+Speech_0020L=(null)
+Speech_0021L=(null)
+Speech_0022L=(null)
+

@@ -1,0 +1,121 @@
+[P_3_2_1_NPP_CameraAscension]
+Speech_0001L=RSOLD- The automated cameras have detected something outside. The trapdoor has been closed automatically.
+
+[P_3_2_1_NPP_CatwalkGuards]
+Speech_0001L=RSOLD - Intruder outside the main building!
+
+[P_3_2_1_NPP_ElevatorMonkeys]
+Speech_0001L=PLANT EMPLOYEE A - ...We had soldiers come to the plant in the eighties. Escorting military scientists, I think.
+Speech_0002L=PLANT EMPLOYEE B - That was the eighties.
+Speech_0003L=PLANT EMPLOYEE A - And it was only a dozen soldiers.
+Speech_0004L=PLANT EMPLOYEE B - And I haven't seen any scientists. But their paper work is in order.
+Speech_0005L=PLANT EMPLOYEE A - I guess. But it's strange.
+Speech_0006L=PLANT EMPLOYEE B - If our military needs the plant, fine. I don't argue with armed men.
+Speech_0007L=PLANT EMPLOYEE B - I gotta take off, see you around.
+Speech_0008L=PLANT EMPLOYEE A - Sure, see you later.
+
+[P_3_2_1_NPP_EmployeeEvac1]
+
+[P_3_2_1_NPP_EmployeeEvac2]
+
+[P_3_2_1_NPP_EmployeeEvac3]
+
+[P_3_2_1_NPP_EmployeeEvac4]
+
+[P_3_2_1_NPP_EmployeeEvac5]
+
+[P_3_2_1_NPP_EmployeeEvac6]
+
+[P_3_2_1_NPP_EmployeeEvac7]
+
+[P_3_2_1_NPP_EmployeeEvac8]
+
+[P_3_2_1_NPP_HallwayAlarm]
+
+[P_3_2_1_NPP_LambertComms]
+Speech_0001L=FISHER - Hast du dir die Leichen angesehen, Lambert?
+Speech_0002L=LAMBERT - Ja. Sehen die Uniformen in Wirklichkeit auch so russisch aus, wie ber die Kamera?
+Speech_0003L=FISHER - Fallen dir irgendwelche Gr nde ein, warum die Russische Armee hier sein sollte?
+Speech_0004L=LAMBERT - Keine, die mir gefallen.
+Speech_0027L=LAMBERT - All right, Fisher, we're hunting an antenna. You're gonna have to cut down on the background noise before we'll be able to pull any electronic intell out of the ether, hence the meltdown alert. Details on your OPSAT.
+Goal_0020L=Infiltrieren Sie den K hlst be-Raum und l sen Sie einen Kernschmelz-Alarm aus.
+Goal_0024L=L sen Sie vom K hlst be-Raum aus einen Kernschmelz-Alarm aus.
+Goal_0021L=Finden Sie den georgischen Mikrowellen-Sendeknoten.
+Goal_0025L=Finden Sie den Mikrowellen-Sendeknoten.
+Goal_0022L=Hacken Sie den georgischen Mikrowellen-Sendeknoten.
+Goal_0026L=Hacken Sie den Mikrowellen-Sendeknoten.
+Note_0023L=Der Kernschmelz-Alarm wird alle Sicherheitskameras deaktivieren.
+Speech_0007L=LAMBERT - Achtung. Circa zwei Drittel von Nadezhda sind noch aktiv und pumpen Strom durch M tterchen Russland. Halte also die Augen offen.
+Speech_0008L=FISHER - Warum sollten die Russen Nikoladzes M nnern, die Nutzung des Kraftwerks gestatten?
+Speech_0009L=LAMBERT - Wir k mmern uns um die Politik und du um die Antenne.
+Note_0011L=Im Kraftwerk befinden sich Zivilisten. Vermeiden Sie Kollateralschaden.
+Speech_0006L=LAMBERT - Hey, Fisher. Die Angestellten sind Zivillisten. Wir bewegen uns bei den Russen jetzt schon auf d nnem Eis. Wir k nnen es uns nicht leisten, dass du es schlimmer machst.
+Speech_0005L=LAMBERT - Verdammt, Fisher! Lass die Zivillisten in Ruhe. Du musst dich nicht mit den Diplomaten rumstreiten, ich schon! Unser Verh ltnis zu Russland ist angespannt. Noch ein Fehler und die Mission ist gelaufen.
+Speech_0014L=LAMBERT - Gott, Fisher! Wir k nnen nicht st ndig Leichen verschwinden lassen. Ich ziehe dich ab, bevor unser Verh ltnis zu Russland noch mehr belastet wird. Mission beendet.
+Speech_0015L=LAMBERT - Die russischen Einheiten ignorieren den Alarm.
+Speech_0016L=FISHER - Glaubst du sie wissen, dass er nicht echt ist?
+Speech_0017L=LAMBERT - Entweder das, oder die bekommen ein gutes Gehalt. Orten erh hte Aktivit ten bei den Abfall-Waggons. Halte dich auf dem Laufenden.
+Speech_0018L=LAMBERT - What in God's name do you think you're doing, Fisher? The mission's over.
+Speech_0019L=LAMBERT - OK, Fisher. Wir suchen nach einer Antenne. Du musst die St rquellen ausschalten, bevor wir auch nur ein brauchbares Signal aus dem ther fischen k nnen, deswegen der Alarm. Infos findest du auf deinem OPSAT.
+
+[P_3_2_1_NPP_MeltdownAlert]
+Speech_0002L=Meltdown immenent. Evacuate personnel.
+Speech_0005L=(null)
+Speech_0001L=Cooling system at 25
+Speech_0003L=Cooling system at 50
+Speech_0004L=Cooling system at 75
+
+[P_3_2_1_NPP_MeltdownHalfway]
+Speech_0001L=RSOLD- ...I've got a plant employee freaking out about a potential meltdown. My and Fyodor are heading for the Cooling Rod Room to check it out.
+
+[P_3_2_1_NPP_MeltdownRoomAlarm]
+
+[P_3_2_1_NPP_MeltdownRoomEmp]
+
+[P_3_2_1_NPP_OutsideMaxNPCFilter]
+
+[P_3_2_1_NPP_Piston]
+Speech_0003L=ESFIR - Oh, right Lev. I'll do that straight away.
+Speech_0005L=ESFIR - Consider it done.
+Goal_0006L=Besorgen Sie sich vom Techniker "Esfir" den Zugangscode zum K hlst be-Raum.
+Goal_0023L=(null)
+
+[P_3_2_1_NPP_PistonEmployee]
+Speech_0001L=PLANT EMPLOYEE - Hey Esfir, I was looking for you. You got rid of that FlashRAM with the Cooling Rod access code on it, right?
+Speech_0002L=PLANT EMPLOYEE - You've got to. Anybody finds out I gave that to you and I'm out of a job.
+
+[P_3_2_1_NPP_PistonHostiles]
+
+[P_3_2_1_NPP_PistonInterro]
+Speech_0007L=FISHER - Hey, Esfir, I was looking for you.
+Speech_0008L=ESFIR - What the...?
+Speech_0009L=FISHER - Stay quiet until you hear a question. I need to get inside the Cooling Rod control room.
+Speech_0010L=ESFIR - I don't know... (agh!)
+Speech_0011L=FISHER - Wait for the question. Ready? Here it is: What's the access code for the control room?
+Speech_0012L=ESFIR - 560627.
+Note_0023L=The Cooling Rod Control Room access code is 560627.
+Speech_0013L=FISHER - Good.
+Speech_0014L=FISHER - What's your connection to the military?
+Speech_0015L=ESFIR - What? Don't hurt me! I don't understand.
+Speech_0016L=FISHER - This place is crawling with Russian Soldiers. What are they doing here?
+Speech_0017L=ESFIR - I don't know. This is Russia. Maybe they live here.
+Speech_0018L=FISHER - You're not very helpful.
+Speech_0019L=ESFIR - Please don't hurt me.
+Speech_0020L=ESFIR - That's all I know, I swear.
+Speech_0021L=ESFIR - Don't kill me.
+Note_0022L=Der Zugangscode zum K hlst be-Raum lautet 560627.
+
+[P_3_2_1_NPP_Reinforcements1]
+
+[P_3_2_1_NPP_Reinforcements2]
+
+[P_3_2_1_NPP_RoofTop]
+Speech_0001L=RSOLDA - ...well if anybody gets too suspicious, we can just go dump them in the lake.
+Speech_0002L=RSOLDB - I guess nobody's gonna look for them in this big nowhere.
+Speech_0003L=RSOLDA - I gotta get back to my patrol.
+Speech_0004L=RSOLDB - Right, later.
+
+[P_3_2_1_NPP_Shpdoinkle]
+
+[P_3_2_1_NPP_StairCrash]
+
