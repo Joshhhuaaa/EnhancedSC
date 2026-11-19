@@ -54,7 +54,7 @@ K_NextGadget=Arme suivante
 [Controls]
 InitialSpeed=Vitesse initiale
 NormalizeMovement=Mouvement normalisé
-NormalizeMovement_Desc=Evita que la entrada diagonal aumente la velocidad de movimiento, manteniendo un movimiento consistente en todas las direcciones.
+NormalizeMovement_Desc=Empêche les déplacements en diagonale d'augmenter la vitesse, pour un mouvement uniforme dans toutes les directions.
 CrouchDrop=Se laisser tomber en appuyant sur la touche s'accroupir
 ToggleBTWTargeting=Visée toujours active lors des inclinaisons de coin
 CameraJammerAutoLock=Brouilleur de caméras : Ciblage automatique
