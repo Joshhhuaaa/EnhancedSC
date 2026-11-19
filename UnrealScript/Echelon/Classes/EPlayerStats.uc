@@ -415,7 +415,7 @@ function OnMissionComplete()
     Epc.AchievementObj.CheckMissionGhostAchievement();
 
     // Complete the game using only the 5.7mm Pistol and the SC-20K's alternate fire
-    if (!bUsedMainGunFire && !bUsedMainGunAltFire)
+    if (!bUsedMainGunFire)
         Epc.eGame.FiveSeveNMask = Epc.eGame.FiveSeveNMask | (1 << i);
 
     if (Epc.AchievementObj.CountBits(Epc.eGame.FiveSeveNMask) == 12)

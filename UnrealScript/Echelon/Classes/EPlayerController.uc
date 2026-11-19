@@ -6596,7 +6596,7 @@ state s_PlayerJumping
 			other.TakeDamage(other.Health / 2, ePawn, other.Location, HitNormal, ePawn.Velocity, class'EKnocked', EPawn.P_Head);
 
 			// Joshua - Achievement support
-			if (AchievementObj != None && !AchievementObj.IsUnlocked(Achievement_Bronze_FatalEmbrace))
+			if (AchievementObj != None && !AchievementObj.IsUnlocked(Achievement_Bronze_SurgicalStrike))
 			{
 				AchievementObj.StepUpCountQuiet(Achievement_Bronze_SurgicalStrike);
 				if (AchievementObj.GetCount(Achievement_Bronze_SurgicalStrike) >= 13)
