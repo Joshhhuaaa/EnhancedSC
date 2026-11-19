@@ -423,30 +423,22 @@ function SetupFonts()
 	local Font LangBody;
 	local Font LangTitle;
 
-	// Joshua - Todo in later version
-	/*
-	switch (class'Echelon.ECanvas'.default.LanguageFontType)
+	switch (class'Echelon.ECanvas'.static.GetLanguageFontType())
 	{
 		case LangFont_Chinese:
-			LangBody = Font'Engine.ETextFontChinese';   LangTitle = Font'Engine.SubtitleFontChinese';
+			LangBody = Font'Engine.ETextFontChinese'; LangTitle = Font'Engine.SubtitleFontChinese';
 			break;
 		case LangFont_Korean:
-			LangBody = Font'Engine.ETextFontKorean';    LangTitle = Font'Engine.SubtitleFontKorean';
+			LangBody = Font'Engine.ETextFontKorean'; LangTitle = Font'Engine.SubtitleFontKorean';
 			break;
 		case LangFont_Japanese:
-			LangBody = Font'Engine.ETextFontJapanese';  LangTitle = Font'Engine.SubtitleFontJapanese';
+			LangBody = Font'Engine.ETextFontJapanese'; LangTitle = Font'Engine.SubtitleFontJapanese';
 			break;
 		case LangFont_Russian:
-			LangBody = Font'Engine.ETextFontRussian';   LangTitle = Font'Engine.SubtitleFontRussian';
-			break;
-		case LangFont_Polish:
-			LangBody = Font'Engine.ETextFontPolish';    LangTitle = Font'Engine.SubtitleFontPolish';
-			break;
 		case LangFont_Brazilian:
-			LangBody = Font'Engine.ETextFontBrazilian'; LangTitle = Font'Engine.SubtitleFontBrazilian';
+			LangBody = Font'Engine.ETextFontExtended'; LangTitle = Font'Engine.SubtitleFontExtended';
 			break;
 	}
-	*/
 
 	if (LangBody != None)
 	{
@@ -469,9 +461,9 @@ function SetupFonts()
     }
     else
     {
-		// Joshua - Check font type from game info
+		// Joshua - Check font type from game info, Polish always uses the PC font
 		GameInfo = EchelonGameInfo(GetPlayerOwner().Level.Game);
-		if (GameInfo != None)
+		if (GameInfo != None && class'Echelon.ECanvas'.static.GetLanguageFontType() != LangFont_Polish)
 		{
 			switch(GameInfo.FontType)
 			{

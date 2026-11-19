@@ -1195,6 +1195,8 @@ function UpdateCanvasFont(EchelonGameInfo.EFontType FontType)
             C.ETextFont = Font'Engine.ETextFontXbox';
             break;
     }
+
+    C.SetLanguageFonts();
 }
 
 // Function to refresh the current door interaction the player is touching
@@ -1456,7 +1458,11 @@ function Refresh()
         m_bLetterBoxCinematics.m_bSelected = HUD.bLetterBoxCinematics;
 
     if (m_FontType != None && EPC != None)
+    {
         m_FontType.SetSelectedIndex(Clamp(EPC.eGame.FontType, 0, m_FontType.List.Items.Count() - 1));
+        // Joshua - Languages with their own font set replace the PC/Xbox/GameCube font
+        m_FontType.SetDisabled(class'Echelon.ECanvas'.static.GetLanguageFontType() != LangFont_Standard);
+    }
 
     if (m_CrosshairStyle != None && EPC != None)
         m_CrosshairStyle.SetSelectedIndex(Clamp(EPC.CrosshairStyle, 0, m_CrosshairStyle.List.Items.Count() - 1));
@@ -1893,7 +1899,8 @@ function ActivateSelectedItem()
     ComboBox = EPCComboControl(Item.m_Control);
     if (ComboBox != None)
     {
-        OpenComboBox(ComboBox);
+        if (!ComboBox.bDisabled) // Joshua - Grayed out combos don't open
+            OpenComboBox(ComboBox);
         return;
     }
 }

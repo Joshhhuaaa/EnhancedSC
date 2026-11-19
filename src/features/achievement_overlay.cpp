@@ -405,6 +405,73 @@ namespace
         return height > 1080.0f ? height / 1080.0f : 1.0f;
     }
 
+    // GetLanguage() code -> system fonts tried in order (Batang may not be installed)
+    struct CjkFont
+    {
+        const wchar_t* code;
+        const wchar_t* files[3];
+    };
+
+    constexpr CjkFont kCjkFonts[] = {
+        { L"chn", { L"msyh.ttc",    L"simsun.ttc",   nullptr } },
+        { L"kor", { L"malgun.ttf",  L"gulim.ttc",    L"batang.ttc" } },
+        { L"jpn", { L"YuGothM.ttc", L"msgothic.ttc", nullptr } },
+    };
+
+    bool HasNonAsciiText()
+    {
+        LoadText();
+        for (int i = 0; i < kCount; ++i)
+            for (const std::string* text : { &g_names[i], &g_descs[i] })
+                for (unsigned char ch : *text)
+                    if (ch >= 0x80)
+                        return true;
+        return false;
+    }
+
+    // The default ImGui fonts are ASCII only. ImGui 1.92 rasterizes glyphs on demand, so no ranges are needed.
+    void AddFonts(ImGuiIO& io)
+    {
+        if (HasNonAsciiText())
+        {
+            const std::filesystem::path liberation = sExePath / L"Enhanced" / L"Achievements" / L"Fonts" / L"LiberationSans-Regular.ttf";
+            if (io.Fonts->AddFontFromFileTTF(Util::WideToUTF8(liberation.wstring()).c_str()))
+            {
+                using GetLanguageFn = const wchar_t*(__cdecl*)();
+                const auto getLanguage = CoreSym<GetLanguageFn>("?GetLanguage@UObject@@SAPBGXZ");
+                const wchar_t* lang = getLanguage ? getLanguage() : nullptr;
+
+                wchar_t windows[MAX_PATH]{};
+                GetWindowsDirectoryW(windows, MAX_PATH);
+                for (const CjkFont& cjk : kCjkFonts)
+                {
+                    if (lang == nullptr || _wcsicmp(lang, cjk.code) != 0)
+                        continue;
+                    ImFontConfig merge;
+                    merge.MergeMode = true;
+                    for (const wchar_t* file : cjk.files)
+                    {
+                        const std::filesystem::path path = std::filesystem::path(windows) / L"Fonts" / (file ? file : L"");
+                        if (file && std::filesystem::exists(path) &&
+                            io.Fonts->AddFontFromFileTTF(Util::WideToUTF8(path.wstring()).c_str(), 0.0f, &merge))
+                        {
+                            spdlog::info("[Achievements] CJK glyphs from {}", Util::WideToUTF8(file));
+                            break;
+                        }
+                    }
+                }
+                spdlog::info("[Achievements] Non-ASCII text, using Liberation Sans");
+                return;
+            }
+            spdlog::warn("[Achievements] {} not loaded; non-ASCII text will show as '?'", Util::WideToUTF8(liberation.wstring()));
+        }
+
+        if (g_uiScale < 1.15f)
+            io.Fonts->AddFontDefaultBitmap();
+        else
+            io.Fonts->AddFontDefaultVector();
+    }
+
     void InitImGui(IDirect3DDevice9* dev)
     {
         if (g_imguiInitialized)
@@ -456,10 +523,7 @@ namespace
         style.FontScaleDpi = g_uiScale;
         style.AntiAliasedLinesUseTex = false; // textured lines need bilinear
 
-        if (g_uiScale < 1.15f)
-            io.Fonts->AddFontDefaultBitmap();
-        else
-            io.Fonts->AddFontDefaultVector();
+        AddFonts(io);
 
         ImGui_ImplWin32_Init(g_hwnd);
         Counted(dev, [&] { ImGui_ImplDX9_Init(dev); });

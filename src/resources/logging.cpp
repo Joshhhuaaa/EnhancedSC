@@ -250,12 +250,15 @@ void Logging::Initialize()
     sExePath = exePath;
     sExeName = sExePath.filename().string();
     sExePath = sExePath.remove_filename();
+    bEditor = _stricmp(sExeName.c_str(), "UnrealEd.exe") == 0;
+    bUCC = _stricmp(sExeName.c_str(), "UCC.exe") == 0;
 
     auto asiModule = AsiModule();
     wchar_t asiFile[MAX_PATH]{};
     GetModuleFileNameW(asiModule, asiFile, MAX_PATH);
     std::filesystem::path asiPath = asiFile;
-    auto logPath = asiPath.parent_path() / (APP_NAME ".log");
+    // The editor and UCC share the plugins folder with the game, so each logs to its own file
+    auto logPath = asiPath.parent_path() / (bEditor ? APP_NAME ".UnrealEd.log" : bUCC ? APP_NAME ".UCC.log" : APP_NAME ".log");
 
     try
     {

@@ -33,9 +33,14 @@ del ".\System\UWindow.u"
 
 echo Compiling scripts for Enhanced SC
 
+:: UCC's TrueType font import only sees fonts registered with Windows
+powershell -NoProfile -Command "Add-Type -Name G -Namespace F -MemberDefinition '[DllImport(\"gdi32.dll\", CharSet=CharSet.Unicode)] public static extern int AddFontResourceW(string f);'; Get-ChildItem '.\Textures\Font\*.ttf' | ForEach-Object { [void][F.G]::AddFontResourceW($_.FullName) }"
+
 cd .\System\
 UCC.exe make -nobind -silent
 cd ..
+
+powershell -NoProfile -Command "Add-Type -Name G -Namespace F -MemberDefinition '[DllImport(\"gdi32.dll\", CharSet=CharSet.Unicode)] public static extern bool RemoveFontResourceW(string f);'; Get-ChildItem '.\Textures\Font\*.ttf' | ForEach-Object { [void][F.G]::RemoveFontResourceW($_.FullName) }"
 
 echo Finished compiling Enhanced SC
 

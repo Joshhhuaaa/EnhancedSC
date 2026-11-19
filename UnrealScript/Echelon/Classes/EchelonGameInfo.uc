@@ -387,9 +387,8 @@ event PlayerController Login(string Portal,
 			break;
 	}
 
-    // Joshua - Todo in later version
 	// Joshua - Localized font override
-	//C.SetLanguageFonts();
+	C.SetLanguageFonts();
 
     if (bPermadeathMode)
         pPlayer.CheatManager = None;

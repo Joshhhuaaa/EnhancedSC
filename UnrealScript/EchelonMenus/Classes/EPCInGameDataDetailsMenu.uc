@@ -97,7 +97,19 @@ function EscapeMenu()
 
 function Paint(Canvas C, float MouseX, float MouseY)
 {
+    local Font SavedTitleFont;
+
+    // Joshua - Native map numbers use ETitleFont and must line up with the digits baked into the map texture
+    if (m_Recon != None && m_Recon.ReconType == 2)
+    {
+        SavedTitleFont = C.ETitleFont;
+        C.ETitleFont = C.default.ETitleFont;
+    }
+
     Render(C , MouseX, MouseY);
+
+    if (SavedTitleFont != None)
+        C.ETitleFont = SavedTitleFont;
 
     if (m_BInitScrollBar)
     {

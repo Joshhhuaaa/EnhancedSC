@@ -24,6 +24,7 @@
 #include "max_fps.hpp"
 #include "nightvision_green.hpp"
 #include "subtitles.hpp"
+#include "language_fonts.hpp"
 #include "language_sound_folders.hpp"
 #include "achievement_overlay.hpp"
 #include "focus_loss.hpp"
@@ -63,6 +64,7 @@
 #include "thermal_backdrop.hpp"
 #include "stale_lightmap.hpp"
 #include "fog_echelon_lights.hpp"
+#include "font_import.hpp"
 #include "texture_tick.hpp"
 #include "light_effect_tick.hpp"
 #include "tex_modifier_tick.hpp"
@@ -195,6 +197,7 @@ void InitializeSubsystems()
         INITIALIZE(MaxFPS::Initialize());
         INITIALIZE(NightVisionGreen::Initialize());
         INITIALIZE(Subtitles::Initialize());
+        INITIALIZE(LanguageFonts::Initialize());
         INITIALIZE(AchievementOverlay::Initialize());
         INITIALIZE(FocusLoss::Initialize());
         INITIALIZE(CleanExit::Initialize());
@@ -217,6 +220,10 @@ void InitializeSubsystems()
 
 
         INITIALIZE(CheckForUpdates());
+    }
+    else if (bEditor || bUCC)
+    {
+        INITIALIZE(FontImport::Initialize());
     }
     else
     {

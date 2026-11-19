@@ -44,6 +44,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="src\features\language_fonts.cpp" />
     <ClCompile Include="src\features\language_sound_folders.cpp" />
     <ClCompile Include="src\features\script_enum_reader.cpp" />
     <ClCompile Include="src\features\dof_feedback.cpp" />
@@ -114,6 +115,7 @@
     <ClCompile Include="src\fixes\thermal_backdrop.cpp" />
     <ClCompile Include="src\fixes\stale_lightmap.cpp" />
     <ClCompile Include="src\fixes\fog_echelon_lights.cpp" />
+    <ClCompile Include="src\fixes\font_import.cpp" />
     <ClCompile Include="src\fixes\texture_tick.cpp" />
     <ClCompile Include="src\fixes\light_effect_tick.cpp" />
     <ClCompile Include="src\fixes\tex_modifier_tick.cpp" />
@@ -159,6 +161,7 @@
     <ClInclude Include="src\features\subtitles.hpp" />
     <ClInclude Include="src\features\achievement_overlay.hpp" />
     <ClInclude Include="src\features\achievement_table.hpp" />
+    <ClInclude Include="src\features\language_fonts.hpp" />
     <ClInclude Include="src\features\language_sound_folders.hpp" />
     <ClInclude Include="src\features\language_switch.hpp" />
     <ClInclude Include="src\features\script_enum_reader.hpp" />
@@ -198,6 +201,7 @@
     <ClInclude Include="src\fixes\thermal_backdrop.hpp" />
     <ClInclude Include="src\fixes\stale_lightmap.hpp" />
     <ClInclude Include="src\fixes\fog_echelon_lights.hpp" />
+    <ClInclude Include="src\fixes\font_import.hpp" />
     <ClInclude Include="src\fixes\texture_tick.hpp" />
     <ClInclude Include="src\fixes\light_effect_tick.hpp" />
     <ClInclude Include="src\fixes\tex_modifier_tick.hpp" />

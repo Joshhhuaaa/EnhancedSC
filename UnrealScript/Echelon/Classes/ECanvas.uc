@@ -49,12 +49,10 @@ enum ELanguageFontType
 	LangFont_Chinese,       // SimSun         	   - Language=chn
 	LangFont_Korean,        // Batang         	   - Language=kor
 	LangFont_Japanese,      // MS UI Gothic        - Language=jpn
-	LangFont_Russian,       // Arial/Cyrillic      - Language=rus
-	LangFont_Polish,        // Arial/Latin-2       - Language=pol
-	LangFont_Brazilian      // Arial/Latin-1       - Language=bra
+	LangFont_Russian,       // Liberation Sans     - Language=rus, ukr
+	LangFont_Brazilian,     // Liberation Sans     - Language=bra
+	LangFont_Polish         // txt_integration.pcx - Language=pol, only the PC font has the Polish glyphs
 };
-
-var config ELanguageFontType LanguageFontType;
 
 native(3000) final function BeginScene(int X, int Y, int Width, int Height,float RWidth, float RHeight, optional int ClearFlags);
 native(3001) final function DrawPlayerPortal(PlayerController Player, optional int ClearFlags ,optional float blur_coef);
@@ -75,6 +73,7 @@ native(1304) final function DrawLine(int x, int y, int width, int height, Color 
 native(1311) final function DrawRectangle(int x, int y, int width, int height, int lineWidth, Color c, int alpha, ETextureManager t);
 native(1319) final function DrawTextAligned(string szText, optional ETextAligned a, optional float scaleX, optional float scaleY);
 native(1320) final function string LocalizeStr(string key);
+native(2343) static final function ELanguageFontType GetLanguageFontType(); // Joshua - From Language= in SplinterCell.ini, registered by EnhancedSC
 
 // UnrealScript functions.
 event Reset()
@@ -132,33 +131,28 @@ function ApplyFontSet(Font BodyFont, Font TitleFont)
 
      Description:   Joshua - Set the canvas fonts for the active language.
 -----------------------------------------------------------------------------*/
-// Joshua - Todo in later version
-/*
 function SetLanguageFonts()
 {
-	switch (LanguageFontType)
+	switch (GetLanguageFontType())
 	{
 		case LangFont_Chinese:
-			ApplyFontSet(Font'Engine.ETextFontChinese',   Font'Engine.SubtitleFontChinese');
+			ApplyFontSet(Font'Engine.ETextFontChinese', Font'Engine.SubtitleFontChinese');
 			break;
 		case LangFont_Korean:
-			ApplyFontSet(Font'Engine.ETextFontKorean',    Font'Engine.SubtitleFontKorean');
+			ApplyFontSet(Font'Engine.ETextFontKorean', Font'Engine.SubtitleFontKorean');
 			break;
 		case LangFont_Japanese:
-			ApplyFontSet(Font'Engine.ETextFontJapanese',  Font'Engine.SubtitleFontJapanese');
+			ApplyFontSet(Font'Engine.ETextFontJapanese', Font'Engine.SubtitleFontJapanese');
 			break;
 		case LangFont_Russian:
-			ApplyFontSet(Font'Engine.ETextFontRussian',   Font'Engine.SubtitleFontRussian');
+		case LangFont_Brazilian:
+			ApplyFontSet(Font'Engine.ETextFontExtended', Font'Engine.SubtitleFontExtended');
 			break;
 		case LangFont_Polish:
-			ApplyFontSet(Font'Engine.ETextFontPolish',    Font'Engine.SubtitleFontPolish');
-			break;
-		case LangFont_Brazilian:
-			ApplyFontSet(Font'Engine.ETextFontBrazilian', Font'Engine.SubtitleFontBrazilian');
+			ETextFont = Font'Engine.ETextFont';
 			break;
 	}
 }
-*/
 
 defaultproperties
 {
@@ -173,5 +167,4 @@ defaultproperties
 	ETextFontXbox=Font'Engine.ETextFontXbox' // Joshua - Xbox font support
 	ETextFontGameCube=Font'Engine.ETextFontGameCube' // Joshua - GameCube font support
 	SubtitleFont=Font'ETextFont' // Joshua - Subtitle support
-	LanguageFontType=LangFont_Standard // Joshua - SplinterCell.ini overrides this per language
 }

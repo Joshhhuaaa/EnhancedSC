@@ -25,32 +25,26 @@ class Canvas extends Object
 
 #exec Font IMPORT NAME=EMissionFont     	FILE="..\Textures\Font\txt_mission.pcx"
 
-// Joshua - Todo in later version
-/*
-// Chinese (Simplified)
-#exec new TrueTypeFontFactory Name=ETextFontChinese      FontName="SimSun"       Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.chn
-#exec new TrueTypeFontFactory Name=SubtitleFontChinese   FontName="SimSun"       Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.chn
+// Joshua - Russian, Ukrainian and Brazilian
+// The factory only finds fonts registered with Windows, so the Compile scripts register the .ttf first
+#exec new TrueTypeFontFactory Name=ETextFontExtended     FontName="Liberation Sans" Height=12 AntiAlias=1 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Extended.txt
+#exec new TrueTypeFontFactory Name=SubtitleFontExtended  FontName="Liberation Sans" Height=16 AntiAlias=1 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Extended.txt
 
-// Korean
-#exec new TrueTypeFontFactory Name=ETextFontKorean       FontName="Batang"       Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.kor
-#exec new TrueTypeFontFactory Name=SubtitleFontKorean    FontName="Batang"       Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.kor
+// Joshua - Chinese, Japanese, and Korean use embedded 12/16 px bitmaps, so AntiAlias is set to 0
+// Charset_*.txt files must be regenerated whenever a translation changes
+// YPad=2 on the 12 px fonts lowers the glyphs (with EnhancedSC loaded under UCC) to the PCX fonts' 14 px cell and baseline
 
-// Japanese
-#exec new TrueTypeFontFactory Name=ETextFontJapanese     FontName="MS UI Gothic" Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.jpn
-#exec new TrueTypeFontFactory Name=SubtitleFontJapanese  FontName="MS UI Gothic" Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.jpn
+// Joshua - Chinese (Simplified) requires SimSun (simsun.ttc), which comes with Windows
+#exec new TrueTypeFontFactory Name=ETextFontChinese      FontName="SimSun"       Height=12 AntiAlias=0 YPad=2 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Chinese.txt
+#exec new TrueTypeFontFactory Name=SubtitleFontChinese   FontName="SimSun"       Height=16 AntiAlias=0 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Chinese.txt
 
-// Russian
-#exec new TrueTypeFontFactory Name=ETextFontRussian      FontName="Arial"        Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.rus
-#exec new TrueTypeFontFactory Name=SubtitleFontRussian   FontName="Arial"        Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.rus
+// Joshua - Japanese needs MS UI Gothic (msgothic.ttc) installed
+#exec new TrueTypeFontFactory Name=ETextFontJapanese     FontName="MS UI Gothic" Height=12 AntiAlias=0 YPad=2 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Japanese.txt
+#exec new TrueTypeFontFactory Name=SubtitleFontJapanese  FontName="MS UI Gothic" Height=16 AntiAlias=0 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Japanese.txt
 
-// Polish
-#exec new TrueTypeFontFactory Name=ETextFontPolish       FontName="Arial"        Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.pol
-#exec new TrueTypeFontFactory Name=SubtitleFontPolish    FontName="Arial"        Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.pol
-
-// Brazilian Portuguese
-#exec new TrueTypeFontFactory Name=ETextFontBrazilian    FontName="Arial"        Height=12 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.bra
-#exec new TrueTypeFontFactory Name=SubtitleFontBrazilian FontName="Arial"        Height=16 AntiAlias=1 CharactersPerPage=128 Path=E:\Games\SC\Development\System\Localization Wildcard=*.bra
-*/
+// Joshua - Korean needs Microsoft's Batang (batang.ttc) installed
+#exec new TrueTypeFontFactory Name=ETextFontKorean       FontName="Batang"       Height=12 AntiAlias=0 YPad=2 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Korean.txt
+#exec new TrueTypeFontFactory Name=SubtitleFontKorean    FontName="Batang"       Height=16 AntiAlias=0 CharactersPerPage=128 Path=..\Textures\Font Wildcard=Charset_Korean.txt
 
 // Joshua - Allowing SplinterCell.ini to change fonts
 var config Font ETextFont, ETitleFont, ETitleBoldFont, EHUDFont, Verdana, EMissionFont;
