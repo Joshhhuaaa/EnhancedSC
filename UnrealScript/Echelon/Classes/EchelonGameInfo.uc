@@ -225,13 +225,14 @@ var bool bVselkaCompleted;
 var(Enhanced) float MissionGhostRatings[14];
 var(Enhanced) float MissionStealthRatings[14];
 var(Enhanced) float MissionBestTimes[14];
-var(Achievement) byte AchievementStatus[59];
-var(Achievement) byte AchievementProgress[59];
+var(Achievement) byte AchievementStatus[60];
+var(Achievement) byte AchievementProgress[60];
 var bool bAchievementDirty;
 var int StealthOperativeMask;   // bit i = mission i completed, no alarms
 var int PassiveAggressionMask;  // bit i = mission i completed, less than 3 kills
 var int ImmuneMask; // bit i = mission i completed, no medkits
 var int FiveSeveNMask; // bit i = mission i completed, no SC-20K bullets
+var int RunMissionMask; // Joshua - bit i = mission i completed since the last progression reset
 
 // Native Variables
 

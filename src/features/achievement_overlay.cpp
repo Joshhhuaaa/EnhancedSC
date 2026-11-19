@@ -26,7 +26,7 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg
 namespace
 {
     constexpr int kCount   = AchievementTable::kCount;
-    constexpr int kTracked = EnhancedProfile::kAchievementCount; // sidecar persists 59 of 60
+    constexpr int kTracked = EnhancedProfile::kAchievementCount;
 
     constexpr const wchar_t* kConfigBool  = L"bAchievementSupport";
     constexpr const wchar_t* kNotifyBool  = L"bAchievementNotifications";

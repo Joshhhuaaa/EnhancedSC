@@ -77,7 +77,7 @@ enum EAchievementID
 	Achievement_MAX
 };
 
-const NUM_ACHIEVEMENT = 59;
+const NUM_ACHIEVEMENT = 60;
 
 function PostBeginPlay()
 {
@@ -343,6 +343,7 @@ function DrawAchLineByIdx(Canvas C, float YL, out float YPos, int idx)
         case 56: DrawAchLine(C, YL, YPos, Achievement_Gold_GreaterGood);          break;
         case 57: DrawAchLine(C, YL, YPos, Achievement_Bronze_ArtofUnseen);        break;
         case 58: DrawAchLine(C, YL, YPos, Achievement_Bronze_HeatWaves);          break;
+        case 59: DrawAchLine(C, YL, YPos, Achievement_Bronze_UnsungHero);         break;
     }
 }
 
@@ -528,7 +529,8 @@ function UnlockMissionAchievement(int idx)
         return;
 
 	// Normal
-    UnlockAchievement(Achievement_Silver_EchelonRecruit);
+    if (!m_EPC.eGame.bEasyDifficulty)
+        UnlockAchievement(Achievement_Silver_EchelonRecruit);
 
     // Hard
     if (m_EPC.playerInfo.Difficulty == 1)
@@ -541,24 +543,22 @@ function UnlockMissionAchievement(int idx)
 	// Elite and Permadeath
     if (m_EPC.eGame.bEliteMode && m_EPC.eGame.bPermadeathMode)
         UnlockAchievement(Achievement_Platinum_EchelonElite);
+
+    // Joshua - Deaths are counted since the last progression reset
+    if (GetCount(Achievement_Gold_Samaritan) == 0)
+        UnlockAchievement(Achievement_Gold_Samaritan);
+
+    if (GetCount(Achievement_Silver_GhostsDontDie) <= 3)
+        UnlockAchievement(Achievement_Silver_GhostsDontDie);
+
+    if (GetCount(Achievement_Silver_UrbanLegend) <= 5)
+        UnlockAchievement(Achievement_Silver_UrbanLegend);
 }
 
+// Joshua - Police Station (1) through Vselka (11) in the current run; Training is skippable on Elite and Permadeath
 function bool AreAllMissionsComplete()
 {
-    return (
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Bronze_ActiveDuty)]         == 1 && // Training
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_Enforcement)]        == 1 && // Tbilisi
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_Expendable)]         == 1 && // Defense Ministry
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_Tycoon)]             == 1 && // Oil Refinery
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_SecretService)]      == 1 && // CIA HQ
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_TechWars)]           == 1 && // Kalinatek
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_PowerStruggle)]      == 1 && // Chinese Embassy
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_SecuredAssets)]      == 1 && // Abattoir
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_ReRun)]              == 1 && // Chinese Embassy 2
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_SealedFate)]         == 1 && // Presidential Palace
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_UnfinishedBusiness)] == 1 && // Kola Cell
-        m_EPC.eGame.AchievementStatus[int(EAchievementID.Achievement_Silver_OutToSea)]           == 1 	 // Vselka
-    );
+    return (m_EPC.eGame.RunMissionMask & 4094) == 4094;
 }
 
 function CheckMissionStealthAchievement()

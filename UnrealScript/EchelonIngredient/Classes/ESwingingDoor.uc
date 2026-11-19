@@ -360,10 +360,11 @@ function OpticCableAchievement()
 {
 	local EAchievement AchObj;
 
-	if(!bUsedOpticCable &&  (LinkedDoor != None || !LinkedDoor.bUsedOpticCable))
+	if(!bUsedOpticCable &&  (LinkedDoor == None || !LinkedDoor.bUsedOpticCable))
 	{
 		bUsedOpticCable = true;
-		LinkedDoor.bUsedOpticCable = true;
+		if (LinkedDoor != None)
+			LinkedDoor.bUsedOpticCable = true;
 
 		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
 		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_KnockKnock))

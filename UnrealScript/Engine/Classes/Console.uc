@@ -54,7 +54,7 @@ var bool StatsCheatsActive;
 var bool StatsUsedMainGunFire;
 var bool StatsUsedMainGunAltFire;
 var bool StatsSkippedParts;
-var byte StatsAchPending[59]; // Joshua - In progress quiet achievement counters (not permanent until CommitPending)
+var byte StatsAchPending[60]; // Joshua - In progress quiet achievement counters (not permanent until CommitPending)
 
 // Joshua - Track if menus should start in controller mode (persists across level loads)
 var bool bStartInControllerMode;

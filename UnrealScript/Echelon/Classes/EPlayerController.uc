@@ -478,7 +478,10 @@ function RestartProgression()
 
 	// Signal C++ to clear progression data
 	if (eGame != None)
+	{
 		eGame.bProgressionResetRequested = true;
+		eGame.RunMissionMask = 0; // Joshua - Achievement support
+	}
 
 	eGame.SaveActiveProfile();
 	bProfileDeletionPending = false;
@@ -13012,10 +13015,13 @@ state s_Dead
 	}
 
 Begin:
-	// Joshua - Achievement support
-	AchievementObj.StepUpCount(Achievement_Gold_Samaritan); // Complete the game without dying
-	AchievementObj.StepUpCount(Achievement_Silver_GhostsDontDie); // Complete the game without dying more than 3 times
-	AchievementObj.StepUpCount(Achievement_Silver_UrbanLegend); // Complete the game without dying more than 5 times
+	// Joshua - Achievement support, only deaths on the stock maps count against the run
+	if (playerStats != None && playerStats.IsStockMap(GetCurrentMapName()))
+	{
+		AchievementObj.StepUpCount(Achievement_Gold_Samaritan); // Complete the game without dying
+		AchievementObj.StepUpCount(Achievement_Silver_GhostsDontDie); // Complete the game without dying more than 3 times
+		AchievementObj.StepUpCount(Achievement_Silver_UrbanLegend); // Complete the game without dying more than 5 times
+	}
 	AchievementObj.ResetCount(Achievement_Bronze_Execution); // Put down 10 enemies without dying
 
 	Sleep(0.5f);

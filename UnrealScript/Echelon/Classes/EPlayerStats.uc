@@ -44,7 +44,7 @@ var bool bUsedMainGunAltFire;
 var bool bSkippedParts;
 
 // Pending achievement counts, not committed until mission complete
-var byte AchPending[59];
+var byte AchPending[60];
 
 function ResetSessionStats()
 {
@@ -86,7 +86,7 @@ function ResetSessionStats()
     bUsedMainGunFire = false;
     bUsedMainGunAltFire = false;
 
-    for (idx = 0; idx < 59; idx++)
+    for (idx = 0; idx < 60; idx++)
         AchPending[idx] = 0;
 }
 
@@ -283,6 +283,23 @@ function bool IsNonFirstPart(string MapName)
         || MapName == "5_1_2_PresidentialPalace";
 }
 
+// Joshua - Stock maps, excluding the prototype and custom maps
+function bool IsStockMap(string MapName)
+{
+    return MapName == "0_0_2_Training"           || MapName == "0_0_3_Training"
+        || MapName == "1_1_0Tbilisi"             || MapName == "1_1_1Tbilisi"     || MapName == "1_1_2Tbilisi"
+        || MapName == "1_2_1DefenseMinistry"     || MapName == "1_2_2DefenseMinistry"
+        || MapName == "1_3_2CaspianOilRefinery"  || MapName == "1_3_3CaspianOilRefinery"
+        || MapName == "2_1_0CIA"                 || MapName == "2_1_1CIA"         || MapName == "2_1_2CIA"
+        || MapName == "2_2_1_Kalinatek"          || MapName == "2_2_2_Kalinatek"  || MapName == "2_2_3_Kalinatek"
+        || MapName == "4_1_1ChineseEmbassy"      || MapName == "4_1_2ChineseEmbassy"
+        || MapName == "4_2_1_Abattoir"           || MapName == "4_2_2_Abattoir"
+        || MapName == "4_3_0ChineseEmbassy"      || MapName == "4_3_1ChineseEmbassy" || MapName == "4_3_2ChineseEmbassy"
+        || MapName == "5_1_1_PresidentialPalace" || MapName == "5_1_2_PresidentialPalace"
+        || MapName == "1_6_1_1KolaCell"
+        || MapName == "1_7_1_1VselkaInfiltration" || MapName == "1_7_1_2Vselka";
+}
+
 function int GetMissionIndex(string MapName)
 {
     if (MapName == "0_0_3_Training")           return 0;
@@ -404,6 +421,10 @@ function OnMissionComplete()
         (Epc.eGame.MissionBestTimes[i] == 0.0 || MissionTime < Epc.eGame.MissionBestTimes[i]))
         Epc.eGame.MissionBestTimes[i] = MissionTime;
 
+    // Joshua - PowerPlant (12) and Severonickel (13) are prototype maps, so they don't count toward completing the game
+    if (i < 12)
+        Epc.eGame.RunMissionMask = Epc.eGame.RunMissionMask | (1 << i);
+
     // Complete the <> mission
     // Complete the game on Normal, Hard, Elite, Elite and Permadeath
     Epc.AchievementObj.UnlockMissionAchievement(i);
@@ -415,28 +436,28 @@ function OnMissionComplete()
     Epc.AchievementObj.CheckMissionGhostAchievement();
 
     // Complete the game using only the 5.7mm Pistol and the SC-20K's alternate fire
-    if (!bUsedMainGunFire)
+    if (i < 12 && !bUsedMainGunFire)
         Epc.eGame.FiveSeveNMask = Epc.eGame.FiveSeveNMask | (1 << i);
 
     if (Epc.AchievementObj.CountBits(Epc.eGame.FiveSeveNMask) == 12)
         Epc.AchievementObj.UnlockAchievement(Achievement_Silver_FiveSeveN);
 
     // Complete all missions without raising an alarm even once
-    if (AlarmTriggered == 0)
+    if (i < 12 && AlarmTriggered == 0)
         Epc.eGame.StealthOperativeMask = Epc.eGame.StealthOperativeMask | (1 << i);
 
     if (Epc.AchievementObj.CountBits(Epc.eGame.StealthOperativeMask) == 12)
         Epc.AchievementObj.UnlockAchievement(Achievement_Gold_StealthOperative);
 
     // Complete the game without having more than 3 fatal casualties per level
-    if ((EnemyKilled + CivilianKilled) <= 3)
+    if (i < 12 && (EnemyKilled + CivilianKilled) <= 3)
         Epc.eGame.PassiveAggressionMask = Epc.eGame.PassiveAggressionMask | (1 << i);
 
     if (Epc.AchievementObj.CountBits(Epc.eGame.PassiveAggressionMask) == 12)
         Epc.AchievementObj.UnlockAchievement(Achievement_Gold_PassiveAggression);
 
     // Complete the game without using any medkits
-    if (MedkitUsed == 0)
+    if (i < 12 && MedkitUsed == 0)
         Epc.eGame.ImmuneMask = Epc.eGame.ImmuneMask | (1 << i);
 
     if (Epc.AchievementObj.CountBits(Epc.eGame.ImmuneMask) == 12)
@@ -509,7 +530,7 @@ function LoadStatsFromConsole()
     bUsedMainGunAltFire = Console(Epc.Player.Console).StatsUsedMainGunAltFire;
     bSkippedParts = Console(Epc.Player.Console).StatsSkippedParts;
 
-    for (idx = 0; idx < 59; idx++)
+    for (idx = 0; idx < 60; idx++)
         AchPending[idx] = Console(Epc.Player.Console).StatsAchPending[idx];
 }
 
@@ -544,7 +565,7 @@ function SaveStatsToConsole()
     Console(Epc.Player.Console).StatsUsedMainGunAltFire = bUsedMainGunAltFire;
     Console(Epc.Player.Console).StatsSkippedParts = bSkippedParts;
 
-    for (idx = 0; idx < 59; idx++)
+    for (idx = 0; idx < 60; idx++)
         Console(Epc.Player.Console).StatsAchPending[idx] = AchPending[idx];
 }
 

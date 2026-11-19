@@ -13,7 +13,7 @@ public:
 
     // Returns a generation bumped per LoadProfile (0 = none) so callers can tell an
     // unlock from a profile switch.
-    static constexpr int kAchievementCount = 59;
+    static constexpr int kAchievementCount = 60;
     static uint32_t AchievementSnapshot(uint8_t status[kAchievementCount], uint8_t progress[kAchievementCount]);
 
     static const std::wstring& ActiveProfileName();

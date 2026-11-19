@@ -139,7 +139,8 @@ function InitInteract(Controller Instigator)
 	if (MyDoor.bUsedNormalVision && MyDoor.bUsedNightVision && MyDoor.bUsedThermalVision && !MyDoor.bSafeandSecure && MyDoor.Usable)
 	{
 		MyDoor.bSafeandSecure = true;
-		MyDoor.LinkedDoor.bSafeandSecure = true;
+		if (MyDoor.LinkedDoor != None)
+			MyDoor.LinkedDoor.bSafeandSecure = true;
 
 		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
 		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_SafeAndSecure))

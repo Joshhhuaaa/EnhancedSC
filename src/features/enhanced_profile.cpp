@@ -30,7 +30,7 @@ namespace
     constexpr unsigned kUClassDefaultsData = 0x4a0; // UClass.Defaults.Data
 
     constexpr int kMissionCount     = 14;
-    constexpr int kAchievementCount = 59;
+    constexpr int kAchievementCount = 60;
 
     // Achievement death counters, reset on death
     constexpr int kAchIdxUrbanLegend   = 7;
@@ -93,6 +93,7 @@ namespace
     IntProp g_passiveAggressionMaskProp { L"PassiveAggressionMask" };
     IntProp g_immuneMaskProp            { L"ImmuneMask" };
     IntProp g_fiveSeveNMaskProp         { L"FiveSeveNMask" };
+    IntProp g_runMissionMaskProp        { L"RunMissionMask" };
 
     const int* g_pCurrentMapIdx   = nullptr;
     void*      g_cachedGameInfo   = nullptr;
@@ -419,8 +420,8 @@ namespace
 {
     constexpr uint8_t  kBlobMagic[4] = { 'E', 'S', 'C', 'p' };
     constexpr uint16_t kBlobVersion  = 1;
-    constexpr size_t   kBlobSize     = 318;
-    constexpr size_t   kBlobPayload  = 314; // everything but the CRC
+    constexpr size_t   kBlobSize     = 324;
+    constexpr size_t   kBlobPayload  = 320; // everything but the CRC
 
     constexpr uint16_t kFlagPP         = 0x0001;
     constexpr uint16_t kFlagKola       = 0x0002;
@@ -504,6 +505,7 @@ namespace
         int32_t passiveAggressionMask = 0;
         int32_t immuneMask            = 0;
         int32_t fiveSeveNMask         = 0;
+        int32_t runMissionMask        = 0; // cleared by a progression reset
 
         uint16_t PackFlags() const
         {
@@ -559,7 +561,7 @@ namespace
         uint32_t storedCrc = 0;
         std::memcpy(&version,   blob.data() + 4,   sizeof(version));
         std::memcpy(&flags,     blob.data() + 6,   sizeof(flags));
-        std::memcpy(&storedCrc, blob.data() + 314, sizeof(storedCrc));
+        std::memcpy(&storedCrc, blob.data() + 320, sizeof(storedCrc));
 
         if (version != kBlobVersion)
         {
@@ -581,11 +583,12 @@ namespace
         std::memcpy(out.stealthRatings,      blob.data() + 68,  kMissionCount * sizeof(float));
         std::memcpy(out.bestTimes,           blob.data() + 124, kMissionCount * sizeof(float));
         std::memcpy(out.achievementStatus,   blob.data() + 180, kAchievementCount);
-        std::memcpy(out.achievementProgress, blob.data() + 239, kAchievementCount);
-        std::memcpy(&out.stealthOperativeMask,  blob.data() + 298, sizeof(int32_t));
-        std::memcpy(&out.passiveAggressionMask, blob.data() + 302, sizeof(int32_t));
-        std::memcpy(&out.immuneMask,            blob.data() + 306, sizeof(int32_t));
-        std::memcpy(&out.fiveSeveNMask,         blob.data() + 310, sizeof(int32_t));
+        std::memcpy(out.achievementProgress, blob.data() + 240, kAchievementCount);
+        std::memcpy(&out.stealthOperativeMask,  blob.data() + 300, sizeof(int32_t));
+        std::memcpy(&out.passiveAggressionMask, blob.data() + 304, sizeof(int32_t));
+        std::memcpy(&out.immuneMask,            blob.data() + 308, sizeof(int32_t));
+        std::memcpy(&out.fiveSeveNMask,         blob.data() + 312, sizeof(int32_t));
+        std::memcpy(&out.runMissionMask,        blob.data() + 316, sizeof(int32_t));
 
         spdlog::info("EnhancedProfile: loaded '{}' -> PP={} Kola={} Vselka={} "
                      "Elite={} Permadeath={} Easy={}",
@@ -606,13 +609,14 @@ namespace
         std::memcpy(blob + 68,  f.stealthRatings,      kMissionCount * sizeof(float));
         std::memcpy(blob + 124, f.bestTimes,            kMissionCount * sizeof(float));
         std::memcpy(blob + 180, f.achievementStatus,   kAchievementCount);
-        std::memcpy(blob + 239, f.achievementProgress, kAchievementCount);
-        std::memcpy(blob + 298, &f.stealthOperativeMask,  sizeof(int32_t));
-        std::memcpy(blob + 302, &f.passiveAggressionMask, sizeof(int32_t));
-        std::memcpy(blob + 306, &f.immuneMask,            sizeof(int32_t));
-        std::memcpy(blob + 310, &f.fiveSeveNMask,         sizeof(int32_t));
+        std::memcpy(blob + 240, f.achievementProgress, kAchievementCount);
+        std::memcpy(blob + 300, &f.stealthOperativeMask,  sizeof(int32_t));
+        std::memcpy(blob + 304, &f.passiveAggressionMask, sizeof(int32_t));
+        std::memcpy(blob + 308, &f.immuneMask,            sizeof(int32_t));
+        std::memcpy(blob + 312, &f.fiveSeveNMask,         sizeof(int32_t));
+        std::memcpy(blob + 316, &f.runMissionMask,        sizeof(int32_t));
         const uint32_t crc = ComputeCrc(name, blob, kBlobPayload);
-        std::memcpy(blob + 314, &crc, sizeof(crc));
+        std::memcpy(blob + 320, &crc, sizeof(crc));
         Obfuscate(blob, kBlobSize);
 
         const std::filesystem::path path = ProfileIniPath(name);
@@ -725,6 +729,7 @@ namespace
         f.achievementProgress[kAchIdxUrbanLegend]   = 0;
         f.achievementProgress[kAchIdxSamaritan]     = 0;
         f.achievementProgress[kAchIdxGhostsDontDie] = 0;
+        f.runMissionMask = 0;
 
         f.resetPending = false;
     }
@@ -799,6 +804,7 @@ namespace
         WriteClassDefaultInt(g_passiveAggressionMaskProp, g_cache.passiveAggressionMask);
         WriteClassDefaultInt(g_immuneMaskProp,            g_cache.immuneMask);
         WriteClassDefaultInt(g_fiveSeveNMaskProp,         g_cache.fiveSeveNMask);
+        WriteClassDefaultInt(g_runMissionMaskProp,        g_cache.runMissionMask);
     }
 
     // Per-slot best: higher ratings, lower times (0 = not recorded).
@@ -892,6 +898,7 @@ namespace
             dst.passiveAggressionMask |= ReadInt(g_cachedGameInfo, g_passiveAggressionMaskProp);
             dst.immuneMask            |= ReadInt(g_cachedGameInfo, g_immuneMaskProp);
             dst.fiveSeveNMask         |= ReadInt(g_cachedGameInfo, g_fiveSeveNMaskProp);
+            dst.runMissionMask        |= ReadInt(g_cachedGameInfo, g_runMissionMaskProp);
         }
         __except (EXCEPTION_EXECUTE_HANDLER) {}
     }
@@ -931,6 +938,7 @@ namespace
                 WriteInt(gi, g_passiveAggressionMaskProp, g_cache.passiveAggressionMask);
                 WriteInt(gi, g_immuneMaskProp,            g_cache.immuneMask);
                 WriteInt(gi, g_fiveSeveNMaskProp,         g_cache.fiveSeveNMask);
+                WriteInt(gi, g_runMissionMaskProp,        g_cache.runMissionMask);
                 g_lastByteWriteGI = gi;
                 spdlog::info("EnhancedProfile: seeded achievement arrays onto new EchelonGameInfo "
                              "0x{:08x} (StatusResolved={} ProgressResolved={})",
@@ -996,6 +1004,7 @@ namespace
                 WriteInt(gi, g_passiveAggressionMaskProp, g_cache.passiveAggressionMask);
                 WriteInt(gi, g_immuneMaskProp,            g_cache.immuneMask);
                 WriteInt(gi, g_fiveSeveNMaskProp,         g_cache.fiveSeveNMask);
+                WriteInt(gi, g_runMissionMaskProp,        g_cache.runMissionMask);
                 g_lastByteWriteGI = gi;
             }
 
@@ -1178,6 +1187,7 @@ namespace
             f.passiveAggressionMask |= g_cache.passiveAggressionMask;
             f.immuneMask            |= g_cache.immuneMask;
             f.fiveSeveNMask         |= g_cache.fiveSeveNMask;
+            f.runMissionMask        |= g_cache.runMissionMask;
 
             // Consumed even when there is no sidecar yet
             const bool modeChange = SafeReadAndClearModeChange(engineThis);
@@ -1209,6 +1219,7 @@ namespace
                     f.passiveAggressionMask |= stored.passiveAggressionMask;
                     f.immuneMask            |= stored.immuneMask;
                     f.fiveSeveNMask         |= stored.fiveSeveNMask;
+                    f.runMissionMask        |= stored.runMissionMask;
                 }
             }
             else
@@ -1224,6 +1235,7 @@ namespace
                 f.passiveAggressionMask = 0;
                 f.immuneMask            = 0;
                 f.fiveSeveNMask         = 0;
+                f.runMissionMask        = 0;
             }
 
             // Last, so it overrides the write-once and merge logic above
@@ -1337,17 +1349,20 @@ namespace
         const int32_t snapPA = g_cache.passiveAggressionMask;
         const int32_t snapIM = g_cache.immuneMask;
         const int32_t snapFS = g_cache.fiveSeveNMask;
+        const int32_t snapRM = g_cache.runMissionMask;
         MergeMasksFromCachedGI(g_cache);
         if (g_cache.stealthOperativeMask  != snapSO ||
             g_cache.passiveAggressionMask != snapPA ||
             g_cache.immuneMask            != snapIM ||
-            g_cache.fiveSeveNMask         != snapFS)
+            g_cache.fiveSeveNMask         != snapFS ||
+            g_cache.runMissionMask        != snapRM)
         {
-            spdlog::info("EnhancedProfile: masks SO=0x{:x} PA=0x{:x} IM=0x{:x} FS=0x{:x}",
+            spdlog::info("EnhancedProfile: masks SO=0x{:x} PA=0x{:x} IM=0x{:x} FS=0x{:x} RUN=0x{:x}",
                          g_cache.stealthOperativeMask,
                          g_cache.passiveAggressionMask,
                          g_cache.immuneMask,
-                         g_cache.fiveSeveNMask);
+                         g_cache.fiveSeveNMask,
+                         g_cache.runMissionMask);
             dirty = true;
         }
 
