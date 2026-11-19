@@ -6,7 +6,7 @@
 void CheckGamesaveFolderWritable::CheckStatus()
 {
     const std::filesystem::path baseSave = sExePath.parent_path().parent_path() / "Save";
-    spdlog::info("Verifying gamesave directory is writeable: {}", baseSave.string());
+    spdlog::info("Verifying gamesave directory is writeable: {}", baseSave);
 
     const std::vector<std::filesystem::path> baseFolders = {
         baseSave,
@@ -23,13 +23,13 @@ void CheckGamesaveFolderWritable::CheckStatus()
         {
             if (!std::filesystem::exists(dir))
             {
-                spdlog::info("Directory '{}' does not exist. Creating...", dir.string());
+                spdlog::info("Directory '{}' does not exist. Creating...", dir);
                 std::filesystem::create_directories(dir);
             }
         }
         catch (const std::exception& ex)
         {
-            spdlog::error("Failed to create folder '{}': {}", dir.string(), ex.what());
+            spdlog::error("Failed to create folder '{}': {}", dir, ex.what());
             success = false;
         }
     }
@@ -56,7 +56,7 @@ void CheckGamesaveFolderWritable::CheckStatus()
             std::filesystem::remove(testFile, ec);
             if (ec)
             {
-                spdlog::error("Failed to remove leftover test file from previous launch in '{}': {}. The folder is likely read-only, which breaks saving.", dir.string(), ec.message());
+                spdlog::error("Failed to remove leftover test file from previous launch in '{}': {}. The folder is likely read-only, which breaks saving.", dir, ec.message());
                 success = false;
                 continue;
             }
@@ -64,7 +64,7 @@ void CheckGamesaveFolderWritable::CheckStatus()
             std::ofstream ofs(testFile, std::ios::out | std::ios::trunc);
             if (!ofs.is_open())
             {
-                spdlog::error("Cannot write to directory '{}'. The folder is likely read-only, which breaks saving.", dir.string());
+                spdlog::error("Cannot write to directory '{}'. The folder is likely read-only, which breaks saving.", dir);
 
                 success = false;
                 continue;
@@ -76,7 +76,7 @@ void CheckGamesaveFolderWritable::CheckStatus()
             std::filesystem::remove(testFile, ec);
             if (ec)
             {
-                spdlog::error("Failed to remove temporary save test file in '{}': {}", dir.string(), ec.message());
+                spdlog::error("Failed to remove temporary save test file in '{}': {}", dir, ec.message());
                 success = false;
                 continue;
             }
@@ -108,7 +108,7 @@ void CheckGamesaveFolderWritable::CheckStatus()
 
         if (Util::IsFileReadOnly(filePath))
         {
-            spdlog::warn("Detected read-only save file: {}", filePath.string());
+            spdlog::warn("Detected read-only save file: {}", filePath);
             ++readOnlyCount;
         }
     }

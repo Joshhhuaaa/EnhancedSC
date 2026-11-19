@@ -28,7 +28,7 @@ namespace
             // Binary: spdlog already emits \r\n, text mode would expand it to \r\r\n
             _file.open(filename, std::ios::out | std::ios::trunc | std::ios::binary);
             if (!_file.is_open())
-                throw spdlog::spdlog_ex("Failed to open log file " + filename.string());
+                throw spdlog::spdlog_ex(fmt::format("Failed to open log file {}", filename));
         }
 
     protected:
@@ -296,14 +296,14 @@ void Logging::Initialize()
 
     Util::CheckForASIFiles(APP_NAME, true, true, nullptr); // Sets sFixPath, exits on duplicate installs
 
-    spdlog::info("ASI: {} (base 0x{:08X})", asiPath.lexically_proximate(sExePath).string(),
+    spdlog::info("ASI: {} (base 0x{:08X})", asiPath.lexically_proximate(sExePath),
         reinterpret_cast<uintptr_t>(asiModule));
 
     auto game = FileVersion(sExePath / sExeName);
     spdlog::info("Game: {}{} built {} (base 0x{:08X})", sExeName, game.empty() ? std::string() : " " + game,
         Memory::GetModuleVersion(baseModule), reinterpret_cast<uintptr_t>(baseModule));
 
-    spdlog::info("Path: {}", sExePath.string());
+    spdlog::info("Path: {}", sExePath);
 }
 
 void Logging::LogSysInfo()

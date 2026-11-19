@@ -49,7 +49,7 @@ Config::Setting::Setting(const char* section, const char* key, Kind kind, float 
 void Config::Read()
 {
     auto path = sExePath / "Enhanced.ini";
-    spdlog::info("Config: {}", path.string());
+    spdlog::info("Config: {}", path);
 
     inipp::Ini<char> ini;
     {

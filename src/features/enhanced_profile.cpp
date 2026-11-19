@@ -626,7 +626,7 @@ namespace
         std::ofstream out(path, std::ios::binary | std::ios::trunc);
         if (!out)
         {
-            spdlog::error("EnhancedProfile: could not write '{}'", path.string());
+            spdlog::error("EnhancedProfile: could not write '{}'", path);
             return;
         }
         out.write(reinterpret_cast<const char*>(blob), kBlobSize);

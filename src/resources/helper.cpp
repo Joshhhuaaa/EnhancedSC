@@ -405,8 +405,8 @@ namespace Util
                 if (bFoundOnce)
                 {
                     std::string errorMessage = "DUPLICATE FILE ERROR: Duplicate " + fileName + ".asi installations found! Please make sure to delete any old versions!\n";
-                    errorMessage.append("DUPLICATE FILE ERROR - Installation 1: ").append((sExePath / foundPath / (fileName + ".asi")).string().append("\n"));
-                    errorMessage.append("DUPLICATE FILE ERROR - Installation 2: ").append(filePath.string());
+                    errorMessage.append("DUPLICATE FILE ERROR - Installation 1: ").append(WideToUTF8((sExePath / foundPath / (fileName + ".asi")).wstring())).append("\n");
+                    errorMessage.append("DUPLICATE FILE ERROR - Installation 2: ").append(WideToUTF8(filePath.wstring()));
                     spdlog::error("{}", errorMessage);
                     FreeLibraryAndExitThread(baseModule, 1);
                 }
@@ -630,7 +630,7 @@ namespace Util
         if (attrs == INVALID_FILE_ATTRIBUTES)
         {
             std::wcerr << L"[ERROR] Failed to get attributes for: " << path << std::endl;
-            spdlog::error("Failed to get attributes for file: {}", path.string());
+            spdlog::error("Failed to get attributes for file: {}", path);
             return false;
         }
 

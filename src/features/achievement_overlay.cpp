@@ -370,7 +370,7 @@ namespace
                 if (LoadIconTexture(dev, dir / (std::to_wstring(i) + L".png"), target, g_icons[i]))
                     ++loaded;
         });
-        spdlog::info("[Achievements] {} of {} icons loaded from {}", loaded, kCount, dir.string());
+        spdlog::info("[Achievements] {} of {} icons loaded from {}", loaded, kCount, dir);
     }
 
     void LoadUnlockSound()
@@ -379,7 +379,7 @@ namespace
         std::ifstream in(path, std::ios::binary);
         if (in)
             g_unlockSound.assign(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
-        spdlog::info("[Achievements] unlock sound: {} bytes from {}", g_unlockSound.size(), path.string());
+        spdlog::info("[Achievements] unlock sound: {} bytes from {}", g_unlockSound.size(), path);
     }
 
     void PlayUnlockSound()

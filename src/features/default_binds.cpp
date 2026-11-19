@@ -139,10 +139,10 @@ void DefaultBinds::Initialize()
         spdlog::warn("SplinterCellUser.ini not found!");
         return;
     }
-    std::ifstream iniFile(SplinterCellUserIni.string());
+    std::ifstream iniFile(SplinterCellUserIni);
     if (!iniFile)
     {
-        spdlog::error("Error opening ini file {}.", SplinterCellUserIni.string());
+        spdlog::error("Error opening ini file {}.", SplinterCellUserIni);
         return;
     }
 
@@ -249,7 +249,7 @@ void DefaultBinds::Initialize()
         std::ofstream outFile(tmpPath, std::ios::trunc);
         if (!outFile)
         {
-            spdlog::error("Error writing tmp ini file {}.", tmpPath.string());
+            spdlog::error("Error writing tmp ini file {}.", tmpPath);
             return;
         }
         for (const auto& l : lines)
@@ -268,7 +268,7 @@ void DefaultBinds::Initialize()
             std::filesystem::remove(tmpPath);
             return;
         }
-        spdlog::info("Patched {}", SplinterCellUserIni.string());
+        spdlog::info("Patched {}", SplinterCellUserIni);
     }
     else
     {

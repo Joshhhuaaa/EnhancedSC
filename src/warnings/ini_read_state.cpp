@@ -7,7 +7,7 @@
 void CheckINIReadPermissions::CheckStatus()
 {
     const std::filesystem::path& rootFolder = sExePath;
-    spdlog::info("Checking .ini files for read-only status in directory: {}", rootFolder.string());
+    spdlog::info("Checking .ini files for read-only status in directory: {}", rootFolder);
 
     size_t readOnlyCount = 0;
     for (const auto& entry : std::filesystem::recursive_directory_iterator(rootFolder))
@@ -26,7 +26,7 @@ void CheckINIReadPermissions::CheckStatus()
 
         if (Util::IsFileReadOnly(filePath))
         {
-            spdlog::warn("Detected read-only .ini file: {}", filePath.string());
+            spdlog::warn("Detected read-only .ini file: {}", filePath);
             ++readOnlyCount;
         }
     }
