@@ -8,7 +8,7 @@ Speech_0004L=I hope to see you in hell.
 Speech_0005L=Can't be any colder down there than it is out here.
 Speech_0006L=At least I'm not spending the night tied up in a meat locker.
 Speech_0007L=Bobrov? That poor bastard.
-Note_0002L=El oficial de la marina rusa, "Bobrov", est√° retenido en un congelador de carne.
+Note_0002L=El oficial de la marina rusa, "Bobrov", est· retenido en un congelador de carne.
 Speech_0008L=It's what he gets for joining the navy. Good night, my friend.
 Speech_0001L=Stay warm.
 
@@ -86,7 +86,7 @@ Speech_0024L=I'll bet you know that code.
 Speech_0025L=Please... untie me.
 Speech_0026L=I'm getting cranky, Bobrov.
 Speech_0027L=The code is 8027.
-Note_0005L=El c√≥digo de la Sala de control del compresor es 8027.
+Note_0005L=El cÛdigo de la Sala de control del compresor es 8027.
 Speech_0043L=What do you want?
 Speech_0044L=(silence)
 Speech_0045L=Please, untie me.
@@ -104,7 +104,7 @@ Speech_0064L=Response team in elevator, breaching the compressor room in five se
 Speech_0055L=Update on your OPSAT. You're going to need to take out the shipyard's communications center, so alarms don't spread to other cells.
 Goal_0056L=Destruye el centro de comunicaciones del muelle.
 Speech_0057L=Fisher, you're gonna need to get inside that sub.
-Goal_0058L=Inf√≠ltrate en el submarino atracado en el almac√©n del muelle y entra en los SISSIXS.
+Goal_0058L=InfÌltrate en el submarino atracado en el almacÈn del muelle y entra en los SISSIXS.
 Speech_0059L=I'm gonna need it to surface first.
 Speech_0060L=We're working on it, I'll get back to you.
 Speech_0062L=We figured out how you can force the sub up. If you deactivate the compressor they'll only have a few minutes to decide between surfacing or sinking to the bottom and suffocating. Details on your OPSAT.
@@ -125,7 +125,7 @@ Speech_0013L=How do I get to the sailor?
 Speech_0014L=The walk-in freezer. The loading entrance is just outside, you can get in if you know the code.
 Speech_0015L=This is a question I don't need to ask.
 Speech_0016L=Of course, sir. The door code's 310.
-Note_0002L=El c√≥digo del congelador de carne donde retienen a Bobrov es 310.
+Note_0002L=El cÛdigo del congelador de carne donde retienen a Bobrov es 310.
 Speech_0017L=Thanks.
 Speech_0004L=The sailor's in the freezer. They only take him out when they need to operate that radio thing.
 Speech_0018L=What radio thing?
@@ -139,8 +139,8 @@ Speech_0005L=I need to get to the compressor room.
 Speech_0006L=It's on the fourth floor.
 Speech_0007L=And we're not.
 Speech_0008L=There's an elevator. You need the code to access the fourth floor, it's 461.
-Note_0003L=La sala del compresor est√° en la cuarta planta.
-Note_0014L=El c√≥digo de acceso al ascensor es 461.
+Note_0003L=La sala del compresor est· en la cuarta planta.
+Note_0014L=El cÛdigo de acceso al ascensor es 461.
 Speech_0009L=461.
 Speech_0010L=Yeah.
 Speech_0011L=What are you doing with the submarine?
@@ -150,7 +150,7 @@ Speech_0013L=Don't hurt me. I don't want to die.
 
 [P_3_1_1_Ship_InterogCR]
 Speech_0002L=He yeh... the code... don't kill me.... aahhh... nooo... ok, ok .. code, code 4floor is 461... 461... 461 leave me... ahhh.... I don't know more.
-Note_0001L=El c√≥digo del ascensor de la cuarta planta es 461.
+Note_0001L=El cÛdigo del ascensor de la cuarta planta es 461.
 Speech_0003L=AAaaahhh... leave me alone... nnoooo, I know nnothing more... stop ahhhhh.
 
 [P_3_1_1_Ship_LightMercCR]
