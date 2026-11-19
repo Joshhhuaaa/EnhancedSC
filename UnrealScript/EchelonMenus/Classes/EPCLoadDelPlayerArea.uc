@@ -117,9 +117,11 @@ function FillListBox()
     local int i;
     local EPCListBoxItem L;
     local EPCFileManager FileManager;
+    local string ActiveProfile;
 
     m_ListBox.Clear();
     m_LDifficultyValue.Text = "";
+    ActiveProfile = GetPlayerOwner().playerInfo.PlayerName;
 
     FileManager = EPCMainMenuRootWindow(Root).m_FileManager;
 
@@ -161,6 +163,10 @@ function FillListBox()
         else
             log("Invalid profile");
     }
+
+    // Joshua - Reading each difficulty loads every profile, so reload the one that was active instead of keeping the last
+    if (ActiveProfile != "")
+        GetPlayerOwner().ConsoleCommand("LOADPROFILE Name=" $ ActiveProfile);
 
     //Selects first element of the list box
     // Joshua - Only auto-select in mouse mode or if controller is actively in the list

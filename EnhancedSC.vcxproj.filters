@@ -71,7 +71,7 @@
     <ClCompile Include="src\resources\config.cpp">
       <Filter>Utility</Filter>
     </ClCompile>
-    <ClCompile Include="src\features\dpad_keybinds.cpp">
+    <ClCompile Include="src\features\default_binds.cpp">
       <Filter>Features</Filter>
     </ClCompile>
     <ClCompile Include="src\fixes\fix_default_gpu.cpp">
@@ -346,7 +346,7 @@
     <ClInclude Include="src\resources\config.hpp">
       <Filter>Utility\Headers</Filter>
     </ClInclude>
-    <ClInclude Include="src\features\dpad_keybinds.hpp">
+    <ClInclude Include="src\features\default_binds.hpp">
       <Filter>Features\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\features\steam_deck_features.hpp">

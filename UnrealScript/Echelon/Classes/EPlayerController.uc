@@ -3384,6 +3384,11 @@ exec function ToggleHUD()
 	bShowHUD = !bShowHUD;
 }
 
+// Joshua - Bind target only, EnhancedSC polls the key so the list opens in menus and while paused
+exec function Achievements()
+{
+}
+
 // Joshua - New function to toggle crosshair style
 exec function ToggleCrosshair()
 {
@@ -11373,9 +11378,9 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 
 		if (JumpLabelPrivate != 'HOHFallDown')
 			ePawn.LoopAnim('PipHStSpNt2_SCPT', , 0.2);
-		// Joshua - Hack for now 
+		// Joshua - Hack for now
 		else if (ePawn.CollisionHeight != ePawn.default.CollisionHeight)
-		{	
+		{
 			// Joshua - Full height starts inside the pipe and SC1 lands on it, so grow it once it fits
 			extent.X = ePawn.CollisionRadius;
 			extent.Y = ePawn.CollisionRadius;

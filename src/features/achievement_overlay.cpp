@@ -29,6 +29,7 @@ namespace
     constexpr int kTracked = EnhancedProfile::kAchievementCount; // sidecar persists 59 of 60
 
     constexpr const wchar_t* kConfigBool  = L"bAchievementSupport";
+    constexpr const wchar_t* kNotifyBool  = L"bAchievementNotifications";
     constexpr int            kNativeIndex = 2340; // EchelonGameInfo.GetAchievementGoal
     constexpr int            kNativeShowIndex = 2341; // EchelonGameInfo.ShowAchievementList
     constexpr uint8_t        kEX_DebugInfo = 0x42;
@@ -98,6 +99,37 @@ namespace
         return v >= 0x00010000u && v < 0x80000000u;
     }
 
+    void* g_playerController = nullptr;
+
+    // First keyboard key whose binding is "Achievements", 0 if none. EInputKey keyboard values are virtual-key codes;
+    // below 0x08 are mouse buttons and from 0xC4 analog/joystick keys.
+    uint8_t FindAchievementKey()
+    {
+        struct FStringRaw
+        {
+            const wchar_t* data;
+            int            num;
+            int            max;
+        };
+        __try
+        {
+            void* viewport = *reinterpret_cast<void**>(static_cast<char*>(g_playerController) + 0x39C); // APlayerController::Player
+            if (!IsValidPtr(viewport))
+                return 0;
+            char* input = *reinterpret_cast<char**>(static_cast<char*>(viewport) + 0x60); // UViewport::Input
+            if (!IsValidPtr(input))
+                return 0;
+            for (int key = 0x08; key < 0xC4; ++key)
+            {
+                const FStringRaw* binding = reinterpret_cast<const FStringRaw*>(input + 0x2B0 + key * 12); // UInput::Bindings
+                if (binding->num == 13 && IsValidPtr(binding->data) && _wcsicmp(binding->data, L"Achievements") == 0)
+                    return static_cast<uint8_t>(key);
+            }
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER) {}
+        return 0;
+    }
+
     // Own class only, no super walk.
     bool ResolveOffset(void* obj, const wchar_t* name, uint16_t& out)
     {
@@ -150,6 +182,7 @@ namespace
     uint8_t  g_progress[kCount] = {};
     uint8_t  g_pending[kCount]  = {};
     uint32_t g_generation = 0;
+    bool     g_resync = false;
 
     uint16_t g_playerStatsOffset = 0;
     uint16_t g_achPendingOffset  = 0;
@@ -625,10 +658,12 @@ namespace
         const uint32_t generation = EnhancedProfile::AchievementSnapshot(status, progress);
 
         const bool sameProfile = (generation != 0 && generation == g_generation);
+        const bool toast = sameProfile && !g_resync && ScriptBoolReader::Read(kNotifyBool);
+        g_resync = false;
         bool unlocked = false;
         for (int i = 0; i < kTracked; ++i)
         {
-            if (sameProfile && status[i] != 0 && g_status[i] == 0)
+            if (toast && status[i] != 0 && g_status[i] == 0)
             {
                 Toast t{};
                 t.id = i;
@@ -650,6 +685,7 @@ namespace
 
     void OnFrame(void* playerController)
     {
+        g_playerController = IsValidPtr(playerController) ? playerController : nullptr;
         if (!Enabled())
         {
             g_visible = false;
@@ -1063,19 +1099,32 @@ namespace
     void WINAPI OnPresent(IDirect3DDevice9* dev)
     {
         // The clear SetRes presents on the device it is about to reset and release: not a frame to draw on
-        if (dev == nullptr || Resolution::InSetRes() || !Enabled())
+        if (dev == nullptr || Resolution::InSetRes())
             return;
+        if (!Enabled())
+        {
+            g_resync = true; // unlocks still land while hidden
+            return;
+        }
 
         RefreshSnapshot();
 
         // Polled from Present because a paused level stops actor ticks. The viewport's
         // KeyState() sweep eats the transition bit, so edge-detect the down bit.
-        static bool s_homeWasDown = false;
-        const bool homeDown = (GetAsyncKeyState(VK_HOME) & 0x8000) != 0;
+        // Read from the live bindings each frame, so a rebind applies at once, even while paused
+        const uint8_t key = g_playerController != nullptr ? FindAchievementKey() : 0;
+        static bool s_keyWasDown = false;
+        static uint8_t s_lastKey = 0;
+        const bool keyDown = key != 0 && (GetAsyncKeyState(key) & 0x8000) != 0;
+        if (key != s_lastKey)
+        {
+            s_lastKey = key;
+            s_keyWasDown = keyDown; // Controls binds the key while it is still held from the capture
+        }
         const bool focused = g_hwnd != nullptr && GetForegroundWindow() == GetAncestor(g_hwnd, GA_ROOT); // GetAsyncKeyState is system-wide
-        if (homeDown && !s_homeWasDown && focused && (g_visible || g_generation != 0)) // nothing to show before a profile is loaded
+        if (keyDown && !s_keyWasDown && focused && (g_visible || g_generation != 0)) // nothing to show before a profile is loaded
             Toggle();
-        s_homeWasDown = homeDown;
+        s_keyWasDown = keyDown;
 
         // Present stopped (movie, load) while open: don't reappear over gameplay
         if (g_visible && !IsRendering())
@@ -1307,8 +1356,9 @@ void AchievementOverlay::Initialize()
     RegisterNative();
     LoadUnlockSound();
     ScriptBoolReader::RegisterBool(kConfigBool, /*default*/ true);
+    ScriptBoolReader::RegisterBool(kNotifyBool, /*default*/ true);
     ScriptBoolReader::RegisterPerFrameCallback(&OnFrame);
-    spdlog::info("[Achievements] Initialized (natives {} {}, {} {}; HOME toggles the list)",
+    spdlog::info("[Achievements] Initialized (natives {} {}, {} {}; the Achievements bind toggles the list)",
                  kNativeIndex, g_nativeRegistered ? "registered" : "MISSING",
                  kNativeShowIndex, g_showNativeRegistered ? "registered" : "MISSING");
 }

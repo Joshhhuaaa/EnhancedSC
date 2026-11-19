@@ -1,6 +1,6 @@
 #pragma once
 
-class DPadKeybinds final
+class DefaultBinds final
 {
 public:
     static void Initialize();

@@ -213,6 +213,7 @@ function InitOptionControls()
     AddKeyItem(Localize("Keys","K_Pause","Localization\\HUD"), "Pause");
     AddKeyItem(Localize("Keys","K_ToggleHUD","Localization\\Enhanced"), "ToggleHUD");
     AddKeyItem(Localize("Keys","K_PlayerStats","Localization\\Enhanced"), "PlayerStats");
+    AddKeyItem(Localize("Keys","K_Achievements","Localization\\Enhanced"), "Achievements");
 
     //AddLineItem();
     AddCompactLineItem();

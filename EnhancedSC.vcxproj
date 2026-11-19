@@ -69,7 +69,7 @@
     <ClCompile Include="src\warnings\ini_read_state.cpp" />
     <ClCompile Include="src\features\controller_rumble.cpp" />
     <ClCompile Include="src\features\sdl_controller.cpp" />
-    <ClCompile Include="src\features\dpad_keybinds.cpp" />
+    <ClCompile Include="src\features\default_binds.cpp" />
     <ClCompile Include="external\injector\zydis\Zydis.c">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
@@ -185,7 +185,7 @@
     <ClInclude Include="src\warnings\ini_read_state.hpp" />
     <ClInclude Include="src\features\controller_rumble.hpp" />
     <ClInclude Include="src\features\sdl_controller.hpp" />
-    <ClInclude Include="src\features\dpad_keybinds.hpp" />
+    <ClInclude Include="src\features\default_binds.hpp" />
     <ClInclude Include="external\injector\safetyhook\include\safetyhook.hpp" />
     <ClInclude Include="src\fixes\mouse_xbuttons_support.hpp" />
     <ClInclude Include="src\fixes\unlock_guard.hpp" />

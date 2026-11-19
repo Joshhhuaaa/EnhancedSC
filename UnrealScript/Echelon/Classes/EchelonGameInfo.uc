@@ -254,6 +254,7 @@ var(Enhanced) config bool bEssentialsNightVision;
 var(Enhanced) config bool bLODDistance;
 var(Enhanced) config bool bPauseOnFocusLoss;
 var(Enhanced) config bool bAchievementSupport;
+var(Enhanced) config bool bAchievementNotifications;
 
 enum EAnisotropicFiltering
 {
@@ -626,5 +627,6 @@ defaultproperties
     MaxFPS=60
     bPauseOnFocusLoss=True
     bAchievementSupport=True
+    bAchievementNotifications=True
     bCheckForUpdates=True
 }

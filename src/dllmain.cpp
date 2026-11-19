@@ -12,7 +12,7 @@
 #include "custom_saves.hpp"
 #include "enhanced_profile.hpp"
 #include "checkpoint_quickload.hpp"
-#include "dpad_keybinds.hpp"
+#include "default_binds.hpp"
 #include "controller_rumble.hpp"
 #include "sdl_controller.hpp"
 #include "restore_script_log.hpp"
@@ -184,7 +184,7 @@ void InitializeSubsystems()
         INITIALIZE(RestoreEAX::Initialize());
         INITIALIZE(RestoreLogWindow::Initialize());
         INITIALIZE(RestoreScriptLog::Initialize());
-        INITIALIZE(DPadKeybinds::Initialize());
+        INITIALIZE(DefaultBinds::Initialize());
         INITIALIZE(DOFFeedback::Initialize());
         INITIALIZE(VideoSettings::Initialize());
         INITIALIZE(ShadowZbias::Initialize());

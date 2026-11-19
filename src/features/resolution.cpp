@@ -305,7 +305,7 @@ void Resolution::Initialize()
         return;
     }
 
-    if (!std::ofstream(marker, std::ios::binary))
+    if (!(std::ofstream(marker, std::ios::binary) << APP_STRING)) // DefaultBinds reads this as the last booted release
         spdlog::warn("[Resolution] first boot: could not create {}", marker.string());
     spdlog::info("[Resolution] first boot: Resolution set to desktop {}x{}", dm.dmPelsWidth, dm.dmPelsHeight);
 }

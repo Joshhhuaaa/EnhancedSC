@@ -11,7 +11,9 @@ var EPCEnhancedListBox      m_ListBox;
 // General
 //=============================================================================
 // Native
-var EPCCheckBox             m_bCheckForUpdates,
+var EPCCheckBox             m_bAchievements,
+                            m_bAchievementNotifications,
+                            m_bCheckForUpdates,
                             m_bSkipIntroVideos,
                             m_bDisableMenuIdleTimer;
 
@@ -216,6 +218,8 @@ function InitEnhancedSettings()
     m_Preset.SetSelectedIndex(0);
     AddCompactLineItem();
 
+    AddCheckBoxItemWithInfo("Achievements", m_bAchievements);
+    AddCheckBoxItem("AchievementNotifications", m_bAchievementNotifications);
     AddCheckBoxItem("CheckForUpdates", m_bCheckForUpdates);
     AddCheckBoxItem("SkipIntroVideos", m_bSkipIntroVideos);
     AddCheckBoxItem("DisableMenuIdleTimer", m_bDisableMenuIdleTimer);
@@ -610,6 +614,11 @@ function Notify(UWindowDialogControl C, byte E)
             //=============================================================================
             // General
             //=============================================================================
+            case m_bAchievements: // Joshua - Notifications only matter while achievements are shown
+                m_bAchievementNotifications.bDisabled = !m_bAchievements.m_bSelected;
+                m_bModified = true;
+                break;
+            case m_bAchievementNotifications:
             case m_bCheckForUpdates:
             case m_bSkipIntroVideos:
             case m_bDisableMenuIdleTimer:
@@ -807,8 +816,6 @@ function bool ApplyPreset(int Preset, bool bApply)
     //=============================================================================
     // General
     //=============================================================================
-    bMatch = PresetCheckBox(m_bSkipIntroVideos, false, bApply) && bMatch;
-    bMatch = PresetCheckBox(m_bDisableMenuIdleTimer, false, bApply) && bMatch;
     bMatch = PresetCombo(m_LevelUnlock, 0, bApply) && bMatch;
 
     //=============================================================================
@@ -924,6 +931,8 @@ function SaveOptions()
 	//=============================================================================
 	// General
 	//=============================================================================
+    EPC.eGame.bAchievementSupport = m_bAchievements.m_bSelected;
+    EPC.eGame.bAchievementNotifications = m_bAchievementNotifications.m_bSelected;
     EPC.eGame.bCheckForUpdates = m_bCheckForUpdates.m_bSelected;
     EPC.eGame.bSkipIntroVideos = m_bSkipIntroVideos.m_bSelected;
     EPC.eGame.bDisableMenuIdleTimer = m_bDisableMenuIdleTimer.m_bSelected;
@@ -1245,6 +1254,9 @@ function ResetToDefault()
     //=============================================================================
     // General
     //=============================================================================
+    m_bAchievements.m_bSelected = true;
+    m_bAchievementNotifications.m_bSelected = true;
+    m_bAchievementNotifications.bDisabled = false;
     m_bCheckForUpdates.m_bSelected = true;
     m_bSkipIntroVideos.m_bSelected = false;
     m_bDisableMenuIdleTimer.m_bSelected = false;
@@ -1340,6 +1352,13 @@ function Refresh()
     //=============================================================================
     // General
     //=============================================================================
+    if (m_bAchievements != None)
+    {
+        m_bAchievements.m_bSelected = EPC.eGame.bAchievementSupport;
+        m_bAchievementNotifications.m_bSelected = EPC.eGame.bAchievementNotifications;
+        m_bAchievementNotifications.bDisabled = !EPC.eGame.bAchievementSupport;
+    }
+
     if (m_bCheckForUpdates != None)
         m_bCheckForUpdates.m_bSelected = EPC.eGame.bCheckForUpdates;
 
