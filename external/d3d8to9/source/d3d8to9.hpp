@@ -351,6 +351,11 @@ private:
 	float BSPSpecLMScale = 1.0f;
 	// SC_BSPSPEC_XBOX: Xbox BSP specular is an unlit base.a * E, lit surface or not.
 	int   BSPSpecXbox = 1;
+	// SC_SPECLIGHT: BSP specular follows light. Bit 0 weights the unlit composite by the lightmap,
+	// bit 1 weights the Echelon-lit pass by the lit frame buffer.
+	int   SpecLight = 3;
+	float SpecLightK = 2.0f;
+	float SpecLightGain = 2.0f;
 	IDirect3DVertexShader9 *BSPSpecVS2 = nullptr;
 	IDirect3DVertexShader9 *BSPSpecVS2NoColor = nullptr;
 	IDirect3DPixelShader9  *BSPSpecPSLM = nullptr;
@@ -384,6 +389,8 @@ private:
 		bool  VizBlendForced = false;
 		DWORD SavedBlendEnable = 0;
 		bool  BSPSpecOverridden = false;
+		bool  SrcBlendForced = false, TFactorForced = false;
+		DWORD SavedSrcBlend = 0, SavedTFactor = 0;
 		bool  BSPSurface = false; // in: BSP facets are the only non-indexed TRIANGLEFAN draws
 	};
 	void BeginSpecFixDraw(SpecFixState &S);

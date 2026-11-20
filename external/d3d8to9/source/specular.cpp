@@ -806,6 +806,11 @@ static std::string BuildBSPSpecPSLMSource()
 	"mul r4.xyz, r6, r2\n"
 	"mul_sat r4.xyz, r4, c30.w\n"
 	"mul r4.xyz, r4, r0.w\n"
+	"mov r8, c31\n"
+	"mov r9, c30\n"
+	"mul_sat r7.xyz, r1, r8.w\n"
+	"cmp r7.xyz, r8.w, r7, r9.y\n" // c31.w < 0 = SC_SPECLIGHT bit 0 off: weight 1
+	"mul r4.xyz, r4, r7\n"
 	"add_sat r5.xyz, r3, r4\n"
 	"lrp r6.xyz, c29.w, c29, r5\n"
 	"mov r6.w, r0.w\n"
@@ -1032,7 +1037,7 @@ bool Direct3DDevice8::UploadBSPSpecConstants()
 	const float Tint[4] = { 0.0f, Viz, 0.0f, Viz };
 	ProxyInterface->SetPixelShaderConstantF(29, Tint, 1);
 	// c30 is def'd in the shaders, so only c31 (SC_BSPSPEC_LMSCALE) needs setting.
-	const float LMScale[4] = { BSPSpecLMScale, BSPSpecXbox ? 1.0f : 0.0f, 0.25f, 0.0f };
+	const float LMScale[4] = { BSPSpecLMScale, BSPSpecXbox ? 1.0f : 0.0f, 0.25f, (SpecLight & 1) ? SpecLightK : -1.0f };
 	ProxyInterface->SetPixelShaderConstantF(31, LMScale, 1);
 	return true;
 }
@@ -1520,6 +1525,32 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 		S.Stage0Forced = true;
 	}
 
+	// The frame buffer under this pass already holds the surface lit by every Echelon light, shadows
+	// included, so a DESTCOLOR source factor makes the shine follow them.
+	if (PlainBSPSpec && (SpecLight & 2) != 0)
+	{
+		S.SavedSrcBlend = Src;
+		SetRenderStateMirrored(D3DRS_SRCBLEND, D3DBLEND_DESTCOLOR);
+		// Alpha keeps the game's ONE:ONE.
+		ProxyInterface->SetRenderState(D3DRS_SRCBLENDALPHA, D3DBLEND_ONE);
+		ProxyInterface->SetRenderState(D3DRS_DESTBLENDALPHA, D3DBLEND_ONE);
+		ProxyInterface->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, TRUE);
+		S.SrcBlendForced = true;
+		if (SpecLightGain != 1.0f)
+		{
+			ProxyInterface->GetRenderState(D3DRS_TEXTUREFACTOR, &S.SavedTFactor);
+			const DWORD Level = static_cast<DWORD>(SpecLightGain * 0.25f * 255.0f + 0.5f);
+			ProxyInterface->SetRenderState(D3DRS_TEXTUREFACTOR, 0xFF000000 | (Level << 16) | (Level << 8) | Level);
+			S.TFactorForced = true;
+			S.St0Op = ColorOp;
+			S.St0A1 = ColorA1;
+			ProxyInterface->GetTextureStageState(0, D3DTSS_COLORARG2, &S.St0A2);
+			ProxyInterface->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE4X);
+			ProxyInterface->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TFACTOR);
+			S.Stage0Forced = true;
+		}
+	}
+
 	// Stage 0's sampler carries base-texture mips, which blur the envmap; the reference samples top-mip.
 	ProxyInterface->GetSamplerState(0, D3DSAMP_MIPFILTER, &S.SavedMip0);
 	ProxyInterface->SetSamplerState(0, D3DSAMP_MIPFILTER, D3DTEXF_NONE);
@@ -1567,7 +1598,8 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 			if (Log)
 				Log << "SC_SPECFIX: reflection VS applied to " << (S.BSPSurface ? "BSP" : "mesh") << " specular pass draw (#" << N
 				    << (S.Stage1Forced ? ", mask re-applied" : ", no mask")
-				    << (PlainBSPSpec ? ", plain E" : "") << ")\n";
+				    << (PlainBSPSpec ? ", plain E" : "")
+				    << (S.SrcBlendForced ? ", lit-weighted" : "") << ")\n";
 		}
 	}
 }
@@ -1608,6 +1640,13 @@ void Direct3DDevice8::EndSpecFixDraw(const SpecFixState &S)
 		ProxyInterface->SetTextureStageState(0, D3DTSS_COLOROP, S.St0Op);
 		ProxyInterface->SetTextureStageState(0, D3DTSS_COLORARG1, S.St0A1);
 		ProxyInterface->SetTextureStageState(0, D3DTSS_COLORARG2, S.St0A2);
+	}
+	if (S.TFactorForced)
+		ProxyInterface->SetRenderState(D3DRS_TEXTUREFACTOR, S.SavedTFactor);
+	if (S.SrcBlendForced)
+	{
+		ProxyInterface->SetRenderState(D3DRS_SEPARATEALPHABLENDENABLE, FALSE);
+		SetRenderStateMirrored(D3DRS_SRCBLEND, S.SavedSrcBlend);
 	}
 	if (S.Mip0Forced)
 		ProxyInterface->SetSamplerState(0, D3DSAMP_MIPFILTER, S.SavedMip0);
