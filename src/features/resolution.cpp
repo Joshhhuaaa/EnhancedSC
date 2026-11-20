@@ -24,6 +24,33 @@ namespace
     wchar_t g_BootResolution[32] = {};
     bool    g_OptionsLoaded      = false;
 
+    // -res=WxH from SC-UnrealEd's Play Map, this launch only
+    int g_CommandLineW = 0;
+    int g_CommandLineH = 0;
+
+    void ReadCommandLineResolution()
+    {
+        int argc = 0;
+        LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+        if (argv == nullptr)
+            return;
+        for (int i = 1; i < argc; ++i)
+        {
+            if (_wcsnicmp(argv[i], L"-res=", 5) != 0)
+                continue;
+            int w = 0, h = 0;
+            if (swscanf_s(argv[i] + 5, L"%dx%d", &w, &h) == 2 && w >= 640 && h >= 480)
+            {
+                g_CommandLineW = w;
+                g_CommandLineH = h;
+                spdlog::info("[Resolution] {}x{} from the command line for this launch", w, h);
+            }
+            else
+                spdlog::warn("[Resolution] {} is not -res=WIDTHxHEIGHT (640x480 or larger), ignored", Util::WideToUTF8(argv[i]));
+        }
+        LocalFree(argv);
+    }
+
     void ReadBootResolution()
     {
         wchar_t path[MAX_PATH] = {};
@@ -38,6 +65,12 @@ namespace
     // UEPCGameOptions::UpdateEngineSettings only knows the five stock modes and sends anything else as 800x600
     bool SelectedResolution(int& width, int& height)
     {
+        if (g_CommandLineW > 0)
+        {
+            width = g_CommandLineW;
+            height = g_CommandLineH;
+            return true;
+        }
         if (g_GameOptions == nullptr || *g_GameOptions == nullptr)
             return false;
         const wchar_t* res = *reinterpret_cast<wchar_t**>(static_cast<char*>(*g_GameOptions) + kOptionsResolution);
@@ -313,6 +346,7 @@ void Resolution::Initialize()
 void Resolution::InitD3DDrvHooks()
 {
     ReadBootResolution();
+    ReadCommandLineResolution();
 
     if (g_GameDLLs.Engine != nullptr)
         g_GameOptions = reinterpret_cast<void**>(GetProcAddress(g_GameDLLs.Engine, "?GGameOptions@@3PAVUEPCGameOptions@@A"));

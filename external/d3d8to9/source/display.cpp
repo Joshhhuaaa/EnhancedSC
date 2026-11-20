@@ -138,11 +138,31 @@ namespace Display
 		return Cached == 1;
 	}
 
+	// SC-UnrealEd's Play Map overrides Enhanced.ini for one launch, the ASI uses the same switches
+	static long CommandLineDisplayMode()
+	{
+		static long Cached = -2;
+		if (Cached == -2)
+		{
+			char Line[2048] = " ";
+			lstrcpynA(Line + 1, GetCommandLineA(), sizeof(Line) - 2);
+			lstrcatA(Line, " ");
+			CharLowerA(Line);
+			Cached = std::strstr(Line, " -fullscreen ") ? 0 :
+			         std::strstr(Line, " -windowed ")   ? 1 :
+			         std::strstr(Line, " -borderless ") ? 2 : -1;
+		}
+		return Cached;
+	}
+
 	// UnrealEd shares the game's Enhanced.ini; borderless would hijack its first viewport.
 	long Mode()
 	{
 		if (IsEditorHost())
 			return -1;
+		const long Forced = CommandLineDisplayMode();
+		if (Forced >= 0)
+			return Forced;
 		const int Live = ReadLiveDisplayModeFromSource();
 		if (Live >= 0)
 			return Live;

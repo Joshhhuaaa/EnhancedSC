@@ -29,6 +29,8 @@ namespace
 
     int  g_lastMode     = -1;
     int  g_bootMode     = DM_Fullscreen; // Enhanced.ini value, used until the property resolves
+    int  g_forcedMode   = -1; // -fullscreen / -windowed / -borderless: replaces the property for this launch, never saved
+    char g_bootIni[MAX_PATH] = "SplinterCell.ini"; // INI= names the ini the engine boots from instead
     int  g_pendingMode  = -1;
     bool g_pendingCentre = false;
     int  g_pendingDelay = 0; // frames for the mode-switch device rebuild to settle
@@ -69,6 +71,31 @@ namespace
         if (_stricmp(buf, "DM_Windowed")   == 0) return DM_Windowed;
         if (_stricmp(buf, "DM_Borderless") == 0) return DM_Borderless;
         return DM_Fullscreen;
+    }
+
+    // SC-UnrealEd's Play Map passes these, with a copy of SplinterCell.ini as INI=
+    void ReadCommandLine()
+    {
+        int argc = 0;
+        LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+        if (argv == nullptr)
+            return;
+        bool ini = false;
+        for (int i = 1; i < argc; ++i)
+        {
+            if (_wcsicmp(argv[i], L"-fullscreen") == 0)      g_forcedMode = DM_Fullscreen;
+            else if (_wcsicmp(argv[i], L"-windowed") == 0)   g_forcedMode = DM_Windowed;
+            else if (_wcsicmp(argv[i], L"-borderless") == 0) g_forcedMode = DM_Borderless;
+            else if (_wcsnicmp(argv[i], L"INI=", 4) == 0 && argv[i][4] != L'\0')
+                ini = WideCharToMultiByte(CP_ACP, 0, argv[i] + 4, -1, g_bootIni, MAX_PATH, nullptr, nullptr) != 0;
+        }
+        LocalFree(argv);
+
+        if (ini)
+            spdlog::info("[Display] StartupFullscreen goes to {} (INI= on the command line)", g_bootIni);
+        // Without INI= the one-launch mode would land in SplinterCell.ini
+        else if (g_forcedMode >= 0)
+            g_bootIni[0] = '\0';
     }
 
     // Fallback if the export lookup fails
@@ -351,6 +378,8 @@ namespace
     // Next launch's intro videos play before the menu-time switch
     void WriteBootMode(bool fullscreen)
     {
+        if (g_bootIni[0] == '\0')
+            return;
         char path[MAX_PATH] = {};
         const DWORD n = GetModuleFileNameA(nullptr, path, MAX_PATH);
         if (n == 0 || n >= MAX_PATH)
@@ -358,7 +387,7 @@ namespace
         char* slash = strrchr(path, '\\');
         if (slash == nullptr)
             return;
-        lstrcpynA(slash + 1, "SplinterCell.ini",
+        lstrcpynA(slash + 1, g_bootIni,
                   static_cast<int>(MAX_PATH - (slash + 1 - path)));
         WritePrivateProfileStringA("WinDrv.WindowsClient", "StartupFullscreen",
                                    fullscreen ? "True" : "False", path);
@@ -368,7 +397,7 @@ namespace
     {
         void* viewport = LocalViewport();
         const bool resolved = ScriptBoolReader::IsResolved(kPropMode);
-        const int mode = resolved ? ScriptBoolReader::ReadByte(kPropMode) : g_bootMode;
+        const int mode = (resolved && g_forcedMode < 0) ? ScriptBoolReader::ReadByte(kPropMode) : g_bootMode;
 
         PushDisplayModeSource();
 
@@ -428,7 +457,7 @@ namespace
 
 int DisplayMode::Current()
 {
-    return ScriptBoolReader::IsResolved(kPropMode) ? ScriptBoolReader::ReadByte(kPropMode) : g_bootMode;
+    return (ScriptBoolReader::IsResolved(kPropMode) && g_forcedMode < 0) ? ScriptBoolReader::ReadByte(kPropMode) : g_bootMode;
 }
 
 void DisplayMode::Initialize()
@@ -436,6 +465,12 @@ void DisplayMode::Initialize()
     ScriptBoolReader::RegisterByte(kPropMode, DM_Fullscreen);
 
     g_bootMode = ReadIniBootMode();
+    ReadCommandLine();
+    if (g_forcedMode >= 0)
+    {
+        spdlog::info("[Display] DisplayMode {} from the command line for this launch (Enhanced.ini has {})", g_forcedMode, g_bootMode);
+        g_bootMode = g_forcedMode;
+    }
     // OnFrame never toggles while the resolved mode equals the boot mode, so the device must boot in it
     WriteBootMode(g_bootMode == DM_Fullscreen);
 
