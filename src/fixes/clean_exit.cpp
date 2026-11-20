@@ -42,9 +42,12 @@ namespace
 
 // Stock ViewportWndProc eats WM_SYSKEYDOWN as input, so Alt+F4 never becomes SC_CLOSE, and WM_CLOSE goes to
 // DefWindowProc, which destroys the window while the device and viewport are still in use
+//
+// SC_CLOSE is sent directly to the minimized fullscreen window, where DefWindowProc drops it (when using Close window from the taskbar)
 bool CleanExit::OnViewportMessage(UINT msg, WPARAM wParam)
 {
-    if (g_RequestExit == nullptr || !((msg == WM_SYSKEYDOWN && wParam == VK_F4) || msg == WM_CLOSE))
+    if (g_RequestExit == nullptr || !((msg == WM_SYSKEYDOWN && wParam == VK_F4) || msg == WM_CLOSE
+                                      || (msg == WM_SYSCOMMAND && (wParam & 0xFFF0) == SC_CLOSE)))
         return false;
     RequestExit();
     return true;

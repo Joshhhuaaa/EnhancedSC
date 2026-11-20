@@ -125,7 +125,7 @@ namespace
         void* client = At<void*>(viewport, kViewportClient);
         if (client == nullptr || At<int32_t>(client, kClientInMenuLoop) != 0)
             return false;
-        if (GetForegroundWindow() != hWnd)
+        if (GetForegroundWindow() != hWnd || IsIconic(hWnd))
             return false;
         return (At<uint32_t>(viewport, kViewportBlitFlags) & kBlitFullscreen) != 0
             || At<int32_t>(viewport, kViewportSavedCursor) != -1;
@@ -152,7 +152,7 @@ namespace
             --s_recaptureFrames;
             const bool captured = (At<uint32_t>(viewport, kViewportBlitFlags) & kBlitFullscreen) != 0
                 || At<int32_t>(viewport, kViewportSavedCursor) != -1;
-            if (!captured && GetForegroundWindow() == hWnd && At<int32_t>(viewport, kViewportNoAutoCapture) == 0)
+            if (!captured && GetForegroundWindow() == hWnd && !IsIconic(hWnd) && At<int32_t>(viewport, kViewportNoAutoCapture) == 0)
             {
                 (*reinterpret_cast<SetMouseCaptureFn**>(viewport))[kSetMouseCaptureSlot](viewport, 1, 1, 0);
                 spdlog::info("[RawInput] mouse recaptured");
