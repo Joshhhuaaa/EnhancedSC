@@ -563,7 +563,7 @@ void Direct3DDevice8::EndBeamDraw(bool TTFFOverridden, const DWORD SavedTTFF[SHA
 
 // SC_BEAM_CULLFIX: skip Engine.dll's light-relevance culls so a visible beam keeps its shadow buffer.
 // Use mode 1 only: P2 disables zone culling for every shadow light (cross-zone leaks).
-void ApplyBeamCullFixPatch(int Mode)
+void ApplyBeamCullFixPatch(int Mode, bool ZoneCone)
 {
 	static bool Attempted = false;
 	if (Attempted)
@@ -587,17 +587,20 @@ void ApplyBeamCullFixPatch(int Mode)
 		BYTE  Len;
 		const char *Name;
 	};
-	static const PatchSite Sites[3] = {
+	static const PatchSite Sites[4] = {
 		{ 0x168A85, { 0x75, 0x12 }, { 0xEB, 0x12 }, 2, "P1 frustum cull" },
 		{ 0x168B27, { 0x0F, 0x84, 0xA3, 0x00, 0x00, 0x00 },
 		            { 0xE9, 0xA4, 0x00, 0x00, 0x00, 0x90 }, 6, "P2 zone/PVS cull" },
 		{ 0x168AF4, { 0x7B, 0x2A }, { 0xEB, 0x2A }, 2, "P3 distance cull" },
+		// A light whose zone is in view stays, without also requiring its cone to cross that zone's visible volume.
+		{ 0x168BA9, { 0x75, 0x1E }, { 0xEB, 0x1E }, 2, "P4 zone cone test" },
 	};
-	const int Count = (Mode < 1) ? 0 : (Mode > 3) ? 3 : Mode;
+	const int Count = 4;
+	const bool Use[4] = { Mode >= 1, Mode >= 2, Mode >= 3, ZoneCone };
 
 	// Verify every requested site before writing any (all-or-nothing).
 	for (int i = 0; i < Count; ++i)
-		if (std::memcmp(E + Sites[i].Rva, Sites[i].Orig, Sites[i].Len) != 0)
+		if (Use[i] && std::memcmp(E + Sites[i].Rva, Sites[i].Orig, Sites[i].Len) != 0)
 		{
 			if (Log)
 				Log << "SC_BEAM_CULLFIX: byte verification FAILED at " << Sites[i].Name
@@ -615,14 +618,16 @@ void ApplyBeamCullFixPatch(int Mode)
 	};
 	bool Ok = true;
 	for (int i = 0; i < Count && Ok; ++i)
-		Ok = Write(E + Sites[i].Rva, Sites[i].Repl, Sites[i].Len);
+		if (Use[i])
+			Ok = Write(E + Sites[i].Rva, Sites[i].Repl, Sites[i].Len);
 	if (Log)
 	{
 		if (Ok)
 		{
 			Log << "SC_BEAM_CULLFIX: applied";
 			for (int i = 0; i < Count; ++i)
-				Log << " [" << Sites[i].Name << "]";
+				if (Use[i])
+					Log << " [" << Sites[i].Name << "]";
 			Log << "\n";
 		}
 		else
@@ -967,8 +972,10 @@ namespace Beam
 		{
 			const char *Val = Settings::Get("SC_BEAM_CULLFIX");
 			const int Mode = (Val != nullptr) ? std::atoi(Val) : 1;
-			if (Mode >= 1 && Mode <= 3)
-				ApplyBeamCullFixPatch(Mode);
+			const char *Cone = Settings::Get("SC_BEAM_ZONECONE");
+			const bool ZoneCone = Cone == nullptr || Cone[0] != '0';
+			if ((Mode >= 1 && Mode <= 3) || ZoneCone)
+				ApplyBeamCullFixPatch((Mode >= 1 && Mode <= 3) ? Mode : 0, ZoneCone);
 		}
 		{
 			const char *Val = Settings::Get("SC_BEAM_MULTI");
