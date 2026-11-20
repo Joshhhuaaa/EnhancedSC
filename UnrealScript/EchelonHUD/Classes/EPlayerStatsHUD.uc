@@ -281,7 +281,7 @@ function DrawPlayerStats(ECanvas Canvas)
     // Mission Name
     Canvas.SetPos(xPos + leftMargin, yPos);
     Canvas.DrawText(Localize("PlayerStats", "Mission", "Localization\\Enhanced"));
-    statString = GetMissionDisplayName(playerStats.MissionName);
+    statString = FitText(Canvas, GetMissionDisplayName(playerStats.MissionName), boxWidth * 0.40 - 10);
     Canvas.TextSize(statString, xLen, yLen);
     Canvas.SetPos(xPos + (boxWidth * 0.60), yPos);
     Canvas.DrawText(statString);
@@ -340,6 +340,7 @@ function DrawPlayerStats(ECanvas Canvas)
     // Difficulty
     Canvas.SetPos(xPos + leftMargin, yPos);
     Canvas.DrawText(Localize("PlayerStats", "Difficulty", "Localization\\Enhanced"));
+    DifficultyText = FitText(Canvas, DifficultyText, boxWidth * 0.40 - 10);
     Canvas.TextSize(DifficultyText, xLen, yLen);
     Canvas.SetPos(xPos + (boxWidth * 0.60), yPos);
     Canvas.DrawText(DifficultyText);
@@ -530,6 +531,24 @@ function DrawPlayerStats(ECanvas Canvas)
     Canvas.SetPos(xPos + (boxWidth / 2) - (xLen / 2), yPos + 2);
     if (Epc.PlayerStatsMode != 0) // SM_Disabled
         Canvas.DrawText(statString);
+}
+
+// Joshua - Custom maps and localized difficulty names can be wider than the value column
+function string FitText(Canvas Canvas, string S, float MaxWidth)
+{
+    local float W, H;
+
+    Canvas.TextSize(S, W, H);
+    if (W <= MaxWidth)
+        return S;
+    while (Len(S) > 1)
+    {
+        S = Left(S, Len(S) - 1);
+        Canvas.TextSize(S $ "...", W, H);
+        if (W <= MaxWidth)
+            break;
+    }
+    return S $ "...";
 }
 
 function string GetMissionDisplayName(string MapName)
