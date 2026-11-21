@@ -27,6 +27,7 @@ namespace
         { L"rus", "Russian"   },
         { L"ukr", "Ukrainian" },
         { L"pol", "Polish"    },
+        { L"fin", "Finnish"   },
         { L"kor", "Korean"    },
         { L"jpn", "Japanese"  },
         { L"chn", "Chinese"   },
