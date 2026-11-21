@@ -1,20 +1,20 @@
 [P_4_2_2_Abt_BasePatrolA]
-Speech_0012L=SOLDIER A - ...That's sick. I'm a soldier, not a sadist.
-Speech_0013L=SOLDIER B - Come on, you know you want to watch.
-Speech_0005L=SOLDIER A - I don t. Broadcasting murder is barbaric.
-Speech_0006L=SOLDIER B - You're naïve to think it's anything but history.
-Speech_0007L=SOLDIER A - It's a pointless conversation. We're on patrol until the alert quiets.
-Speech_0008L=SOLDIER B - Don't tell me you believe those American super spy stories coming out of Kola.
-Speech_0009L=SOLDIER A - If Nikoladze believes them I believe them.
-Speech_0010L=SOLDIER B - Those stories are nothing but Russian winters and Russian vodka. We should be with the others, watching the broadcast.
+Speech_0012L=SOLDIER 1 - ...That's sick. I'm a soldier, not a sadist.
+Speech_0013L=SOLDIER 2 - Come on, you know you want to watch.
+Speech_0005L=SOLDIER 1 - I don t. Broadcasting murder is barbaric.
+Speech_0006L=SOLDIER 2 - You're naïve to think it's anything but history.
+Speech_0007L=SOLDIER 1 - It's a pointless conversation. We're on patrol until the alert quiets.
+Speech_0008L=SOLDIER 2 - Don't tell me you believe those American super spy stories coming out of Kola.
+Speech_0009L=SOLDIER 1 - If Nikoladze believes them I believe them.
+Speech_0010L=SOLDIER 2 - Those stories are nothing but Russian winters and Russian vodka. We should be with the others, watching the broadcast.
 
 [P_4_2_2_Abt_BasePatrolB]
 
 [P_4_2_2_Abt_BasePatrolC]
-Speech_0001L=GASOLD11A - Are you sure?
-Speech_0002L=GASOLD11B - They put him on a helicopter. Nikoladze's left us.
-Speech_0003L=GASOLD11A - Grinko must think the Americans are here.
-Speech_0004L=GASOLD11B - God help us if they are.
+Speech_0001L=SOLDIER 1 - Are you sure?
+Speech_0002L=SOLDIER 2 - They put him on a helicopter. Nikoladze's left us.
+Speech_0003L=SOLDIER 1 - Grinko must think the Americans are here.
+Speech_0004L=SOLDIER 2 - God help us if they are.
 
 [P_4_2_2_Abt_GrinkoAttack]
 
@@ -101,16 +101,16 @@ Speech_0002L=FISHER - It's just me.
 Speech_0003L=SOLDIER - Oh crap.
 
 [P_4_2_2_Abt_TheHostage]
-Speech_0007L=US HOSTAGE - Help us!
-Speech_0008L=US HOSTAGE - They're going to kill us!
-Speech_0009L=US HOSTAGE - Help!
-Speech_0010L=US HOSTAGE - Jesus, they're about to shoot!
-Speech_0011L=US HOSTAGE - Help!
-Speech_0012L=US HOSTAGE - Oh God, don't let us die!
-Speech_0013L=DIPLOMAT - No!
-Speech_0014L=DIPLOMAT - Please, don't!
-Speech_0015L=DIPLOMAT - Please, don't!
-Speech_0016L=DIPLOMAT - No!
+Speech_0007L=US HOSTAGE 1 - Help us!
+Speech_0008L=US HOSTAGE 1 - They're going to kill us!
+Speech_0009L=US HOSTAGE 2 - Help!
+Speech_0010L=US HOSTAGE 2 - Jesus, they're about to shoot!
+Speech_0011L=US HOSTAGE 3 - Help!
+Speech_0012L=US HOSTAGE 3 - Oh God, don't let us die!
+Speech_0013L=DIPLOMAT 1 - No!
+Speech_0014L=DIPLOMAT 2 - Please, don't!
+Speech_0015L=DIPLOMAT 2 - Please, don't!
+Speech_0016L=DIPLOMAT 1 - No!
 Speech_0017L=LONG DAN - End my suffering.
 
 [P_4_2_2_Abt_TheHosTalk1]

@@ -7,14 +7,14 @@ Speech_0005L=Sir, if we wipe this tower we'll lose Feirong's financial...
 Speech_0006L=Feirong said destroy everything.
 Speech_0007L=But this would cut off our...
 Speech_0008L=Everything! He said destroy it all.
-Speech_0009L=SOLDIER - Idiot!
-Speech_0010L=SOLDIER - What? It's in a thousand pieces!
-Speech_0011L=SOLDIER - They can retrieve data from the fragments. The drives must be wiped and broken.
-Speech_0012L=SOLDIER - Yes, Sir.
-Speech_0013L=SOLDIER - Sir, if we wipe this tower, we'll lose Feirong's financial-
-Speech_0014L=SOLDIER - Feirong said destroy everything.
-Speech_0015L=SOLDIER - But this would cut off our-
-Speech_0016L=SOLDIER - Everything! He said destroy it all!
+Speech_0009L=SOLDIER 1 - Idiot!
+Speech_0010L=SOLDIER 2 - What? It's in a thousand pieces!
+Speech_0011L=SOLDIER 1 - They can retrieve data from the fragments. The drives must be wiped and broken.
+Speech_0012L=SOLDIER 2 - Yes, Sir.
+Speech_0013L=SOLDIER 2 - Sir, if we wipe this tower, we'll lose Feirong's financial-
+Speech_0014L=SOLDIER 1 - Feirong said destroy everything.
+Speech_0015L=SOLDIER 2 - But this would cut off our-
+Speech_0016L=SOLDIER 1 - Everything! He said destroy it all!
 
 [P_4_3_1_Communications]
 Speech_0012L=LAMBERT - Grim, how does it look?
@@ -47,25 +47,25 @@ Speech_0036L=LAMBERT - My God, Fisher, have you gone insane? The mission's over.
 [P_4_3_1_GuardSleeping]
 
 [P_4_3_1_HallTurretAttackA]
-Speech_0001L=CHISOLD_A - ...he's panicking, I haven't seen him act like this before.
-Speech_0002L=CHISOLD_B - He knows what he's doing.
-Speech_0003L=CHISOLD_A - I don't know. Since Nikoladze ran...
-Speech_0004L=CHISOLD_B - We don't need Nikoladze, we've got the device.
-Speech_0005L=CHISOLD_A - What about the Ark?
-Speech_0006L=CHISOLD_B - We don't need it. I'm sure Feirong has a plan.
-Speech_0007L=CHISOLD_A - He's talking like a lunatic.
-Speech_0008L=CHISOLD_27B - I'm sure there is a plan.
+Speech_0001L=SOLDIER 1 - ...he's panicking, I haven't seen him act like this before.
+Speech_0002L=SOLDIER 2 - He knows what he's doing.
+Speech_0003L=SOLDIER 1 - I don't know. Since Nikoladze ran...
+Speech_0004L=SOLDIER 2 - We don't need Nikoladze, we've got the device.
+Speech_0005L=SOLDIER 1 - What about the Ark?
+Speech_0006L=SOLDIER 2 - We don't need it. I'm sure Feirong has a plan.
+Speech_0007L=SOLDIER 1 - He's talking like a lunatic.
+Speech_0008L=SOLDIER 3 - I'm sure there is a plan.
 
 [P_4_3_1_InterceptedComms]
 Speech_0001L=FEIRONG - This is Kong Feirong. Relay condition red to all troops. Repeat, condition red. Nikoladze has abandoned us. All men to full alert, I want that convoy ready to move.
 Speech_0002L=TECHNICIAN - Colonel, we've wiped the last of the data sticks, we're moving on to hard drives.
 
 [P_4_3_1_MainHallRetinalScanner]
-Speech_0001L=COLONEL_A - ...you should have an official order for this.
-Speech_0002L=CHISOLD_A - There's no time. I have to see the convoy before it leaves.
-Speech_0003L=COLONEL_A - I understand, but this is the only time.
-Speech_0004L=CHISOLD_A - Thank you.
-Speech_0005L=COLONEL_A - You're welcome.
+Speech_0001L=COLONEL - ...you should have an official order for this.
+Speech_0002L=SOLDIER - There's no time. I have to see the convoy before it leaves.
+Speech_0003L=COLONEL - I understand, but this is the only time.
+Speech_0004L=SOLDIER - Thank you.
+Speech_0005L=COLONEL - You're welcome.
 
 [P_4_3_1_MapStartGoals]
 Goal_0001L=Access Feirong's communications archives from the Embassy's server in the basement.

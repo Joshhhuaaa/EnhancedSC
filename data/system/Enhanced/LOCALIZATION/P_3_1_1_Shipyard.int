@@ -1,16 +1,16 @@
 [P_3_1_1_Ship_ActivateGate]
 
 [P_3_1_1_Ship_BarSP]
-Speech_0001L=Hey, you got a cigarette?
-Speech_0002L=Of course, my friend. I keep them under my hat with all the women and alcohol.
-Speech_0003L=I've always hated you, Anatoli. I'm going back inside, I hope you freeze to death.
-Speech_0004L=I hope to see you in hell.
-Speech_0005L=Can't be any colder down there than it is out here.
-Speech_0006L=At least I'm not spending the night tied up in a meat locker.
-Speech_0007L=Bobrov? That poor bastard.
+Speech_0001L=SPETSNAZ 1 - Hey, you got a cigarette?
+Speech_0002L=SPETSNAZ 2 - Of course, my friend. I keep them under my hat with all the women and alcohol.
+Speech_0003L=SPETSNAZ 1 - I've always hated you, Anatoli. I'm going back inside, I hope you freeze to death.
+Speech_0004L=SPETSNAZ 2 - I hope to see you in hell.
+Speech_0005L=SPETSNAZ 1 - Can't be any colder down there than it is out here.
+Speech_0006L=SPETSNAZ 2 - At least I'm not spending the night tied up in a meat locker.
+Speech_0007L=SPETSNAZ 1 - Bobrov? That poor bastard.
 Note_0002L=The Russian naval officer, "Bobrov," is being held in a meat locker.
-Speech_0008L=It's what he gets for joining the navy. Good night, my friend.
-Speech_0001L=Stay warm.
+Speech_0008L=SPETSNAZ 2 - It's what he gets for joining the navy. Good night, my friend.
+Speech_0009L=SPETSNAZ 1 - Stay warm.
 
 [P_3_1_1_Ship_Bobrov]
 Speech_0001L=LAMBERT - What the hell was that? The mission's over Fisher, get out of there.
@@ -21,12 +21,12 @@ Speech_0005L=FISHER - I'll be more careful.
 Speech_0006L=LAMBERT - Damn straight you will. We can't afford that kind of mistake. We're looking into this submarine satellite thing, we'll be contacting you shortly.
 
 [P_3_1_1_Ship_BoringTV]
-Speech_0005L=There! Did you see it?
-Speech_0006L=You're crazy.
-Speech_0007L=No, I could see a picture for just a second.
-Speech_0008L=It's just static.
-Speech_0009L=You have to watch very closely... I think the signal s getting better. I can almost... it looks like that show. What's it called? ..it was about some kind of dog-thing. Like an alien. You know what show I'm talking about, right? He was always eating cats. Yes, the picture is definitely improving. I think I can hear dialogue.
-Speech_0004L=Misha? Where did you go, tvarich?
+Speech_0005L=SPETSNAZ 1 - There! Did you see it?
+Speech_0006L=SPETSNAZ 2 - You're crazy.
+Speech_0007L=SPETSNAZ 1 - No, I could see a picture for just a second.
+Speech_0008L=SPETSNAZ 2 - It's just static.
+Speech_0009L=SPETSNAZ 1 - You have to watch very closely... I think the signal's getting better. I can almost... it looks like that show. What's it called? ..it was about some kind of dog-thing. Like an alien. You know what show I'm talking about, right? He was always eating cats. Yes, the picture is definitely improving. I think I can hear dialogue.
+Speech_0004L=SPETSNAZ 1 - Misha? Where did you go, tovarich?
 
 [P_3_1_1_Ship_BoringTV2]
 
@@ -35,16 +35,16 @@ Speech_0004L=Misha? Where did you go, tvarich?
 [P_3_1_1_Ship_CRTrap]
 
 [P_3_1_1_Ship_DamageCamera]
-Speech_0001L=Is the colonel down there? Somebody tell him the security camera on the fourth floor is still broken. Grinko'll be unhappy if he finds out about this.
+Speech_0001L=SPETSNAZ - Is the colonel down there? Somebody tell him the security camera on the fourth floor is still broken. Grinko'll be unhappy if he finds out about this.
 
 [P_3_1_1_Ship_DinnerBarrack]
-Speech_0001L=...eating like that you're going to get fat.
-Speech_0002L=I can't help myself, my own mother never cooked so well.
-Speech_0003L=Maybe you didn't salt her well enough. 
-Speech_0004L=Be nice. Anyway, we need to get back to our patrol.
-Speech_0005L=Relax, nothing's going to happen. This is the easiest job we ve ever had.
-Speech_0006L=The Georgians are certainly feeding us well.
-Speech_0007L=Us and our sailor friend both. But dinner is over. Come on Arkadi, let's get back to our post.
+Speech_0001L=SPETSNAZ 1 - ...eating like that you're going to get fat.
+Speech_0002L=SPETSNAZ 2 - I can't help myself, my own mother never cooked so well.
+Speech_0003L=SPETSNAZ 3 - Maybe you didn't salt her well enough. 
+Speech_0004L=SPETSNAZ 1 - Be nice. Anyway, we need to get back to our patrol.
+Speech_0005L=SPETSNAZ 3 - Relax, nothing's going to happen. This is the easiest job we ve ever had.
+Speech_0006L=SPETSNAZ 2 - The Georgians are certainly feeding us well.
+Speech_0007L=SPETSNAZ 1 - Us and our sailor friend both. But dinner is over. Come on Arkadi, let's get back to our post.
 
 [P_3_1_1_Ship_DropFlashGuard]
 
@@ -59,99 +59,99 @@ Speech_0007L=Us and our sailor friend both. But dinner is over. Come on Arkadi, 
 [P_3_1_1_Ship_DropMafia]
 
 [P_3_1_1_Ship_ExtAFlashGuard]
-Speech_0001L=Clear!
-Speech_0002L=Ok!
-Speech_0003L=Missing soldier. I don't like that!
+Speech_0001L=SPETSNAZ 1 - Clear!
+Speech_0002L=SPETSNAZ 2 - OK!
+Speech_0003L=SPETSNAZ 2 - Missing soldier. I don't like that!
 
 [P_3_1_1_Ship_GoalNote]
-Speech_0001L=We've updated your objectives. Your first target is a Russian Sailor we believe the Georgians are holding captive. We spotted him by drone, we think he's the only shipyard employee left alive.
+Speech_0001L=LAMBERT - We've updated your objectives. Your first target is a Russian Sailor we believe the Georgians are holding captive. We spotted him by drone, we think he's the only shipyard employee left alive.
 Goal_0002L=Locate and question the captured Russian naval officer.
-Speech_0010L=What makes him so special that they let him live?
-Speech_0011L=That's what we want you to find out. We think he might be related to the satellite relay. Conversate him, see what he knows. 
-Speech_0012L=Bobrov.
-Speech_0003L=...You're not one of them. Quickly, untie me.
-Speech_0013L=Nope. But I do have a few questions.
-Speech_0004L=You're you're not here to help me?
-Speech_0014L=I'm not here at all. I can't take you with me and if I untie you it'll only mean trouble when the Spetsnaz find you, I don't have much time and I need to know why you're alive.
-Speech_0015L=Oh God...
-Speech_0016L=They killed everybody but you. Why?
-Speech_0017L=Um. I'm a submariner, I operate the broadcast system on the Vselka, she's docked outside.
-Speech_0018L=Broadcast system?
-Speech_0019L=The submarine has a good communication system, very flexible. The Azeris are using it to transmit signals North.
-Speech_0020L=So how can I get at it?
-Speech_0021L=You can't, not now. They keep the submarine submerged in the warehouse.
-Speech_0022L=So how do you get at it?
-Speech_0023L=We radio to the submarine from the compressor control room on the fourth floor. You need a pass code to get inside.
-Speech_0024L=I'll bet you know that code.
-Speech_0025L=Please... untie me.
-Speech_0026L=I'm getting cranky, Bobrov.
-Speech_0027L=The code is 8027.
+Speech_0010L=FISHER - What makes him so special that they let him live?
+Speech_0011L=LAMBERT - That's what we want you to find out. We think he might be related to the satellite relay. Conversate him, see what he knows. 
+Speech_0012L=FISHER - Bobrov.
+Speech_0003L=BOBROV - ...You're not one of them. Quickly, untie me.
+Speech_0013L=FISHER - Nope. But I do have a few questions.
+Speech_0004L=BOBROV - You're you're not here to help me?
+Speech_0014L=FISHER - I'm not here at all. I can't take you with me and if I untie you it'll only mean trouble when the Spetsnaz find you, I don't have much time and I need to know why you're alive.
+Speech_0015L=BOBROV - Oh God...
+Speech_0016L=FISHER - They killed everybody but you. Why?
+Speech_0017L=BOBROV - Um. I'm a submariner, I operate the broadcast system on the Vselka, she's docked outside.
+Speech_0018L=FISHER - Broadcast system?
+Speech_0019L=BOBROV - The submarine has a good communication system, very flexible. The Azeris are using it to transmit signals North.
+Speech_0020L=FISHER - So how can I get at it?
+Speech_0021L=BOBROV - You can't, not now. They keep the submarine submerged in the warehouse.
+Speech_0022L=FISHER - So how do you get at it?
+Speech_0023L=BOBROV - We radio to the submarine from the compressor control room on the fourth floor. You need a pass code to get inside.
+Speech_0024L=FISHER - I'll bet you know that code.
+Speech_0025L=BOBROV - Please... untie me.
+Speech_0026L=FISHER - I'm getting cranky, Bobrov.
+Speech_0027L=BOBROV - The code is 8027.
 Note_0005L=The keypad code for the Compressor Control Room is 8027.
-Speech_0043L=What do you want?
-Speech_0044L=(silence)
-Speech_0045L=Please, untie me.
-Speech_0046L=No.
-Speech_0047L=I beg you, leave me alone. If the Spetsnaz catch us talking they ll kill me.
-Speech_0048L=What are you trying to do to me? Don't you understand they will torture and kill me? You bastard...
-Speech_0049L=Why are you doing this to me? What do...
-Speech_0052L=GPS shows you within a stone's throw of the compressor. Get ready to move once you ve thrown it, the men coming out of that sub aren t going to be happy.
-Speech_0053L=You're underestimating my charm.
-Speech_0054L=I'm just trying to fit in. Watch yourself.
-Speech_0050L=Visili! What the hell is going on? Visili! Visili! Der'mo! We're coming up! Fill the ballasts!
+Speech_0043L=BOBROV - What do you want?
+Speech_0044L=FISHER - (silence)
+Speech_0045L=BOBROV - Please, untie me.
+Speech_0046L=FISHER - No.
+Speech_0047L=BOBROV - I beg you, leave me alone. If the Spetsnaz catch us talking they ll kill me.
+Speech_0048L=BOBROV - What are you trying to do to me? Don't you understand they will torture and kill me? You bastard...
+Speech_0049L=BOBROV - Why are you doing this to me? What do...
+Speech_0052L=LAMBERT - GPS shows you within a stone's throw of the compressor. Get ready to move once you ve thrown it, the men coming out of that sub aren t going to be happy.
+Speech_0053L=FISHER - You're underestimating my charm.
+Speech_0054L=LAMBERT - I'm just trying to fit in. Watch yourself.
+Speech_0050L=SPETSNAZ - Visili! What the hell is going on? Visili! Visili! Der'mo! We're coming up! Fill the ballasts!
 Speech_0065L=GOAL COMPLETED
-Speech_0063L=We have an unauthorized presence in the compressor room! Send a team immediately! Intruder in the submarine compressor room!
-Speech_0064L=Response team in elevator, breaching the compressor room in five seconds.
-Speech_0055L=Update on your OPSAT. You're going to need to take out the shipyard's communications center, so alarms don't spread to other cells.
+Speech_0063L=SPETSNAZ - We have an unauthorized presence in the compressor room! Send a team immediately! Intruder in the submarine compressor room!
+Speech_0064L=SPETSNAZ - Response team in elevator, breaching the compressor room in five seconds.
+Speech_0055L=LAMBERT - Update on your OPSAT. You're going to need to take out the shipyard's communications center, so alarms don't spread to other cells.
 Goal_0056L=Destroy the shipyard's communications center.
-Speech_0057L=Fisher, you're gonna need to get inside that sub.
+Speech_0057L=LAMBERT - Fisher, you're gonna need to get inside that sub.
 Goal_0058L=Infiltrate the submarine docked in the shipyard warehouse and access the SISSIXS
-Speech_0059L=I'm gonna need it to surface first.
-Speech_0060L=We're working on it, I'll get back to you.
-Speech_0062L=We figured out how you can force the sub up. If you deactivate the compressor they ll only have a few minutes to decide between surfacing or sinking to the bottom and suffocating. Details on your OPSAT.
+Speech_0059L=FISHER - I'm gonna need it to surface first.
+Speech_0060L=LAMBERT - We're working on it, I'll get back to you.
+Speech_0062L=LAMBERT - We figured out how you can force the sub up. If you deactivate the compressor they ll only have a few minutes to decide between surfacing or sinking to the bottom and suffocating. Details on your OPSAT.
 Goal_0061L=Deactivate the compressor in the control room to surface the submarine.
 
 [P_3_1_1_Ship_InterogBarrack]
-Speech_0004L=Stay quiet, play along, and you might live.
-Speech_0001L=Yes, sir.
-Speech_0005L=Very good. I'm looking for a sailor, a Russian.
-Speech_0006L=The guy in the freezer?
-Speech_0007L=You're asking me?
-Speech_0008L=Sorry. He's in the freezer, he's the only one left. We killed all the rest.
-Speech_0009L=Who's we?
-Speech_0010L=Mercenaries. Mostly ex-Spetsnaz. 
-Speech_0011L=Working for Nikoladze?
-Speech_0012L=He pays well.
-Speech_0013L=How do I get to the sailor?
-Speech_0014L=The walk-in freezer. The loading entrance is just outside, you can get in if you know the code.
-Speech_0015L=This is a question I don't need to ask.
-Speech_0016L=Of course, sir. The door code's 310.
+Speech_0004L=FISHER - Stay quiet, play along, and you might live.
+Speech_0001L=SPETSNAZ - Yes, sir.
+Speech_0005L=FISHER - Very good. I'm looking for a sailor, a Russian.
+Speech_0006L=SPETSNAZ - The guy in the freezer?
+Speech_0007L=FISHER - You're asking me?
+Speech_0008L=SPETSNAZ - Sorry. He's in the freezer, he's the only one left. We killed all the rest.
+Speech_0009L=FISHER - Who's we?
+Speech_0010L=SPETSNAZ - Mercenaries. Mostly ex-Spetsnaz. 
+Speech_0011L=FISHER - Working for Nikoladze?
+Speech_0012L=SPETSNAZ - He pays well.
+Speech_0013L=FISHER - How do I get to the sailor?
+Speech_0014L=SPETSNAZ - The walk-in freezer. The loading entrance is just outside, you can get in if you know the code.
+Speech_0015L=FISHER - This is a question I don't need to ask.
+Speech_0016L=SPETSNAZ - Of course, sir. The door code's 310.
 Note_0002L=The keypad code for the walk-in freezer where Bobrov is being held is 310.
-Speech_0017L=Thanks.
-Speech_0004L=The sailor's in the freezer. They only take him out when they need to operate that radio thing.
-Speech_0018L=What radio thing?
-Speech_0019L=I don't know. Something the Georgians set up. I swear I don't know.
-Speech_0020L=I swear I don't know anything else. Please don't kill me.
+Speech_0017L=FISHER - Thanks.
+Speech_0021L=SPETSNAZ - The sailor's in the freezer. They only take him out when they need to operate that radio thing.
+Speech_0018L=FISHER - What radio thing?
+Speech_0019L=SPETSNAZ - I don't know. Something the Georgians set up. I swear I don't know.
+Speech_0020L=SPETSNAZ - I swear I don't know anything else. Please don't kill me.
 
 [P_3_1_1_Ship_InterogBib]
-Speech_0001L=Don't do anything stupid. If you call for help it just means you ll die with company.
-Speech_0004L=Okay.
-Speech_0005L=I need to get to the compressor room.
-Speech_0006L=It's on the fourth floor.
-Speech_0007L=And we're not.
-Speech_0008L=There's an elevator. You need the code to access the fourth floor, it's 461.
+Speech_0001L=FISHER - Don't do anything stupid. If you call for help it just means you'll die with company.
+Speech_0004L=TECHNICIAN - Okay.
+Speech_0005L=FISHER - I need to get to the compressor room.
+Speech_0006L=TECHNICIAN - It's on the fourth floor.
+Speech_0007L=FISHER - And we're not.
+Speech_0008L=TECHNICIAN - There's an elevator. You need the code to access the fourth floor, it's 461.
 Note_0003L=The compressor room is on the fourth floor.
 Note_0014L=The elevator access keypad code is 461.
-Speech_0009L=461.
-Speech_0010L=Yeah.
-Speech_0011L=What are you doing with the submarine?
-Speech_0002L=It's just a relay. But I don't know where the signal comes from or where it goes.
-Speech_0012L=Please. I don't know anything else.
-Speech_0013L=Don't hurt me. I don't want to die.
+Speech_0009L=FISHER - 461.
+Speech_0010L=TECHNICIAN - Yeah.
+Speech_0011L=FISHER - What are you doing with the submarine?
+Speech_0002L=TECHNICIAN - It's just a relay. But I don't know where the signal comes from or where it goes.
+Speech_0012L=TECHNICIAN - Please. I don't know anything else.
+Speech_0013L=TECHNICIAN - Don't hurt me. I don't want to die.
 
 [P_3_1_1_Ship_InterogCR]
-Speech_0002L=He yeh... the code... don't kill me.... aahhh... nooo... ok, ok .. code, code 4th floor is 461... 461... 461 leave me... ahhh.... I don't know more.
+Speech_0002L=TECHNICIAN - He yeh... the code... don't kill me.... aahhh... nooo... ok, ok .. code, code 4th floor is 461... 461... 461 leave me... ahhh.... I don't know more.
 Note_0001L=The elevator access keypad code is 461.
-Speech_0003L=AAaaahhh... leave me alone... nnoooo, I know nnothing more... stop ahhhhh.
+Speech_0003L=TECHNICIAN - AAaaahhh... leave me alone... nnoooo, I know nnothing more... stop ahhhhh.
 
 [P_3_1_1_Ship_LightMercCR]
 

@@ -52,28 +52,28 @@ Speech_0003L=LAMBERT - It's sloppy work. Don't do that anymore.
 Speech_0004L=LAMBERT - What in God's name do you think you're doing Fisher? The mission's over.
 
 [P_1_2_1DefMin_HamletIntel]
-Speech_0001L=HAMLET - What the hell?
+Speech_0001L=DRIVER - What the hell?
 Speech_0002L=FISHER - I'm going to ask you some questions. When I think you're lying, I'll do this.
-Speech_0003L=HAMLET - (groans)
+Speech_0003L=DRIVER - (groans)
 Speech_0004L=FISHER - Who do you work for?
-Speech_0005L=HAMLET - Vyacheslav Grinko.
+Speech_0005L=DRIVER - Vyacheslav Grinko.
 Speech_0006L=FISHER - Tell me about him.
-Speech_0007L=HAMLET - He used to be Spetsnaz, now he is mercenary. He works for President Nikoladze.
+Speech_0007L=DRIVER - He used to be Spetsnaz, now he is mercenary. He works for President Nikoladze.
 Speech_0008L=FISHER - Where do I find Grinko?
-Speech_0009L=HAMLET - He is meeting Masse, in the elevator, by the courtyard.
+Speech_0009L=DRIVER - He is meeting Masse, in the elevator, by the courtyard.
 Speech_0010L=FISHER - Who's Masse?
-Speech_0011L=HAMLET - Philip Masse. Some computer guy. He has access to Nikoladze's office.
+Speech_0011L=DRIVER - Philip Masse. Some computer guy. He has access to Nikoladze's office.
 Speech_0012L=FISHER - What's this meeting about?
-Speech_0013L=HAMLET - I don't know, I swear. It's gotta be something bad if Nikoladze is willing to see Grinko face to face.
+Speech_0013L=DRIVER - I don't know, I swear. It's gotta be something bad if Nikoladze is willing to see Grinko face to face.
 Speech_0014L=FISHER - I need you to understand that we never talked.
-Speech_0015L=HAMLET - I understand.
+Speech_0015L=DRIVER - I understand.
 Speech_0016L=FISHER - Good.
 Speech_0019L=FISHER - Convince me we never talked.
-Speech_0020L=HAMLET - If anybody finds out, Grinko will murder me.
+Speech_0020L=DRIVER - If anybody finds out, Grinko will murder me.
 Speech_0021L=FISHER - And you're frightened of Grinko.
-Speech_0022L=HAMLET - God, yes.
-Speech_0023L=HAMLET - Please, don't hurt me, I'm just a driver.
-Speech_0027L=HAMLET - I swear, I've already forgotten you.
+Speech_0022L=DRIVER - God, yes.
+Speech_0023L=DRIVER - Please, don't hurt me, I'm just a driver.
+Speech_0027L=DRIVER - I swear, I've already forgotten you.
 
 [P_1_2_1DefMin_IntHintColonel]
 Speech_0008L=SECURITY - I thought the kitchen was closed.

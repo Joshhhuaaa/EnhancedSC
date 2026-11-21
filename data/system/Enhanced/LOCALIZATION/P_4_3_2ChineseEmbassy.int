@@ -50,10 +50,10 @@ Speech_0010L=FEIRONG - You and your fascist government can go to hell.
 Speech_0011L=FEIRONG - Kill me, American. Do us both a favor.
 
 [P_4_3_2_InterceptedComms]
-Speech_0001L=SOLDIER - We've got an alarm from inside the warehouse! Get those trucks on the road, now!
-Speech_0002L=SOLDIER A - Peng, what's our status on the convoy?
-Speech_0003L=SOLDIER B - All ready, we're pulling out.
-Speech_0004L=SOLDIER - Yen! We lost control of a document fire! It's already past the...
+Speech_0001L=SOLDIER 1 - We've got an alarm from inside the warehouse! Get those trucks on the road, now!
+Speech_0002L=SOLDIER 2 - Peng, what's our status on the convoy?
+Speech_0003L=SOLDIER 3 - All ready, we're pulling out.
+Speech_0004L=SOLDIER 1 - Yen! We lost control of a document fire! It's already past the...
 
 [P_4_3_2_MapStartGoals]
 Goal_0001L=Access Feirong's communications archives from the Embassy's server in the basement.
@@ -89,6 +89,6 @@ Speech_0003L=COLONEL - Where are you?
 Speech_0001L=SOLDIER - His office, hurry!
 
 [P_4_3_2_WarehouseTrucks]
-Speech_0003L=SOLDIER_A - That's enough, Peng. We've got more than enough fuel on board and we need to get moving
-Speech_0002L=CHISOLD_B - Okay.
+Speech_0003L=SOLDIER 1 - That's enough, Peng. We've got more than enough fuel on board and we need to get moving
+Speech_0002L=SOLDIER 2 - Okay.
 

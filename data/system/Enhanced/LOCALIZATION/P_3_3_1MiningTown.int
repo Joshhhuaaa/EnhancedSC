@@ -12,24 +12,24 @@ Speech_0002L=(null)
 Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
 
 [P_3_3_1_Mine_CivilHint]
-Speech_0002L=RUSSIAN - Who are you?
+Speech_0002L=CIVILIAN - Who are you?
 Speech_0003L=FISHER - Nobody. The snow is getting to you. I want to know about the Georgians.
-Speech_0004L=RUSSIAN - I'm not one of them, I just live here, I'm a miner.
+Speech_0004L=CIVILIAN - I'm not one of them, I just live here, I'm a miner.
 Speech_0005L=FISHER - Then you won't have to tell me about yourself. The Georgians.
-Speech_0006L=RUSSIAN - They got here maybe a week ago, they moved into the mines.
+Speech_0006L=CIVILIAN - They got here maybe a week ago, they moved into the mines.
 Speech_0007L=FISHER - And the mines shut down?
-Speech_0008L=RUSSIAN - Right. The Georgians bribed who they could and killed who they couldn't. Please, I'm just a simple man. I have three children, and I have a...
+Speech_0008L=CIVILIAN - Right. The Georgians bribed who they could and killed who they couldn't. Please, I'm just a simple man. I have three children, and I have a...
 Speech_0009L=FISHER - We've established that I don't want to know anything about you. Where does this town get it's electricity?
-Speech_0010L=RUSSIAN - What?
+Speech_0010L=CIVILIAN - What?
 Speech_0011L=FISHER - There must be a local transformer for the electricity.
-Speech_0012L=RUSSIAN - It's up the street, at the top of the road.
+Speech_0012L=CIVILIAN - It's up the street, at the top of the road.
 Speech_0013L=FISHER - And it's guarded by Georgians?
-Speech_0014L=RUSSIAN - Yes. Russians, too. They put up fences with barbed wire, but I think there's a break.
+Speech_0014L=CIVILIAN - Yes. Russians, too. They put up fences with barbed wire, but I think there's a break.
 Note_0017L=The power transformer is at the top of the street.
 Note_0024L=There is a small break in the fence surrounding the transformer.
-Speech_0021L=RUSSIAN - Please, that's all I know, I'm just a simple man.
-Speech_0022L=RUSSIAN - Don't hurt me.
-Speech_0023L=RUSSIAN - That's everything I know, I swear.
+Speech_0021L=CIVILIAN - Please, that's all I know, I'm just a simple man.
+Speech_0022L=CIVILIAN - Don't hurt me.
+Speech_0023L=CIVILIAN - That's everything I know, I swear.
 
 [P_3_3_1_Mine_ColonelEvents]
 Speech_0002L=LAMBERT - My God, Fisher. You knew the sensitivity of this assignment, how could you do that? The mission's over.
@@ -72,7 +72,6 @@ Speech_0019L=Objective updated.
 Goal_0020L=Tap the Georgian satellite relay at the aboveground antenna.
 
 [P_3_3_1_Mine_MTBehavior]
-Speech_0001L=(null)
 Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
 Speech_0002L=LAMBERT - My God, Fisher. You knew the sensitivity of this assignment, how could you do that? The mission's over.
 Speech_0003L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
@@ -81,7 +80,7 @@ Speech_0003L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian c
 Speech_0002L=(null)
 Speech_0003L=(null)
 Speech_0004L=(null)
-Speech_0001L=SPETSNAZ 1 - We've got unidentified footprints here. Investigating.
+Speech_0001L=SPETSNAZ - We've got unidentified footprints here. Investigating.
 
 [P_3_3_1_Mine_PowerHouseOut]
 

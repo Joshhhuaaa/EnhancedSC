@@ -32,16 +32,16 @@ Speech_0011L=GUARD - Thanks for your understanding, let me know if there's anyth
 [P_2_1_0_CIA_StairGuard]
 
 [P_2_1_0_CIA_Suspicions]
-Speech_0001L=SECURITY - We gotta follow the books, Vartavar.
-Speech_0002L=VARTAVAR - I've got a lot of work I could be doing.
-Speech_0013L=SECURITY - Just a few minutes more.
-Speech_0014L=VARTAVAR - Who was it that fingered me?
-Speech_0015L=SECURITY - Be reasonable, man.
-Speech_0016L=VARTAVAR - Of course. You can't tell me.
-Speech_0017L=SECURITY - It's regulations.
-Speech_0018L=VARTAVAR - I hope you're not wasting my time for having an Arabic grandmother.
-Speech_0019L=SECURITY - That's ridiculous!
-Speech_0020L=VARTAVAR - Is it? Guess what guys, I'm Islamic. Booga booga booga.
-Speech_0021L=SECURITY - Give it a rest.
-Speech_0022L=VARTAVAR - Whatever.
+Speech_0001L=SECURITY 1 - We gotta follow the books, Vartavar.
+Speech_0002L=AGENT - I've got a lot of work I could be doing.
+Speech_0013L=SECURITY 2 - Just a few minutes more.
+Speech_0014L=AGENT - Who was it that fingered me?
+Speech_0015L=SECURITY 1 - Be reasonable, man.
+Speech_0016L=AGENT - Of course. You can't tell me.
+Speech_0017L=SECURITY 2 - It's regulations.
+Speech_0018L=AGENT - I hope you're not wasting my time for having an Arabic grandmother.
+Speech_0019L=SECURITY 1 - That's ridiculous!
+Speech_0020L=AGENT - Is it? Guess what guys, I'm Islamic. Booga booga booga.
+Speech_0021L=SECURITY 2 - Give it a rest.
+Speech_0022L=AGENT - Whatever.
 

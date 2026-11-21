@@ -237,7 +237,6 @@ DELETING_GAME=Deleting...
 DELETING_GAME_BAD=Delete failed.
 MAX_SAVEGAME_REACH=You have reached the maximum amount of profiles.
 CONTINUE_WITHOUT_SAVING_CONFIRM=Continue without saving\nSelect continue to confirm or cancel to go back.
-CONTINUE_WITHOUT_SAVING_CONFIRM=Are you sure?
 LOADING_PROFILE_BAD=Unable to load Splinter Cell game data.
 SELECTED_BAD_PROFILE=Unable to load profile.
 DISK_FULL_FREE_FILE=Exiting game\nSelect continue to exit or cancel to go back.

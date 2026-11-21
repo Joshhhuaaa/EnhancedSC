@@ -1,18 +1,18 @@
 [P_3_2_1_NPP_CameraAscension]
-Speech_0001L=RSOLD - The automated cameras have detected something outside. The trapdoor has been closed automatically.
+Speech_0001L=SOLDIER - The automated cameras have detected something outside. The trapdoor has been closed automatically.
 
 [P_3_2_1_NPP_CatwalkGuards]
-Speech_0001L=RSOLD - Intruder outside the main building!
+Speech_0001L=SOLDIER - Intruder outside the main building!
 
 [P_3_2_1_NPP_ElevatorMonkeys]
-Speech_0001L=PLANT EMPLOYEE A - ...We had soldiers come to the plant in the eighties. Escorting military scientists, I think.
-Speech_0002L=PLANT EMPLOYEE B - That was the eighties.
-Speech_0003L=PLANT EMPLOYEE A - And it was only a dozen soldiers.
-Speech_0004L=PLANT EMPLOYEE B - And I haven't seen any scientists. But their paper work is in order.
-Speech_0005L=PLANT EMPLOYEE A - I guess. But it's strange.
-Speech_0006L=PLANT EMPLOYEE B - If our military needs the plant, fine. I don't argue with armed men.
-Speech_0007L=PLANT EMPLOYEE B - I gotta take off, see you around.
-Speech_0008L=PLANT EMPLOYEE A - Sure, see you later.
+Speech_0001L=PLANT EMPLOYEE 1 - ...We had soldiers come to the plant in the eighties. Escorting military scientists, I think.
+Speech_0002L=PLANT EMPLOYEE 2 - That was the eighties.
+Speech_0003L=PLANT EMPLOYEE 1 - And it was only a dozen soldiers.
+Speech_0004L=PLANT EMPLOYEE 2 - And I haven't seen any scientists. But their paper work is in order.
+Speech_0005L=PLANT EMPLOYEE 1 - I guess. But it's strange.
+Speech_0006L=PLANT EMPLOYEE 2 - If our military needs the plant, fine. I don't argue with armed men.
+Speech_0007L=PLANT EMPLOYEE 2 - I gotta take off, see you around.
+Speech_0008L=PLANT EMPLOYEE 1 - Sure, see you later.
 
 [P_3_2_1_NPP_EmployeeEvac1]
 
@@ -58,14 +58,14 @@ Speech_0017L=LAMBERT - That or they're being paid a lot of money. A whole lot of
 Speech_0018L=LAMBERT - What in God's name do you think you're doing, Fisher? The mission's over.
 
 [P_3_2_1_NPP_MeltdownAlert]
-Speech_0002L=Meltdown immenent. Evacuate personnel.
-Speech_0005L=(null)
-Speech_0001L=Cooling system at 25
-Speech_0003L=Cooling system at 50
-Speech_0004L=Cooling system at 75
+Speech_0002L=INTERCOM - Meltdown imminent. Evacuate personnel.
+Speech_0005L=INTERCOM - Meltdown imminent. Evacuate personnel.
+Speech_0001L=INTERCOM - Cooling system at 25
+Speech_0003L=INTERCOM - Cooling system at 50
+Speech_0004L=INTERCOM - Cooling system at 75
 
 [P_3_2_1_NPP_MeltdownHalfway]
-Speech_0001L=RSOLD- ...I've got a plant employee freaking out about a potential meltdown. My and Fyodor are heading for the Cooling Rod Room to check it out.
+Speech_0001L=SOLDIER - ...I've got a plant employee freaking out about a potential meltdown. Me and Fyodor are heading for the Cooling Rod Room to check it out.
 
 [P_3_2_1_NPP_MeltdownRoomAlarm]
 
@@ -108,10 +108,10 @@ Speech_0021L=ESFIR - Don't kill me.
 [P_3_2_1_NPP_Reinforcements2]
 
 [P_3_2_1_NPP_RoofTop]
-Speech_0001L=RSOLDA - ...well if anybody gets too suspicious, we can just go dump them in the lake.
-Speech_0002L=RSOLDB - I guess nobody's gonna look for them in this big nowhere.
-Speech_0003L=RSOLDA - I gotta get back to my patrol.
-Speech_0004L=RSOLDB - Right, later.
+Speech_0001L=SOLDIER 1 - ...well if anybody gets too suspicious, we can just go dump them in the lake.
+Speech_0002L=SOLDIER 2 - I guess nobody's gonna look for them in this big nowhere.
+Speech_0003L=SOLDIER 1 - I gotta get back to my patrol.
+Speech_0004L=SOLDIER 2 - Right, later.
 
 [P_3_2_1_NPP_Shpdoinkle]
 

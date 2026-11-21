@@ -85,11 +85,11 @@ Speech_0016L=CIA AGENT - Hi.
 Speech_0009L=FISHER - You're not going easy on me are you?
 Speech_0010L=CIA AGENT - (groans) Not so tight, that hurts!
 Speech_0011L=FISHER - Sorry about that. What's the door code?
-Speech_0012L=CIA Agent - 28469
+Speech_0012L=CIA AGENT - 28469
 Note_0017L=The code to the keypad door is 28469.
 Speech_0014L=FISHER - It was a pleasure working with you.
-Speech_0018L=CIA Agent - Likewise.
-Speech_0015L=CIA Agent - 28469.
+Speech_0018L=CIA AGENT - Likewise.
+Speech_0015L=CIA AGENT - 28469.
 
 [P_0_0_3_TrainingT3_Camera05]
 Speech_0001L=LAMBERT - I saw you on the monitor Sam. Let's try that again.

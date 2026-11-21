@@ -238,7 +238,6 @@ DELETING_GAME=Profile werden gelöscht. Bitte schalten Sie Ihre Xbox-Konsole nich
 DELETING_GAME_BAD=Löschen gescheitert. Weiter mit A-Taste.
 MAX_SAVEGAME_REACH=Sie haben die  maximale Anzahl Profile erreicht. Weiter mit A-Taste.
 CONTINUE_WITHOUT_SAVING_CONFIRM=Sind Sie sicher?
-CONTINUE_WITHOUT_SAVING_CONFIRM=Are you sure?
 LOADING_PROFILE_BAD=Anlegen der Spieldaten gescheitert. Weiter mit A-Taste.
 SELECTED_BAD_PROFILE=Profil konnte nicht geladen werden.\nWeiter mit A-Taste.
 DISK_FULL_FREE_FILE=Exiting game\n . Select continue to exit or cancel to go back.

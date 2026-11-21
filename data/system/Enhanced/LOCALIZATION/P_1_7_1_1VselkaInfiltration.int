@@ -41,21 +41,21 @@ Speech_0003L=FISHER - Thanks.
 [P_1_7_1_1_Dormitory]
 
 [P_1_7_1_1_Downstairs]
-Speech_0001L=SPETSNAZ - That's exactly why I'm staying put.
-Speech_0002L=SPETSNAZ - You don't care about...
-Speech_0003L=SPETSNAZ - I don't care about anything but getting paid. Now I've gotten paid, I want to be around to spend the money.
-Speech_0004L=SPETSNAZ - Hey, man, I've got nothing on you that you don't got on me.
-Speech_0005L=SPETSNAZ - Yeah, don't forget that.
+Speech_0001L=SPETSNAZ 1 - That's exactly why I'm staying put.
+Speech_0002L=SPETSNAZ 2 - You don't care about...
+Speech_0003L=SPETSNAZ 1 - I don't care about anything but getting paid. Now I've gotten paid, I want to be around to spend the money.
+Speech_0004L=SPETSNAZ 2 - Hey, man, I've got nothing on you that you don't got on me.
+Speech_0005L=SPETSNAZ 1 - Yeah, don't forget that.
 
 [P_1_7_1_1_Follow]
 
 [P_1_7_1_1_HellsKitchen]
-Speech_0001L=SPETSNAZ - Eating like that, you're going to get fat.
-Speech_0002L=SPETSNAZ - I can't help myself, my own mother never cooked so well.
-Speech_0003L=SPETSNAZ - Maybe you didn't salt her well enough. (laughs)
-Speech_0004L=SPETSNAZ - Be nice. Anyway, we have to get back to our patrol.
-Speech_0005L=SPETSNAZ - Relax, nothing is going to happen. This is the easiest job we've ever had.
-Speech_0006L=SPETSNAZ - Us, and our sailor friend both. But... Dinner's over, come on Arkady, let's get back to our post.
+Speech_0001L=SPETSNAZ 1 - Eating like that, you're going to get fat.
+Speech_0002L=SPETSNAZ 2 - I can't help myself, my own mother never cooked so well.
+Speech_0003L=SPETSNAZ 3 - Maybe you didn't salt her well enough. (laughs)
+Speech_0004L=SPETSNAZ 1 - Be nice. Anyway, we have to get back to our patrol.
+Speech_0005L=SPETSNAZ 3 - Relax, nothing is going to happen. This is the easiest job we've ever had.
+Speech_0006L=SPETSNAZ 1 - Us, and our sailor friend both. But... Dinner's over, come on Arkady, let's get back to our post.
 
 [P_1_7_1_1_LambertGoals]
 Goal_0001L=Locate the Russian sailor being held captive and talk to him.
@@ -75,7 +75,7 @@ Speech_0030L=FISHER - I don't think I'm gonna be making any friends on this job.
 Speech_0014L=LAMBERT - GPS shows you're within a stone's throw of the compressor. Get ready to move once you've thrown it; men coming out of that sub aren't gonna be happy.
 Speech_0015L=FISHER - You're underestimating my charms.
 Speech_0016L=LAMBERT - I'm just trying to fit in. Watch yourself.
-Speech_0017L=EX-SPETSNAZ - We have an unauthorized presence in the compressor room. Sending team immediately. Intruder in the submarine compressor room.
+Speech_0017L=SPETSNAZ - We have an unauthorized presence in the compressor room. Sending team immediately. Intruder in the submarine compressor room.
 Speech_0031L=LAMBERT - Fantastic work Fisher.
 Speech_0032L=FISHER - Thanks.
 

@@ -1,55 +1,55 @@
 [P_1_1_2_Tbilisi_BasementGuard]
 
 [P_1_1_2_Tbilisi_Complaint]
-Speech_0001L=I'd like to talk to your superior.
-Speech_0002L=Perhaps I can help you, sir.
-Speech_0003L=By fetching your superior.
-Speech_0004L=I'm all there is. How can I help you?
-Speech_0012L=I'd like to register a complaint.
-Speech_0013L=Then you'll have to ask at the desk to your right.
-Speech_0014L=Very well.
-Speech_0015L=May I help you?
-Speech_0016L=You're the same cop.
-Speech_0017L=Yes, but this is the public relations desk.
-Speech_0018L=Fine, I would like to register a complaint.
-Speech_0019L=Of course, sir. If you could just have a seat until somebody's ready to help you.
-Speech_0020L=You've got to be kidding me.
-Speech_0021L=I could easily have you arrested, sir.
+Speech_0001L=CIVILIAN - I'd like to talk to your superior.
+Speech_0002L=COP - Perhaps I can help you, sir.
+Speech_0003L=CIVILIAN - By fetching your superior.
+Speech_0004L=COP - I'm all there is. How can I help you?
+Speech_0012L=CIVILIAN - I'd like to register a complaint.
+Speech_0013L=COP - Then you'll have to ask at the desk to your right.
+Speech_0014L=CIVILIAN - Very well.
+Speech_0015L=COP - May I help you?
+Speech_0016L=CIVILIAN - You're the same cop.
+Speech_0017L=COP - Yes, but this is the public relations desk.
+Speech_0018L=CIVILIAN - Fine, I would like to register a complaint.
+Speech_0019L=COP - Of course, sir. If you could just have a seat until somebody's ready to help you.
+Speech_0020L=CIVILIAN - You've got to be kidding me.
+Speech_0021L=COP - I could easily have you arrested, sir.
 
 [P_1_1_2_Tbilisi_Coronary]
-Speech_0020L=One false move and you're dead. I need information.
-Speech_0021L=Um...Okay.
-Speech_0022L=I'm looking for two Americans, probably dead.
-Speech_0023L=I...Grinko will kill me. Gah!
-Speech_0024L=Where are they?
-Speech_0025L=Nearby. The morgue. They're dead. I helped the mortician find the microchips under their scalps.
-Speech_0026L=The subdermals?
-Speech_0027L=Yeah. Please, don't hurt me.
-Speech_0001L=Stay calm, you're going to answer some questions.
-Speech_0002L=...Okay.
-Speech_0003L=Who are those corpses?
-Speech_0004L=I don't know.
-Speech_0005L=Lies make me grumpy.
-Speech_0006L=Urk!
-Speech_0007L=The corpses.
-Speech_0008L=Americans. American agents.
-Speech_0009L=What's your involvement?
-Speech_0010L=I...I assisted the mortician, I helped him locate the chips.
-Speech_0011L=The subdermals?
-Speech_0012L=Yes.
-Speech_0013L=Where are they?
-Speech_0014L=I don't know. Gah! I swear, I don't have them. Agh! Grinko. I gave them to a man named Grinko. But I swear I don't know where he took them.
-Speech_0015L=When did he leave?
-Speech_0016L=Four hours ago. That's all I know, I swear.
-Speech_0017L=Cross your heart and hope to die?
-Speech_0018L=What?
-Speech_0019L=Forget it.
-Speech_0028L=Please, dont hurt me.
-Speech_0029L=Thats all I know. Gah! I swear! Thats all I know! 
-Speech_0032L=Tell me about Grinko.
-Speech_0033L=He'll kill you.
-Speech_0030L=Is that right?
-Speech_0031L=If he's feeling generous.
+Speech_0020L=FISHER - One false move and you're dead. I need information.
+Speech_0021L=TECHNICIAN - Um...Okay.
+Speech_0022L=FISHER - I'm looking for two Americans, probably dead.
+Speech_0023L=TECHNICIAN - I...Grinko will kill me. Gah!
+Speech_0024L=FISHER - Where are they?
+Speech_0025L=TECHNICIAN - Nearby. The morgue. They're dead. I helped the mortician find the microchips under their scalps.
+Speech_0026L=FISHER - The subdermals?
+Speech_0027L=TECHNICIAN - Yeah. Please, don't hurt me.
+Speech_0001L=FISHER - Stay calm, you're going to answer some questions.
+Speech_0002L=TECHNICIAN - ...Okay.
+Speech_0003L=FISHER - Who are those corpses?
+Speech_0004L=TECHNICIAN - I don't know.
+Speech_0005L=FISHER - Lies make me grumpy.
+Speech_0006L=TECHNICIAN - Urk!
+Speech_0007L=FISHER - The corpses.
+Speech_0008L=TECHNICIAN - Americans. American agents.
+Speech_0009L=FISHER - What's your involvement?
+Speech_0010L=TECHNICIAN - I...I assisted the mortician, I helped him locate the chips.
+Speech_0011L=FISHER - The subdermals?
+Speech_0012L=TECHNICIAN - Yes.
+Speech_0013L=FISHER - Where are they?
+Speech_0014L=TECHNICIAN - I don't know. Gah! I swear, I don't have them. Agh! Grinko. I gave them to a man named Grinko. But I swear I don't know where he took them.
+Speech_0015L=FISHER - When did he leave?
+Speech_0016L=TECHNICIAN - Four hours ago. That's all I know, I swear.
+Speech_0017L=FISHER - Cross your heart and hope to die?
+Speech_0018L=TECHNICIAN - What?
+Speech_0019L=FISHER - Forget it.
+Speech_0028L=TECHNICIAN - Please, don't hurt me.
+Speech_0029L=TECHNICIAN - That's all I know. Gah! I swear! That's all I know! 
+Speech_0032L=FISHER - Tell me about Grinko.
+Speech_0033L=TECHNICIAN - He'll kill you.
+Speech_0030L=FISHER - Is that right?
+Speech_0031L=TECHNICIAN - If he's feeling generous.
 
 [P_1_1_2_Tbilisi_DownstairsCops]
 
@@ -77,9 +77,9 @@ Speech_0042L=LAMBERT - Dang. You know you just gunned down a civilian, right? On
 Speech_0050L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. Maybe you weren't the agent we were looking for. You and this mission are finished.
 
 [P_1_1_2_Tbilisi_Prisoners]
-Speech_0001L=PRISONERA - Who in the hell are you supposed to be?
-Speech_0002L=PRISONERB - Is anybody else seeing a bionic commando?
-Speech_0003L=PRISONERC - I think I've got the DTs.
+Speech_0001L=PRISONER - Who in the hell are you supposed to be?
+Speech_0002L=PRISONER - Is anybody else seeing a bionic commando?
+Speech_0003L=PRISONER - I think I've got the DTs.
 
 [P_1_1_2_Tbilisi_PrisonKiller]
 

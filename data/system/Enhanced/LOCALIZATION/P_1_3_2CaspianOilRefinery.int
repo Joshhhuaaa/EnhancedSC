@@ -1,6 +1,6 @@
 [P_1_3_2OilRig_BridgeDudes]
-Speech_0005L=GSOLD - Visual on hostile forces! We're blowing the bridge immediately! Repeat, blowing the bridge!
-Speech_0003L=GSOLD - Everybody look lively. Our computer technician is returning with the encryption key. I need two men to meet him at the docking station, and escort him to the data hub. Let's get this finished quickly, we're a sitting duck out here!
+Speech_0005L=SOLDIER - Visual on hostile forces! We're blowing the bridge immediately! Repeat, blowing the bridge!
+Speech_0003L=SOLDIER - Everybody look lively. Our computer technician is returning with the encryption key. I need two men to meet him at the docking station, and escort him to the data hub. Let's get this finished quickly, we're a sitting duck out here!
 
 [P_1_3_2OilRig_LambertComm]
 Speech_0007L=LAMBERT - Fisher, we've uploaded your mission objectives. Grimsdottir says the rig's encryption protocols are bulletproof, so we're going to have to let one of Nikoladze's geeks log on before we get a chance at any intelligence.

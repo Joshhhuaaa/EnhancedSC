@@ -19,10 +19,10 @@ Speech_0002L=FISHER - We'll make it work.
 Speech_0003L=FRANCES - Do good, agent. I don't want to go to war.
 
 [P_4_3_0_RestaurantCook]
-Speech_0002L=CHISOLD_A - What if it detonates on the way?
-Speech_0003L=CHISOLD_B - The colonel told me that's impossible.
-Speech_0004L=CHISOLD_A - Why? Everything's in place.
-Speech_0005L=CHISOLD_B - But it's not armed. It's actually a very delicate machine.
-Speech_0006L=CHISOLD_A - It's still possible...
-Speech_0007L=CHISOLD_B - Quiet, just eat your food. We have to be ready to go in a few minutes.
+Speech_0002L=SOLDIER 1 - What if it detonates on the way?
+Speech_0003L=SOLDIER 2 - The colonel told me that's impossible.
+Speech_0004L=SOLDIER 1 - Why? Everything's in place.
+Speech_0005L=SOLDIER 2 - But it's not armed. It's actually a very delicate machine.
+Speech_0006L=SOLDIER 1 - It's still possible...
+Speech_0007L=SOLDIER 2 - Quiet, just eat your food. We have to be ready to go in a few minutes.
 

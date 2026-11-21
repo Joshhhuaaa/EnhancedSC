@@ -43,15 +43,15 @@ Goal_0018L=The death of Nikoladze before retrieval of the Ark will result in mis
 Goal_0022L=Additional objectives pending
 
 [P_5_1_ObjAccessDone]
-Speech_0002L=GUARD - I helped too. They had a different interrogator. A different team for a different subject.
-Speech_0010L=GUARD - Your subject was one of Nikoladze's colonels too?
-Speech_0003L=GUARD - Yes.
-Speech_0004L=GUARD - What did they ask him?
-Speech_0005L=GUARD - About something called the Ark. I couldn't make sense of it.
-Speech_0006L=GUARD - Cristavi doesn't want anybody to know everything about it.
-Speech_0007L=GUARD - Except himself.
-Speech_0008L=GUARD - He obsesses over it. Sits up there on the fourth floor, just watching the files, over and over again.
-Speech_0009L=GUARD - Jesus. I would never want to see or think of it again. The things we did for dead information.
+Speech_0002L=GUARD 1 - I helped too. They had a different interrogator. A different team for a different subject.
+Speech_0010L=GUARD 2 - Your subject was one of Nikoladze's colonels too?
+Speech_0003L=GUARD 1 - Yes.
+Speech_0004L=GUARD 2 - What did they ask him?
+Speech_0005L=GUARD 1 - About something called the Ark. I couldn't make sense of it.
+Speech_0006L=GUARD 2 - Cristavi doesn't want anybody to know everything about it.
+Speech_0007L=GUARD 1 - Except himself.
+Speech_0008L=GUARD 2 - He obsesses over it. Sits up there on the fourth floor, just watching the files, over and over again.
+Speech_0009L=GUARD 1 - Jesus. I would never want to see or think of it again. The things we did for dead information.
 
 [P_5_1_SnipersGarden]
 Speech_0001L=GUARD 1 - Avtandil. Why don't you clean up after your dog?

@@ -45,7 +45,7 @@ Speech_0006L=SOLDIER - About to breach the stairwell, sir.
 [P_1_2_2DefMin_ThirdPossAlarm]
 
 [P_1_2_2DefMin_ThreeSomeNiko]
-Speech_0006L=GRINKO- Alert! All men to full alert! We have an intruder in Nikoladze's office! Wake up, you bastards. I want troops in there now!
+Speech_0006L=GRINKO - Alert! All men to full alert! We have an intruder in Nikoladze's office! Wake up, you bastards. I want troops in there now!
 Speech_0001L=SOLDIER - Grinko, sir! I've got three men about to breach Nikoladze's office!
 
 [P_1_2_2DefMin_WilkesExt]

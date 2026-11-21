@@ -7,10 +7,10 @@
 [P_1_7_1_2_BridgeLazies]
 
 [P_1_7_1_2_CargoGuys]
-Speech_0002L=SPETSNAZ - There's still blood frozen on some of the walls.
-Speech_0003L=SPETSNAZ - Are you taking the pills?
-Speech_0004L=SPETSNAZ - They help me sleep, but they don't stop the nightmares. To kill so many, so easily.
-Speech_0005L=SPETSNAZ - Forget about them. They were sailors and soldiers, men who chose to live by the gun. They should not have been surprised to likewise die.
+Speech_0002L=SPETSNAZ 1 - There's still blood frozen on some of the walls.
+Speech_0003L=SPETSNAZ 2 - Are you taking the pills?
+Speech_0004L=SPETSNAZ 1 - They help me sleep, but they don't stop the nightmares. To kill so many, so easily.
+Speech_0005L=SPETSNAZ 2 - Forget about them. They were sailors and soldiers, men who chose to live by the gun. They should not have been surprised to likewise die.
 
 [P_1_7_1_2_DormsTeam]
 
@@ -53,16 +53,16 @@ Goal_0036L=Exfiltrate the submarine
 [P_1_7_1_2_TorpedoDefendA]
 
 [P_1_7_1_2_TorpedoDefendC]
-Speech_0001L=EX-SPETSNAZ 1 - Requesting backup!
-Speech_0002L=EX-SPETSNAZ 2 - Acknowledged.
+Speech_0001L=SPETSNAZ 1 - Requesting backup!
+Speech_0002L=SPETSNAZ 2 - Acknowledged.
 
 [P_1_7_1_2_TorpedoGizmo]
 Speech_0001L=LAMBERT - Watch out Fisher, you've got incoming!
 Speech_0002L=FISHER - You sound surprised.
 
 [P_1_7_1_2_Trapped]
-Speech_0001L=SPETSNAZ - So, we are here. Where's this intruder?
-Speech_0002L=SPETSNAZ - Shhh... He's got to be close by.
-Speech_0003L=SPETSNAZ - What exactly did you see?
-Speech_0004L=SPETSNAZ - A shadow that didn't have anything casting it. Just keep your eyes open.
+Speech_0001L=SPETSNAZ 1 - So, we are here. Where's this intruder?
+Speech_0002L=SPETSNAZ 2 - Shhh... He's got to be close by.
+Speech_0003L=SPETSNAZ 1 - What exactly did you see?
+Speech_0004L=SPETSNAZ 2 - A shadow that didn't have anything casting it. Just keep your eyes open.
 

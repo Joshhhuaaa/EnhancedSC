@@ -19,35 +19,35 @@ Note_0017L=Security door keypad code is 97531.
 Note_0018L=The keypad code for the back door on floor 3 is 1250.
 
 [P_2_2_3_Ktech_GuardPatrolA]
-Speech_0005L=MAFIA_A - I cannot wait for morning.
-Speech_0006L=MAFIA_B - Tonight's work is some of the worst I've ever done.
-Speech_0007L=MAFIA_A - It'll be over soon.
+Speech_0005L=MAFIOSO 1 - I cannot wait for morning.
+Speech_0006L=MAFIOSO 2 - Tonight's work is some of the worst I've ever done.
+Speech_0007L=MAFIOSO 1 - It'll be over soon.
 
 [P_2_2_3_Ktech_OutroCinematic]
 
 [P_2_2_3_Ktech_RoofAmbushA]
-Speech_0001L=MAFIA_A - So how'd you guys do?
-Speech_0002L=MAFIA_B - What do you mean?
-Speech_0003L=MAFIA_A - Downstairs? How many geeks did you clip?
-Speech_0004L=MAFIA_C - Have some respect.
-Speech_0005L=MAFIA_A - I want to respect you guys. What? Two? Three apiece?
-Speech_0006L=MAFIA_B - I killed one, he did four.
-Speech_0007L=MAFIA_A - Oh my goodness. Four? Nicely done.
-Speech_0008L=MAFIA_C -Yes. Well. How about you? How many did you kill?
-Speech_0009L=MAFIA_A - Um. None. But I had one assist.
-Speech_0010L=MAFIA_B - No shame in that.
-Speech_0011L=MAFIA_A - Yes, I suppose.
+Speech_0001L=MAFIOSO 1 - So how'd you guys do?
+Speech_0002L=MAFIOSO 2 - What do you mean?
+Speech_0003L=MAFIOSO 1 - Downstairs? How many geeks did you clip?
+Speech_0004L=MAFIOSO 3 - Have some respect.
+Speech_0005L=MAFIOSO 1 - I want to respect you guys. What? Two? Three apiece?
+Speech_0006L=MAFIOSO 2 - I killed one, he did four.
+Speech_0007L=MAFIOSO 1 - Oh my goodness. Four? Nicely done.
+Speech_0008L=MAFIOSO 3 - Yes. Well. How about you? How many did you kill?
+Speech_0009L=MAFIOSO 1 - Um. None. But I had one assist.
+Speech_0010L=MAFIOSO 2 - No shame in that.
+Speech_0011L=MAFIOSO 1 - Yes, I suppose.
 
 [P_2_2_3_Ktech_RoofAmbushB]
 
 [P_2_2_3_Ktech_RoofAmbushC]
 
 [P_2_2_3_Ktech_RoofAmbushD]
-Speech_0001L=MAFIA_A - Do you have a cigarette?
-Speech_0008L=MAFIA_B - I just gave you one.
-Speech_0002L=MAFIA_A - I smoked it.
-Speech_0003L=MAFIA_B - When? We've been standing here half an hour, you haven't smoked anything.
-Speech_0007L=MAFIA_A - Fine, forget about it.
-Speech_0005L=MAFIA_B - Are you hoarding smokes?
-Speech_0006L=MAFIA_A - I said forget about it.
+Speech_0001L=MAFIOSO 1 - Do you have a cigarette?
+Speech_0008L=MAFIOSO 2 - I just gave you one.
+Speech_0002L=MAFIOSO 1 - I smoked it.
+Speech_0003L=MAFIOSO 2 - When? We've been standing here half an hour, you haven't smoked anything.
+Speech_0007L=MAFIOSO 1 - Fine, forget about it.
+Speech_0005L=MAFIOSO 2 - Are you hoarding smokes?
+Speech_0006L=MAFIOSO 1 - I said forget about it.
 

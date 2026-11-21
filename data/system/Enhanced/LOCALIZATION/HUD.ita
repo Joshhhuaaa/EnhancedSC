@@ -238,7 +238,6 @@ DELETING_GAME=Eliminazione profilo. Non spegnere la console Xbox.
 DELETING_GAME_BAD=Eliminazione fallita. Premi A per continuare.
 MAX_SAVEGAME_REACH=Hai raggiunto il profilo massimo. Premi A per continuare.
 CONTINUE_WITHOUT_SAVING_CONFIRM=Sei sicuro?
-CONTINUE_WITHOUT_SAVING_CONFIRM=Are you sure?
 LOADING_PROFILE_BAD=Creazione dati Splinter Cell fallita. Premi A per continuare.
 SELECTED_BAD_PROFILE=Impossibile caricare profilo. \nPremere A per continuare.
 DISK_FULL_FREE_FILE=Exiting game\n . Select continue to exit or cancel to go back.

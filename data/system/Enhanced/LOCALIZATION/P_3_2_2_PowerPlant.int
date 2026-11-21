@@ -21,45 +21,45 @@ Speech_0016L=TECHNICIAN - I don't know anything else.
 [P_3_2_2_NPP_EphemeralChimp]
 
 [P_3_2_2_NPP_InventoryGuards]
-Speech_0001L=RSOLDA - ...a day's pay.
-Speech_0002L=RSOLDB - A day's pay that the shipment is plutonium?
-Speech_0003L=RSOLDA - No, I'll bet you a day's pay that it's radioactive.
-Speech_0004L=RSOLDB - Of course it's radioactive, everything in this godforsaken place is radioactive.
-Speech_0005L=RSOLDA - So are you taking the bet?
-Speech_0006L=RSOLDB - ...No. I need to get back on the catwalks.
+Speech_0001L=SOLDIER 1 - ...a day's pay.
+Speech_0002L=SOLDIER 2 - A day's pay that the shipment is plutonium?
+Speech_0003L=SOLDIER 1 - No, I'll bet you a day's pay that it's radioactive.
+Speech_0004L=SOLDIER 2 - Of course it's radioactive, everything in this godforsaken place is radioactive.
+Speech_0005L=SOLDIER 1 - So are you taking the bet?
+Speech_0006L=SOLDIER 2 - ...No. I need to get back on the catwalks.
 
 [P_3_2_2_NPP_InventoryPanic]
 
 [P_3_2_2_NPP_InventoryTech]
 Speech_0003L=FISHER - Not a sound. If you talk when I'm not asking, your life becomes short and painful. Understand?
-Speech_0004L=TECHNICIAN - Y-Yes.
+Speech_0004L=TECHNICIAN 1 - Y-Yes.
 Speech_0005L=FISHER - Good. What's being loaded onto the train?
-Speech_0006L=TECHNICIAN - I don't know; something heavy, something dangerous.
+Speech_0006L=TECHNICIAN 1 - I don't know; something heavy, something dangerous.
 Speech_0007L=FISHER - Convince me you don't know.
-Speech_0008L=TECHNICIAN - I just monitor the dials, the contents are checked by network. But...
+Speech_0008L=TECHNICIAN 1 - I just monitor the dials, the contents are checked by network. But...
 Speech_0009L=FISHER - But what?
-Speech_0010L=TECHNICIAN - I think they might contain nuclear waste.
+Speech_0010L=TECHNICIAN 1 - I think they might contain nuclear waste.
 Speech_0011L=FISHER - Why?
-Speech_0012L=TECHNICIAN - The way they treat it. I've seen one of the compartments empty, the walls were ten centimetres thick at least.
+Speech_0012L=TECHNICIAN 1 - The way they treat it. I've seen one of the compartments empty, the walls were ten centimeters thick at least.
 Speech_0013L=FISHER - Where is this train heading?
-Speech_0014L=TECHNICIAN - I don't know. China? India? Further into Russia? The tracks branch.
+Speech_0014L=TECHNICIAN 1 - I don't know. China? India? Further into Russia? The tracks branch.
 Speech_0015L=FISHER - You don't know much.
-Speech_0016L=TECHNICIAN - It's so true.
+Speech_0016L=TECHNICIAN 1 - It's so true.
 Speech_0017L=FISHER - Why do they trust somebody who knows so little to do so important a job?
-Speech_0018L=TECHNICIAN - Higher security. The less people know, the less information can escape.
-Speech_0019L=TECHNICIAN - That's all I know, I swear.
-Speech_0020L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0021L=TECHNICIAN - That's all I know, I swear.
-Speech_0022L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0023L=TECHNICIAN - That's all I know, I swear.
-Speech_0024L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0025L=TECHNICIAN - That's all I know, I swear.
-Speech_0026L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0027L=TECHNICIAN - That's all I know, I swear.
-Speech_0028L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0029L=TECHNICIAN - That's all I know, I swear.
+Speech_0018L=TECHNICIAN 1 - Higher security. The less people know, the less information can escape.
+Speech_0019L=TECHNICIAN 1 - That's all I know, I swear.
+Speech_0020L=TECHNICIAN 1 - Please, don't kill me. I don't know anything.
+Speech_0021L=TECHNICIAN 1 - That's all I know, I swear.
+Speech_0022L=TECHNICIAN 1 - Please, don't kill me. I don't know anything.
+Speech_0023L=TECHNICIAN 1 - That's all I know, I swear.
+Speech_0024L=TECHNICIAN 1 - Please, don't kill me. I don't know anything.
+Speech_0025L=TECHNICIAN 1 - That's all I know, I swear.
+Speech_0026L=TECHNICIAN 1 - Please, don't kill me. I don't know anything.
+Speech_0027L=TECHNICIAN 1 - That's all I know, I swear.
+Speech_0028L=TECHNICIAN 1 - Please, don't kill me. I don't know anything.
+Speech_0029L=TECHNICIAN 1 - That's all I know, I swear.
 Speech_0001L=FISHER - Say monkey.
-Speech_0002L=TECHNICIAN - Monkey.
+Speech_0002L=TECHNICIAN 2 - Monkey.
 
 [P_3_2_2_NPP_LambertComm]
 Speech_0001L=LAMBERT - You're close Fisher, but that's not our fleece. That's a local relay. You might be able to get some plant information out of it, but without a direct microwave link we can't trace the network. Keep looking.
@@ -72,7 +72,7 @@ Goal_0012L=Locate the Georgian microwave relay.
 Goal_0037L=Locate the microwave relay
 Goal_0013L=Tap the Georgian microwave relay.
 Goal_0038L=Tap the microwave relay
-Speech_0006L=LAMBERT - Extraction just got problematic on account of the false meltdown. Jr. Wilkes says he's not going to be able to get within 30 kilometres of the plant. Keep your eyes peeled for local locomotion.
+Speech_0006L=LAMBERT - Extraction just got problematic on account of the false meltdown. Jr. Wilkes says he's not going to be able to get within 30 kilometers of the plant. Keep your eyes peeled for local locomotion.
 Speech_0007L=LAMBERT - The logs say they're shipping Americium 239. A fine grade nuclear waste. A study a few years back showed how it could be refined to weapons grade. This isn't good. I'll get back to you.
 Speech_0008L=LAMBERT - We still can't detect reasonable amounts of radiation coming off that train. Those containers must be lined with a couple good inches of lead.
 Speech_0009L=FISHER - Meaning they're shipping it somewhere they expect to be followed.
@@ -130,7 +130,7 @@ Speech_0016L=TECHNICIAN - I don't know anything else.
 [P_3_2_2_NPP_ShutterDudesDeux]
 
 [P_3_2_2_NPP_TurretDetector]
-Speech_0001L=RSOLD - Intruder! Help!
+Speech_0001L=SOLDIER - Intruder! Help!
 
 [P_3_2_2_NPP_TurretMassacre]
 

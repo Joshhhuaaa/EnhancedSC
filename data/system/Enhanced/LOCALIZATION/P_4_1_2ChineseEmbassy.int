@@ -25,12 +25,12 @@ Speech_0006L=FRANCES - Grab hold of something.
 [P_4_1_2_CEmb_GateFlag]
 
 [P_4_1_2_CEmb_GateTalk]
-Speech_0001L=CHISOLD_B - Hello.
-Speech_0002L=CHISOLD_A - Hey, it's me again.
-Speech_0003L=CHISOLD_B - May I see your papers?
-Speech_0004L=CHISOLD_A - This is the seventh time tonight, can't we give the papers a rest?
-Speech_0005L=CHISOLD_B - This protocol comes directly from Feirong. Let me see your ID... Thank you. Authorization should only take a minute.
-Speech_0010L=CHISOLD_B - Very good, you're cleared. Have a good night.
+Speech_0001L=SOLDIER 1 - Hello.
+Speech_0002L=SOLDIER 2 - Hey, it's me again.
+Speech_0003L=SOLDIER 1 - May I see your papers?
+Speech_0004L=SOLDIER 2 - This is the seventh time tonight, can't we give the papers a rest?
+Speech_0005L=SOLDIER 1 - This protocol comes directly from Feirong. Let me see your ID... Thank you. Authorization should only take a minute.
+Speech_0010L=SOLDIER 1 - Very good, you're cleared. Have a good night.
 
 [P_4_1_2_CEmb_LimoLoop]
 

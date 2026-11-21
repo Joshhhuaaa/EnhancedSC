@@ -10,7 +10,7 @@ Speech_0006L=At least I'm not spending the night tied up in a meat locker.
 Speech_0007L=Bobrov? That poor bastard.
 Note_0002L=L'Ufficiale navale russo, "Bobrov", è conservato in una cella frigorifera.
 Speech_0008L=It's what he gets for joining the navy. Good night, my friend.
-Speech_0001L=Stay warm.
+Speech_0009L=Stay warm.
 
 [P_3_1_1_Ship_Bobrov]
 Speech_0001L=What the hell was that? The mission's over Fisher, get out of there.
@@ -127,7 +127,7 @@ Speech_0015L=This is a question I don't need to ask.
 Speech_0016L=Of course, sir. The door code's 310.
 Note_0002L=Il codice di accesso per la cella frigorifera dove è imprigionato Bobrov è 310.
 Speech_0017L=Thanks.
-Speech_0004L=The sailor's in the freezer. They only take him out when they need to operate that radio thing.
+Speech_0021L=The sailor's in the freezer. They only take him out when they need to operate that radio thing.
 Speech_0018L=What radio thing?
 Speech_0019L=I don't know. Something the Georgians set up. I swear I don't know.
 Speech_0020L=I swear I don't know anything else. Please don't kill me.
