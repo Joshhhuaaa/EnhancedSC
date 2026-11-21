@@ -94,6 +94,7 @@ MercLifeStart:
     Subtitle(Localize("P_3_4_2_Sev_MercLife", "Speech_0010L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_36_11', 3, , true, 0);
     Sleep(0.1);
+    Subtitle(Localize("P_3_4_2_Sev_MercLife", "Speech_0031L", "Localization\\P_3_4_2Severonickel"));
     Talk(Sound'S3_4_2Voice.Play_34_36_10', 3, , true, 0);
     Sleep(0.1);
     Close();
