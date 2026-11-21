@@ -106,7 +106,7 @@ talk2:
     Log("thats all I know");
     CheckVariables(pass2, PEDOT_Equal, 1, 'talk3');
     ChangeVariableValue(pass2, 1, PEDVMT_SetTo);
-    Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0004L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
+    Speech(Localize("P_3_1_1_Ship_InterogBarrack", "Speech_0021L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(6);
     Close();
     End();

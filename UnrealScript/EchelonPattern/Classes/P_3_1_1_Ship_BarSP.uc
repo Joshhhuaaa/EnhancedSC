@@ -83,7 +83,7 @@ BarSP:
     Sleep(2);
     Speech(Localize("P_3_1_1_Ship_BarSP", "Speech_0008L", "Localization\\P_3_1_1_ShipYard"), None, 2, 0, TR_CONVERSATION, 0, false);
     Sleep(3);
-    Speech(Localize("P_3_1_1_Ship_BarSP", "Speech_0001L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
+    Speech(Localize("P_3_1_1_Ship_BarSP", "Speech_0009L", "Localization\\P_3_1_1_ShipYard"), None, 1, 0, TR_CONVERSATION, 0, false);
     Sleep(1);
     Close();
 note:
