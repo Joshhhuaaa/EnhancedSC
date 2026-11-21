@@ -33,6 +33,18 @@ namespace
         { L"ukr", LangFont_Russian   },
         { L"bra", LangFont_Brazilian },
         { L"pol", LangFont_Polish    },
+        // The Liberation Sans charset covers Latin Extended-A, Romanian, basic Cyrillic and Greek
+        { L"tur", LangFont_Russian   },
+        { L"cze", LangFont_Russian   },
+        { L"hun", LangFont_Russian   },
+        { L"hrv", LangFont_Russian   },
+        { L"dan", LangFont_Russian   },
+        { L"nor", LangFont_Russian   },
+        { L"por", LangFont_Russian   },
+        { L"bul", LangFont_Russian   },
+        { L"srp", LangFont_Russian   },
+        { L"ron", LangFont_Russian   },
+        { L"gre", LangFont_Russian   },
     };
 
     struct FFrame
