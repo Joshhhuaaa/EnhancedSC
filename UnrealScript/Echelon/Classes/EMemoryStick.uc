@@ -43,16 +43,32 @@ function PostBeginPlay()
 
 function bool NotifyPickup(Controller Instigator)
 {
-	EPlayerController(Instigator).AddReconText(string(ObjectName), MemoryTextSection, From, To, SentStringID, SubjectStringID, MemoryTextID, false);
+	EPlayerController(Instigator).AddReconText(string(ObjectName), MemoryTextSection, From, To, SentStringID, SubjectStringID, MemoryTextID, false, GetMemoryPackage());
 	UploadDataToPDA();
 
 	return true;
+}
+
+// Joshua - Custom maps include their data stick text in Localization\<MapName>.int, stock maps fall through to MemoryStick.int
+function string GetMemoryPackage()
+{
+	local string MapName;
+
+	MapName = GetCurrentMapName();
+	if (MapName == "Autoplay" && Level.Author != "")
+		MapName = Level.Author;
+
+	if (Left(Localize(MemoryTextSection, MemoryTextID, "Localization\\" $ MapName), 2) != "<?")
+		return "Localization\\" $ MapName;
+
+	return "Localization\\MemoryStick";
 }
 
 function UploadDataToPDA()
 {
     local int               i;
 	local EPlayerController Epc;
+	local string            Package; // Joshua - Custom map support
 
 	Epc = EchelonGameInfo(Level.Game).pPlayer;
 
@@ -61,11 +77,13 @@ function UploadDataToPDA()
 
 	PlaySound(Sound'Interface.Play_DataTransfer', SLOT_Interface);
 
+	Package = GetMemoryPackage(); // Joshua - Custom map support
+
 	// Add Goals
 	if (Goals.Length > 0)
 	{
 		for (i = 0; i < Goals.Length; i++)
-			Epc.AddGoal(Goals[i].GoalID, "", MemoryTextSection, Goals[i].GoalStringID, "Localization\\MemoryStick", , "", MemoryTextSection, Goals[i].GoalStringID, "Localization\\MemoryStick");
+			Epc.AddGoal(Goals[i].GoalID, "", MemoryTextSection, Goals[i].GoalStringID, Package, , "", MemoryTextSection, Goals[i].GoalStringID, Package);
 
         if (Goals.Length > 1)
 		    Epc.SendTransmissionMessage(Goals.Length $ " " $ Localize("HUD", "Goals", "Localization\\HUD") $ " " $ Localize("HUD", "Added", "Localization\\HUD"), TR_INVENTORY);
@@ -77,7 +95,7 @@ function UploadDataToPDA()
 	if (NotesStringID.Length > 0)
 	{
 		for (i = 0; i < NotesStringID.Length; i++)
-			Epc.AddNote("", MemoryTextSection, NotesStringID[i], "Localization\\MemoryStick", false);
+			Epc.AddNote("", MemoryTextSection, NotesStringID[i], Package, false);
 
         if (NotesStringID.Length > 1)
 		    Epc.SendTransmissionMessage(NotesStringID.Length $ " " $ Localize("HUD", "Notes", "Localization\\HUD") $ " " $ Localize("HUD", "Added", "Localization\\HUD"), TR_INVENTORY);

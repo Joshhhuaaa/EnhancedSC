@@ -1058,7 +1058,8 @@ event AddReconText(string ObjName,
 					string SentStringID,
 					string SubjectStringID,
 					string MemoryTextID,
-					bool bCompleted)
+					bool bCompleted,
+					optional string MemoryPackage) // Joshua - Custom map support
 {
 	local EReconDataStick DataStick;
 
@@ -1069,7 +1070,8 @@ event AddReconText(string ObjName,
 		// Set flag to true to display icon in HUD
 		bNewRecon = true;
 
-		DataStick.MakeText(ObjName, MemoryTextSection, From, To, SentStringID, SubjectStringID, MemoryTextID);
+		// Joshua - Custom maps include their data stick text in Localization\<MapName>.int, stock maps fall through to MemoryStick.int
+		DataStick.MakeText(ObjName, MemoryTextSection, From, To, SentStringID, SubjectStringID, MemoryTextID, MemoryPackage);
 		DataStick.bIsRead = bCompleted;
 
 		ReconList.InsertAtEnd(DataStick);

@@ -32,9 +32,14 @@ function MakeText(string sObjName,
 					string sTo,
 					string sSentStringID,
 					string sSubjectStringID,
-					string sMemoryTextID)
+					string sMemoryTextID,
+					optional string sPackage) // Joshua - Custom map support
 {
     local int i;
+
+	// Joshua - Custom maps include their data stick text in Localization\<MapName>.int, stock maps fall through to MemoryStick.int
+	if (sPackage == "")
+		sPackage = "Localization\\MemoryStick";
 
 	ObjName           = sObjName;
 	MemoryTextSection = sMemoryTextSection;
@@ -50,11 +55,11 @@ function MakeText(string sObjName,
     // BUILD HEADER //
     ReconText =				Localize("HUD", "From", "Localization\\HUD")    @ From    $ "\\n";
     ReconText = ReconText $ Localize("HUD", "To", "Localization\\HUD")      @ To      $ "\\n";
-    ReconText = ReconText $ Localize("HUD", "Sent", "Localization\\HUD")    @ Localize(MemoryTextSection, SentStringID, "Localization\\MemoryStick") $ "\\n";
-    ReconText = ReconText $ Localize("HUD", "Subject", "Localization\\HUD") @ Localize(MemoryTextSection, SubjectStringID, "Localization\\MemoryStick") $ "\\n\\n";
+    ReconText = ReconText $ Localize("HUD", "Sent", "Localization\\HUD")    @ Localize(MemoryTextSection, SentStringID, sPackage) $ "\\n";
+    ReconText = ReconText $ Localize("HUD", "Subject", "Localization\\HUD") @ Localize(MemoryTextSection, SubjectStringID, sPackage) $ "\\n\\n";
 
     // Main text //
-    ReconText = ReconText $ Localize(MemoryTextSection, MemoryTextID, "Localization\\MemoryStick");
+    ReconText = ReconText $ Localize(MemoryTextSection, MemoryTextID, sPackage);
 
     ReplaceMemoryText(ReconText, "\\n", Chr(10));
 }
