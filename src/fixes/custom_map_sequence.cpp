@@ -186,12 +186,25 @@ namespace
     {
         g_hookAddMap.unsafe_fastcall<void>(hudThis, nullptr, nameData, nameNum, nameAllocMax);
 
+        const uintptr_t outer =
+            *reinterpret_cast<const uintptr_t*>(reinterpret_cast<uintptr_t>(hudThis) + 0x70);
+        void* const engine = *reinterpret_cast<void* const*>(outer + 0x3c);
+
         if (!g_curMapIsCustom)
         {
             // The map that was last before the cut maps were appended still ends at the menu (and Vselka's credits)
             const int originalCount = CutMapEntries::OriginalMapCount();
             if (originalCount > 0 && g_pCurrentMapIdx && g_pMapCount && *g_pCurrentMapIdx == originalCount - 1)
                 *g_pCurrentMapIdx = *g_pMapCount - 1;
+
+            // Without <map>_complete.tga the splash fails with state 1, which the next tick drops to 2 and every click
+            // retries; 3 is the same wait-for-input step with nothing to draw, then travel to the next map
+            int* const statePtr = engine ? reinterpret_cast<int*>(reinterpret_cast<uintptr_t>(engine) + 0x1b4) : nullptr;
+            if (statePtr && *statePtr == 1)
+            {
+                *statePtr = 3;
+                spdlog::info("CustomMapSequence [2]: no _complete.tga - continuing without it");
+            }
             return;
         }
 
@@ -201,9 +214,6 @@ namespace
         if (g_pCurrentMapIdx)
             *g_pCurrentMapIdx = 0;
 
-        const uintptr_t outer =
-            *reinterpret_cast<const uintptr_t*>(reinterpret_cast<uintptr_t>(hudThis) + 0x70);
-        void* const engine = *reinterpret_cast<void* const*>(outer + 0x3c);
         if (!engine)
         {
             spdlog::error("CustomMapSequence [2]: engine ptr null - aborting.");
