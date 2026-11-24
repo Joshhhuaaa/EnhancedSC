@@ -12,6 +12,7 @@
 
 #include "beam.hpp"
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <cstdlib>
@@ -41,7 +42,13 @@ namespace
 	IDirect3DBaseTexture9 *LastBeamOcclTex = nullptr; // identity only, never dereferenced
 
 	IDirect3DPixelShader9 *BeamPS = nullptr;
-	static constexpr int BEAM_SNAPSHOT_RING = 4;           // engine light cap (cmp eax,3)
+	static constexpr int BEAM_SNAPSHOT_RING = 16;
+	int   BeamSnapshotSlots = 8;                           // SC_BEAM_SLOTS: occluded beam lights per frame, allocated on use
+	int   BeamSnapshotNextSlot = 0;
+	static constexpr int BEAM_LAMP_MAX = 16;
+	float BeamLamps[2][BEAM_LAMP_MAX][3] = {};             // [0] this frame's beam lamps, [1] last frame's
+	int   BeamLampCount[2] = {};
+	IDirect3DTexture9 *BeamUnoccludedTex = nullptr;        // 1x1 R32F at far depth: every compare passes
 	IDirect3DTexture9     *BeamSnapshotTex[BEAM_SNAPSHOT_RING] = {}; // default pool
 	float BeamSnapshotLightView[BEAM_SNAPSHOT_RING][16] = {};
 	bool  BeamSnapshotSlotValid[BEAM_SNAPSHOT_RING] = {};
@@ -424,14 +431,14 @@ void Direct3DDevice8::BeginBeamDraw(DWORD SavedTTFF[SHADOW_ADDR_STAGES], bool &T
 				if (Stage0Key != nullptr)
 					Stage0Key->Release(); // identity only, never dereferenced
 				const char *Note = nullptr;
-				if (Stage0Key != nullptr && Shadow::LightPassIndex() == 1 && BeamSnapshotSlotValid[0])
+				if (!BeamAnchorValid && Stage0Key != nullptr && Shadow::LightPassIndex() == 1 && BeamSnapshotSlotValid[0])
 				{
 					std::array<float, 16> V;
 					std::memcpy(V.data(), BeamSnapshotLightView[0], sizeof(float) * 16);
 					BeamLightViewCache[Stage0Key] = V;
 					Note = "single-pass frame: light view learned (live map)";
 				}
-				else if (Shadow::LightPassIndex() > 1)
+				else
 				{
 					int Match = -1;
 					const char *How = nullptr;
@@ -458,9 +465,22 @@ void Direct3DDevice8::BeginBeamDraw(DWORD SavedTTFF[SHADOW_ADDR_STAGES], bool &T
 								const double N = std::sqrt(L[i][0] * L[i][0] + L[i][1] * L[i][1] + L[i][2] * L[i][2]);
 								Rigid = std::fabs(N - 1.0) < 0.05;
 							}
+							if (FrameDumpArmed)
+							{
+								std::ofstream Log(Settings::Path("sc_frame_dump.log"), std::ios::app);
+								if (Log)
+									Log << "  beam-occl: lamp-pos=(" << L[3][0] / W << ", " << L[3][1] / W << ", "
+									    << L[3][2] / W << ") w=" << W << " rigid=" << Rigid << "\n";
+							}
 							if (Rigid)
 							{
 								const double Lamp[3] = { L[3][0] / W, L[3][1] / W, L[3][2] / W };
+								if (BeamLampCount[0] < BEAM_LAMP_MAX)
+								{
+									float *Slot = BeamLamps[0][BeamLampCount[0]++];
+									for (int j = 0; j < 3; ++j)
+										Slot[j] = static_cast<float>(Lamp[j]);
+								}
 								double Best = 64.0; // units: matches land <1u, distinct lights 100s away
 								for (int i = 0; i < BEAM_SNAPSHOT_RING; ++i)
 								{
@@ -484,6 +504,12 @@ void Direct3DDevice8::BeginBeamDraw(DWORD SavedTTFF[SHADOW_ADDR_STAGES], bool &T
 							}
 						}
 					}
+					else if (FrameDumpArmed)
+					{
+						std::ofstream Log(Settings::Path("sc_frame_dump.log"), std::ios::app);
+						if (Log)
+							Log << "  beam-occl: lamp-pos unavailable (no receiver anchor this frame)\n";
+					}
 					// Fallback: the light view learned in single-pass frames.
 					if (Match < 0 && Stage0Key != nullptr)
 					{
@@ -502,19 +528,37 @@ void Direct3DDevice8::BeginBeamDraw(DWORD SavedTTFF[SHADOW_ADDR_STAGES], bool &T
 							}
 						}
 					}
-					if (Match < 0)
-						Note = "no pass matched (position + learned view failed; live map)";
-					else
+					IDirect3DTexture9 *Bind = (Match >= 0) ? BeamSnapshotTex[Match] : nullptr;
+					// Without its own light's map the live map belongs to another light and cuts the cone apart.
+					if (Bind == nullptr)
+					{
+						if (BeamUnoccludedTex == nullptr &&
+							SUCCEEDED(ProxyInterface->CreateTexture(1, 1, 1, 0, D3DFMT_R32F, D3DPOOL_MANAGED, &BeamUnoccludedTex, nullptr)))
+						{
+							D3DLOCKED_RECT Rect = {};
+							if (SUCCEEDED(BeamUnoccludedTex->LockRect(0, &Rect, nullptr, 0)))
+							{
+								*static_cast<float *>(Rect.pBits) = 1.0f;
+								BeamUnoccludedTex->UnlockRect(0);
+							}
+						}
+						Bind = BeamUnoccludedTex;
+						Note = "no pass matched: drawn unoccluded";
+					}
+					if (Bind != nullptr)
 					{
 						ProxyInterface->GetTexture(2, &BeamSnapshotSavedTex); // owning ref until restore
-						ProxyInterface->SetTexture(2, BeamSnapshotTex[Match]);
+						ProxyInterface->SetTexture(2, Bind);
 						BeamSnapshotBound = true;
+					}
+					if (Match >= 0)
+					{
 						if (FrameDumpArmed)
 						{
 							std::ofstream Log(Settings::Path("sc_frame_dump.log"), std::ios::app);
 							if (Log)
 							{
-								Log << "  beam-occl: SNAPSHOT pass " << Match << " bound (" << How << " match";
+								Log << "  beam-occl: SNAPSHOT slot " << Match << " bound (" << How << " match";
 								if (MatchDist >= 0.0f)
 									Log << ", d=" << MatchDist;
 								Log << ", " << Shadow::LightPassIndex() << " passes this frame)\n";
@@ -815,9 +859,38 @@ void ApplyBeamGlowFixPatch()
 // overwriting the shared map cannot take a beam's occlusion with it.
 void Direct3DDevice8::CaptureBeamSnapshotINTZ(int PassIndex)
 {
-	if (!Shadow::UseINTZ() || BeamFixMode != 2 || CasterMapTexture == nullptr ||
-		PassIndex < 0 || PassIndex >= BEAM_SNAPSHOT_RING)
+	if (!Shadow::UseINTZ() || BeamFixMode != 2 || CasterMapTexture == nullptr || PassIndex < 0)
 		return;
+
+	// Light world position from the rigid light view: eye_j = -(row j of R) . T
+	float LightPos[3];
+	for (int j = 0; j < 3; ++j)
+		LightPos[j] = -(CasterPassLightView[j * 4 + 0] * CasterPassLightView[12] +
+		                CasterPassLightView[j * 4 + 1] * CasterPassLightView[13] +
+		                CasterPassLightView[j * 4 + 2] * CasterPassLightView[14]);
+
+	// A frame can render dozens of shadow passes, so only lights that drew a beam last frame get a slot.
+	bool Wanted = (BeamLampCount[1] == 0);
+	for (int i = 0; !Wanted && i < BeamLampCount[1]; ++i)
+	{
+		const float DX = LightPos[0] - BeamLamps[1][i][0];
+		const float DY = LightPos[1] - BeamLamps[1][i][1];
+		const float DZ = LightPos[2] - BeamLamps[1][i][2];
+		Wanted = (DX * DX + DY * DY + DZ * DZ) < 64.0f * 64.0f;
+	}
+	const int SlotIndex = BeamSnapshotNextSlot;
+	if (!Wanted || SlotIndex >= BeamSnapshotSlots)
+	{
+		if (FrameDumpArmed)
+		{
+			std::ofstream Log(Settings::Path("sc_frame_dump.log"), std::ios::app);
+			if (Log)
+				Log << "-- beam snapshot: pass " << PassIndex << " skipped (" << (Wanted ? "ring full" : "no beam")
+				    << ") light-pos=(" << LightPos[0] << ", " << LightPos[1] << ", " << LightPos[2] << ")\n";
+		}
+		return;
+	}
+	++BeamSnapshotNextSlot;
 
 	static bool Failed = false;
 	if (Failed || D3DXAssembleShader == nullptr)
@@ -858,7 +931,7 @@ void Direct3DDevice8::CaptureBeamSnapshotINTZ(int PassIndex)
 	if (FAILED(CasterMapTexture->GetLevelDesc(0, &MapDesc)))
 		return;
 
-	IDirect3DTexture9 *&Slot = BeamSnapshotTex[PassIndex];
+	IDirect3DTexture9 *&Slot = BeamSnapshotTex[SlotIndex];
 	if (Slot != nullptr)
 	{
 		D3DSURFACE_DESC SnapDesc = {};
@@ -915,24 +988,17 @@ void Direct3DDevice8::CaptureBeamSnapshotINTZ(int PassIndex)
 		};
 		ProxyInterface->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, Quad, sizeof(Quad[0]));
 		RTSurf->Release();
-		std::memcpy(BeamSnapshotLightView[PassIndex], CasterPassLightView, sizeof(CasterPassLightView));
-		// Light world position from the rigid light view: eye_j = -(row j of R) . T
-		{
-			const float *V = CasterPassLightView;
-			for (int j = 0; j < 3; ++j)
-				BeamSnapshotLightPos[PassIndex][j] =
-					-(V[j * 4 + 0] * V[12] + V[j * 4 + 1] * V[13] + V[j * 4 + 2] * V[14]);
-		}
-		BeamSnapshotSlotValid[PassIndex] = true;
+		std::memcpy(BeamSnapshotLightView[SlotIndex], CasterPassLightView, sizeof(CasterPassLightView));
+		std::memcpy(BeamSnapshotLightPos[SlotIndex], LightPos, sizeof(LightPos));
+		BeamSnapshotSlotValid[SlotIndex] = true;
 
 		if (FrameDumpArmed)
 		{
 			std::ofstream Log(Settings::Path("sc_frame_dump.log"), std::ios::app);
 			if (Log)
-				Log << "-- beam snapshot: pass " << PassIndex << " depth captured ("
-				    << MapDesc.Width << "x" << MapDesc.Height << " R32F) lightview-t=("
-				    << CasterPassLightView[12] << ", " << CasterPassLightView[13] << ", "
-				    << CasterPassLightView[14] << ")\n";
+				Log << "-- beam snapshot: pass " << PassIndex << " -> slot " << SlotIndex << " depth captured ("
+				    << MapDesc.Width << "x" << MapDesc.Height << " R32F) light-pos=("
+				    << LightPos[0] << ", " << LightPos[1] << ", " << LightPos[2] << ")\n";
 		}
 	}
 
@@ -965,6 +1031,8 @@ namespace Beam
 		if (const char *Val = Settings::Get("SC_BEAM_OCCL"))
 			BeamOcclMode = (Val[0] == '2' || Val[0] == 'v' || Val[0] == 'V') ? 2 :
 			               (Val[0] == '1' || Val[0] == 'f' || Val[0] == 'F') ? 1 : 0;
+		if (const char *Val = Settings::Get("SC_BEAM_SLOTS"))
+			BeamSnapshotSlots = (std::max)(1, (std::min)(std::atoi(Val), BEAM_SNAPSHOT_RING));
 	}
 
 	void ConfigureEnginePatches()
@@ -1019,6 +1087,11 @@ namespace Beam
 			BeamSnapshotSavedTex->Release();
 			BeamSnapshotSavedTex = nullptr;
 		}
+		if (BeamUnoccludedTex != nullptr)
+		{
+			BeamUnoccludedTex->Release();
+			BeamUnoccludedTex = nullptr;
+		}
 	}
 
 	DWORD InternalRefs()
@@ -1035,6 +1108,8 @@ namespace Beam
 		}
 		if (BeamSnapshotSavedTex != nullptr)
 			++Refs; // owning ref held between Begin/EndBeamDraw
+		if (BeamUnoccludedTex != nullptr)
+			++Refs;
 		return Refs;
 	}
 
@@ -1065,6 +1140,7 @@ namespace Beam
 		}
 		for (bool &Valid : BeamSnapshotSlotValid)
 			Valid = false;
+		BeamSnapshotNextSlot = 0;
 		BeamSnapshotBound = false;
 	}
 
@@ -1072,7 +1148,11 @@ namespace Beam
 	{
 		for (bool &Valid : BeamSnapshotSlotValid)
 			Valid = false;
+		BeamSnapshotNextSlot = 0;
 		BeamAnchorValid = false;
+		std::memcpy(BeamLamps[1], BeamLamps[0], sizeof(BeamLamps[0]));
+		BeamLampCount[1] = BeamLampCount[0];
+		BeamLampCount[0] = 0;
 	}
 
 	void SetVSIsBeam(bool Is)     { CurrentVSIsBeam = Is; }
