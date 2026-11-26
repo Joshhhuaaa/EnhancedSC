@@ -11683,7 +11683,9 @@ state s_NarrowLadder
 			// Play a little anim for one loop
 			GoToState(, 'GoUp');
 		}
+		// Joshua - Keyboard is always at full strength, so only slide at max walk speed
 		else if (aForward < eGame.m_backwardFull &&
+				(eGame.bUseController || m_curWalkSpeed == eGame.m_maxSpeedInterval) &&
 				!ePawn.m_topHanging &&
 				!ePawn.m_topClimbing &&
 				(m_LPSlideStartTime < (Level.TimeSeconds - eGame.m_NLSlideDelay)) &&
@@ -11812,6 +11814,7 @@ GoDown:
 	{
 		ePawn.SetLocation(ePawn.m_locationEnd);
 		if (aForward < eGame.m_backwardFull &&
+			(eGame.bUseController || m_curWalkSpeed == eGame.m_maxSpeedInterval) && // Joshua - Slide only at max walk speed on keyboard
 			!ePawn.m_topHanging &&
 			!ePawn.m_topClimbing &&
 			(m_LPSlideStartTime < (Level.TimeSeconds - eGame.m_NLSlideDelay)) &&
@@ -11985,7 +11988,8 @@ state s_NarrowLadderSlideDown extends s_SlideDownBase
 				bDuck = 0; // Joshua - Crouch drop
 			JumpRelease();
 		}
-		else if (aForward < eGame.m_backwardFull)
+		else if (aForward < eGame.m_backwardFull &&
+				(eGame.bUseController || m_curWalkSpeed == eGame.m_maxSpeedInterval)) // Joshua - Lowering walk speed mid-slide brakes on keyboard
 		{
 			// Acceleration
 			ePawn.Velocity.Z = FMax(ePawn.Velocity.Z - (eGame.m_NLSlideDownInertia * DeltaTime),
@@ -12249,6 +12253,7 @@ state s_Pipe
 			GoToState('s_Pipe', 'Move');
 		}
 		else if ((aForward < eGame.m_backwardFull) &&
+				(eGame.bUseController || m_curWalkSpeed == eGame.m_maxSpeedInterval) && // Joshua - Slide only at max walk speed on keyboard
 				m_GECanSlide &&
 				m_GECanGoBackward &&
 				ePawn.FastPointCheck(ePawn.Location - vect(0,0,20.0), ePawn.GetExtent(), true, true))
@@ -12406,7 +12411,8 @@ state s_PipeSlideDown extends s_SlideDownBase
 			KillPawnSpeed();
 			GoToState(, 'GoBack');
 		}
-		else if (aForward < eGame.m_backwardFull)
+		else if (aForward < eGame.m_backwardFull &&
+				(eGame.bUseController || m_curWalkSpeed == eGame.m_maxSpeedInterval)) // Joshua - Lowering walk speed mid-slide brakes on keyboard
 		{
 			// Acceleration
 			ePawn.Velocity.Z = FMax(ePawn.Velocity.Z - (eGame.m_PSlideDownInertia * DeltaTime),
