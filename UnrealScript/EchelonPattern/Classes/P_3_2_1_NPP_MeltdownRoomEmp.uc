@@ -17,15 +17,6 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
         case AI_DEAD:
             EventJump('Damage');
             break;
-        case AI_GRABBED:
-            EventJump('Damage');
-            break;
-        case AI_TAKE_DAMAGE:
-            EventJump('Damage');
-            break;
-        case AI_UNCONSCIOUS:
-            EventJump('Damage');
-            break;
         default:
             break;
         }
@@ -69,7 +60,7 @@ Broadway:
     Goal_Set(1, GOAL_Stop, 8, , 'FocusHolioooo', 'FocusHolioooo', 'Maynard_400', , false, 120, , , );
     End();
 Damage:
-    Log("Power plant employee killed or messed with.");
+    Log("Power plant employee killed.");
     SendPatternEvent('LambertAI', 'EmployeeHurt');
     End();
 }
