@@ -64,8 +64,11 @@ namespace Display
 	}
 
 	// Live memory first: Enhanced.ini is only flushed to disk at exit.
+	// UnrealEd shares the game's Enhanced.ini but caps its own frame rate.
 	long VSyncMode()
 	{
+		if (IsEditorHost())
+			return 0;
 		const int Live = ReadLiveVSyncFromSource();
 		if (Live >= 0)
 			return Live;
