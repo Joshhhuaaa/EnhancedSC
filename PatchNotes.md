@@ -167,7 +167,6 @@
 - Pressing the Inventory key quickly (within 0.15 seconds) now cycles to the last used gadget on keyboard, matching controller behavior.
 - While accessing the inventory on controller, the first item is now automatically selected instead of the category header.
 - All inventory categories are now visible when using the controller, instead of displaying only the selected category.
-- The controller pause screen can now access PC menus by selecting the Main Menu section.
 - Adjusted the zoom speed for the Laser Mic, Sticky Camera, and Binoculars when using a controller to match the console version.
 - Elevator panels will now always default to the Open button when using a controller.
 - Restored the Reset Camera keybind that existed in the Splinter Cell PC demo build.
