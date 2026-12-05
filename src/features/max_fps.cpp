@@ -6,6 +6,8 @@
 #include "helper.hpp"
 #include "logging.hpp"
 
+#include <timeapi.h>
+
 namespace
 {
     constexpr const wchar_t* kPropMaxFPS = L"MaxFPS";
@@ -22,6 +24,10 @@ namespace
     ULONGLONG g_nextRefresh = 0;
     bool      g_haveApplied = false;
     bool      g_patched     = false;
+
+    SafetyHookMid g_frameWait{};
+    HANDLE        g_timer  = nullptr;
+    double        g_margin = 0.001;
 
     // mov edx,[seconds per frame]
     constexpr const char* kLimiterSig =
@@ -46,6 +52,52 @@ namespace
             return 0;
 
         return static_cast<int>(mode.dmDisplayFrequency);
+    }
+
+    // The stock wait rereads the clock in a tight loop until the frame is long enough, which holds a core for
+    // the whole wait. Sleeping all but the margin leaves that loop only the end of the frame, still timed by its clock.
+    void FrameWait_Hook(SafetyHookContext& ctx)
+    {
+        const float deltaTime = *reinterpret_cast<const float*>(ctx.ebp - 0x34);
+        const float minDelta  = *reinterpret_cast<const float*>(ctx.ebp - 0x2C);
+        const double remaining = static_cast<double>(minDelta) - deltaTime - g_margin;
+        if (remaining <= 0.0)
+            return;
+
+        LARGE_INTEGER due;
+        due.QuadPart = -static_cast<int64_t>(remaining * 1e7);
+        if (SetWaitableTimer(g_timer, &due, 0, nullptr, nullptr, FALSE))
+            WaitForSingleObject(g_timer, INFINITE);
+    }
+
+    void InstallFrameWait(uint8_t* limiter)
+    {
+        // Before Windows 10 1803 there is no high resolution timer, a regular one needs the 1 ms period and a wider margin
+        g_timer = CreateWaitableTimerExW(nullptr, nullptr, CREATE_WAITABLE_TIMER_HIGH_RESOLUTION, TIMER_ALL_ACCESS);
+        if (g_timer == nullptr)
+        {
+            timeBeginPeriod(1);
+            g_timer = CreateWaitableTimerExW(nullptr, nullptr, 0, TIMER_ALL_ACCESS);
+            g_margin = 0.002;
+        }
+
+        // Wine accepts the high resolution flag, but its timers may wake on whole milliseconds
+        if (GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "wine_get_version") != nullptr)
+            g_margin = 0.002;
+
+        constexpr uint8_t kWaitBytes[] = { 0xD9, 0x45, 0xCC, 0xD8, 0x5D, 0xD4, 0xDF, 0xE0, 0xF6, 0xC4, 0x05, 0x7A, 0x10, 0xE8 };
+        uint8_t* wait = limiter + 0x3D;
+        if (g_timer == nullptr || memcmp(wait, kWaitBytes, sizeof(kWaitBytes)) != 0)
+        {
+            spdlog::warn("[MaxFPS] frame wait not found, the cap keeps the stock busy wait");
+            return;
+        }
+
+        g_frameWait = safetyhook::create_mid(wait + 0xD, FrameWait_Hook);
+        if (!g_frameWait)
+            spdlog::warn("[MaxFPS] frame wait hook failed, the cap keeps the stock busy wait");
+        else
+            spdlog::info("[MaxFPS] frame wait sleeps until {:.1f} ms before the frame ends", g_margin * 1000.0);
     }
 }
 
@@ -89,6 +141,7 @@ void MaxFPS::Initialize()
         Memory::Write<uintptr_t>(reinterpret_cast<uintptr_t>(p + 2),
                                  reinterpret_cast<uintptr_t>(&g_frameTimeLimit));
         g_patched = true;
+        InstallFrameWait(p);
     }
 
     spdlog::log(g_patched ? spdlog::level::info : spdlog::level::warn,
