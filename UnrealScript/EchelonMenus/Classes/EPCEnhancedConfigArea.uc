@@ -59,7 +59,8 @@ var EPCCheckBox             m_bPersistentHUD,
                             m_bHorizontalLifeBar,
                             m_bPS2HUD,
                             m_bInvertInteractionList,
-                            m_bLetterBoxCinematics;
+                            m_bLetterBoxCinematics,
+                            m_bLetterboxFMVs;
 
 // Native
 var EPCComboControl         m_FontType;
@@ -223,6 +224,7 @@ function InitEnhancedSettings()
     AddCheckBoxItem("CheckForUpdates", m_bCheckForUpdates);
     AddCheckBoxItem("SkipIntroVideos", m_bSkipIntroVideos);
     AddCheckBoxItem("DisableMenuIdleTimer", m_bDisableMenuIdleTimer);
+    AddCheckBoxItem("LetterboxFMVs", m_bLetterboxFMVs);
     AddCompactLineItem();
     AddComboBoxItem("LevelUnlock", m_LevelUnlock);
     AddLevelUnlockCombo(m_LevelUnlock);
@@ -663,6 +665,7 @@ function Notify(UWindowDialogControl C, byte E)
             case m_bPS2HUD:
             case m_bInvertInteractionList:
             case m_bLetterBoxCinematics:
+            case m_bLetterboxFMVs:
                 m_bModified = true;
                 break;
 
@@ -853,6 +856,7 @@ function bool ApplyPreset(int Preset, bool bApply)
     bMatch = PresetCheckBox(m_bPS2HUD, false, bApply) && bMatch;
     bMatch = PresetCheckBox(m_bInvertInteractionList, bEnhanced, bApply) && bMatch;
     bMatch = PresetCheckBox(m_bLetterBoxCinematics, true, bApply) && bMatch;
+    bMatch = PresetCheckBox(m_bLetterboxFMVs, !bEnhanced, bApply) && bMatch;
     bMatch = PresetCombo(m_FontType, EnhancedIndex, bApply) && bMatch; // Xbox or PC
     bMatch = PresetCombo(m_CrosshairStyle, 0, bApply) && bMatch;
 
@@ -1101,6 +1105,7 @@ function SaveOptions()
     EPC.bPS2HUD = m_bPS2HUD.m_bSelected;
     EPC.bInvertInteractionList = m_bInvertInteractionList.m_bSelected;
     HUD.bLetterBoxCinematics = m_bLetterBoxCinematics.m_bSelected;
+    EPC.eGame.bLetterboxFMVs = m_bLetterboxFMVs.m_bSelected;
 
     switch (m_FontType.GetSelectedIndex())
     {
@@ -1300,6 +1305,7 @@ function ResetToDefault()
     m_bPS2HUD.m_bSelected = false;
     m_bInvertInteractionList.m_bSelected = true;
     m_bLetterBoxCinematics.m_bSelected = true;
+    m_bLetterboxFMVs.m_bSelected = false;
     m_FontType.SetSelectedIndex(1); // Default to Xbox
     m_CrosshairStyle.SetSelectedIndex(0);
 
@@ -1456,6 +1462,9 @@ function Refresh()
 
     if (m_bLetterBoxCinematics != None)
         m_bLetterBoxCinematics.m_bSelected = HUD.bLetterBoxCinematics;
+
+    if (m_bLetterboxFMVs != None && EPC != None)
+        m_bLetterboxFMVs.m_bSelected = EPC.eGame.bLetterboxFMVs;
 
     if (m_FontType != None && EPC != None)
     {

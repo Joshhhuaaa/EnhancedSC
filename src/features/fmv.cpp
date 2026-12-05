@@ -4,6 +4,8 @@
 #include "hook_dlls.hpp"
 #include "helper.hpp"
 #include "logging.hpp"
+#include "script_bool_reader.hpp"
+#include "config.hpp"
 
 #include <d3d8.h>
 
@@ -19,7 +21,30 @@ namespace
     constexpr unsigned kFullScreenVideo     = 0x5D58; // UD3DRenderDevice, FullScreenVideo ini flag
     constexpr unsigned kLastVideoFrame      = 0x5D54;
     constexpr int      kStockVideoWidth     = 640;
+    constexpr int      kStockVideoHeight    = 480;
+    constexpr int      kStockPictureHeight  = 360; // 16:9 picture between the baked-in 60-line bars
     constexpr int      kStockTextureSize    = 256;
+
+    constexpr const wchar_t* kLetterboxBool = L"bLetterboxFMVs";
+    Config::Value bLetterboxFMVs{ "Echelon.EchelonGameInfo", "bLetterboxFMVs", false }; // boot videos play before any tick
+    bool g_LetterboxFMVs   = false; // cached per tick: load videos play while the GameInfo is being replaced
+    bool g_ZoomableVideo   = false; // set per video by OpenVideo; INACTIVITY videos are left as they are
+
+    constexpr const wchar_t* kSubtitlesBool = L"bEnableSubtitles";
+    Config::Value bEnableSubtitles{ "Echelon.EchelonGameInfo", "bEnableSubtitles", false };
+    bool g_EnableSubtitles = false;
+
+    // Where the picture was drawn in the canvas's 480-unit space, without the stock videos' baked-in bars
+    float g_PictureTop    = 0.0f;
+    float g_PictureBottom = 480.0f;
+
+    void SetPictureRect(float y0, float drawH, float shownTop, float shownRows, int videoH, bool bakedBars, float screenH)
+    {
+        const float bar = bakedBars ? (kStockVideoHeight - kStockPictureHeight) / 2.0f : 0.0f;
+        const float scale = drawH / shownRows;
+        g_PictureTop    = (y0 + ((std::max)(bar, shownTop) - shownTop) * scale) * 480.0f / screenH;
+        g_PictureBottom = (y0 + ((std::min)(videoH - bar, shownTop + shownRows) - shownTop) * scale) * 480.0f / screenH;
+    }
 
     // BinkCopyToBuffer(bink, dest, pitch, destheight, destx, desty, flags), hooked on the call
     constexpr unsigned kArgDestX = 0x10;
@@ -98,13 +123,26 @@ namespace
         IDirect3DSurface8* frameSurface = nullptr;
         D3DSURFACE_DESC desc = {};
         const UINT frameW = source.right - source.left;
-        const UINT frameH = source.bottom - source.top;
+        UINT frameH = source.bottom - source.top;
         const POINT origin = { 0, 0 };
 
         // Windowed, the back buffer is desktop sized and only the viewport's corner of it is presented
         const char* viewport = *reinterpret_cast<char**>(canvas + kCanvasViewport);
         const UINT areaW = static_cast<UINT>(*reinterpret_cast<const int*>(viewport + kViewportSizeX));
         const UINT areaH = static_cast<UINT>(*reinterpret_cast<const int*>(viewport + kViewportSizeY));
+
+        const LONG videoTop = source.top;
+        const int videoH = static_cast<int>(frameH);
+
+        // Zoom only as far as the baked-in bars go, so no picture is cropped: 4:3 keeps the full frame
+        if (!g_LetterboxFMVs && g_ZoomableVideo && frameW == kStockVideoWidth && frameH == kStockVideoHeight && areaW > 0)
+        {
+            const UINT fitH = frameW * areaH / areaW;
+            const UINT cropH = (std::min)(frameH, (std::max)(static_cast<UINT>(kStockPictureHeight), fitH)) & ~1u;
+            source.top += (frameH - cropH) / 2;
+            source.bottom = source.top + cropH;
+            frameH = cropH;
+        }
 
         if (SUCCEEDED(device->GetRenderTarget(&target)) && SUCCEEDED(target->GetDesc(&desc)) &&
             SUCCEEDED(device->CreateTexture(frameW, frameH, 1, D3DUSAGE_RENDERTARGET, desc.Format, D3DPOOL_DEFAULT, &frame)) &&
@@ -129,6 +167,8 @@ namespace
                 { x0,         y0 + drawH, 0.0f, 1.0f, 0.0f, 1.0f },
                 { x0 + drawW, y0 + drawH, 0.0f, 1.0f, 1.0f, 1.0f },
             };
+            SetPictureRect(y0 + 0.5f, drawH, static_cast<float>(source.top - videoTop), static_cast<float>(frameH), videoH,
+                           frameW == kStockVideoWidth && videoH == kStockVideoHeight, static_cast<float>(height));
 
             DWORD stateBlock = 0;
             if (FAILED(device->CreateStateBlock(D3DSBT_ALL, &stateBlock)))
@@ -232,6 +272,7 @@ namespace
             { x0,         y0 + drawH, 0.0f, 1.0f, 0.0f, 1.0f },
             { x0 + drawW, y0 + drawH, 0.0f, 1.0f, 1.0f, 1.0f },
         };
+        SetPictureRect(y0 + 0.5f, drawH, 0.0f, static_cast<float>(frameH), frameH, false, static_cast<float>(areaH));
 
         DWORD stateBlock = 0;
         if (FAILED(device->CreateStateBlock(D3DSBT_ALL, &stateBlock)))
@@ -245,6 +286,258 @@ namespace
         {
             device->ApplyStateBlock(stateBlock);
             device->DeleteStateBlock(stateBlock);
+        }
+    }
+
+    constexpr unsigned kCanvasFont     = 0x48;
+    constexpr unsigned kCanvasOrgX     = 0x54;
+    constexpr unsigned kCanvasOrgY     = 0x58;
+    constexpr unsigned kCanvasClipX    = 0x5C;
+    constexpr unsigned kCanvasClipY    = 0x60;
+    constexpr unsigned kCanvasCurX     = 0x64;
+    constexpr unsigned kCanvasCurY     = 0x68;
+    constexpr unsigned kCanvasZ        = 0x6C;
+    constexpr unsigned kCanvasCurYL    = 0x74;
+    constexpr unsigned kCanvasColor    = 0x78; // FColor, BGRA
+    constexpr unsigned kCanvasBits     = 0x7C; // bCenter is bit 0
+    constexpr unsigned kCanvasUtil     = 0x94; // FCanvasUtil*, made once by UCanvas::Init
+    constexpr unsigned kCanvasTextSize = 0x80 - kCanvasFont;
+    constexpr unsigned kUtilRI         = 0x1C; // FCanvasUtil::RI, null outside the engine's own frame draw
+    constexpr unsigned kViewportRI     = 0x13C; // set by UViewport::Lock
+
+    // HBINK: FrameNum +0x0C (1-based), FrameRate +0x14, FrameRateDiv +0x18
+    constexpr int kBinkFrameNum = 3, kBinkFrameRate = 5, kBinkFrameRateDiv = 6;
+
+    struct Cue
+    {
+        float start = 0.0f;
+        float end   = 0.0f;
+        bool  top   = false; // {\an7} to {\an9}
+        std::vector<std::wstring> lines;
+    };
+    std::vector<Cue> g_Cues;
+
+    // A bar narrower than this can't hold the text, which then sits inside the picture instead
+    constexpr float kMinSubtitleBar = 40.0f;
+    constexpr float kSubtitleMargin = 8.0f;
+
+    using DrawTextFn     = void(__thiscall*)(void* canvas, const wchar_t* text, unsigned long cr);
+    using TextSizeFn     = void(__cdecl*)(void* canvas, void* font, int* xl, int* yl, const wchar_t* format, ...);
+    using CanvasFlushFn  = void(__thiscall*)(void* util, int force);
+    using FNameCtorFn    = void(__fastcall*)(int* name, void* edx, const wchar_t* text, int findType);
+    using GetLanguageFn  = const wchar_t*(__cdecl*)();
+    DrawTextFn    g_DrawText    = nullptr;
+    TextSizeFn    g_TextSize    = nullptr;
+    CanvasFlushFn g_CanvasFlush = nullptr;
+    FNameCtorFn   g_FNameCtor   = nullptr;
+    GetLanguageFn g_GetLanguage = nullptr;
+
+    float SrtTime(const std::wstring& text)
+    {
+        int h = 0, m = 0, s = 0, ms = 0;
+        if (swscanf_s(text.c_str(), L"%d:%d:%d%*[,.]%d", &h, &m, &s, &ms) != 4)
+            return -1.0f;
+        return h * 3600.0f + m * 60.0f + s + ms / 1000.0f;
+    }
+
+    // The font has no italics or colors, so formatting tags are dropped
+    std::wstring StripTags(const std::wstring& line, bool& top)
+    {
+        std::wstring out;
+        for (size_t i = 0; i < line.size(); ++i)
+        {
+            const wchar_t close = line[i] == L'{' ? L'}' : line[i] == L'<' ? L'>' : 0;
+            const size_t end = close != 0 ? line.find(close, i) : std::wstring::npos;
+            if (end == std::wstring::npos)
+            {
+                out += line[i];
+                continue;
+            }
+            if (line.compare(i, 4, L"{\\an") == 0 && i + 4 < end)
+                top = line[i + 4] >= L'7' && line[i + 4] <= L'9';
+            i = end;
+        }
+        return out;
+    }
+
+    // <video folder>\<language>\<video>.srt, UTF-8
+    std::vector<Cue> LoadSubtitles(const char* videoPath)
+    {
+        std::vector<Cue> cues;
+        if (videoPath == nullptr || g_GetLanguage == nullptr)
+            return cues;
+
+        const std::string video = videoPath;
+        const size_t nameStart = video.find_last_of("\\/") + 1;
+        const std::string stem = video.substr(nameStart, video.find_last_of('.') - nameStart);
+        const std::wstring file = std::wstring(video.begin(), video.begin() + nameStart) + g_GetLanguage() + L"\\" +
+                                  std::wstring(stem.begin(), stem.end()) + L".srt";
+
+        std::ifstream in(file, std::ios::binary);
+        if (!in)
+            return cues;
+        std::string bytes((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        if (bytes.compare(0, 3, "\xEF\xBB\xBF") == 0)
+            bytes.erase(0, 3);
+        std::wstring text(MultiByteToWideChar(CP_UTF8, 0, bytes.data(), static_cast<int>(bytes.size()), nullptr, 0), L'\0');
+        MultiByteToWideChar(CP_UTF8, 0, bytes.data(), static_cast<int>(bytes.size()), text.data(), static_cast<int>(text.size()));
+
+        std::wistringstream lines(text);
+        std::wstring line;
+        bool inCue = false;
+        while (std::getline(lines, line))
+        {
+            if (!line.empty() && line.back() == L'\r')
+                line.pop_back();
+            const size_t arrow = line.find(L"-->");
+            if (arrow != std::wstring::npos)
+            {
+                Cue cue;
+                cue.start = SrtTime(line.substr(0, arrow));
+                cue.end = SrtTime(line.substr(arrow + 3));
+                inCue = cue.start >= 0.0f && cue.end > cue.start;
+                if (inCue)
+                    cues.push_back(cue);
+            }
+            else if (line.empty())
+                inCue = false;
+            else if (inCue)
+                cues.back().lines.push_back(StripTags(line, cues.back().top));
+        }
+        spdlog::info("[FMV] Subtitles: {} cues from {}", cues.size(), Util::WideToUTF8(file));
+        return cues;
+    }
+
+    // ECanvas.SubtitleFont follows the language's font set; plain Canvas has no such property
+    void* SubtitleFont(char* canvas)
+    {
+        static uint16_t s_offset = 0;
+        static bool s_resolved = false;
+        if (!s_resolved && g_FNameCtor != nullptr)
+        {
+            s_resolved = true;
+            int name = 0;
+            g_FNameCtor(&name, nullptr, L"SubtitleFont", 1);
+            char* uclass = *reinterpret_cast<char**>(canvas + 0x24);
+            char* child = uclass ? *reinterpret_cast<char**>(uclass + 0x38) : nullptr;
+            for (int walked = 0; child != nullptr && walked < 4096; ++walked)
+            {
+                if (*reinterpret_cast<int*>(child + 0x20) == name)
+                {
+                    s_offset = *reinterpret_cast<uint16_t*>(child + 0x44);
+                    break;
+                }
+                child = *reinterpret_cast<char**>(child + 0x30);
+            }        }
+        void* font = s_offset != 0 ? *reinterpret_cast<void**>(canvas + s_offset) : nullptr;
+        return font != nullptr ? font : *reinterpret_cast<void**>(canvas + kCanvasFont);
+    }
+
+    // Wrapped at ClipX, so a long line can span several rows
+    int MeasureCanvasText(char* canvas, void* font, const wchar_t* text)
+    {
+        int xl = 0, yl = 0;
+        __try
+        {
+            g_TextSize(canvas, font, &xl, &yl, L"%s", text);
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            yl = 0;
+        }
+        return yl;
+    }
+
+    bool DrawCanvasText(char* canvas, void* util, const wchar_t* text)
+    {
+        __try
+        {
+            g_DrawText(canvas, text, 0);
+            g_CanvasFlush(util, 0);
+            return true;
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER)
+        {
+            return false;
+        }
+    }
+
+    // Timed on the video's own frame counter, so stalls and skips can't desync it
+    void DrawSubtitle(char* canvas)
+    {
+        const int* bink = *reinterpret_cast<int**>(canvas + kCanvasBink);
+        char* util = *reinterpret_cast<char**>(canvas + kCanvasUtil);
+        char* viewport = *reinterpret_cast<char**>(canvas + kCanvasViewport);
+        if (bink == nullptr || util == nullptr || viewport == nullptr || g_DrawText == nullptr || g_TextSize == nullptr
+            || g_CanvasFlush == nullptr || bink[kBinkFrameRate] == 0 || g_Cues.empty() || !g_EnableSubtitles)
+            return;
+        void* ri = *reinterpret_cast<void**>(viewport + kViewportRI);
+
+        const float seconds = (bink[kBinkFrameNum] - 1) * static_cast<float>(bink[kBinkFrameRateDiv]) / bink[kBinkFrameRate];
+        const auto cue = std::find_if(g_Cues.begin(), g_Cues.end(),
+                                      [seconds](const Cue& c) { return seconds >= c.start && seconds < c.end; });
+        if (cue == g_Cues.end() || cue->lines.empty())
+            return;
+        void* font = SubtitleFont(canvas);
+        if (font == nullptr || ri == nullptr)
+            return;
+
+        // Script owns this state between frames
+        uint8_t saved[kCanvasTextSize];
+        std::memcpy(saved, canvas + kCanvasFont, sizeof(saved));
+        *reinterpret_cast<void**>(canvas + kCanvasFont) = font;
+        *reinterpret_cast<float*>(canvas + kCanvasOrgX)  = 0.0f;
+        *reinterpret_cast<float*>(canvas + kCanvasOrgY)  = 0.0f;
+        *reinterpret_cast<float*>(canvas + kCanvasCurX)  = 0.0f;
+        *reinterpret_cast<float*>(canvas + kCanvasCurY)  = 0.0f;
+        *reinterpret_cast<float*>(canvas + kCanvasClipX) = 640.0f;
+        *reinterpret_cast<float*>(canvas + kCanvasClipY) = 480.0f;
+        *reinterpret_cast<float*>(canvas + kCanvasZ)     = 1.0f;
+        *reinterpret_cast<uint32_t*>(canvas + kCanvasBits) |= 1u;
+
+        std::vector<int> heights;
+        int blockH = 0;
+        for (const std::wstring& line : cue->lines)
+        {
+            heights.push_back(MeasureCanvasText(canvas, font, line.c_str()));
+            blockH += heights.back();
+        }
+
+        // In a letterbox bar the block is centered in it; without one it sits just inside the picture
+        float y;
+        if (cue->top)
+            y = g_PictureTop >= kMinSubtitleBar ? (g_PictureTop - blockH) * 0.5f : g_PictureTop + kSubtitleMargin;
+        else if (480.0f - g_PictureBottom >= kMinSubtitleBar)
+            y = g_PictureBottom + (480.0f - g_PictureBottom - blockH) * 0.5f;
+        else
+            y = g_PictureBottom - kSubtitleMargin - blockH;
+
+        void* savedRI = *reinterpret_cast<void**>(util + kUtilRI);
+        *reinterpret_cast<void**>(util + kUtilRI) = ri;
+        bool ok = true;
+        for (size_t i = 0; i < cue->lines.size() && ok; ++i)
+        {
+            for (int pass = 0; pass < 2 && ok; ++pass)
+            {
+                const float shadow = pass == 0 ? 1.0f : 0.0f;
+                *reinterpret_cast<float*>(canvas + kCanvasOrgX)  = shadow;
+                *reinterpret_cast<float*>(canvas + kCanvasOrgY)  = y + shadow;
+                *reinterpret_cast<float*>(canvas + kCanvasCurX)  = 0.0f;
+                *reinterpret_cast<float*>(canvas + kCanvasCurY)  = 0.0f;
+                *reinterpret_cast<float*>(canvas + kCanvasCurYL) = 0.0f;
+                *reinterpret_cast<uint32_t*>(canvas + kCanvasColor) = pass == 0 ? 0xFF000000u : 0xFFFFFFFFu;
+                ok = DrawCanvasText(canvas, util, cue->lines[i].c_str());
+            }
+            y += heights[i];
+        }
+        *reinterpret_cast<void**>(util + kUtilRI) = savedRI;
+        std::memcpy(canvas + kCanvasFont, saved, sizeof(saved));
+
+        static bool s_faultLogged = false;
+        if (!ok && !s_faultLogged)
+        {
+            s_faultLogged = true;
+            spdlog::error("[FMV] Subtitle draw faulted at {:.2f}s", seconds);
         }
     }
 
@@ -274,6 +567,26 @@ namespace
         g_StartVideoHook.thiscall<void>(renderDevice, canvas, posX, posY, centred);
     }
 
+    safetyhook::InlineHook g_OpenVideoHook{};
+    void __fastcall OpenVideo_Hook(char* renderDevice, void* /*edx*/, char* canvas, char* path, int a, int b, int c)
+    {
+        std::string lower = path != nullptr ? path : "";
+        for (char& ch : lower)
+            ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+        g_ZoomableVideo = lower.find("inactivity") == std::string::npos;
+        spdlog::info("[FMV] OpenVideo {} (zoomable={}, letterbox={})", path != nullptr ? path : "<null>", g_ZoomableVideo,
+                     g_LetterboxFMVs);
+        g_OpenVideoHook.thiscall<void>(renderDevice, canvas, path, a, b, c);
+        // After the original: it closes the previous video first, and CloseVideo clears the cues
+        g_Cues = LoadSubtitles(path);
+    }
+
+    void CacheSettings(void* /*playerController*/)
+    {
+        g_LetterboxFMVs = ScriptBoolReader::Read(kLetterboxBool);
+        g_EnableSubtitles = ScriptBoolReader::Read(kSubtitlesBool);
+    }
+
     safetyhook::InlineHook g_CloseVideoHook{};
     void __fastcall CloseVideo_Hook(char* renderDevice, void* /*edx*/, char* canvas)
     {
@@ -285,6 +598,7 @@ namespace
             g_LargeVideoCanvas = nullptr;
         }
         g_FullscreenTextureVideo = false;
+        g_Cues.clear();
         ReleaseFrame();
     }
 
@@ -300,6 +614,9 @@ namespace
             StretchFrame(device, canvas);
         else if (g_FullscreenTextureVideo)
             DrawTextureVideo(device, canvas);
+        else
+            return;
+        DrawSubtitle(canvas);
     }
 }
 
@@ -313,6 +630,12 @@ void FMV::Initialize()
         { "85 F6 0F 84 ? ? ? ? 8B 0D ? ? ? ? 8B 41 30 8D 71 30",   "Ending video SETRES 640x480" },
         { "85 F6 0F 84 ? ? ? ? 66 83 3D ? ? ? ? 00 74 ? 68",       "Credits SETRES restore" },
     };
+
+    g_LetterboxFMVs = bLetterboxFMVs != 0;
+    g_EnableSubtitles = bEnableSubtitles != 0;
+    ScriptBoolReader::RegisterBool(kLetterboxBool, g_LetterboxFMVs);
+    ScriptBoolReader::RegisterBool(kSubtitlesBool, g_EnableSubtitles);
+    ScriptBoolReader::RegisterPerFrameCallback(&CacheSettings);
 
     int patched = 0;
     for (const Site& site : sites)
@@ -359,6 +682,15 @@ void FMV::InitD3DDrvHooks()
         hooks += g_DisplayVideoHook ? 1 : 0;
     }
 
+    g_DrawText = reinterpret_cast<DrawTextFn>(GetProcAddress(g_GameDLLs.Engine, "?DrawTextC@UCanvas@@UAEXPBGK@Z"));
+    g_TextSize = reinterpret_cast<TextSizeFn>(GetProcAddress(g_GameDLLs.Engine, "?WrappedStrLenf@UCanvas@@UAAXPAVUFont@@AAH1PBGZZ"));
+    g_CanvasFlush = reinterpret_cast<CanvasFlushFn>(GetProcAddress(g_GameDLLs.Engine, "?Flush@FCanvasUtil@@QAEXH@Z"));
+    g_FNameCtor = reinterpret_cast<FNameCtorFn>(GetProcAddress(g_GameDLLs.Core, "??0FName@@QAE@PBGW4EFindName@@@Z"));
+    g_GetLanguage = reinterpret_cast<GetLanguageFn>(GetProcAddress(g_GameDLLs.Core, "?GetLanguage@UObject@@SAPBGXZ"));
+    spdlog::info("[FMV] Subtitle exports: DrawTextC={} WrappedStrLenf={} Flush={} FName={} GetLanguage={}",
+                 g_DrawText != nullptr, g_TextSize != nullptr, g_CanvasFlush != nullptr, g_FNameCtor != nullptr,
+                 g_GetLanguage != nullptr);
+
     g_PrepareTexture = reinterpret_cast<PrepareTextureFn>(
         GetProcAddress(g_GameDLLs.D3DDrv, "?PrepareTexture@UD3DRenderDevice@@QAEPAVUTexture@@HH@Z"));
     if (HMODULE bink = GetModuleHandleW(L"binkw32.dll"))
@@ -370,13 +702,19 @@ void FMV::InitD3DDrvHooks()
         hooks += g_StartVideoHook ? 1 : 0;
     }
     if (void* fn = reinterpret_cast<void*>(
+            GetProcAddress(g_GameDLLs.D3DDrv, "?OpenVideo@UD3DRenderDevice@@UAEXPAVUCanvas@@PADHHH@Z")))
+    {
+        g_OpenVideoHook = safetyhook::create_inline(fn, &OpenVideo_Hook);
+        hooks += g_OpenVideoHook ? 1 : 0;
+    }
+    if (void* fn = reinterpret_cast<void*>(
             GetProcAddress(g_GameDLLs.D3DDrv, "?CloseVideo@UD3DRenderDevice@@UAEXPAVUCanvas@@@Z")))
     {
         g_CloseVideoHook = safetyhook::create_inline(fn, &CloseVideo_Hook);
         hooks += g_CloseVideoHook ? 1 : 0;
     }
 
-    const bool ok = hooks == 5 && g_PrepareTexture != nullptr && g_BinkCopyToBuffer != nullptr;
-    spdlog::log(ok ? spdlog::level::info : spdlog::level::warn, "[FMV] Initialized ({}/5 hooks, PrepareTexture={}, BinkCopyToBuffer={})",
+    const bool ok = hooks == 6 && g_PrepareTexture != nullptr && g_BinkCopyToBuffer != nullptr;
+    spdlog::log(ok ? spdlog::level::info : spdlog::level::warn, "[FMV] Initialized ({}/6 hooks, PrepareTexture={}, BinkCopyToBuffer={})",
                 hooks, g_PrepareTexture != nullptr, g_BinkCopyToBuffer != nullptr);
 }

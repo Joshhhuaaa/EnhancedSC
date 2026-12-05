@@ -256,6 +256,7 @@ var(Enhanced) config bool bLODDistance;
 var(Enhanced) config bool bPauseOnFocusLoss;
 var(Enhanced) config bool bAchievementSupport;
 var(Enhanced) config bool bAchievementNotifications;
+var(Enhanced) config bool bLetterboxFMVs; // Joshua - If disabled, zooms 640x480 FMVs on wider aspect ratios and hides their black bars
 
 enum EAnisotropicFiltering
 {
