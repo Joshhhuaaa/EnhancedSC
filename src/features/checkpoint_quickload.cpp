@@ -32,8 +32,6 @@ namespace
 
     SafetyHookInline g_hkAEPlayerControllerTick = {};
 
-    void* g_LastSeenPC = nullptr;
-
     int          g_LoadDeferRemaining = 0;
     void*        g_PendingLoadEngine  = nullptr;
     void*        g_PendingLoadPC      = nullptr;
@@ -224,8 +222,6 @@ namespace
 
     int __fastcall AEPlayerControllerTickHook(void* self, void* edx, int a2, int a3)
     {
-        g_LastSeenPC = self;
-
         // Before ScriptBoolReader: its callbacks read through the enum reader's cached PC, which would
         // otherwise still be the destroyed previous PC for one tick after a level transition
         ScriptEnumReader::OnTick(self);
@@ -266,8 +262,6 @@ namespace
             return g_hkUGameEngineExec.unsafe_fastcall<int>(self, edx, cmd, out);
 
         void* pc = GetActivePlayerController(self);
-        if (pc == nullptr && g_LastSeenPC != nullptr)
-            pc = g_LastSeenPC;
 
         // Same format as the menu's load command
         wchar_t modified[200];
