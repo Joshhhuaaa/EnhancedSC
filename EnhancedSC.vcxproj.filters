@@ -221,6 +221,9 @@
     <ClCompile Include="src\features\hohfu_camera.cpp">
       <Filter>Features</Filter>
     </ClCompile>
+    <ClCompile Include="src\features\bsp_wireframe.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
     <ClCompile Include="src\features\btw_throw.cpp">
       <Filter>Features</Filter>
     </ClCompile>
@@ -488,6 +491,9 @@
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\hohfu_camera.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\bsp_wireframe.hpp">
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\btw_throw.hpp">

@@ -62,6 +62,7 @@
 #include "glow_resolution.hpp"
 #include "shadow_resolution.hpp"
 #include "thermal_backdrop.hpp"
+#include "bsp_wireframe.hpp"
 #include "stale_lightmap.hpp"
 #include "fog_echelon_lights.hpp"
 #include "font_import.hpp"
@@ -204,6 +205,7 @@ void InitializeSubsystems()
         INITIALIZE(CrashDialog::Initialize());
         INITIALIZE(VisionGrain::Initialize());
         INITIALIZE(ThermalBackdrop::Initialize());
+        INITIALIZE(BspWireframe::Initialize());
         INITIALIZE(StaleLightmap::Initialize());
         INITIALIZE(FogEchelonLights::Initialize());
         INITIALIZE(TextureTick::Initialize());
