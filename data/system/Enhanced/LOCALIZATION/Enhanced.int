@@ -197,6 +197,7 @@ HorizontalLifeBar=Horizontal Life Bar
 PS2HUD=PS2 HUD
 InvertInteractionList=Invert Interaction List
 LetterboxCinematics=Letterbox Cinematics
+LetterboxFMVs=Letterbox FMVs
 FontType=Font Type
 FontType_PC=PC
 FontType_Xbox=Xbox

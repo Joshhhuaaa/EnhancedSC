@@ -196,6 +196,7 @@ HorizontalLifeBar=Barra della vita orizzontale
 PS2HUD=HUD PS2
 InvertInteractionList=Lista di Interazione Invertita
 LetterboxCinematics=Barre nere nei filmati
+LetterboxFMVs=Barre nere nei video
 FontType=Tipo di font
 FontType_PC=PC
 FontType_Xbox=Xbox
