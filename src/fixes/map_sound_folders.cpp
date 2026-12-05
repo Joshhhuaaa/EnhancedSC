@@ -2,6 +2,7 @@
 #include "map_sound_folders.hpp"
 #include "script_bool_reader.hpp"
 #include "subtitles.hpp"
+#include "achievement_overlay.hpp"
 
 #include "helper.hpp"
 #include "hook_dlls.hpp"
@@ -364,6 +365,7 @@ namespace
     void* __fastcall LoadMap_Detour(void* thisptr, void* edx, void* furl, void* error)
     {
         ScriptBoolReader::Invalidate();
+        AchievementOverlay::OnLevelChange();
         g_folderPrioritized = false;
         g_soundMapName[0]    = '\0';
 

@@ -1415,6 +1415,12 @@ bool AchievementOverlay::IsCapturingInput()
     return InputBlocked();
 }
 
+// Loading screens still Present after the old level's PlayerController is freed
+void AchievementOverlay::OnLevelChange()
+{
+    g_playerController = nullptr;
+}
+
 void AchievementOverlay::Initialize()
 {
     RegisterNative();
