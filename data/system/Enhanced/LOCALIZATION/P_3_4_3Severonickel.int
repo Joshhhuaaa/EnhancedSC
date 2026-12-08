@@ -60,9 +60,9 @@ Speech_0003L=MAFIOSO 1 - I'm heading back downstairs.
 
 [P_3_4_3_Sev_Masse]
 Speech_0001L=MASSE - Ahhh!!
-Speech_0002L=FISHER - Be smart, you might live.
+Speech_0002L=FISHER - Be smart, and you might live.
 Speech_0003L=MASSE - Who are...
-Speech_0004L=FISHER - Shut it. I want you to launch the Pickett Gap program. I shoot on one. Four. Three. Two.
+Speech_0004L=FISHER - Shut up. I want you to launch the Pickett Gap program.|5.0|FISHER - I shoot on one.|7.0|FISHER - Four.|8.5|FISHER - Three.|10.0|FISHER - Two.
 Speech_0005L=MASSE - It's done! It's running!
 Speech_0007L=MASSE - Huh? Who's there? This is my office. It's off limits.
 Speech_0008L=MASSE - I must be letting Nikoladze make me paranoid.

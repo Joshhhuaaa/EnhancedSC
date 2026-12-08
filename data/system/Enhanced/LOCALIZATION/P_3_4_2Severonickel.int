@@ -13,7 +13,7 @@ Speech_0001L=SPETSNAZ - Alekseevich? How close is he?...What sort of stories?...
 Speech_0001L=SPETSNAZ - Vasya!
 Speech_0002L=TECHNICIAN - What?
 Speech_0003L=SPETSNAZ - I hooked up the generator cable!
-Speech_0004L=TECHNICIAN - What?
+Speech_0004L=TECHNICIAN - You what?
 Speech_0005L=SPETSNAZ - The cable! For the uninteruptible power supply!
 Speech_0006L=TECHNICIAN - I can't hear you!
 Speech_0007L=SPETSNAZ - The generator is hooked up to the UPS!
@@ -24,11 +24,11 @@ Note_0001L=A cable connects the UPS at one end, with the back-up generator at th
 Speech_0001L=FISHER - Hello, Vasya.
 Speech_0002L=TECHNICIAN - Who...who are you?
 Speech_0003L=FISHER - I want you to tell me about the UPS.
-Speech_0004L=TECHNICIAN - The...the Uniterruptable Power Supply?
+Speech_0004L=TECHNICIAN - The uninterruptible power supply?
 Speech_0005L=FISHER - What's it for?
-Speech_0006L=TECHNICIAN - Communications. It protects the satellite dish from power spikes. Last week we had to power the dish directly from the generator while we tested the alarm system. A power surge completely burnt out the dishes microwave transistors. Took two days to repair.
+Speech_0006L=TECHNICIAN - Communications. It protects the satellite dish from power spikes.|4.75|TECHNICIAN - Last week we had to power the dish directly from the generator while we tested the alarm system.|11.50|TECHNICIAN - A power surge completely burnt out the dishes microwave transistors. Took two days to repair.
 Speech_0008L=FISHER - And the UPS will keep that from happening again?
-Speech_0009L=TECHNICIAN - Y...yes.
+Speech_0009L=TECHNICIAN - Y...yes. And we assigned the idiot who sounded the alarm to stand watch over the emergency kill switch for the dish.
 Speech_0016L=FISHER - Thank you.
 
 [P_3_4_2_Sev_AlekseevichExit]
@@ -52,8 +52,8 @@ Speech_0023L=FISHER - Then why send me in? That's what God invented smart missil
 Speech_0024L=LAMBERT - Because we need to retrieve a sample of Masse's code. You've got the objectives on your OPSAT. Be good.
 Goal_0035L=Deactivate the UPS that protects the Satellite dish from power surges.
 Goal_0052L=Deactivate the UPS
-Goal_0036L=Activate the portable back-up generator to cause a power surge that will destoy the Satellite dish.
-Goal_0053L=Activate the back-up generator
+Goal_0036L=Activate the portable backup generator to cause a power surge that will destoy the Satellite dish.
+Goal_0053L=Activate the backup generator
 Speech_0026L=LAMBERT - Fisher, Grim has a plan for taking out the satellite dish.
 Speech_0027L=FISHER - Way ahead of you. The UPS?
 Speech_0028L=GRIMSDOTTIR - Right. So that it looks like an accident.
@@ -81,7 +81,7 @@ Speech_0069L=ALEKSEEVICH - Attention, this is Colonel Alekseevich, acting comman
 Speech_0070L=LAMBERT - My God, Fisher! Have you gone insane? The mission's over.
 
 [P_3_4_2_Sev_MassePanic]
-Speech_0005L=MASSE - Crap crap crap! Just stay out of my way. Shoo! Shoo! You incompetent buffoons. Crap. I can't think surrounded by you drooling troglodyte communists.
+Speech_0005L=MASSE - Crap crap crap! Just stay out of my way. Shoo! Shoo! You incompetent buffoons.|7.0|MASSE - Crap. I can't think surrounded by you drooling troglodyte communists.
 Speech_0006L=SPETSNAZ - Idi na khuy.
 Speech_0007L=MASSE - What? What was that Nikolai? Did you say something?
 Speech_0008L=SPETSNAZ - Nothing.
