@@ -1,0 +1,53 @@
+1
+00:00:05,250 --> 00:00:11,400
+{\pos(320,376)}ODELL - A collective sigh of relief, as the US
+return to a state of amicable diplomacy with China.
+
+2
+00:00:11,450 --> 00:00:16,370
+{\pos(320,376)}ODELL - The swift action of the CIA and Chinese
+intelligence revealed a splinter faction
+
+3
+00:00:16,390 --> 00:00:21,560
+{\pos(320,376)}ODELL - of the Chinese Military covertly
+supporting the Georgian Information Crisis.
+
+4
+00:00:21,990 --> 00:00:27,200
+{\pos(320,376)}ODELL - ...declaring a national day of mourning
+for those lost in the Georgian Information Crisis.
+
+5
+00:00:27,690 --> 00:00:32,540
+{\pos(320,376)}ODELL - ...confirms the consummate defeat
+of Kombayn Nikoladze's cyber warriors.
+
+6
+00:00:32,790 --> 00:00:36,530
+{\pos(320,376)}ODELL - The acts of information
+terrorism have come to an end.
+
+7
+00:00:36,550 --> 00:00:41,410
+{\pos(320,376)}ODELL - And in a ceremony later today, President
+Bowers will be issuing an official "thanks"
+
+8
+00:00:41,430 --> 00:00:48,120
+{\pos(320,376)}ODELL - to the CIA, FBI, and US Special Forces
+for their role in bringing an end to the crisis.
+
+9
+00:00:48,350 --> 00:00:53,740
+{\pos(320,376)}ODELL - Though his whereabouts are still unknown,
+Kombayn Nikoladze is essentially powerless.
+
+10
+00:00:53,930 --> 00:00:58,530
+{\pos(320,376)}BOWERS - We have torn off the scorpion's
+claws, we have severed his tail,
+
+11
+00:00:58,550 --> 00:01:01,180
+{\pos(320,376)}BOWERS - and he cannot stay hidden for long.

@@ -1,0 +1,29 @@
+1
+00:00:00,970 --> 00:00:04,860
+{\pos(320,376)}ODELL - Since the unexplained
+interruption of the webcast executions,
+
+2
+00:00:05,070 --> 00:00:09,100
+{\pos(320,376)}ODELL - no information of the captured
+American soldiers has surfaced.
+
+3
+00:00:09,510 --> 00:00:15,900
+{\pos(320,376)}ODELL - ...has instated a complete media blackout
+regarding diplomatic negotiations between the US and China.
+
+4
+00:00:16,050 --> 00:00:23,400
+{\pos(320,376)}ODELL - Authorities warn of the very real possibility of
+Georgian mercenaries releasing falsified news reports.
+
+5
+00:00:23,570 --> 00:00:30,620
+{\pos(320,376)}ODELL - ...the possibility that China was in any way involved
+in the still unconfirmed execution of American soldiers.
+
+6
+00:00:31,010 --> 00:00:35,440
+{\pos(320,376)}ODELL - ...in the hope that the crisis can
+be averted before leading to World War.
