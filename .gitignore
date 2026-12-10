@@ -8,7 +8,9 @@
 !data/[Ss]ystem/
 [Tt]extures/*
 ![Tt]extures/[Ff]ont/
-[Vv]ideos
+**/[Vv]ideos/**
+!**/[Vv]ideos/**/
+!**/[Vv]ideos/**/*.srt
 
 */.vs/*
 .vscode/

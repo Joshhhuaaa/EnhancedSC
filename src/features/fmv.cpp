@@ -37,11 +37,15 @@ namespace
     // Where the picture was drawn in the canvas's 480-unit space, without the stock videos' baked-in bars
     float g_PictureTop    = 0.0f;
     float g_PictureBottom = 480.0f;
+    float g_RowOrigin     = 0.0f; // video frame row 0, so {\pos} follows the picture through zoom
+    float g_RowScale      = 1.0f;
 
     void SetPictureRect(float y0, float drawH, float shownTop, float shownRows, int videoH, bool bakedBars, float screenH)
     {
         const float bar = bakedBars ? (kStockVideoHeight - kStockPictureHeight) / 2.0f : 0.0f;
         const float scale = drawH / shownRows;
+        g_RowOrigin     = (y0 - shownTop * scale) * 480.0f / screenH;
+        g_RowScale      = scale * 480.0f / screenH;
         g_PictureTop    = (y0 + ((std::max)(bar, shownTop) - shownTop) * scale) * 480.0f / screenH;
         g_PictureBottom = (y0 + ((std::min)(videoH - bar, shownTop + shownRows) - shownTop) * scale) * 480.0f / screenH;
     }
@@ -313,6 +317,7 @@ namespace
         float start = 0.0f;
         float end   = 0.0f;
         bool  top   = false; // {\an7} to {\an9}
+        float posY  = -1.0f; // {\pos(x,y)}: y is the video frame row under the text, unless a letterbox bar can hold it
         std::vector<std::wstring> lines;
     };
     std::vector<Cue> g_Cues;
@@ -341,7 +346,7 @@ namespace
     }
 
     // The font has no italics or colors, so formatting tags are dropped
-    std::wstring StripTags(const std::wstring& line, bool& top)
+    std::wstring StripTags(const std::wstring& line, Cue& cue)
     {
         std::wstring out;
         for (size_t i = 0; i < line.size(); ++i)
@@ -354,7 +359,9 @@ namespace
                 continue;
             }
             if (line.compare(i, 4, L"{\\an") == 0 && i + 4 < end)
-                top = line[i + 4] >= L'7' && line[i + 4] <= L'9';
+                cue.top = line[i + 4] >= L'7' && line[i + 4] <= L'9';
+            float x = 0.0f;
+            swscanf_s(line.c_str() + i, L"{\\pos(%f,%f)", &x, &cue.posY);
             i = end;
         }
         return out;
@@ -402,7 +409,7 @@ namespace
             else if (line.empty())
                 inCue = false;
             else if (inCue)
-                cues.back().lines.push_back(StripTags(line, cues.back().top));
+                cues.back().lines.push_back(StripTags(line, cues.back()));
         }
         spdlog::info("[FMV] Subtitles: {} cues from {}", cues.size(), Util::WideToUTF8(file));
         return cues;
@@ -509,6 +516,8 @@ namespace
             y = g_PictureTop >= kMinSubtitleBar ? (g_PictureTop - blockH) * 0.5f : g_PictureTop + kSubtitleMargin;
         else if (480.0f - g_PictureBottom >= kMinSubtitleBar)
             y = g_PictureBottom + (480.0f - g_PictureBottom - blockH) * 0.5f;
+        else if (cue->posY >= 0.0f)
+            y = g_RowOrigin + cue->posY * g_RowScale - blockH;
         else
             y = g_PictureBottom - kSubtitleMargin - blockH;
 

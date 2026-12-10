@@ -1,0 +1,103 @@
+1
+00:00:00,950 --> 00:00:04,530
+{\pos(320,376)}ODELL - Failure at the Red Bear Army
+Community Hospital in Mississippi
+
+2
+00:00:04,550 --> 00:00:08,140
+{\pos(320,376)}ODELL - resulted in 17 deaths and over 30 injuries.
+
+3
+00:00:08,390 --> 00:00:13,080
+{\pos(320,376)}ODELL - Both county electricity and backup
+generators were destroyed, leaving...
+
+4
+00:00:13,570 --> 00:00:16,010
+{\pos(320,376)}ODELL - ...military train traveling to Norfolk, Virginia,
+
+5
+00:00:16,030 --> 00:00:18,150
+{\pos(320,376)}ODELL - collided with a commuter rail line
+
+6
+00:00:18,170 --> 00:00:21,720
+{\pos(320,376)}ODELL - after an apparent failure
+of its automated routing system.
+
+7
+00:00:22,030 --> 00:00:25,710
+{\pos(320,376)}ODELL - The US military has not released
+the contents of the train's cargo,
+
+8
+00:00:25,730 --> 00:00:31,240
+{\pos(320,376)}ODELL - though federal authorities have evacuated
+a 20-mile radius surrounding the wreckage.
+
+9
+00:00:31,670 --> 00:00:38,270
+{\pos(320,376)}ODELL - ...though no official death toll has been given,
+initial reports indicate the deaths of over 40 enlisted men.
+
+10
+00:00:38,290 --> 00:00:42,080
+{\pos(320,376)}ODELL - Potential civilian casualties
+are believed to be much lower.
+
+11
+00:00:42,210 --> 00:00:48,800
+{\pos(320,376)}GENERAL - Newspapers talking about cyberterrorism,
+an information crisis, information warfare.
+
+12
+00:00:49,150 --> 00:00:55,080
+{\pos(320,376)}GENERAL - Call it what you will, but realize that
+no American is safe until we mobilize our army.
+
+13
+00:00:55,390 --> 00:01:02,090
+{\pos(320,376)}ODELL - Rescue workers, their information grid entirely
+disabled, were unable to respond to the crash for nearly an hour.
+
+14
+00:01:02,110 --> 00:01:04,760
+{\pos(320,376)}ODELL - Injuries became fatalities, as...
+
+15
+00:01:04,930 --> 00:01:08,760
+{\pos(320,376)}ODELL - ...to Kombayn Nikoladze, the
+Georgian president still in hiding.
+
+16
+00:01:08,870 --> 00:01:13,660
+{\pos(320,376)}ODELL - Though his first wave of
+cyberterrorism focused on military targets,
+
+17
+00:01:13,730 --> 00:01:18,600
+{\pos(320,376)}ODELL - intelligence proposes that a large-scale
+civilian target could just as easily...
+
+18
+00:01:18,830 --> 00:01:22,140
+{\pos(320,376)}BOWERS - We have faced terror before and triumphed.
+
+19
+00:01:22,390 --> 00:01:27,000
+{\pos(320,376)}BOWERS - I promise here to the American
+people that we will triumph again.
+
+20
+00:01:27,330 --> 00:01:32,190
+{\pos(320,376)}BOWERS - Earth is too small a place for
+the perpetrators of these acts to hide.
+
+21
+00:01:32,210 --> 00:01:36,900
+{\pos(320,376)}BOWERS - The United States and her allies
+will enact a justice that is swift,
+
+22
+00:01:36,910 --> 00:01:38,760
+{\pos(320,376)}BOWERS - true, and absolute.

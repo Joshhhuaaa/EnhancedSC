@@ -1,0 +1,194 @@
+1
+00:00:08,090 --> 00:00:09,670
+FISHER - How much longer is this going to take?
+
+2
+00:00:09,690 --> 00:00:10,990
+WILKES - Your daughter's on the line.
+
+3
+00:00:11,010 --> 00:00:12,350
+WILKES - Just running the encryption.
+
+4
+00:00:12,370 --> 00:00:13,740
+GRIMSDOTTIR - Black hell!
+
+5
+00:00:13,770 --> 00:00:14,860
+FISHER - What's up, Grim?
+
+6
+00:00:14,950 --> 00:00:16,510
+GRIMSDOTTIR - The data you glommed off the rig.
+
+7
+00:00:16,530 --> 00:00:21,350
+GRIMSDOTTIR - There's no way the Georgians could have
+gotten this much intel without a man inside the CIA.
+
+8
+00:00:21,370 --> 00:00:22,660
+WILKES - Fisher, you're up.
+
+9
+00:00:25,890 --> 00:00:26,530
+SARAH - Dad?
+
+10
+00:00:26,550 --> 00:00:27,730
+FISHER - Sarah. Hi.
+
+11
+00:00:27,750 --> 00:00:28,750
+SARAH - Where are you?
+
+12
+00:00:28,770 --> 00:00:29,730
+FISHER - On my way home.
+
+13
+00:00:29,750 --> 00:00:32,010
+SARAH - I thought you were going to call last week.
+
+14
+00:00:32,030 --> 00:00:34,390
+FISHER - Something came up. I'm... sorry.
+
+15
+00:00:34,410 --> 00:00:35,720
+SARAH - That's all right.
+
+16
+00:00:35,750 --> 00:00:36,850
+SARAH - Were you in Georgia?
+
+17
+00:00:36,870 --> 00:00:38,870
+FISHER - Honey, you know I can't answer that.
+
+18
+00:00:38,890 --> 00:00:40,190
+SARAH - Yeah, I know.
+
+19
+00:00:40,210 --> 00:00:42,520
+SARAH - I was just watching it on TV... ah!
+
+20
+00:00:43,650 --> 00:00:44,500
+FISHER - Sarah?
+
+21
+00:00:44,830 --> 00:00:45,680
+FISHER - Sarah!
+
+22
+00:01:01,090 --> 00:01:03,430
+FISHER - Grimsdottir! Wilkes! You okay?
+
+23
+00:01:03,450 --> 00:01:05,090
+GRIMSDOTTIR - I think so.
+
+24
+00:01:05,110 --> 00:01:06,850
+PILOT - Hope everybody's all right back there.
+
+25
+00:01:06,870 --> 00:01:08,670
+PILOT - We just had a faulty collision warning.
+
+26
+00:01:08,690 --> 00:01:10,490
+PILOT - I've never seen anything like it.
+
+27
+00:01:10,510 --> 00:01:12,540
+PILOT - Entire HUD went haywire.
+
+28
+00:01:12,850 --> 00:01:14,470
+FISHER - Anybody have a line back to Third Echelon?
+
+29
+00:01:14,490 --> 00:01:15,310
+LAMBERT - I'm here, Fisher.
+
+30
+00:01:15,330 --> 00:01:17,260
+FISHER - What the hell's going on?
+
+31
+00:01:17,290 --> 00:01:19,350
+LAMBERT - Nikoladze just declared war on the US.
+
+32
+00:01:19,470 --> 00:01:20,150
+FISHER - What?
+
+33
+00:01:20,170 --> 00:01:23,010
+LAMBERT - The Georgians hit our
+communications, transportation, power grids.
+
+34
+00:01:23,030 --> 00:01:25,960
+LAMBERT - We still don't know how extensive the damage is.
+
+35
+00:01:26,050 --> 00:01:27,250
+FISHER - What's our defense?
+
+36
+00:01:27,270 --> 00:01:28,110
+FISHER - What are we doing?
+
+37
+00:01:28,130 --> 00:01:29,480
+LAMBERT - What do we have?
+
+38
+00:01:29,710 --> 00:01:31,310
+LAMBERT - Nikoladze caught us with our pants down.
+
+39
+00:01:31,330 --> 00:01:33,630
+LAMBERT - All we've got is the
+laptop you pulled off the oil rig.
+
+40
+00:01:33,650 --> 00:01:34,370
+FISHER - My daughter.
+
+41
+00:01:34,390 --> 00:01:35,350
+LAMBERT - I know, I know.
+
+42
+00:01:35,370 --> 00:01:37,490
+LAMBERT - I've got people heading over there.
+
+43
+00:01:37,510 --> 00:01:39,330
+LAMBERT - This whole country's a mess.
+
+44
+00:01:39,350 --> 00:01:40,670
+FISHER - I need to see Sarah.
+
+45
+00:01:40,690 --> 00:01:42,610
+LAMBERT - You know what you need to do.
+
+46
+00:01:42,630 --> 00:01:44,460
+LAMBERT - We're helpless until we find Nikoladze.
+
+47
+00:01:44,690 --> 00:01:46,130
+LAMBERT - You're heading for the CIA.
+
+48
+00:01:46,150 --> 00:01:48,220
+LAMBERT - Your mission just became critical.

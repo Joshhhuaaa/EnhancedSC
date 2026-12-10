@@ -1,0 +1,126 @@
+1
+00:00:08,050 --> 00:00:09,480
+WILKES - What's that you're reading?
+
+2
+00:00:09,910 --> 00:00:11,720
+FISHER - Flash notes on the US soldiers.
+
+3
+00:00:11,770 --> 00:00:13,370
+FISHER - How's that connection coming?
+
+4
+00:00:13,390 --> 00:00:14,730
+WILKES - I don't think Sarah's home.
+
+5
+00:00:14,750 --> 00:00:15,370
+LAMBERT - Fisher.
+
+6
+00:00:15,390 --> 00:00:16,010
+FISHER - Lambert?
+
+7
+00:00:16,030 --> 00:00:19,150
+LAMBERT - You're going to be signal-hunting
+the next couple of missions.
+
+8
+00:00:19,170 --> 00:00:24,480
+LAMBERT - We traced the data stream as far as a nuclear
+power plant called Nadezhda, but we lose it there.
+
+9
+00:00:24,510 --> 00:00:25,360
+FISHER - Encryption?
+
+10
+00:00:25,510 --> 00:00:29,290
+LAMBERT - Partly. But it has more to do
+with the nature of Nikoladze's network.
+
+11
+00:00:29,310 --> 00:00:34,570
+LAMBERT - It's been cobbled together from
+microwave relays, local lines, line-of-sight stuff,
+
+12
+00:00:34,590 --> 00:00:36,050
+LAMBERT - anything they could find.
+
+13
+00:00:36,070 --> 00:00:38,890
+LAMBERT - I'll come back with more
+details once you're on the ground.
+
+14
+00:00:38,910 --> 00:00:40,040
+FISHER - What do you got?
+
+15
+00:00:40,130 --> 00:00:41,650
+WILKES - No answer, man.
+
+16
+00:00:41,670 --> 00:00:43,760
+WILKES - Here, you can leave a message.
+
+17
+00:00:43,990 --> 00:00:48,260
+SARAH - Hi, we can't come to the phone right
+now, so please leave a message. Thanks.
+
+18
+00:00:48,630 --> 00:00:49,480
+FISHER - Sarah?
+
+19
+00:00:50,110 --> 00:00:52,320
+FISHER - Sarah, if you're there, pick up.
+
+20
+00:00:53,830 --> 00:00:56,880
+FISHER - This is Fisher... I mean, Dad.
+
+21
+00:00:57,710 --> 00:01:00,960
+FISHER - I'm just checking up on you. I'm sure you're fine.
+
+22
+00:01:01,630 --> 00:01:03,600
+FISHER - It was real good to see you.
+
+23
+00:01:04,250 --> 00:01:07,340
+FISHER - You can leave me a message
+at my office when you get this.
+
+24
+00:01:08,610 --> 00:01:10,820
+FISHER - Just let me know you're doing all right.
+
+25
+00:01:13,270 --> 00:01:14,120
+FISHER - Bye.
+
+26
+00:01:14,390 --> 00:01:16,430
+WILKES - Fisher, you sweet talker.
+
+27
+00:01:16,450 --> 00:01:17,500
+FISHER - Shut up, Wilkes.
+
+28
+00:01:18,310 --> 00:01:19,160
+WILKES - Sorry.
+
+29
+00:01:19,810 --> 00:01:21,670
+WILKES - You might want to grab hold of something.
+
+30
+00:01:21,690 --> 00:01:23,900
+WILKES - Looks like we're flying into a storm.
