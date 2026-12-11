@@ -55,6 +55,9 @@ UPSSwitch:
     Log("The UPS has been disabled");
     ChangeVariableValue(V3_4_2Severonickel(Level.VarObject).UPSOff, 1, PEDVMT_SetTo);
     GoalCompleted('UPS');
+    // Joshua - Alekseevich becomes active from the switch object instead of the volumes
+    ToggleGroupAI(true, 'Alekseevich', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+    SendPatternEvent('LambertAI', 'AlexIsComing');
     Jump('DishCheck');
 // cazzhmir - Vasilii explains how to disable the dish, so his interrogation counts alongside the two switches
 DishCheck:
