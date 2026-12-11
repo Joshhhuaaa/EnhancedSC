@@ -97,8 +97,6 @@ Goal_0077L=Désactivez l’ASC protégeant l’antenne satellite des sautes de tension
 Goal_0078L=Désactivez l’ASC.
 Goal_0079L=Activez le générateur de secours portable afin de causer une surtension qui détruira l’antenne satellite.
 Goal_0080L=Activez le générateur de secours.
-Note_0081L=Un câble relient l’ASC au générateur de secours.
-Note_0082L=Le code de la porte de la salle de contrôle est le suivant : 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT- D'après le GPS, vous êtes presque en position.
