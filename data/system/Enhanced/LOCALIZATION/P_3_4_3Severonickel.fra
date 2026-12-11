@@ -84,9 +84,21 @@ Speech_0001L=INTERCEPT - Colonel Alekseevich wants to know if our Surface-to-Air
 Speech_0002L=INTERCEPT - They're fine. We have a sniper tower overlooking both of them.
 Speech_0003L=INTERCEPT - Copy that.
 
-
-
 [P_3_4_3_Sev_StairPatrol]
+
+[P_3_4_3_Sev_SubspaceConduit]
+Goal_0071L=Interrogez le technicien qui sait comment mettre hors service l’antenne satellite de Severonickel.
+Goal_0072L=Interrogez le technicien responsable du satellite.
+Goal_0073L=Ne déclenchez aucune alarme avant de mettre l’ASC hors service.
+Goal_0074L=Ne déclenchez aucune alarme.
+Goal_0075L=Localisez Phillip Masse, le programmeur.
+Goal_0076L=Localisez Phillip Masse
+Goal_0077L=Désactivez l’ASC protégeant l’antenne satellite des sautes de tension.
+Goal_0078L=Désactivez l’ASC.
+Goal_0079L=Activez le générateur de secours portable afin de causer une surtension qui détruira l’antenne satellite.
+Goal_0080L=Activez le générateur de secours.
+Note_0081L=Un câble relient l’ASC au générateur de secours.
+Note_0082L=Le code de la porte de la salle de contrôle est le suivant : 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT- D'après le GPS, vous êtes presque en position.
