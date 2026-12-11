@@ -77,7 +77,6 @@ InitGoals:
     Log("Sams starting state.");
     AddGoal('COOPMASSE', "", 1, "", "P_3_4_3_Sev_LambertComms", "Goal_0023L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_LambertComms", "Goal_0061L", "Localization\\P_3_4_3Severonickel");
     AddGoal('ALEKS', "", 10, "", "P_3_4_3_Sev_LambertComms", "Goal_0056L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_LambertComms", "Goal_0062L", "Localization\\P_3_4_3Severonickel");
-    SendPatternEvent('TerraHaute', 'LambertGrimOrders');
     End();
 SabotageSAMs:
     Log("Lambert tells Sam he'll need to sabotage the SAM launchers");
