@@ -84,9 +84,21 @@ Speech_0001L=INTERCEPT - Colonel Alekseevich wants to know if our Surface-to-Air
 Speech_0002L=INTERCEPT - They're fine. We have a sniper tower overlooking both of them.
 Speech_0003L=INTERCEPT - Copy that.
 
-
-
 [P_3_4_3_Sev_StairPatrol]
+
+[P_3_4_3_Sev_SubspaceConduit]
+Goal_0071L=Interroga a un técnico que sepa cómo desactivar el enlace de transmisión ascendente.
+Goal_0072L=Interroga al técnico de satélites.
+Goal_0073L=No permitas que se dispare ninguna alarma antes de desactivar el enlace de transmisión ascendente.
+Goal_0074L=No dispares ninguna alarma.
+Goal_0075L=Localiza al programador Philip Masse.
+Goal_0076L=Localiza a Philip Masse.
+Goal_0077L=Desactiva el UPS que protege el enlace de transmisión ascendente de subidas de tensión.
+Goal_0078L=Desactiva el UPS.
+Goal_0079L=Activa el generador de reserva para causar una subida de tensión que destruya el enlace de transmisión ascendente.
+Goal_0080L=Activa el generador de reserva.
+Note_0081L=Un cable conecta el UPS con el generador de reserva. 
+Note_0082L=El código de la puerta de la sala de control es 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT- El GPS muestra que estás cerca de la posición.

@@ -84,9 +84,21 @@ Speech_0001L=INTERCEPT - Colonel Alekseevich wants to know if our Surface-to-Air
 Speech_0002L=INTERCEPT - They're fine. We have a sniper tower overlooking both of them.
 Speech_0003L=INTERCEPT - Copy that.
 
-
-
 [P_3_4_3_Sev_StairPatrol]
+
+[P_3_4_3_Sev_SubspaceConduit]
+Goal_0071L=Interroga il tecnico che sa come disattivare il collegamento satellitare di Severonickel.
+Goal_0072L=Interroga il tecnico addetto al satellite.
+Goal_0073L=Non far scattare allarmi prima di disattivare il collegamento satellitare.
+Goal_0074L=Non far scattare allarmi.
+Goal_0075L=Individua il programmatore Phillip Masse.
+Goal_0076L=Individua Phillip Masse
+Goal_0077L=Disattiva l'UPS che protegge il disco satellitare dagli sbalzi.
+Goal_0078L=Disattiva l'UPS.
+Goal_0079L=Attiva il generatore di riserva per causare uno sbalzo che distruggerà il disco satellitare.
+Goal_0080L=Attiva il generatore di riserva.
+Note_0081L=Un cavo connette l'UPS al generatore di riserva.
+Note_0082L=Il codice per la porta della sala controllo è 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT- Il GPS indica che sei quasi in posizione.

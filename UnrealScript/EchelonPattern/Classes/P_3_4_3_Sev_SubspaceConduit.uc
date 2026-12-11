@@ -46,4 +46,17 @@ state Pattern
 {
 Begin:
     Log("This is the travelling without moving data, folding space if you will.");
+    AddGoal('INTTECH', "", 1, "", "P_3_4_3_Sev_SubspaceConduit", "Goal_0071L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_SubspaceConduit", "Goal_0072L", "Localization\\P_3_4_3Severonickel");
+    GoalCompleted('INTTECH');
+    AddGoal('ALARM', "", 4, "", "P_3_4_3_Sev_SubspaceConduit", "Goal_0073L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_SubspaceConduit", "Goal_0074L", "Localization\\P_3_4_3Severonickel");
+    GoalCompleted('ALARM');
+    AddGoal('MASSE', "", 8, "", "P_3_4_3_Sev_SubspaceConduit", "Goal_0075L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_SubspaceConduit", "Goal_0076L", "Localization\\P_3_4_3Severonickel");
+    GoalCompleted('MASSE');
+    AddGoal('UPS', "", 3, "", "P_3_4_3_Sev_SubspaceConduit", "Goal_0077L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_SubspaceConduit", "Goal_0078L", "Localization\\P_3_4_3Severonickel");
+    GoalCompleted('UPS');
+    AddGoal('GENNY', "", 2, "", "P_3_4_3_Sev_SubspaceConduit", "Goal_0079L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_SubspaceConduit", "Goal_0080L", "Localization\\P_3_4_3Severonickel");
+    GoalCompleted('GENNY');
+    AddNote("", "P_3_4_3_Sev_SubspaceConduit", "Note_0081L", "Localization\\P_3_4_3Severonickel");
+    AddNote("", "P_3_4_3_Sev_SubspaceConduit", "Note_0082L", "Localization\\P_3_4_3Severonickel");
+    End();
 }

@@ -83,9 +83,21 @@ Speech_0001L=RADIO - Colonel Alekseevich wants to know if our Surface-to-Air uni
 Speech_0002L=RADIO - They're fine. We have a sniper tower overlooking both of them.
 Speech_0003L=RADIO - Copy that.
 
-
-
 [P_3_4_3_Sev_StairPatrol]
+
+[P_3_4_3_Sev_SubspaceConduit]
+Goal_0071L=Interrogate the technician who knows how to disable Severonickel's Satellite Uplink Dish.
+Goal_0072L=Interrogate the satellite technician
+Goal_0073L=Do not allow any alarms to be triggered prior to disabling the Satellite Uplink Dish.
+Goal_0074L=Do not trigger any alarms
+Goal_0075L=Locate the programmer Phillip Masse.
+Goal_0076L=Locate Phillip Masse
+Goal_0077L=Deactivate the UPS that protects the Satellite dish from power surges.
+Goal_0078L=Deactivate the UPS
+Goal_0079L=Activate the portable backup generator to cause a power surge that will destoy the Satellite dish.
+Goal_0080L=Activate the backup generator
+Note_0081L=A cable connects the UPS at one end, with the back-up generator at the other end.
+Note_0082L=The door code into the control room is 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT - GPS shows you nearly in position Fisher.
