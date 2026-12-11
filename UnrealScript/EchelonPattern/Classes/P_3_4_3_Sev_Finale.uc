@@ -82,7 +82,12 @@ function InitPattern()
         if (P.name == 'spetsnaz7')
             Characters[8] = P.controller;
         if (P.name == 'EAzeriColonel0')
+        {
             Characters[9] = P.controller;
+            // Joshua - Make Alekseevich invincible before/during cinematic so player can't knockout or kill
+            EAIController(Characters[9]).bIgnoreDamage = true;
+        }
+
     }
 
     ForEach AllActors(class'Actor', A)
@@ -197,6 +202,7 @@ ChainCutscenes:
 AleksDies:
     Log("Alekseevich finally gives in and blows hisself away.");
     CinCamera(0, 'Aleks01Cam', 'Aleks01Foc', );
+    EAIController(Characters[9]).bIgnoreDamage = false; // Joshua - Allow Alekseevich to take damage now for scripted death
     // cazzhmir - he looks left before setting off, the first shot holds for the length of the look
     Goal_Set(9, GOAL_Action, 9, , , , , 'LookStNmLt0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     WaitForGoal(9, GOAL_Action, );
@@ -211,7 +217,8 @@ AleksDies:
     WaitForGoal(9, GOAL_MoveTo, );
     // cazzhmir - the second shot gets its own target instead of reusing Aleks01Foc
     CinCamera(0, 'Aleks02Cam', 'Aleks02Foc', );
-    Speech(Localize("P_3_4_3_Sev_TrainYard", "Speech_0001L", "Localization\\P_3_4_3Severonickel"), Sound'S3_4_3Voice.Play_34_60_01', 9, 0, TR_CONVERSATION, 0, false);
+    Subtitle(Localize("P_3_4_3_Sev_TrainYard", "Speech_0001L", "Localization\\P_3_4_3Severonickel"));
+    Talk(Sound'S3_4_3Voice.Play_34_60_01', 9, , true, 0);
     Sleep(0.1);
     Close();
     Goal_Set(9, GOAL_Action, 9, , 'Aleks02Foc', , 'Aleks02Foc', 'CiggStNmBg0', false, , MOVE_WalkNormal, , MOVE_WalkNormal);

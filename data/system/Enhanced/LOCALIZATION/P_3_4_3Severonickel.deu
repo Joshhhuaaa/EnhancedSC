@@ -97,8 +97,6 @@ Goal_0077L=Deaktivieren Sie den SFS, das als Schutz für die Satellitenschüssel d
 Goal_0078L=Deaktivieren Sie den UPS.
 Goal_0079L=Aktivieren Sie den tragbaren Generator, um eine Spannungsspitze zu erzeugen, die die Satellitenschüssel zerstören wird.
 Goal_0080L=Aktivieren Sie den Generator.
-Note_0081L=Ein Kabel verbindet den SFS mit dem Generator.
-Note_0082L=Der Code für die Tür des Kontrollraums lautet 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT - Laut GPS bist du fast in Position.

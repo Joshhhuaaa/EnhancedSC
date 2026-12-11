@@ -97,8 +97,6 @@ Goal_0077L=Disattiva l'UPS che protegge il disco satellitare dagli sbalzi.
 Goal_0078L=Disattiva l'UPS.
 Goal_0079L=Attiva il generatore di riserva per causare uno sbalzo che distruggerà il disco satellitare.
 Goal_0080L=Attiva il generatore di riserva.
-Note_0081L=Un cavo connette l'UPS al generatore di riserva.
-Note_0082L=Il codice per la porta della sala controllo è 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT- Il GPS indica che sei quasi in posizione.

@@ -56,7 +56,5 @@ Begin:
     GoalCompleted('UPS');
     AddGoal('GENNY', "", 2, "", "P_3_4_3_Sev_SubspaceConduit", "Goal_0079L", "Localization\\P_3_4_3Severonickel", "P_3_4_3_Sev_SubspaceConduit", "Goal_0080L", "Localization\\P_3_4_3Severonickel");
     GoalCompleted('GENNY');
-    AddNote("", "P_3_4_3_Sev_SubspaceConduit", "Note_0081L", "Localization\\P_3_4_3Severonickel");
-    AddNote("", "P_3_4_3_Sev_SubspaceConduit", "Note_0082L", "Localization\\P_3_4_3Severonickel");
     End();
 }

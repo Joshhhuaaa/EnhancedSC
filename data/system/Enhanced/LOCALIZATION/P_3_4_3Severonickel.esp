@@ -97,8 +97,6 @@ Goal_0077L=Desactiva el UPS que protege el enlace de transmisión ascendente de s
 Goal_0078L=Desactiva el UPS.
 Goal_0079L=Activa el generador de reserva para causar una subida de tensión que destruya el enlace de transmisión ascendente.
 Goal_0080L=Activa el generador de reserva.
-Note_0081L=Un cable conecta el UPS con el generador de reserva. 
-Note_0082L=El código de la puerta de la sala de control es 1888.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
 Speech_0034L=LAMBERT- El GPS muestra que estás cerca de la posición.
