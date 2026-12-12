@@ -165,7 +165,7 @@ void VideoSettings::Initialize()
 {
     ScriptBoolReader::RegisterByte(kPropAniso, kAnisoDefaultIdx);
     ScriptBoolReader::RegisterBool(kPropSMAA, true);
-    ScriptBoolReader::RegisterBool(kPropVSync, true);
+    ScriptBoolReader::RegisterBool(kPropVSync, false);
 
     ScriptBoolReader::RegisterPerFrameCallback(&OnFrame);
 

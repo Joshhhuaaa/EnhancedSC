@@ -37,9 +37,9 @@ namespace Display
 		if (GetFileAttributesA(Path) == INVALID_FILE_ATTRIBUTES)
 			return -1;
 
-		// bEnableVSync defaults on, so a never-saved key still means vsync.
+		// bEnableVSync defaults off, so a never-saved key means no vsync.
 		char Buf[16] = {};
-		GetPrivateProfileStringA("Echelon.EchelonGameInfo", "bEnableVSync", "True",
+		GetPrivateProfileStringA("Echelon.EchelonGameInfo", "bEnableVSync", "False",
 			Buf, sizeof(Buf), Path);
 		return (Buf[0] == 'F' || Buf[0] == 'f' || Buf[0] == '0') ? 0 : 1;
 	}
