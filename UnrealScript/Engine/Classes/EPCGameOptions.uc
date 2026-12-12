@@ -58,7 +58,7 @@ function ResetGraphicsToDefault()
 	ResetConfig("AnimatedGeometry");
 	ResetConfig("ShadowLevel");
 	ResetConfig("ShadowResolution");
-    ResetConfig("Resolution");
+	//ResetConfig("Resolution"); // Joshua - Preserve the user's current resolution instead of resetting it to 640x480
 	ResetConfig("Brightness");
 	ResetConfig("Gamma");
 	ResetConfig("EffectsQuality");
