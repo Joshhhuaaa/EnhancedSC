@@ -226,7 +226,7 @@ AleksDies:
     // cazzhmir - cut away to the Lenin portrait as he shoots himself
     CinCamera(0, 'Aleks03Cam', 'Aleks03Foc', );
     Sleep(0.5);
-    // cazzhmir - cinematic cheat: the shot plays from a sound actor just off Aleks03Cam, toward the colonel, so it is loud but still placed
+    // cazzhmir - cinematic hack: the shot plays from a sound actor just off Aleks03Cam, toward the colonel, so it is loud but still placed
     SoundActors[0].PlaySound(Sound'Gun.Play_M16ASingleShot', SLOT_SFX);
     KillNPC(9, false, false);
     Sleep(1.5);
@@ -250,20 +250,20 @@ BlastOff:
     ToggleGroupAI(true, 'GrandFinale', 'WilkesDown', '', '', '', '');
     Teleport(1, 'WilkesIn');
     Goal_Default(1, GOAL_Guard, 0, , , , 'WilkesDies', , false, , MOVE_CrouchJog, , MOVE_CrouchJog);
-    // cazzhmir - Finale30: Osprey establishing shot, Sam in the corner at the door
+    // cazzhmir - Osprey establishing shot, Sam in the corner at the door
     CinCamera(0, 'Finale30Cam', 'Finale30Foc', );
     Sleep(3);
-    // cazzhmir - Finale40: the garage doors start opening with the shot
+    // cazzhmir - the garage doors start opening with the shot
     CinCamera(0, 'Finale40Cam', 'Finale40Foc', );
     SendUnrealEvent('FinalDoors');
-    // cazzhmir - a move-and-attack to the guard node each one already stands on puts their default patterns into attack,
-    // cazzhmir - which starts the Fisher theme now, without anyone aiming at the closed doors
+    // cazzhmir - GOAL_MoveAndAttack to the guard node each one already stands on puts their default patterns into attack,
+    // which starts the Fisher theme now, without anyone aiming at the closed doors
     Goal_Set(3, GOAL_MoveAndAttack, 9, , , , 'FinMem3Guard', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Goal_Set(4, GOAL_MoveAndAttack, 9, , , , 'FinMem4Guard', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Goal_Set(5, GOAL_MoveAndAttack, 9, , , , 'FinMem5Guard', , false, , MOVE_JogAlert, , MOVE_JogAlert);
-    // cazzhmir - halfway up the doors are high enough to run under, so they head out during this shot
+    // cazzhmir - halfway up the doors are high enough to run under, so they head out during this
     Sleep(1.5);
-    // cazzhmir - same set-up as the 2_2_3 outro's Osprey hunters: move to the node, then attack the target with the fire flag set
+    // cazzhmir - same setup as the 2_2_3 ending: move to the node, then attack the target with the fire flag set
     Goal_Set(3, GOAL_MoveTo, 9, , , , 'FinMem3Attack', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Goal_Set(3, GOAL_Attack, 8, , 'OspreyTarget', 'OspreyTarget', 'FinMem3Attack', , true, , MOVE_JogAlert, , MOVE_JogAlert);
     Goal_Default(3, GOAL_Guard, 9, , 'OspreyTarget', 'OspreyTarget', 'FinMem3Attack', , false, , MOVE_JogAlert, , MOVE_JogAlert);
@@ -274,16 +274,14 @@ BlastOff:
     Goal_Set(5, GOAL_Attack, 8, , 'OspreyTarget', 'OspreyTarget', 'FinMem5Attack', , true, , MOVE_JogAlert, , MOVE_JogAlert);
     Goal_Default(5, GOAL_Guard, 9, , 'OspreyTarget', 'OspreyTarget', 'FinMem5Attack', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(1.5);
-    // cazzhmir - Finale50: the spetsnaz reach their attack nodes and open fire on the Osprey
+    // cazzhmir - the spetsnaz reach their attack nodes and open fire on the Osprey
     CinCamera(0, 'Finale50Cam', 'Finale50Foc', );
     Sleep(4);
-    // cazzhmir - Finale60: over Wilkes' shoulder, he returns fire and is hit near the end
+    // cazzhmir - over Wilkes' shoulder, he returns fire and is hit near the end
     CinCamera(0, 'Finale60Cam', 'Finale60Foc', );
     Goal_Set(1, GOAL_Attack, 9, , 'spetsnaz', 'spetsnaz', , , false, , MOVE_JogAlert, , MOVE_CrouchJog);
     Sleep(2.5);
-    // cazzhmir - he is hit and stays crouched, falls, sits up wounded and holds; he dies in the post-mission cutscene
-    // cazzhmir - the whole chain is queued at once by priority, action into action never stands him up
-    // cazzhmir - XxxxCrAlDn0 (22 frames at 8 fps, 2.75 s), cut to Finale65 at its frame 10, Finale70 when TalkDnAlNt0 starts
+    // cazzhmir - he is hit and stays crouched, falls, sits up wounded and holds
     ResetGoals(1);
     Goal_Set(1, GOAL_Action, 9, , , , , 'HurtCrAlAR0', false, , , , );
     Goal_Set(1, GOAL_Action, 8, , , , , 'XxxxCrAlDn0', false, , , , );
@@ -291,24 +289,20 @@ BlastOff:
     Goal_Set(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
     Goal_Set(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
     Goal_Set(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
-    // cazzhmir - hurt 2.0 s plus frame 10 of the fall (10 / 8 fps = 1.25 s)
+    // Joshua - The goal list falls back to its default once the queue empties, so the floor hold replaces the guard default that stood him up
+    Goal_Default(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
     Sleep(3.25);
-    // cazzhmir - Finale65: the rest of the fall (1.5 s) and the sit-up (1.0 s)
     CinCamera(0, 'Finale65Cam', 'Finale65Foc', );
     Sleep(2.5);
-    // cazzhmir - Finale70: Wilkes is down but alive, holding TalkDnAlNt0
+    // cazzhmir - Wilkes is down but alive, holding TalkDnAlNt0
     CinCamera(0, 'Finale70Cam', 'Finale70Foc', );
     Sleep(3);
     CinCamera(1, , , );
     PlayerMove(true);
+    // Joshua - Make Wilkes invincible, a hit will ruin his injure animation
+    EAIController(Characters[1]).bIgnoreDamage = true;
     // cazzhmir - back to gameplay, the spetsnaz keep firing on the Osprey until they spot Sam
     DisableMessages(false, false);
-    Jump('WilkesHold');
-WilkesHold:
-    // cazzhmir - one more TalkDnAlNt0 (1.375 s) just before the last one ends, so his list never runs empty
-    // cazzhmir - every jump into this pattern after the cutscene comes back here
-    Goal_Set(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
-    Sleep(1.2);
     Jump('WilkesHold');
 SamSpotted:
     Log("The spetsnaz spotted Sam, they turn their guns on him");
@@ -326,15 +320,8 @@ Boarded:
     Log("Sam is aboard, close the bay door and end the mission");
     DisableMessages(true, true);
     PlayerMove(false);
-    // cazzhmir - this jump ended the WilkesHold loop, so top up his holds to cover the door close
-    Goal_Set(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
-    Goal_Set(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
-    Goal_Set(1, GOAL_Action, 6, , , , , 'TalkDnAlNt0', false, , , , );
-    // cazzhmir - the landed Osprey's second triggered animation is the 3.4 second door close
     SendUnrealEvent('Osprey');
-    // cazzhmir - when the close ends the Osprey holds OSP_Fold_nt, door shut, set as its second NeutralAnims entry in the map
     Sleep(3.4);
     GameOver(true, 0);
-    // cazzhmir - the world keeps running behind the mission complete screen, so keep Wilkes in his hold
-    Jump('WilkesHold');
+    End();
 }

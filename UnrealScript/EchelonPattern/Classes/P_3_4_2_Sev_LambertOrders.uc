@@ -118,16 +118,18 @@ AlexIsComing:
     Sleep(0.1);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0041L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_22_03', 1, 2, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
+    // Joshua - The arrival opens with the Unimog's head start, so it runs under the last two lines instead of after the call
+    SendPatternEvent('Alekseevich', 'ColonelArrival');
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0042L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_22_04', 0, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0043L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_22_05', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
-    SendPatternEvent('Alekseevich', 'ColonelArrival');
     End();
 JointChiefsB:
     Log("Lambert tells Sam they have the okay from the JCOS.");
     AddGoal('PICKETTGAP', "", 1, "", "P_3_4_2_Sev_LambertOrders", "Goal_0044L", "Localization\\P_3_4_2Severonickel", "P_3_4_2_Sev_LambertOrders", "Goal_0055L", "Localization\\P_3_4_2Severonickel");
+    SendPatternEvent('Alekseevich', 'AlexCue2'); // cazzhmir
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0045L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_34_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0046L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_34_02', 0, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0047L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_34_03', 2, 2, TR_HEADQUARTER, 0, false);

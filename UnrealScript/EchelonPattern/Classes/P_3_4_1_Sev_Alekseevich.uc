@@ -7,6 +7,8 @@ class P_3_4_1_Sev_Alekseevich extends EPattern;
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
+var int AtWait2;
+var int Cue2Pending;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -32,6 +34,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
+    strOutput = strOutput @ "AtWait2 =" @ AtWait2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Cue2Pending =" @ Cue2Pending $ "LINE_BREAK" ;
 
     return strOutput;
 }
@@ -55,6 +59,8 @@ function InitPattern()
     if (!bInit)
     {
         bInit = true;
+        AtWait2 = 0;
+        Cue2Pending = 0;
     }
 }
 
@@ -66,8 +72,10 @@ Begin:
 ColonelArrival:
     Log("Colonel Alekseevich arrives by Unimog in the garage.");
     SendUnrealEvent('AlexMog');
+    // Joshua - The Unimog gets a head start before the gate and cinematic
+    Sleep(2.4);
     SendUnrealEvent('AlexGate');
-    Sleep(2);
+    Sleep(3);
     CinCamera(0, 'AlexScA01Cam', 'AlexScA01Foc', );
     Sleep(5);
     SendUnrealEvent('AlexGate');
@@ -93,15 +101,59 @@ ColonelArrival:
     Goal_Set(3, GOAL_MoveTo, 9, , 'BorisScAFinal', , 'BorisScAFinal', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Sleep(1.5);
     CinCamera(1, , , );
-    Teleport(1, 'AlekseevichTeleportDestination');
+    // Joshua - He walks his route through the plant instead of vanishing to the holding room
+    Teleport(1, 'AdamBlink');
     ResetGroupGoals();
     ChangeState(1, 's_default');
-    Goal_Default(1, GOAL_Guard, 9, , 'AlekseevichTeleportDestination', , 'AlekseevichTeleportDestination', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Teleport(2, 'AdamGuard');
     Teleport(3, 'Boris_0');
     SetExclusivity(false);
     Goal_Default(2, GOAL_Guard, 0, , 'CrusherWalkwayFocusLight1', , 'AdamGuard', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     Goal_Default(3, GOAL_Patrol, 0, , , , 'Boris_100', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Default(1, GOAL_Guard, 0, , , , 'AlexWait1', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'AlexWait1', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    End();
+AlexLeg2:
+    Log("Sam has caught up, Alekseevich crosses the bunk room to the furnace.");
+    ResetGoals(1);
+    Goal_Default(1, GOAL_Guard, 0, , , , 'AlexFurnace', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'AlexBunk1', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Wait, 8, , 'AlexBunk1Look', 'AlexBunk1Look', 'AlexBunk1', , false, 3, MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'AlexBunk2', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_Wait, 6, , 'AlexBunk2Look', 'AlexBunk2Look', 'AlexBunk2', , false, 3, MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 5, , , , 'AlexTurn', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 4, , , , 'AlexFurnace', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    End();
+AlexAtFurnace:
+    Log("Alekseevich reached the furnace, move him on to his second wait.");
+    Teleport(1, 'AlexWait2');
+    ResetGoals(1);
+    Goal_Default(1, GOAL_Guard, 0, , , , 'AlexWait2', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    ChangeVariableValue(AtWait2, 1, PEDVMT_SetTo);
+    CheckVariables(Cue2Pending, PEDOT_Equal, 1, 'AlexLeg3');
+    End();
+AlexCue2:
+    Log("Lambert has the okay from the JCOS, Alekseevich can head for the exit.");
+    CheckVariables(AtWait2, PEDOT_Equal, 1, 'AlexLeg3');
+    ChangeVariableValue(Cue2Pending, 1, PEDVMT_SetTo);
+    End();
+AlexLeg3:
+    Log("Alekseevich walks to the exit through the keypad door.");
+    ResetGoals(1);
+    Goal_Default(1, GOAL_Guard, 0, , , , 'AlexExit', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'AlexPath1', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 8, , , , 'AlexPath2', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 7, , , , 'AlexPath3', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 6, , , , 'AlexPath4', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 5, , , , 'AlexPath5', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    Goal_Set(1, GOAL_MoveTo, 4, , , , 'AlexExit', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
+    End();
+AlexAtExit:
+    Log("Alekseevich reached the exit, back to the holding room.");
+    Teleport(1, 'AlekseevichTeleportDestination');
+    ResetGoals(1);
+    ChangeState(1, 's_default');
+    Goal_Default(1, GOAL_Guard, 9, , 'AlekseevichTeleportDestination', , 'AlekseevichTeleportDestination', , false, , MOVE_WalkNormal, , MOVE_WalkNormal);
     End();
 Jackpot:
     Log("Watch the dish blow up");
