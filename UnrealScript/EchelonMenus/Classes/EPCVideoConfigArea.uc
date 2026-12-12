@@ -551,6 +551,7 @@ function ResetToDefault()
 	GO = class'Actor'.static.GetGameOptions();
     EPC = EPlayerController(GetPlayerOwner());
 
+	bOldVSync = EPC.eGame.bEnableVSync;
 	GO.oldResolution = GO.Resolution;
 	GO.oldEffectsQuality = GO.EffectsQuality;
 	GO.oldShadowResolution = GO.ShadowResolution;
@@ -569,7 +570,7 @@ function ResetToDefault()
     EPC.eGame.bEnableSniperDOF = true;
     EPC.eGame.DisplayMode = DM_Fullscreen;
     EPC.eGame.HudAspectRatio = HAR_Auto;
-    EPC.eGame.bEnableVSync = true;
+    EPC.eGame.bEnableVSync = false;
     EPC.eGame.MaxFPS = -1;
     EPC.eGame.bPauseOnFocusLoss = true;
     EPC.eGame.SaveEnhancedOptions();
