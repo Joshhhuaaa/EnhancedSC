@@ -570,7 +570,7 @@ function ResetToDefault()
     EPC.eGame.DisplayMode = DM_Fullscreen;
     EPC.eGame.HudAspectRatio = HAR_Auto;
     EPC.eGame.bEnableVSync = true;
-    EPC.eGame.MaxFPS = 60;
+    EPC.eGame.MaxFPS = -1;
     EPC.eGame.bPauseOnFocusLoss = true;
     EPC.eGame.SaveEnhancedOptions();
 
