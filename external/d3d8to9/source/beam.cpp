@@ -1138,6 +1138,11 @@ namespace Beam
 			BeamSnapshotSavedTex->Release(); // safety: only non-null mid beam draw
 			BeamSnapshotSavedTex = nullptr;
 		}
+		if (BeamUnoccludedTex != nullptr)
+		{
+			BeamUnoccludedTex->Release();
+			BeamUnoccludedTex = nullptr;
+		}
 		for (bool &Valid : BeamSnapshotSlotValid)
 			Valid = false;
 		BeamSnapshotNextSlot = 0;
