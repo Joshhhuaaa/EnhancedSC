@@ -1059,10 +1059,10 @@ event AddReconText(string ObjName,
 					string SentStringID,
 					string SubjectStringID,
 					string MemoryTextID,
-					bool bCompleted,
-					optional string MemoryPackage) // Joshua - Custom map support
+					bool bCompleted)
 {
 	local EReconDataStick DataStick;
+	local string MapName, MemoryPackage; // Joshua - Custom map support
 
 	//Create the object
 	DataStick = new class'EReconDataStick';
@@ -1072,6 +1072,12 @@ event AddReconText(string ObjName,
 		bNewRecon = true;
 
 		// Joshua - Custom maps include their data stick text in Localization\<MapName>.int, stock maps fall through to MemoryStick.int
+		MapName = GetCurrentMapName();
+		if (MapName == "Autoplay" && Level.Author != "")
+			MapName = Level.Author;
+		if (Left(Localize(MemoryTextSection, MemoryTextID, "Localization\\" $ MapName), 2) != "<?")
+			MemoryPackage = "Localization\\" $ MapName;
+
 		DataStick.MakeText(ObjName, MemoryTextSection, From, To, SentStringID, SubjectStringID, MemoryTextID, MemoryPackage);
 		DataStick.bIsRead = bCompleted;
 
