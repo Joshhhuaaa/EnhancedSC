@@ -254,7 +254,7 @@ Twelve:
     Close();
     End();
 Thirteen:
-    Log("Sam has prodded the Inventory tech 13 times.  LUCKY THIRTEEN!!");
+    Log("Sam has prodded the Inventory tech 13 times. LUCKY THIRTEEN!!");
     ChangeVariableValue(Three, 0, PEDVMT_SetTo);
     ChangeVariableValue(Four, 0, PEDVMT_SetTo);
     ChangeVariableValue(Five, 0, PEDVMT_SetTo);
@@ -270,7 +270,7 @@ Thirteen:
     Talk(Sound'S3_2_2Voice.Play_32_35_19', 0, , true, 0);
     Sleep(0.1);
     Subtitle(Localize("P_3_2_2_NPP_InventoryTech", "Speech_0002L", "Localization\\P_3_2_2_PowerPlant"));
-    Talk(None, 1, , true, 0);
+    Talk(Sound'S3_2_2Voice.Play_32_35_20', 1, , true, 0);
     Sleep(0.1);
     Close();
     End();
