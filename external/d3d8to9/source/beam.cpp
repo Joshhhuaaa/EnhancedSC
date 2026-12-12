@@ -784,6 +784,16 @@ void ApplyBeamMultiPatch()
 		if (Log) Log << "SC_BEAM_MULTI: byte verification FAILED at D3DDrv+0x1F14B (unexpected build?) -- not applied\n";
 		return;
 	}
+	// Engine numbers beam lights 0..3 and gives the rest slot -2, so a 5th visible beam lost occlusion.
+	const HMODULE Eng = GetModuleHandleA("Engine.dll");
+	BYTE *const Cap = reinterpret_cast<BYTE *>(Eng) + 0x1689DF;
+	static const BYTE CapOrig[3] = { 0x83, 0xF8, 0x03 }; // cmp eax, 3
+	static const BYTE CapRepl[3] = { 0x83, 0xF8, BEAM_SNAPSHOT_RING - 1 };
+	if (Eng == nullptr || std::memcmp(Cap, CapOrig, sizeof(CapOrig)) != 0)
+	{
+		if (Log) Log << "SC_BEAM_MULTI: byte verification FAILED at Engine+0x1689DF (unexpected build?) -- not applied\n";
+		return;
+	}
 	DWORD Old = 0;
 	bool Ok = VirtualProtect(D + 0x1F14B, sizeof(Repl), PAGE_EXECUTE_READWRITE, &Old) != 0;
 	if (Ok)
@@ -792,8 +802,15 @@ void ApplyBeamMultiPatch()
 		VirtualProtect(D + 0x1F14B, sizeof(Repl), Old, &Old);
 		FlushInstructionCache(GetCurrentProcess(), D + 0x1F14B, sizeof(Repl));
 	}
+	Ok = Ok && VirtualProtect(Cap, sizeof(CapRepl), PAGE_EXECUTE_READWRITE, &Old) != 0;
+	if (Ok)
+	{
+		std::memcpy(Cap, CapRepl, sizeof(CapRepl));
+		VirtualProtect(Cap, sizeof(CapRepl), Old, &Old);
+		FlushInstructionCache(GetCurrentProcess(), Cap, sizeof(CapRepl));
+	}
 	if (Log)
-		Log << (Ok ? "SC_BEAM_MULTI: applied [P4 multi-beam occlusion slots]\n"
+		Log << (Ok ? "SC_BEAM_MULTI: applied [P4 multi-beam occlusion slots] [16-slot engine cap]\n"
 		           : "SC_BEAM_MULTI: VirtualProtect FAILED -- not applied\n");
 }
 
