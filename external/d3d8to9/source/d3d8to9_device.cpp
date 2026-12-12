@@ -343,7 +343,8 @@ Direct3DDevice8::~Direct3DDevice8()
 	{
 		std::ofstream Log(Settings::LogPath(), std::ios::app);
 		if (Log)
-			Log << "SC_DEVICE: device wrapper destroyed (proxy device released)\n";
+			Log << "SC_DEVICE: device wrapper destroyed (proxy device released) wrapper=" << this << " d3d9=" << ProxyInterface
+			    << " live=" << LiveCount << "\n";
 	}
 }
 
@@ -652,6 +653,7 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::Reset(D3DPRESENT_PARAMETERS8 *pPresen
 		PostFX::OnDeviceLost(); // POSTFX
 		Overlay::OnDeviceLost(); // OVERLAY
 		Dof::ReleaseDepthStandIn(ProxyInterface); // DOF
+		Beam::ReleaseDeviceObjects(); // BEAM
 	}
 	// Vsync only changes on the engine's own Reset; never force one (D3DDrv caches surfaces across SetRes).
 	Display::ApplyVSyncOverride(PresentParams); // DISPLAY

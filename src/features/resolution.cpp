@@ -93,11 +93,12 @@ namespace
         return MonitorFromWindow(hwnd, MONITOR_DEFAULTTOPRIMARY);
     }
 
-    bool MonitorResolution(void* viewport, int& width, int& height)
+    // Borderless is always placed on the primary, the window may still be on another monitor when it's sized
+    bool MonitorResolution(int& width, int& height)
     {
         MONITORINFOEXW mi = {};
         mi.cbSize = sizeof(mi);
-        if (!GetMonitorInfoW(ViewportMonitor(viewport), &mi))
+        if (!GetMonitorInfoW(MonitorFromPoint(POINT{ 0, 0 }, MONITOR_DEFAULTTOPRIMARY), &mi))
             return false;
         // Leaving exclusive fullscreen, the monitor is still in the game's mode, the registry mode is the desktop's
         DEVMODEW dm = {};
@@ -175,7 +176,7 @@ namespace
         const int requestedH = height;
         const char* source = "requested";
 
-        if (!fullscreen && DisplayMode::Current() == DM_Borderless && MonitorResolution(viewport, width, height))
+        if (!fullscreen && DisplayMode::Current() == DM_Borderless && MonitorResolution(width, height))
             source = "monitor";
         else if (SelectedResolution(width, height))
             source = "selected";
@@ -277,13 +278,14 @@ namespace
     // comes back as another SetRes and device rebuild. In borderless the window is made final here.
     int __fastcall ResizeViewport_Hook(char* viewport, void* /*edx*/, uint32_t blitFlags, int width, int height)
     {
+        HWND hwnd = nullptr;
         if ((blitFlags & kBlitFullscreen) == 0 && DisplayMode::Current() == DM_Borderless)
         {
             *reinterpret_cast<int*>(viewport + kViewportFrameStripped) = 0;
 
             if (void* window = *reinterpret_cast<void**>(viewport + kViewportWindow))
             {
-                if (HWND hwnd = *reinterpret_cast<HWND*>(static_cast<char*>(window) + kWindowHandle))
+                if ((hwnd = *reinterpret_cast<HWND*>(static_cast<char*>(window) + kWindowHandle)) != nullptr)
                 {
                     const LONG style = GetWindowLongW(hwnd, GWL_STYLE);
                     if ((style & kFrameStyles) != 0)
@@ -296,13 +298,18 @@ namespace
             }
 
             int monitorW = 0, monitorH = 0;
-            if (MonitorResolution(viewport, monitorW, monitorH))
+            if (MonitorResolution(monitorW, monitorH))
             {
                 width = monitorW;
                 height = monitorH;
             }
         }
-        return g_ResizeViewport(viewport, blitFlags, width, height);
+        const int result = g_ResizeViewport(viewport, blitFlags, width, height);
+        // The boot videos play before the first tick places the window, so it would stay where WinDrv created it,
+        // possibly on another monitor
+        if (hwnd != nullptr)
+            SetWindowPos(hwnd, nullptr, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        return result;
     }
 }
 
