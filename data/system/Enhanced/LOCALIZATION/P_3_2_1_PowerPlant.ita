@@ -80,9 +80,9 @@ Speech_0005L=ESFIR - Consider it done.
 Goal_0006L=Recupera il codice di accesso per la sala del sistema di raffreddamento dal tecnico mercenario "Esfir."
 Goal_0023L=(null)
 
+Speech_0028L=PLANT EMPLOYEE - Hey Esfir, I was looking for you. You got rid of that FlashRAM with the Cooling Rod access code on it, right?
+Speech_0029L=PLANT EMPLOYEE - You've got to. Anybody finds out I gave that to you and I'm out of a job.
 [P_3_2_1_NPP_PistonEmployee]
-Speech_0001L=PLANT EMPLOYEE - Hey Esfir, I was looking for you. You got rid of that FlashRAM with the Cooling Rod access code on it, right?
-Speech_0002L=PLANT EMPLOYEE - You've got to. Anybody finds out I gave that to you and I'm out of a job.
 
 [P_3_2_1_NPP_PistonHostiles]
 
