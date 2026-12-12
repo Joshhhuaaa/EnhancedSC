@@ -814,71 +814,6 @@ void ApplyBeamMultiPatch()
 		           : "SC_BEAM_MULTI: VirtualProtect FAILED -- not applied\n");
 }
 
-// SC_BEAM_GLOWFIX: glowing lamp actors also draw their own beam volume, which washes out the main
-// beam (the Xbox never draws them). Skip actors whose FDynamicActor glow bit is set.
-void ApplyBeamGlowFixPatch()
-{
-	static bool Attempted = false;
-	if (Attempted)
-		return;
-	Attempted = true;
-
-	std::ofstream Log(Settings::LogPath(), std::ios::app);
-	const HMODULE Eng = GetModuleHandleA("Engine.dll");
-	if (Eng == nullptr)
-	{
-		if (Log) Log << "SC_BEAM_GLOWFIX: Engine.dll not loaded -- patch skipped\n";
-		return;
-	}
-	BYTE *const E = reinterpret_cast<BYTE *>(Eng);
-
-	// Hook site: MOV EAX,[ECX+0xC8] / TEST EAX,EAX / JZ +0x3F  (10 bytes)
-	static const BYTE HookOrig[10] = { 0x8B, 0x81, 0xC8, 0x00, 0x00, 0x00, 0x85, 0xC0, 0x74, 0x3F };
-	// -> JMP rel32 to the cave (0x1045d086+5+0x5C = 0x1045d0e7) + 5 NOPs
-	static const BYTE HookRepl[10] = { 0xE9, 0x5C, 0x00, 0x00, 0x00, 0x90, 0x90, 0x90, 0x90, 0x90 };
-	// Cave (29 bytes at 0x1045d0e7, inside the function's own padding):
-	//   TEST byte [ESI+0x94],1   ; FDA DoesActorGlow bit
-	//   JNZ  skip                ; glow-beam -> next list node
-	//   MOV  EAX,[ECX+0xC8]      ; original: the actor's FDynamicLight
-	//   TEST EAX,EAX
-	//   JZ   skip
-	//   JMP  0x1045d090          ; continue the original render path
-	// skip: JMP 0x1045d0cf       ; original next-node code
-	static const BYTE Cave[29] = {
-		0xF6, 0x86, 0x94, 0x00, 0x00, 0x00, 0x01,
-		0x75, 0x0F,
-		0x8B, 0x81, 0xC8, 0x00, 0x00, 0x00,
-		0x85, 0xC0,
-		0x74, 0x05,
-		0xE9, 0x91, 0xFF, 0xFF, 0xFF,
-		0xE9, 0xCB, 0xFF, 0xFF, 0xFF,
-	};
-	const DWORD HookRva = 0x15D086, CaveRva = 0x15D0E7;
-
-	bool Ok = (std::memcmp(E + HookRva, HookOrig, sizeof(HookOrig)) == 0);
-	for (size_t i = 0; i < sizeof(Cave) && Ok; ++i)
-		Ok = (E[CaveRva + i] == 0x90 || E[CaveRva + i] == 0xCC); // must be padding
-	if (!Ok)
-	{
-		if (Log) Log << "SC_BEAM_GLOWFIX: byte verification FAILED (unexpected game build?) -- not applied\n";
-		return;
-	}
-	auto Write = [](BYTE *P, const BYTE *Repl, size_t Len) {
-		DWORD Old = 0;
-		if (!VirtualProtect(P, Len, PAGE_EXECUTE_READWRITE, &Old))
-			return false;
-		std::memcpy(P, Repl, Len);
-		VirtualProtect(P, Len, Old, &Old);
-		FlushInstructionCache(GetCurrentProcess(), P, Len);
-		return true;
-	};
-	// Cave first, hook last: the jump must never land on unwritten padding.
-	Ok = Write(E + CaveRva, Cave, sizeof(Cave)) && Write(E + HookRva, HookRepl, sizeof(HookRepl));
-	if (Log)
-		Log << (Ok ? "SC_BEAM_GLOWFIX: applied [P5 glow-beam volume suppression]\n"
-		           : "SC_BEAM_GLOWFIX: VirtualProtect/write FAILED mid-patch -- state inconsistent, report this\n");
-}
-
 // At each caster-pass exit, copy the INTZ map into that pass's ring slot so a later pass
 // overwriting the shared map cannot take a beam's occlusion with it.
 void Direct3DDevice8::CaptureBeamSnapshotINTZ(int PassIndex)
@@ -1078,11 +1013,6 @@ namespace Beam
 			const char *Val = Settings::Get("SC_OMNI_CULLFIX");
 			if (Val == nullptr || Val[0] != '0')
 				ApplyOmniCullFixPatch(); // BEAM
-		}
-		{
-			const char *Val = Settings::Get("SC_BEAM_GLOWFIX");
-			if (Val == nullptr || Val[0] != '0')
-				ApplyBeamGlowFixPatch();
 		}
 	}
 
