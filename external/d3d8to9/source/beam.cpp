@@ -687,7 +687,7 @@ void ApplyBeamCullFixPatch(int Mode, bool ZoneCone)
 }
 
 // SC_OMNI_CULLFIX: omni lights get a meaningless cone frustum that the view-relevance gates cull at
-// some camera angles; route those calls through a shim that never culls omni (Xbox behaviour).
+// some camera angles; route those calls through a shim that never culls omni (Xbox behavior).
 static int(__cdecl *RealIntersectFrustumWithFrustum)(const void *, const void *) = nullptr;
 
 static int __cdecl OmniAwareIntersectFrustum(const void *LightFrustum, const void *ViewFrustum)

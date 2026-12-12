@@ -49,7 +49,7 @@ namespace
 
     // Read in place of 1/640 by the canvas tile and text transforms
     float g_ScaleX   = 1.0f / kVirtualWidth;
-    float g_OffsetPx = 0.0f; // pillar width, the 640x480 layout is centred by this
+    float g_OffsetPx = 0.0f; // pillar width, the 640x480 layout is centered by this
     float g_LayoutPx = 0.0f; // 640 virtual units in pixels
     float g_UnitPx   = 1.0f; // pixels per virtual unit
     float g_ScreenPx = 0.0f;
@@ -288,7 +288,7 @@ namespace
         const float scaleY = sizeY / kVirtualHeight;
         const float halfX = static_cast<float>(static_cast<int>(sizeX) / 2);
 
-        // Only the 2.5-5 s phase centres the title on SizeX/2, unscaled
+        // Only the 2.5-5 s phase centers the title on SizeX/2, unscaled
         const float elapsed = *reinterpret_cast<float*>(ctx.ebp + 0x474);
         if (elapsed >= 2.5f && elapsed < 5.0f)
             x = halfX - (halfX - x) * scaleY + scaleY;

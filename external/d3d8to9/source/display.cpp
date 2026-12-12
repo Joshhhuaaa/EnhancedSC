@@ -172,7 +172,7 @@ namespace Display
 		return ReadSeededDisplayMode();
 	}
 
-	// Unlike D3D8, D3D9 honours PresentationInterval when windowed, so the wrapper owns vsync.
+	// Unlike D3D8, D3D9 honors PresentationInterval when windowed, so the wrapper owns vsync.
 	void ApplyVSyncOverride(D3DPRESENT_PARAMETERS &PresentParams)
 	{
 		const long Mode = VSyncMode();
