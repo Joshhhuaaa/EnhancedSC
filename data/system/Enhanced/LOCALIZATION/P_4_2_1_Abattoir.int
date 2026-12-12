@@ -59,9 +59,9 @@ Speech_0001L=SOLDIER - Colonel, this is Badri. The landmines are in place; make 
 [P_4_2_1_Abt_RoofListeners]
 
 [P_4_2_1_Abt_RoofNoise]
-Speech_0005L=MAFIOSO 1 - There's something on the roof. Should we check it out?
-Speech_0002L=MAFIOSO 2 - Nah, It's probably another rat and I don't want to miss the executions.
-Speech_0003L=MAFIOSO 3 - That's not a rat, let's go.
+Speech_0005L=SPETSNAZ 1 - There's something on the roof. Should we check it out?
+Speech_0002L=SPETSNAZ 2 - Nah, It's probably another rat and I don't want to miss the executions.
+Speech_0003L=SPETSNAZ 1 - That's not a rat, let's go.
 Speech_0006L=GRINKO - I want all identifying details stricken from the room. Keep the lights off of the walls. Give them fuller eye-lights, we need to clearly see their faces when they die. Where's our soundman? Make sure we're close enough to hear prayers.
 
 [P_4_2_1_Abt_Studio]
