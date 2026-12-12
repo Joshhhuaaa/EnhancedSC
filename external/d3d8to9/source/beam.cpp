@@ -108,6 +108,13 @@ void Direct3DDevice8::MaybeCaptureBeamAnchor()
 		return;
 	if (Shadow::PSKind(CurrentPixelShaderHandle) == ShadowPS_None) // SHADOW
 		return;
+	// Mesh receivers put their local->world in c6-c9, which leaves c2-c5 local->clip and offsets every lamp.
+	float World[12] = {};
+	if (FAILED(ProxyInterface->GetVertexShaderConstantF(6, World, 3)))
+		return;
+	for (int i = 0; i < 12; ++i)
+		if (std::fabs(World[i] - ((i % 5 == 0) ? 1.0f : 0.0f)) > 1e-4f)
+			return;
 	float C[16] = {};
 	if (FAILED(ProxyInterface->GetVertexShaderConstantF(2, C, 4)))
 		return;
