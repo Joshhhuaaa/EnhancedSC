@@ -11,7 +11,7 @@ namespace Beam
 {
 	// Split in two: the engine patches must stay after the specular config in the constructor.
 	void Configure();              // SC_BEAM_FIX, SC_BEAM_OCCL
-	void ConfigureEnginePatches(); // SC_BEAM_CULLFIX / _MULTI / _GLOWFIX, SC_OMNI_CULLFIX
+	void ConfigureEnginePatches(); // SC_BEAM_CULLFIX / _MULTI, SC_OMNI_CULLFIX
 
 	// InternalRefs must count exactly what Shutdown releases.
 	void  Shutdown();              // ~Direct3DDevice8
