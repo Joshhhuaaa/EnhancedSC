@@ -43,7 +43,7 @@ function PostBeginPlay()
 
 function bool NotifyPickup(Controller Instigator)
 {
-	EPlayerController(Instigator).AddReconText(string(ObjectName), MemoryTextSection, From, To, SentStringID, SubjectStringID, MemoryTextID, false, GetMemoryPackage());
+	EPlayerController(Instigator).AddReconText(string(ObjectName), MemoryTextSection, From, To, SentStringID, SubjectStringID, MemoryTextID, false);
 	UploadDataToPDA();
 
 	return true;
