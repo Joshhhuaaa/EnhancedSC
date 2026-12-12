@@ -540,7 +540,7 @@ static std::string BuildBSPSpecVSSource(bool HasColor, int Texgen)
 	case 1:  Src += "mov o2.xy, -r3\n";             break; // D3D's FF sign
 	case 2:  Src += "mad o2.xy, r3, c118, c118\n";  break;
 	case 3:  Src += "mad o2.xy, -r3, c118, c118\n"; break;
-	default: Src += "mov o2.xy, r3\n";              break; // shipped behaviour
+	default: Src += "mov o2.xy, r3\n";              break; // shipped behavior
 	}
 	Src += "mov o1.xy, v3\n";
 	Src += HasColor ? "mov o5, v2\n" : "mov o5, c119\n";

@@ -10,7 +10,7 @@
 
 namespace
 {
-	// bit0 = modulate family (white/grey), bit1 = additive family (black).
+	// bit0 = modulate family (white/gray), bit1 = additive family (black).
 	int NeutralMask = 3;
 	bool Multipass = true;
 }

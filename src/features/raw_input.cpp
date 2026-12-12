@@ -7,6 +7,7 @@
 #include "logging.hpp"
 #include "resolution.hpp"
 
+#include <atomic>
 #include <hidusage.h>
 
 // The stock look deltas are cursor offsets from the client center, so Windows pointer acceleration shapes them
@@ -43,9 +44,9 @@ namespace
     WNDPROC g_GameWndProc = nullptr;
     HWND    g_Window      = nullptr;
     void*   g_Viewport    = nullptr;
-    bool    g_Raw         = false;
-    LONG    g_DeltaX      = 0;
-    LONG    g_DeltaY      = 0;
+    std::atomic<bool> g_Raw    = false;
+    std::atomic<LONG> g_DeltaX = 0;
+    std::atomic<LONG> g_DeltaY = 0;
     bool    g_FocusGained = false;
 
     template <typename T>
@@ -61,7 +62,7 @@ namespace
 
     bool WantsRaw(void* viewport, HWND hWnd);
 
-    LRESULT CALLBACK RawInputWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+    LRESULT CALLBACK RawInputSinkProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
     {
         if (msg == WM_INPUT && g_Raw && GET_RAWINPUT_CODE_WPARAM(wParam) == RIM_INPUT)
         {
@@ -74,9 +75,49 @@ namespace
                 g_DeltaY += raw.data.mouse.lLastY;
             }
         }
+        return DefWindowProcW(hWnd, msg, wParam, lParam);
+    }
+
+    // Every mouse report is its own WM_INPUT, at 8000 Hz dispatching them on the game thread costs frames
+    DWORD WINAPI RawInputThread(LPVOID)
+    {
+        WNDCLASSEXW wc{ sizeof(wc) };
+        wc.lpfnWndProc   = &RawInputSinkProc;
+        wc.hInstance     = GetModuleHandleW(nullptr);
+        wc.lpszClassName = L"EnhancedSCRawInput";
+        HWND hWnd = RegisterClassExW(&wc)
+            ? CreateWindowExW(0, wc.lpszClassName, nullptr, 0, 0, 0, 0, 0, HWND_MESSAGE, nullptr, wc.hInstance, nullptr)
+            : nullptr;
+        if (hWnd == nullptr)
+        {
+            spdlog::error("[RawInput] input window creation failed, GetLastError {}", GetLastError());
+            return 0;
+        }
+
+        // The target is never the foreground window; g_Raw gates on the game having focus
+        RAWINPUTDEVICE rid{};
+        rid.usUsagePage = HID_USAGE_PAGE_GENERIC;
+        rid.usUsage     = HID_USAGE_GENERIC_MOUSE;
+        rid.dwFlags     = RIDEV_INPUTSINK;
+        rid.hwndTarget  = hWnd;
+        if (!RegisterRawInputDevices(&rid, 1, sizeof(rid)))
+        {
+            spdlog::error("[RawInput] RegisterRawInputDevices failed, GetLastError {}", GetLastError());
+            return 0;
+        }
+        spdlog::info("[RawInput] input thread running");
+
+        MSG m;
+        while (GetMessageW(&m, nullptr, 0, 0) > 0)
+            DispatchMessageW(&m);
+        return 0;
+    }
+
+    LRESULT CALLBACK RawInputWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+    {
         // The stock handler would add the cursor's own movement on top. g_Raw is only refreshed once a frame,
         // and on tab-in the first moves arrive before that, with the cursor far from the center after the mode switch.
-        else if (msg == WM_MOUSEMOVE && (g_Raw || (g_Viewport != nullptr && WantsRaw(g_Viewport, hWnd))))
+        if (msg == WM_MOUSEMOVE && (g_Raw || (g_Viewport != nullptr && WantsRaw(g_Viewport, hWnd))))
         {
             if (!g_Raw)
                 spdlog::info("[RawInput] stock mouse move dropped before raw mode resumed");
@@ -106,13 +147,15 @@ namespace
         g_Window = hWnd;
         g_Raw    = false;
 
-        RAWINPUTDEVICE rid{};
-        rid.usUsagePage = HID_USAGE_PAGE_GENERIC;
-        rid.usUsage     = HID_USAGE_GENERIC_MOUSE;
-        rid.dwFlags     = 0;
-        rid.hwndTarget  = hWnd;
-        if (!RegisterRawInputDevices(&rid, 1, sizeof(rid)))
-            spdlog::error("[RawInput] RegisterRawInputDevices failed, GetLastError {}", GetLastError());
+        static bool s_threadStarted = false;
+        if (!std::exchange(s_threadStarted, true))
+        {
+            HANDLE thread = CreateThread(nullptr, 0, RawInputThread, nullptr, 0, nullptr);
+            if (thread != nullptr)
+                CloseHandle(thread);
+            else
+                spdlog::error("[RawInput] input thread failed to start, GetLastError {}", GetLastError());
+        }
 
         spdlog::info("[RawInput] attached to hwnd 0x{:x}", reinterpret_cast<uintptr_t>(hWnd));
     }
@@ -167,27 +210,27 @@ namespace
         }
 
         // Sent before UpdateInput, where the stock WM_MOUSEMOVE deltas would have arrived
+        const LONG deltaX = g_DeltaX.exchange(0);
+        const LONG deltaY = g_DeltaY.exchange(0);
         if (g_Raw && !AchievementOverlay::IsCapturingInput())
         {
             if (!reset)
             {
-                if (g_DeltaX != 0)
-                    CauseInputEvent(viewport, IK_MouseX, IST_Axis, static_cast<float>(g_DeltaX) * kSensitivity);
-                if (g_DeltaY != 0)
-                    CauseInputEvent(viewport, IK_MouseY, IST_Axis, static_cast<float>(g_DeltaY) * kSensitivity);
+                if (deltaX != 0)
+                    CauseInputEvent(viewport, IK_MouseX, IST_Axis, static_cast<float>(deltaX) * kSensitivity);
+                if (deltaY != 0)
+                    CauseInputEvent(viewport, IK_MouseY, IST_Axis, static_cast<float>(deltaY) * kSensitivity);
             }
 
-            // Keep the hidden cursor centred, as the stock handler does, so it never leaves the window
+            // Keep the hidden cursor centered, as the stock handler does, so it never leaves the window
             RECT client{};
             GetClientRect(hWnd, &client);
-            POINT centre{ (client.left + client.right) / 2, (client.top + client.bottom) / 2 };
-            ClientToScreen(hWnd, &centre);
+            POINT center{ (client.left + client.right) / 2, (client.top + client.bottom) / 2 };
+            ClientToScreen(hWnd, &center);
             POINT cursor{};
-            if (!GetCursorPos(&cursor) || cursor.x != centre.x || cursor.y != centre.y)
-                SetCursorPos(centre.x, centre.y);
+            if (!GetCursorPos(&cursor) || cursor.x != center.x || cursor.y != center.y)
+                SetCursorPos(center.x, center.y);
         }
-        g_DeltaX = 0;
-        g_DeltaY = 0;
 
         g_UpdateInput(viewport, reset);
     }

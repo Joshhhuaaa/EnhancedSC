@@ -13,7 +13,7 @@ namespace Display
 	// 0 = fullscreen, 1 = windowed, 2 = borderless, -1 = unknown.
 	long Mode();
 
-	// -1 = nothing configured, leave the engine's own behaviour alone.
+	// -1 = nothing configured, leave the engine's own behavior alone.
 	long VSyncMode();
 
 	// Call after ConvertPresentParameters, at both CreateDevice and Reset.

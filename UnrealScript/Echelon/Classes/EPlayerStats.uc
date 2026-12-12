@@ -397,8 +397,8 @@ function OnMissionComplete()
 
     bMissionComplete = true;
 
-    //if (/*bCheatsActive ||*/ bSkippedParts)
-    //    return;
+    if (bCheatsActive || bSkippedParts)
+        return;
 
     Epc.AchievementObj.CommitPending();
 

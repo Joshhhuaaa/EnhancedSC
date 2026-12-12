@@ -8,8 +8,8 @@
 #define APP_REPO_URL    "https://github.com/Joshhhuaaa/EnhancedSC"
 
 #define VERSION_MAJOR    1
-#define VERSION_MINOR    4
-#define VERSION_PATCH    2
+#define VERSION_MINOR    5
+#define VERSION_PATCH    0
 #define VERSION_REVISION ""
 
 #define STRINGIFY_(x)   #x

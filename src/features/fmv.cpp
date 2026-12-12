@@ -71,7 +71,7 @@ namespace
 
     // StartVideo centers in pixels for a 640x480 mode, then DisplayVideo scales that by SizeX/640 and SizeY/480.
     // Without the mode switch the copy lands outside the render target.
-    void CentreBackBufferVideo(SafetyHookContext& ctx)
+    void CenterBackBufferVideo(SafetyHookContext& ctx)
     {
         RECT rect;
         if (!FrameRect(reinterpret_cast<char*>(ctx.esi), rect))
@@ -552,7 +552,7 @@ namespace
 
     // The stock 256x256 playback texture is reused for every texture-path video and a larger frame overruns it
     safetyhook::InlineHook g_StartVideoHook{};
-    void __fastcall StartVideo_Hook(char* renderDevice, void* /*edx*/, char* canvas, int posX, int posY, int centred)
+    void __fastcall StartVideo_Hook(char* renderDevice, void* /*edx*/, char* canvas, int posX, int posY, int centered)
     {
         g_FullscreenTextureVideo = false;
         const int* bink = *reinterpret_cast<int**>(canvas + kCanvasBink);
@@ -573,7 +573,7 @@ namespace
                 }
             }
         }
-        g_StartVideoHook.thiscall<void>(renderDevice, canvas, posX, posY, centred);
+        g_StartVideoHook.thiscall<void>(renderDevice, canvas, posX, posY, centered);
     }
 
     safetyhook::InlineHook g_OpenVideoHook{};
@@ -675,13 +675,13 @@ void FMV::InitD3DDrvHooks()
     if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ? ? ? ? 85 C0 74 ? 8B 96 98 00 00 00 52", "Back buffer video copy"))
     {
         static SafetyHookMid VideoCopyMidHook{};
-        VideoCopyMidHook = safetyhook::create_mid(result, &CentreBackBufferVideo);
+        VideoCopyMidHook = safetyhook::create_mid(result, &CenterBackBufferVideo);
         hooks += VideoCopyMidHook ? 1 : 0;
     }
     if (uint8_t* result = Memory::PatternScan(g_GameDLLs.D3DDrv, "FF 15 ? ? ? ? 85 C0 75 ? 8B 44 24 ? 50 8B 08 FF 51 28", "Back buffer video copy loop"))
     {
         static SafetyHookMid VideoCopyLoopMidHook{};
-        VideoCopyLoopMidHook = safetyhook::create_mid(result, &CentreBackBufferVideo);
+        VideoCopyLoopMidHook = safetyhook::create_mid(result, &CenterBackBufferVideo);
         hooks += VideoCopyLoopMidHook ? 1 : 0;
     }
     if (void* fn = reinterpret_cast<void*>(

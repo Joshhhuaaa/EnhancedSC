@@ -689,7 +689,7 @@ void DecodeVertexElement(std::ostream &J, const BYTE *P, size_t Avail, const D3D
 	case D3DDECLTYPE_FLOAT2:  if (Avail >= 8)  { float a[2] = { F32(0), F32(1) }; WVec(J, a, 2); } else J << "null"; break;
 	case D3DDECLTYPE_FLOAT3:  if (Avail >= 12) { float a[3] = { F32(0), F32(1), F32(2) }; WVec(J, a, 3); } else J << "null"; break;
 	case D3DDECLTYPE_FLOAT4:  if (Avail >= 16) { float a[4] = { F32(0), F32(1), F32(2), F32(3) }; WVec(J, a, 4); } else J << "null"; break;
-	case D3DDECLTYPE_D3DCOLOR: if (Avail >= 4) { // in memory: B,G,R,A -> emit r,g,b,a normalised
+	case D3DDECLTYPE_D3DCOLOR: if (Avail >= 4) { // in memory: B,G,R,A -> emit r,g,b,a normalized
 			float a[4] = { P[2] / 255.0f, P[1] / 255.0f, P[0] / 255.0f, P[3] / 255.0f }; WVec(J, a, 4); } else J << "null"; break;
 	case D3DDECLTYPE_UBYTE4:  if (Avail >= 4)  { float a[4] = { (float)P[0], (float)P[1], (float)P[2], (float)P[3] }; WVec(J, a, 4); } else J << "null"; break;
 	case D3DDECLTYPE_UBYTE4N: if (Avail >= 4)  { float a[4] = { P[0] / 255.0f, P[1] / 255.0f, P[2] / 255.0f, P[3] / 255.0f }; WVec(J, a, 4); } else J << "null"; break;

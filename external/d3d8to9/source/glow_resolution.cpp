@@ -250,7 +250,7 @@ float4 ExtractPS(float2 UV : TEXCOORD0) : COLOR
 		Device->SetFVF(D3DFVF_XYZRHW | D3DFVF_TEX1);
 	}
 
-	// Pre-transformed, so each pixel centre samples its own uv point
+	// Pre-transformed, so each pixel center samples its own uv point
 	void Draw(IDirect3DDevice9 *Device, IDirect3DTexture9 *Target, UINT N)
 	{
 		IDirect3DSurface9 *Surface = nullptr;
