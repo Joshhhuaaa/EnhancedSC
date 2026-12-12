@@ -838,11 +838,12 @@ function PostBeginPlay()
 	ReconList     = new class'ESList';
 	ProfileList  = new class'ESList';
 
-	if (playerStats == None)
-    	playerStats = Spawn(class'EPlayerStats', self);
-
+	// Joshua - EPlayerStats.PostBeginPlay uses AchievementObj, so it must exist first
 	if (AchievementObj == None)
 		AchievementObj = Spawn(class'EAchievement', self);
+
+	if (playerStats == None)
+    	playerStats = Spawn(class'EPlayerStats', self);
 
 	if (GetCurrentMapName() == "0_0_2_Training" || GetCurrentMapName() == "0_0_3_Training")
 		AchievementObj.SetEnable(false);

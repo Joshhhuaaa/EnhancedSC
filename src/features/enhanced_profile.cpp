@@ -37,6 +37,9 @@ namespace
     constexpr int kAchIdxSamaritan     = 40;
     constexpr int kAchIdxGhostsDontDie = 43;
 
+    // Training fail counter, reset by script at the start of each Training run
+    constexpr int kAchIdxPassingThrough = 35;
+
     struct BoolProp
     {
         const wchar_t* name;
@@ -1379,7 +1382,7 @@ namespace
     constexpr uint32_t kAchDiskThrottleMs = 3000;
 
     // POD-only for __try (C2712); logging lives in the caller.
-    bool FlushDirtyAchievements_Worker(void* gi)
+    bool FlushDirtyAchievements_Worker(void* gi, bool& lowered)
     {
         bool changed = false;
         __try
@@ -1393,6 +1396,17 @@ namespace
             std::memcpy(snapProgress, g_cache.achievementProgress, kAchievementCount);
 
             MergeAchievementsFromCachedGI(g_cache);
+
+            // The merge only raises progress, so a script ResetCount would be lost
+            if (g_achievementProgressProp.resolved)
+            {
+                const uint8_t live = *(reinterpret_cast<uint8_t*>(gi) + g_achievementProgressProp.offset + kAchIdxPassingThrough);
+                if (live < g_cache.achievementProgress[kAchIdxPassingThrough])
+                {
+                    g_cache.achievementProgress[kAchIdxPassingThrough] = live;
+                    lowered = true;
+                }
+            }
 
             WriteBool(gi, g_achievementDirty, false);
 
@@ -1412,14 +1426,16 @@ namespace
         if (!IsValidPtr(gi) || !g_haveCache)
             return;
 
-        if (!FlushDirtyAchievements_Worker(gi))
+        bool lowered = false;
+        if (!FlushDirtyAchievements_Worker(gi, lowered))
             return;
         if (g_activeName.empty())
             return;
 
-        // MapEnd/SaveProfile flush unconditionally, so throttling loses nothing
+        // MapEnd/SaveProfile always flush, so throttling is safe unless the value decreases,
+        // since SaveProfile max-merges the sidecar and would restore the higher value.
         const uint32_t now = GetTickCount();
-        if (now - g_lastAchDiskWriteMs >= kAchDiskThrottleMs)
+        if (lowered || now - g_lastAchDiskWriteMs >= kAchDiskThrottleMs)
         {
             SaveProfileData(g_activeName, g_cache);
             g_lastAchDiskWriteMs = now;
