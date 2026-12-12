@@ -82,9 +82,9 @@ Goal_0023L=(null)
 Speech_0001L=TECH24: Oh, vale, Lev. Ahora mismo lo hago.
 Speech_0002L=TECH24: Dalo por hecho. 
 
+Speech_0028L=PLANT24: Eh Esfir, te estaba buscando. Te has deshecho de ese FlashRAM con el código de acceso a la sala de barras de refrigeración, ¿verdad?
+Speech_0029L=PLANT24: Tienes que hacerlo. Si alguien averigua que te lo he dado, me echan.
 [P_3_2_1_NPP_PistonEmployee]
-Speech_0001L=PLANT24: Eh Esfir, te estaba buscando. Te has deshecho de ese FlashRAM con el código de acceso a la sala de barras de refrigeración, ¿verdad?
-Speech_0002L=PLANT24: Tienes que hacerlo. Si alguien averigua que te lo he dado, me echan.
 
 [P_3_2_1_NPP_PistonHostiles]
 
