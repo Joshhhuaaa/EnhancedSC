@@ -110,6 +110,8 @@ nobugthere:
     Log("nobugthere");
     Sleep(2);
     SendUnrealEvent('ESam');
+    // Joshua - Nothing stops the typing loop on Masse
+    EPawn(Characters[1].Pawn).StopNPCKeyboard();
     End();
 CodeReallyDone:
     Log("CodeReallyDone");
@@ -121,6 +123,8 @@ CodeReallyDone:
     Sleep(2);
     SendPatternEvent('MasseGroup', 'NikolaiAttack');
     SendUnrealEvent('ESam');
+    // Joshua - Nothing stops the typing loop on Masse
+    EPawn(Characters[1].Pawn).StopNPCKeyboard();
     End();
 ExtractionGoal:
     Log("ExtractionGoal");
