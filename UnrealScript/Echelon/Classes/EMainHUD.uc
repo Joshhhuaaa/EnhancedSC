@@ -118,12 +118,17 @@ event DrawSubtitle(ECanvas Canvas)
 {
 	local String	sMsg, sRows[3], sPages[8], sRest;
 	local int		iLines, iFirst, iRows, i, iChars, iTotalChars, iPages, iPage;
-	local float		xLen, yLen, yPos, fSpokenChars, fStarts[8], fTimer, fTotal, fBottom;
+	local float		xLen, yLen, yPos, fSpokenChars, fStarts[8], fTimer, fTotal, fBottom, fWidth;
+
+	// Joshua - Wrap short of the item box, which moves toward the center as the screen narrows
+	fWidth = 600;
+	if (EPlayerController(Owner).SubtitleMaxX > 0)
+		fWidth = FMin(fWidth, 2 * (EPlayerController(Owner).SubtitleMaxX - 4 - 320));
 
 	Canvas.Font = Canvas.SubtitleFont;
-	Canvas.SetOrigin(20, 400);
+	Canvas.SetOrigin(320 - fWidth / 2, 400);
 	Canvas.SetPos(0, 0);
-	Canvas.SetClip(600, 480);
+	Canvas.SetClip(fWidth, 480);
 	Canvas.TextSize("T", xLen, yLen);
 
 	// Joshua - | separates subtitle pages, |1| sets the next page to start
@@ -210,6 +215,7 @@ event DrawSubtitle(ECanvas Canvas)
 	if (EPlayerController(Owner).SubtitleMaxY > 0)
 		fBottom = FMin(fBottom, EPlayerController(Owner).SubtitleMaxY - yLen - 2);
 	EPlayerController(Owner).SubtitleMaxY = 0;
+	EPlayerController(Owner).SubtitleMaxX = 0;
 
 	for (i = 0; i < iRows; i++)
 	{

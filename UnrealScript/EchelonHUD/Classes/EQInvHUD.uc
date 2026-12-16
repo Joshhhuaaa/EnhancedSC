@@ -245,9 +245,12 @@ function PostRender(Canvas C, optional bool bMinimal)
 	Canvas = ECanvas(C);
 
 	Epc.SubtitleMaxY = 0; // Joshua - Set again by DisplayCurrentGoal if the goal box is drawn this frame
+	Epc.SubtitleMaxX = 0;
 
 	if (Epc.bShowInventory && Epc.bShowHUD && !bMinimal)
 	{
+		Epc.SubtitleMaxX = SCREEN_END_X - eGame.HUD_OFFSET_X - PS2_ITEMBOX_WIDTH_B;
+
 		// Joshua - PS2 HUD shows the rate of fire inside the item box
 		if (Epc.bPS2HUD)
 			DrawHandItemPS2(Canvas, SCREEN_END_Y - eGame.HUD_OFFSET_Y - PS2_ITEMBOX_HEIGHT_B - SPACE_EXTRA_GOAL, false);
