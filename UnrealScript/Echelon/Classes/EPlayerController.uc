@@ -394,6 +394,7 @@ var string	SubtitlePending;
 var Sound	SubtitlePrevSound;
 var EPawn	SubtitleSpeaker;
 var float	SubtitleMaxY; // Joshua - Top of the current goal box this frame, subtitles stay above it
+var float	SubtitleMaxX; // Joshua - Left edge of the item box this frame, subtitles wrap short of it
 
 native(1290) final function SetCameraFOV(actor Owner, float NewFOV);
 native(1291) final function SetCameraMode(actor Owner, int NewRendMap);
