@@ -126,6 +126,8 @@ TimerBypass:
     End();
 InteractComp:
     Log("Sam has forced Masse to use his computer.");
+    // Joshua - Hack to disable the EForceComputerInteraction after using it
+    SoundActors[1].Interaction.SetCollision(false);
     // cazzhmir - the panic shout turns AI events off, a forced interaction during it must not leave them off
     DisableMessages(false, false);
     Subtitle(Localize("P_3_4_3_Sev_Masse", "Speech_0001L", "Localization\\P_3_4_3Severonickel"));
