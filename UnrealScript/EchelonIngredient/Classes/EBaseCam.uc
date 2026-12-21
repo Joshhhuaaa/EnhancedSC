@@ -77,11 +77,21 @@ function Trigger(Actor Other, Pawn EventInstigator, optional name InTag)
 		return;
 
 	ChangeListWhenDamaged = false;
+
+	// cazzhmir - Same trick as Jammed(), otherwise the scan sound restarts when the player comes back in range
+	StopAllSoundsActor(false);
+	bInAmbientRange = false;
+	HitPoints = 0;
+
 	GotoState('s_Deactivated');
 }
 
 function Destructed()
 {
+	// cazzhmir - The stop event alone is not heard when the camera is shot from far away, so the hum carried on
+	StopAllSoundsActor(false);
+	bInAmbientRange = false;
+
 	Super.Destructed();
 	GotoState('s_Destructed');
 }
