@@ -7,7 +7,7 @@ Speech_0008L=ALEKSEEVICH - Don't second guess me Tovarich.
 Speech_0009L=SPETSNAZ - Yes, sir, Alekseevich, sir.
 
 [P_3_4_1_Sev_PhoneCall]
-Speech_0001L=SPETSNAZ - Alekseevich? How close is he?...What sort of stories?...God help us all. The Georgians are in a panic over the reports from Oktyabr, the colonels are at each other's throats...I can hardly wait. If nothing else, he has a good Russian name. 'Alekseevich'. I like him already...you too.
+Speech_0001L=SPETSNAZ - Alekseevich?! How close is he? By helicopter. What sort of stories?|8.5|SPETSNAZ - Haha... God help us all. The Georgians are in a panic over the reports from Oktyabr.|15.5|SPETSNAZ - The Colonels are slitting each other's throats. I can hardly wait.|21.0|SPETSNAZ - If nothing else, he has a good Russian name. Alekseevich... I like him already... You too.
 
 [P_3_4_1Sev_4]
 Speech_0001L=SPETSNAZ - Vasya!
@@ -89,7 +89,7 @@ Speech_0009L=MASSE - Oh, Christ. Where are my files on the Ark? Bad, bad, bad. D
 Speech_0010L=SPETSNAZ - Nothing.
 Speech_0011L=MASSE - What?
 Speech_0012L=SPETSNAZ - I see nothing, tovarich.
-Speech_0013L=MASSE - Nothing. Crap. Nikolai the wooden Ruskie. You sabby the English you illiterate red? Talk the lingua franca, commie. God damn Nikoladze. 'We'll hire Russians. The Mafia, ex-Spetsnaz. Cheap and professional labor. 'Yeah, knuckle head, and they really did a classy job. God damn a-hole.
+Speech_0013L=MASSE - Nothing. Crap. Nikolai the wooden Ruskie. You sabby the English you illiterate red? Talk the lingua franca, commie.||MASSE - God damn Nikoladze. 'We'll hire Russians. The Mafia, ex-Spetsnaz. Cheap and professional labor.'||MASSE - Yeah, knuckle head, and they really did a classy job. God damn a-hole.
 
 [P_3_4_2_Sev_MercLife]
 Speech_0001L=SPETSNAZ 1 - You're a professional criminal. The only treatment you should count on is money.
