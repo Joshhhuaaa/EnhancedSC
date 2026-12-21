@@ -5,7 +5,8 @@ class P_3_2_1_NPP_HallwayAlarm extends EPattern;
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
-var int Meltdown;
+var int Dispatched;
+var int Released;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
@@ -17,6 +18,9 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
         {
         case AI_ALARM_ON_PRIMARY:
             EventJump('Intruder');
+            break;
+        case AI_ALARM_OFF:
+            EventJump('AlarmOver');
             break;
         case AI_HEAR_RICOCHET:
             EventJump('Exclu');
@@ -40,7 +44,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Meltdown =" @ Meltdown $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Dispatched =" @ Dispatched $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Released =" @ Released $ "LINE_BREAK" ;
 
     return strOutput;
 }
@@ -66,7 +71,8 @@ function InitPattern()
     if (!bInit)
     {
         bInit = true;
-        Meltdown = 0;
+        Dispatched = 0;
+        Released = 0;
     }
 }
 
@@ -77,7 +83,8 @@ state Pattern
 Begin:
 Intruder:
     Log("Walk away and taste the pain, come again some other day.");
-    CheckVariables(Meltdown, PEDOT_Equal, 1, 'Nada');
+    CheckVariables(Dispatched, PEDOT_Equal, 1, 'Nada');
+    ChangeVariableValue(Dispatched, 1, PEDVMT_SetTo);
     ChangeGroupState('s_alert');
     Goal_Set(1, GOAL_Stop, 9, , , , , , false, 4, , , );
     Goal_Default(1, GOAL_Patrol, 8, , , , 'Cavalry1_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
@@ -86,13 +93,19 @@ Intruder:
     Goal_Set(4, GOAL_Stop, 9, , , , , , false, 4, , , );
     Goal_Default(4, GOAL_Patrol, 8, , , , 'Cavalry4_0', , false, , MOVE_WalkAlert, , MOVE_WalkAlert);
     End();
+AlarmOver:
+    Log("The alarm is off, guards who have met Sam keep their weapons out.");
+    CheckVariables(Released, PEDOT_Equal, 0, 'Nada');
+    // cazzhmir - Without exclusivity here, the engine puts their weapons away 30 seconds later
+    SetExclusivity(true);
+    Sleep(0.1);
 Exclu:
     Log("Exclusivity false.");
+    ChangeVariableValue(Released, 1, PEDVMT_SetTo);
     SetExclusivity(false);
 Nada:
     End();
 Meltdown:
-    Log("Sets the meltdown flag.");
-    ChangeVariableValue(Meltdown, 1, PEDVMT_SetTo);
-    End();
+    Log("The meltdown sends the guards out too, unless an alarm already has.");
+    Jump('Intruder');
 }

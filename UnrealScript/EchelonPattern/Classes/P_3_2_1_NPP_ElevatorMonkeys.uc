@@ -60,6 +60,8 @@ state Pattern
 Begin:
 Perch:
     Log("Sam is on top of the elevator.");
+    // cazzhmir - Holds Sam still for the ride, so he can't spook the employees or fall down the shaft
+    PlayerMove(false);
     SendUnrealEvent('TopDoor');
     Sleep(2);
     Goal_Set(1, GOAL_MoveTo, 9, , 'Billy', 'Billy', 'InElevatorTop1', , false, , , , );
@@ -103,6 +105,8 @@ GoingDown:
     Goal_Set(2, GOAL_MoveTo, 9, , 'Billy', 'Billy', 'LobbyNode2', , false, , , , );
     Goal_Set(2, GOAL_Wait, 8, , 'Billy', 'Billy', , , false, , , , );
     Goal_Set(1, GOAL_MoveTo, 9, , 'Bubba', 'Bubba', 'LobbyMidwayNode', , false, , , , );
+    // cazzhmir - The employees are walking out, so Sam can move again
+    PlayerMove(true);
     WaitForGoal(1, GOAL_MoveTo, );
     Goal_Set(1, GOAL_MoveTo, 8, , 'Bubba', 'Bubba', 'LobbyNode1', , false, , , , );
     WaitForGoal(1, GOAL_MoveTo, );
@@ -134,11 +138,24 @@ Synched:
     End();
 Evacuate:
     Log("Two elevator monkeys to beam up.");
+    CheckIfIsDead(1, 'EvacuateTwo');
+    CheckIfIsUnconscious(1, 'EvacuateTwo');
+    CheckIfGrabbed(1, 'EvacuateTwo');
+    // cazzhmir - Calms him down first, otherwise he stays stressed off-map and the music never stops
+    ChangeState(1, 's_default');
+    ResetGoals(1);
     Teleport(1, 'TeleOut15');
-    Teleport(2, 'TeleOut16');
-    ResetGroupGoals();
     Goal_Set(1, GOAL_Wait, 9, , , , , , false, , , , );
+EvacuateTwo:
+    Log("Second elevator monkey to beam up.");
+    CheckIfIsDead(2, 'Nada');
+    CheckIfIsUnconscious(2, 'Nada');
+    CheckIfGrabbed(2, 'Nada');
+    ChangeState(2, 's_default');
+    ResetGoals(2);
+    Teleport(2, 'TeleOut16');
     Goal_Set(2, GOAL_Wait, 9, , , , , , false, , , , );
+Nada:
     End();
 Damage:
     Log("Power plant employee killed or messed with.");

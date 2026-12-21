@@ -3,8 +3,6 @@
 //=============================================================================
 class P_3_2_1_NPP_MeltdownAlert extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
-
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 var int Once;
@@ -62,32 +60,38 @@ Flip:
     CheckVariables(Twice, PEDOT_Equal, 0, 'Two');
     CheckVariables(Thrice, PEDOT_Equal, 0, 'Three');
     Log("SUCCESS!!!");
-    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_25_01', 1, 0, TR_NPCS, 0, false);
+    // cazzhmir - Not in Pattern Editor. Speech() gets stuck in this pattern, likely because it has no NPC bound
+    SendNPCTransmission(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"), None);
+    // cazzhmir - Sent before the cutaway so the alarm is already playing when it begins
+    SendUnrealEvent('MeltdownKlaxon');
     Sleep(0.8); // Joshua - Added delay to prevent a bug where the typing sound continues if a cinematic interrupts Sam's computer interaction
     SendPatternEvent('Evac1AI', 'Cannibal');
+    Sleep(24);
+    // cazzhmir - Sent after the cutaways, one of these patrols passes right by the second camera
     SendPatternEvent('HallwayAlarmAI', 'Meltdown');
-    Sleep(25);
-    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0005L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_25_01', 1, 0, TR_HEADQUARTER, 0, false);
+    SendPatternEvent('HallwayAlarmAI_B', 'Meltdown');
+    SendPatternEvent('PistonHostilesAI', 'Meltdown');
+    SendNPCTransmission(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0005L", "Localization\\P_3_2_1_PowerPlant"), None);
     End();
 One:
     Log("One cylinder deactivated.");
     ChangeVariableValue(Once, 1, PEDVMT_SetTo);
-    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"), None, 1, 0, TR_NPCS, 0, false);
+    SendNPCTransmission(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"), None);
     Sleep(2);
     Close();
     End();
 Two:
     Log("Two cylinders deactivated.");
     ChangeVariableValue(Twice, 1, PEDVMT_SetTo);
-    SendPatternEvent('HalfMeltdownAlertAI', 'HoppityHop');
-    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0003L", "Localization\\P_3_2_1_PowerPlant"), None, 1, 0, TR_NPCS, 0, false);
+    SendPatternEvent('HalfMeltdownAlertAI', 'Half');
+    SendNPCTransmission(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0003L", "Localization\\P_3_2_1_PowerPlant"), None);
     Sleep(2);
     Close();
     End();
 Three:
     Log("Three cylinders deactivated.");
     ChangeVariableValue(Thrice, 1, PEDVMT_SetTo);
-    Speech(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0004L", "Localization\\P_3_2_1_PowerPlant"), None, 1, 0, TR_NPCS, 0, false);
+    SendNPCTransmission(Localize("P_3_2_1_NPP_MeltdownAlert", "Speech_0004L", "Localization\\P_3_2_1_PowerPlant"), None);
     Sleep(2);
     Close();
     End();
