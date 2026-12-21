@@ -40,9 +40,15 @@ function InitPattern()
     ForEach DynamicActors(class'Pawn', P)
     {
         if (P.name == 'EFalseRussianSoldier18')
+        {
             Characters[1] = P.controller;
+            EAIController(Characters[1]).bWasFound = true; // cazzhmir - Sam can't reach his body to hide it, so it must not raise an alarm
+        }
         if (P.name == 'EFalseRussianSoldier22')
+        {
             Characters[2] = P.controller;
+            EAIController(Characters[2]).bWasFound = true; // cazzhmir - Sam can't reach his body to hide it, so it must not raise an alarm
+        }
     }
 
     if (!bInit)

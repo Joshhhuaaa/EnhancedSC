@@ -103,6 +103,8 @@ EmployeeHurt:
     End();
 SecondTime:
     Log("2 strikes, you're out Sam.");
+    DisableMessages(true, true);
+    PlayerMove(false);
     SetProfileDeletion();
     Speech(Localize("P_3_2_1_NPP_LambertComms", "Speech_0005L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_90_03', 1, 0, TR_HEADQUARTER, 0, false);
     Close();
@@ -111,13 +113,15 @@ SecondTime:
     End();
 AlertCompleted:
     Log("Communicator 32_26: Alert Completed");
-    SendUnrealEvent('TheLights');
+    // cazzhmir - TheLights is now set off during the cutaway, see P_3_2_1_NPP_Shpdoinkle
     SendUnrealEvent('MeltdownLights');
     Sleep(3);
+    // cazzhmir - Not in Pattern Editor. Stops the alarm text overlapping Lambert
+    ClearNPCTransmissions();
     Speech(Localize("P_3_2_1_NPP_LambertComms", "Speech_0014L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_26_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Close();
-    Sleep(69);
+    Sleep(2);
 RussiansRemain:
     Log("Communicator 32_27- Russians Remain");
     Speech(Localize("P_3_2_1_NPP_LambertComms", "Speech_0015L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_1Voice.Play_32_27_01', 1, 0, TR_HEADQUARTER, 0, false);
@@ -134,9 +138,11 @@ Load322:
     End();
 Screwed:
     Log("Generic Mission Over.");
+    DisableMessages(true, true);
+    PlayerMove(false);
     SetProfileDeletion();
     Speech(Localize("P_3_2_1_NPP_LambertComms", "Speech_0018L", "Localization\\P_3_2_1_PowerPlant"), Sound'S3_2_Voice.Play_32_95_01', 1, 0, TR_HEADQUARTER, 0, false);
-    Sleep(4);
+    Sleep(0.5);
     Close();
     GameOver(false, 6); // Joshua - Added Objective Opportunity Missed
     End();

@@ -3,8 +3,6 @@
 //=============================================================================
 class P_3_2_1_NPP_PistonEmployee extends EPattern;
 
-#exec OBJ LOAD FILE=..\Sounds\S3_2_1Voice.uax
-
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
 
@@ -63,24 +61,6 @@ Connecting:
     Goal_Set(1, GOAL_MoveTo, 8, , 'WayneCampbell', 'WayneCampbell', 'DoorwaySynch1b', , false, , , , );
     Goal_Default(1, GOAL_Wait, 5, , 'WayneCampbell', 'WayneCampbell', , , false, , , , );
     End();
-S2:
-    Log("Synch2");
-    ResetGoals(1);
-    Goal_Default(1, GOAL_Wait, 8, , 'WayneCampbell', 'WayneCampbell', 'DoorwaySynch1b', , false, , , , );
-    Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
-    Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
-    Subtitle(Localize("P_3_2_1_NPP_PistonEmployee", "Speech_0001L", "Localization\\P_3_2_1_PowerPlant"));
-    Talk(Sound'S3_2_1Voice.Play_32_24_01', 1, , false, 0);
-    Sleep(5);
-    SendPatternEvent('PistonTech', 'TechDiaOne');
-    End();
-EmpDiaOne:
-    Goal_Set(1, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmBB0', false, , , , );
-    Subtitle(Localize("P_3_2_1_NPP_PistonEmployee", "Speech_0002L", "Localization\\P_3_2_1_PowerPlant"));
-    Talk(Sound'S3_2_1Voice.Play_32_24_03', 1, , false, 0);
-    Sleep(3.5);
-    SendPatternEvent('PistonTech', 'TechDiaTwo');
-    End();
 EmpDiaTwo:
     ResetGroupGoals();
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'MrRoboto_0', , false, , , , );
@@ -93,9 +73,16 @@ Damage:
     End();
 Evacuate:
     Log("Beam out pattern 5.");
+    CheckIfIsDead(1, 'Nada');
+    CheckIfIsUnconscious(1, 'Nada');
+    CheckIfGrabbed(1, 'Nada');
     SetExclusivity(true);
+    // cazzhmir - Calms him down first, otherwise he stays stressed off-map and the music never stops
+    ChangeState(1, 's_default');
     ResetGoals(1);
-    Teleport(1, 'TeleOut5');
+    Teleport(1, 'TeleOut9');
     Goal_Set(1, GOAL_Wait, 9, , , , , , false, , , , );
+    ToggleGroupAI(false, 'PistonEmployee', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
+Nada:
     End();
 }

@@ -59,6 +59,8 @@ function InitPattern()
             Characters[1] = P.controller;
             EAIController(Characters[1]).bAllowKnockout = true;
         }
+        if (P.name == 'EPowerPlantEmployee3')
+            Characters[2] = P.controller;
     }
 
     if (!bInit)
@@ -79,8 +81,13 @@ state Pattern
 Begin:
 Synch:
     Log("Activates the synch of the 2 dudes.");
+    // cazzhmir - Both start with their AI off, and it only runs properly once it's switched on
+    ToggleGroupAI(true, 'PistonTech', 'PistonEmployee', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     SendPatternEvent('PistonEmployee', 'Connecting');
     Teleport(1, 'CornerNode');
+    // cazzhmir - Without this he heads for his off-map spawn, and typing faces where he stands, so the spot is the focus
+    Goal_Default(1, GOAL_Wait, 0, , 'MachineFocus', 'MachineFocus', 'MachineFocus', 'HackStNmNt0', false, , , , );
+    Goal_Set(1, GOAL_Wait, 1, , , , , , false, , , , );
     Sleep(9);
     CinCamera(0, 'Focii2', 'Focus2', );
     Goal_Set(1, GOAL_MoveTo, 9, , , , 'DoorwaySynch2', , false, , , , );
@@ -88,32 +95,42 @@ Synch:
     Goal_Set(1, GOAL_MoveTo, 8, , 'GarthAlgar', 'GarthAlgar', 'DoorwaySynch2b', , false, , , , );
     Goal_Set(1, GOAL_Stop, 7, , 'GarthAlgar', 'GarthAlgar', , , false, 0.1, , , );
     WaitForGoal(1, GOAL_Stop, );
-    SendPatternEvent('PistonEmployee', 's2');
     Goal_Set(1, GOAL_Wait, 1, , 'GarthAlgar', 'GarthAlgar', , , false, , , , );
-    End();
+    ResetGoals(2);
+    // cazzhmir - No node here, otherwise he shuffles back onto it between his lines
+    Goal_Default(2, GOAL_Wait, 8, , 'WayneCampbell', 'WayneCampbell', , , false, , , , );
+    Goal_Set(2, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
+    Goal_Set(2, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmCC0', false, , , , );
+    Subtitle(Localize("P_3_2_1_NPP_Piston", "Speech_0028L", "Localization\\P_3_2_1_PowerPlant"));
+    Talk(Sound'S3_2_1Voice.Play_32_24_01', 2, , true, 0);
 TechDiaOne:
+    Log("Esfir answers the employee.");
+    Goal_Set(2, GOAL_Action, 8, , 'WayneCampbell', 'WayneCampbell', , 'LstnStNmBB0', false, , , , );
     Goal_Set(1, GOAL_Action, 9, , 'GarthAlgar', 'GarthAlgar', , 'TalkStNmCC0', false, , , , );
     Subtitle(Localize("P_3_2_1_NPP_Piston", "Speech_0003L", "Localization\\P_3_2_1_PowerPlant"));
-    Talk(Sound'S3_2_1Voice.Play_32_24_02', 1, , false, 0);
-    Sleep(3);
-    SendPatternEvent('PistonEmployee', 'EmpDiaOne');
-    CinCamera(1, , , );
-    End();
+    Talk(Sound'S3_2_1Voice.Play_32_24_02', 1, , true, 0);
+    Goal_Set(2, GOAL_Action, 9, , 'WayneCampbell', 'WayneCampbell', , 'TalkStNmBB0', false, , , , );
+    Subtitle(Localize("P_3_2_1_NPP_Piston", "Speech_0029L", "Localization\\P_3_2_1_PowerPlant"));
+    Talk(Sound'S3_2_1Voice.Play_32_24_03', 2, , true, 0);
 TechDiaTwo:
+    Log("Esfir agrees to destroy the FlashRAM.");
+    Goal_Set(2, GOAL_Action, 8, , 'WayneCampbell', 'WayneCampbell', , 'LstnStNmBB0', false, , , , );
     Goal_Set(1, GOAL_Action, 9, , 'GarthAlgar', 'GarthAlgar', , 'ReacStNmAA0', false, , , , );
     Subtitle(Localize("P_3_2_1_NPP_Piston", "Speech_0005L", "Localization\\P_3_2_1_PowerPlant"));
-    Talk(Sound'S3_2_1Voice.Play_32_24_04', 1, , false, 0);
-    Sleep(1.25);
+    Talk(Sound'S3_2_1Voice.Play_32_24_04', 1, , true, 0);
+    CinCamera(1, , , );
+    Close();
+    Log("Conversation over, Esfir heads to the pistons.");
     SendPatternEvent('PistonEmployee', 'EmpDiaTwo');
-    Goal_Set(1, GOAL_MoveTo, 9, , , , 'BythePistons', , false, , , , );
+    ResetGoals(1);
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'MachineDestination', , false, , , , );
+    // cazzhmir - Gameplay is back, so he reacts to Sam even if he never reaches the trigger on his way
+    SetExclusivity(false);
     AddGoal('5', "", 2, "", "P_3_2_1_NPP_Piston", "Goal_0006L", "Localization\\P_3_2_1_PowerPlant", "P_3_2_1_NPP_Piston", "Goal_0023L", "Localization\\P_3_2_1_PowerPlant");
-    Goal_Set(1, GOAL_MoveTo, 8, , , , 'CornerNode2', , false, , , , );
     End();
 Tag:
     Log("Ends sequence?");
     SetExclusivity(false);
-    Goal_Set(1, GOAL_MoveTo, 7, , , , 'MachineDestination', , false, , , , );
-    Goal_Default(1, GOAL_Stop, 6, , 'MachineFocus', 'MachineFocus', 'MachineDestination', 'kpadStNmNt0', false, , , , );
     End();
 TechOut:
     Log("The tech has been killed or knocked out, checking to see if he's spilled the info.");
