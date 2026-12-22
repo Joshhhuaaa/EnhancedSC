@@ -17,6 +17,8 @@ namespace Beam
 	void  Shutdown();              // ~Direct3DDevice8
 	DWORD InternalRefs();          // InternalDeviceRefs
 	void  ReleaseDeviceObjects();
+	void  OnDeviceCreate();        // state here outlives the device object
+	void  OnTextureDestroyed(void *Texture); // drops cache entries keyed on it
 
 	void OnPresent();
 

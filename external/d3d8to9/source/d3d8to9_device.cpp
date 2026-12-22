@@ -68,6 +68,7 @@ static bool IsSpecPassVSSource(const std::string &Source)
 }
 
 void ApplySpecFixLightPatch();
+void ApplyEnvMapMaterialPatch();
 void ApplyBSPSpecShadowPatch();
 void ApplyEGlowSelfLitPatch();
 
@@ -118,6 +119,8 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 		SpecFixLights = (Val[0] == '1');
 	if (SpecFixLights && SpecFixMode != 0)
 		ApplySpecFixLightPatch();
+	if (SpecFixMode != 0)
+		ApplyEnvMapMaterialPatch();
 	Beam::ConfigureEnginePatches(); // BEAM
 	// Diagnosis-only.
 	if (const char *Val = Settings::Get("SC_BSPSPEC_TEST"))
@@ -218,7 +221,7 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 			{
 				static const char *const Vars[] =
 					{ "SC_SHADOW_DUMP", "SC_SHADOW_ADDRESS", "SC_SHADOW_BORDERCOLOR", "SC_SHADOW_DEPTHBIAS", "SC_SHADOW_PS", "SC_SHADOW_LIGHTID", "SC_SHADOW_ZSCALE", "SC_SHADOW_UVGUARD", "SC_SHADOW_INTZ", "SC_SHADOW_UNBIAS_TEXEL", "SC_BEAM_FIX", "SC_BEAM_OCCL", "SC_BEAM_CULLFIX", "SC_BEAM_ZONECONE", "SC_BEAM_MULTI", "SC_OMNI_CULLFIX",
-					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_BLOOM", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_BSPSPEC_XBOX", "SC_SPECLIGHT", "SC_SPECLIGHT_K", "SC_SPECLIGHT_GAIN", "SC_EGLOW_SELFLIT", "SC_FOGDUMP", "SC_FOGNEUTRAL" };
+					  "SC_SHADOW_UNBIAS", "SC_SHADOW_SLOPEBIAS", "SC_SHADOW_SLOPEBIAS_BSP", "SC_SHADOW_BIASCONST", "SC_SHADOW_FILTER", "SC_SHADOW_FILTER_MAXSPREAD", "SC_SHADOW_FILTER_RADIUS", "SC_SHADOW_FILTER_WORLD", "SC_SMAA", "SC_DOFDEPTH", "SC_DOFDEPTH_FORCE", "SC_DOFDEPTH_VIZ", "SC_DOFDEPTH_NEAR", "SC_DOFDEPTH_FAR", "SC_BLOOM", "SC_ANISO", "SC_VSYNC", "SC_SPECFIX", "SC_SPECFIX_FLIP", "SC_SPECFIX_NSRC", "SC_SPECFIX_LIGHTS", "SC_BSPSPEC_TEST", "SC_BSPSPEC_FIX", "SC_BSPSPEC_RANGEWIN", "SC_BSPSPEC_TEXGEN", "SC_BSPSPEC_DBG", "SC_BSPSPEC_LMSCALE", "SC_BSPSPEC_SHADOWSPEC", "SC_BSPSPEC_XBOX", "SC_SPECLIGHT", "SC_SPECLIGHT_K", "SC_SPECLIGHT_GAIN", "SC_EGLOW_SELFLIT", "SC_FOGDUMP", "SC_FOGNEUTRAL", "SC_FOGMULTIPASS", "SC_SHADOW_FLUSH", "SC_BEAM_SLOTS", "SC_LOG" };
 				for (const char *V : Vars)
 				{
 					const char *Val = Settings::Get(V);
@@ -275,6 +278,9 @@ Direct3DDevice8::Direct3DDevice8(Direct3D8 *d3d, IDirect3DDevice9 *ProxyInterfac
 
 	Aniso::OnDeviceReady(ProxyInterface); // ANISO
 	Dof::SubstituteAutoDepthStencil(ProxyInterface, "device create"); // DOF
+	Shadow::OnDeviceCreate(); // SHADOW
+	Beam::OnDeviceCreate(); // BEAM
+	ResetSpecFixFailures(); // SPECULAR
 	SyncRenderStateMirror(); // WRAPPER
 }
 Direct3DDevice8::~Direct3DDevice8()
@@ -288,10 +294,25 @@ Direct3DDevice8::~Direct3DDevice8()
 		SpecFixVS->Release();
 		SpecFixVS = nullptr;
 	}
+	if (SpecFixVSNoColor != nullptr)
+	{
+		SpecFixVSNoColor->Release();
+		SpecFixVSNoColor = nullptr;
+	}
 	if (SpecFixVSLit != nullptr)
 	{
 		SpecFixVSLit->Release();
 		SpecFixVSLit = nullptr;
+	}
+	if (SpecFixVSLitNoColor != nullptr)
+	{
+		SpecFixVSLitNoColor->Release();
+		SpecFixVSLitNoColor = nullptr;
+	}
+	if (SpecFixSpotPS != nullptr)
+	{
+		SpecFixSpotPS->Release();
+		SpecFixSpotPS = nullptr;
 	}
 	if (BSPSpecVS != nullptr)
 	{
@@ -332,6 +353,11 @@ Direct3DDevice8::~Direct3DDevice8()
 	{
 		SpecFixDebugTex->Release();
 		SpecFixDebugTex = nullptr;
+	}
+	if (ShadowMapDumpPS != nullptr)
+	{
+		ShadowMapDumpPS->Release();
+		ShadowMapDumpPS = nullptr;
 	}
 
 	PostFX::Shutdown(); // POSTFX
@@ -366,7 +392,13 @@ DWORD Direct3DDevice8::InternalDeviceRefs() const
 	Refs += Beam::InternalRefs(); // BEAM
 	if (SpecFixVS != nullptr)
 		++Refs;
+	if (SpecFixVSNoColor != nullptr)
+		++Refs;
 	if (SpecFixVSLit != nullptr)
+		++Refs;
+	if (SpecFixVSLitNoColor != nullptr)
+		++Refs;
+	if (SpecFixSpotPS != nullptr)
 		++Refs;
 	if (BSPSpecVS != nullptr)
 		++Refs;
@@ -383,6 +415,8 @@ DWORD Direct3DDevice8::InternalDeviceRefs() const
 	if (BSPSpecPSLM != nullptr)
 		++Refs;
 	if (SpecFixDebugTex != nullptr)
+		++Refs;
+	if (ShadowMapDumpPS != nullptr)
 		++Refs;
 	Refs += GlowResolution::InternalRefs(); // GLOW
 	Refs += NightVision::InternalRefs(); // NIGHTVISION
@@ -403,10 +437,25 @@ void Direct3DDevice8::ReleaseInternalDeviceObjects()
 		SpecFixVS->Release();
 		SpecFixVS = nullptr;
 	}
+	if (SpecFixVSNoColor != nullptr)
+	{
+		SpecFixVSNoColor->Release();
+		SpecFixVSNoColor = nullptr;
+	}
 	if (SpecFixVSLit != nullptr)
 	{
 		SpecFixVSLit->Release();
 		SpecFixVSLit = nullptr;
+	}
+	if (SpecFixVSLitNoColor != nullptr)
+	{
+		SpecFixVSLitNoColor->Release();
+		SpecFixVSLitNoColor = nullptr;
+	}
+	if (SpecFixSpotPS != nullptr)
+	{
+		SpecFixSpotPS->Release();
+		SpecFixSpotPS = nullptr;
 	}
 	if (BSPSpecVS != nullptr)
 	{
@@ -447,6 +496,11 @@ void Direct3DDevice8::ReleaseInternalDeviceObjects()
 	{
 		SpecFixDebugTex->Release();
 		SpecFixDebugTex = nullptr;
+	}
+	if (ShadowMapDumpPS != nullptr)
+	{
+		ShadowMapDumpPS->Release();
+		ShadowMapDumpPS = nullptr;
 	}
 
 	PostFX::Shutdown(); // POSTFX
@@ -1533,11 +1587,13 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::SetRenderState(D3DRENDERSTATETYPE Sta
 		return D3D_OK;
 	case D3DRS_ZENABLE:
 		// View-Z reconstruction differs for w-buffered (linear) and z-buffered depth.
-		Dof::SetUsesWBuffer(Value == D3DZB_USEW); // DOF
+		if (!IsRecordingState)
+			Dof::SetUsesWBuffer(Value == D3DZB_USEW); // DOF
 		return ProxyInterface->SetRenderState(State, Value);
 	case D3DRS_ZFUNC:
 		// UI draws with zfunc=ALWAYS; only z-tested draws count as a rendered world.
-		Dof::SetZFuncAlways(Value == D3DCMP_ALWAYS); // DOF
+		if (!IsRecordingState)
+			Dof::SetZFuncAlways(Value == D3DCMP_ALWAYS); // DOF
 		return ProxyInterface->SetRenderState(State, Value);
 	case D3DRS_SOFTWAREVERTEXPROCESSING:
 		// SWVP can be modified by this render state only on devices
@@ -1761,6 +1817,11 @@ void Direct3DDevice8::SyncRenderStateMirror()
 	ProxyInterface->GetRenderState(D3DRS_SRCBLEND, &MirrorSrcBlend);
 	ProxyInterface->GetRenderState(D3DRS_DESTBLEND, &MirrorDestBlend);
 	ProxyInterface->GetRenderState(D3DRS_ZWRITEENABLE, &MirrorZWriteEnable);
+	DWORD ZEnable = 0, ZFunc = 0;
+	ProxyInterface->GetRenderState(D3DRS_ZENABLE, &ZEnable);
+	ProxyInterface->GetRenderState(D3DRS_ZFUNC, &ZFunc);
+	Dof::SetUsesWBuffer(ZEnable == D3DZB_USEW); // DOF
+	Dof::SetZFuncAlways(ZFunc == D3DCMP_ALWAYS); // DOF
 }
 
 // For the wrapper's own save/restore overrides: keeps the mirror equal to the live device value.
@@ -2635,6 +2696,8 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 		}
 
 		hr = ProxyInterface->CreateVertexShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &ShaderInfo->Shader);
+		if (SUCCEEDED(hr) && SpecFixMode == 1)
+			ShaderInfo->EnvMapShader = CreateEnvMapVS(SourceCode);
 
 		Assembly->Release();
 	}
@@ -2667,6 +2730,10 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 			{
 				VertexShaderAndDeclarationCount++;
 			}
+			if (ShaderInfo->EnvMapShader != nullptr)
+			{
+				VertexShaderAndDeclarationCount++;
+			}
 		}
 		else
 		{
@@ -2676,6 +2743,10 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::CreateVertexShader(const DWORD *pDecl
 			if (ShaderInfo->Shader != nullptr)
 			{
 				ShaderInfo->Shader->Release();
+			}
+			if (ShaderInfo->EnvMapShader != nullptr)
+			{
+				ShaderInfo->EnvMapShader->Release();
 			}
 		}
 	}
@@ -2764,6 +2835,11 @@ HRESULT STDMETHODCALLTYPE Direct3DDevice8::DeleteVertexShader(DWORD Handle)
 	const DWORD HandleMagic = Handle << 1;
 	VertexShaderInfo *const ShaderInfo = reinterpret_cast<VertexShaderInfo *>(HandleMagic);
 
+	if (ShaderInfo->EnvMapShader != nullptr)
+	{
+		ShaderInfo->EnvMapShader->Release();
+		VertexShaderAndDeclarationCount--;
+	}
 	if (ShaderInfo->Shader != nullptr)
 	{
 		ShaderInfo->Shader->Release();

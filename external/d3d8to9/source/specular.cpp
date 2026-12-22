@@ -8,12 +8,14 @@
 #include "shaderinfo.hpp"
 #include "settings.hpp"
 #include "debug.hpp"
+#include "fog.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
 #include <fstream>
+#include <regex>
 
 // The Echelon path skips the per-actor SetLight block; ApplySpecFixLightPatch re-enables it and the
 // strategy-slot trampolines record those lights for the lit specular VS.
@@ -29,6 +31,16 @@ static DWORD g_EngineAmbientColor = 0;
 static float g_EngineViewMatrix[16] = {};// RI+0x94 world->camera
 static DWORD g_VSSetLightImpl = 0, g_VSAmbientImpl = 0;
 static bool  g_SpecFixLightPatchLive = false;
+static bool  g_EnvMapMaterial = false;   // the material last set is a camera-space TexEnvMap
+// Shader creation failures latch per device, not per process.
+static struct { bool SpecFixVS[2]; bool SpecFixVSLit[2]; bool SpecFixSpotPS; bool SpecFixDebugTex; bool BSPSpecVS[2]; bool BSPSpecPS[2]; bool BSPSpecVS2[2]; bool BSPSpecPSLM; } g_Failed;
+void Direct3DDevice8::ResetSpecFixFailures()
+{
+	g_Failed = {};
+}
+static DWORD g_SetMaterialImpl = 0;
+static const BYTE *g_TexEnvMapClass = nullptr, *g_ModifierClass = nullptr, *g_ShaderClass = nullptr;
+static const BYTE *g_CustomLightClass = nullptr;
 
 static void __cdecl RecordEngineLight(void *RI, int Index, const void *Info)
 {
@@ -49,6 +61,35 @@ static void __cdecl RecordEngineAmbient(void *RI, DWORD Color)
 	std::memcpy(g_EngineViewMatrix, static_cast<const BYTE *>(RI) + 0x94, sizeof(g_EngineViewMatrix));
 }
 
+static bool IsAClass(const BYTE *Obj, const BYTE *Class)
+{
+	for (const BYTE *C = *reinterpret_cast<const BYTE *const *>(Obj + 0x24); C != nullptr;
+	     C = *reinterpret_cast<const BYTE *const *>(C + 0x2C))
+		if (C == Class)
+			return true;
+	return false;
+}
+static DWORD g_MaterialSerial = 0;
+static void __cdecl RecordMaterial(const BYTE *Mat)
+{
+	++g_MaterialSerial;
+	g_EnvMapMaterial = false;
+	// Lit one-pass draws wrap the mesh's own material, which is null on light-only passes.
+	if (Mat != nullptr && IsAClass(Mat, g_CustomLightClass))
+		Mat = *reinterpret_cast<const BYTE *const *>(Mat + 0x50);
+	for (int Depth = 0; Mat != nullptr && Depth < 8; ++Depth)
+	{
+		if (IsAClass(Mat, g_TexEnvMapClass))
+		{
+			g_EnvMapMaterial = (Mat[0x58] == 1);  // EM_CameraSpace
+			return;
+		}
+		if (!IsAClass(Mat, g_ModifierClass) && !IsAClass(Mat, g_ShaderClass))
+			return;
+		Mat = *reinterpret_cast<const BYTE *const *>(Mat + 0x4C);  // Modifier.Material / Shader.Diffuse
+	}
+}
+
 // Chain to the vanilla impl unconditionally: dropping its VS-constant writes blacks out skeletal meshes.
 // JMP lets the target's own RET n clean the stack, so these work for any slot arity.
 #ifndef _M_IX86
@@ -63,6 +104,7 @@ void ApplyBSPSpecShadowPatch()
 	std::ofstream Log(Settings::LogPath(), std::ios::app);
 	if (Log) Log << "SC_BSPSPEC_SHADOWSPEC: unsupported on this architecture -- skipped\n";
 }
+void ApplyEnvMapMaterialPatch() {}
 #else
 static void __declspec(naked) SpecFixSetLightSlotTramp()
 {
@@ -96,6 +138,20 @@ static void __declspec(naked) SpecFixAmbientSlotTramp()
 		pop  edx
 		pop  ecx
 		jmp  dword ptr [g_VSAmbientImpl]
+	}
+}
+
+static void __declspec(naked) SetMaterialTramp()
+{
+	__asm {
+		push ecx
+		push edx
+		push dword ptr [esp + 0x0C]   // Material (orig esp+4)
+		call RecordMaterial
+		add  esp, 4
+		pop  edx
+		pop  ecx
+		jmp  dword ptr [g_SetMaterialImpl]
 	}
 }
 
@@ -164,6 +220,43 @@ void ApplySpecFixLightPatch()
 		           : "SC_SPECFIX_LIGHTS: VirtualProtect/write FAILED mid-patch -- state inconsistent, report this\n");
 }
 
+// Records whether each material set through the render interface is a reflection map.
+void ApplyEnvMapMaterialPatch()
+{
+	static bool Attempted = false;
+	if (Attempted)
+		return;
+	Attempted = true;
+
+	std::ofstream Log(Settings::LogPath(), std::ios::app);
+	const HMODULE Eng = GetModuleHandleA("Engine.dll");
+	const HMODULE Drv = GetModuleHandleA("D3DDrv.dll");
+	if (Eng == nullptr || Drv == nullptr)
+	{
+		if (Log) Log << "SC_SPECFIX: Engine.dll/D3DDrv.dll not loaded -- one-pass reflection patch skipped\n";
+		return;
+	}
+	g_TexEnvMapClass = reinterpret_cast<const BYTE *>(GetProcAddress(Eng, "?PrivateStaticClass@UTexEnvMap@@0VUClass@@A"));
+	g_ModifierClass  = reinterpret_cast<const BYTE *>(GetProcAddress(Eng, "?PrivateStaticClass@UModifier@@0VUClass@@A"));
+	g_ShaderClass    = reinterpret_cast<const BYTE *>(GetProcAddress(Eng, "?PrivateStaticClass@UShader@@0VUClass@@A"));
+	g_CustomLightClass = reinterpret_cast<const BYTE *>(GetProcAddress(Eng, "?PrivateStaticClass@UCustomLightMaterial@@0VUClass@@A"));
+
+	BYTE *const D = reinterpret_cast<BYTE *>(Drv);
+	BYTE *const Slot = D + 0x3177C; // FD3DRenderInterface vtable, SetMaterial
+	g_SetMaterialImpl = reinterpret_cast<DWORD>(D + 0x13110);
+	if (g_TexEnvMapClass == nullptr || g_ModifierClass == nullptr || g_ShaderClass == nullptr ||
+	    g_CustomLightClass == nullptr ||
+	    *reinterpret_cast<DWORD *>(Slot) != g_SetMaterialImpl)
+	{
+		if (Log) Log << "SC_SPECFIX: one-pass reflection patch verification FAILED (unexpected game build?) -- not applied\n";
+		return;
+	}
+	const DWORD Tramp = reinterpret_cast<DWORD>(&SetMaterialTramp);
+	const bool Ok = SpecFixPatchWrite(Slot, &Tramp, sizeof(Tramp));
+	if (Log)
+		Log << (Ok ? "SC_SPECFIX: one-pass reflection patch applied\n" : "SC_SPECFIX: one-pass reflection patch write FAILED\n");
+}
+
 // Revives the dead shadow-light-list branch of the BSP specular pass gate, so surfaces lit only by
 // Echelon shadow lights still get their specular pass, as on Xbox.
 void ApplyBSPSpecShadowPatch()
@@ -207,6 +300,7 @@ static const char SpecFixVSSourceFmt[] =
 	"vs_1_1\n"
 	"dcl_position v0\n"
 	"%s"
+	"%s"
 	"dcl_normal v3\n"
 	"def c63, %f, %f, %f, 1.0\n"
 	"dp4 oPos.x, v0, c2\n"
@@ -233,18 +327,20 @@ static const char SpecFixVSSourceFmt[] =
 	"mov oT1, v3\n"
 	"mov oT2, v3\n"
 	"mov oT3, v3\n"
-	// D = c41, the engine's per-actor light diffuse. vs_1_1 allows one constant read per instruction.
-	"mov r0, c41\n"
+	// D = baked vertex light + ambient, as the FF path lights it; c41 is only the Echelon light's color.
+	// vs_1_1 allows one constant read per instruction.
+	"%s"
 	"mul oD0, r0, c63\n"
 	"mov oFog, c0.x\n";
 
-IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVS()
+IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVS(bool HasColor)
 {
-	if (SpecFixVS != nullptr)
-		return SpecFixVS;
+	IDirect3DVertexShader9 *&Slot = HasColor ? SpecFixVS : SpecFixVSNoColor;
+	if (Slot != nullptr)
+		return Slot;
 
-	static bool Failed = false;
-	if (Failed || D3DXAssembleShader == nullptr)
+	bool *const Failed = g_Failed.SpecFixVS;
+	if (Failed[HasColor ? 1 : 0] || D3DXAssembleShader == nullptr)
 		return nullptr;
 
 	const char *const NReg = (SpecFixNormalSrc == 0) ? "v1" : "v3";
@@ -255,21 +351,23 @@ IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVS()
 	char Source[sizeof(SpecFixVSSourceFmt) + 192];
 	std::snprintf(Source, sizeof(Source), SpecFixVSSourceFmt,
 		(SpecFixNormalSrc == 0) ? "dcl_blendweight v1\n" : "",
+		HasColor ? "dcl_blendindices v2\n" : "",
 		SpecFixScale, SpecFixScale, SpecFixScale,
 		NReg, NReg, NReg, NNorm,
-		(SpecFixFlip & 1) ? "-" : "", (SpecFixFlip & 2) ? "-" : "");
+		(SpecFixFlip & 1) ? "-" : "", (SpecFixFlip & 2) ? "-" : "",
+		HasColor ? "add r0.xyz, v2, c66\nmov r0.w, c63.w\n" : "mov r0, c41\n");
 
 	ID3DXBuffer *Assembly = nullptr, *ErrorBuffer = nullptr;
 	HRESULT hr = D3DXAssembleShader(Source, static_cast<UINT>(std::strlen(Source)), nullptr, nullptr, D3DXASM_FLAGS, &Assembly, &ErrorBuffer);
 	if (SUCCEEDED(hr))
 	{
-		hr = ProxyInterface->CreateVertexShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &SpecFixVS);
+		hr = ProxyInterface->CreateVertexShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &Slot);
 		Assembly->Release();
 	}
 	if (FAILED(hr))
 	{
-		Failed = true;
-		SpecFixVS = nullptr;
+		Failed[HasColor ? 1 : 0] = true;
+		Slot = nullptr;
 		std::ofstream Log(Settings::LogPath(), std::ios::app);
 		if (Log)
 		{
@@ -282,34 +380,37 @@ IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVS()
 	if (ErrorBuffer != nullptr)
 		ErrorBuffer->Release();
 
-	return SpecFixVS;
+	return Slot;
 }
 // Per-vertex FF point-light diffuse from the captured engine lights, in camera space. c96+ is safe:
 // ConvertCaps reports 96 VS constants, so the game never writes above c95.
-IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVSLit()
+IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVSLit(bool HasColor)
 {
-	if (SpecFixVSLit != nullptr)
-		return SpecFixVSLit;
+	IDirect3DVertexShader9 *&Slot = HasColor ? SpecFixVSLit : SpecFixVSLitNoColor;
+	if (Slot != nullptr)
+		return Slot;
 
-	static bool Failed = false;
-	if (Failed || D3DXAssembleShader == nullptr)
+	bool *const Failed = g_Failed.SpecFixVSLit;
+	if (Failed[HasColor ? 1 : 0] || D3DXAssembleShader == nullptr)
 		return nullptr;
 
 	const char *const NReg = (SpecFixNormalSrc == 0) ? "v1" : "v3";
 	std::string Src;
 	Src.reserve(4096);
-	// Buf must exceed the ~334-char per-light block or truncation fuses adjacent instructions.
+	// Buf must exceed the ~475-char per-light block or truncation fuses adjacent instructions.
 	Src += "vs_2_0\n"
 	       "dcl_position v0\n";
 	if (SpecFixNormalSrc == 0)
 		Src += "dcl_blendweight v1\n";
+	if (HasColor)
+		Src += "dcl_blendindices v2\n";
 	Src += "dcl_normal v3\n"
 	       "def c62, 1.0, 0.0, 0.0, 0.0\n"
 	       "dp4 oPos.x, v0, c2\n"
 	       "dp4 oPos.y, v0, c3\n"
 	       "dp4 oPos.z, v0, c4\n"
 	       "dp4 oPos.w, v0, c5\n";
-	char Buf[512];
+	char Buf[768];
 	std::snprintf(Buf, sizeof(Buf), "dp3 r4.x, %s, c88\ndp3 r4.y, %s, c89\ndp3 r4.z, %s, c90\n", NReg, NReg, NReg);
 	Src += Buf;
 	if (SpecFixNormalSrc != 2)
@@ -331,11 +432,12 @@ IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVSLit()
 	Src += Buf;
 	Src += "mov oT1, v3\n"
 	       "mov oT2, v3\n"
-	       "mov oT3, v3\n"
-	       "mov r6.xyz, c114\n";
+	       "mov oT3, v3\n";
+	Src += HasColor ? "add r6.xyz, v2, c114\n" : "mov r6.xyz, c114\n";
+	Src += "mov r5.xyz, c62.y\n";
 	for (int i = 0; i < 6; ++i)
 	{
-		const int P = 96 + 3 * i, Dc = 97 + 3 * i, A = 98 + 3 * i;
+		const int P = 96 + 3 * i, Dc = 97 + 3 * i, A = 98 + 3 * i, Sc = 115 + i;
 		std::snprintf(Buf, sizeof(Buf),
 			"add r0.xyz, c%d, -r7\n"
 			"dp3 r0.w, r0, r0\n"
@@ -351,26 +453,34 @@ IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVSLit()
 			"sge r1.w, c%d.w, r1.y\n"
 			"mul r1.x, r1.x, r1.z\n"
 			"mul r1.x, r1.x, r1.w\n"
+			"dp3 r1.w, r0, c%d\n"
+			"add r1.w, r1.w, c%d.w\n"
+			"max r1.w, r1.w, c62.y\n"
+			"min r1.w, r1.w, c62.x\n"
+			"mul r1.x, r1.x, r1.w\n"
+			"mad r6.xyz, c%d, r1.x, r6\n"
 			"mul r1.x, r1.x, c%d.w\n"
-			"mad r6.xyz, c%d, r1.x, r6\n",
-			P, A, A, A, P, A, Dc);
+			"mad r5.xyz, c%d, r1.x, r5\n",
+			P, A, A, A, P, Sc, Sc, Dc, A, Dc);
 		Src += Buf;
 	}
 	Src += "mov r6.w, c62.x\n"
 	       "mov oD0, r6\n"
+	       "mov r5.w, c62.y\n"
+	       "mov oD1, r5\n"
 	       "mov oFog, c0.x\n";
 
 	ID3DXBuffer *Assembly = nullptr, *ErrorBuffer = nullptr;
 	HRESULT hr = D3DXAssembleShader(Src.c_str(), static_cast<UINT>(Src.size()), nullptr, nullptr, D3DXASM_FLAGS, &Assembly, &ErrorBuffer);
 	if (SUCCEEDED(hr))
 	{
-		hr = ProxyInterface->CreateVertexShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &SpecFixVSLit);
+		hr = ProxyInterface->CreateVertexShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &Slot);
 		Assembly->Release();
 	}
 	if (FAILED(hr))
 	{
-		Failed = true;
-		SpecFixVSLit = nullptr;
+		Failed[HasColor ? 1 : 0] = true;
+		Slot = nullptr;
 		std::ofstream Log(Settings::LogPath(), std::ios::app);
 		if (Log)
 		{
@@ -383,12 +493,63 @@ IDirect3DVertexShader9 *Direct3DDevice8::GetSpecFixVSLit()
 	if (ErrorBuffer != nullptr)
 		ErrorBuffer->Release();
 
-	return SpecFixVSLit;
+	return Slot;
+}
+// The engine's shader-path SetLight drops spotlights, so the opaque pass never got their 2*B*D either;
+// this adds it alongside the reflection. v1 holds the spotlight-only part of D.
+IDirect3DPixelShader9 *Direct3DDevice8::GetSpecFixSpotPS()
+{
+	bool &Failed = g_Failed.SpecFixSpotPS;
+	if (SpecFixSpotPS != nullptr || Failed || D3DXAssembleShader == nullptr)
+		return SpecFixSpotPS;
+
+	static const char Src[] =
+		"ps_2_0\n"
+		"def c0, 4.0, 2.0, 0.0, 0.0\n"
+		"dcl t0.xy\n"
+		"dcl t1.xy\n"
+		"dcl v0\n"
+		"dcl v1\n"
+		"dcl_2d s0\n"
+		"dcl_2d s1\n"
+		"texld r0, t0, s0\n"
+		"texld r1, t1, s1\n"
+		"mul r0.xyz, r0, v0\n"
+		"mul_sat r0.xyz, r0, c0.x\n"
+		"mul r0.xyz, r0, r1.w\n"
+		"mul r2.xyz, r1, v1\n"
+		"mad r1.xyz, r2, c0.y, r0\n"
+		"mov oC0, r1\n";
+	ID3DXBuffer *Assembly = nullptr, *ErrorBuffer = nullptr;
+	HRESULT hr = D3DXAssembleShader(Src, sizeof(Src) - 1, nullptr, nullptr, D3DXASM_FLAGS, &Assembly, &ErrorBuffer);
+	if (SUCCEEDED(hr))
+	{
+		hr = ProxyInterface->CreatePixelShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &SpecFixSpotPS);
+		Assembly->Release();
+	}
+	if (FAILED(hr))
+	{
+		Failed = true;
+		SpecFixSpotPS = nullptr;
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+		{
+			Log << "ERROR: failed to create SC_SPECFIX_LIGHTS spotlight PS (hr=0x" << std::hex << hr << std::dec << ")";
+			if (ErrorBuffer != nullptr)
+				Log << ": " << static_cast<const char *>(ErrorBuffer->GetBufferPointer());
+			Log << "\n";
+		}
+	}
+	if (ErrorBuffer != nullptr)
+		ErrorBuffer->Release();
+	return SpecFixSpotPS;
 }
 // FRenderLightInfo positions are world-space; transform by the view captured with the batch (row vectors).
-void Direct3DDevice8::UploadSpecFixLightConstants()
+// Returns whether the batch holds a spotlight.
+bool Direct3DDevice8::UploadSpecFixLightConstants()
 {
-	float C[19 * 4] = {};
+	bool HasSpot = false;
+	float C[25 * 4] = {};
 	const float *const M = g_EngineViewMatrix;
 	for (int i = 0; i < 6; ++i)
 	{
@@ -396,9 +557,8 @@ void Direct3DDevice8::UploadSpecFixLightConstants()
 		if (S.Gen != g_EngineLightGen || !S.Valid)
 			continue;
 		const int Type = *reinterpret_cast<const int *>(S.Info);
-		if (Type != 0)
+		if (Type != 0 && Type != 2)
 		{
-			// Point lights only (the garage reference set is all points).
 			if (Debug::DumpEnabled())
 			{
 				static bool Logged = false;
@@ -406,7 +566,7 @@ void Direct3DDevice8::UploadSpecFixLightConstants()
 				{
 					Logged = true;
 					std::ofstream Log(Settings::LogPath(), std::ios::app);
-					if (Log) Log << "SC_SPECFIX_LIGHTS: non-point light type " << Type << " skipped (unimplemented)\n";
+					if (Log) Log << "SC_SPECFIX_LIGHTS: light type " << Type << " skipped (unimplemented)\n";
 				}
 			}
 			continue;
@@ -422,14 +582,28 @@ void Direct3DDevice8::UploadSpecFixLightConstants()
 		Cp[3] = In[10];                                        // +0x28 range
 		Cd[0] = In[7]; Cd[1] = In[8]; Cd[2] = In[9];           // +0x1C diffuse
 		Ca[0] = In[11]; Ca[1] = In[12]; Ca[2] = In[13];        // +0x2C..0x34 atten
-		Ca[3] = 1.0f;
+		float *const Cs = &C[(19 + i) * 4];                    // cone factor = dot(toLight, xyz) + w
+		Cs[3] = 1.0f;
+		if (Type == 2)
+		{
+			// The engine always builds spotlights with a falloff of 1, so the D3D cone ramp is linear.
+			const float DX = In[4], DY = In[5], DZ = In[6];    // +0x10 direction
+			const float CosT = std::cos(In[14] * 0.5f), CosP = std::cos(In[15] * 0.5f); // +0x38 theta, +0x3C phi
+			const float Scale = 1.0f / std::max(CosT - CosP, 1e-4f);
+			Cs[0] = -Scale * (DX * M[0] + DY * M[4] + DZ * M[8]);
+			Cs[1] = -Scale * (DX * M[1] + DY * M[5] + DZ * M[9]);
+			Cs[2] = -Scale * (DX * M[2] + DY * M[6] + DZ * M[10]);
+			Cs[3] = -Scale * CosP;
+			Ca[3] = 1.0f;                                      // also accumulates into v1
+			HasSpot = true;
+		}
 	}
 	float *const Amb = &C[18 * 4];
 	Amb[0] = ((g_EngineAmbientColor >> 16) & 0xFF) / 255.0f;
 	Amb[1] = ((g_EngineAmbientColor >> 8) & 0xFF) / 255.0f;
 	Amb[2] = (g_EngineAmbientColor & 0xFF) / 255.0f;
 	Amb[3] = 1.0f;
-	ProxyInterface->SetVertexShaderConstantF(96, C, 19);
+	ProxyInterface->SetVertexShaderConstantF(96, C, 25);
 
 	if (Debug::DumpEnabled())
 	{
@@ -451,11 +625,59 @@ void Direct3DDevice8::UploadSpecFixLightConstants()
 					Log << "  light" << i << " world=(" << In[1] << "," << In[2] << "," << In[3]
 					    << ") cam=(" << C[i*12+0] << "," << C[i*12+1] << "," << C[i*12+2]
 					    << ") diffuse=(" << In[7] << "," << In[8] << "," << In[9]
-					    << ") range=" << In[10] << " atten=(" << In[11] << "," << In[12] << "," << In[13] << ")\n";
+					    << ") range=" << In[10] << " atten=(" << In[11] << "," << In[12] << "," << In[13]
+					    << ") type=" << *reinterpret_cast<const int *>(S.Info) << " phi=" << In[15] << "\n";
 				}
 			}
 		}
 	}
+	return HasSpot;
+}
+// One-pass Echelon shaders send the mesh UVs to stage 3, but a TexEnvMap needs reflection coordinates there.
+IDirect3DVertexShader9 *Direct3DDevice8::CreateEnvMapVS(std::string Source)
+{
+	const std::string Uv = "    mov oT3, v3\n";
+	const size_t Pos = Source.find(Uv);
+	if (Pos == std::string::npos || Source.find("oD1") == std::string::npos || D3DXAssembleShader == nullptr)
+		return nullptr;
+
+	// r6 = camera-space normal, r7 = camera-space position; r0 and r1 are free at this point.
+	std::string Code;
+	if (Source.find("dp4 r7.x, r0, c92") >= Pos)
+		Code = "    dp4 r7.x, v0, c92\n    dp4 r7.y, v0, c93\n    dp4 r7.z, v0, c94\n"
+		       "    dp3 r6.x, v1, c88\n    dp3 r6.y, v1, c89\n    dp3 r6.z, v1, c90\n"
+		       "    dp3 r6.w, r6, r6\n    rsq r6.w, r6.w\n    mul r6.xyz, r6, r6.w\n";
+	Code += "    dp3 r0.w, r7, r7\n    rsq r0.w, r0.w\n"
+	        "    dp3 r1.w, r6, r7\n    add r1.w, r1.w, r1.w\n"
+	        "    mad r0.xyz, r6, -r1.w, r7\n    mul oT3, r0, r0.w\n";
+	Source.replace(Pos, Uv.size(), Code);
+	// The longest variants exceed the 128 instructions of vs_1_1; vs_2_0 wants an explicit rsq/rcp component.
+	Source = std::regex_replace(Source, std::regex("vs_1_[01]"), "vs_2_0");
+	Source = std::regex_replace(Source, std::regex("(rsq|rcp) ([^,\\n]+), (-?[rcv][0-9]+)(?![0-9.])"), "$1 $2, $3.w");
+
+	IDirect3DVertexShader9 *Shader = nullptr;
+	ID3DXBuffer *Assembly = nullptr, *ErrorBuffer = nullptr;
+	HRESULT hr = D3DXAssembleShader(Source.c_str(), static_cast<UINT>(Source.size()), nullptr, nullptr, D3DXASM_FLAGS, &Assembly, &ErrorBuffer);
+	if (SUCCEEDED(hr))
+	{
+		hr = ProxyInterface->CreateVertexShader(static_cast<const DWORD *>(Assembly->GetBufferPointer()), &Shader);
+		Assembly->Release();
+	}
+	if (FAILED(hr))
+	{
+		Shader = nullptr;
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+		{
+			Log << "ERROR: failed to create SC_SPECFIX one-pass reflection VS (hr=0x" << std::hex << hr << std::dec << ")";
+			if (ErrorBuffer != nullptr)
+				Log << ": " << static_cast<const char *>(ErrorBuffer->GetBufferPointer());
+			Log << "\n";
+		}
+	}
+	if (ErrorBuffer != nullptr)
+		ErrorBuffer->Release();
+	return Shader;
 }
 // SC_SPECFIX=2 viz: UV-gradient texture, so texgen coordinates read back as flat colors.
 IDirect3DTexture9 *Direct3DDevice8::GetSpecFixDebugTex()
@@ -463,7 +685,7 @@ IDirect3DTexture9 *Direct3DDevice8::GetSpecFixDebugTex()
 	if (SpecFixDebugTex != nullptr)
 		return SpecFixDebugTex;
 
-	static bool Failed = false;
+	bool &Failed = g_Failed.SpecFixDebugTex;
 	if (Failed)
 		return nullptr;
 
@@ -542,7 +764,8 @@ static std::string BuildBSPSpecVSSource(bool HasColor, int Texgen)
 	case 3:  Src += "mad o2.xy, -r3, c118, c118\n"; break;
 	default: Src += "mov o2.xy, r3\n";              break; // shipped behavior
 	}
-	Src += "mov o1.xy, v3\n";
+	Src += "mov o1.xy, v3\n"
+	       "dp4 o1.z, v0, c123\n"; // clip w, for fog
 	Src += HasColor ? "mov o5, v2\n" : "mov o5, c119\n";
 	return Src;
 }
@@ -648,7 +871,9 @@ static std::string BuildBSPSpecPSSource(bool Additive, int RangeWin, int Dbg)
 		Src += "lrp r6.xyz, c31.y, c31.z, r8\n" // Xbox adds base.a * E unlit: D = 0.25 cancels the 4X
 		       "mul r7.xyz, r6, r10\n"
 		       "mul_sat r7.xyz, r7, c30.w\n"
-		       "lrp r4.xyz, c29.w, c29, r7\n"
+		       "lrp r13.xyz, c29.w, c29, r7\n"
+		       "mad_sat r12.x, v0.z, c9.y, c9.x\n"
+		       "lrp r4.xyz, r12.x, r13, c8\n"
 		       "mov r4.w, r11.w\n"         // gloss alpha; the SRCALPHA:ONE blend applies it
 		       "max r4.w, r4.w, c29.w\n"   // viz: force alpha so blend can't hide it
 		       "mov oC0, r4\n";
@@ -659,7 +884,9 @@ static std::string BuildBSPSpecPSSource(bool Additive, int RangeWin, int Dbg)
 		       "mul r6.xyz, r8, r11\n"
 		       "mul_sat r6.xyz, r6, c30.w\n"
 		       "mad_sat r5.xyz, r6, r7.w, r7\n"
-		       "lrp r4.xyz, c29.w, c29, r5\n"
+		       "lrp r13.xyz, c29.w, c29, r5\n"
+		       "mad_sat r12.x, v0.z, c9.y, c9.x\n"
+		       "lrp r4.xyz, r12.x, r13, c8\n"
 		       "mov r4.w, r10.w\n"
 		       "mov oC0, r4\n";
 	return Src;
@@ -670,7 +897,7 @@ IDirect3DVertexShader9 *Direct3DDevice8::GetBSPSpecVS(bool HasColor)
 	IDirect3DVertexShader9 *&Slot = HasColor ? BSPSpecVS : BSPSpecVSNoColor;
 	if (Slot != nullptr)
 		return Slot;
-	static bool Failed[2] = { false, false };
+	bool *const Failed = g_Failed.BSPSpecVS;
 	if (Failed[HasColor ? 1 : 0] || D3DXAssembleShader == nullptr)
 		return nullptr;
 	const std::string Src = BuildBSPSpecVSSource(HasColor, BSPSpecTexgen);
@@ -704,7 +931,7 @@ IDirect3DPixelShader9 *Direct3DDevice8::GetBSPSpecPS(bool Additive)
 	IDirect3DPixelShader9 *&Slot = Additive ? BSPSpecPSAdd : BSPSpecPS;
 	if (Slot != nullptr)
 		return Slot;
-	static bool Failed[2] = { false, false };
+	bool *const Failed = g_Failed.BSPSpecPS;
 	if (Failed[Additive ? 1 : 0] || D3DXAssembleShader == nullptr)
 		return nullptr;
 	const std::string Src = BuildBSPSpecPSSource(Additive, BSPSpecRangeWin, BSPSpecDbg);
@@ -777,6 +1004,7 @@ static std::string BuildBSPSpecVS2Source(bool HasColor)
 	"mad r3.xyz, r1, -r3.w, r2\n"
 	"mov o2.xy, r3\n"
 	"mov o1.xy, v3\n"
+	"dp4 o1.z, v0, c123\n"  // clip w, for fog
 	"mov o3.xy, v4\n";
 	Src += HasColor ? "mov o4, v2\n" : "mov o4, c119\n";
 	return Src;
@@ -812,7 +1040,9 @@ static std::string BuildBSPSpecPSLMSource()
 	"cmp r7.xyz, r8.w, r7, r9.y\n" // c31.w < 0 = SC_SPECLIGHT bit 0 off: weight 1
 	"mul r4.xyz, r4, r7\n"
 	"add_sat r5.xyz, r3, r4\n"
-	"lrp r6.xyz, c29.w, c29, r5\n"
+	"lrp r10.xyz, c29.w, c29, r5\n"
+	"mad_sat r11.x, v0.z, c9.y, c9.x\n"
+	"lrp r6.xyz, r11.x, r10, c8\n"
 	"mov r6.w, r0.w\n"
 	"mov oC0, r6\n";
 }
@@ -822,7 +1052,7 @@ IDirect3DVertexShader9 *Direct3DDevice8::GetBSPSpecVS2(bool HasColor)
 	IDirect3DVertexShader9 *&Slot = HasColor ? BSPSpecVS2 : BSPSpecVS2NoColor;
 	if (Slot != nullptr)
 		return Slot;
-	static bool Failed[2] = { false, false };
+	bool *const Failed = g_Failed.BSPSpecVS2;
 	if (Failed[HasColor ? 1 : 0] || D3DXAssembleShader == nullptr)
 		return nullptr;
 	const std::string Src = BuildBSPSpecVS2Source(HasColor);
@@ -855,7 +1085,7 @@ IDirect3DPixelShader9 *Direct3DDevice8::GetBSPSpecPSLM()
 {
 	if (BSPSpecPSLM != nullptr)
 		return BSPSpecPSLM;
-	static bool Failed = false;
+	bool &Failed = g_Failed.BSPSpecPSLM;
 	if (Failed || D3DXAssembleShader == nullptr)
 		return nullptr;
 	const std::string Src = BuildBSPSpecPSLMSource();
@@ -1039,6 +1269,33 @@ bool Direct3DDevice8::UploadBSPSpecConstants()
 	// c30 is def'd in the shaders, so only c31 (SC_BSPSPEC_LMSCALE) needs setting.
 	const float LMScale[4] = { BSPSpecLMScale, BSPSpecXbox ? 1.0f : 0.0f, 0.25f, (SpecLight & 1) ? SpecLightK : -1.0f };
 	ProxyInterface->SetPixelShaderConstantF(31, LMScale, 1);
+
+	// SM3 ignores fixed-function fog, so the shaders apply linear fog themselves: f = c9.x + w * c9.y.
+	float FogC[2 * 4] = { 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f };
+	if (MirrorFogEnable)
+	{
+		DWORD Mode = D3DFOG_NONE, Start = 0, End = 0;
+		ProxyInterface->GetRenderState(D3DRS_FOGTABLEMODE, &Mode);
+		if (Mode == D3DFOG_NONE)
+			ProxyInterface->GetRenderState(D3DRS_FOGVERTEXMODE, &Mode);
+		ProxyInterface->GetRenderState(D3DRS_FOGSTART, &Start);
+		ProxyInterface->GetRenderState(D3DRS_FOGEND, &End);
+		float StartF = 0.0f, EndF = 0.0f;
+		std::memcpy(&StartF, &Start, sizeof(StartF));
+		std::memcpy(&EndF, &End, sizeof(EndF));
+		if (Mode == D3DFOG_LINEAR && EndF > StartF)
+		{
+			// A blended pass needs the neutral color, as on the fixed-function path.
+			const int Neutral = Fog::NeutralColorForBlend(MirrorAlphaBlendEnable, MirrorSrcBlend, MirrorDestBlend);
+			const DWORD Color = (Neutral >= 0) ? static_cast<DWORD>(Neutral) : MirrorFogColor;
+			FogC[0] = ((Color >> 16) & 0xFF) / 255.0f;
+			FogC[1] = ((Color >> 8) & 0xFF) / 255.0f;
+			FogC[2] = (Color & 0xFF) / 255.0f;
+			FogC[4] = EndF / (EndF - StartF);
+			FogC[5] = -1.0f / (EndF - StartF);
+		}
+	}
+	ProxyInterface->SetPixelShaderConstantF(8, FogC, 2);
 	return true;
 }
 
@@ -1193,6 +1450,40 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 		}
 	}
 
+	// One-pass Echelon draws always have a pixel shader bound.
+	if (g_EnvMapMaterial && !IsRecordingState && (CurrentVertexShaderHandle & 0x80000000) != 0)
+	{
+		const VertexShaderInfo *const Info = reinterpret_cast<const VertexShaderInfo *>(CurrentVertexShaderHandle << 1);
+		if (Info->EnvMapShader != nullptr)
+		{
+			ProxyInterface->SetVertexShader(Info->EnvMapShader);
+			S.VSOverridden = true;
+			// A second draw on one material record with another shader never went through the SetMaterial hook.
+			static DWORD LastSerial = 0, FirstVS = 0, Reused = 0;
+			if (LastSerial != g_MaterialSerial)
+			{
+				LastSerial = g_MaterialSerial;
+				FirstVS = CurrentVertexShaderHandle;
+			}
+			else if (FirstVS != CurrentVertexShaderHandle && (++Reused <= 8 || Reused % 4096 == 0))
+			{
+				std::ofstream Log(Settings::LogPath(), std::ios::app);
+				if (Log)
+					Log << "SC_SPECFIX: reflection VS on a reused material record (#" << Reused << ", vs=0x" << std::hex
+					    << CurrentVertexShaderHandle << " first=0x" << FirstVS << std::dec << ")\n";
+			}
+			static bool LoggedOnce = false;
+			if (!LoggedOnce)
+			{
+				LoggedOnce = true;
+				std::ofstream Log(Settings::LogPath(), std::ios::app);
+				if (Log)
+					Log << "SC_SPECFIX: one-pass reflection VS engaged\n";
+			}
+			return;
+		}
+	}
+
 	if (SpecFixMode == 0 || CurrentPixelShaderHandle != 0 || IsRecordingState)
 		return;
 
@@ -1249,13 +1540,18 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 		(CurrentVertexShaderHandle & 0x80000000) != 0 && !CurrentVSIsSpecPass)
 	{
 		VertexShaderInfo *const Info = reinterpret_cast<VertexShaderInfo *>(CurrentVertexShaderHandle << 1);
+		if (Info == nullptr || Info->Shader != nullptr)
+			return;
 		DWORD Tci0 = 0, Op0 = 0, Tci = 0, Op = 0, Tci2 = 0, Op2 = 0, A2_1 = 0, A2_2 = 0, Op3 = 0;
-		ProxyInterface->GetTextureStageState(0, D3DTSS_TEXCOORDINDEX, &Tci0);
 		ProxyInterface->GetTextureStageState(0, D3DTSS_COLOROP, &Op0);
-		ProxyInterface->GetTextureStageState(1, D3DTSS_TEXCOORDINDEX, &Tci);
 		ProxyInterface->GetTextureStageState(1, D3DTSS_COLOROP, &Op);
-		ProxyInterface->GetTextureStageState(2, D3DTSS_TEXCOORDINDEX, &Tci2);
 		ProxyInterface->GetTextureStageState(2, D3DTSS_COLOROP, &Op2);
+		// Every variant needs MODULATE4X on stage 0, 1 or 2.
+		if (Op0 != D3DTOP_MODULATE4X && Op != D3DTOP_MODULATE4X && Op2 != D3DTOP_MODULATE4X)
+			return;
+		ProxyInterface->GetTextureStageState(0, D3DTSS_TEXCOORDINDEX, &Tci0);
+		ProxyInterface->GetTextureStageState(1, D3DTSS_TEXCOORDINDEX, &Tci);
+		ProxyInterface->GetTextureStageState(2, D3DTSS_TEXCOORDINDEX, &Tci2);
 		ProxyInterface->GetTextureStageState(2, D3DTSS_COLORARG1, &A2_1);
 		ProxyInterface->GetTextureStageState(2, D3DTSS_COLORARG2, &A2_2);
 		DWORD A3_1 = 0;
@@ -1452,21 +1748,35 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 	// and the captured light batch belongs to whichever mesh drew last, not to this surface.
 	const bool PlainBSPSpec = S.BSPSurface && BSPSpecXbox != 0;
 
+	// Static meshes carry their baked lighting in v2 (usage BLENDINDICES after the D3D8 decl translation).
+	bool HasColor = false;
+	IDirect3DVertexDeclaration9 *Decl = nullptr;
+	if (!S.BSPSurface && SUCCEEDED(ProxyInterface->GetVertexDeclaration(&Decl)) && Decl != nullptr)
+	{
+		D3DVERTEXELEMENT9 Elems[MAXD3DDECLLENGTH + 1] = {};
+		UINT Num = 0;
+		if (SUCCEEDED(Decl->GetDeclaration(Elems, &Num)))
+			for (UINT e = 0; e < Num && Elems[e].Stream != 0xFF; ++e)
+				if (Elems[e].Usage == D3DDECLUSAGE_BLENDINDICES && Elems[e].UsageIndex == 0 &&
+				    Elems[e].Type == D3DDECLTYPE_D3DCOLOR)
+					HasColor = true;
+		Decl->Release();
+	}
+
 	// Gen 0 = no actor batch captured yet. Viz mode keeps the flat VS for comparability.
 	IDirect3DVertexShader9 *Shader = nullptr;
 	bool LitPath = false;
 	if (!PlainBSPSpec && SpecFixLights && g_SpecFixLightPatchLive && g_EngineLightGen != 0 && SpecFixMode == 1)
 	{
-		Shader = GetSpecFixVSLit();
+		Shader = GetSpecFixVSLit(HasColor);
 		LitPath = (Shader != nullptr);
 	}
 	if (Shader == nullptr)
-		Shader = GetSpecFixVS();
+		Shader = GetSpecFixVS(HasColor);
 	if (Shader == nullptr)
 		return;
 
-	if (LitPath)
-		UploadSpecFixLightConstants();
+	const bool HasSpot = LitPath && UploadSpecFixLightConstants();
 	ProxyInterface->SetVertexShader(Shader); // game declaration stays bound
 	S.VSOverridden = true;
 
@@ -1583,6 +1893,12 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 		ProxyInterface->SetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_DISABLE);
 		ProxyInterface->SetTextureStageState(2, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
 		S.Stage2Forced = true;
+
+		if (HasSpot && CurrentPixelShaderHandle == 0 && GetSpecFixSpotPS() != nullptr)
+		{
+			ProxyInterface->SetPixelShader(SpecFixSpotPS);
+			S.PSOverridden = true;
+		}
 	}
 	if (MaskTex != nullptr)
 		MaskTex->Release();
@@ -1598,6 +1914,7 @@ void Direct3DDevice8::BeginSpecFixDraw(SpecFixState &S)
 			if (Log)
 				Log << "SC_SPECFIX: reflection VS applied to " << (S.BSPSurface ? "BSP" : "mesh") << " specular pass draw (#" << N
 				    << (S.Stage1Forced ? ", mask re-applied" : ", no mask")
+				    << (S.PSOverridden ? ", spotlights" : "")
 				    << (PlainBSPSpec ? ", plain E" : "")
 				    << (S.SrcBlendForced ? ", lit-weighted" : "") << ")\n";
 		}
@@ -1611,6 +1928,8 @@ void Direct3DDevice8::EndSpecFixDraw(const SpecFixState &S)
 		ProxyInterface->SetVertexShader(nullptr);
 		ProxyInterface->SetPixelShader(nullptr);
 	}
+	if (S.PSOverridden)
+		ProxyInterface->SetPixelShader(nullptr);
 	if (S.VizBlendForced)
 		SetRenderStateMirrored(D3DRS_ALPHABLENDENABLE, S.SavedBlendEnable);
 	if (S.VizTexForced)

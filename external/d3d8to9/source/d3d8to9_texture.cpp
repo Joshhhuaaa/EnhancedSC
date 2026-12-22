@@ -4,6 +4,7 @@
  */
 
 #include "d3d8to9.hpp"
+#include "beam.hpp"
 
 Direct3DTexture8::Direct3DTexture8(Direct3DDevice8 *Device, IDirect3DTexture9 *ProxyInterface) :
 	Device(Device), ProxyInterface(ProxyInterface)
@@ -42,7 +43,10 @@ ULONG STDMETHODCALLTYPE Direct3DTexture8::AddRef()
 }
 ULONG STDMETHODCALLTYPE Direct3DTexture8::Release()
 {
-	return ProxyInterface->Release();
+	const ULONG LastRefCount = ProxyInterface->Release();
+	if (LastRefCount == 0)
+		Beam::OnTextureDestroyed(ProxyInterface); // BEAM
+	return LastRefCount;
 }
 
 HRESULT STDMETHODCALLTYPE Direct3DTexture8::GetDevice(IDirect3DDevice8 **ppDevice)

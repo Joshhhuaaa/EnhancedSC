@@ -24,6 +24,7 @@ namespace
 	constexpr unsigned char SHADOW_PS_KIND_COUNT = 5;        // None + 4 fingerprints
 	std::unordered_map<DWORD, unsigned char> ShadowPSKinds;
 	IDirect3DPixelShader9 *ShadowFixPS[SHADOW_PS_KIND_COUNT] = {};
+	bool ShadowPSFailed[SHADOW_PS_KIND_COUNT + 1] = {}; // latched per device
 	IDirect3DPixelShader9 *ShadowVizPS = nullptr;
 
 	// Game sampler state recorded while ours is forced, restored when the map is unbound.
@@ -627,7 +628,7 @@ IDirect3DPixelShader9 *Direct3DDevice8::GetShadowOverridePS(unsigned char Kind)
 	if (*Slot != nullptr)
 		return *Slot;
 
-	static bool Failed[SHADOW_PS_KIND_COUNT + 1] = {};
+	bool *const Failed = ShadowPSFailed;
 	const size_t FailIndex = (ShadowPSMode == 1) ? SHADOW_PS_KIND_COUNT : Kind;
 	if (Failed[FailIndex])
 		return nullptr;
@@ -1070,6 +1071,15 @@ namespace Shadow
 
 	bool InCasterPass()          { return InShadowCasterPass; }
 	void SetInCasterPass(bool In){ InShadowCasterPass = In; }
+
+	void OnDeviceCreate()
+	{
+		ShadowMapBound = false;
+		ShadowPSOverrideActive = false;
+		InShadowCasterPass = false;
+		for (bool &Failed : ShadowPSFailed)
+			Failed = false;
+	}
 
 	int  LightPassIndex()        { return ShadowLightPassIndex; }
 	void BeginCasterPass()       { ++ShadowLightPassIndex; }

@@ -42,10 +42,11 @@ namespace
 	IDirect3DBaseTexture9 *LastBeamOcclTex = nullptr; // identity only, never dereferenced
 
 	IDirect3DPixelShader9 *BeamPS = nullptr;
-	static constexpr int BEAM_SNAPSHOT_RING = 16;
+	bool BeamPSFailed = false, BeamSnapshotFailed = false; // latched per device
+	static constexpr int BEAM_SNAPSHOT_RING = 32;
 	int   BeamSnapshotSlots = 8;                           // SC_BEAM_SLOTS: occluded beam lights per frame, allocated on use
 	int   BeamSnapshotNextSlot = 0;
-	static constexpr int BEAM_LAMP_MAX = 16;
+	static constexpr int BEAM_LAMP_MAX = 32;
 	float BeamLamps[2][BEAM_LAMP_MAX][3] = {};             // [0] this frame's beam lamps, [1] last frame's
 	int   BeamLampCount[2] = {};
 	IDirect3DTexture9 *BeamUnoccludedTex = nullptr;        // 1x1 R32F at far depth: every compare passes
@@ -219,7 +220,7 @@ IDirect3DPixelShader9 *Direct3DDevice8::GetBeamPS()
 	if (BeamPS != nullptr)
 		return BeamPS;
 
-	static bool Failed = false;
+	bool &Failed = BeamPSFailed;
 	if (Failed || D3DXAssembleShader == nullptr)
 		return nullptr;
 
@@ -810,7 +811,7 @@ void ApplyBeamMultiPatch()
 		FlushInstructionCache(GetCurrentProcess(), Cap, sizeof(CapRepl));
 	}
 	if (Log)
-		Log << (Ok ? "SC_BEAM_MULTI: applied [P4 multi-beam occlusion slots] [16-slot engine cap]\n"
+		Log << (Ok ? "SC_BEAM_MULTI: applied [P4 multi-beam occlusion slots] [32-slot engine cap]\n"
 		           : "SC_BEAM_MULTI: VirtualProtect FAILED -- not applied\n");
 }
 
@@ -851,7 +852,7 @@ void Direct3DDevice8::CaptureBeamSnapshotINTZ(int PassIndex)
 	}
 	++BeamSnapshotNextSlot;
 
-	static bool Failed = false;
+	bool &Failed = BeamSnapshotFailed;
 	if (Failed || D3DXAssembleShader == nullptr)
 		return;
 
@@ -1112,6 +1113,25 @@ namespace Beam
 		std::memcpy(BeamLamps[1], BeamLamps[0], sizeof(BeamLamps[0]));
 		BeamLampCount[1] = BeamLampCount[0];
 		BeamLampCount[0] = 0;
+	}
+
+	void OnDeviceCreate()
+	{
+		CurrentVSIsBeam = false;
+		ShadowMapOnStage2 = false;
+		LastBeamOcclTex = nullptr;
+		BeamPSFailed = BeamSnapshotFailed = false;
+		BeamProjCache.clear();
+		BeamLightViewCache.clear();
+	}
+
+	// The caches key on texture identity, and a freed address can be handed to a new texture.
+	void OnTextureDestroyed(void *Texture)
+	{
+		BeamProjCache.erase(Texture);
+		BeamLightViewCache.erase(Texture);
+		if (LastBeamOcclTex == Texture)
+			LastBeamOcclTex = nullptr;
 	}
 
 	void SetVSIsBeam(bool Is)     { CurrentVSIsBeam = Is; }
