@@ -194,6 +194,9 @@
     <ClCompile Include="src\fixes\tex_modifier_tick.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\rain_volume_tick.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\fixes\walk_ledge_tick.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
@@ -464,6 +467,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\tex_modifier_tick.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\rain_volume_tick.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\walk_ledge_tick.hpp">
