@@ -364,17 +364,22 @@ private:
 	IDirect3DVertexShader9 *GetBSPSpecVS2(bool HasColor);
 	IDirect3DPixelShader9  *GetBSPSpecPSLM();
 	bool  UploadBSPSpecConstants();
+	void  ResetSpecFixFailures();
 	bool  CurrentVSIsSpecPass = false;
 	IDirect3DVertexShader9 *SpecFixVS = nullptr;
-	IDirect3DVertexShader9 *GetSpecFixVS();
+	IDirect3DVertexShader9 *SpecFixVSNoColor = nullptr;
+	IDirect3DVertexShader9 *GetSpecFixVS(bool HasColor);
 	IDirect3DVertexShader9 *SpecFixVSLit = nullptr;
-	IDirect3DVertexShader9 *GetSpecFixVSLit();
-	void UploadSpecFixLightConstants();
+	IDirect3DVertexShader9 *SpecFixVSLitNoColor = nullptr;
+	IDirect3DVertexShader9 *GetSpecFixVSLit(bool HasColor);
+	IDirect3DPixelShader9 *SpecFixSpotPS = nullptr;
+	IDirect3DPixelShader9 *GetSpecFixSpotPS();
+	bool UploadSpecFixLightConstants();
 	IDirect3DTexture9 *SpecFixDebugTex = nullptr;
 	IDirect3DTexture9 *GetSpecFixDebugTex();
 	struct SpecFixState
 	{
-		bool  VSOverridden = false;
+		bool  VSOverridden = false, PSOverridden = false;
 		bool  Stage0Forced = false, Stage1Forced = false, Stage2Forced = false;
 		DWORD St0Op = 0, St0A1 = 0, St0A2 = 0;
 		DWORD St1Op = 0, St1A1 = 0, St1A2 = 0, St1Res = 0;
@@ -395,6 +400,7 @@ private:
 	};
 	void BeginSpecFixDraw(SpecFixState &S);
 	void EndSpecFixDraw(const SpecFixState &S);
+	IDirect3DVertexShader9 *CreateEnvMapVS(std::string Source);
 
 	// Mirror of render states the per-draw hooks read. Wrapper overrides must go through
 	// SetRenderStateMirrored; resynced at create, Reset and game ApplyStateBlock.

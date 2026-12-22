@@ -53,6 +53,7 @@ namespace Shadow
 	void  Shutdown();
 	DWORD InternalRefs();
 	void  ReleaseDeviceObjects(IDirect3DDevice9 *Device);
+	void  OnDeviceCreate();        // state here outlives the device object
 
 	bool PSOverrideActive();
 	void SetPSOverrideActive(bool Active);

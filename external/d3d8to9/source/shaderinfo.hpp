@@ -15,6 +15,8 @@
 struct VertexShaderInfo
 {
 	IDirect3DVertexShader9 *Shader = nullptr;
+	// Same shader with oT3 as a camera-space reflection, for one-pass Echelon draws of a TexEnvMap.
+	IDirect3DVertexShader9 *EnvMapShader = nullptr;
 	IDirect3DVertexDeclaration9 *Declaration = nullptr;
 	// Original D3D8 disassembly, for SC_SHADOW_DUMP.
 	std::string Source;
