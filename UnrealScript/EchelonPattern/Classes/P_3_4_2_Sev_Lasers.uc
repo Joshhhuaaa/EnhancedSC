@@ -47,7 +47,11 @@ state Pattern
 Begin:
 LasersHit:
     Log("LasersHit");
+    // cazzhmir - Anatoly sleeps until now so he can't hear Sam at the jammed door, woken first so the alarm reaches him
+    ToggleGroupAI(true, 'LaserDude', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     StartAlarm('EAlarm_Foundry', 1);
     SendUnrealEvent('SevLasers');
+    // cazzhmir - The door past the lasers stays jammed until they're tripped
+    LockDoor('LaserDoor', false, true);
     End();
 }
