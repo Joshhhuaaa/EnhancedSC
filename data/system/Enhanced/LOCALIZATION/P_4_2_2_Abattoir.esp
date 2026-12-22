@@ -1,0 +1,132 @@
+[P_4_2_2_Abt_BasePatrolA]
+Speech_0012L=SOLDADO 1 - Esto es enfermizo, yo soy un soldado, no un carnicero.
+Speech_0013L=SOLDADO 2 - Vamos, seguro que quieres mirar.
+Speech_0005L=SOLDADO 1 - No quiero. Un asesinato en directo es una barbarie.
+Speech_0006L=SOLDADO 2 - Eres un tonto. Es sólo historia.
+Speech_0007L=SOLDADO 1 - Esta es una conversación sin sentido. Seguiremos patrullando hasta que la alerta se detenga.
+Speech_0008L=SOLDADO 2 - No me digas que te crees esas historias de super espías americanos de Kola. 
+Speech_0009L=SOLDADO 1 - Si Nikoladze se las cree, yo también.
+Speech_0010L=SOLDADO 2 - Esas historias no son más que la consecuencia de los inviernos y el vodka rusos. Deberíamos estar con los demás, viendo la emisión.
+
+[P_4_2_2_Abt_BasePatrolB]
+
+[P_4_2_2_Abt_BasePatrolC]
+Speech_0001L=SOLDADO 1 - ¿Estás seguro?
+Speech_0002L=SOLDADO 2 - Le han metido en un helicóptero. Nikoladze nos ha abandonado.
+Speech_0003L=SOLDADO 1 - Grinko debe pensar que los americanos están aquí.
+Speech_0004L=SOLDADO 2 - Que Dios nos ayude si es así.
+
+[P_4_2_2_Abt_GrinkoAttack]
+
+[P_4_2_2_Abt_GrinkoDeadChek]
+
+[P_4_2_2_Abt_GrinkoMAIN]
+
+[P_4_2_2_Abt_GrinkoOffC1]
+
+[P_4_2_2_Abt_GrinkoOffC2]
+
+[P_4_2_2_Abt_GrinkoSquadA1]
+
+[P_4_2_2_Abt_GrinkoSquadA2]
+
+[P_4_2_2_Abt_InitGoal]
+Goal_0001L=Llega hasta la antena del techo del matadero y anula su capacidad de transmisión.
+Goal_0004L=Destruye la transmisión de la antena.
+Goal_0002L=Llega a los soldados americanos capturados antes que los verdugos.
+Goal_0005L=Elimina a los secuestradores
+Goal_0003L=Localiza a los soldados americanos.
+Goal_0006L=Busca a los rehenes
+
+[P_4_2_2_Abt_LambertNote]
+Speech_0013L=LONG DAN - Eres americano.
+Speech_0014L=FISHER - Tú eres chino.
+Speech_0015L=LONG DAN - El embajador de la República Popular China en Myanmar. Tengo que hablar con un representante de tu gobierno.
+Speech_0016L=FISHER - Escuchan todo lo que yo escuche. Dispara.
+Speech_0017L=LONG DAN - Kong Feirong no representa la voluntad de China. Lidera a una facción disidente del ejército chino. Son todos unos fanáticos y unos locos.
+Speech_0018L=FISHER - ¿Qué es lo que quiere?
+Speech_0019L=LONG DAN - En primer lugar, Taiwan. Y otras cosas más. "Regalos" que él cree que la República Popular China no podrá rechazar. 
+Speech_0020L=FISHER - ¿Y qué tiene que ver Nikoladze en todo esto?
+Speech_0021L=LONG DAN - Negocios. Feirong le suministra transporte y municiones a cambio de residuos nucleares para armas. 
+Speech_0022L=FISHER - ¿Y China lo sabe?
+Speech_0023L=LONG DAN - No. Y a menos que obtengan pruebas sobre las actividades de Feirong, me temo que puede estallar una guerra.
+Speech_0024L=FISHER - ¿Cuáles son las pruebas?
+Speech_0025L=LONG DAN - Están en el ordenador de su despacho... mi despacho. Ha anulado el acceso y lo ha configurado según su propia retina.
+Speech_0026L=FISHER - Si le obligo a abrir su ordenador y a enviar el contenido a la República Popular China, ¿nuestros países no entrarán en guerra?
+Speech_0027L=LONG DAN - Esa es mi esperanza.
+Note_0039L=La prueba de traición de Kong Feirong al gobierno chino está en su ordenador.
+Goal_0054L=Mata a Grinko
+Goal_0055L=Mata a Grinko
+Speech_0029L=LAMBERT - Fisher. Mata a Grinko.
+Speech_0030L=FISHER - De acuerdo. 
+Speech_0031L=LAMBERT - Sus hombres son mercenarios. Sólo actúan por dinero y por intimidación.
+Speech_0032L=FISHER - Cuando Grinko haya muerto, se marcharán.
+Speech_0033L=LAMBERT - Esperemos que sea así.
+Speech_0048L=LAMBERT - Cielo Santo, Fisher, ¿qué has hecho? ¿Sabes lo que nos va a suponer este asesinato? La misión ha terminado. Sal de ahí.
+Speech_0060L=LAMBERT - Oh Dios. Han matado a las tropas, ¿verdad?
+Speech_0061L=FISHER - ...Lo siento.
+Speech_0062L=LAMBERT - Ya no podemos actuar con diplomacia. La misión ha terminado.
+Speech_0049L=LAMBERT - Fisher, ECHELON ha interceptado algo. Feirong sabe que Grinko está muerto y que Nikoladze se ha largado.
+Speech_0050L=FISHER - Malas noticias.
+Speech_0051L=LAMBERT - Vuelve a la embajada. Está intentando destruir las pruebas que podrían evitar una guerra.
+Speech_0052L=FISHER - Bien. 
+
+[P_4_2_2_Abt_SpawnOrder]
+
+[P_4_2_2_Abt_Studio]
+Goal_0008L=Protege a los soldados americanos y dignatarios chinos.
+Goal_0018L=Protege a los rehenes
+Speech_0009L=GRINKO - Maldita sea. Los americanos han tomado el sótano. Quiero que todos los hombres disponibles se dirijan al sótano. Los mataremos a todos.  
+Speech_0010L=GRINKO - Coronel Bagrat, informe. Coronel Bagrat. 
+Speech_0011L=GRINKO - Maldita sea. Voy abajo. Nosenko, tú vienes conmigo.
+Speech_0013L=SOLDADO 1 - ¡Grinko está muerto! ¡Ha matado a Grinko!
+Speech_0014L=SOLDADO 2 - Repite eso.
+Speech_0015L=SOLDADO 1 - Vyacheslav Grinko está muerto.
+
+[P_4_2_2_Abt_TalkingGuards]
+
+[P_4_2_2_Abt_TheChinTalk1]
+Speech_0001L=CIVIL - No sé por qué nos han dejado con vida tanto tiempo. Han matado a tantos...
+Speech_0002L=CIVIL - Creo que piensan que sabemos algo.
+Speech_0003L=CIVIL - Las cosas que Grinko le ha hecho a Long Dan. Terrible.
+
+[P_4_2_2_Abt_TheChinTalk2]
+Speech_0001L=CIVIL - ¿Cómo es posible que un ser humano le haga esas cosas a otro?
+Speech_0002L=CIVIL - Debes decirle a tu gobierno que esta no es la voluntad del pueblo chino.
+Speech_0003L=CIVIL - No quiero morir.
+
+[P_4_2_2_Abt_TheChinTalk3]
+Speech_0001L=SOLDADO - Has venido a salvarnos. ¿Dónde están los demás?
+Speech_0002L=FISHER - Solo estoy yo.
+Speech_0003L=SOLDADO - Oh, mierda.
+
+[P_4_2_2_Abt_TheHostage]
+Speech_0007L=REHÉN AMERICANO 1 - ¡Ayúdanos! 
+Speech_0008L=REHÉN AMERICANO 1 - ¡Van a matarnos!
+Speech_0009L=REHÉN AMERICANO 2 - ¡Socorro! 
+Speech_0010L=REHÉN AMERICANO 2 - Dios, ¡están a punto de disparar! 
+Speech_0011L=REHÉN AMERICANO 3 - ¡Socorro! 
+Speech_0012L=REHÉN AMERICANO 3 - Oh Dios, ¡no nos dejes morir!  
+Speech_0013L=DIPLOMÁTICO 1 - ¡No! 
+Speech_0014L=DIPLOMÁTICO 2 - ¡Por favor, no!
+Speech_0015L=DIPLOMÁTICO 2 - ¡Por favor, no!
+Speech_0016L=DIPLOMÁTICO 1 - ¡No!
+Speech_0017L=LONG DAN - Termina con mi sufrimiento.
+
+[P_4_2_2_Abt_TheHosTalk1]
+Speech_0001L=REHÉN AMERICANO - Gracias a Dios. Iban a matarnos.
+Speech_0002L=REHÉN AMERICANO - Llevamos dos días sin comer. No creo que pueda caminar.
+Speech_0003L=REHÉN AMERICANO - ¿Dónde están los demás soldados? 
+
+[P_4_2_2_Abt_TheHosTalk2]
+Speech_0001L=REHÉN AMERICANO - Grinko no les permitió torturarnos. No paraba de decir que debíamos tener un buen aspecto para la ejecución.
+Speech_0002L=REHÉN AMERICANO - Quiero irme a casa.
+Speech_0003L=REHÉN AMERICANO - No quiero morir en este basurero.
+
+[P_4_2_2_Abt_TheHosTalk3]
+Speech_0001L=REHÉN AMERICANO - Has venido a salvarnos. ¿Dónde están los demás?
+Speech_0002L=FISHER - Estoy yo solo.
+Speech_0003L=REHÉN AMERICANO - Oh. Mierda. 
+Speech_0004L=REHÉN AMERICANO - No creo que podamos ayudarte. Estamos demasiado débiles para luchar.
+Speech_0005L=REHÉN AMERICANO - Han maltratado más a los chinos que a nosotros. No pudimos hacer nada.
+

@@ -1,0 +1,67 @@
+[P_5_1_AlarmLaserOne]
+
+[P_5_1_AlarmLaserThree]
+
+[P_5_1_AlarmLaserTwo]
+
+[P_5_1_CanOpenerGuy]
+
+[P_5_1_GallerySweep]
+
+[P_5_1_IntroCall]
+Speech_0001L=LAMBERT - Bienvenido a Georgia, Fisher. Nuestra ruta más clara hacia el Arca son los archivos del Presidente Cristavi. Detalles en tu OPSAT.
+Goal_0011L=Recupera el archivo del interrogatorio del Arca, la grabación del interrogatorio realizado por agentes georgianos que representan a Cristavi, el actual Presidente georgiano. El archivo contiene un interrogatorio a un mercenario de alto rango de Nikoladze, que posiblemente revele la identidad del "Arca".
+Goal_0012L=Recupera el archivo del Arca.
+Speech_0006L=FISHER - ¿Y si Cristavi se interpone en mi camino?
+Speech_0007L=LAMBERT - No le toques. Colabora con la CIA. Si Cristavi muere, la misión habrá acabado.
+Note_0013L=El sucesor de Nikoladze, el presidente Varlam Cristavi, se aloja en el palacio. La muerte del presidente Cristavi supondrá fracasar en la misión.
+
+[P_5_1_LambertComments]
+Speech_0001L=FISHER - Esos no son guardias del palacio. Son una especie de fuerzas especiales.
+Speech_0002L=LAMBERT - Élite georgiana, probablemente hombres de Cristavi. Lo que sugiere que Nikoladze está cerca.
+Speech_0003L=FISHER - ¿Eso me afecta a mí?
+Speech_0004L=LAMBERT - No, busca los archivos de los interrogatorios. Y los hombres de Cristavi no van a ser mucho más amables que los de Nikoladze. Tienes permiso para utilizar fuerza letal en cualquier momento.
+
+[P_5_1_LaptopUsed]
+Speech_0006L=LAMBERT - Odio estas cosas.
+Speech_0007L=FISHER - ¿Qué tienes?
+Speech_0008L=LAMBERT - Interrogatorio, tortura y... Oh, Dios.
+Speech_0009L=FISHER - ¿Qué?
+Speech_0010L=LAMBERT - El Arca es un SADM.
+Speech_0011L=FISHER - ¿Un qué?
+Speech_0012L=LAMBERT - Una Munición especial de demolición atómica. 
+Speech_0013L=FISHER - ¿Quieres decir una bomba nuclear portátil?
+Speech_0014L=LAMBERT - Sí. Ahora vuelvo contigo.
+Speech_0015L=LAMBERT - El Arca es la misión, Fisher. Consíguela. Está en una caja fuerte dentro de una cámara acorazada de la biblioteca, protegida por un escáner con la retina de Nikoladze.
+Speech_0016L=FISHER - Entonces necesitaré a Nikoladze vivo para conseguir el Arca.
+Speech_0017L=LAMBERT - Exacto.
+Goal_0003L=Usa la retina de Nikoladze para desbloquear la caja de seguridad de la cámara de la biblioteca.
+Goal_0020L=Abre la caja con la ayuda de Nikoladze.
+Goal_0004L=Consigue el Arca de la caja de seguridad que está en una cámara de la biblioteca.
+Goal_0021L=Consigue el Arca.
+Goal_0018L=Si Nikoladze muere antes de haber recuperado el Arca, la misión habrá fracasado.
+Goal_0022L=Objetivos secundarios pendientes.
+
+[P_5_1_ObjAccessDone]
+Speech_0002L=GUARDIA 1 - Yo también he colaborado, han tenido un interrogatorio diferente, un equipo diferente para cada sujeto.
+Speech_0010L=GUARDIA 2 - ¿Tu sujeto también era uno de los coroneles de Nikoladze?
+Speech_0003L=GUARDIA 1 - Sí.
+Speech_0004L=GUARDIA 2 - ¿Qué le preguntaron?
+Speech_0005L=GUARDIA 1 - Algo sobre un arca. No lo entendí muy bien.
+Speech_0006L=GUARDIA 2 - Cristavi no quiere que nadie lo sepa todo.
+Speech_0007L=GUARDIA 1 - Excepto él mismo.
+Speech_0008L=GUARDIA 2 - Está obsesionado con el tema. Se sienta en la cuarta planta y mira los archivos una y otra vez.
+Speech_0009L=GUARDIA 1 - Dios, no me gustaría volver a ver esas cosas. Lo que hicimos por esa información.
+
+[P_5_1_SnipersGarden]
+Speech_0001L=GUARDIA 1 - Avtandil. ¿Por qué no limpias lo del perro?
+Speech_0002L=GUARDIA 2 - ¿Qué es eso? Quita ahora mismo esa luz de mis ojos, repugnante asesino.
+Speech_0003L=GUARDIA 3 - Avtandil, Bandry. Que la charla no se transmita.
+Speech_0004L=GUARDIA 1 - Sí, señor.
+Speech_0005L=GUARDIA 2 - Lo siento, señor.
+
+[P_5_1_TensionPreLaptop]
+Speech_0001L=ÉLITE - Cristavi, señor, ¿es usted? Nikoladze y sus hombres están llegando a la biblioteca. ¿Seguimos protegiéndole hasta que llegue, señor? Presidente Cristavi.
+
+[P_5_1_WarpNextLevel]
+

@@ -1,0 +1,117 @@
+1
+00:00:08,890 --> 00:00:11,020
+WILKES - ¡Me muero!
+
+2
+00:00:11,910 --> 00:00:13,740
+WILKES - ¡Me han disparado!
+
+3
+00:00:15,010 --> 00:00:16,280
+WILKES - ¡No quiero morir!
+
+4
+00:00:16,350 --> 00:00:17,800
+FISHER - ¿Vas a ponerte bien?
+
+5
+00:00:17,870 --> 00:00:20,020
+WILKES - ¿Cómo se supone
+que debo sentirme?
+
+6
+00:00:20,810 --> 00:00:23,980
+WILKES - A ti te han disparado
+más que a nadie.
+
+7
+00:00:26,670 --> 00:00:29,200
+WILKES - No, me voy a poner bien.
+
+8
+00:00:30,720 --> 00:00:31,620
+FISHER - Wilkes...
+
+9
+00:00:33,900 --> 00:00:36,490
+WILKES - Voy a... sobrevivir.
+
+10
+00:00:36,560 --> 00:00:38,310
+FISHER - Te estás muriendo, Wilkes.
+
+11
+00:00:47,893 --> 00:00:48,993
+LAMBERT - ¿Estás bien?
+
+12
+00:00:49,063 --> 00:00:50,710
+FISHER - ¿Se trata de una broma?
+
+13
+00:00:50,780 --> 00:00:51,880
+LAMBERT - Lo siento...
+
+14
+00:00:53,800 --> 00:00:54,695
+FISHER - Volvemos.
+
+15
+00:00:54,765 --> 00:00:57,550
+LAMBERT - Os dirigís a Myanmar,
+la misión no ha acabado.
+
+16
+00:00:57,620 --> 00:00:58,570
+FISHER - ¿Y Wilkes?
+
+17
+00:00:58,640 --> 00:01:00,370
+LAMBERT - Esperamos un reemplazo.
+
+18
+00:01:00,440 --> 00:01:04,270
+LAMBERT - Quizá contemos con un contacto
+en Japón. Una mujer llamada Coen.
+
+19
+00:01:04,340 --> 00:01:06,730
+FISHER - ¿Qué hay en Myanmar?
+LAMBERT - Nikoladze.
+
+20
+00:01:06,800 --> 00:01:10,710
+LAMBERT - Los datos de Kalinatek
+lo sitúan en la embajada china de Rangún.
+
+21
+00:01:10,780 --> 00:01:12,682
+FISHER - ¿Los chinos apoyan a Georgia?
+
+22
+00:01:12,752 --> 00:01:14,804
+LAMBERT - La situación política es tensa.
+
+23
+00:01:14,874 --> 00:01:18,590
+LAMBERT - Si apoyan a Nikoladze,
+más vale que encuentres pruebas sólidas.
+
+24
+00:01:18,660 --> 00:01:22,010
+LAMBERT - Sin un buen motivo,
+no quiero una Tercera Guerra Mundial.
+
+25
+00:01:24,020 --> 00:01:26,110
+LAMBERT - Tienes tiempo hasta Rangún.
+
+26
+00:01:26,240 --> 00:01:29,340
+LAMBERT - ¿Te abro una línea segura
+para que hables con Sarah?
+
+27
+00:01:29,620 --> 00:01:30,450
+FISHER - No.
+

@@ -1,0 +1,17 @@
+[P_1_3_2OilRig_BridgeDudes]
+Speech_0005L=SOLDADO - ¡Fuerzas hostiles a la vista! ¡Vamos a volar el puente inmediatamente! Repito, volamos el puente.
+Speech_0003L=SOLDADO - Que todo el mundo despierte. Nuestro técnico informático se encuentra de vuelta con la clave de descodificación. Necesito que dos hombres lo recojan en el embarcadero para escoltarle hasta el centro de datos. Vamos a terminar esto rápidamente. Aquí somos un blanco fácil.
+
+[P_1_3_2OilRig_LambertComm]
+Speech_0007L=LAMBERT - Fisher, hemos cambiado los objetivos de tu misión. Grímsdóttir dice que los protocolos de codificación de la petrolífera son muy seguros. Así que vamos a tener que dejar que uno de los hombres de Nikoladze se conecte antes de que podamos hacer otra cosa.
+Speech_0008L=FISHER - ¿Por qué iban a conservar la petrolífera? No es la jugada más inteligente de Nikoladze. 
+Speech_0009L=LAMBERT - Eso es lo que nos ha llamado la atención. Nikoladze está sacrificando demasiadas celdas como para conservar esta. Lo que haya en esa red debe ser importante. Los objetivos de la misión están en tu SATÉLITE OPERACIONAL.  
+Goal_0004L=Infíltrate en la refinería de petróleo a través de la tubería principal.
+Goal_0013L=Infíltrate en la refinería de petróleo.
+Goal_0005L=Sigue al técnico mercenario.
+Goal_0014L=Sigue al técnico mercenario.
+Note_0006L=Evita a toda costa ser descubierto por el técnico o su escolta. Revelar tu presencia supondría fracasar la misión.
+Speech_0010L=LAMBERT - Malas noticias, Fisher. Algo ha alertado a los militares.
+Speech_0011L=FISHER - Oh Dios.
+Speech_0012L=LAMBERT - La petrolífera acaba de escalar puestos en la lista de objetivos de la OTAN. Encuentra al técnico y consigue esos datos. No tienes mucho tiempo.
+

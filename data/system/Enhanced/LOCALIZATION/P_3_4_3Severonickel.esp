@@ -3,10 +3,10 @@
 [P_3_4_3_Sev_DefendComputer]
 
 [P_3_4_3_Sev_DoNotDisturb]
-Speech_0001L=MAFIA - Out of my way, I need to see Alekseevich.
-Speech_0002L=SPETS - No admittance.
-Speech_0003L=MAFIA - This is important.
-Speech_0004L=SPETS - I have instructions. Nothing is important enough. The Colonel is not to be disturbed any further.
+Speech_0001L=MAFIOSO - Apártate, tengo que ver a Alekseevich.
+Speech_0002L=SPETSNAZ - Prohibido el paso.
+Speech_0003L=MAFIOSO - Es importante.
+Speech_0004L=SPETSNAZ - Tengo instrucciones. Nada es lo bastante importante. No hay que molestar más al coronel.
 
 [P_3_4_3_Sev_Finale]
 
@@ -23,51 +23,50 @@ Goal_0056L=No te cruces con el coronel Alekseevich.
 Goal_0062L=No te cruces con el coronel Alekseevich.
 Goal_0055L=Sabotea los lanzamisiles tierra - aire que protegen Severonickel.
 Goal_0063L=Sabotea las unidades SAM.
-Speech_0050L=LAMBERT- Otra complicación.
-Speech_0051L=FISHER- ¿Los misiles tierra-aire? 
-Speech_0052L=LAMBERT- Exacto. No podemos enviar el Osprey teniendo en espera unidades de misiles tierra-aire.
-Speech_0053L=FISHER- 57E7- Misiles Y... ¿quieres que haga lo mismo que en Kuwait? 
-Speech_0054L=LAMBERT- Me lees el pensamiento. Accede a los proyectiles de proximidad y así podremos detonarlos durante el lanzamiento.
-Speech_0057L=LAMBERT- Buen trabajo, Fisher, es un buen regalo de despedida para tus anfitriones. Dos unidades de misiles tierra-aire más. 
-Speech_0058L=LAMBERT- Un trabajo excelente, Fisher... un 57E7 más.
-Speech_0059L=LAMBERT- Genial, Fisher, ahora sal de ahí. Accede al Osprey. Estas unidades de misiles tierra-aire van a provocar unos cuantos fuegos artificiales para despedirse de ti.
-Speech_0069L=LAMBERT - GPS shows you well past the Surface-to-Air units. You'll need to double back and take care of those before we can get you out of there.
-Speech_0060L=LAMBERT- Genial, Fisher, eso es ocuparse de todas sus unidades de misiles tierra-aire. Habría que lanzar fuegos artificiales en tu despedida. Ahora baja al servidor, no nos queda mucho tiempo.
-Speech_0006L=LAMBERT- ¿A qué distancia te encuentras del servidor?
-Speech_0007L=FISHER- Estoy en ello.
-Speech_0008L=LAMBERT- Well work faster, damnit. Youve got moments before we poison a few hundred Americans.
-Speech_0038L=GRÍMSDOTTIR- Eliminado. El programa está muerto.
-Speech_0039L=LAMBERT- ¿Y el Pickett Gap?
-Speech_0040L=GRIMSDOTTIR- Está bien.
-Speech_0041L=LAMBERT- Estupendo. ¿Y qué pasa con los protocolos de codificación?
-Speech_0042L=GRIMSDOTTIR- Los tenemos.
-Speech_0043L=LAMBERT- Entonces tenemos a Nikoladze. Fisher, sigues en zona hostil. Encuentra las unidades tierra-aire para que te podamos sacar de ahí. 
-Speech_0044L=LAMBERT- Entonces podremos encontrar a Nikoladze. Es hora de que te muevas, Fisher. Ve hasta el Osprey.
+Speech_0050L=LAMBERT - Otra complicación.
+Speech_0051L=FISHER - ¿Los misiles tierra-aire? 
+Speech_0052L=LAMBERT - Exacto. No podemos enviar el Osprey teniendo en espera unidades de misiles tierra-aire.
+Speech_0053L=FISHER - Misiles 57E7-Y... ¿quieres que haga lo mismo que en Kuwait? 
+Speech_0054L=LAMBERT - Me lees el pensamiento. Accede a los proyectiles de proximidad y así podremos detonarlos durante el lanzamiento.
+Speech_0057L=LAMBERT - Buen trabajo, Fisher, es un buen regalo de despedida para tus anfitriones. Dos unidades de misiles tierra-aire más. 
+Speech_0058L=LAMBERT - Un trabajo excelente, Fisher... un 57E7 más.
+Speech_0059L=LAMBERT - Genial, Fisher, ahora sal de ahí. Accede al Osprey. Estas unidades de misiles tierra-aire van a provocar unos cuantos fuegos artificiales para despedirse de ti.
+Speech_0069L=LAMBERT - El GPS muestra que has dejado atrás las unidades tierra-aire. Vuelve y encárgate de ellas para que podamos sacarte de ahí.
+Speech_0060L=LAMBERT - Genial, Fisher, eso es ocuparse de todas sus unidades de misiles tierra-aire. Habría que lanzar fuegos artificiales en tu despedida. Ahora baja al servidor, no nos queda mucho tiempo.
+Speech_0006L=LAMBERT - ¿A qué distancia te encuentras del servidor?
+Speech_0007L=FISHER - Estoy en ello.
+Speech_0008L=LAMBERT - Pues date más prisa, maldita sea. Te quedan segundos antes de que envenenemos a unos cuantos cientos de americanos.
+Speech_0038L=GRIMSDOTTIR - Eliminado. El programa está muerto.
+Speech_0039L=LAMBERT - ¿Y el Pickett Gap?
+Speech_0040L=GRIMSDOTTIR - Está bien.
+Speech_0041L=LAMBERT - Estupendo. ¿Y qué pasa con los protocolos de codificación?
+Speech_0042L=GRIMSDOTTIR - Los tenemos.
+Speech_0043L=LAMBERT - Entonces tenemos a Nikoladze. Fisher, sigues en zona hostil. Encuentra las unidades tierra-aire para que te podamos sacar de ahí. 
+Speech_0044L=LAMBERT - Entonces podremos encontrar a Nikoladze. Es hora de que te muevas, Fisher. Ve hasta el Osprey.
 Goal_0045L=Vete hasta el Osprey para la extracción.
 Goal_0064L=Vete al punto de extracción.
-Speech_0070L=LAMBERT- Oh Christ.
-Speech_0020L=LAMBERT- Las compuertas se acaban de abrir. La misión ha finalizado.
-Speech_0048L=GRIMSDOTTIR- No nos queda tiempo, los programas se están ejecutando.
-Speech_0025L=LAMBERT- Oh, Dios mío. La misión ha finalizado, Fisher. No te molestes en volver a casa, ya no existe.
-Speech_0065L=LAMBERT- Maldita sea, Fisher.
-Speech_0066L=GRIMSDOTTIR- Está abriendo... Mierda, no puedo seguirlo. Sólo tenemos unos segundos, pero no puedo hacer nada detrás de este cortafuegos.
-Speech_0067L=LAMBERT- Baja hasta allí, Fisher. Atrápale delante del ordenador AHORA. 
-Speech_0068L=LAMBERT- Oh, Dios.
+Speech_0070L=LAMBERT - Oh, Dios.
+Speech_0020L=LAMBERT - Las compuertas se acaban de abrir. La misión ha finalizado.
+Speech_0048L=GRIMSDOTTIR - No nos queda tiempo, los programas se están ejecutando.
+Speech_0025L=LAMBERT - Oh, Dios mío. La misión ha finalizado, Fisher. No te molestes en volver a casa, ya no existe.
+Speech_0065L=LAMBERT - Maldita sea, Fisher.
+Speech_0066L=GRIMSDOTTIR - Está abriendo... Mierda, no puedo seguirlo. Sólo tenemos unos segundos, pero no puedo hacer nada detrás de este cortafuegos.
+Speech_0067L=LAMBERT - Baja hasta allí, Fisher. Atrápale delante del ordenador AHORA. 
 
 [P_3_4_3_Sev_MafiaHallPatrol]
-Speech_0001L=Thank you Tvarich
-Speech_0002L=No problem.
-Speech_0003L=I'm heading back downstairs.
+Speech_0001L=MAFIOSO 1 - Gracias, tovarich
+Speech_0002L=MAFIOSO 2 - De nada.
+Speech_0003L=MAFIOSO 1 - Vuelvo abajo.
 
 [P_3_4_3_Sev_Masse]
-Speech_0001L=MASSE- (Grito de choque / ira)
-Speech_0002L=FISHER- Si eres listo, seguirás con vida.
-Speech_0003L=MASSE- Quién eres...
-Speech_0004L=FISHER- (interrumpiendo) Ciérralo. Quiero que abras el programa Pickett Gap. Dispararé al llegar a “uno”. Cuatro. Tres. Dos. (mientras Masse teclea con furia)
-Speech_0005L=MASSE- ¡Ya está! ¡Se está ejecutando!
-Speech_0007L=MASSE - Huh? Who's there? This is my office. It's off limits.
-Speech_0008L=MASSE - I must be letting Nikoladze make me paranoid.
-Speech_0006L=MASSE - Who the hell are you?
+Speech_0001L=MASSE - (Grito de choque / ira)
+Speech_0002L=FISHER - Si eres listo, seguirás con vida.
+Speech_0003L=MASSE - Quién eres...
+Speech_0004L=FISHER - (interrumpiendo) Ciérralo. Quiero que abras el programa Pickett Gap.|5.0|FISHER - Dispararé al llegar a “uno”.|7.0|FISHER - Cuatro.|8.5|FISHER - Tres.|10.0|FISHER - Dos.
+Speech_0005L=MASSE - ¡Ya está! ¡Se está ejecutando!
+Speech_0007L=MASSE - ¿Eh? ¿Quién anda ahí? Este es mi despacho. Aquí no se puede entrar.
+Speech_0008L=MASSE - Nikoladze me está volviendo paranoico.
+Speech_0006L=MASSE - ¿Quién demonios eres?
 
 [P_3_4_3_Sev_SAMdeactivations]
 
@@ -80,9 +79,9 @@ Speech_0006L=MASSE - Who the hell are you?
 [P_3_4_3_Sev_SentinelleD]
 
 [P_3_4_3_Sev_SniperSAM]
-Speech_0001L=INTERCEPT - Colonel Alekseevich wants to know if our Surface-to-Air units in the courtyard are covered.
-Speech_0002L=INTERCEPT - They're fine. We have a sniper tower overlooking both of them.
-Speech_0003L=INTERCEPT - Copy that.
+Speech_0001L=RADIO - El coronel Alekseevich quiere saber si nuestras unidades tierra-aire del patio están cubiertas.
+Speech_0002L=RADIO - Están bien. Tenemos una torre de francotirador que vigila las dos.
+Speech_0003L=RADIO - Recibido.
 
 [P_3_4_3_Sev_StairPatrol]
 
@@ -99,55 +98,55 @@ Goal_0079L=Activa el generador de reserva para causar una subida de tensión que 
 Goal_0080L=Activa el generador de reserva.
 
 [P_3_4_3_Sev_TerraHauteAlgo]
-Speech_0034L=LAMBERT- El GPS muestra que estás cerca de la posición.
-Speech_0035L=GRIMSDOTTIR- Estoy lista para empezar. Consigue que Masse abra el Pickett Gap, yo me encargaré del resto.
-Speech_0036L=LAMBERT- No dejes que te vea llegar. Mientras se encuentre frente al teclado, tiene todo el arsenal en sus manos.
-Speech_0037L=GRIMSDOTTIR- Si abre algo para lo que no estamos preparados, las bajas podrían ascender a miles.
-Speech_0038L=LAMBERT- Así que la clave está en el sigilo. Camina con cuidado.
-Speech_0001L=FISHER- ¿Grim? 
-Speech_0002L=LAMBERT- Dice la verdad.
-Speech_0003L=GRIMSDOTTIR- Estoy dentro, es un código maravilloso. Creo que esto va a funcionar, podré... maldita sea. Nos ha engañado.
-Speech_0032L=FISHER- ¿Qué ha pasado?
-Speech_0042L=GRIMSDOTTIR- El programa entero estaba derivado al servidor. No puedo...
-Speech_0033L=LAMBERT- (interrumpiendo) Cuidado, Fisher, ¡se acerca alguien…!
-Speech_0010L=LAMBERT- Grimsdottir ha encontrado la forma de que elimines el programa Pickett Gap.
-Speech_0012L=GRIMSDOTTIR- Consiste en acceder a la red. Destruye el servidor y nosotros detendremos el programa.
-Speech_0013L=LAMBERT- Baja hasta allí, Fisher. No podemos tener tanta sangre americana en nuestras manos.
+Speech_0034L=LAMBERT - El GPS muestra que estás cerca de la posición.
+Speech_0035L=GRIMSDOTTIR - Estoy lista para empezar. Consigue que Masse abra el Pickett Gap, yo me encargaré del resto.
+Speech_0036L=LAMBERT - No dejes que te vea llegar. Mientras se encuentre frente al teclado, tiene todo el arsenal en sus manos.
+Speech_0037L=GRIMSDOTTIR - Si abre algo para lo que no estamos preparados, las bajas podrían ascender a miles.
+Speech_0038L=LAMBERT - Así que la clave está en el sigilo. Camina con cuidado.
+Speech_0001L=FISHER - ¿Grim? 
+Speech_0002L=LAMBERT - Dice la verdad.
+Speech_0003L=GRIMSDOTTIR - Estoy dentro, es un código maravilloso. Creo que esto va a funcionar, podré... maldita sea. Nos ha engañado.
+Speech_0032L=FISHER - ¿Qué ha pasado?
+Speech_0042L=GRIMSDOTTIR - El programa entero estaba derivado al servidor. No puedo...
+Speech_0033L=LAMBERT - (interrumpiendo) Cuidado, Fisher, ¡se acerca alguien…!
+Speech_0010L=LAMBERT - Grimsdottir ha encontrado la forma de que elimines el programa Pickett Gap.
+Speech_0012L=GRIMSDOTTIR - Consiste en acceder a la red. Destruye el servidor y nosotros detendremos el programa.
+Speech_0013L=LAMBERT - Baja hasta allí, Fisher. No podemos tener tanta sangre americana en nuestras manos.
 Goal_0039L=Desactiva el servidor principal de Severonickel para detener la bomba trampa de Pickett Gap.
 Goal_0041L=Desactiva los servidores de Severonickel.
 Note_0040L=Los servidores principales de Severonickel están en un edificio bajo del noroeste. Busca los generadores del techo.
 
 [P_3_4_3_Sev_TrainYard]
-Speech_0001L=ALEKSEEVICH - He sends the Cross, but He also sends the strength to bear it...
+Speech_0001L=ALEKSEEVICH - Él nos envía la cruz, pero también la fuerza para llevarla...
 
 [P_3_4_3_SevE3_Help]
-Training_0012L=E3 Demo Tip: Move Sam using the Left Analog stick. The Right Analog controls the camera.
-Training_0001L=E3 Demo Tip: To equip your weapon press the X button. Double tap the X button for sniper view. Right trigger fires.
-Training_0002L=Sometimes a more subtle route is preferable to the obvious path.
-Training_0003L=E3 Demo Tip: Quietly sneak up on Phillip Masse and push Interact to force him to use his computer.
-Training_0006L=Codes are needed to unlock key pad doors. You can often find these codes by searching fallen enemies for memory sticks.
-Training_0007L=E3 Demo Tip: Hold the Black Button to open the Quick Inventory. Navigate with the D-Pad to select Night Vision and then release.
-Training_0010L=The optic cable can be slipped under the door to see if there are enemies on the other side. Simply equip the camera from your inventory and press the Right Trigger to activate it when you are within the interaction radius of a door.
-Training_0008L=Fuel drums can explode, killing or injuring people nearby. To blow up a fuel barrel, shoot it to create a leak, and then generate a spark in the pool of gasoline by shooting the puddle that forms.
-Training_0009L=E3 Demo Tip: To climb a pipe, simply walk forward into it, then move up or down.
-Training_0011L=This is the end of the demo...more to come at E3
-Training_0016L=E3 Demo Tip: To search a body, hold down A and select the search interaction icon using the D-Pad.
-Training_0017L=E3 Demo Tip: Phillip Masse has detected you! Grab him within the next 30 seconds.
-Training_0018L=Blind corners can be very dangerous, especially when alert guards are known to be nearby.
-Training_0019L=The Sticky Camera, which can be launched from the F2000, can provide an excellent view of the area ahead, while allowing Sam to remain in the safety of the shadows.
-Training_0037L=To load a Sticky Cam into the F2000 launcher, simply select it from the Quick Inventory. Hold down the Black Button and use the D-Pad to move through the inventory to select the Sticky Cam
-Training_0044L=Use the Left Trigger to fire the F2000 launcher.
-Training_0020L=E3 Demo Tip: By walking squarely at a wall, Sam can turn and place his back to the wall. Sam will automatically peek around corners, and the X button draws your side arm.
-Training_0022L=E3 Demo Tip: Push A over a fallen enemy to pick him up. Move to a dark area and push A again to hide the body.
-Training_0027L=Some enemies carry flashlights. Needless to say that, when alerted, such enemies can be extremely dangerous, as they are able to virtually eliminate your ability to hide.
-Training_0028L=Sam can set a pick line and rappell from objects near the edges of buildings or other steep drops.
-Training_0029L=To do this, simply stand next to the object and interact with it. This will swing Sam around into the rappelling position over the edge of the building.
-Training_0030L=In addition to his regular night vision gear, Sam also has a thermal vision attachment.
-Training_0031L=Thermal vision is useful for spotting enemies or when looking for distinct heat sources such as hot water mains...
-Training_0032L=...or servers.
-Training_0039L=E3 Demo Tip: Push Y under a zip line to jump up and catch it.
-Note_0046L=The code to the back door of the server room is 62773.
-Training_0047L=E3 Demo Tip: You have found a Memory Stick revealing that the code to the hidden back door of this room is 62773. To access the Notes in your PDA press the Start Button.
+Training_0012L=Consejo de la demo del E3: Mueve a Sam con el stick izquierdo. El stick derecho controla la cámara.
+Training_0001L=Consejo de la demo del E3: Para equipar el arma, pulsa el botón X. Pulsa dos veces el botón X para la vista de francotirador. El gatillo derecho dispara.
+Training_0002L=A veces es preferible una ruta más discreta que el camino evidente.
+Training_0003L=Consejo de la demo del E3: Acércate sigilosamente a Philip Masse y pulsa Interactuar para obligarle a usar su ordenador.
+Training_0006L=Las puertas con teclado necesitan un código para abrirse. A menudo puedes encontrar esos códigos registrando a los enemigos abatidos en busca de cartuchos de memoria.
+Training_0007L=Consejo de la demo del E3: Mantén pulsado el botón negro para abrir el Inventario rápido. Usa la cruceta para seleccionar la Visión nocturna y suelta el botón.
+Training_0010L=El cable óptico se puede pasar por debajo de la puerta para ver si hay enemigos al otro lado. Equipa la cámara desde el inventario y pulsa el gatillo derecho para activarla cuando estés dentro del radio de interacción de una puerta.
+Training_0008L=Los bidones de combustible pueden explotar y matar o herir a quien esté cerca. Para hacer estallar un bidón, dispárale para provocar una fuga y luego genera una chispa disparando al charco de gasolina que se forme.
+Training_0009L=Consejo de la demo del E3: Para subir por un tubo, camina hacia él y luego muévete hacia arriba o hacia abajo.
+Training_0011L=Fin de la demo... Habrá más en el E3.
+Training_0016L=Consejo de la demo del E3: Para registrar un cuerpo, mantén pulsado A y selecciona con la cruceta el icono de registrar.
+Training_0017L=Consejo de la demo del E3: ¡Philip Masse te ha detectado! Atrápale en los próximos 30 segundos.
+Training_0018L=Las esquinas sin visibilidad pueden ser muy peligrosas, sobre todo si sabes que hay guardias alerta cerca.
+Training_0019L=La cámara de seguimiento, que se puede disparar con el F2000, ofrece una vista excelente de la zona que hay delante y permite a Sam seguir a salvo en las sombras.
+Training_0037L=Para cargar una cámara de seguimiento en la lanzadera del F2000, selecciónala en el Inventario rápido. Mantén pulsado el botón negro y usa la cruceta para moverte por el inventario hasta la cámara de seguimiento.
+Training_0044L=Usa el gatillo izquierdo para disparar la lanzadera del F2000.
+Training_0020L=Consejo de la demo del E3: Si camina de frente hacia una pared, Sam se gira y se pega de espaldas a ella. Sam se asomará automáticamente por las esquinas, y el botón X saca la pistola.
+Training_0022L=Consejo de la demo del E3: Pulsa A sobre un enemigo abatido para cogerlo. Llévalo a una zona oscura y vuelve a pulsar A para esconder el cuerpo.
+Training_0027L=Algunos enemigos llevan linterna. Ni que decir tiene que, cuando están alerta, son extremadamente peligrosos, ya que pueden dejarte prácticamente sin posibilidad de esconderte.
+Training_0028L=Sam puede fijar una cuerda y descender en rápel desde objetos cercanos al borde de los edificios u otros desniveles pronunciados.
+Training_0029L=Para ello, colócate junto al objeto e interactúa con él. Sam se girará y quedará en posición de rápel sobre el borde del edificio.
+Training_0030L=Además de su equipo de visión nocturna, Sam dispone también de un accesorio de visión térmica.
+Training_0031L=La visión térmica sirve para localizar enemigos o para buscar fuentes de calor concretas, como las tuberías de agua caliente...
+Training_0032L=...o los servidores.
+Training_0039L=Consejo de la demo del E3: Pulsa Y debajo de una tirolina para saltar y agarrarte a ella.
+Note_0046L=El código de la puerta trasera de la sala de servidores es 62773.
+Training_0047L=Consejo de la demo del E3: Has encontrado un cartucho de memoria que revela que el código de la puerta trasera oculta de esta sala es 62773. Para ver las notas de tu PDA, pulsa el botón Start.
 
 [P_3_4_3_SevE3_KillCount]
 

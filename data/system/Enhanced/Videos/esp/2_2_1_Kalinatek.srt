@@ -1,0 +1,99 @@
+1
+00:00:04,880 --> 00:00:07,570
+{\pos(320,376)}ODELL - Ha aparecido
+en internet esta mañana a las 3.
+
+2
+00:00:07,640 --> 00:00:13,270
+{\pos(320,376)}NIKOLADZE - Mi declaración de guerra
+contra Estados Unidos y sus aliados.
+
+3
+00:00:13,780 --> 00:00:16,830
+{\pos(320,376)}NIKOLADZE - Hasta que no quede
+ni un solo soldado en Georgia,
+
+4
+00:00:16,900 --> 00:00:21,130
+{\pos(320,376)}NIKOLADZE - esta guerra continuará
+en suelo americano y en todo el mundo,
+
+5
+00:00:21,200 --> 00:00:24,330
+{\pos(320,376)}NIKOLADZE - con el fin de reclamar
+las vidas de los agresores.
+
+6
+00:00:25,140 --> 00:00:28,050
+{\pos(320,376)}NIKOLADZE - Las escalas de poder
+acaban de equilibrarse
+
+7
+00:00:28,120 --> 00:00:32,490
+{\pos(320,376)}NIKOLADZE - y ya no aceptaremos
+la tiranía de Estados Unidos.
+
+8
+00:00:33,560 --> 00:00:38,030
+{\pos(320,376)}ODELL - Culpó a los medios americanos
+de difundir el mensaje de Nikoladze.
+
+9
+00:00:38,240 --> 00:00:41,190
+{\pos(320,376)}ODELL - Como irónico contrapunto
+a la situación en su país,
+
+10
+00:00:41,260 --> 00:00:46,450
+{\pos(320,376)}ODELL - los soldados en Georgia
+y Azerbaiyán llevan cinco noches en calma.
+
+11
+00:00:47,190 --> 00:00:49,381
+{\pos(320,376)}ODELL - Aunque la situación sigue tensa,
+
+12
+00:00:49,451 --> 00:00:53,450
+{\pos(320,376)}ODELL - la inteligencia militar
+no ha localizado más comandos georgianos.
+
+13
+00:00:53,520 --> 00:00:58,390
+{\pos(320,376)}ODELL - Han redoblado sus esfuerzos
+para encontrar a Kombayn Nikoladze.
+
+14
+00:00:58,460 --> 00:01:04,270
+{\pos(320,376)}ODELL - La inteligencia americana rastrea
+un radio cada vez mayor desde Georgia,
+
+15
+00:01:04,340 --> 00:01:08,330
+{\pos(320,376)}ODELL - donde un nuevo país
+podría formar una alianza secreta con él.
+
+16
+00:01:08,600 --> 00:01:13,850
+{\pos(320,376)}GENERAL - Porque en esta situación,
+más ataques aéreos no traerán nada bueno.
+
+17
+00:01:14,200 --> 00:01:17,690
+{\pos(320,376)}GENERAL - El ejército de Nikoladze,
+así se puede llamar.
+
+18
+00:01:18,200 --> 00:01:21,110
+{\pos(320,376)}ODELL - Mientras los familiares
+preparan los funerales,
+
+19
+00:01:21,180 --> 00:01:25,290
+{\pos(320,376)}ODELL - policía y ejército americanos
+se preparan para lo desconocido
+
+20
+00:01:25,360 --> 00:01:28,590
+{\pos(320,376)}ODELL - en espera del siguiente movimiento
+de Kombayn Nikoladze.
+

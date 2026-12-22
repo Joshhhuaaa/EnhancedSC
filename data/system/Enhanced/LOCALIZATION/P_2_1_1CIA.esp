@@ -3,49 +3,38 @@
 [P_2_1_1_CIA_BasementSecurity]
 
 [P_2_1_1_CIA_BreakRoom]
-Speech_0001L=(null)
-Speech_0003L=(null)
+Speech_0001L=SEGURIDAD - Sí, supongo. ¿Conoces a alguno de los heridos?
+Speech_0003L=SEGURIDAD - Hombre.
 
 [P_2_1_1_CIA_Comms]
 Goal_0069L=Apodérate del SC-20K que está en el almacén situado detrás del generador de reserva.
 Goal_0070L=Apodérate del SC-20K.
-Speech_0053L=LAMBERT- Acabo de contactar con nuestro hombre de dentro, dice que tu SC-20K está en posición. Puedes recuperarla en la sala de almacenaje detrás del generador de reserva.
-Speech_0054L=FISHER- Bien.
-Speech_0055L=LAMBERT- Sería un estúpido si no te armase, pero es mejor que no la utilices. Una fatalidad en la agencia significa el final de la misión.
-Speech_0058L=LAMBERT- Fisher, el GPS te muestra dentro de la visión del servidor. Grimsdottir está esperando, pronto podrá seguir el escape, en cuanto nos consigas el acceso. 
+Speech_0053L=LAMBERT - Acabo de contactar con nuestro hombre de dentro, dice que tu SC-20K está en posición. Puedes recuperarla en la sala de almacenaje detrás del generador de reserva.
+Speech_0054L=FISHER - Bien.
+Speech_0055L=LAMBERT - Sería un estúpido si no te armase, pero es mejor que no la utilices. Una fatalidad en la agencia significa el final de la misión.
+Speech_0058L=LAMBERT - Fisher, el GPS te muestra dentro de la visión del servidor. Grimsdottir está esperando, pronto podrá seguir el escape, en cuanto nos consigas el acceso. 
 Goal_0066L=Pincha el ordenador de Dougherty para seguir la fuga de inteligencia hasta los georgianos.
 Goal_0067L=Pincha el ordenador de Dougherty.
 Note_0068L=El código de control del ascensor del departamento de pruebas de armas es 110700.
-Speech_0024L=FISHER- Muy bien, Lambert, ya estamos.
-Speech_0059L=LAMBERT- Bien. ¿y Grim?
-Speech_0063L=GRIMSDOTTIR- Estoy dentro. Justo... Allí. El agujero es un PC de baja seguridad registrado a nombre de un tal Mitchell Dougherty. 
-Speech_0064L=LAMBERT- Estupendo. El PC de Dougherty es tu próximo objetivo, Fisher. Enviaré los detalles a tu SATÉLITE OPERACIONAL
-Goal_0046L=Entra en el servidor central de la CIA para descubrir y localizar la fuga de información.
-Goal_0047L=Entra en el servidor central de la CIA.
-Goal_0048L=Cualquier baja en la agencia supondrá fracasar en la misión.
-Goal_0049L=Las bajas en la agencia supondrán el fracaso.
-Note_0050L=Si se detiene el ventilador habrá una oportunidad de entrar con mayor sigilo. 
-Note_0052L=El sistema del aire acondicionado ya no representa una vía de penetración segura.
-Goal_0056L=Apodérate del SC-20K que está en el almacén situado detrás del generador de reserva
-Goal_0057L=Apodérate del SC-20K.
-Goal_0060L=Pincha el ordenador de Dougherty para seguir la fuga de inteligencia hasta los georgianos.
-Goal_0061L=Pincha el ordenador de Dougherty.
-Note_0062L=El código de control del departamento de pruebas de armas es 110700.
+Speech_0024L=FISHER - Muy bien, Lambert, ya estamos.
+Speech_0059L=LAMBERT - Bien. ¿y Grim?
+Speech_0063L=GRIMSDOTTIR - Estoy dentro. Justo... Allí. El agujero es un PC de baja seguridad registrado a nombre de un tal Mitchell Dougherty. 
+Speech_0064L=LAMBERT - Estupendo. El PC de Dougherty es tu próximo objetivo, Fisher. Enviaré los detalles a tu SATÉLITE OPERACIONAL
 
 [P_2_1_1_CIA_CpuRoomBackup]
 
 [P_2_1_1_CIA_Doorfix]
-Speech_0010L=(null)
-Speech_0011L=(null)
-Speech_0001L=(null)
-Speech_0002L=(null)
-Speech_0003L=(null)
-Speech_0004L=(null)
-Speech_0005L=(null)
-Speech_0006L=(null)
-Speech_0007L=(null)
-Speech_0008L=(null)
-Speech_0009L=(null)
+Speech_0010L=SEGURIDAD 1 - Bien, no es perfecto, pero parece que estamos a salvo.
+Speech_0011L=SEGURIDAD 2 - Como dije, la seguridad no será más estricta a menos que el Congreso se dé cuenta de que no podemos dirigir este lugar con tan pocos medios.
+Speech_0001L=SEGURIDAD 1 - Dijiste que no era grave.
+Speech_0002L=SEGURIDAD 2 - No lo es, creo que podremos aguantar.
+Speech_0003L=SEGURIDAD 1 - ¿Estás seguro?
+Speech_0004L=SEGURIDAD 2 - Yo... Sí, estoy seguro. Es que estoy cansado.
+Speech_0005L=SEGURIDAD 1 - ¿Horas extras?
+Speech_0006L=SEGURIDAD 2 - Voy por las 15.
+Speech_0007L=SEGURIDAD 1 - Es una crisis, hombre. Tiempos difíciles.
+Speech_0008L=SEGURIDAD 2 - Y por eso tengo que volver.
+Speech_0009L=SEGURIDAD 1 - Ya nos veremos.
 
 [P_2_1_1_CIA_GuardPost]
 
@@ -61,15 +50,15 @@ Goal_0006L=Disparar la alarma supondrá fracasar en la misión
 Note_0005L=Si se detiene el ventilador habrá una oportunidad de entrar con mayor sigilo. 
 
 [P_2_1_1_CIA_Levelpattern]
-Speech_0001L=LAMBERT- Dios mío, Fisher, ¿te has vuelto loco? No sé qué decir. La misión ha finalizado. Sal de ahí, has acabado.
+Speech_0001L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? No sé qué decir. La misión ha finalizado. Sal de ahí, has acabado.
 
 [P_2_1_1_CIA_OutOfElevator]
 
 [P_2_1_1_CIA_PhoneCall]
-Speech_0001L=(null)
+Speech_0001L=SEGURIDAD - ¡Bueno, dile a Clarence que va a pagar por esto! ¡Porque estoy viendo por televisión fotografías de Red Bear pertenecientes a la agencia! ¡Averigua qué medios de comunicación de la agencia tiene la prensa! ¡Que se recupere todo lo que aún no han mostrado! ¡No sé, no me importa! ¡Soluciónalo!
 
 [P_2_1_1_CIA_PowerTech]
-Speech_0001L=(null)
+Speech_0001L=CIVIL - De acuerdo. 0J-8675307, 0J-8675308, 0J-8676..3.. ¡Espera! ¡Oh, tío! Vale. 0J-8675305, 0J-8675306, 0J-8675307...
 
 [P_2_1_1_CIA_PowerTechBackup]
 

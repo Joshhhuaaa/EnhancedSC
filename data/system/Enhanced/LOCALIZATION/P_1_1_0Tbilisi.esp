@@ -1,0 +1,53 @@
+[P_1_1_0_Tbilisi_BGAnton]
+
+[P_1_1_0_Tbilisi_BGLazar]
+
+[P_1_1_0_Tbilisi_BGOsip]
+
+[P_1_1_0_Tbilisi_BGQuarterBack]
+
+[P_1_1_0_Tbilisi_GurgTicker]
+
+[P_1_1_0_Tbilisi_LambertComms]
+Goal_0073L=Pisar la calle supondrá fracasar en la misión.
+Goal_0086L=No te acerques a las calles.
+Goal_0074L=Reúnete con el informador local de la NSA, Thomas Gurgenidze, para conocer el área de operaciones de Blaustein.
+Goal_0087L=Reúnete con el contacto.
+Goal_0075L=Evita víctimas civiles.
+Goal_0088L=No mates a ningún civil.
+Speech_0001L=LAMBERT - Fisher. El sol se pone, es hora de trabajar. Nuestra prioridad es encontrar al agente Blaustein. Tienes que localizarle a través de un contacto local de la NSA. 
+Speech_0002L=FISHER - Estoy en camino.
+Speech_0003L=LAMBERT - Y aléjate de las calles. Hay mucha presencia policial en esta ciudad y no podemos contar con el apoyo de Washington si ocurre algún accidente. Detalles en tu SATÉLITE OPERACIONAL.
+Speech_0009L=FISHER - No me digas que Gurgenidze está ahí dentro.
+Speech_0010L=LAMBERT - ¿Por qué iba a decirte lo que ya sabes? Tendrás que darte prisa. Grimsdottir está comparando el sónar de un avión teledirigido Darkstar con los planos del almacén, ella te guiará.
+Speech_0015L=GRIMSDOTTIR - Sam, aquí Grimsdottir. Si digo que saltes, no preguntes hasta qué altura, limítate a hacerlo; no deberías tener ningún problema. Hay una sala al otro lado del pasillo, dirígete hasta allí.
+Speech_0016L=GRIMSDOTTIR - Maldita sea, lo siento. Vuelve al pasillo y dirígete al rellano que hay al fondo. Hazlo rápido, sólo tienes unos segundos.
+Speech_0018L=GRIMSDOTTIR - Dios, por los pelos. Gira a la izquierda ahí delante y ataja por la sala. Verás un rellano en la esquina opuesta, sube por la escalera hasta la planta superior. 
+Speech_0019L=GRIMSDOTTIR - Los contactos de esta sala, pidamos a Dios que siga vivo.
+Speech_0089L=FISHER - Gurgenidze lo ha examinado.
+Speech_0090L=LAMBERT - Deja el cadáver para el fuego, no habrá que dar tantas explicaciones a la familia.
+Speech_0024L=GRIMSDOTTIR - Hay una salida segura en la parte oeste de la sala, ve por ahí.
+Speech_0025L=GRIMSDOTTIR - Hay demasiado humo, dispara a las claraboyas.
+Speech_0045L=LAMBERT - Maldita sea, Sam. Esta misión es demasiado delicada para que andes dando vueltas por las calles. La voy a cancelar. 
+Speech_0083L=LAMBERT - ¡Joder! Sabes que acabas de disparar a un civil, ¿verdad? Quizás Wilkes pueda encubrirlo. Tal vez. Pero un error más como éste y la misión habrá acabado.
+Speech_0084L=LAMBERT - Maldita sea, Fisher, no podemos seguir ocultando todos estos cadáveres de civiles. Tal vez no eres el agente que estábamos buscando. Esta misión y tú estáis acabados.
+
+[P_1_1_0_Tbilisi_ShakeRattleNRoll]
+
+[P_1_1_1_Tbilisi_Firemen]
+
+[P_1_1_1_Tbilisi_Gurgenidze]
+Speech_0001L=FISHER - ¿Gurgenidze?
+Speech_0002L=GURGENIDZE - ...sí...
+Speech_0003L=FISHER - Soy de la NSA. Vamos a sacarte de aquí.
+Speech_0004L=GURGENIDZE - No te molestes, yo no valgo nada. Estás buscando a Blaustein y Madison.
+Speech_0005L=FISHER - Sí.
+Speech_0006L=GURGENIDZE - Madison estaba en el gabinete de Nikoladze. Estaba metida en algo gordo.|5.7|GURGENIDZE - Blaustein ha debido deducirlo.
+Speech_0007L=FISHER - ¿Cómo puedo encontrarle?
+Speech_0008L=GURGENIDZE - A través de la caja negra de Blaustein, el repetidor de seguimiento para sus chips subcutáneos.|5.0|GURGENIDZE - Está escondida en su caja fuerte, al este de la plaza Morevi.
+Goal_0012L=Busca la caja negra escondida en el apartamento de Blaustein.
+Goal_0013L=Busca la caja negra de Blaustein.
+Note_0009L=El apartamento de Blaustein está al Este de la Plaza Morevi.
+Speech_0010L=FISHER - Lambert, ¿tenemos recursos para evacuar a este tipo?
+Speech_0011L=GURGENIDZE - He dicho que no te molestes. Da igual lo que haya encontrado Madison, seguro que es importante.|5.5|GURGENIDZE - Ella dice que la prueba podría provocar la guerra. Creo que Nikoladze quería...
+

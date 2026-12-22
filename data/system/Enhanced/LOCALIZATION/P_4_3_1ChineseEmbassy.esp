@@ -1,0 +1,81 @@
+[P_4_3_1_BasementData]
+Speech_0001L=¡Idiota!
+Speech_0002L=¿Qué? ¡Se ha roto en mil pedazos!
+Speech_0003L=Pueden recuperar datos de los fragmentos. Las unidades deben borrarse y destruirse.
+Speech_0004L=¡Sí, señor!
+Speech_0005L=Señor, si limpiamos esta torre perderemos los datos de Feirong...
+Speech_0006L=Feirong ha dicho que lo destruyamos todo.
+Speech_0007L=Pero esto podría limitar nuestro...
+Speech_0008L=Todo. ¡Ha dicho que lo destruyamos todo!
+Speech_0009L=SOLDADO 1 - ¡Idiota!
+Speech_0010L=SOLDADO 2 - ¿Qué? ¡Se ha roto en mil pedazos!
+Speech_0011L=SOLDADO 1 - Pueden recuperar datos de los fragmentos. Las unidades deben borrarse y destruirse.
+Speech_0012L=SOLDADO 2 - ¡Sí, señor!
+Speech_0013L=SOLDADO 2 - Señor, si limpiamos esta torre perderemos los datos de Feirong...
+Speech_0014L=SOLDADO 1 - Feirong ha dicho que lo destruyamos todo.
+Speech_0015L=SOLDADO 2 - Pero esto podría limitar nuestro...
+Speech_0016L=SOLDADO 1 - Todo. ¡Ha dicho que lo destruyamos todo!
+
+[P_4_3_1_Communications]
+Speech_0012L=LAMBERT - Grim, ¿qué pinta tiene?
+Speech_0013L=GRIMSDOTTIR - No sé si nos va a servir de mucho. Han limpiado casi... Lambert. Echa un vistazo.
+Speech_0014L=LAMBERT - ¡Joder! Acabamos de encontrar el Americio 239 desaparecido. Vuelvo en un segundo, Fisher.
+Goal_0034L=Detona sus tanques de gas para destruir los camiones que transportan las armas nucleares de Feirong.
+Goal_0035L=Destruye los camiones de armas de Feirong.
+Speech_0015L=LAMBERT - Nuevo objetivo, Fisher. Hay un convoy de camiones en un almacén de la embajada. Tienes que asegurarte de que no salga de allí. Sé que no llevas encima suficientes explosivos, pero...
+Speech_0016L=FISHER - Pero todo lo que lleve un tanque de gasolina es una bomba esperando a ser detonada. ¿Tengo que preocuparme por la radiación? 
+Speech_0017L=LAMBERT - Los componentes no están ensamblados, no activarás nada nuclear.
+Speech_0011L=LAMBERT - Maldita sea, es demasiado tarde. Han destruido los datos de Feirong y con ellos nuestras posibilidades de evitar la guerra. La misión ha finalizado, Fisher. 
+Speech_0021L=LAMBERT - Ah, demonios, Fisher, la has fastidiado del todo. Ese guardia era nuestra única forma de pasar por esa puerta. Estás atrapado, la misión ha finalizado.
+Speech_0022L=LAMBERT - Búscate un refugio, Fisher. Has desperdiciado demasiado tiempo, el truco de los anteojos térmicos era nuestra única opción para entrar. La misión ha finalizado.
+Note_0024L=Los cartuchos de memoria no se podrán usar para inutilizar las puertas bloqueadas con códigos.
+Speech_0025L=LAMBERT - Tenemos una idea para abrir las puertas con código de acceso. Adelante, Grim.
+Speech_0026L=GRIMSDOTTIR - La temperatura media de la embajada podría ser lo bastante fría como para notar una diferencia de calor en los teclados.
+Speech_0027L=LAMBERT - Merece la pena intentarlo, estas puertas son nuestra única oportunidad.
+Note_0028L=Pueden usarse los anteojos térmicos para reproducir códigos basados en marcas térmicas de huellas.
+Speech_0029L=GRIMSDOTTIR - Utiliza los anteojos térmicos, Fisher, deberías poder ver las huellas del calor en los teclados.
+Speech_0036L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? La misión ha acabado.
+
+[P_4_3_1_DummyA]
+
+[P_4_3_1_DummyB]
+
+[P_4_3_1_DummyC]
+
+[P_4_3_1_EntraceFight]
+
+[P_4_3_1_GuardSleeping]
+
+[P_4_3_1_HallTurretAttackA]
+Speech_0001L=SOLDADO 1 - Está asustado. Nunca le había visto comportarse de esta manera.
+Speech_0002L=SOLDADO 2 - Sabe lo que está haciendo.
+Speech_0003L=SOLDADO 1 - No sé, desde que Nikoladze se marchó...
+Speech_0004L=SOLDADO 2 - No necesitamos a Nikoladze, tenemos el dispositivo.
+Speech_0005L=SOLDADO 1 - ¿Y qué pasa con el Arca?
+Speech_0006L=SOLDADO 2 - No la necesitamos. Seguro que Feirong tiene un plan.
+Speech_0007L=SOLDADO 1 - ¡Habla como un lunático!
+Speech_0008L=SOLDADO 3 - Seguro que hay un plan.
+
+[P_4_3_1_InterceptedComms]
+Speech_0001L=FEIRONG - Al habla Kong Feirong. Difundid la alerta roja a todas las tropas. Repito, alerta roja. Nikoladze nos ha abandonado. Todos los hombres en alerta. Quiero que ese convoy esté listo para partir.
+Speech_0002L=TÉCNICO - Coronel, hemos limpiado el último cartucho de memoria, ahora nos encargaremos de los discos duros.
+
+[P_4_3_1_MainHallRetinalScanner]
+Speech_0001L=CORONEL - Deberías tener una orden oficial para esto.
+Speech_0002L=SOLDADO - ¡No hay tiempo! ¡Tengo que ver el convoy antes de que parta!
+Speech_0003L=CORONEL - Entiendo, pero solo por esta vez.
+Speech_0004L=SOLDADO - ¡Gracias!
+Speech_0005L=CORONEL - De nada.
+
+[P_4_3_1_MapStartGoals]
+Goal_0001L=Entra en los archivos de comunicación de Feirong a través del servidor del sótano de la embajada.
+Goal_0002L=Consigue datos de Feirong en el sótano.
+Goal_0003L=La muerte de Kong Feirong supondrá fracasar en la misión.
+Goal_0004L=La muerte de Kong Feirong supondrá fracasar en la misión.
+Goal_0005L=Entra en la embajada por la última planta.
+Goal_0006L=Entra en la embajada por la última planta.
+
+[P_4_3_1_ThermalKeypadA]
+Speech_0001L=CORONEL - Zheng, Liang. Saldremos pronto, redirigid vuestra patrulla hacia el pasillo principal.
+Speech_0002L=SOLDADO - Sí, señor.
+

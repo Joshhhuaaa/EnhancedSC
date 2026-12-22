@@ -1,128 +1,127 @@
 [P_3_2_2_NPP_Bathroom]
-Speech_0001L=FISHER - Stay quiet, you don't want your life to end in the boy's room. I want you to answer some questions.
-Speech_0002L=TECHNICIAN - Okay.
-Speech_0003L=FISHER - Why are you here?
-Speech_0004L=TECHNICIAN - I had to make water GAH!
-Speech_0005L=FISHER - Why is the Russian military here?
-Speech_0006L=TECHNICIAN - We're assisting in the removal of waste, it's a government initiative for.. GAH!
-Speech_0007L=FISHER - That's what happens when you lie. Again, why are you here?
-Speech_0008L=TECHNICIAN - We're not really military. The uniforms are salvaged.
-Speech_0017L=FISHER - Who do you work for?
-Speech_0018L=TECHNICIAN - Georgians, Kombayn Nikoladze. I answer to a Russian. I... I don't want to say his name.
-Speech_0009L=FISHER - Vyacheslav Grinko?
-Speech_0010L=TECHNICIAN - I didn't tell you.
-Speech_0011L=FISHER - What do you need a nuclear power plant for?
-Speech_0012L=TECHNICIAN - At first it was just another microwave relay. But now we've started shipping things to the East. I don't know what we're shipping, not many people do.
-Speech_0013L=FISHER - Where's it going?
-Speech_0014L=TECHNICIAN - I don't know. But the script on the receiving logs looks Chinese.
-Speech_0015L=TECHNICIAN - I'm sorry I lied, please don't hurt me.
-Speech_0016L=TECHNICIAN - I don't know anything else.
+Speech_0001L=FISHER - Mantén la calma, no querrás que tu vida acabe en los lavabos. Quiero que me respondas a una serie de preguntas.
+Speech_0002L=TÉCNICO - Vale.
+Speech_0003L=FISHER - ¿Por qué estás aquí?
+Speech_0004L=TÉCNICO - Tenía que ir al servicio... ¡ah!
+Speech_0005L=FISHER - ¿Por qué están aquí los militares rusos?
+Speech_0006L=TÉCNICO - (jadeando, aún con dolor) Estamos colaborando en la retirada de residuos. Es una iniciativa del gobierno para...¡ah!
+Speech_0007L=FISHER - Esto es lo que ocurre cuando mientes. Otra vez, ¿por qué estás aquí?
+Speech_0008L=TÉCNICO - (jadeando, más dolor) Realmente no somos militares. Los uniformes son falsos.
+Speech_0017L=FISHER - ¿Para quién trabajas?
+Speech_0018L=TÉCNICO - Georgianos. Kombayn Nikoladze. Sirvo a un ruso. Yo… no quiero decir su nombre.
+Speech_0009L=FISHER - ¿Vyacheslav Grinko?
+Speech_0010L=TÉCNICO - Yo no he dicho nada.
+Speech_0011L=FISHER - ¿Para qué necesitáis una central nuclear?
+Speech_0012L=TÉCNICO - Al principio se trataba de otro repetidor por microondas. Pero ahora hemos empezado a enviar cosas al este. No sé lo que estamos transportando, poca gente lo sabe.
+Speech_0013L=FISHER - ¿Adónde se dirige?
+Speech_0014L=TÉCNICO - No lo sé. Pero la letra en los informes de recibo parece china.
+Speech_0015L=TÉCNICO - Lamento haber mentido. Por favor no me hagas daño.
+Speech_0016L=TÉCNICO - No sé nada más.
 
 [P_3_2_2_NPP_EphemeralChimp]
 
 [P_3_2_2_NPP_InventoryGuards]
-Speech_0001L=RSOLD34A: …el sueldo de un día.
-Speech_0002L=RSOLD34B: ¿El sueldo de un día a que el cargamento es plutonio?
-Speech_0003L=RSOLD34A: No, te apuesto el sueldo de un día a que es radioactivo.
-Speech_0004L=RSOLD34B: Claro que es radioactivo. Todo en este maldito lugar es radioactivo.
-Speech_0005L=RSOLD34A: ¿Aceptas la apuesta?
-Speech_0006L=RSOLD34B: …No. Tengo que volver a los pasadizos.
+Speech_0001L=SOLDADO 1 - …el sueldo de un día.
+Speech_0002L=SOLDADO 2 - ¿El sueldo de un día a que el cargamento es plutonio?
+Speech_0003L=SOLDADO 1 - No, te apuesto el sueldo de un día a que es radioactivo.
+Speech_0004L=SOLDADO 2 - Claro que es radioactivo. Todo en este maldito lugar es radioactivo.
+Speech_0005L=SOLDADO 1 - ¿Aceptas la apuesta?
+Speech_0006L=SOLDADO 2 - …No. Tengo que volver a los pasadizos.
 
 [P_3_2_2_NPP_InventoryPanic]
 
 [P_3_2_2_NPP_InventoryTech]
-Speech_0003L=FISHER: No hagas ni un ruido. Si hablas sin que te pregunte, tu vida será breve y dolorosa. ¿Entendido?
-Speech_0004L=TECH35: S... sí.
-Speech_0005L=FISHER: Bien. ¿Qué están cargando en el tren?
-Speech_0006L=TECH35: No lo sé. Algo pesado, algo peligroso.
-Speech_0007L=FISHER: Convénceme de que no lo sabes.
-Speech_0008L=TECH35: Yo sólo controlo los códigos, los contenidos se examinan en red. Pero...
-Speech_0009L=FISHER: ¿Pero qué?
-Speech_0010L=TECH35: Creo que tal vez contienen residuos nucleares.
-Speech_0011L=FISHER: ¿Por qué?
-Speech_0012L=TECH35: Por la forma en que los tratan. He visto uno de los compartimentos vacíos. Las paredes son de al menos diez centímetros de grosor.
-Speech_0013L=FISHER: ¿Adónde se dirige el tren?
-Speech_0014L=TECH35: No lo sé. ¿China? ¿India? ¿A otro lugar de Rusia? Hay una bifurcación de las vías.
-Speech_0015L=FISHER: No sabes mucho.
-Speech_0016L=TECH35: Es verdad.
-Speech_0017L=FISHER: ¿Por qué confían en alguien que sabe tan poco para un trabajo tan importante?
-Speech_0018L=TECH35: Para mayor seguridad. Cuanta menos gente lo sepa, menos información puede filtrarse.
-Speech_0019L=TECH35: Eso es todo lo que sé, lo juro.
-Speech_0020L=TECH35: Por favor, no me mates. Yo no he hecho nada.
-Speech_0021L=TECHNICIAN - That's all I know, I swear.
-Speech_0022L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0023L=TECHNICIAN - That's all I know, I swear.
-Speech_0024L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0025L=TECHNICIAN - That's all I know, I swear.
-Speech_0026L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0027L=TECHNICIAN - That's all I know, I swear.
-Speech_0028L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0029L=TECHNICIAN - That's all I know, I swear.
-Speech_0001L=FISHER: Di mono.
-Speech_0002L=TECH35: Mono.
+Speech_0003L=FISHER - No hagas ni un ruido. Si hablas sin que te pregunte, tu vida será breve y dolorosa. ¿Entendido?
+Speech_0004L=TÉCNICO 1 - S... sí.
+Speech_0005L=FISHER - Bien. ¿Qué están cargando en el tren?
+Speech_0006L=TÉCNICO 1 - No lo sé. Algo pesado, algo peligroso.
+Speech_0007L=FISHER - Convénceme de que no lo sabes.
+Speech_0008L=TÉCNICO 1 - Yo sólo controlo los códigos, los contenidos se examinan en red. Pero...
+Speech_0009L=FISHER - ¿Pero qué?
+Speech_0010L=TÉCNICO 1 - Creo que tal vez contienen residuos nucleares.
+Speech_0011L=FISHER - ¿Por qué?
+Speech_0012L=TÉCNICO 1 - Por la forma en que los tratan. He visto uno de los compartimentos vacíos. Las paredes son de al menos diez centímetros de grosor.
+Speech_0013L=FISHER - ¿Adónde se dirige el tren?
+Speech_0014L=TÉCNICO 1 - No lo sé. ¿China? ¿India? ¿A otro lugar de Rusia? Hay una bifurcación de las vías.
+Speech_0015L=FISHER - No sabes mucho.
+Speech_0016L=TÉCNICO 1 - Es verdad.
+Speech_0017L=FISHER - ¿Por qué confían en alguien que sabe tan poco para un trabajo tan importante?
+Speech_0018L=TÉCNICO 1 - Para mayor seguridad. Cuanta menos gente lo sepa, menos información puede filtrarse.
+Speech_0019L=TÉCNICO 1 - Eso es todo lo que sé, lo juro.
+Speech_0020L=TÉCNICO 1 - Por favor, no me mates. Yo no he hecho nada.
+Speech_0021L=TÉCNICO 1 - Eso es todo lo que sé, lo juro.
+Speech_0022L=TÉCNICO 1 - Por favor, no me mates. No sé nada.
+Speech_0023L=TÉCNICO 1 - Eso es todo lo que sé, lo juro.
+Speech_0024L=TÉCNICO 1 - Por favor, no me mates. No sé nada.
+Speech_0025L=TÉCNICO 1 - Eso es todo lo que sé, lo juro.
+Speech_0026L=TÉCNICO 1 - Por favor, no me mates. No sé nada.
+Speech_0027L=TÉCNICO 1 - Eso es todo lo que sé, lo juro.
+Speech_0028L=TÉCNICO 1 - Por favor, no me mates. No sé nada.
+Speech_0029L=TÉCNICO 1 - Eso es todo lo que sé, lo juro.
+Speech_0001L=FISHER - Di mono.
+Speech_0002L=TÉCNICO 2 - Mono.
 
 [P_3_2_2_NPP_LambertComm]
-Speech_0001L=LAMBERT: Estás cerca Fisher, pero esa no es nuestra labor. Es un repetidor local. Tal vez puedas obtener de él información sobre la central, pero sin un enlace directo por microondas, no podremos seguir la pista de la red. Sigue buscando.
-Speech_0002L=LAMBERT: Adelante, Grim.
-Speech_0003L=GRIMSDOTTIR: Le he echado un vistazo a los trenes en un espectrómetro inferior. Es curioso, pero esos cubos de residuos nucleares constituyen lo único de esta central que no emite radiación.
-Speech_0004L=LAMBERT: No hace falta decir que estamos en ello. Actualización de objetivos en tu SATÉLITE OPERACIONAL. 
+Speech_0001L=LAMBERT - Estás cerca Fisher, pero esa no es nuestra labor. Es un repetidor local. Tal vez puedas obtener de él información sobre la central, pero sin un enlace directo por microondas, no podremos seguir la pista de la red. Sigue buscando.
+Speech_0002L=LAMBERT - Adelante, Grim.
+Speech_0003L=GRIMSDOTTIR - Le he echado un vistazo a los trenes en un espectrómetro inferior. Es curioso, pero esos cubos de residuos nucleares constituyen lo único de esta central que no emite radiación.
+Speech_0004L=LAMBERT - No hace falta decir que estamos en ello. Actualización de objetivos en tu SATÉLITE OPERACIONAL. 
 Goal_0005L=Obtén el registro de envíos en FlashRAM del tren de desechos de la central nuclear.
 Goal_0036L=Consigue el Cartucho de memoria del técnico mercenario.
 Goal_0012L=Localiza el repetidor por microondas de los georgianos.
 Goal_0037L=..Localiza el repetidor por microondas..
 Goal_0013L=Pincha el repetidor por microondas de los georgianos.
 Goal_0038L=..Pincha el repetidor por microondas..
-Speech_0006L=LAMBERT: La extracción se ha complicado por culpa de la falsa fusión. Jr. Wilkes dice que no podrá acercarse a menos de 30 kilómetros de la central. Busca algún transporte por ahí.
-Speech_0007L=LAMBERT: Según la información obtenida, están embarcando Americio 239. Es un fino residuo nuclear. Hace unos años, un estudio demostró que podía refinarse para armas. Esto no es bueno. Volveré contigo más tarde.
-Speech_0008L=LAMBERT: Seguimos sin poder detectar una cantidad razonable de radiación proveniente de ese tren. Esos contenedores deben estar cubiertos de varias pulgadas de plomo.
-Speech_0009L=FISHER: Eso significa que lo están enviando a algún lugar donde saben lo que hay ahí.
-Speech_0010L=LAMBERT: Seguiremos buceando en los archivos. Tienes que encontrar ese repetidor.
-Speech_0011L=LAMBERT: Queremos que examines el centro de comunicaciones de Nadezhda. Han estado emitiendo los mismos pronósticos meteorológicos y estadísticas de producción a pesar del estado de alerta del resto de la central. Entra allí, a ver lo que puedes encontrar.
+Speech_0006L=LAMBERT - La extracción se ha complicado por culpa de la falsa fusión. Jr. Wilkes dice que no podrá acercarse a menos de 30 kilómetros de la central. Busca algún transporte por ahí.
+Speech_0007L=LAMBERT - Según la información obtenida, están embarcando Americio 239. Es un fino residuo nuclear. Hace unos años, un estudio demostró que podía refinarse para armas. Esto no es bueno. Volveré contigo más tarde.
+Speech_0008L=LAMBERT - Seguimos sin poder detectar una cantidad razonable de radiación proveniente de ese tren. Esos contenedores deben estar cubiertos de varias pulgadas de plomo.
+Speech_0009L=FISHER - Eso significa que lo están enviando a algún lugar donde saben lo que hay ahí.
+Speech_0010L=LAMBERT - Seguiremos buceando en los archivos. Tienes que encontrar ese repetidor.
+Speech_0011L=LAMBERT - Queremos que examines el centro de comunicaciones de Nadezhda. Han estado emitiendo los mismos pronósticos meteorológicos y estadísticas de producción a pesar del estado de alerta del resto de la central. Entra allí, a ver lo que puedes encontrar.
 Note_0023L=Investiga el centro de comunicaciones Nadezhda.
-Speech_0015L=LAMBERT: ¿Es esa nuestra señal, Grim?
-Speech_0016L=GRIMSDOTTIR: Creo que no… espera. Allí. Dios. ¡Qué listo! Masse ha estado utilizando un multiplexado por división de la longitud de onda. 
-Speech_0017L=FISHER: No me digas.
-Speech_0018L=GRIMSDOTTIR: Ocultaban su señal en los espacios entre las señales de Nadezhda. 
-Speech_0019L=LAMBERT: Entonces lo tenemos. Ahora vuelvo contigo, Fisher. 
-Speech_0024L=LAMBERT: Grímsdóttir ha conseguido llegar hasta el repetidor. Parece que estos archivos exculpan al gobierno ruso de cualquier participación. Es hora de pensar en la forma de salir de ahí.
-Speech_0025L=FISHER: Lambert. Tengo un plan para la extracción.
-Speech_0026L=LAMBERT: Adelante.
-Speech_0027L=FISHER: Me esconderé en el tren de residuos. Dile a Wilkes que se reúna conmigo en la vía, a 35 kilómetros. 
-Speech_0028L=LAMBERT: Así lo haré. Hay una puerta al final del pasillo que te llevará hasta allí.
-Speech_0029L=GRIMSDOTTIR: La seguridad de la central dice que el código de la clave está bloqueado, pero creo que podré… sí, acabo de poner el código del teclado en tu SATÉLITE OPERACIONAL. 
+Speech_0015L=LAMBERT - ¿Es esa nuestra señal, Grim?
+Speech_0016L=GRIMSDOTTIR - Creo que no… espera. Allí. Dios. ¡Qué listo! Masse ha estado utilizando un multiplexado por división de la longitud de onda. 
+Speech_0017L=FISHER - No me digas.
+Speech_0018L=GRIMSDOTTIR - Ocultaban su señal en los espacios entre las señales de Nadezhda. 
+Speech_0019L=LAMBERT - Entonces lo tenemos. Ahora vuelvo contigo, Fisher. 
+Speech_0024L=LAMBERT - Grímsdóttir ha conseguido llegar hasta el repetidor. Parece que estos archivos exculpan al gobierno ruso de cualquier participación. Es hora de pensar en la forma de salir de ahí.
+Speech_0025L=FISHER - Lambert. Tengo un plan para la extracción.
+Speech_0026L=LAMBERT - Adelante.
+Speech_0027L=FISHER - Me esconderé en el tren de residuos. Dile a Wilkes que se reúna conmigo en la vía, a 35 kilómetros. 
+Speech_0028L=LAMBERT - Así lo haré. Hay una puerta al final del pasillo que te llevará hasta allí.
+Speech_0029L=GRIMSDOTTIR - La seguridad de la central dice que el código de la clave está bloqueado, pero creo que podré… sí, acabo de poner el código del teclado en tu SATÉLITE OPERACIONAL. 
 Goal_0035L=Viaja de polizón en el tren de residuos para salir.
 Goal_0039L=(null)
 Note_0030L=El código de la zona de mantenimiento es 795021.
-Speech_0031L=LAMBERT: Gracias a tus DATOS, hemos localizado el repetidor de señales georgiano. 
-Speech_0032L=GRIMSDOTTIR: El punto terminal se encuentra hacia el Oeste, una antigua planta de fundición de níquel que denominados la sala de guerra de la información de Nikoladze. 
-Speech_0033L=FISHER: ¿Y allí encontraré a Philip Masse?
-Speech_0034L=LAMBERT: Exacto. Si le cazamos, tendremos al brazo ejecutor de Nikoladze. En cuanto te reúnas con Wilkes, os pondréis en camino. 
-Note_0014L=El código de la puerta de allí es 55555.
+Speech_0031L=LAMBERT - Gracias a tus DATOS, hemos localizado el repetidor de señales georgiano. 
+Speech_0032L=GRIMSDOTTIR - El punto terminal se encuentra hacia el Oeste, una antigua planta de fundición de níquel que denominados la sala de guerra de la información de Nikoladze. 
+Speech_0033L=FISHER - ¿Y allí encontraré a Philip Masse?
+Speech_0034L=LAMBERT - Exacto. Si le cazamos, tendremos al brazo ejecutor de Nikoladze. En cuanto te reúnas con Wilkes, os pondréis en camino. 
 
 [P_3_2_2_NPP_RelayBackup]
 
 [P_3_2_2_NPP_RelayRoom]
 
 [P_3_2_2_NPP_RelayTech]
-Speech_0001L=SPETS43: Por Dios, Yurchenko, te has tomado tu tiempo. ¿Qué era todo ese ruido ahí fuera?… Vale, no respondas. Dios, esto es complicado.
+Speech_0001L=TÉCNICO - Por Dios, Yurchenko, te has tomado tu tiempo. ¿Qué era todo ese ruido ahí fuera?… Vale, no respondas. Dios, esto es complicado.
 
 [P_3_2_2_NPP_RelayTechConversatio]
-Speech_0001L=FISHER: Mantén la calma, no querrás que tu vida acabe en los lavabos. Quiero que me respondas a una serie de preguntas.
-Speech_0002L=TECHNICIAN41: Vale. 
-Speech_0003L=FISHER: ¿Por qué están aquí los militares rusos?
-Speech_0004L=TECHNICIAN41: (jadeando, aún con dolor) Estamos colaborando en la retirada de residuos. Es una iniciativa del gobierno para...¡ah! 
-Speech_0005L=FISHER: Esto es lo que ocurre cuando mientes. Otra vez, ¿por qué estás aquí?
-Speech_0006L=TECHNICIAN41: (jadeando, más dolor) Realmente no somos militares. Los uniformes son falsos.
-Speech_0007L=FISHER: ¿Para quién trabajas?
-Speech_0008L=TECHNICIAN41: Georgianos. Kombayn Nikoladze. Sirvo a un ruso. Yo… no quiero decir su nombre.
-Speech_0009L=FISHER: ¿Vyacheslav Grinko?
-Speech_0010L=TECHNICIAN41: Yo no he dicho nada.
-Speech_0011L=FISHER: ¿Para qué necesitáis una central nuclear?
-Speech_0012L=TECHNICIAN41: Al principio se trataba de otro repetidor por microondas. Pero ahora hemos empezado a enviar cosas al este. No sé lo que estamos transportando, poca gente lo sabe.
-Speech_0013L=FISHER: ¿Adónde se dirige?
-Speech_0014L=TECHNICIAN41: No lo sé. Pero la letra en los informes de recibo parece china.
-Speech_0015L=TECHNICIAN41: Lamento haber mentido. Por favor no me hagas daño.
-Speech_0016L=TECHNICIAN41: No sé nada más.
+Speech_0001L=FISHER - Mantén la calma, no querrás que tu vida acabe en los lavabos. Quiero que me respondas a una serie de preguntas.
+Speech_0002L=TÉCNICO - Vale. 
+Speech_0003L=FISHER - ¿Por qué están aquí los militares rusos?
+Speech_0004L=TÉCNICO - (jadeando, aún con dolor) Estamos colaborando en la retirada de residuos. Es una iniciativa del gobierno para...¡ah! 
+Speech_0005L=FISHER - Esto es lo que ocurre cuando mientes. Otra vez, ¿por qué estás aquí?
+Speech_0006L=TÉCNICO - (jadeando, más dolor) Realmente no somos militares. Los uniformes son falsos.
+Speech_0007L=FISHER - ¿Para quién trabajas?
+Speech_0008L=TÉCNICO - Georgianos. Kombayn Nikoladze. Sirvo a un ruso. Yo… no quiero decir su nombre.
+Speech_0009L=FISHER - ¿Vyacheslav Grinko?
+Speech_0010L=TÉCNICO - Yo no he dicho nada.
+Speech_0011L=FISHER - ¿Para qué necesitáis una central nuclear?
+Speech_0012L=TÉCNICO - Al principio se trataba de otro repetidor por microondas. Pero ahora hemos empezado a enviar cosas al este. No sé lo que estamos transportando, poca gente lo sabe.
+Speech_0013L=FISHER - ¿Adónde se dirige?
+Speech_0014L=TÉCNICO - No lo sé. Pero la letra en los informes de recibo parece china.
+Speech_0015L=TÉCNICO - Lamento haber mentido. Por favor no me hagas daño.
+Speech_0016L=TÉCNICO - No sé nada más.
 
 [P_3_2_2_NPP_SassyPrimate]
 
@@ -131,7 +130,7 @@ Speech_0016L=TECHNICIAN41: No sé nada más.
 [P_3_2_2_NPP_ShutterDudesDeux]
 
 [P_3_2_2_NPP_TurretDetector]
-Speech_0001L=RSOLD - Intruder! Help!
+Speech_0001L=SOLDADO - ¡Un intruso! ¡Ayuda!
 
 [P_3_2_2_NPP_TurretMassacre]
 

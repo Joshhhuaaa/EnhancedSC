@@ -1,0 +1,87 @@
+[P_4_2_1_Abt_AlarmStage]
+
+[P_4_2_1_Abt_Court2BackSpetz]
+
+[P_4_2_1_Abt_Court2Backup]
+
+[P_4_2_1_Abt_FakeStudio]
+
+[P_4_2_1_Abt_HostageSquad]
+Speech_0002L=SOLDADO 1 - ¿Y qué pasa con la emisión?
+Speech_0003L=SOLDADO 2 - ¡No es asunto nuestro! ¡Vamos!
+
+[P_4_2_1_Abt_InterogRoomB]
+
+[P_4_2_1_Abt_LambertNote]
+Goal_0052L=Llega hasta la antena del techo del matadero y anula su capacidad de transmisión.
+Goal_0053L=Destruye la transmisión de la antena.
+Speech_0035L=LAMBERT - Fisher, estamos a punto de entrar en guerra. Si Nikoladze mata a esos hombres en directo, estamos perdidos.
+Speech_0036L=FISHER - ¿Qué te preocupa la emisión o los asesinatos? 
+Speech_0037L=LAMBERT - Ahora mismo, la emisión. Nos dará tiempo para detener los asesinatos.
+Speech_0003L=LAMBERT - Nikoladze está emitiendo desde una antena situada en el tejado. Ese es tu primer objetivo. Encontrarás el resto en tu OPSAT.
+Goal_0054L=Localiza a los soldados americanos capturados.
+Goal_0055L=Busca a los rehenes
+Speech_0011L=LAMBERT - Parece que lo has organizado todo bastante bien. Pero esto sólo nos da unos minutos. Busca a esos soldados, Fisher.
+Goal_0056L=Llega a los soldados americanos capturados antes que los verdugos.
+Goal_0057L=Elimina a los secuestradores
+Speech_0041L=LAMBERT - ¿Has recibido eso, Fisher? Las ejecuciones siguen adelante.
+Speech_0042L=FISHER - Ya lo sé. ¿Tenemos alguna otra diversión?
+Speech_0043L=LAMBERT - Tu arma está repleta de diversión. Asegúrate de que la escolta no alcanza a nuestras tropas.
+
+[P_4_2_1_Abt_Lvl1Room1]
+
+[P_4_2_1_Abt_Lvl1Room1b]
+
+[P_4_2_1_Abt_Lvl1Room2]
+Speech_0001L=SPETSNAZ - ¿Qué demonios pasa?
+Speech_0002L=FISHER - ¿Dónde tienes retenidos a los soldados americanos?
+Speech_0003L=SPETSNAZ - Grinko me matará.
+Speech_0004L=FISHER - Él no es tan creativo como yo. ¿Dónde están?
+Speech_0005L=SPETSNAZ - ¡Aaah! ¡Aaah!
+Speech_0006L=FISHER - ¿Dónde?
+Speech_0007L=SPETSNAZ - ¡En el sótano!
+Speech_0009L=FISHER - ¿Dónde está Grinko?
+Speech_0010L=SPETSNAZ - ¡Te matará! ¡Os matará a todos!
+Speech_0011L=FISHER - ¿Dónde puedo encontrarle?
+Speech_0012L=SPETSNAZ - ¡Él te encontrará!
+Speech_0008L=SPETSNAZ - ¡Mátame!
+
+[P_4_2_1_Abt_MineGuard]
+Note_0005L=Las minas terrestres se pueden descubrir mediante las gafas térmicas.
+Speech_0001L=SOLDADO - Coronel, al habla Badri. Las minas están en su sitio. Asegúrese de que nadie entre en el patio sin un sensor térmico polarizado.
+
+[P_4_2_1_Abt_RoofBackMain]
+
+[P_4_2_1_Abt_RoofBackup]
+
+[P_4_2_1_Abt_RoofLight]
+
+[P_4_2_1_Abt_RoofListeners]
+
+[P_4_2_1_Abt_RoofNoise]
+Speech_0005L=SPETSNAZ 1 - Hay algo en el tejado. ¿Lo comprobamos?
+Speech_0002L=SPETSNAZ 2 - No, seguro que es una rata y no quiero perderme las ejecuciones.
+Speech_0003L=SPETSNAZ 1 - Eso no es una rata, vamos.
+Speech_0006L=GRINKO - Quiero todos los detalles de identificación en la sala. Retira las luces de las paredes. Coloca las luces sobre sus ojos. Tenemos que ver sus rostros con claridad cuando mueran. ¿Dónde está el de sonido? Asegúrate de que estamos lo bastante cerca como para oír sus oraciones.
+
+[P_4_2_1_Abt_Studio]
+Speech_0012L=SPETSNAZ - ¿Qué demonios ha pasado?|1.4|SPETSNAZ - Con la antena de emisión rota, no tenemos señal de salida.
+Speech_0003L=CORONEL - ¡Nos atacan! Los americanos están aquí. Han derribado la antena de emisión.
+Speech_0004L=GRINKO - Sacad de aquí a Nikoladze. Quiero que esté ya aquí su helicóptero.|4.3|GRINKO - Quiero un escuadrón de técnicos con una escolta armada en el tejado para reparar esa antena.|10.2|GRINKO - Quiero que encontréis a los americanos y los matéis.
+Speech_0005L=CORONEL - Sí, señor.
+Speech_0006L=SOLDADO 1 - Tenemos a Nikoladze a bordo, salida estimada en...
+Speech_0016L=NIKOLADZE - Grinko, al habla Nikoladze. Mata a los soldados americanos. Llévalos al estudio y acaba con ellos. Emitiremos la grabación cuando podamos. Dile a Feirong que seguimos con el plan. Recuperaré el Arca.
+Speech_0007L=GRINKO - Al habla Grinko. Quiero a los americanos preparados en el estudio. Las ejecuciones siguen adelante según lo previsto.
+Speech_0017L=SOLDADO 2 - Sí, señor.
+Speech_0019L=SOLDADO 3 - Era Grinko. Quiere que escoltemos a los soldados hasta el estudio.
+
+[P_4_2_1_Abt_WaterDraining]
+Speech_0005L=SOLDADO 1 - ¿Qué es eso?
+Speech_0001L=SOLDADO 1 - Creía que esto era lo que secaba las piscinas. 
+Speech_0002L=SOLDADO 2 - Y así es, creo. Tal vez no funcione bien.
+Speech_0003L=SOLDADO 1 - No nos afecta para nada, de todas formas.
+
+[P_4_2_1_Abt_WDCounter]
+
+[P_4_2_1_Abt_WDCounter2]
+

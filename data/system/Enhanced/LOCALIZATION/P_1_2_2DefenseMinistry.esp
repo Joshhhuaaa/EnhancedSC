@@ -1,0 +1,58 @@
+[P_1_2_2DefMin_ElevPattern]
+
+[P_1_2_2DefMin_GangwayRush]
+Speech_0003L=SOLDADO - ¡El despacho de Nikoladze está vacío! ¡Nos dirigimos al pasillo trasero! 
+
+[P_1_2_2DefMin_GoalUpdate]
+Speech_0022L=LAMBERT - Dios Todopoderoso.
+Speech_0023L=FISHER - ¿Qué pasa?
+Speech_0024L=LAMBERT - Malas noticias. Sigue transmitiendo, necesitamos ver el alcance que tiene esto.
+Speech_0025L=FISHER - ¿Qué ocurre?
+Speech_0026L=LAMBERT - Cadáveres, campos de refugiados. Cuentan con comandos funcionando en Azerbaiyán desde hace semanas. ¿Cómo demonios se nos ha pasado esto? Sigue transmitiendo.
+Goal_0030L=Realiza la transferencia de datos desde el ordenador de Nikoladze.
+Goal_0031L=Vuelve a entrar en el ordenador de Nikoladze.
+Speech_0027L=LAMBERT - Fisher, necesitamos el resto de archivos del ordenador de Nikoladze. Todo esto va directamente al Presidente. Tal vez ordenen desplegar acciones militares y vamos a necesitar pruebas sólidas.
+
+[P_1_2_2DefMin_LevelInfoOBJS]
+Goal_0003L=Infíltrate en el Ala Norte del Ministerio de Defensa de Georgia.
+Goal_0004L=Infíltrate en el Ala Norte.
+Goal_0001L=Llega hasta el ordenador personal de Nikoladze de su oficina.
+Goal_0002L=Busca y entra en el ordenador de Nikoladze.
+
+[P_1_2_2DefMin_LightSwitchNiko]
+
+[P_1_2_2DefMin_NikoFilesDownload]
+Speech_0006L=LAMBERT - Ya han acabado. Gracias a Dios.
+Speech_0007L=FISHER - ¿Qué ocurre exactamente?
+Speech_0008L=LAMBERT - No te lo vas a creer. Nikoladze ha matado a todos los que se ponían en su camino hacia Azerbaiyán. 
+Speech_0009L=FISHER - ¿Y nosotros no sabíamos nada?
+Speech_0010L=LAMBERT - Nadie lo sabía.
+Speech_0011L=FISHER - ¿Qué es lo que quiere?
+Speech_0012L=LAMBERT - Después podrás ver las noticias. Reúnete con Junior Wilkes para la extracción.
+Goal_0022L=Reúnete con Jr. Wilkes en garaje del sótano para la extracción.
+Goal_0023L=Vete al punto de extracción.
+
+[P_1_2_2DefMin_ParkingRush]
+
+[P_1_2_2DefMin_PostWooRapel]
+Speech_0005L=GRINKO - Ponme al día. ¿Por qué no se ha atrapado aún al intruso? ¿Tenemos hombres en la escalera trasera?
+Speech_0006L=SOLDADO - Estamos a punto de acceder a la escalera, señor.
+
+[P_1_2_2DefMin_SecondPossAlarm]
+
+[P_1_2_2DefMin_TensionCase]
+
+[P_1_2_2DefMin_ThirdPossAlarm]
+
+[P_1_2_2DefMin_ThreeSomeNiko]
+Speech_0006L=GRINKO - ¡Alerta! ¡Todos en alerta! ¡Hay un intruso en el despacho de Nikoladze! Arriba, bastardos. ¡Quiero tropas ahí dentro ahora mismo! 
+Speech_0001L=SOLDADO - ¡Grinko, señor! ¡Tengo tres hombres a punto de entrar en el despacho de Nikoladze!
+
+[P_1_2_2DefMin_WilkesExt]
+Speech_0005L=LAMBERT - ¿Qué diablos crees que estás haciendo, Fisher? La misión ha terminado.
+
+[P_1_2_2DefMin_WilkesTalking]
+Speech_0001L=WILKES - ¿Qué demonios has encontrado ahí dentro, tío? Lambert se está volviendo loco.
+Speech_0002L=FISHER - ¿Qué dice?
+Speech_0003L=WILKES - ¡Que vamos a entrar en guerra!
+

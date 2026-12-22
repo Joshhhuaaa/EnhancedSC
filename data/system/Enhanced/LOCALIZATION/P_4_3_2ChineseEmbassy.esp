@@ -1,0 +1,94 @@
+[P_4_3_2_Communications]
+Speech_0001L=LAMBERT - ¿A qué demonios estabas esperando, Fisher? Esos camiones transportaban las armas nucleares de Feirong. Que Dios ayude a Taiwan. La misión ha finalizado. Que Dios nos ayude a todos.
+Note_0022L=Usa la retina de Feirong para desbloquear los datos almacenados en su ordenador personal.
+Goal_0003L=Usa el ordenador de Feirong para transmitir los datos a Fort Meade.
+Goal_0023L=Usa a Feirong para desbloquear su ordenador
+Goal_0004L=Si Feirong muere antes de que se haya desbloqueado el ordenador, la misión habrá fracasado.
+Goal_0024L=(null)
+Speech_0005L=LAMBERT - Buen trabajo, Fisher, esas armas nucleares no van a ninguna parte.
+Speech_0006L=FISHER - Ahora el general.
+Speech_0007L=LAMBERT - Exacto. Creemos que él y su ordenador se encuentran en el despacho del embajador. Necesitarás a Feirong con vida para acceder a su información.
+Goal_0008L=Reúnete con Coen para salir con Osprey desde el helipuerto del jardín.
+Goal_0025L=Reúnete con Coen.
+Speech_0009L=LAMBERT - Un trabajo fabuloso, Fisher. 
+Speech_0010L=FISHER - Veo más suicidios en este trabajo...
+Speech_0011L=LAMBERT - Grim, ¿qué pasa con esos datos?
+Speech_0012L=GRIMSDOTTIR - Son sólidos. Esto separa completamente a Feirong del Gobierno chino.
+Speech_0013L=LAMBERT - Fantástico. Haz que llegue lo más importante a la Junta de Jefes, enviaremos eso mismo a China a través de la CIA. Fisher, hemos terminado en Myanmar. Reúnete con Coen y salid de allí.
+Speech_0014L=LAMBERT - Ah, demonios, Fisher, la has fastidiado del todo. Ese guardia era nuestra única forma de pasar por esa puerta. Estás atrapado, la misión ha finalizado.
+Speech_0015L=LAMBERT - Búscate un refugio, Fisher. Has desperdiciado demasiado tiempo, el truco de los anteojos térmicos era nuestra única opción para entrar. La misión ha finalizado.
+Speech_0026L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? La misión ha acabado.
+
+[P_4_3_2_FeirongEnding]
+Speech_0003L=FEIRONG - ¡Me voy a pegar un tiro!
+Speech_0004L=FISHER - En la cara no.
+Speech_0029L=FEIRONG - Tú eres americano. Tú eres la causa de todos mis sufrimientos. ¿Sí? Tal vez me hagas un favor si me matas.
+Speech_0006L=FEIRONG - ¡Las Fuerzas Especiales Chinas vienen a por mí! ¡Quiero que encuentren un cadáver!
+Speech_0007L=FEIRONG - ¡No seré la llave que abra el camino a la paz con los americanos!
+Speech_0008L=FEIRONG - ¡He mezclado una botella de veneno con una botella del mejor licor del embajador! ¡Pero prefiero tener una muerte de soldado!
+Speech_0009L=FEIRONG - ¡Hazme un favor!
+Speech_0010L=FEIRONG - China es fuerte. La república es fuerte. Solo necesita que la empujen a la guerra. El imperio... Taiwán... Solo necesita que le den un pequeño empujón.
+Speech_0011L=FEIRONG - Nikoladze me ha abandonado. Se ha esfumado. Débil.
+Speech_0012L=FEIRONG - ¡Venga, americano!
+Speech_0013L=FEIRONG - ¡Nosotros somos un imperio!
+Speech_0014L=FEIRONG - ¡Mátame!
+Speech_0015L=FEIRONG - ¡Asesíname! ¡Cobarde!
+Speech_0016L=FEIRONG - ¡Nuestra guerra llegará!
+Speech_0017L=FEIRONG - ¡Dispárame! ¡Ya estoy muerto!
+
+[P_4_3_2_FeirongInterro]
+Speech_0001L=FISHER - Voy a acceder a los datos de tu ordenador y tú me vas a ayudar.
+Speech_0002L=FEIRONG - ¡Vete al infierno! ¡No puedes obligar a un hombre muerto a hacer nada!
+Speech_0003L=FISHER - Aún no estás muerto. El resto de tu vida es todo lo que tienes y el que sea o no dolorosa depende de ti.
+Speech_0004L=FEIRONG - Mi vida era un sufrimiento mucho antes de que llegaras tú. Haz lo que quieras.
+Speech_0005L=FISHER - Mmm, así lo haré.
+Speech_0006L=FISHER - ¿A dónde ha ido Nikoladze?
+Speech_0007L=FEIRONG - Ni lo sé, ni me importa.
+Speech_0008L=FISHER - No le debes ningún tipo de lealtad. Él se ha esfumado, te ha traicionado.
+Speech_0009L=FEIRONG - Espero que lo encuentres y lo mates, pero yo no sé dónde está.
+Speech_0010L=FEIRONG - ¡Tú y tu gobierno fascista os podéis ir al infierno!
+Speech_0011L=FEIRONG - ¡Mátame, americano! ¡Haznos un favor a los dos!
+
+[P_4_3_2_InterceptedComms]
+Speech_0001L=SOLDADO 1 - ¡Hay una alarma que proviene del almacén! ¡Poned en marcha esos camiones, ya!
+Speech_0002L=SOLDADO 2 - Peng, ¿cuál es nuestra situación en el convoy?
+Speech_0003L=SOLDADO 3 - ¡Todo listo! ¡En marcha!
+Speech_0004L=SOLDADO 1 - ¡Yen! Hemos perdido el control del fuego! Ya ha pasado el...
+
+[P_4_3_2_MapStartGoals]
+Goal_0001L=Entra en los archivos de comunicación de Feirong a través del servidor del sótano de la embajada.
+Goal_0002L=Consigue datos de Feirong en el sótano.
+Goal_0003L=La muerte de Kong Feirong supondrá fracasar en la misión.
+Goal_0004L=La muerte de Kong Feirong supondrá fracasar en la misión.
+Goal_0005L=Detona sus tanques de gas para destruir los camiones que transportan las armas nucleares de Feirong.
+Goal_0006L=Destruye los camiones de armas de Feirong.
+Goal_0008L=Entra en la embajada por la última planta.
+Goal_0009L=Entra en la embajada por la última planta.
+Note_0007L=Los cartuchos de memoria no se podrán usar para inutilizar las puertas bloqueadas con códigos.
+Note_0010L=Pueden usarse los anteojos térmicos para reproducir códigos basados en marcas térmicas de huellas.
+
+[P_4_3_2_OspreyExtraction]
+
+[P_4_3_2_RebelArmyPanics]
+
+[P_4_3_2_ThermalKeypadB]
+
+[P_4_3_2_ThermalKeypadBCheckFlags]
+
+[P_4_3_2_ThermalKeypadBSetFlags]
+
+[P_4_3_2_ThermalKeypadC]
+
+[P_4_3_2_ThermalKeypadCCheckFlags]
+
+[P_4_3_2_ThermalKeypadCSetFlags]
+
+[P_4_3_2_ThermalKeypadCStart]
+Speech_0002L=SOLDADO - ¡Ah! ¡Socorro! ¡El General está intentando suicidarse!
+Speech_0003L=CORONEL - ¿Dónde estás?
+Speech_0001L=SOLDADO - En su despacho, ¡deprisa!
+
+[P_4_3_2_WarehouseTrucks]
+Speech_0003L=SOLDADO 1 - ¡Ya basta, Peng! ¡Ya tenemos suficiente combustible a bordo y tenemos que ponernos en marcha!
+Speech_0002L=SOLDADO 2 - De acuerdo.
+

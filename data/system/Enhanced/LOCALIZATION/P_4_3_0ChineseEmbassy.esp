@@ -1,0 +1,28 @@
+[P_4_3_0_Communications]
+Goal_0030L=Entra en los archivos de comunicación de Feirong a través del servidor del sótano de la embajada.
+Goal_0031L=Consigue datos de Feirong en el sótano.
+Goal_0037L=Entra en la embajada por la última planta.
+Goal_0038L=Entra en la embajada por la última planta.
+Goal_0032L=La muerte de Kong Feirong supondrá fracasar en la misión.
+Goal_0033L=(null)
+Speech_0001L=LAMBERT - Lo haremos rápido, Fisher. Necesitamos pruebas de que Feirong representa una facción disidente contraria al Gobierno chino.
+Speech_0003L=FISHER - ¿Sigo bajo control dentro de la embajada?
+Speech_0004L=LAMBERT - Para nada. Estás autorizado para utilizar fuerza letal. Quinta Libertad para todos, excepto para Feirong. No podemos arriesgarnos a matarles hasta que tengamos pruebas. Se acabó la política, esto es la guerra.
+Speech_0023L=LAMBERT - Fisher, vas a tener un montón de puertas cerradas y no podemos contar con los datos obtenidos para los códigos. Tendrás que improvisar.
+Speech_0036L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? La misión ha acabado.
+
+[P_4_3_0_FeirongWatching]
+
+[P_4_3_0_IntroCinematic]
+Speech_0001L=FRANCES - No nos podemos acercar más. Lambert teme asustar a Feirong.
+Speech_0002L=FISHER - Haremos que funcione.
+Speech_0003L=FRANCES - Hazlo bien, agente. No quiero ir a la guerra.
+
+[P_4_3_0_RestaurantCook]
+Speech_0002L=SOLDADO 1 - ¿Y qué pasa si se detona por el camino?
+Speech_0003L=SOLDADO 2 - El coronel me ha dicho que eso es imposible.
+Speech_0004L=SOLDADO 1 - ¿Por qué? Todo está en su sitio.
+Speech_0005L=SOLDADO 2 - ¡Pero no está cargada! En realidad es un aparato muy delicado.
+Speech_0006L=SOLDADO 1 - ¡Todo es posible!
+Speech_0007L=SOLDADO 2 - ¡Silencio! ¡Limitaos a comer! ¡Hay que estar listos en unos minutos!
+

@@ -1,0 +1,53 @@
+[P_2_2_3_Ktech_Communications]
+Goal_0001L=Infíltrate en Kalinatek.
+Goal_0009L=Infíltrate en Kalinatek.
+Goal_0002L=Restaura la alimentación del circuito de la salida de incendios mediante la caja de fusibles situada tras el auditorio.
+Goal_0010L=(null)
+Goal_0003L=Usa el sistema contra incendios de Kalinatek para abrir las puertas que cercan a Ivan.
+Goal_0011L=Abre las puertas que cercan a Ivan.
+Goal_0004L=Busca a Ivan antes de que lo mate la Mafia.
+Goal_0012L=Busca a Ivan antes de que lo mate la Mafia.
+Goal_0005L=Un grupo de programadores mercenarios está atrapado tras unas minas de pared en la tercera planta. Desactiva las minas y comprueba si los programadores llevan claves de descodificación.
+Goal_0013L=Busca a los rehenes y desactiva las minas que los rodean.
+Goal_0006L=La muerte de los programadores mercenarios supondrá fracasar en la misión.
+Goal_0014L=Los programadores mercenarios deben sobrevivir.
+Goal_0007L=Coge la clave de descodificación de Ivan. Deja a Ivan en manos del FBI.
+Goal_0015L=Deja a Ivan en manos del FBI.
+Goal_0008L=Vete hasta el Osprey para la extracción.
+Goal_0016L=Vete al punto de extracción.
+Note_0017L=El código del teclado numérico de la puerta de seguridad es 97531.
+Note_0018L=El código del teclado numérico de la puerta trasera del tercer piso es 1250
+
+[P_2_2_3_Ktech_GuardPatrolA]
+Speech_0005L=MAFIOSO 1 - Tengo ganas de que llegue la mañana.
+Speech_0006L=MAFIOSO 2 - El trabajo de esta noche es de lo peor que he hecho nunca.  
+Speech_0007L=MAFIOSO 1 - Pronto habrá acabado. 
+
+[P_2_2_3_Ktech_OutroCinematic]
+
+[P_2_2_3_Ktech_RoofAmbushA]
+Speech_0001L=MAFIOSO 1 - ¿Cómo lo habéis hecho, chicos?
+Speech_0002L=MAFIOSO 2 - ¿A qué te refieres?
+Speech_0003L=MAFIOSO 1 - ¿Abajo? ¿A cuántos tíos habéis matado?
+Speech_0004L=MAFIOSO 3 - Un poquito de respeto. 
+Speech_0005L=MAFIOSO 1 - Me gustaría respetaros a vosotros, chicos. ¿Qué? ¿Dos? ¿Tres por cabeza? 
+Speech_0006L=MAFIOSO 2 - Yo he matada a uno, él a cuatro.
+Speech_0007L=MAFIOSO 1 - Dios mío. ¿Cuatro? Bien hecho.
+Speech_0008L=MAFIOSO 3 - Sí. Bueno, ¿y tú qué? ¿A cuántos te has cargado?
+Speech_0009L=MAFIOSO 1 - Mm. A ninguno. Pero he ayudado a matar a uno.
+Speech_0010L=MAFIOSO 2 - No hay de qué avergonzarse.
+Speech_0011L=MAFIOSO 1 - Sí, claro.
+
+[P_2_2_3_Ktech_RoofAmbushB]
+
+[P_2_2_3_Ktech_RoofAmbushC]
+
+[P_2_2_3_Ktech_RoofAmbushD]
+Speech_0001L=MAFIOSO 1 - ¿Tienes un cigarro?
+Speech_0008L=MAFIOSO 2 - Te acabo de dar uno.
+Speech_0002L=MAFIOSO 1 - Ya me lo he fumado.
+Speech_0003L=MAFIOSO 2 - ¿Cuándo? Llevamos aquí media hora y no te has fumado nada.
+Speech_0007L=MAFIOSO 1 - Vale, olvídalo.
+Speech_0005L=MAFIOSO 2 - ¿Coleccionas cigarros?
+Speech_0006L=MAFIOSO 1 - He dicho que lo olvides. 
+

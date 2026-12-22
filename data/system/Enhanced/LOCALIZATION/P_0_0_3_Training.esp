@@ -1,34 +1,34 @@
 [P_0_0_3_Training_ScriptedEvents]
-Speech_0001L=WILKES- Tiene que ser él.
-Speech_0002L=LAMBERT- Sí. Sam Fisher, permíteme que te presente a Vernon Wilkes, Jr. 
-Speech_0003L=FISHER- Hola.
-Speech_0004L=WILKES- Hola. He oído maravillas sobre tu trabajo.
-Speech_0005L=LAMBERT- Espero que no te importe que le haya contado algunas de tus historias de Kuwait. 
-Speech_0006L=FISHER- Estamos entre amigos.
-Speech_0007L=WILKES- Cierto.
-Speech_0008L=LAMBERT- Jr. Wilkes lleva trabajando mucho tiempo para la NSA, él será tus ruedas, tus alas y tus armas. Se encargará de la coordinación del transporte y el equipamiento.
-Speech_0009L=FISHER- Estupendo.
-Speech_0010L=WILKES- Por supuesto. Tío, debes de estar deseando volver a la acción, ¿verdad?
-Speech_0011L=FISHER- Es lo único que se me da bien. 
-Speech_0012L=WILKES- Es todo lo que necesitamos. Bienvenido a la NSA.
-Speech_0013L=LAMBERT- Estoy seguro de que las cosas van a salir bien. El Third Echelon es una iniciativa nueva y tenemos muchas cosas que demostrar.
-Speech_0014L=FISHER- Sí.
-Speech_0015L=LAMBERT- Los dos componéis el primer equipo terrestre del Third Echelon. Preparaos y hacednos sentir orgullosos. Bienvenidos a la NSA. 
+Speech_0001L=WILKES - Tiene que ser él.
+Speech_0002L=LAMBERT - Sí. Sam Fisher, permíteme que te presente a Vernon Wilkes, Jr. 
+Speech_0003L=FISHER - Hola.
+Speech_0004L=WILKES - Hola. He oído maravillas sobre tu trabajo.
+Speech_0005L=LAMBERT - Espero que no te importe que le haya contado algunas de tus historias de Kuwait. 
+Speech_0006L=FISHER - Estamos entre amigos.
+Speech_0007L=WILKES - Cierto.
+Speech_0008L=LAMBERT - Jr. Wilkes lleva trabajando mucho tiempo para la NSA, él será tus ruedas, tus alas y tus armas. Se encargará de la coordinación del transporte y el equipamiento.
+Speech_0009L=FISHER - Estupendo.
+Speech_0010L=WILKES - Por supuesto. Tío, debes de estar deseando volver a la acción, ¿verdad?
+Speech_0011L=FISHER - Es lo único que se me da bien. 
+Speech_0012L=WILKES - Es todo lo que necesitamos. Bienvenido a la NSA.
+Speech_0013L=LAMBERT - Estoy seguro de que las cosas van a salir bien. El Third Echelon es una iniciativa nueva y tenemos muchas cosas que demostrar.
+Speech_0014L=FISHER - Sí.
+Speech_0015L=LAMBERT - Los dos componéis el primer equipo terrestre del Third Echelon. Preparaos y hacednos sentir orgullosos. Bienvenidos a la NSA. 
 
 [P_0_0_3_Training_T3_Comms]
-Speech_0005L=LAMBERT- Te diriges hacia Operaciones secretas. El objetivo es infiltrarte en la zona sin que te detecten. Ahí dentro hay cuerpos con vida; algunos de los mejores instructores de la CIA se han ofrecido amablemente para ser tus víctimas. Están armados con un sistema de aviso, así que te darás cuenta si te alcanzan.
+Speech_0005L=LAMBERT - Te diriges hacia Operaciones secretas. El objetivo es infiltrarte en la zona sin que te detecten. Ahí dentro hay cuerpos con vida; algunos de los mejores instructores de la CIA se han ofrecido amablemente para ser tus víctimas. Están armados con un sistema de aviso, así que te darás cuenta si te alcanzan.
 Goal_0021L=Abre la puerta para acceder a la siguiente área de entrenamiento.
 Goal_0034L=Abre la puerta.
 Goal_0023L=Abre la cerradura de la puerta.
 Goal_0035L=Abre la cerradura.
 Speech_0051L=LAMBERT - La siguiente puerta está cerrada, Sam. Tendrás que utilizar tus ganzúas para atravesarla. 
-Speech_0008L=LAMBERT- La siguiente puerta está cerrada electrónicamente. El hombre que la custodia tiene el código para abrirla, pero ha recibido órdenes de no cooperar. A pesar de ello, convéncele.
+Speech_0008L=LAMBERT - La siguiente puerta está cerrada electrónicamente. El hombre que la custodia tiene el código para abrirla, pero ha recibido órdenes de no cooperar. A pesar de ello, convéncele.
 Goal_0009L=Pregunta a tu oponente el código de la puerta.
 Goal_0036L=Pregunta a tu oponente...
-Speech_0010L=LAMBERT- La siguiente puerta está protegida con un escáner de retina. Estas cosas son baratas y casi imposibles de engañar. Por suerte, sólo se trata de conseguir los ojos apropiados para el escáner y normalmente es un oficial. El caballero que está ahí delante está registrado en el escáner, así que convéncele para que te abra la puerta.
+Speech_0010L=LAMBERT - La siguiente puerta está protegida con un escáner de retina. Estas cosas son baratas y casi imposibles de engañar. Por suerte, sólo se trata de conseguir los ojos apropiados para el escáner y normalmente es un oficial. El caballero que está ahí delante está registrado en el escáner, así que convéncele para que te abra la puerta.
 Goal_0013L=Obliga a tu oponente a usar el escáner de retina.
 Goal_0037L=Obliga al oponente a usar el escáner de retina.
-Speech_0014L=LAMBERT- Vamos a trabajar tu sigilo. Tu arma debería ser siempre el último recurso, la invisibilidad es tu mejor arma. Contamos con una red de fotocélulas en tu equipo conectada a un contador de invisibilidad en el SATÉLITE OPERACIONAL. Si el contador está a 4, te ven más que a un anuncio de neón, a 0 eres la sombra de un fantasma.
+Speech_0014L=LAMBERT - Vamos a trabajar tu sigilo. Tu arma debería ser siempre el último recurso, la invisibilidad es tu mejor arma. Contamos con una red de fotocélulas en tu equipo conectada a un contador de invisibilidad en el SATÉLITE OPERACIONAL. Si el contador está a 4, te ven más que a un anuncio de neón, a 0 eres la sombra de un fantasma.
 Goal_0018L=Dispara a las luces para pasar por delante de la cámara hacia la salida.
 Goal_0038L=Dispara a las luces para evitar la cámara.
 Speech_0045L=LAMBERT - Ahora probemos otra táctica para evitar la cámara. Dispara a la caja de controles que está conectada a la cámara. 
@@ -40,22 +40,10 @@ Goal_0050L=Pasa por delante de la cámara.
 Speech_0024L=LAMBERT - Deja fuera de combate al guardia del pasillo y oculta su cuerpo antes de que el guardia que patrulla lo encuentre. 
 Goal_0025L=Deja sin sentido a tu oponente y ocúltalo de la vista del guarda.
 Goal_0039L=Deja sin sentido a tu oponente y ocúltalo.
-Speech_0019L=LAMBERT- El siguiente pasillo tiene las mismas características, pero con relación al sonido. Yo estaré escuchando a través de unos micrófonos ocultos.
+Speech_0019L=LAMBERT - El siguiente pasillo tiene las mismas características, pero con relación al sonido. Yo estaré escuchando a través de unos micrófonos ocultos.
 Goal_0020L=Vete a la salida sin hacer ruido.
 Goal_0040L=Cruza la habitación silenciosamente.
-Speech_0052L=LAMBERT- ¡Maldita sea, Fisher! ¡¡Me he complicado la vida para tenerte en este destacamento!! ¿Quién demonios crees que eres? Estás despedido. Estás fuera de la agencia. Fin del juego.
-Goal_0027L=Dispara a los blancos.
-Goal_0041L=Dispara a los blancos.
-Goal_0029L=Usa el cable óptico para ver bajo la puerta.
-Goal_0042L=Usa el cable óptico.
-Goal_0031L=Reduce a este guarda con un proyectil de larga distancia.
-Goal_0043L=Utiliza el proyectil de larga distancia.
-Goal_0033L=Pasa la cámara adherente por encima del muro para conseguir el código de la puerta.
-Goal_0044L=Consigue el código con la cámara adherente.
-Speech_0026L=LAMBERT- La violencia es un potencial definitivo para las operaciones de Third Echelon, pero sólo como último recurso. La Quinta Libertad no te da licencia para matar. Al menos sin una buena razón. A pesar de todo, el campo que tienes delante te dará la oportunidad de poner a prueba a tu equipo.
-Speech_0032L=LAMBERT- Ésta es la "Cámara de seguimiento", uno de los posibles proyectiles para el lanzagranadas del SC-20K. Se trata de una cámara situada dentro de una envoltura de granada a prueba de choques, cubierta con un fuerte adhesivo. Te enviaré imágenes en tiempo real a tu SATÉLITE OPERACIONAL. Asegúrate de recuperarla después de usarla, ni te imaginas lo que vale cada unidad.
-Speech_0030L=LAMBERT- El Proyectil de larga distancia... éste es divertido. La carga es pequeña y se expande en el vuelo, como si fuera alcanzado por un saco de harina. Un impacto en la cabeza derrumba a cualquiera, aunque por debajo de la cabeza pueden ser necesarios un par de disparos.
-Speech_0028L=LAMBERT - Este pequeño dispositivo es un cable de fibra óptica que se puede deslizar por debajo de las puertas para inspeccionar el camino antes de entrar en una sala.
+Speech_0052L=LAMBERT - ¡Maldita sea, Fisher! ¡¡Me he complicado la vida para tenerte en este destacamento!! ¿Quién demonios crees que eres? Estás despedido. Estás fuera de la agencia. Fin del juego.
 
 [P_0_0_3_Training_T3_Desc]
 Training_0057L=Los iconos sobre el indicador de sigilo a la derecha indican que tienes nueva información en tu SATÉLITE OPERACIONAL.
@@ -92,16 +80,16 @@ Training_0064L=Para agacharte, pulsa ({Duck}). Serás mucho más silencioso mientr
 Training_0062L=Para equipar tu Visión nocturna, simplemente pulsa ({DPadLeft}). Para volver a la visión normal, pulsa de nuevo ({DPadLeft}).
 
 [P_0_0_3_Training_T3_Interrog_Conv]
-Speech_0007L=FISHER- Hola.
-Speech_0016L=CIA AGENT - Good Lord! Where did you come from?
-Speech_0009L=FISHER - You're not going easy on me are you?
-Speech_0010L=CIA AGENT - Urk! Not so tight, that hurts!
-Speech_0011L=FISHER - Sorry about that. What's the door code?
-Speech_0012L=CIA Agent - 28469
+Speech_0007L=FISHER - Hola.
+Speech_0016L=AGENTE DE LA CIA - ¡Dios mío! ¿De dónde has salido?
+Speech_0009L=FISHER - ¿No me la estarás jugando?
+Speech_0010L=AGENTE DE LA CIA - ¡Ay, no aprietes tanto, que duele!
+Speech_0011L=FISHER - Perdona, ¿cuál es el código de la puerta?
+Speech_0012L=AGENTE DE LA CIA - 28469
 Note_0017L=El código de la puerta es 28469.
-Speech_0014L=FISHER - It was a pleasure working with you.
-Speech_0018L=CIA Agent - Likewise.
-Speech_0015L=CIA Agent - 28469.
+Speech_0014L=FISHER - Ha sido un placer trabajar contigo.
+Speech_0018L=AGENTE DE LA CIA - Lo mismo digo.
+Speech_0015L=AGENTE DE LA CIA - 28469.
 
 [P_0_0_3_TrainingT3_Camera05]
 Speech_0001L=LAMBERT - Te he visto en el monitor, Sam. Probemos de nuevo. 
@@ -114,17 +102,20 @@ Speech_0003L=LAMBERT - Te he visto en el monitor, Sam. Probemos de nuevo.
 
 [P_0_0_3_TrainingT3_Hidebody06]
 Speech_0009L=LAMBERT - Buen trabajo, Sam. Recuerda que la discreción es vital en nuestras operaciones. Eliminar las huellas que dejes a tu paso será de mucha ayuda para demostrar nuestra utilidad en el campo. 
-Speech_0003L=CIA TRAINERS - We heard you Sam.
-Speech_0004L=CIA TRAINERS - We saw you Sam.
-Speech_0005L=CIA TRAINER - I saw the body you were supposed to hide.
+Speech_0003L=INSTRUCTORES DE LA CIA - Te oímos, Sam.
+Speech_0004L=INSTRUCTORES DE LA CIA - Te vimos, Sam.
+Speech_0005L=INSTRUCTOR DE LA CIA - He visto el cuerpo que se suponía que ibas a esconder.
 Speech_0006L=LAMBERT - Sam, éste no es el objetivo de esta parte del entrenamiento. Probemos de nuevo.
 Goal_0010L=Ocúltate del guardia mientras esté de patrulla.
 Goal_0011L=Escóndete del guardia.
 Speech_0007L=LAMBERT - De acuerdo, Fisher, traigamos al otro guardia para evaluar tu trabajo.
+Speech_0010L=GUARDIA - Te oímos, Sam.
+Speech_0011L=GUARDIA - Te vimos, Sam.
+Speech_0012L=GUARDIA - He visto el cuerpo que se suponía que ibas a esconder.
 
 [P_0_0_3_TrainingT3_Keypad03]
-Speech_0003L=CIA ROOKIE - I heard you.
-Speech_0004L=CIA ROOKIE - I saw you coming
+Speech_0003L=NOVATO DE LA CIA - ¡Puedo verte!
+Speech_0004L=NOVATO DE LA CIA - ¡Ahí estás!
 Speech_0005L=LAMBERT - Sam, éste no es el objetivo de esta parte del entrenamiento. Probemos de nuevo.
 
 [P_0_0_3_TrainingT3_LockPick02]
@@ -134,26 +125,19 @@ Speech_0005L=LAMBERT - Sam, éste no es el objetivo de esta parte del entrenamien
 [P_0_0_3_TrainingT3_OpticCable09]
 
 [P_0_0_3_TrainingT3_Retinal04]
-Speech_0003L=CIA ROOKIE - I heard you.
-Speech_0004L=CIA ROOKIE - I saw you coming.
+Speech_0003L=NOVATO DE LA CIA - ¡Puedo verte!
+Speech_0004L=NOVATO DE LA CIA - ¡Ahí estás!
 Speech_0001L=LAMBERT - Sam, éste no es el objetivo de esta parte del entrenamiento. Probemos de nuevo.
 
 [P_0_0_3_TrainingT3_Shooting08]
-Speech_0010L=LAMBERT - Sam, dispara en modo semiautomático, sin el visor.
-Speech_0011L=LAMBERT - Sam, utiliza el visor para alcanzar este blanco.
-Speech_0012L=LAMBERT - Sam, dispara una ráfaga en modo automático a este blanco.
-Speech_0001L=LAMBERT - Parece que necesitamos un poco más de práctica. Probemos de nuevo.
-Speech_0013L=LAMBERT - Buen trabajo, Sam. Avancemos.
 
 [P_0_0_3_TrainingT3_Sound07]
-Speech_0003L=LAMBERT- ¿Ya has empezado? ¿Fisher? Dios Santo, has llegado al final. Un trabajo estupendo, sigamos.
-Speech_0001L=LAMBERT- No lo bastante silencioso, inténtalo otra vez.
+Speech_0003L=LAMBERT - ¿Ya has empezado? ¿Fisher? Dios Santo, has llegado al final. Un trabajo estupendo, sigamos.
+Speech_0001L=LAMBERT - No lo bastante silencioso, inténtalo otra vez.
 
 [P_0_0_3_TrainingT3_StickyCamera11]
 
 [P_0_0_3_TrainingT3_StickyShocker10]
-Speech_0001L=LAMBERT- Volvamos a intentarlo, Fisher. 
-Speech_0006L=LAMBERT - Intenta usar el Proyectil de larga distancia desde una posición más alejada, Sam. 
 
 [P_0_0_3_TrainingT3_Ticker]
 

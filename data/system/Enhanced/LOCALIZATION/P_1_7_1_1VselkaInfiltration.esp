@@ -1,0 +1,105 @@
+[P_1_7_1_1_Bob]
+Speech_0001L=LAMBERT - ¿Qué demonios ha sido eso? La misión ha terminado, Fisher, sal de ahí.
+
+[P_1_7_1_1_BobTalks]
+Speech_0003L=FISHER - Bobrov.
+Speech_0004L=BOBROV - Tú no eres uno de ellos. ¡Rápido, desátame!
+Speech_0005L=FISHER - No, aunque tengo unas cuantas preguntas que hacerte.
+Speech_0006L=BOBROV - ¿No estás... no estás aquí para ayudarme?
+Speech_0007L=FISHER - No, yo no estoy aquí.|1.3|FISHER - No puedo llevarte conmigo y desatarte solo traería problemas cuando los Spetsnaz te encuentren.|6.4|FISHER - No tengo mucho tiempo y necesito saber por qué estás vivo.
+Speech_0008L=BOBROV - ¡Oh, Dios!
+Speech_0009L=FISHER - Han matado a todos menos a ti. ¿Por qué?
+Speech_0010L=BOBROV - Formo parte de la tripulación del submarino.|3.9|BOBROV - Manejo el sistema de emisión del Vselka. Está atracado fuera.
+Speech_0011L=FISHER - ¿Sistema de emisión?
+Speech_0012L=BOBROV - El submarino cuenta con un buen sistema de comunicación, es muy flexible,|3.2|BOBROV - Los azerbaiyanos lo están utilizando para enviar señales al norte.
+Speech_0013L=FISHER - ¿Y cómo puedo llegar hasta él?
+Speech_0014L=BOBROV - ¡No puedes! ¡Ahora no! ¡Tienen el submarino sumergido!
+Speech_0015L=FISHER - ¿Y cómo llegabas tú hasta él?
+Speech_0016L=BOBROV - Emitimos por radio al submarino desde la sala de control del compresor situada en la cuarta planta. Necesitas un código de acceso para entrar.
+Speech_0017L=FISHER - Seguro que tú sabes el código.
+Speech_0018L=BOBROV - Por favor, ¡desátame!
+Speech_0019L=FISHER - Me estoy poniendo nervioso, Bobrov.
+Speech_0020L=BOBROV - El código es 8027.
+Note_0028L=Los ex-spetsnaz están utilizando un submarino, con el que se mantienen sumergidos.
+Note_0029L=El código de la puerta de la cuarta planta es 8027.
+Speech_0021L=BOBROV - ¿Qué quieres?
+Speech_0022L=BOBROV - Por favor, ¡desátame!
+Speech_0023L=FISHER - No.
+Speech_0024L=BOBROV - (sollozos)
+Speech_0025L=BOBROV - Te lo suplico, déjame en paz, si los Spetsnaz nos pillan hablando me matarán.
+Speech_0026L=BOBROV - ¿Qué pretendes hacerme?|1.3|BOBROV - ¿No entiendes que me torturarán y me matarán? ¡Eres un bastardo!
+
+[P_1_7_1_1_Captain]
+Speech_0001L=FISHER - Di «mono».
+Speech_0002L=SPETSNAZ - ¡Mono!
+Speech_0003L=FISHER - Gracias.
+
+[P_1_7_1_1_ControlRoomDoors]
+
+[P_1_7_1_1_DocksIntro]
+
+[P_1_7_1_1_Dormitory]
+
+[P_1_7_1_1_Downstairs]
+Speech_0001L=SPETSNAZ 1 - ¡Por eso exactamente me estoy quieto!
+Speech_0002L=SPETSNAZ 2 - No te preocupes por...
+Speech_0003L=SPETSNAZ 1 - A mí solo me preocupa que me paguen. Ahora que lo han hecho, lo que quiero es salir a gastarme el dinero.
+Speech_0004L=SPETSNAZ 2 - Eh, tío, yo no tengo nada contra ti, y tú no tienes nada contra mí.
+Speech_0005L=SPETSNAZ 1 - Sí, no lo olvides.
+
+[P_1_7_1_1_Follow]
+
+[P_1_7_1_1_HellsKitchen]
+Speech_0001L=SPETSNAZ 1 - Si sigues comiendo así te vas a poner gordo.
+Speech_0002L=SPETSNAZ 2 - ¡No puedo evitarlo, ni mi propia madre cocinaba tan bien!
+Speech_0003L=SPETSNAZ 3 - Tal vez no le echaba suficiente sal. (risas)
+Speech_0004L=SPETSNAZ 1 - Sé amable. De todas formas tenemos que volver a nuestros puestos.
+Speech_0005L=SPETSNAZ 3 - Relájate, no va a pasar nada, este es el trabajo más sencillo que jamás hemos tenido.
+Speech_0006L=SPETSNAZ 1 - A nosotros y a nuestro amigo el marinero, pero la cena ha terminado. Vamos, Arkady, volvamos a nuestro puesto.
+
+[P_1_7_1_1_LambertGoals]
+Goal_0001L=Localiza al marino ruso que ha sido capturado y habla con él.
+Goal_0002L=Localiza al marino capturado y habla con él.
+Speech_0003L=LAMBERT - Hemos actualizado tus objetivos. Tu primer objetivo es un marinero ruso.  Lo hemos localizado desde el aire. Creemos que es el único empleado del astillero que queda vivo. 
+Speech_0004L=FISHER - ¿Qué tiene de especial para que le dejaran con vida?
+Speech_0005L=LAMBERT - Eso es lo que queremos averiguar.
+Goal_0006L=Localiza el submarino Vselka.
+Goal_0007L=Localiza el submarino.
+Speech_0008L=LAMBERT - Fisher, vas a tener que entrar en ese submarino.
+Speech_0009L=FISHER - Primero tendré que subirlo a la superficie.
+Speech_0010L=LAMBERT - Estamos en ello, ahora vuelvo.
+Goal_0011L=Desactiva el compresor en la sala de control para que emerja el submarino.
+Goal_0012L=Desactiva el compresor.
+Speech_0013L=LAMBERT - Hemos adivinado la forma de hacer emerger el submarino. Si desactivas el compresor, sólo tendrán unos minutos para decidir si subirlo a la superficie o hundirlo hasta el fondo y morir ahogados. Más detalles en tu SATÉLITE OPERACIONAL. 
+Speech_0030L=FISHER - Creo que no voy a hacer amigos en este trabajo.
+Speech_0014L=LAMBERT - El GPS muestra que estás a tiro de piedra del compresor. Prepárate para moverte cuando hayas llegado. Los que salgan del submarino no van a estar muy contentos.
+Speech_0015L=FISHER - Subestimas mis encantos.
+Speech_0016L=LAMBERT - Estoy adaptándome a ellos. Ten cuidado.
+Speech_0017L=SPETSNAZ - ¡Tenemos una presencia no autorizada en la sala de compresores! ¡Envía un equipo inmediatamente! ¡Hay un intruso en la sala de compresores del submarino! 
+Speech_0031L=LAMBERT - Un trabajo fabuloso, Fisher. 
+Speech_0032L=FISHER - Gracias.
+
+[P_1_7_1_1_NVCRoom]
+
+[P_1_7_1_1_OutSubGuys]
+
+[P_1_7_1_1_Upstairs]
+
+[P_1_7_1_1_Walking]
+
+[P_1_7_1_1_WindowLone]
+
+[P_1_7_1_1_InterroMeat]
+Speech_0001L=FISHER - No te alteres, coopera y tal vez sigas con vida.
+Speech_0002L=SPETSNAZ - ¡Sí, señor!
+Speech_0003L=FISHER - Muy bien. Busco a un marinero, un ruso.
+Speech_0004L=SPETSNAZ - ¿El tipo del congelador?
+Speech_0005L=FISHER - ¿Me lo preguntas?
+Speech_0006L=SPETSNAZ - Lo siento, está en el congelador, es el único que queda. Hemos matado a todos los demás.
+Speech_0007L=FISHER - ¿Cómo que hemos?
+Speech_0008L=SPETSNAZ - ¡Los mercenarios! ¡Casi todos ex-Spetsnaz!
+Speech_0009L=FISHER - ¿Cómo puedo llegar hasta el marinero?
+Speech_0010L=SPETSNAZ - El congelador grande. La entrada de carga se encuentra fuera. Puedes entrar si conoces el código.
+Speech_0011L=FISHER - No tengo ni que preguntarlo.
+Speech_0012L=SPETSNAZ - Por supuesto, señor. El código de la puerta es 310.
+Speech_0013L=FISHER - Gracias.
