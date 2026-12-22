@@ -44,8 +44,8 @@ state s_Zooming
 			Epc.GotoState('s_Zooming');
 		ObjectHud.GotoState('s_Zooming');
 
-		// New render mask for binoculars to support depth of field
-		//Epc.iRenderMask = 5;
+		// Joshua - Render mask for binoculars, depth of field focuses on the target while in night vision
+		Epc.iRenderMask = 5;
 
 		Epc.SetCameraFOV(Epc, (MaxFov + MinFov) / 2);
 		current_fov = (MaxFov + MinFov) / 2;
@@ -62,8 +62,7 @@ state s_Zooming
 
 		ObjectHud.GotoState('');
 
-		// New render mask for binoculars to support depth of field
-		//Epc.iRenderMask = 0;
+		Epc.iRenderMask = 0;
 
 		EMainHUD(Epc.myHud).NormalView();
 	}
