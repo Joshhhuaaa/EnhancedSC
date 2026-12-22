@@ -1,0 +1,72 @@
+1
+00:00:04,810 --> 00:00:06,710
+{\pos(320,376)}ODELL - Un suspiro de alivio colectivo
+
+2
+00:00:06,780 --> 00:00:10,570
+{\pos(320,376)}ODELL - cuando Estados Unidos recuperó
+la buena relación con China.
+
+3
+00:00:11,160 --> 00:00:14,690
+{\pos(320,376)}ODELL - La rápida acción de la CIA
+y la inteligencia china
+
+4
+00:00:14,760 --> 00:00:17,970
+{\pos(320,376)}ODELL - destapó una facción disidente
+del ejército chino
+
+5
+00:00:18,040 --> 00:00:21,510
+{\pos(320,376)}ODELL - que apoyaba en secreto
+la crisis de la información georgiana.
+
+6
+00:00:21,580 --> 00:00:23,367
+{\pos(320,376)}ODELL - ...declarando luto nacional
+
+7
+00:00:23,437 --> 00:00:27,200
+{\pos(320,376)}ODELL - en memoria de los fallecidos
+en la crisis de la información georgiana.
+
+8
+00:00:27,540 --> 00:00:31,950
+{\pos(320,376)}ODELL - Confirma la derrota definitiva
+de los ciberguerreros de Nikoladze.
+
+9
+00:00:32,600 --> 00:00:35,870
+{\pos(320,376)}ODELL - El terrorismo informativo
+ha llegado a su fin,
+
+10
+00:00:35,940 --> 00:00:42,050
+{\pos(320,376)}ODELL - y hoy, en una ceremonia,
+Bowers dará las gracias a la CIA,
+
+11
+00:00:42,120 --> 00:00:47,970
+{\pos(320,376)}ODELL - al FBI y a las fuerzas especiales
+por su papel en el final de la crisis.
+
+12
+00:00:48,120 --> 00:00:50,254
+{\pos(320,376)}ODELL - Aunque se desconoce su paradero,
+
+13
+00:00:50,324 --> 00:00:53,259
+{\pos(320,376)}ODELL - Kombayn Nikoladze
+está prácticamente indefenso.
+
+14
+00:00:53,329 --> 00:00:56,250
+{\pos(320,376)}BOWERS - Le hemos arrancado
+las garras al escorpión.
+
+15
+00:00:56,320 --> 00:01:00,790
+{\pos(320,376)}BOWERS - Le hemos cortado la cola.
+Y no podrá esconderse mucho tiempo.
+

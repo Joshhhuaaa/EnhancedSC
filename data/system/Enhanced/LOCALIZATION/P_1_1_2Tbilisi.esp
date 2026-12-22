@@ -1,0 +1,102 @@
+[P_1_1_2_Tbilisi_BasementGuard]
+
+[P_1_1_2_Tbilisi_Complaint]
+Speech_0001L=CIVIL - Me gustaría hablar con tu superior.
+Speech_0002L=POLICÍA - Tal vez yo pueda ayudarle, señor.
+Speech_0003L=CIVIL - Sí, llama a tu superior.
+Speech_0004L=POLICÍA - Estoy solo. ¿En qué puedo ayudarle?
+Speech_0012L=CIVIL - Me gustaría presentar una queja.
+Speech_0013L=POLICÍA - Entonces tendrá que preguntar en la ventanilla de la derecha.
+Speech_0014L=CIVIL - Muy bien.
+Speech_0015L=POLICÍA - ¿Puedo ayudarle?
+Speech_0016L=CIVIL - Eres el mismo policía.
+Speech_0017L=POLICÍA - Sí, pero esta es la ventanilla de relaciones públicas.
+Speech_0018L=CIVIL - Bueno, me gustaría presentar una queja.
+Speech_0019L=POLICÍA - Por supuesto, señor. Siéntese hasta que alguien venga a atenderle.
+Speech_0020L=CIVIL - ¡No lo dirás en serio!
+Speech_0021L=POLICÍA - Podría arrestarle, señor.
+
+[P_1_1_2_Tbilisi_Coronary]
+Speech_0020L=FISHER - Un paso en falso y estarás muerto. Necesito información.
+Speech_0021L=TÉCNICO - Ah... de acuerdo.
+Speech_0022L=FISHER - Estoy buscando a dos americanos. Es probable que estén muertos.
+Speech_0023L=TÉCNICO - Yo... ¡Grinko me va a matar!
+Speech_0024L=FISHER - ¿Dónde están?
+Speech_0025L=TÉCNICO - Por aquí cerca, en el depósito. Están muertos. Yo ayudé al forense a encontrar los microchips bajo el cuero cabelludo.
+Speech_0026L=FISHER - ¿Los subcutáneos?
+Speech_0027L=TÉCNICO - Sí. Por favor, no me hagas daño.
+Speech_0001L=FISHER - Cálmate, vas a contestar unas cuantas preguntas.
+Speech_0002L=TÉCNICO - ...De acuerdo.
+Speech_0003L=FISHER - ¿De quiénes son estos cadáveres?
+Speech_0004L=TÉCNICO - No lo sé.
+Speech_0005L=FISHER - Las mentiras me ponen de mal humor.
+Speech_0006L=TÉCNICO - ¡Agh!
+Speech_0007L=FISHER - Los cadáveres.
+Speech_0008L=TÉCNICO - Americanos. Agentes americanos.
+Speech_0009L=FISHER - ¿Y cuál es tu implicación?
+Speech_0010L=TÉCNICO - Yo... yo ayudé al forense. Le ayudé a encontrar los chips.
+Speech_0011L=FISHER - ¿Los subcutáneos?
+Speech_0012L=TÉCNICO - ¡Sí!
+Speech_0013L=FISHER - ¿Dónde están?
+Speech_0014L=TÉCNICO - ¡No lo sé! ¡Oh! ¡Lo juro! ¡Yo no los tengo! ¡Aaah! Grinko. Se los di a un hombre llamado Grinko, pero juro que no sé adónde se los ha llevado.
+Speech_0015L=FISHER - ¿Cuándo se ha marchado?
+Speech_0016L=TÉCNICO - ¡Hace dos horas! ¡Eso es todo lo que sé, lo juro!
+Speech_0017L=FISHER - ¿Por tu vida?
+Speech_0018L=TÉCNICO - ¿Qué?
+Speech_0019L=FISHER - Olvídalo.
+Speech_0028L=TÉCNICO - ¡Por favor! ¡No me hagas daño!
+Speech_0029L=TÉCNICO - ¡Eso es todo lo que sé! ¡Lo juro! ¡No sé nada más!
+Speech_0032L=FISHER - Háblame de Grinko.
+Speech_0033L=TÉCNICO - ¡Te matará!
+Speech_0030L=FISHER - ¿De verdad?
+Speech_0031L=TÉCNICO - Eso si se siente generoso.
+
+[P_1_1_2_Tbilisi_DownstairsCops]
+
+[P_1_1_2_Tbilisi_LambertComms]
+Goal_0054L=Localiza al agente Blaustein en la comisaría de policía.
+Goal_0055L=Busca al agente Blaustein.
+Goal_0038L=Entra en el sistema de vigilancia de la comisaría de policía.
+Goal_0048L=Entra en el sistema de vigilancia.
+Note_0039L=La sala de vigilancia de la comisaría de policía se encuentra en la última planta.
+Speech_0023L=FISHER - Tengo Agentes y a Blaustein y a Madison. 
+Speech_0024L=LAMBERT - Descansen en paz. Alguien les ha robado sus chips subcutáneos.
+Speech_0025L=FISHER - ¿A dónde vamos desde aquí?
+Speech_0026L=LAMBERT - Seguimos los chips subcutáneos si podemos.
+Speech_0027L=FISHER - Aquí hay una cámara de seguridad.
+Speech_0028L=LAMBERT - Bien pensado, seguiremos los chips subcutáneos mediante los archivos gráficos. La sala de vigilancia de la comisaría se encuentra en la planta superior.
+Goal_0040L=Reúnete con Jr. Wilkes frente a la comisaría de policía.
+Goal_0049L=Vete al punto de extracción.
+Note_0041L=La matrícula de Vyacheslav Grinko es 84 KP 214.
+Speech_0030L=LAMBERT - Buen trabajo, Fisher. Ya estamos examinando las cintas de vídeo.
+Speech_0031L=GRIMSDOTTIR - Allí, ése es nuestro hombre. Le hemos pillado con las manos en la masa.
+Speech_0032L=LAMBERT - ¿Puedes examinar su rostro con ECHELON?
+Speech_0033L=GRIMSDOTTIR - Ya estoy en ello. Eh, comprueba esto, una matrícula: 84 KP 214. 
+Speech_0034L=LAMBERT - Fantástico. Fisher, tenemos lo que necesitamos. Reúnete con Wilkes, tu trabajo aquí ha terminado. Volveremos a contactar contigo cuando hayamos investigado este INTEL.
+Speech_0042L=LAMBERT - ¡Joder! Sabes que acabas de disparar a un civil, ¿verdad? Quizás Wilkes pueda encubrirlo. Tal vez. Pero un error más como éste y la misión habrá acabado.
+Speech_0050L=LAMBERT - Maldita sea, Fisher, no podemos seguir ocultando todos estos cadáveres de civiles. Tal vez no eres el agente que estábamos buscando. Esta misión y tú estáis acabados.
+
+[P_1_1_2_Tbilisi_Prisoners]
+Speech_0001L=PRESO - ¿Quién demonios se supone que eres?
+Speech_0002L=PRESO - ¿Alguien más está viendo a un comando biónico?
+Speech_0003L=PRESO - Y creo que tengo el del transmisor de datos.
+
+[P_1_1_2_Tbilisi_PrisonKiller]
+
+[P_1_1_2_Tbilisi_TravelGoals]
+Note_0001L=El código de la puerta del sótano de la comisaría de policía es 5929.
+Goal_0002L=Pisar la calle supondrá fracasar en la misión.
+Goal_0003L=(null)
+Goal_0004L=Si matas a los civiles habrás fracasado en tu misión.
+Goal_0005L=No mates a ningún civil.
+Goal_0006L=Reúnete con el informador local de la NSA, Thomas Gurgenidze, para conocer el área de operaciones de Blaustein.
+Goal_0007L=(null)
+Goal_0008L=Busca la caja negra escondida en el apartamento de Blaustein.
+Goal_0009L=(null)
+Goal_0012L=Busca al hombre de Gurgenidze en la Plaza Morevi para averiguar cómo entrar a la comisaría de policía.
+Goal_0013L=(null)
+Goal_0014L=Usa la información almacenada en el ordenador de Gurgenidze para entrar en la comisaría de policía.
+Goal_0015L=Entra en la comisaría de policía.
+
+[P_1_1_2_Tbilisi_UpstairsCops]
+

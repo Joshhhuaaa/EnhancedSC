@@ -1,0 +1,175 @@
+[P_2_1_2_CIA_Comms]
+Note_0086L=Los georgianos están siguiendo el PC de Dougherty desde el edificio Kalinatek del centro de Langley.
+Speech_0001L=LAMBERT - Buen trabajo, Fisher. ¿Qué tal vamos, Grim?
+Speech_0002L=GRIMSDOTTIR - Estoy en ello. Una puerta trasera muy inteligente, parece un trabajito de Philip Masse. Conectando a un servidor... "servkalina_va." Que está en... el edificio Kalinatek... oh, demonios, alguien me ha detectado. Lo han apagado...
+Speech_0003L=LAMBERT - Volveremos a llamar.
+Goal_0083L=Secuestra a Mitchell Dougherty.
+Goal_0084L=Secuestra a Mitchell Dougherty.
+Note_0085L=Mitchell Dougherty fuma de media dos paquetes de cigarrillos al día. La extracción será más fácil si se le recoge desde el patio de fumadores.
+Speech_0067L=LAMBERT - Fisher, tendrás que capturar a Dougherty. 
+Speech_0071L=FISHER - ¿Qué ha pasado con Grimsdottir?
+Speech_0072L=LAMBERT - Ya nos ocuparemos nosotros de eso, tú preocúpate de Dougherty. Espera a que se tome un descanso para fumar, así te será más fácil atraparle. Detalles en tu OPSAT. 
+Goal_0076L=Lleva a Mitchell Dougherty hasta el punto de reunión cercano al muelle de carga de residuos documentales.
+Goal_0077L=Lleva a Dougherty al punto de reunión.
+Speech_0080L=LAMBERT - Jr. Wilkes está en posición para la extracción. Está con el Agente Especial Baxter, un experto en interrogatorios. Tienen un camión de camuflaje aparcado en la parte trasera. 
+Goal_0078L=Neutraliza al Agente de Seguridad de la CIA que habla con Wilkes y Baxter.
+Goal_0079L=Incapacita a la Seguridad de la CIA.
+Speech_0081L=LAMBERT - Hay un problema más para ti. Un detective de seguridad de la CIA está hablando con Jr. Wilkes y Baxter.
+Speech_0021L=FISHER - ¿Cómo han sido localizados?
+Speech_0022L=LAMBERT - No estaban escondidos. La presencia de la NSA en Langley es totalmente legítima.
+Speech_0023L=FISHER - El único problema somos Dougherty y yo.
+Speech_0024L=LAMBERT - Eso es, un loco de los sistemas de captación de señales con un burócrata inconsciente a su lado no es demasiado bueno, así que procura que no te vea.
+Note_0052L=El número del despacho de Dougherty es 508.
+Speech_0063L=LAMBERT - Acabo de enviarte el archivo de Dougherty. Se encuentra en Recuperación de información, oficina 508. 
+Speech_0064L=FISHER - ¿Qué hago con Dougherty?
+Speech_0065L=LAMBERT - Por ahora mantente alejado de él. Contactaremos de nuevo contigo cuando averigüemos algo más de él.
+Speech_0055L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? No sé qué decir. La misión ha finalizado. Sal de ahí, has acabado.
+Speech_0082L=LAMBERT - ¿Qué estás haciendo, Fisher? Iba en la dirección correcta. Ahora tendrás que cargar con él todo el camino hasta el camión.
+
+[P_2_1_2_CIA_Conv_Media]
+Speech_0001L=GUARDIA 1 - Hemos encontrado rastros de los medios de comunicación en un servicio seguro de envíos de datos en Holanda, otro en Bangkok y tres en Canadá.
+Speech_0002L=GUARDIA 2 - ¿Alguna orden?
+Speech_0003L=GUARDIA 1 - No.
+Speech_0004L=GUARDIA 2 - Recupera la comunicación y sube el volumen.
+Speech_0005L=NIKOLADZE - La estúpida avaricia y arrogancia de una nación que sigue creyendo que existe algo parecido a una superpotencia mundial.
+Speech_0006L=GUARDIA 2 - Vuelve a la parte de «creyendo».
+Speech_0007L=GUARDIA 1 - ¿Esa cadena que se oye?
+Speech_0008L=NIKOLADZE - ...una nación que sigue creyendo que existe...
+Speech_0009L=GUARDIA 2 - No, parece un gemido de fondo.
+Speech_0010L=NIKOLADZE - ...que sigue creyendo que existe...
+Speech_0018L=GUARDIA 1 - ¿Has oído eso?
+Speech_0019L=NIKOLADZE - ...que sigue creyendo...
+Speech_0011L=GUARDIA 1 - No oigo nada.
+Speech_0012L=NIKOLADZE - ...sigue creyendo...
+Speech_0013L=GUARDIA 2 - Es ahí. ¿Una vaca, tal vez?
+Speech_0014L=NIKOLADZE - ...sigue creyendo...
+Speech_0015L=GUARDIA 1 - De verdad que no lo oigo. Creo que se oyen unas cadenas cuando dice «estúpida avaricia».
+Speech_0016L=GUARDIA 2 - Deja que lo vea con los de los medios de comunicación.
+Speech_0017L=GUARDIA 1 - Muy bien, aquí estaré.
+
+[P_2_1_2_CIA_EndingP1]
+Goal_0001L=Pincha el ordenador de Dougherty para seguir la fuga de inteligencia hasta los georgianos.
+Goal_0002L=Pincha el ordenador de Dougherty.
+Goal_0003L=Cualquier baja en la agencia supondrá fracasar en la misión.
+Goal_0004L=Las bajas en la agencia supondrán el fracaso.
+
+[P_2_1_2_CIA_EndingP2]
+Speech_0036L=WILKES - Madre mía, creí que no se iba nunca.
+Speech_0016L=BAXTER - ¿Éste es nuestro amigo?
+Speech_0017L=WILKES - Ése es el hombre. ¿Dónde está Dougherty?
+Speech_0018L=FISHER - Aún no le he cogido.
+Speech_0019L=BAXTER - Hay que moverse con rapidez.
+Speech_0020L=WILKES - Lambert se está impacientando con el asunto de Kalinatek.
+Speech_0035L=Iré a por él.
+Speech_0037L=WILKES - Madre mía, creí que no se iba nunca.
+Speech_0022L=BAXTER - ¿Éste es nuestro amigo?
+Speech_0023L=WILKES - Ése es el hombre.
+Speech_0024L=FISHER - Encantado de conocerte.
+Speech_0025L=BAXTER - Y aquél debe ser Dougherty. 
+Speech_0026L=FISHER - Es todo tuyo.
+Speech_0001L=GUARDIA - ¿Quieres decir que de verdad a veces tratas con humanos?
+Speech_0002L=WILKES - No mucho, pero sí.
+Speech_0003L=GUARDIA - Asombroso. Entonces, ¿qué utilizas?
+Speech_0004L=BAXTER - No entiendo la pregunta.
+Speech_0005L=GUARDIA - Ya sabes, ¿qué tipo de drogas usas?
+Speech_0006L=BAXTER - Estoy limpio.
+Speech_0007L=WILKES - Creo que se refiere a los interrogatorios, para conseguir que la gente hable.
+Speech_0008L=GUARDIA - Eso es.
+Speech_0009L=BAXTER - Ah, me gustan los barbitúricos.|3.0|BAXTER - No hay nada como el suero de la verdad, pero los barbitúricos van bastante bien.
+Speech_0010L=WILKES - ¿Cuáles? ¿Los rojos? ¿Los azules? ¿Cómo se llama? Pinto... no sé qué.
+Speech_0034L=BAXTER - Pentobarbital. Ese es bueno.|3.6|BAXTER - Claro que la gente no revela nada de interés mientras está bajo su influencia.|8.7|BAXTER - Murmuran y a veces hasta deliran.|10.5|BAXTER - Pero cuando vuelven a estar sobrios, se piensan que lo largaron todo cuando estaban colocados.|16.9|BAXTER - Entonces te lo dan todo porque creen que ya lo han hecho antes.
+Speech_0012L=GUARDIA - Vaya, tío.
+Speech_0013L=WILKES - Es realmente espeluznante.
+Speech_0014L=BAXTER - Sí.
+Speech_0027L=GUARDIA - Vaya, ¿qué demonios está pasando?
+Speech_0028L=WILKES - No te preocupes.
+Speech_0030L=WILKES - ¡Maldita sea! ¡Alguien le ha parado!
+Speech_0038L=(null)
+Speech_0039L=(null)
+Speech_0040L=(null)
+Speech_0041L=(null)
+Speech_0033L=BAXTER - No vamos a ninguna parte hasta que me entregues a Dougherty.
+Speech_0042L=WILKES - Madre mía, creí que no se iba nunca.
+Speech_0043L=BAXTER - ¿Este es nuestro amigo?
+Speech_0044L=WILKES - Ese es el hombre. ¿Dónde está Dougherty?
+Speech_0045L=FISHER - Aún no le he cogido.
+Speech_0046L=BAXTER - Hay que moverse con rapidez.
+Speech_0047L=WILKES - Lambert se está impacientando con el asunto de Kalinatek.
+Speech_0048L=FISHER - Iré a por él.
+Speech_0049L=WILKES - Madre mía, creí que no se iba nunca.
+Speech_0050L=BAXTER - ¿Este es nuestro amigo?
+Speech_0051L=WILKES - Ese es el hombre.
+Speech_0052L=FISHER - Encantado de conocerte.
+Speech_0053L=BAXTER - Y aquel debe ser Dougherty.
+Speech_0054L=FISHER - Es todo tuyo.
+Speech_0055L=GUARDIA - ¿Quieres decir que de verdad a veces tratas con humanos?
+Speech_0056L=WILKES - No mucho, pero sí.
+Speech_0057L=GUARDIA - Asombroso. Entonces, ¿qué utilizas?
+Speech_0058L=BAXTER - No entiendo la pregunta.
+Speech_0059L=GUARDIA - Ya sabes, ¿qué tipo de drogas usas?
+Speech_0060L=BAXTER - Estoy limpio.
+Speech_0061L=WILKES - Creo que se refiere a los interrogatorios, para conseguir que la gente hable.
+Speech_0062L=GUARDIA - Eso es.
+Speech_0063L=BAXTER - Ah, me gustan los barbitúricos.|3.0|BAXTER - No hay nada como el suero de la verdad, pero los barbitúricos van bastante bien.
+Speech_0064L=GUARDIA - ¿Cuáles? ¿Los rojos? ¿Los azules? ¿Cómo se llama? Pinto... no sé qué.
+Speech_0065L=BAXTER - Pentobarbital. Ese es bueno.|3.6|BAXTER - Claro que la gente no revela nada de interés mientras está bajo su influencia.|8.7|BAXTER - Murmuran y a veces hasta deliran.|10.5|BAXTER - Pero cuando vuelven a estar sobrios, se piensan que lo largaron todo cuando estaban colocados.|16.9|BAXTER - Entonces te lo dan todo porque creen que ya lo han hecho antes.
+Speech_0066L=GUARDIA - Vaya, tío.
+Speech_0067L=WILKES - Es realmente espeluznante.
+Speech_0068L=BAXTER - Sí.
+Speech_0069L=GUARDIA - Vaya, ¿qué demonios está pasando?
+Speech_0070L=WILKES - No te preocupes.
+Speech_0071L=WILKES - ¡Maldita sea! ¡Alguien le ha parado!
+Speech_0072L=WILKES - ¿Te ha hablado Lambert de Sarah?
+Speech_0073L=FISHER - No.
+Speech_0074L=WILKES - Ella está bien. El desmayo la asustó, pero se encuentra perfectamente.
+Speech_0075L=FISHER - ¡Ah!
+Speech_0076L=WILKES - No te emociones demasiado. Salgamos de aquí.
+Speech_0077L=FISHER - Gracias, Wilkes.
+Speech_0078L=BAXTER - No vamos a ninguna parte hasta que me entregues a Dougherty.
+
+[P_2_1_2_CIA_EndingP3]
+
+[P_2_1_2_CIA_GuardGroup]
+
+[P_2_1_2_CIA_Levelpattern]
+Speech_0001L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? No sé qué decir. La misión ha finalizado. Sal de ahí, has acabado.
+
+[P_2_1_2_CIA_Mitch_Is_Nuts]
+Speech_0001L=DOUGHERTY - ¡Oh, tío! ¡Qué mala suerte, Don!
+Speech_0002L=AGENTE - Sí, como la del tren.
+Speech_0003L=DOUGHERTY - ¿Está bien?
+Speech_0004L=AGENTE - Está bien, pero por los pelos. Quiero decir, dice que vio cuerpos.
+Speech_0005L=DOUGHERTY - ¡Eh! ¡Cuidado con el café!
+Speech_0006L=AGENTE - Así que ahora mi familia está asustada. Mi esposa no quiere que los niños vayan mañana al colegio.
+Speech_0007L=DOUGHERTY - Has derramado el café.
+Speech_0008L=AGENTE - Dios, de hecho tenía que llamarla. Tengo prisa.
+Speech_0009L=DOUGHERTY - Vale, voy a fumarme un cigarro. ¿Vas a estar por aquí después?
+Speech_0010L=AGENTE - No, me voy.
+Speech_0011L=DOUGHERTY - Eh, has tirado el café. Alguien tendrá que limpiar esto.
+Speech_0012L=AGENTE - Tengo prisa, Mitch. Tómatelo con calma.
+Speech_0013L=DOUGHERTY - ¡Oh, tío! ¡Qué mala suerte, Don!
+Speech_0014L=AGENTE - Sí, como la del tren.
+Speech_0015L=DOUGHERTY - ¿Está bien?
+Speech_0016L=AGENTE - Está bien, pero por los pelos. Quiero decir, dice que vio cuerpos.
+Speech_0017L=DOUGHERTY - ¡Eh! ¡Cuidado con el café!
+Speech_0018L=AGENTE - Así que ahora mi familia está asustada. Mi esposa no quiere que los niños vayan mañana al colegio.
+Speech_0019L=DOUGHERTY - Has derramado el café.
+Speech_0020L=AGENTE - Dios, de hecho tenía que llamarla. Tengo prisa.
+Speech_0021L=DOUGHERTY - Vale, voy a fumarme un cigarro. ¿Vas a estar por aquí después?
+Speech_0022L=AGENTE - No, me voy.
+Speech_0023L=DOUGHERTY - Eh, has tirado el café. Alguien tendrá que limpiar esto.
+Speech_0024L=AGENTE - Tengo prisa, Mitch. Tómatelo con calma.
+
+[P_2_1_2_CIA_RainGuardPatrols]
+
+[P_2_1_2_CIA_SE2139]
+Speech_0001L=AGENTE - Lo que significa que tenemos tres puntos de ataque. Dos transformadores con origen en el suministro eléctrico del condado y el generador de seguridad.|8.2|AGENTE - El agente Marks ha estado intentando vendernos la idea de bombas electroestáticas de combustible, pero se desconoce su radio de expansión.
+Speech_0002L=AGENTE - Una trampa activada en el sistema de archivos del hospital hace 70 horas,|4.1|AGENTE - aproximadamente a las 10 de la noche del 28 de octubre, ha echado por tierra nuestras posibilidades de seguir el ataque digitalmente,|11.8|AGENTE - no obstante, sí sabemos cómo han conseguido acceder a los transformadores.
+Speech_0003L=AGENTE - Estos son los códigos de acceso a la seguridad del hospital. Los únicos que tienen estos códigos son los responsables del hospital y nosotros.|6.7|AGENTE - Si estos códigos provinieran de los archivos de la CIA, entonces...
+Speech_0004L=AGENTE - Perdón.
+Speech_0005L=AGENTE - Sí, sí, se lo estoy contando. Espera un segundo.
+Speech_0006L=AGENTE - Voy a tardar un rato, lo digo por si queréis descansar unos minutos.
+Speech_0007L=AGENTE - Vale, ahora vuelvo.
+
+[P_2_1_2_CIA_SittingG]
+

@@ -1,0 +1,157 @@
+[P_2_2_2_Ktech_BreakerRoomAmbush]
+Speech_0006L=MAFIOSO 1 - Acabo de localizar a alguien en el auditorio, tal vez sea un intruso. ¡Necesito refuerzos, ya! 
+Speech_0007L=MAFIOSO 2 - ¿Alguien ha visto algo?
+Speech_0008L=MAFIOSO 3 - Nada.
+Speech_0003L=MAFIOSO 2 - ¿Stepan?
+Speech_0004L=MAFIOSO 4 - No. 
+Speech_0005L=MAFIOSO 2 - Aquí fuera no hay nada. El auditorio está despejado. Regresamos a nuestro puesto.
+
+[P_2_2_2_Ktech_Communications]
+Speech_0001L=LAMBERT - Hemos averiguado algo más sobre Iván. 
+Speech_0020L=GRIMSDOTTIR - Hay un grupo de programadores mercenarios vivos en la tercera planta.
+Speech_0019L=LAMBERT - Están atrapados tras unas minas.
+Speech_0024L=FISHER - ¿Crees que pueden tener claves de descodificación?
+Speech_0025L=LAMBERT - Vale la pena comprobarlo.
+Speech_0046L=LAMBERT - Se suponía que no tenías que dejarles morir, Fisher. La misión ha terminado.
+Goal_0033L=Desmonta la bomba colocada en el Archivo.
+Goal_0061L=Desmonta la bomba colocada en el Archivo.
+Speech_0034L=LAMBERT - Grim ha examinado las características del edificio. La historia de ese tío sobre las tuberías de gas tiene sentido.
+Speech_0035L=FISHER - Voy de camino.
+Speech_0036L=LAMBERT - Date prisa, no tienes mucho tiempo.
+Goal_0041L=Restaura la alimentación del circuito de la salida de incendios mediante la caja de fusibles situada tras el auditorio.
+Goal_0062L=Restaura el circuito de salida de incendios.
+Speech_0042L=LAMBERT - Buen trabajo, Fisher. Podía haber salido mal.
+Speech_0039L=GRIMSDOTTIR - Tenemos una novedad para ti. He entrado en la red eléctrica. Alguien ha tirado el cortacircuitos del sistema de salidas de incendios.
+Speech_0040L=LAMBERT - Eso significa que no podrás abrir las puertas hasta que encuentres el cortacircuitos. Más detalles en tu OPSAT.
+Goal_0065L=Restaura la alimentación del circuito de la salida de incendios mediante la caja de fusibles situada tras el auditorio.
+Goal_0066L=Restaura el circuito de salida de incendios.
+Speech_0037L=LAMBERT - Fisher, ¡no te queda tiempo! Tienes que... (explosión) 
+Speech_0007L=LAMBERT - Buen trabajo, Fisher. Al abrir las salidas de incendios has conseguido abrirte paso hasta Iván, pero ahora los rusos también pueden llegar hasta él. Será mejor que seas el primero en alcanzarle.
+Goal_0054L=Coge la clave de descodificación de Ivan. Deja a Ivan en manos del FBI.
+Goal_0063L=Deja a Ivan en manos del FBI.
+Speech_0047L=LAMBERT - Información sobre tu situación. Para cubrirnos las espaldas políticamente, hemos puesto al FBI al corriente de la situación, así que vamos a tener que dejar que se hagan ellos cargo de Iván.
+Speech_0048L=FISHER - ¿Entonces qué hago aquí?
+Speech_0049L=LAMBERT - Lo de Iván es sólo un tecnicismo. Lo único que necesitamos para seguir la pista de Nikoladze es su clave de descodificación. Consíguela y habremos triunfado. 
+Goal_0050L=Vete hasta el Osprey para la extracción.
+Goal_0064L=Vete al punto de extracción.
+Speech_0051L=LAMBERT - Fisher, esto te va a gustar. 
+Speech_0052L=FISHER - Cuando dices eso me pongo nervioso.
+Speech_0053L=LAMBERT - Los rusos están por toda la planta de arriba. Vas a tener que hacer limpieza antes de que el Osprey pueda aterrizar con seguridad para la extracción.
+Speech_0043L=LAMBERT - Creía haberte dicho que te olvidaras de Iván.
+Speech_0044L=FISHER - Ya no se irá a ninguna parte.
+Speech_0045L=LAMBERT - Era una orden directa, Fisher. La misión ha terminado.
+
+[P_2_2_2_Ktech_GuardPee]
+Speech_0001L=MAFIOSO 1 - ¡Ya hemos examinado este pasillo!
+Speech_0002L=MAFIOSO 2 - Tal vez se nos haya pasado algo, lo comprobaremos de nuevo.
+Speech_0010L=MAFIOSO 1 - ¿Cómo se nos va a pasar alguien?
+Speech_0011L=MAFIOSO 2 - Escucha, esta orden provenía directamente de Vyacheslav Grinko. Si uno solo de esos tíos sale de aquí con vida, nos arrancará la piel a todos.
+Speech_0003L=MAFIOSO 1 - Sí, vale.
+Speech_0004L=MAFIOSO 2 - ¿Qué vale?
+Speech_0005L=MAFIOSO 1 - Nada.
+Speech_0006L=MAFIOSO 1 - Espera un segundo. Tengo que hacerle una visita al baño.
+Speech_0007L=MAFIOSO 2 - Vale. 
+Speech_0008L=MAFIOSO 2 - Tómate tu tiempo.
+Speech_0009L=MAFIOSO 1 - El que los pequeños placeres de la vida me permitan.
+
+[P_2_2_2_Ktech_HostageAndGuards]
+
+[P_2_2_2_Ktech_HostageATalks]
+Speech_0001L=TÉCNICO - Por favor, ¡ayúdanos!
+Speech_0002L=TÉCNICO - Son sensibles al movimiento, que nadie se mueva.
+
+[P_2_2_2_Ktech_HostageBTalks]
+Speech_0002L=TÉCNICO - No es justo, tío...
+Speech_0001L=TÉCNICO - Oh, tío, me faltan cuatro semanas para jubilarme y ahora voy a morir en esta oficina... No es justo...
+
+[P_2_2_2_Ktech_HostageRescue]
+Speech_0012L=TÉCNICO 1 - Por favor, desactiva la bomba.
+Speech_0001L=FISHER - Necesito una clave de descodificación.
+Speech_0003L=TÉCNICO 1 - ¡No tenemos ninguna!
+Speech_0004L=FISHER - ¿Por qué creerte?
+Speech_0005L=TÉCNICO 1 - Hay una bomba.
+Speech_0006L=FISHER - ¿Qué?
+Speech_0007L=TÉCNICO 1 - Los Spetsnaz la han colocado para destruir los archivos de datos, pero la han puesto junto a las tuberías del gas. ¡Va a arrasar la planta entera!
+Speech_0008L=FISHER - ¿Cómo puedo llegar allí?
+Speech_0009L=TÉCNICO 1 - Necesitarás el código de acceso para la puerta. Creo que es 33575.
+Note_0002L=El código del departamento de archivos es 33575.
+Speech_0013L=TÉCNICO 2 - ¿Podemos ir contigo?
+Speech_0014L=FISHER - No.
+Speech_0015L=FISHER - ¿Y cómo sé que no tienes una clave de descodificación?
+Speech_0016L=TÉCNICO 2 - Soy hombre muerto. No tengo motivos para mentir.
+Speech_0017L=TÉCNICO 2 - No nos queda mucho tiempo.
+
+[P_2_2_2_Ktech_HostagesWallMines]
+
+[P_2_2_2_Ktech_IvanAndMafioso]
+Speech_0001L=MAFIOSO - ¡¿Con quién hablas!? ¡¿Quién está al teléfono!?
+Speech_0002L=IVAN - Por favor, no.
+Speech_0003L=MAFIOSO - ¡Dime quién era!
+Speech_0004L=IVAN - Toma...
+Speech_0005L=MAFIOSO - No quiero el maldito teléfono. Quiero que me digas con quién estás hablando.
+Speech_0006L=IVAN - No lo sé, creía que eran polis, pero...
+Speech_0007L=MAFIOSO - ¡¿Con quién estás hablando!?
+Speech_0008L=IVAN - No lo sé.
+Speech_0009L=MAFIOSO - ¡Tienes cinco segundos para darme un nombre, escoria inmunda!
+Speech_0010L=IVAN - Por favor...
+Speech_0011L=MAFIOSO - Cinco. Cuatro.
+Speech_0012L=IVAN - Te juro que no lo sé.
+Speech_0013L=MAFIOSO - Tres. Dos.
+Speech_0014L=IVAN - Oh Dios oh Dios oh Dios
+Speech_0015L=MAFIOSO - Uno.
+
+[P_2_2_2_Ktech_IvanIsSafe]
+Speech_0001L=FISHER - ¿Eres Iván? 
+Speech_0002L=IVAN - Yo... Sí. ¿Eres americano? ¿Eres policía?
+Speech_0003L=FISHER - Sí y no. La policía viene de camino. Hasta que lleguen, soy el único amigo que tienes, y no soy demasiado bueno.
+Speech_0004L=IVAN - Tenemos que irnos, y deprisa, pronto nos encontrarán.
+Speech_0005L=FISHER - Ese no es mi trabajo. Estoy aquí por tu clave de descodificación.
+Speech_0006L=IVAN - Ese no era el trato.  
+Speech_0007L=FISHER - El trato sigue en pie. Los federales te sacarán de aquí con vida, pero primero tienes que darme la clave.
+Speech_0008L=IVAN - Ese no era el trato que hice con la mujer del teléfono.
+Speech_0009L=FISHER - Escucha, ¿acaso me meto yo en tu trabajo para decirte cómo matar a los civiles?
+Speech_0010L=IVAN - ¿Qué?
+Speech_0011L=FISHER - No. Así que no te metas en mi trabajo ni me digas cómo hacerlo. Los federales están de camino, vas a estar bien. Puedes darme la clave o iré a cogerla yo mismo.
+Speech_0012L=IVAN - Ese no era el trato.  
+Speech_0013L=FISHER - ¿Eso es lo único que sabes decir? Escucha, dame la clave. Estoy cansado y no me gusta hacer gritar a la gente. Me deprime.
+Speech_0014L=IVAN - Toma.  
+Speech_0015L=FISHER - Gracias. Y mientras llegan los federales, búscate un escondite mejor.
+Speech_0016L=IVAN - Maldita sea.
+Speech_0017L=IVAN - Vete, estoy escondido. 
+Speech_0018L=IVAN - ¿Qué? ¡Vete! 
+Speech_0019L=IVAN - Ya tienes la clave, ¿ahora qué quieres?  
+
+[P_2_2_2_Ktech_MainServerRoom]
+Speech_0003L=MAFIOSO - Bolot, ¿me recibes? Bolot, creo que he encontrado algo de gran ayuda. Un ordenador con una ventana que dice "Sistema de emergencia contra incendios". ¿Bolot? ¿Estás ahí?...Inútil.
+
+[P_2_2_2_Ktech_MapStartGoals]
+Goal_0001L=Busca a Ivan antes de que lo mate la Mafia.
+Goal_0002L=Busca a Ivan antes de que lo mate la Mafia.
+Goal_0003L=Usa el sistema contra incendios de Kalinatek para abrir las puertas que cercan a Ivan.
+Goal_0004L=Abre las puertas que cercan a Ivan.
+Goal_0005L=Un grupo de programadores mercenarios está atrapado tras unas minas de pared en la tercera planta. Desactiva las minas y comprueba si los programadores llevan claves de descodificación.
+Goal_0006L=Desactiva las minas que retienen rehenes.
+Goal_0007L=Infíltrate en Kalinatek.
+Goal_0008L=Infíltrate en Kalinatek.
+Goal_0009L=La muerte de los programadores mercenarios supondrá fracasar en la misión.
+Goal_0010L=Los programadores mercenarios deben sobrevivir.
+Note_0011L=El código del teclado numérico de la puerta de seguridad es 97531.
+
+[P_2_2_2_Ktech_RoomCleanUp]
+
+[P_2_2_2_Ktech_TechBonusRevived]
+
+[P_2_2_2_Ktech_TechDyingBonus]
+Speech_0001L=FISHER - ¿Puedes hablar?
+Speech_0002L=TÉCNICO - ...No quiero morir aquí.
+Speech_0003L=FISHER - ¿Eres Iván? 
+Speech_0004L=TÉCNICO - ¿Quién? No. Me duele. Por favor, ayúdame.
+Speech_0006L=TÉCNICO - Gracias... ¿quién eres?
+Speech_0007L=FISHER - ¿Tienes la clave de descodificación?
+Speech_0008L=TÉCNICO - Se la han llevado, la han destruido. Se han vuelto locos, no sé...
+Speech_0009L=FISHER - Tengo que encontrar a un hombre llamado Iván. Se ha encerrado detrás de las salidas de incendios del edificio.
+Note_0015L=Ivan está en la quinta planta.
+Speech_0010L=TÉCNICO - Entonces... tiene que estar en la quinta planta.
+Speech_0012L=FISHER - Con eso me vale. Gracias. 
+Speech_0014L=TÉCNICO - ¡Estoy tan cansado!
+

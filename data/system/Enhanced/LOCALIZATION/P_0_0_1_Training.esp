@@ -1,48 +1,48 @@
 [P_0_0_1_Training_Comms]
-Speech_0001L=LAMBERT - Alright Sam lets get started. Can your hear me clearly?
-Speech_0002L=FISHER - Sure!
-Speech_0007L=LAMBERT - Good, that means the implanted speaker is working correctly. Now, the technicians here want to calibrate your equipment.
-Speech_0008L=LAMBERT - Can you turn to the monitor on your left and look to the camera on the wall? 
-Speech_0009L=LAMBERT - Great, now to the camera on your right?
-Speech_0010L=LAMBERT - Okay, same thing for pitch, look for a camera on the ceiling. 
-Speech_0011L=LAMBERT - Finally, look at the limousine on the ground.
-Speech_0012L=LAMBERT - Really good.
-Speech_0003L=GRIMSDOTTIR - Hey Sam, Grimsdottir here. Now we're going to test the GPS beacon. We'll need to you to move around a little and see if it shows up on the tracking program here.
-Speech_0013L=FISHER - Alright!
-Speech_0004L=GRIMSDOTTIR - Looks good, he's all your Lambert.
-Speech_0014L=LAMBERT - Thanks, grim. Fisher, you can come into control until we're ready to start. It's on the corridor behind the door.
-Speech_0015L=GRIMSDOTTIR - Let me go over your PDA functions. We have no direct feedback when you use this, so you'll need to be comfortable using it in the field.
-Speech_0016L=GRIMSDOTTIR - Okay, power it up and you'll see the category list on the left.
-Speech_0017L=GRIMSDOTTIR - That's all about your PDA. Now you can go to the next area to learn the basic moves.
+Speech_0001L=LAMBERT - De acuerdo, Sam. Comencemos. ¿Me oyes bien?
+Speech_0002L=FISHER - ¡Claro!
+Speech_0007L=LAMBERT - Bien, eso significa que el altavoz implantado funciona correctamente. Ahora, los técnicos quieren calibrar tu equipo.
+Speech_0008L=LAMBERT - ¿Puedes girarte hacia el monitor de tu izquierda y mirar a la cámara de la pared?
+Speech_0009L=LAMBERT - Bien, ¿y ahora a la cámara de tu derecha?
+Speech_0010L=LAMBERT - De acuerdo. La misma maniobra en inclinación: busca una cámara en el techo.
+Speech_0011L=LAMBERT - Por último, mira la limusina que está en el suelo.
+Speech_0012L=LAMBERT - Muy bien.
+Speech_0003L=GRIMSDOTTIR - Hola, Sam, soy Grimsdottir. Ahora vamos a probar la baliza GPS. Necesitamos que te muevas un poco para ver si apareces en el programa de seguimiento.
+Speech_0013L=FISHER - ¡De acuerdo!
+Speech_0004L=GRIMSDOTTIR - Tiene buena pinta. Es todo tuyo, Lambert.
+Speech_0014L=LAMBERT - Gracias, Grim. Fisher, puedes venir a la sala de control hasta que estemos listos para empezar. Está en el pasillo, detrás de la puerta.
+Speech_0015L=GRIMSDOTTIR - Vamos a repasar las funciones de tu PDA. No recibimos información directa cuando la usas, así que tendrás que manejarla con soltura en el campo.
+Speech_0016L=GRIMSDOTTIR - Bien, enciéndela y verás la lista de categorías a la izquierda.
+Speech_0017L=GRIMSDOTTIR - Eso es todo sobre tu PDA. Ahora puedes ir a la siguiente zona para aprender los movimientos básicos.
 
 [P_0_0_1_Training_ConvLambert]
-Speech_0007L=LAMBERT - Sam Fisher, I can't believe you beat me here.
-Speech_0001L=Fisher - I like to be early. Hello Colonel
-Speech_0002L=LAMBERT - You can use my name, the room's safe.
-Speech_0003L=FISHER - Lambert
-Speech_0004L=LAMBERT - Good to see you again. did you watch the simulation?
-Speech_0008L=FISHER - It was pretty funny. This place ahs changed since I've been through.
-Speech_0009L=LAMBERT - I should hope so, that was nearly two decade ago. I trust NSA orientation is going well?
-Speech_0010L=FISHER - Well enough. Everybody's been real coy about what exactly I'm allowed to know.
-Speech_0011L=LAMBERT - It's the nature of the agency. We don't let any one person know everything, which means we've all got to work together.
-Speech_0012L=FISHER - Even though I'll be out there alone.
-Speech_0013L=LAMBERT - You'll be transmitting to us in more ways than you can imagine. and we'll be online through your earpiece and OPSAT.
-Speech_0014L=FISHER - And that's how we're handling training?
-Speech_0015L=LAMBERT - Yep. Sorry to make you run the course, I know you've been taking care of yourself.
-Speech_0016L=FISHER - I haven't been in the field in years.
-Speech_0017L=LAMBERT - Sure, but tradecraft is something you don't forget, like riding a bicycle.
-Speech_0018L=FISHER - Or wearing high heels.
-Speech_0019L=LAMBERT - [chuckle] Be careful, Fisher, everything we say is being monitored. You know how nervous the brass is about excercising the Fifth Freedom.
-Speech_0020L=FISHER - I'll be good.
-Speech_0021L=LAMBERT - Be better than good. Third Echelon is a brand new initiative; the role aggressive intelligence operations will play in NSA's future will depend largely on your performance. I'll see you on the far side of the course.
+Speech_0007L=LAMBERT - Sam Fisher. No puedo creer que hayas llegado antes que yo.
+Speech_0001L=FISHER - Me gusta llegar pronto. Hola Coronel.
+Speech_0002L=LAMBERT - Puedes usar mi nombre, la sala es segura.
+Speech_0003L=FISHER - Lambert.
+Speech_0004L=LAMBERT - Me alegro de volver a verte. ¿Has visto el simulacro?
+Speech_0008L=FISHER - Ha sido bastante gracioso. Este sitio ha cambiado desde que pasé por aquí.
+Speech_0009L=LAMBERT - Eso espero, de aquello hace casi dos décadas. Supongo que la orientación en la NSA va bien, ¿no?
+Speech_0010L=FISHER - Va bien. Todo el mundo está siendo muy evasivo sobre lo que puedo saber exactamente.
+Speech_0011L=LAMBERT - Son las normas de la agencia. No permitimos que nadie lo sepa todo, lo que implica que todos tenemos que trabajar en equipo.
+Speech_0012L=FISHER - Aunque vaya a estar solo ahí fuera.
+Speech_0013L=LAMBERT - Tus transmisiones se harán con más medios de los que imaginas. Y nosotros estaremos conectados a través de tu auricular y el SATÉLITE OPERACIONAL.
+Speech_0014L=FISHER - ¿Y es así como se hacen los entrenamientos?
+Speech_0015L=LAMBERT - Sí. Siento que tengas que hacer el recorrido, sé que te has estado cuidando.
+Speech_0016L=FISHER - Llevo fuera de esto muchos años.
+Speech_0017L=LAMBERT - Claro. Pero este oficio es algo que no se olvida, como montar en bici.
+Speech_0018L=FISHER - O como llevar tacones.
+Speech_0019L=LAMBERT - (risita) Ten cuidado, Fisher, todo lo que digamos está siendo escuchado. Ya sabes lo nerviosos que se ponen los jefes con lo de ejercer la Quinta Libertad.
+Speech_0020L=FISHER - Seré bueno.
+Speech_0021L=LAMBERT - Mejor que bueno. El Third Echelon es una nueva iniciativa; el papel que las operaciones de inteligencia agresiva desempeñen en el futuro de la NSA dependerá en gran medida de tu trabajo. Te veré al final del recorrido.
 Goal_0005L=Completa la secci n de Entrenamiento F sico de tu evaluaci n
 Note_0006L=El curso de Entrenamiento F sico se hace en el s tano. Espera instrucciones a la entrada.
 
 [P_0_0_1_Training_Desc_Speech]
-Speech_0001L=GRIMSDOTTIR - The first section is your inventory. Here you will find all information about your weapons and high-tech equipement.
-Speech_0002L=GRIMSDOTTIR - The second section is your mission information. Here you will find your missions objectives and notes.
-Speech_0003L=GRIMSDOTTIR - The third section is the agent information. Here you will find your current status in the organisation and your...
-Speech_0004L=GRIMSDOTTIR - Finaly, the last section is the PDA configuration menu.
+Speech_0001L=GRIMSDOTTIR - La primera sección es tu inventario. Aquí encontrarás toda la información sobre tus armas y tu equipo de alta tecnología.
+Speech_0002L=GRIMSDOTTIR - La segunda sección es la información de la misión. Aquí encontrarás los objetivos y las notas de tus misiones.
+Speech_0003L=GRIMSDOTTIR - La tercera sección es la información del agente. Aquí encontrarás tu situación actual en la organización y tu...
+Speech_0004L=GRIMSDOTTIR - Y la última sección es el menú de configuración de la PDA.
 
 [P_0_0_1_Training_Description]
 Training_0001L=Mueve el stick anal gico a la izquierda o a la derecha para que Sam mire en esa direcci n.

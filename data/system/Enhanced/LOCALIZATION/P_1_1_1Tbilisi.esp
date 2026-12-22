@@ -1,0 +1,93 @@
+[P_1_1_1_Tbilisi_BGAnton]
+
+[P_1_1_1_Tbilisi_BGLazar]
+
+[P_1_1_1_Tbilisi_BGOsip]
+
+[P_1_1_1_Tbilisi_BGQuarterBack]
+
+[P_1_1_1_Tbilisi_BGTaras]
+
+[P_1_1_1_Tbilisi_BGVenedict]
+
+[P_1_1_1_Tbilisi_Clint]
+
+[P_1_1_1_Tbilisi_DrunkTicker]
+
+[P_1_1_1_Tbilisi_GrinkosMen]
+Speech_0001L=MAFIOSO 1 - ¡Que se ponga Grinko! ¡Porque así lo ordeno! ¡O hablo con Vyacheslav Grinko o no hablo con nadie! ¡Imbécil!|9.0|MAFIOSO 1 - ¡Grinko! Señor, al habla Ketevan. Hemos acabado la búsqueda en el apartamento del americano. Aquí no hay nada más.|16.3|MAFIOSO 1 - Otros cinco micrófonos ocultos, dos cámaras y varios aparatos electrónicos que no podemos identificar.|21.9|MAFIOSO 1 - Ya van de camino al ministerio. ¡Por supuesto! ¡Gracias, señor!
+Speech_0017L=MAFIOSO 1 - ¿Has mirado debajo de la cama?
+Speech_0019L=MAFIOSO 2 - Sí, ya te lo he dicho, ¡aquí no hay nada!
+Speech_0011L=MAFIOSO 1 - Grinko dice que echemos un último vistazo y acabemos.
+Speech_0012L=MAFIOSO 2 - ¡Hemos mirado por todas partes! ¡El lugar está limpio!
+Speech_0013L=MAFIOSO 1 - ¡No contradigas a Grinko!
+
+[P_1_1_1_Tbilisi_LambertComms]
+Speech_0026L=LAMBERT - Ha ido muy justo, ¿todavía respiras?
+Speech_0027L=FISHER - Hago lo que puedo.
+Speech_0028L=LAMBERT - Bien, la caja negra de Blaustein es tu próximo objetivo. Si está al mando de un avión comercial normal de la Agencia, encontrarás la caja detrás de una estantería o de un panel situado en la pared.
+Goal_0079L=Busca al hombre de Gurgenidze en la Plaza Morevi para averiguar cómo entrar a la comisaría de policía.
+Goal_0092L=Busca al hombre de Gurgenidze.
+Speech_0036L=LAMBERT - ¡Joder!
+Speech_0038L=FISHER - ¿Qué novedades hay?
+Speech_0039L=LAMBERT - El corazón de Blaustein dejó de latir hace 43 horas.
+Speech_0067L=FISHER - ¿Hay alguna razón para la que la CIA no supiera esto?
+Speech_0068L=LAMBERT - No.
+Speech_0069L=FISHER - Muy amables por compartir la información.
+Speech_0070L=LAMBERT - El chip subcutáneo se desconectó seis horas después de su muerte. La última posición activa nos lleva a una comisaría a unas manzanas de aquí. Comprueba tu SATÉLITE OPERACIONAL.
+Speech_0040L=LAMBERT - Fisher, estoy anulando mi restricción al nivel de la calle. Hemos estado escuchando la radio de la policía de T'Bilisi, estos policías están más torcidos que una valla de Virginia, no querrán más atención internacional de la que queremos nosotros. Tienes todas las carreteras abiertas, haz lo que debas para encontrar a esos espías perdidos.
+Speech_0045L=LAMBERT - Maldita sea, Sam. Esta misión es demasiado delicada para que andes dando vueltas por las calles. La voy a cancelar. 
+Goal_0082L=Usa la información almacenada en el ordenador de Gurgenidze para entrar en la comisaría de policía.
+Goal_0093L=Entra en la comisaría de policía.
+Speech_0083L=LAMBERT - ¡Joder! Sabes que acabas de disparar a un civil, ¿verdad? Quizás Wilkes pueda encubrirlo. Tal vez. Pero un error más como éste y la misión habrá acabado.
+Speech_0084L=LAMBERT - Maldita sea, Fisher, no podemos seguir ocultando todos estos cadáveres de civiles. Tal vez no eres el agente que estábamos buscando. Esta misión y tú estáis acabados.
+
+[P_1_1_1_Tbilisi_LoneTeleport]
+
+[P_1_1_1_Tbilisi_Sniper]
+
+[P_1_1_1_Tbilisi_TravelGoals]
+Goal_0001L=Pisar la calle supondrá fracasar en la misión.
+Goal_0002L=No te acerques a las calles.
+Goal_0003L=Si matas a los civiles habrás fracasado en tu misión.
+Goal_0004L=No mates a ningún civil.
+Goal_0005L=Busca la caja negra escondida en el apartamento de Blaustein.
+Goal_0006L=Busca la caja negra de Blaustein.
+Goal_0007L=Reúnete con el informador local de la NSA, Thomas Gurgenidze, para conocer el área de operaciones de Blaustein.
+
+
+Goal_0008L=Reúnete con el contacto.
+Note_0009L=La caja negra de Blaustein podría estar escondida tras un cuadro falso o un panel de la pared.
+
+[P_1_1_2_BreakWindow]
+
+[P_1_1_2_Tbilisi_FirstAlarm]
+Speech_0001L=POLICÍA 1 - ¿Qué crees que estás haciendo? Las celdas de la cárcel no son muy baratas hoy en día.
+Speech_0002L=POLICÍA 2 - Tienes una plaza en el depósito.
+Speech_0003L=POLICÍA 1 - ¡Las losas se venden baratas!
+Speech_0004L=POLICÍA 2 - Sí, creo que podríamos arreglarlo con una losa.
+Speech_0005L=CIVIL - No he hecho nada, por favor.
+Speech_0006L=POLICÍA 1 - ¿Nada? ¿Qué me dices del estado ebrio y del desorden? ¡Asalto a un oficial de policía! ¡Abuso de poder!
+Speech_0007L=POLICÍA 2 - ¡Tú dijiste que tratábamos con criminales!
+Speech_0008L=CIVIL - Entonces, arrestadme. Tengo que dormir.
+Speech_0009L=POLICÍA 1 - ¿No estabas escuchando?
+Speech_0010L=POLICÍA 2 - Los alquileres en la cárcel están por las nubes.
+Speech_0011L=POLICÍA 1 - Si quieres morir esta noche, eso es gratis. Si prefieres dormir, te costará 100 laris.
+Speech_0012L=CIVIL - Por favor, yo no... yo no...
+Speech_0014L=POLICÍA 2 - Ah, ¿y ahora qué vamos a hacer con él?
+Speech_0015L=POLICÍA 1 - ¡Mira sus bolsillos! Yo contactaré por radio con el cuartel general.
+Speech_0016L=POLICÍA 2 - ¡Claro!
+Speech_0019L=POLICÍA 1 - Unidad 3, tenemos un 10-53, posible asalto. ¿Podéis enviar una ambulancia?
+Speech_0020L=RADIO - Atención, Unidad tres, estamos atendiendo un incendio en un almacén, así que llegaremos con retraso.
+Speech_0021L=POLICÍA 1 - Mensaje recibido, corto. Bueno, esperad con la víctima. Cambio, unidad 3.
+Speech_0026L=POLICÍA 2 - ¿Asalto?
+Speech_0027L=POLICÍA 1 - Algo de lo que podamos responsabilizar a Kosta.
+Speech_0028L=POLICÍA 2 - ¡Buena idea!
+Speech_0022L=RADIO - Nos ha llegado información de un civil acerca de un hombre armado, no parece que sea uno de nuestros socios. Cherkezi, quiero que tú y tus hombres lo comprobéis.
+
+[P_1_1_2_Tbilisi_MaximWatch]
+
+[P_1_1_2_Tbilisi_SecondAlarm]
+
+[P_1_1_2_Tbilisi_ThirdAlarm]
+

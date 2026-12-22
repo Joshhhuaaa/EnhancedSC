@@ -1,0 +1,109 @@
+[P_1_6_1_1_Alek]
+Speech_0002L=ALEKSEEVICH - ¿Por qué no hemos pasado por ningún control?
+Speech_0003L=SPETSNAZ - ¿Señor?
+Speech_0004L=ALEKSEEVICH - Hemos accedido desde zona abierta a través de tres puntos de entrada hasta llegar a una zona de alta seguridad sin que nos detuvieran.
+Speech_0005L=SPETSNAZ - Lleva un escolta.
+Speech_0006L=ALEKSEEVICH - No seas tan listo, camarada.
+Speech_0007L=SPETSNAZ - Sí, señor, Alekseevich, señor.
+Speech_0009L=LAMBERT - Fisher, tienes a un Coronel georgiano llamado Alekseevich acercándose a ti.
+Speech_0001L=ALEKSEEVICH - Atención, habla el Coronel Alekseevich, en nombre del comandante. Que todo el mundo permanezca en alerta, tenemos fuerzas enemigas acercándose. Posiblemente hostiles y armados. Que todo el personal permanezca en alerta, tenemos un intruso y quiero que acabéis con él.
+
+[P_1_6_1_1_BallroomGuys]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=SPETSNAZ 1 - Alekseevich cree que los americanos se aproximan.
+Speech_0006L=SPETSNAZ 2 - Al final lo harán.
+Speech_0007L=SPETSNAZ 1 - Déjales.
+Speech_0008L=SPETSNAZ 2 - No seas pesado.
+
+[P_1_6_1_1_BasementAmbush]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=(null)
+Speech_0006L=(null)
+Speech_0007L=(null)
+Speech_0008L=(null)
+Speech_0009L=(null)
+Speech_0010L=(null)
+Speech_0011L=(null)
+Speech_0012L=SPETSNAZ 1 - Eres un criminal profesional. El único trato que deberías considerar es el dinero.
+Speech_0013L=SPETSNAZ 2 - Y sabemos lo bien que te pagan.
+Speech_0014L=SPETSNAZ 1 - En dólares americanos, nada menos.
+Speech_0015L=SPETSNAZ 3 - ¿Para qué sirve todo ese dinero si tenemos que vivir en la miseria?
+Speech_0016L=SPETSNAZ 2 - ¿Qué sabrás tú de la miseria?
+Speech_0017L=SPETSNAZ 3 - Una planta de fundición de níquel abandonada, un colchón fino sobre un suelo de hormigón. Llevo semanas sin ver papel higiénico.
+Speech_0018L=SPETSNAZ 1 - ¡La comida es buena!
+Speech_0019L=SPETSNAZ 2 - La comida es buena, es cierto, pero estoy harto de limpiarme el culo con papel de periódico.
+Speech_0020L=SPETSNAZ 3 - Pues utiliza esos dólares americanos.
+Speech_0021L=SPETSNAZ 2 - (risas)
+Speech_0022L=SPETSNAZ 1 - Admito que son más absorbentes que los rublos.
+
+[P_1_6_1_1_BeforeLast]
+
+[P_1_6_1_1_Craters]
+
+[P_1_6_1_1_ExtincteurConv]
+Speech_0001L=SPETSNAZ 1 - ¿En serio?
+Speech_0002L=SPETSNAZ 2 - Sí, yo era un niño por aquel entonces. Creo que era mi segundo año con los Spetsnaz.
+Speech_0010L=SPETSNAZ 1 - ¿Grinko era nuevo?
+Speech_0011L=SPETSNAZ 2 - No, no. Ese tío había estado en Afganistán, lleva en esto desde los 80.
+Speech_0005L=SPETSNAZ 1 - Así que los dos borrachos...
+Speech_0006L=SPETSNAZ 2 - Bueno, el primero acabó en coma. Al segundo, Grinko le rompió tres dedos.
+Speech_0007L=SPETSNAZ 1 - Dios. ¿Y el tercero?
+Speech_0008L=SPETSNAZ 2 - Le dejó ciego con una cuchara.
+Speech_0009L=SPETSNAZ 1 - ¡Qué asco!
+
+[P_1_6_1_1_FlashPath]
+
+[P_1_6_1_1_IntroCall]
+Speech_0007L=LAMBERT - Fisher, tenemos la autorización de la Junta de Jefes de Estado Mayor para el plan de Grimsdottir.
+Speech_0008L=FISHER - De locos.
+Speech_0009L=GRIMSDOTTIR - Sólo tendrás que conseguir que Masse se conecte a su terminal, yo me encargaré de lo demás.
+Goal_0003L=Localiza y accede al servidor de Masse.
+Goal_0004L=Accede al servidor de Masse.
+Goal_0010L=Obliga a Masse a descargar su código del PC. 
+Goal_0011L=Obliga a Masse a acceder a su ordenador.
+Goal_0012L=Mata a Masse despúes de descargar su código.
+Goal_0013L=Mata a Philip Masse
+Note_0014L=No mates a Masse antes de descargar su código.
+Goal_0005L=Hazlo y vuelve al punto de inserción.
+Goal_0006L=Llega al punto de extracción.
+
+[P_1_6_1_1_Last]
+
+[P_1_6_1_1_LoneWanderer]
+
+[P_1_6_1_1_Masse]
+Speech_0001L=(null)
+Speech_0002L=(null)
+Speech_0003L=(null)
+Speech_0004L=(null)
+Speech_0005L=MASSE - ¡Mierda, mierda, mierda! ¡Fuera de mi vista! ¡Mierda, mierda! ¡Payasos incompetentes, mierda!|6.7|MASSE - ¡No puedo pensar si os tengo a mi alrededor, babosos trogloditas comunistas!
+Speech_0006L=SPETSNAZ - Idi na khuy.
+Speech_0007L=MASSE - ¿Qué? ¿Ese era Nikolai? ¿Has dicho algo?
+Speech_0008L=SPETSNAZ - Nada.
+
+[P_1_6_1_1_NVServerSweep]
+
+[P_1_6_1_1_QuickInterro]
+Speech_0001L=SPETSNAZ - ¡Aaah!
+Speech_0002L=FISHER - ¿Dónde está Philip Masse?
+Speech_0003L=SPETSNAZ - ¿Quién eres?
+Speech_0004L=FISHER - ¿Dónde está Masse?
+Speech_0005L=SPETSNAZ - Su despacho. Él...
+Speech_0006L=SPETSNAZ - Por favor, te juro que no sé nada más.
+
+[P_1_6_1_1_RadioFirst]
+Speech_0001L=SPETSNAZ - ¿Alekseevich? ¿A qué distancia está? ¿En helicóptero? ¿Qué clase de historias?|9.4|SPETSNAZ - Que Dios nos ayude. Los georgianos están asustados por las informaciones que llegan de Oktyabr.|16.0|SPETSNAZ - Los coroneles están de uñas. No puedo esperar.|20.9|SPETSNAZ - Al menos tiene un buen nombre ruso: Alekseevich. Ya me cae bien. Igualmente.
+
+[P_1_6_1_1_ServerAccessed]
+Goal_0001L=Usa retina de Alekseevich para llegar a Masse
+Goal_0002L=Usa la retina de Alekseevich.
+Note_0003L=Accede a la oficina sin matar a Alekseevich.
+
+[P_1_6_1_1_Tension]
+

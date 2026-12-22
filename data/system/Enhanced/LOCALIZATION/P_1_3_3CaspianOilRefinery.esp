@@ -1,0 +1,110 @@
+[P_1_3_3OilRig_Blindside]
+
+[P_1_3_3OilRig_BoomShakalaka]
+
+[P_1_3_3OilRig_BoomTimer]
+
+[P_1_3_3OilRig_ChopperExplosion]
+
+[P_1_3_3OilRig_ColonialMarine]
+
+[P_1_3_3OilRig_DannyCarey]
+
+[P_1_3_3OilRig_DasBoot]
+
+[P_1_3_3OilRig_DispatcherHacker]
+
+[P_1_3_3OilRig_Escort]
+Speech_0011L=TÉCNICO - ¡Dios Santo! ¿Qué demonios ha sido eso?
+Speech_0012L=SOLDADO 1 - Nos están atacando. 
+Speech_0013L=TÉCNICO - Tenemos que salir de aquí...
+Speech_0014L=SOLDADO 1 - (interrumpiendo) Vamos al centro de datos. A toda prisa.  
+Speech_0005L=SOLDADO 1 - No se abrirá.
+Speech_0006L=SOLDADO 2 - Ábrela, idiota.
+Speech_0007L=SOLDADO 1 - Ya lo he intentado, creo que está rota.
+Speech_0008L=TÉCNICO - ¿Por qué nos detenemos? 
+Speech_0009L=SOLDADO 1 - Es esta maldita petrolífera, todo está ...
+Speech_0010L=SOLDADO 2 - (interrumpiendo) Da igual. Daremos la vuelta.
+Speech_0015L=TÉCNICO - Dios santo, ¿qué demonios ha sido eso?
+Speech_0016L=SOLDADO 1 - ¡Nos están atacando!
+Speech_0017L=TÉCNICO - ¡Tenemos que salir de aquí!
+Speech_0018L=SOLDADO 1 - Vamos al centro de datos. ¡A toda prisa!
+Speech_0019L=SOLDADO 1 - No se abrirá.
+Speech_0020L=SOLDADO 2 - ¡Ábrela, idiota!
+Speech_0021L=SOLDADO 1 - Ya lo intenté, creo que está rota.
+Speech_0022L=TÉCNICO - ¿Por qué nos detenemos?
+Speech_0023L=SOLDADO 1 - Es esta maldita petrolífera, todo está...
+Speech_0024L=SOLDADO 2 - Da igual, daremos la vuelta.
+
+[P_1_3_3OilRig_FireRoom]
+
+[P_1_3_3OilRig_FireRoom2]
+
+[P_1_3_3OilRig_JustinChancellor]
+
+[P_1_3_3OilRig_LambertComm]
+Speech_0015L=LAMBERT - El GPS muestra que estás perdiendo la pista de Piotr. Si no te acercas más, vamos a perderle.
+Speech_0016L=LAMBERT - Date prisa, Fisher. Es necesario que estés cerca de Piotr cuando se conecte. Estamos a punto de tener que abortar la misión.
+Speech_0002L=LAMBERT - Son nuestros amigos de las fuerzas aéreas. Las tropas de tierra llegarán de un momento a otro. Te mantendremos informado. 
+Speech_0004L=LAMBERT - Informe de la ofensiva. Nuestros aviones van a proseguir el ataque aéreo hasta dejarlos sin electricidad. Entonces habrá vía libre.
+Speech_0005L=FISHER - ¿Eso cambia mi misión?
+Speech_0006L=LAMBERT - No. Pero evita a las tropas americanas. No esperan encontrarte ahí y no podemos asegurarte que vayan a ser amables.
+Speech_0007L=LAMBERT - Cambio de planes, Fisher. Persigue a ese técnico, Piotr. Queremos el maletín que lleva encadenado a su muñeca. 
+Speech_0008L=FISHER - ¿Ha descargado los datos ahí?
+Speech_0009L=LAMBERT - En un portátil que lleva dentro. Utiliza la fuerza que sea necesaria.
+Goal_0010L=Consigue el portátil que está maletín del técnico mercenario.
+Goal_0021L=Hazte con el maletín del técnico como sea.
+Speech_0014L=LAMBERT - ¿Qué diablos crees que estás haciendo, Fisher? La misión ha terminado.
+Speech_0017L=LAMBERT - Eso es, estás demasiado lejos. La misión ha terminado. Sal de ahí.
+Speech_0018L=LAMBERT - Buen trabajo, Fisher, te queda poco tiempo para irte.
+
+[P_1_3_3OilRig_MachiDistract]
+Speech_0001L=SOLDADO 1 - ¿Lo ves? Sigue abierto.
+Speech_0003L=SOLDADO 2 - Lo juro, yo lo he cerrado.
+Speech_0004L=SOLDADO 1 - Seguro que sí. 
+Speech_0005L=SOLDADO 2 - ¡De verdad!
+Speech_0006L=SOLDADO 1 - ¿Lo ves? ¡Sigue abierto!
+Speech_0007L=SOLDADO 2 - ¡Lo juro! ¡Yo lo he cerrado!
+Speech_0008L=SOLDADO 1 - Seguro que sí.
+Speech_0009L=SOLDADO 2 - De verdad.
+
+[P_1_3_3OilRig_MachiWater]
+
+[P_1_3_3OilRig_PiotrInterrogation]
+Speech_0001L=FISHER - ¿Merece la pena arriesgarse?
+Speech_0002L=TÉCNICO - ¿Quién diablos eres tú? ¡Ah! (dolor)  
+Speech_0003L=FISHER - No me hagas más preguntas. Sólo responde y rápido.  
+Speech_0004L=TÉCNICO - Entiendo.
+Speech_0005L=FISHER - ¿Por qué arriesgarse a extraer manualmente datos de una zona en conflicto? 
+Speech_0006L=TÉCNICO - Era la única manera. Realizamos la codificación con una clave intransferible que se destruye al utilizarla.  
+Speech_0007L=FISHER - ¿De qué son los datos?
+Speech_0008L=TÉCNICO - Yo sólo soy un mensajero. No lo sé. Algo sobre un Arca.
+Speech_0009L=FISHER - ¿Qué es eso?
+Speech_0010L=TÉCNICO - No lo sé. Es lo que Nikoladze más quiere en este mundo.
+Speech_0011L=FISHER - ¿Adónde ibas a llevar el maletín?
+Speech_0012L=TÉCNICO - No lo sé. No lo iba a saber hasta que estuviera a bordo del barco que nos sacaría de aquí. Masse es un maniático del control.  
+Speech_0013L=FISHER - ¿Masse?
+Speech_0014L=TÉCNICO - Por favor, ¡no quiero que, ah! (dolor) Philip Masse. Es el jefe de programación de Nikoladze. 
+Speech_0015L=TÉCNICO - Juro que eso es todo lo que sé.
+Speech_0016L=TÉCNICO - Deberías matarme. Si no lo harán los hombres de Nikoladze.   
+
+[P_1_3_3OilRig_PostHubOthers]
+
+[P_1_3_3OilRig_PostHubOthers2]
+
+[P_1_3_3OilRig_PostHubTech]
+
+[P_1_3_3OilRig_SubspaceComm]
+Goal_0001L=Infíltrate en la refinería de petróleo.
+Goal_0002L=(null)
+Goal_0003L=Sigue al técnico mercenario.
+Goal_0004L=Sigue al técnico mercenario.
+Note_0005L=Evita ser descubierto por el técnico o su escolta a toda costa, antes de que use su clave de descodificación. Revelar tu presencia supondría fracasar la misión.
+
+[P_1_3_3OilRig_TopDudes]
+Speech_0007L=SOLDADO - ¡Alerta transmitida por Philip Masse! Están llegando aviones de guerra americanos.
+Speech_0001L=SOLDADO - ¡Informe a todos los hombres armados de la cubierta! ¡Los americanos ya están aquí!
+Speech_0002L=SOLDADO - ¡Nos están atacando! Hemos causado importantes daños en... (explosión estática)
+Speech_0003L=SOLDADO - ¡Son cazas americanos! ¡Se dirigen de nuevo hacia aquí! Informe del transporte de tropas. 
+Speech_0005L=SOLDADO - ¡Los americanos acaban de destruir el helicóptero de Piotr! ¡Llévale hasta el embarcadero para... (EXPLOSIÓN ESTÁTICA)
+

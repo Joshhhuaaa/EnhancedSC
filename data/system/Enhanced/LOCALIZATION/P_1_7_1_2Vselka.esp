@@ -1,0 +1,68 @@
+[P_1_7_1_2_BeforeCargo]
+
+[P_1_7_1_2_BottomThree]
+
+[P_1_7_1_2_BreachTeam]
+
+[P_1_7_1_2_BridgeLazies]
+
+[P_1_7_1_2_CargoGuys]
+Speech_0002L=SPETSNAZ 1 - Sigue habiendo sangre congelada en algunas paredes.
+Speech_0003L=SPETSNAZ 2 - ¿Estás tomando las pastillas?
+Speech_0004L=SPETSNAZ 1 - Me ayudan a dormir pero no evitan las pesadillas, ya sabes, matar a tantos y con tanta facilidad...
+Speech_0005L=SPETSNAZ 2 - Olvídate de ellos. Eran marineros y soldados, hombres acostumbrados a las armas. No debió pillarles de sorpresa morir así.
+
+[P_1_7_1_2_DormsTeam]
+
+[P_1_7_1_2_FirstPatrol]
+
+[P_1_7_1_2_Flashers]
+
+[P_1_7_1_2_GoodDorms]
+
+[P_1_7_1_2_Interro]
+Speech_0001L=FISHER - No hagas ninguna estupidez. Si pides ayuda, solo conseguirás morir en compañía.
+Speech_0002L=SPETSNAZ - De acuerdo.
+Speech_0003L=FISHER - ¿Qué estás haciendo con el submarino?
+Speech_0004L=SPETSNAZ - ¡No me hagas daño! ¡No quiero morir!
+
+[P_1_7_1_2_Kitchen]
+
+[P_1_7_1_2_LambertGoals]
+Goal_0039L=Desbloquea el acceso a los muelles inferiores.
+Goal_0040L=Desbloquea el acceso a los muelles inferiores.
+Goal_0018L=Introdúcete en el servidor central del Vselka.
+Goal_0019L=Accede al servidor del Vselka.
+Note_0042L=Los servidores del Vselka se encuentran en los muelles inferiores.
+Note_0043L=Los controles de acceso a los muelles inferiores se encuentran en el puente.
+Speech_0020L=LAMBERT - Fisher. Grímsdóttir necesita que entres en la sala de comunicaciones. En ella hay un servidor central en el que tendrás que entrar.
+Speech_0021L=FISHER - ¿Puedo saber para qué?
+Speech_0022L=LAMBERT - Siempre que no esperes que te responda. Es la naturaleza de la agencia. Sé bueno.
+Speech_0037L=LAMBERT - De acuerdo... Tenemos la señal. ¿Puedes seguirla, Grim?
+Speech_0038L=GRIMSDOTTIR - Podría incluso recibirla. Parece una señal de vídeo. Sí, allí.
+Speech_0025L=FISHER - ¿Lambert?
+Speech_0028L=LAMBERT - Fantástico. Fisher, es hora de irse.
+Note_0032L=Parece que el submarino se ha sumergido.
+Goal_0033L=Inicia la secuencia de lanzamiento del torpedo.
+Goal_0034L=Inicia la secuencia de lanzamiento del torpedo.
+Goal_0035L=Escapa del submarino por la trampilla del torpedo.
+Goal_0036L=Escapa del submarino.
+
+[P_1_7_1_2_PreControl]
+
+[P_1_7_1_2_TorpedoDefendA]
+
+[P_1_7_1_2_TorpedoDefendC]
+Speech_0001L=SPETSNAZ 1 - ¡Solicito refuerzos! 
+Speech_0002L=SPETSNAZ 2 - Recibido.
+
+[P_1_7_1_2_TorpedoGizmo]
+Speech_0001L=LAMBERT - ¡Cuidado, Fisher, se acerca alguien!
+Speech_0002L=FISHER - Pareces sorprendida.
+
+[P_1_7_1_2_Trapped]
+Speech_0001L=SPETSNAZ 1 - ¡Aquí estamos! ¿Dónde está el intruso?
+Speech_0002L=SPETSNAZ 2 - Shhh, tiene que andar cerca.
+Speech_0003L=SPETSNAZ 1 - ¿Qué has visto exactamente?
+Speech_0004L=SPETSNAZ 2 - Una sombra que no era proyectada por nada. Mantén los ojos bien abiertos.
+

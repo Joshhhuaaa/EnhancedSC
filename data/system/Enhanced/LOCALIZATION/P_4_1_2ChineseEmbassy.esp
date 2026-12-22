@@ -1,0 +1,82 @@
+[P_4_1_2_CEmb_Alley]
+
+[P_4_1_2_CEmb_AvoidTruckPatrol]
+
+[P_4_1_2_CEmb_FeirongGroup]
+Speech_0033L=FEIRONG - Dame tres días más. Podemos armar los dispositivos en uno y colocarlos en otro.|7.2|FEIRONG - Por supuesto, el Arca. Pero conoces los detalles.|13.0|FEIRONG - Tenemos que atacar juntos o de lo contrario, no podremos hacerlo.|20.3|FEIRONG - Nikoladze, escúchame. Porque tú nos revelarás.|26.4|FEIRONG - Eso es ridículo. ¿Cómo podrían estar escuchando?|31.6| FEIRONG - Estás paranoico, pero vale, de acuerdo.|35.5|FEIRONG - No, de acuerdo. Tendremos una conversación segura. Te volveré a llamar desde mi coche.
+Speech_0012L=FEIRONG - Claro que estoy preocupado por las escuchas.|2.7|FEIRONG - Son muy capaces.|5.4|FEIRONG - Por supuesto. ¿Cuántas veces será redirigida la señal?|11.0|FEIRONG - También creías que tu base en la península de Kola era ilocalizable.|17.2|FEIRONG - Comprendo la psicología de la guerra.|20.9|FEIRONG - Sí, sí. He presenciado muchas ejecuciones, pero nunca de americanos.|27.5|FEIRONG - Espera un segundo. Conductor, ¿a qué distancia estamos de Mouke Tsoe Bo?
+Speech_0047L=CONDUCTOR - A diez minutos, quizá más, pero hay que pasar por un control policial de camino.
+Speech_0043L=FEIRONG - No, no merece la pena tanta complicación. Veré las noticias como todo el mundo.|8.3|FEIRONG - Sí, es cierto.|14.0|FEIRONG - Eres un hombre malvado, señor Nikoladze.|17.3| FEIRONG - Espero que tu actuación vaya bien. Cuídate.
+Speech_0048L=FEIRONG - Dame tres días más. Podemos armar los dispositivos en uno y colocarlos en otro.|7.2|FEIRONG - Por supuesto, el Arca. Pero conoces los detalles.|13.0|FEIRONG - Tenemos que atacar juntos o de lo contrario, no podremos hacerlo.|20.3|FEIRONG - Nikoladze, escúchame. Porque tú nos revelarás.|26.4|FEIRONG - Eso es ridículo. ¿Cómo podrían estar escuchando?|31.6|FEIRONG - Estás paranoico, pero vale, de acuerdo.|35.5|FEIRONG - No, de acuerdo. Tendremos una conversación segura. Te volveré a llamar desde mi coche.
+Speech_0049L=FEIRONG - Claro que estoy preocupado por las escuchas.|2.7|FEIRONG - Son muy capaces.|5.4|FEIRONG - Por supuesto. ¿Cuántas veces será redirigida la señal?|11.0|FEIRONG - También creías que tu base en la península de Kola era ilocalizable.|17.2|FEIRONG - Comprendo la psicología de la guerra.|20.9|FEIRONG - Sí, sí. He presenciado muchas ejecuciones, pero nunca de americanos.|27.5|FEIRONG - Espera un segundo. Conductor, ¿a qué distancia estamos de Mouke Tsoe Bo?
+Speech_0050L=CONDUCTOR - A diez minutos, quizá más, pero hay que pasar por un control policial de camino.
+Speech_0051L=FEIRONG - No, no merece la pena tanta complicación. Veré las noticias como todo el mundo.|8.3|FEIRONG - Sí, es cierto.|14.0|FEIRONG - Eres un hombre malvado, señor Nikoladze.|17.3| FEIRONG - Espero que tu actuación vaya bien. Cuídate.
+
+[P_4_1_2_CEmb_FeirongGuards]
+
+[P_4_1_2_CEmb_FollowTruck]
+
+[P_4_1_2_CEmb_Frances1]
+Speech_0005L=FRANCES - Salta atrás, tenemos que irnos.
+Speech_0006L=FRANCES - Sujétate.
+
+[P_4_1_2_CEmb_FrancesCasualty]
+
+[P_4_1_2_CEmb_GateFlag]
+
+[P_4_1_2_CEmb_GateTalk]
+Speech_0001L=SOLDADO 1 - ¡Hola!
+Speech_0002L=SOLDADO 2 - Eh, soy yo otra vez.
+Speech_0003L=SOLDADO 1 - ¿Puedo ver sus papeles?
+Speech_0004L=SOLDADO 2 - Ya es la séptima vez esta noche. ¿No podemos darles un respiro a los papeles?
+Speech_0005L=SOLDADO 1 - Este protocolo proviene directamente de Feirong. Déjeme ver su identificación. Gracias. La autorización tardará solo unos minutos.
+Speech_0010L=SOLDADO 1 - Muy bien, todo listo. Que pase una buena noche.
+
+[P_4_1_2_CEmb_LimoLoop]
+
+[P_4_1_2_CEmb_LimoSetFlags]
+
+[P_4_1_2_CEmb_MapStartGoals]
+Goal_0001L=Sigue al camión del almacén a la embajada
+Goal_0002L=Sigue al camión del almacén a la embajada
+Goal_0003L=Reúnete con el contacto de la agencia.
+Goal_0004L=Reúnete con el contacto de la agencia.
+Goal_0005L=Coge info. de la embajada con el micro láser.
+Goal_0006L=Coge info. de la embajada con el micro láser.
+Goal_0007L=Cualquier baja en la embajada supondrá fracasar en la misión.
+Goal_0008L=Cualquier baja en la embajada supondrá fracasar en la misión.
+Note_0009L=El contacto de la CIA está detrás de un gran símbolo rojo.
+
+[P_4_1_2_CEmb_WaitECS001]
+
+[P_4_1_2_CEmb_WTF]
+Speech_0001L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? La misión ha acabado.  
+Speech_0039L=LAMBERT - Hay que ser precavido, Fisher. Si encuentras a Nikoladze ahí dentro, prepárate para luchar. Tal vez entremos en guerra y puedes tener opciones de conseguir nuestra victoria antes de que comience.
+Speech_0040L=FISHER - ¿Hay algo que yo no sepa?
+Speech_0041L=LAMBERT - Esto es todo lo que necesitas saber: si encuentras a Nikoladze ahí dentro, prepárate para luchar. Un paso en falso podría provocar la guerra. Si alguien de la embajada hace saltar las alarmas, te sacaremos de allí, la misión habrá acabado.
+Goal_0042L=Una alarma supondrá fracasar en la misión.
+Goal_0043L=(null)
+Goal_0028L=Sigue a Kong Feirong hasta su coche e intercepta su conversación con el micrófono láser.
+Goal_0035L=Sigue a Feirong al coche y usa el micro láser
+Goal_0029L=Ocúltate y no despiertes sospechas hasta que se haya oído la conversación.
+Goal_0036L=(null)
+Speech_0008L=LAMBERT - Dios mío, Fisher, es el General Kong Feirong. 
+Speech_0009L=FISHER - Dios mío, ¿quién es ése?
+Speech_0010L=LAMBERT - Fue el Presidente de la comisión militar central de China hasta el 2001. Un pez gordo del Ejército popular de liberación.
+Speech_0013L=FISHER - Que un General chino esté hablando con Nikoladze no puede ser bueno.
+Speech_0014L=LAMBERT - Lo que vaya a decir cuando esa conversación se reanude es nuestra principal prioridad. Es hora de hacerse invisible. Si alguien te ve, la misión habrá acabado.
+Goal_0030L=Reúnete con Coen para ir a Mouke Tsoe Bo Meats.
+Goal_0037L=Reúnete con Coen.
+Speech_0017L=LAMBERT - Van a ejecutar a los soldados.
+Speech_0018L=FISHER - Eso parece.
+Speech_0019L=LAMBERT - Tienes que detenerles. Reúnete con Coen. Yo le daré las coordinadas para Mooke...
+Speech_0020L=FISHER - Mouke Tsoe Bo. 
+Speech_0021L=LAMBERT - De acuerdo.
+Speech_0022L=FISHER - "Coto de caza favorable". 
+Speech_0023L=LAMBERT - Maldita sea, se acabó la sutileza. Tengo que contactar con la Junta de Jefes, a ver si esto es la guerra.
+Speech_0025L=LAMBERT - Oh, Dios mío. No podremos solucionar esto. Creo que esto significa la guerra. La misión ha terminado, Fisher. Que Dios nos ayude.
+Speech_0038L=LAMBERT - ¿Qué demonios ha sido eso? Sólo teníamos una oportunidad y la has echado a perder. La misión ha acabado. Que Dios nos ayude, esto podría ser la guerra. La misión ha acabado.
+Speech_0044L=LAMBERT - Maldita sea, Fisher, ese camión era tu única opción para entrar sigilosamente en la embajada.
+Speech_0045L=FISHER - Así que entro haciendo ruido.
+Speech_0046L=LAMBERT - De ninguna manera. La misión ha acabado. Lárgate de ahí.
+

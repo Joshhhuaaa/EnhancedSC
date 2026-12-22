@@ -1,0 +1,101 @@
+[P_4_1_1_CEmb_Alley]
+
+[P_4_1_1_CEmb_CIAContact]
+Speech_0013L=FISHER - Hace un luminoso y frío día de abril.
+Speech_0001L=CONTACTO - Bien, bien. Toma esto, ¿de acuerdo?
+Speech_0002L=CONTACTO - Llegas tarde, pero estás aquí. Vale, hay que hacer esto rápido.
+Speech_0003L=FISHER - Adelante.
+Speech_0004L=CONTACTO - El mapa te mostrará el despacho del general en el patio.
+Speech_0005L=FISHER - Creía que era el despacho de un embajador.
+Speech_0006L=CONTACTO - Lo era, pero algún general chino lo ha estado usando.|2.9|CONTACTO - Lo verás tú mismo. Entrarás en el recinto de la embajada por la entrada de servicio trasera.
+Speech_0007L=FISHER - ¿Hay una puerta?
+Speech_0008L=CONTACTO - Sí, pero en unos instantes pasará un camión de mercancías.|3.2|CONTACTO - Puedes infiltrarte cuando pase, pero solo tendrás una oportunidad para hacerlo.
+Goal_0022L=Sigue al camión del almacén a la embajada
+Goal_0023L=Sigue al camión del almacén a la embajada
+Speech_0009L=FISHER - Buen trabajo.
+Speech_0010L=CONTACTO - Soy muy bueno en mi trabajo. Vale, adiós.
+Speech_0014L=FISHER - ¿Quién es este general chino?
+Speech_0015L=CONTACTO - No lo sé, pero se ha traído un batallón entero con él.
+Speech_0016L=FISHER - ¿Qué saben los de aquí?
+Speech_0017L=CONTACTO - Las cosas no van muy bien. Hemos aprendido a no hacer preguntas.
+Speech_0018L=CONTACTO - Me quedaré aquí. No quiero que me pillen por violar el toque de queda.
+Speech_0019L=CONTACTO - Por favor, vete. Cuanto más hablemos, más peligro corremos.
+
+[P_4_1_1_CEmb_ContactLeaving]
+
+[P_4_1_1_CEmb_Frances1]
+Speech_0012L=FRANCES - Bien amigo, estamos aquí.
+Speech_0013L=FRANCES - Esto es lo más cerca que nos podemos aproximar con seguridad al vehículo.|2.5|FRANCES - No tengo palabras para explicar lo delicada que es esta misión; no podemos tener ni una sola baja.
+Speech_0014L=FISHER - No habrá problemas.
+Speech_0015L=FRANCES - Lambert te dará la posición para nuestro contacto cuando nos aproximemos.|3.3|FRANCES - Ha tenido que permanecer en movimiento para evitar ser detectado.
+Speech_0016L=FISHER - Te encontraré cuando acabe el trabajo.
+Speech_0017L=FRANCES - Buena suerte. Y mi pésame por el Teniente Wilkes.|3.2|FRANCES - Tengo entendido que era un buen hombre.
+Speech_0018L=FISHER - Te encontraré cuando acabe el trabajo.
+Speech_0009L=FRANCES - Espero que nos llevemos bien.|1.3|FRANCES - Tu perfil en el Fort indicaba que no deberías tener problemas trabajando con una mujer.
+Speech_0010L=FISHER - Eso no me preocupa. No saques a relucir otra vez a Wilkes. 
+Speech_0011L=FRANCES - Uh, vale, vale. Buena suerte.
+
+[P_4_1_1_CEmb_GameOver]
+Speech_0001L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? La misión ha acabado.
+
+[P_4_1_1_CEmb_Lambert1]
+Note_0027L=El contacto de la CIA está detrás de un gran símbolo rojo.
+Goal_0028L=Reúnete con el contacto de la agencia.
+Goal_0029L=Reúnete con el contacto de la agencia.
+Goal_0030L=Coge info. de la embajada con el micro láser.
+Goal_0031L=Coge info. de la embajada con el micro láser.
+Goal_0032L=Cualquier baja en la embajada supondrá fracasar en la misión.
+Goal_0033L=(null)
+Speech_0003L=LAMBERT - Tu contacto ya está en posición. Nuestro hombre está en Burma o en Myanmar. 
+Speech_0005L=FISHER - Da igual. ¿Dónde puedo encontrarle?
+Speech_0007L=LAMBERT - En un tejado a unas manzanas de la embajada. Dice que está bajo una gran señal roja. Responderá a la contraseña: "Un luminoso y frío día de Abril".
+Speech_0011L=LAMBERT - Hemos actualizado tu SATÉLITE OPERACIONAL. Para ser claros: si matas a alguien, la misión se habrá acabado. Si metes la pata...
+Speech_0017L=FISHER - Buscaré un refugio y rezaré unas oraciones.
+Speech_0018L=LAMBERT - Me alegro de que lo entiendas. Compórtate.
+
+[P_4_1_1_CEmb_StopBreak]
+Speech_0002L=SOLDADO 1 - ¡Eh, Pong! Me he enterado de lo del niño al que disparaste.
+Speech_0005L=SOLDADO 2 - Estaba violando el toque de queda, así son las reglas.
+Speech_0003L=SOLDADO 1 - ¡Qué pocos escrúpulos! ¡Nos vemos en el almacén!
+Speech_0004L=SOLDADO 2 - Allí nos veremos.
+
+[P_4_1_1_CEmb_TempIntro]
+
+[P_4_1_1_CEmb_WaitECS005]
+
+[P_4_1_1_CEmb_ZetsGoToNextLevel]
+
+[P_4_1_1CEmb_Sewer]
+Speech_0001L=SOLDADO 1 - ¿Crees que los americanos picarán?
+Speech_0038L=SOLDADO 2 - No tienen más opción. No estamos poniéndoles el anzuelo, los estamos pescando con dinamita.
+Speech_0002L=SOLDADO 1 - ¿Dinamita nuclear?
+Speech_0003L=SOLDADO 2 - América es un pez gordo.
+Speech_0033L=SOLDADO 1 - Espero que el general tenga valor para seguir con esto.
+Speech_0039L=SOLDADO 2 - El general se dejaría la piel por el Imperio.
+Speech_0034L=SOLDADO 3 - Y no es muy inteligente cuestionarle.
+Speech_0035L=SOLDADO 1 - ¿Quién le está cuestionando? He llegado hasta aquí, le seguiría hasta mi tumba.
+Speech_0036L=SOLDADO 2 - Yo también le seguiría hasta su tumba.
+Speech_0037L=SOLDADO 3 - Yo también.
+Speech_0010L=SOLDADO 1 - Aunque los georgianos son otra historia.
+Speech_0011L=SOLDADO 2 - Nikoladze es un gran hombre.
+Speech_0012L=SOLDADO 1 - Sí, por supuesto. ¿Pero sus delegados?
+Speech_0013L=SOLDADO 2 - Yo podría prescindir de los coroneles.
+Speech_0014L=SOLDADO 3 - ¿Y qué pasa con Grinko?
+Speech_0015L=SOLDADO 1 - ¡Me da miedo!
+Speech_0016L=SOLDADO 2 - A mí también.
+Speech_0017L=SOLDADO 1 - Ese tío tiene ojos de reptil.
+Speech_0018L=SOLDADO 3 - Es un buen soldado. Será un sacrificio excelente.
+Speech_0019L=SOLDADO 1 - ¿Sacrificio?
+Speech_0020L=SOLDADO 3 - Sí.
+Speech_0021L=SOLDADO 1 - No entiendo.
+Speech_0022L=SOLDADO 3 - No creo que podamos derrotar a los americanos.
+Speech_0023L=SOLDADO 2 - ¿Y qué pasa con el Arca? ¿Qué pasa con el dispositivo del general? Tenemos...
+Speech_0024L=SOLDADO 3 - Por supuesto, podemos hacerles daño, pero América se ha extendido demasiado. Nunca podríamos romper todas las células.
+Speech_0025L=SOLDADO 1 - Otra vez no.
+Speech_0026L=SOLDADO 2 - ¿Qué?
+Speech_0027L=SOLDADO 1 - Tang tiene esta teoría sobre los restaurantes de comida rápida y los parques de atracciones.
+Speech_0028L=SOLDADO 3 - Son la versión americana de las células terroristas.
+Speech_0029L=SOLDADO 1 - Ya sabes, pequeños, bien distribuidos, independientes, de alta tecnología, centros coordinados de propaganda.
+Speech_0030L=SOLDADO 2 - ¡Qué listo eres!
+Speech_0031L=SOLDADO 3 - Ya verás, podemos matar a sus soldados y destruir sus capitales, pero nunca acabaremos con sus puestos de hamburguesas.
+Speech_0032L=SOLDADO 1 - Por eso odio tanto patrullar con Tang...

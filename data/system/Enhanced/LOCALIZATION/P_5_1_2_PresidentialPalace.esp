@@ -1,0 +1,192 @@
+[P_5_2_CourtyardAfterShot]
+
+[P_5_2_CSToNiko]
+
+[P_5_2_DoorOpened]
+
+[P_5_2_EmissionOne]
+Speech_0001L=GUARDIA - Un intruso, un americano, un espía anda suelto por el edificio. Todas las tropas en alerta máxima.
+
+[P_5_2_EmissionThree]
+Speech_0002L=GUARDIA - Que todas las tropas busquen al espía americano; hay que capturarle o matarle a toda costa.
+
+[P_5_2_EmissionTwo]
+Speech_0001L=GUARDIA - El americano lleva datos vitales para la seguridad de nuestra nación. Su captura o su muerte es nuestra obligación más importante.
+
+[P_5_2_GoalUpdate]
+Goal_0023L=Mata a Kombayn Nikoladze.
+Goal_0024L=Mata a Kombayn Nikoladze.
+Speech_0008L=LAMBERT - Fisher. No podemos dejar escapar a Nikoladze. 
+Speech_0009L=FISHER - ¿Crees que sabe dónde está el Arca?
+Speech_0010L=LAMBERT - Sí. No podemos dejarle vivir con esa información.
+Speech_0014L=LAMBERT - Dios mío, Fisher, menuda locura. No sé qué decir. Sal de ahí, la misión ha terminado.
+
+[P_5_2_InterceptedBetray]
+Speech_0001L=ÉLITE - ... traicionado! ¡Nos han traicionado! ¡Los hombres de Cristavi han abierto fuego! ¡Necesitamos re...!
+
+[P_5_2_InterceptedComm]
+Speech_0001L=ÉLITE - Hemos llegado a la biblioteca, Nikoladze está dentro. Todo el mundo en alerta, vamos a recuperar el Arca. Preparaos para salir de aquí.
+
+[P_5_2_KitchenSweep]
+Speech_0002L=GUARDIA - La cocina y el comedor están limpios, el asesino se ha esfumado.
+
+[P_5_2_LevelOBJS]
+Goal_0001L=Recupera el archivo del interrogatorio del Arca, la grabación del interrogatorio realizado por agentes georgianos que representan a Cristavi, el actual Presidente georgiano. El archivo contiene un interrogatorio a un mercenario de alto rango de Nikoladze, que posiblemente revele la identidad del "Arca".
+Goal_0002L=Recupera el archivo del Arca.
+Goal_0003L=Usa la retina de Nikoladze para desbloquear la caja de seguridad de la cámara de la biblioteca.
+Goal_0004L=Abre la caja con la ayuda de Nikoladze.
+Goal_0005L=Consigue el Arca de la caja de seguridad que está en una cámara de la biblioteca.
+Goal_0006L=Consigue el Arca.
+Goal_0007L=Si Nikoladze muere antes de haber recuperado el Arca, la misión habrá fracasado.
+Goal_0008L=Objetivos secundarios pendientes.
+Note_0009L=El sucesor de Nikoladze, el presidente Varlam Cristavi, se aloja en el palacio. La muerte del presidente Cristavi supondrá fracasar en la misión.
+Note_0010L=El código de la puerta de la biblioteca es 66768.
+
+[P_5_2_LibraryAssault]
+
+[P_5_2_LibraryWelcomeComitee]
+Speech_0001L=ÉLITE - ¡Tenemos un intruso! Una especie de comando americano. ¡Meted a Nikoladze en la cámara acorazada, que no se levante hasta que solucionemos esto! 
+
+[P_5_2_NikoBehavior]
+Speech_0001L=(null)
+Speech_0032L=(null)
+Speech_0006L=(null)
+Speech_0028L=(null)
+Speech_0029L=(null)
+Speech_0030L=(null)
+Speech_0031L=(null)
+Speech_0003L=LAMBERT - ¿Qué demonios ha sido eso, Fisher?
+Speech_0004L=FISHER - He matado a Kombayn Nikoladze.
+Speech_0005L=LAMBERT - Ya lo veo. Ya no podremos conseguir el Arca. La misión ha terminado. Sal de ahí.
+Speech_0033L=(null)
+Speech_0034L=(null)
+Speech_0035L=(null)
+Note_0033L=El presidente Cristavi ha concedido gafas de visión nocturna a las Fuerzas de élite encargadas de capturar a Nikoladze y recuperar el Arca.
+Speech_0011L=(null)
+Speech_0012L=(null)
+Speech_0013L=(null)
+Speech_0014L=(null)
+Speech_0015L=(null)
+Speech_0016L=(null)
+Speech_0017L=(null)
+Speech_0018L=(null)
+Speech_0019L=(null)
+Speech_0020L=(null)
+Speech_0021L=(null)
+Speech_0022L=(null)
+Speech_0023L=(null)
+Speech_0024L=(null)
+Speech_0025L=(null)
+Speech_0026L=(null)
+Speech_0007L=LAMBERT - No hables, Fisher. Estamos preparando un apagón para dentro de cinco segundos. Está casi hecho.
+Speech_0027L=(null)
+Speech_0036L=NIKOLADZE - ¿Le has matado?
+Speech_0037L=NIKOLADZE - Dios mío, ¿quién eres?
+Speech_0038L=NIKOLADZE - ¿Qué estás haciendo? ¿Qué quieres de mí?
+Speech_0039L=NIKOLADZE - ¿Eres americano? ¿Has venido a matarme?
+Speech_0040L=NIKOLADZE - Dime algo, maldita sea. Puedo darte lo que quieras. Deja que me vaya.
+Speech_0041L=NIKOLADZE - ¿Qué quieres? ¿Qué quieres de mí?
+Speech_0042L=NIKOLADZE - ¡Vale! ¡Esperaremos en silencio! ¡Sin mi ayuda eres hombre muerto!
+Speech_0043L=ÉLITE - ¡Que nadie se mueva!
+Speech_0044L=ÉLITE - ¡Arriba las manos!
+Speech_0045L=ÉLITE - ¡Que nadie se mueva! ¡Que nadie se mueva!
+Speech_0046L=ÉLITE - Kombayn Nikoladze. ¿Y quién es tu amigo? ¿Un americano?
+Speech_0047L=NIKOLADZE - Pregúntaselo.
+Speech_0048L=ÉLITE - Vas a darnos el Arca.
+Speech_0049L=NIKOLADZE - Yo no soy Dios.
+Speech_0050L=ÉLITE - ¡Vas a darnos el Arca!
+Speech_0051L=NIKOLADZE - Sinceramente, no sabes de qué estás hablando.
+Speech_0052L=ÉLITE - Cristavi sabe que es una bomba nuclear portátil y sabe que la tienes tú.
+Speech_0053L=NIKOLADZE - Qué listo. ¿Y sabe que ya está en América?
+Speech_0054L=ÉLITE - ¿Qué?
+Speech_0055L=NIKOLADZE - El arca no está aquí.
+Speech_0056L=ÉLITE - ¡Sigue hablando!
+Speech_0057L=NIKOLADZE - Lo único que queda en esta cámara acorazada es la llave de activación.|3.7|NIKOLADZE - La bomba se encuentra en América.|6.5|NIKOLADZE - Si Cristavi garantiza mi libertad, le diré dónde puede encontrar el Arca.
+Speech_0058L=ÉLITE - ¡Danos la llave de activación!
+Speech_0059L=NIKOLADZE - El espía tiene la llave. Este americano.|2.9|NIKOLADZE - Tendrás que pedírsela a él.|4.9|NIKOLADZE - Puedo decirte dónde está,|6.5|NIKOLADZE - pero solo con la condición de que yo consiga la libertad.
+Speech_0060L=ÉLITE - De acuerdo. Vosotros dos escoltad al señor Nikoladze fuera de la biblioteca. Tú. ¿Quién eres tú?
+Speech_0061L=ÉLITE - Tú. ¿Quién eres tú?
+Speech_0062L=ÉLITE - Danos la llave del Arca.|2.0|ÉLITE - Puedes dármela, o te la puedo arrancar de tu cadáver.|6.7| ÉLITE - Tienes cinco segundos para decidirte.|9.6|ÉLITE - Cuatro segundos.|11.4|ÉLITE - Tres. Dos.
+
+[P_5_2_NikoCrisCurtain]
+Speech_0023L=LAMBERT - Te lo voy a dejar muy claro. Dispara a Nikoladze desde aquí. Hazlo ahora mismo y no falles. No tendrás otra oportunidad como ésta.
+Speech_0025L=(null)
+Speech_0026L=(null)
+Speech_0027L=(null)
+Speech_0028L=(null)
+Speech_0029L=(null)
+Speech_0030L=(null)
+Speech_0031L=(null)
+Speech_0032L=(null)
+Speech_0033L=(null)
+Speech_0034L=(null)
+Speech_0035L=(null)
+Speech_0036L=(null)
+Speech_0037L=(null)
+Speech_0038L=(null)
+Speech_0039L=(null)
+Speech_0040L=(null)
+Speech_0041L=(null)
+Speech_0042L=(null)
+Speech_0043L=(null)
+Speech_0044L=(null)
+Speech_0045L=(null)
+Speech_0001L=LAMBERT - Buen trabajo, Fisher. Hay que salir de ahí. Los datos que llevas son los últimos.
+Speech_0008L=FISHER - ¿Los últimos de qué?
+Speech_0009L=LAMBERT - De la amenaza de Nikoladze contra Estados Unidos. Nuestra principal prioridad ahora mismo es mantener alejada de las manos enemigas la información que llevas contigo. El Osprey te espera.
+Goal_0002L=Reúnete con el Osprey para la extracción.
+Goal_0022L=Vete al punto de extracción.
+Speech_0010L=GUARDIA 1 - ¡Disparos en el despacho de Cristavi! 
+Speech_0011L=GUARDIA 2 - ¿Cuál es la situación de Cristavi? 
+Speech_0012L=GUARDIA 3 - ¡Proteged al Presidente Cristavi!
+Speech_0013L=GUARDIA 1 - ¡Llevad al Presidente a un lugar seguro!
+Speech_0014L=GUARDIA 4 - (ESTÁTICO) ...asesino en el palacio. Necesitamos a todos los hombres... (ESTÁTICO)
+Speech_0015L=GUARDIA 4 - (ESTÁTICO) ...posiblemente múltiples tiradores.
+Speech_0024L=GUARDIA 3 - Orden directa del Presidente Cristavi, encontrad al asesino.
+Speech_0016L=GUARDIA 3 - (ESTÁTICO) ...que el tirador no salga del palacio.
+Speech_0017L=GUARDIA 3 - (ESTÁTICO) ...fuerza letal. El asesino es la máxima prioridad.
+Speech_0018L=ÉLITE 1 - ¿Dónde está Nikoladze? ¿Quién está protegiendo a Nikoladze?
+Speech_0019L=ÉLITE 2 - (ESTÁTICO) ...información no confirmada de que han disparado a Nikoladze...(ESTÁTICO)
+Speech_0020L=ÉLITE 3 - ¡Nikoladze está muerto! Repito, ¡Nikoladze ha caído! 
+Speech_0021L=ÉLITE 1 - (ESTÁTICO) ...buscad al asesino.  
+Speech_0005L=LAMBERT - Oh, mierda. Fisher, has matado al georgiano equivocado. Ése era Varlam Cristavi. La misión ha terminado, sal de ahí.
+Speech_0046L=NIKOLADZE - Hace apenas un mes.
+Speech_0047L=CRISTAVI - Cuesta creerlo. ¿Tendrás vía libre cuando acabemos?
+Speech_0048L=NIKOLADZE - ¡Ya me esfumé una vez! ¡Puedo volver a hacerlo sin problemas!
+Speech_0049L=CRISTAVI - Bien.|0.3|CRISTAVI - No quiero que los americanos se pongan a curiosear|3.5|CRISTAVI - hasta que el Arca esté a salvo.
+Speech_0050L=NIKOLADZE - Por supuesto.
+Speech_0051L=CRISTAVI - Hazlo rápido, no puedes quedarte mucho tiempo.
+Speech_0052L=NIKOLADZE - No te preocupes, en cuanto llegue mi escolta me marcharé,|3.0|NIKOLADZE - siempre y cuando lleguemos a un entendimiento acerca del Arca.
+Speech_0053L=CRISTAVI - Por supuesto, no pienses que subestimo el valor de un arma|3.7|CRISTAVI - cuyos creadores no pueden admitir que existe.
+Speech_0054L=NIKOLADZE - ¿Me permites uno de tus puros?
+Speech_0055L=CRISTAVI - Por favor, Nikoladze, al fin y al cabo, el bote era tuyo.
+Speech_0056L=NIKOLADZE - Gracias.|1.4|NIKOLADZE - ¿Y en cuánto calculas el valor de un aliado|3.9|NIKOLADZE - que tus enemigos no pueden demostrar que está muerto?
+Speech_0057L=CRISTAVI - ¡No pretendo hacerme enemigo de los americanos!
+Speech_0058L=NIKOLADZE - ¿Entonces mantendrás el Arca como una amenaza contra tus amigos?
+Speech_0059L=CRISTAVI - Nunca he considerado a los americanos mis amigos, como mucho vecinos.
+Speech_0060L=NIKOLADZE - ¿Qué es eso que ellos dicen? ¿Las armas nucleares son buenos vecinos?
+Speech_0061L=CRISTAVI - (risas)
+Speech_0062L=NIKOLADZE - Ya conoces mis condiciones.|1.9|NIKOLADZE - Pasaje seguro y dólares americanos. La cifra está delante de ti.
+Speech_0063L=CRISTAVI - ¡Sí, trato hecho! ¡Tendrás tu dinero!
+Speech_0064L=NIKOLADZE - Entonces yo me voy.|2.0|NIKOLADZE - Te daré las coordenadas del Arca cuando el dinero esté en mi cuenta.
+Speech_0065L=CRISTAVI - De acuerdo, tu compañía es un placer, pero espero que no volvamos a encontrarnos.
+Speech_0066L=NIKOLADZE - En esta vida no. Buena suerte.
+
+[P_5_2_NikoInterro]
+Speech_0001L=FISHER - Háblame del Arca.
+Speech_0002L=NIKOLADZE - Deja que me vaya. ¡Puedo hacerte rico!
+Speech_0003L=FISHER - Sé lo que es. Quiero saber de dónde proviene.
+Speech_0004L=NIKOLADZE - ¡Esto no te lleva a ninguna parte!
+Speech_0005L=FISHER - ¿Qué vas a hacer con ella?
+Speech_0006L=NIKOLADZE - ¿Con qué?
+Speech_0007L=FISHER - Con el Arca, ¿dónde vas a detonarla?
+Speech_0008L=NIKOLADZE - Mátame o déjame marchar, lo que estás haciendo ya no sirve de nada.
+Speech_0009L=FISHER - ¡Háblame del Arca!
+Speech_0010L=NIKOLADZE - Eso es pueril. No voy a hablar más.
+
+[P_5_2_SamCantMove]
+
+[P_5_2_TempOutro]
+
+[P_5_2_ZeLastEchelonGamePattern]
+

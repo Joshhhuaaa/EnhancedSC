@@ -1,0 +1,65 @@
+[P_2_2_1_Ktech_BridgeAIDialog]
+Speech_0001L=MAFIOSO 1 - Tienes sangre en los zapatos.
+Speech_0002L=MAFIOSO 2 - Y yo. 
+Speech_0003L=MAFIOSO 1 - Este trabajo es terrible.  
+Speech_0004L=MAFIOSO 2 - La orden provenía directamente de Grinko. 
+Speech_0005L=MAFIOSO 1 - Sí. Si no le temiese como a la peste, me habría ido hace tiempo.
+Speech_0006L=MAFIOSO 2 - Él me dijo que pensara en ellos como si fueran ovejas. Dice que estamos "reduciendo el rebaño".  
+Speech_0007L=MAFIOSO 1 - Hm.
+
+[P_2_2_1_Ktech_Communications]
+Goal_0023L=Infíltrate en Kalinatek.
+Goal_0024L=Infíltrate en Kalinatek.
+Goal_0020L=Busca a Ivan antes de que lo mate la Mafia.
+Goal_0025L=Busca a Ivan antes de que lo mate la Mafia.
+Goal_0021L=Usa el sistema contra incendios de Kalinatek para abrir las puertas que cercan a Ivan.
+Goal_0026L=Abre las puertas que cercan a Ivan.
+Speech_0001L=LAMBERT - Fisher, tu misión se centra en un hombre llamado Iván. Cuando Grímsdóttir accedió al servidor de Kalinatek, los mercenarios de Nikoladze se asustaron. Se están largando, borrando cualquier rastro de su presencia, incluyendo a Iván y sus camaradas.
+Speech_0002L=FISHER - ¿Quién es Iván?
+Speech_0003L=LAMBERT - Uno de los secuaces de Nikoladze. Un programador.
+Speech_0004L=FISHER - ¿Están matando a sus propios hombres?
+Speech_0005L=LAMBERT - No hay ninguna duda. Recemos para que lo encuentres antes de que acaben con él. Más detalles en tu OPSAT.
+
+[P_2_2_1_Ktech_DeadKeyTech]
+Speech_0001L=MAFIOSO 1 - ¿Estás seguro de que está muerto?
+Speech_0002L=MAFIOSO 2 - Venga, pero si puedes verle los sesos. Claro que está muerto.
+Speech_0003L=MAFIOSO 1 - ¿Y qué pasa con la cosa esa de descodificación?
+Speech_0004L=MAFIOSO 2 - ¿La clave?  
+Speech_0005L=MAFIOSO 1 - Sí, la clave de descodificación
+Speech_0006L=MAFIOSO 2 - La conseguí, está destruida. Vámonos.
+
+[P_2_2_1_Ktech_InterceptedComms]
+Speech_0001L=MAFIOSO 1 - La zona oeste de la quinta planta está despejada. Vamos a la sexta.
+Speech_0002L=MAFIOSO 2 - ¿Cuántas claves de descodificación has recuperado?
+Speech_0003L=MAFIOSO 1 - Esta es la séptima.
+Speech_0004L=MAFIOSO 1 - La zona este de la cuarta planta está despejada, y recuperadas tres claves de descodificación.
+Speech_0005L=MAFIOSO 2 - ¿Y los archivos del Arca?
+Speech_0006L=MAFIOSO 1 - Destruidos, todos ellos.
+Speech_0007L=MAFIOSO 2 - Gracias a Dios. Asegúrate de dejar los cuerpos donde el fuego los alcance.
+Speech_0008L=MAFIOSO 1 - Por supuesto.
+
+[P_2_2_1_Ktech_IntroCinematic]
+Speech_0009L=WILKES - Esto es todo lo que podemos aproximarnos. ¿Seguro que te gustan los detalles? Esto de última hora me fastidia.
+Speech_0010L=FISHER - Me lo imaginaba.
+Speech_0011L=WILKES - Vale, ten cuidado.
+Speech_0012L=FISHER - Ya tengo una madre, Wilkes.
+
+
+Speech_0013L=LAMBERT - Dios mío, Fisher, ¿te has vuelto loco? La misión ha acabado.
+Speech_0014L=WILKES - Esto es todo lo que podemos aproximarnos. ¿Seguro que te gustan los detalles? Esto de última hora me fastidia.
+Speech_0015L=FISHER - Me lo imaginaba.
+Speech_0016L=WILKES - Vale, ten cuidado.
+Speech_0017L=FISHER - Ya tengo una madre, Wilkes.
+
+[P_2_2_1_Ktech_IntroGuard]
+
+[P_2_2_1_Ktech_MetalDetectorAmbush]
+
+[P_2_2_1_Ktech_WelcomeParty]
+Speech_0002L=MAFIOSO 1 - ...la semana pasada fueron las torretas, y esta las minas.
+Speech_0003L=MAFIOSO 2 - Así que utilizo las herramientas que me dan.
+Speech_0004L=MAFIOSO 1 - No te obsesiones. 
+Speech_0005L=MAFIOSO 2 - Tienes que admitir que son geniales.
+Speech_0006L=MAFIOSO 1 - Sí, pero si colocamos demasiadas, será peligroso.
+Speech_0007L=MAFIOSO 2 - Se supone que tienen que serlo. Son minas, por el amor de Dios.
+

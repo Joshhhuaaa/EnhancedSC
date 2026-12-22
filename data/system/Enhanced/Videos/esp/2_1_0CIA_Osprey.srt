@@ -1,0 +1,163 @@
+1
+00:00:07,960 --> 00:00:09,650
+FISHER - ¿Cuánto va a tardar esto?
+
+2
+00:00:09,720 --> 00:00:12,355
+WILKES - Tu hija al teléfono.
+Encriptación en marcha.
+
+3
+00:00:12,425 --> 00:00:13,628
+GRIMSDOTTIR - ¡Demonios!
+
+4
+00:00:13,698 --> 00:00:14,951
+FISHER - ¿Qué pasa, Grim?
+
+5
+00:00:15,021 --> 00:00:17,150
+GRIMSDOTTIR - Son los datos de la torre.
+
+6
+00:00:17,220 --> 00:00:21,470
+GRIMSDOTTIR - Es imposible que sepan tanto
+sin un infiltrado en la CIA.
+
+7
+00:00:21,540 --> 00:00:22,890
+WILKES - Fisher, ya puedes.
+
+8
+00:00:25,600 --> 00:00:26,430
+SARAH - ¿Papá?
+
+9
+00:00:26,500 --> 00:00:28,594
+FISHER - Sarah, hola.
+SARAH - ¿Dónde estás?
+
+10
+00:00:28,664 --> 00:00:29,944
+FISHER - De camino a casa.
+
+11
+00:00:30,014 --> 00:00:32,230
+SARAH - Esperaba tu llamada
+la semana pasada.
+
+12
+00:00:32,300 --> 00:00:34,310
+FISHER - Surgió algo. Lo siento.
+
+13
+00:00:34,380 --> 00:00:36,550
+SARAH - No pasa nada. ¿Estabas en Georgia?
+
+14
+00:00:36,620 --> 00:00:39,370
+FISHER - Cielo, sabes
+que no puedo responderte a eso.
+
+15
+00:00:39,440 --> 00:00:41,910
+SARAH - Ya lo sé. Solo estaba mirándola.
+
+16
+00:00:43,460 --> 00:00:44,290
+FISHER - ¿Sarah?
+
+17
+00:00:44,600 --> 00:00:45,430
+FISHER - ¡Sarah!
+
+18
+00:01:01,340 --> 00:01:03,490
+FISHER - Grimsdottir,
+Wilkes, ¿estáis bien?
+
+19
+00:01:03,560 --> 00:01:04,860
+GRIMSDOTTIR - Creo que sí.
+
+20
+00:01:05,020 --> 00:01:08,770
+PILOTO - ¿Todos bien ahí atrás?
+Falsa alarma de colisión.
+
+21
+00:01:08,840 --> 00:01:12,510
+PILOTO - Nunca vi nada así. El Ministerio
+de Obras Públicas se ha vuelto loco.
+
+22
+00:01:12,580 --> 00:01:14,440
+FISHER - ¿Hay línea con Third Echelon?
+
+23
+00:01:14,508 --> 00:01:15,661
+LAMBERT - Aquí, Fisher.
+
+24
+00:01:15,731 --> 00:01:17,089
+FISHER - ¿Qué diablos pasa?
+
+25
+00:01:17,159 --> 00:01:20,090
+LAMBERT - Nikoladze nos declaró la guerra.
+FISHER - ¿Qué?
+
+26
+00:01:20,160 --> 00:01:23,710
+LAMBERT - Han dañado comunicaciones,
+transporte y red eléctrica.
+
+27
+00:01:23,780 --> 00:01:25,630
+LAMBERT - Aún desconocemos los daños.
+
+28
+00:01:26,790 --> 00:01:28,130
+FISHER - ¿Qué vamos a hacer?
+
+29
+00:01:28,200 --> 00:01:31,198
+LAMBERT - ¿Qué tenemos?
+Nikoladze nos ha pillado desprevenidos.
+
+30
+00:01:31,269 --> 00:01:33,625
+LAMBERT - Solo tenemos
+el portátil de la torre.
+
+31
+00:01:33,695 --> 00:01:34,614
+FISHER - ¿Mi hija?
+
+32
+00:01:34,684 --> 00:01:35,570
+LAMBERT - Lo sé.
+
+33
+00:01:35,640 --> 00:01:39,110
+LAMBERT - Ya he enviado a gente.
+El país entero está patas arriba.
+
+34
+00:01:39,180 --> 00:01:40,761
+FISHER - Tengo que ver a Sarah.
+
+35
+00:01:40,831 --> 00:01:42,310
+LAMBERT - Ya sabes qué hacer.
+
+36
+00:01:42,380 --> 00:01:45,170
+LAMBERT - Hasta dar con Nikoladze,
+estamos indefensos.
+
+37
+00:01:45,240 --> 00:01:48,070
+LAMBERT - Tú dirígete a la CIA.
+Tu misión es crítica.
+

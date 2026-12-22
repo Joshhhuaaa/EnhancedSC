@@ -1,19 +1,12 @@
 [P_3_3_2_Mine_ElevIntro]
-Goal_0001L=Disable the town's electrical transformer.
-Goal_0002L=Locate and infiltrate the Georgian base of operations.
-Goal_0003L=Locate and tap the Georgian satellite relay.
-Goal_0004L=Interrogate the mercenary technician in the mines beneath the town.
-Goal_0005L=Tap the Georgian satellite relay at the aboveground antenna.
 
 [P_3_3_2_Mine_ExtractionComm]
-Speech_0001L='POSS ID: PHILIP MASSE'
-Speech_0002L=LAMBERT: Bien, bien. ¿Cómo va eso, Grim?
-Speech_0008L=GRIMSDOTTIR: Podría ser nuestro punto terminal. Hemos conseguido localizar a Philip Masse en el punto de recepción de esto. 
-Speech_0003L=LAMBERT: Fantástico. Fisher, es hora de irse.
-Goal_0007L=Rendezvous with Wilkes past the gates for extraction by car.
-Speech_0009L=LAMBERT: Grímsdóttir ha situado en el mapa nuestro punto terminal. Se trata de una antigua planta de fundición de níquel situada al oeste. La denominamos el cuartel de la guerra de la información de Nikoladze.
-Speech_0010L=FISHER: ¿Ahí encontraré a Philip Masse?
-Speech_0011L=LAMBERT: Eso es. Si lo cazamos, cazamos al gatillo de Nikoladze. En cuanto te encuentres con Wilkes, te pones en camino.
+Speech_0002L=LAMBERT - Bien, bien. ¿Cómo va eso, Grim?
+Speech_0008L=GRIMSDOTTIR - Podría ser nuestro punto terminal. Hemos conseguido localizar a Philip Masse en el punto de recepción de esto. 
+Speech_0003L=LAMBERT - Fantástico. Fisher, es hora de irse.
+Speech_0009L=LAMBERT - Grímsdóttir ha situado en el mapa nuestro punto terminal. Se trata de una antigua planta de fundición de níquel situada al oeste. La denominamos el cuartel de la guerra de la información de Nikoladze.
+Speech_0010L=FISHER - ¿Ahí encontraré a Philip Masse?
+Speech_0011L=LAMBERT - Eso es. Si lo cazamos, cazamos al gatillo de Nikoladze. En cuanto te encuentres con Wilkes, te pones en camino.
 
 [P_3_3_2_Mine_LonerStartPatrol]
 Speech_0001L=(null)
@@ -21,16 +14,10 @@ Speech_0001L=(null)
 [P_3_3_2_Mine_Maintenance]
 Speech_0001L=(null)
 Speech_0002L=(null)
-Speech_0005L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0006L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_MinerFirst]
-Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_MinerSecond]
-Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_OreBottom]
 
@@ -43,11 +30,8 @@ Speech_0011L=(null)
 [P_3_3_2_Mine_Snipers]
 
 [P_3_3_2_Mine_TechGames]
-Speech_0001L=LAMBERT - Jesus, Fisher. Stop killing civilians. You don't have to deal with the politics of this thing but I do, and our situation with Russia isn't pretty. One more mistake like that and the mission's over.
-Speech_0002L=LAMBERT - Damnit Fisher, we can't keep covering up these civilian corpses. I'm pulling you out of there before you make our Russia situation even worse. The mission's over.
 
 [P_3_3_2_Mine_TempOutro]
-Speech_0003L=LAMBERT - My god, Fisher. You knew the sensitivity of this assignment, how could you do that? The mission's over.
 
 [P_3_3_2_Mine_ThirdCheck]
 Speech_0001L=(null)
@@ -58,6 +42,6 @@ Speech_0005L=(null)
 Speech_0006L=(null)
 
 [P_3_3_2_Mine_WilkesOut]
-Speech_0001L=JR WILKES: Tengo frío. Sube, nos vamos.
-Speech_0002L=FISHER: Vamos, Wilkes.
+Speech_0001L=WILKES - Tengo frío. Sube, nos vamos.
+Speech_0002L=FISHER - Vamos, Wilkes.
 

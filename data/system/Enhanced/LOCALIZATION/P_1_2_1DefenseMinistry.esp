@@ -1,0 +1,134 @@
+[P_1_2_1DefMin_ColonelJob]
+Speech_0001L=LAMBERT - ¿Qué diablos crees que estás haciendo, Fisher? La misión ha terminado.
+Speech_0002L=SOLDADO 1 - Quiero que un coronel baje aquí. Estamos intentando pasar por un escáner de retina.
+Note_0003L=Sólo los coroneles pueden abrir las puertas con detector de retina.
+Speech_0004L=SOLDADO 2 - He visto al Coronel Kobiashvili mientras patrullaba. ¿Quiere que lo traiga aquí?
+Speech_0005L=SOLDADO 1 - No, por Dios. Odio a ese tipo. Ya encontraremos a otra persona que tenga el mismo rango.
+
+[P_1_2_1DefMin_CookFirst]
+Speech_0001L=LAMBERT - ¡Joder! Sabes que acabas de disparar a un civil, ¿verdad? Quizás Wilkes pueda encubrirlo. Tal vez. Pero un error más como éste y la misión habrá acabado.
+Speech_0002L=LAMBERT - Maldita sea, Fisher, no podemos seguir ocultando todos estos cadáveres de civiles. Tal vez no eres el agente que estábamos buscando. Esta misión y tú estáis acabados.
+
+[P_1_2_1DefMin_CookSecond]
+Speech_0001L=LAMBERT - ¡Joder!  Sabes que acabas de disparar a un civil, ¿verdad? Quizás Wilkes pueda encubrirlo. Tal vez. Pero un error más como éste y la misión habrá acabado.
+Speech_0002L=LAMBERT - Maldita sea, Fisher, no podemos seguir ocultando todos estos cadáveres de civiles. Tal vez no eres el agente que estábamos buscando. Esta misión y tú estáis acabados.
+
+[P_1_2_1DefMin_CourtPatrols]
+
+[P_1_2_1DefMin_DeactivatedLaser]
+Speech_0002L=LAMBERT - Tienes un nuevo Coronel, Fisher, sácale el mayor partido. Tendrá que estar consciente y con ganas de cooperar si quieres acceder al escáner de retina que sella la puerta del patio. 
+Speech_0003L=FISHER - Ésa es una información muy detallada. 
+Speech_0004L=LAMBERT - Mi trabajo consiste en saberlo todo. 
+
+[P_1_2_1DefMin_FirstNPCPattern]
+
+[P_1_2_1DefMin_GoalOneDone]
+
+[P_1_2_1DefMin_GoalSouthDone]
+
+[P_1_2_1DefMin_GrinkoMasse]
+Speech_0009L=GRIMSDOTTIR - El ascensor de cristal está en movimiento. 
+Speech_0010L=LAMBERT - Hazlo con el micrófono de láser, Fisher. Es de vital importancia que escuchemos lo que Grinko y Masse dicen antes de que lleguen arriba. 
+Speech_0012L=MASSE - Salvajes. ¿Qué? ¿Lo arrancaste con unas tenazas?
+Speech_0005L=GRINKO - Tuvimos problemas con el chip de Blaustein.|2.8|GRINKO - Todavía tiene trozos pegados de tejido muscular.
+Speech_0006L=MASSE - ¡Qué asco! ¡Qué asco!
+Speech_0007L=GRINKO - Si no quieres mancharte las manos de sangre, estás en el trabajo equivocado.
+Speech_0019L=MASSE - Lo que Nikoladze haga en Azerbaiyán recaerá sobre su conciencia.
+Speech_0013L=GRINKO - ¿No eres solo una herramienta?
+Speech_0014L=MASSE - Tú eres la herramienta. Yo soy la tecnología, el hombre de la limpieza.|3.1|MASSE - Tú y Nikoladze sois los que tenéis las manos manchadas de sangre. Yo estoy limpio.
+Speech_0015L=GRINKO - Entonces es...
+Speech_0016L=MASSE - ¿Es qué?
+Speech_0017L=GRINKO - Limpio.
+Speech_0018L=MASSE - ¿Lo de Azerbaiyán? Sí, hombre. La operación es increíblemente perfecta.|4.2|MASSE - Menos por los archivos que Nikoladze insiste en guardar en su ordenador.|7.5|MASSE - Tienes que hablar con ese...
+Speech_0001L=LAMBERT - ¿Qué diablos crees que estás haciendo, Fisher? La misión ha terminado.
+Note_0011L=Las pruebas que inculpan a Nikoladze están en su ordenador.
+
+[P_1_2_1DefMin_HallwayTeam]
+
+[P_1_2_1DefMin_HamletBehavior]
+Speech_0001L=LAMBERT - Maldita sea, Fisher, ¿qué ha sido eso?
+Speech_0002L=FISHER - Era uno de los malos.
+Speech_0003L=LAMBERT - Menuda chapuza. No vuelvas a hacerlo nunca más.
+Speech_0004L=LAMBERT - ¿Qué diablos crees que estás haciendo, Fisher? La misión ha terminado.
+
+[P_1_2_1DefMin_HamletIntel]
+Speech_0001L=CONDUCTOR - ¿Qué diablos pasa contigo?
+Speech_0002L=FISHER - Voy a hacerte una serie de preguntas, y cuando crea que me estás mintiendo, haré esto.
+Speech_0003L=CONDUCTOR - (leve grito de dolor.) 
+Speech_0004L=FISHER - ¿Para quién trabajas?
+Speech_0005L=CONDUCTOR - Para Vyacheslav Grinko. 
+Speech_0006L=FISHER - Cuéntame algo sobre él.
+Speech_0007L=CONDUCTOR - Antes era un miembro de las Spetsnaz, ahora es un mercenario. Trabaja para el presidente Nikoladze. 
+Speech_0008L=FISHER - ¿Dónde puedo encontrar a Grinko? 
+Speech_0009L=CONDUCTOR - Va a reunirse con Masse en el patio, junto al ascensor.
+Speech_0010L=FISHER - ¿Quién es Masse? 
+Speech_0011L=CONDUCTOR - Philip Masse, un informático. Tiene acceso al despacho de Nikoladze.
+Speech_0012L=FISHER - ¿Para qué van a reunirse?
+Speech_0013L=CONDUCTOR - No lo sé, lo juro. Tiene que ser algo grave porque Nikoladze quiere verse cara a cara con Grinko.
+Speech_0014L=FISHER - Es necesario que entiendas que tú y yo jamás hemos hablado.
+Speech_0015L=CONDUCTOR - Entiendo.
+Speech_0016L=FISHER - Bien. 
+Speech_0019L=FISHER - Convénceme de que guardarás silencio.
+Speech_0020L=CONDUCTOR - Si alguien se entera, Grinko me matará.
+Speech_0021L=FISHER - Y tú le tienes miedo a Grinko.
+Speech_0022L=CONDUCTOR - Pues claro.
+Speech_0023L=CONDUCTOR - Por favor, no me hagas daño, yo sólo soy el chófer.
+Speech_0027L=CONDUCTOR - Te lo juro, ya me he olvidado de ti.
+
+[P_1_2_1DefMin_IntHintColonel]
+Speech_0008L=SEGURIDAD - Creía que la cocina estaba cerrada.
+Speech_0009L=COCINERO - ¡Es un pedido especial para el coronel Kobiashvili!
+Speech_0010L=SEGURIDAD - Ah, excelente. ¿Me permite?
+Speech_0011L=COCINERO - Por favor.
+Speech_0015L=SEGURIDAD - (escupe en la comida)
+Speech_0013L=SEGURIDAD - ¡Gracias!
+Speech_0014L=COCINERO - Gracias a ti.
+
+[P_1_2_1DefMin_IntroCall]
+Speech_0001L=LAMBERT - ECHELON ha realizado una identificación positiva de tu objetivo gracias a las cámaras de seguridad del depósito de cadáveres. Es un tipo llamado Vyacheslav Grinko. 
+Speech_0007L=FISHER - ¿Cómo voy a encontrarle?
+Speech_0008L=LAMBERT - Por la matrícula de su coche.
+Note_0019L=El coche de Vyacheslav Grinko está en el garaje del sótano.
+Note_0020L=La matrícula de Vyacheslav Grinko es 84 KP 214.
+Speech_0009L=FISHER - ¿Y si no está en su coche?
+Speech_0010L=LAMBERT - Entonces estará su chófer. Agárralo y hazle hablar. Puedes recurrir a la fuerza sin problemas.
+Goal_0021L=Infíltrate en el Ala Este del Ministerio de Defensa de Georgia.
+Goal_0022L=Infíltrate en el Ala Este.
+Goal_0023L=Averigua dónde está Vyacheslav Grinko interrogando a su chófer.
+Goal_0024L=Busca e interroga al chófer de Grinko.
+Speech_0011L=FISHER - ¿Quién, yo?
+Speech_0012L=LAMBERT - Grimsdottir acaba de encontrar los planos del ministerio. Tienen una red de seguridad por láser en el patio. 
+Speech_0013L=FISHER - Será mejor que te alejes del patio.
+Speech_0014L=LAMBERT - Procura que no activen ninguna alarma. Todavía no tenemos la aprobación oficial de la Junta de Jefes de Estado Mayor para esta operación, así que un despiste y será el fin de la misión.
+Goal_0025L=Disparar la alarma supondrá fracasar en la misión.
+Goal_0026L=Objetivos secundarios pendientes.
+
+[P_1_2_1DefMin_LambertWantsLaser]
+Speech_0001L=LAMBERT - Quiero oír lo que Grinko y Masse están diciendo en ese ascensor.
+Goal_0013L=Escucha con el micrófono láser la conversación de Grinko y Masse en el ascensor de cristal de la oficina de Nikoladze.
+Goal_0014L=Usa el micro láser en el ascensor de cristal.
+Speech_0006L=FISHER - Tendré que desactivar la red por láser del patio para colocarme en una buena posición.
+Speech_0007L=LAMBERT - Pues hazlo.
+Goal_0015L=Infíltrate en el Ala Sur del Ministerio de Defensa de Georgia.
+Goal_0016L=Infíltrate en el Ala Sur.
+Goal_0017L=Desactiva la red de seguridad por láser del patio.
+Goal_0018L=Desactiva la red de seguridad por láser.
+
+[P_1_2_1DefMin_LaserSecurity]
+
+[P_1_2_1DefMin_PhoneCallNearby]
+Speech_0001L=(null)
+
+[P_1_2_1DefMin_PostElevLambert]
+Goal_0010L=Infíltrate en el Ala Norte del Ministerio de Defensa de Georgia.
+Goal_0011L=Infíltrate en el Ala Norte.
+Goal_0012L=Llega hasta el ordenador personal de Nikoladze de su oficina.
+Goal_0013L=Busca y entra en el ordenador de Nikoladze.
+Speech_0001L=LAMBERT - Parece que hemos encontrado los hipodérmicos. 
+Speech_0004L=FISHER - Me pongo nervioso cuando los malos empiezan a hacer bromas "pesadas".
+Speech_0005L=LAMBERT - Esta conversación está siendo retransmitida directamente a la Junta de Jefes de Estado Mayor, y vamos a necesitar más.
+Speech_0006L=FISHER - ¿El ordenador de Nikoladze?
+Speech_0007L=LAMBERT - Lo has adivinado. Entra en su despacho y accede a su equipo. No te preocupes más por las alarmas, estamos entrando en el territorio de la Quinta libertad.
+
+[P_1_2_1DefMin_ZoNextLeavel]
+

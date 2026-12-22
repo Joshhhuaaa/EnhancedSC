@@ -1,0 +1,146 @@
+1
+00:00:00,320 --> 00:00:03,070
+{\pos(320,376)}ODELL - Un fallo
+en el hospital militar Redbird,
+
+2
+00:00:03,140 --> 00:00:07,090
+{\pos(320,376)}ODELL - en Mississippi, ha provocado
+17 muertos y más de 30 heridos.
+
+3
+00:00:08,100 --> 00:00:12,890
+{\pos(320,376)}ODELL - Se destruyeron los generadores
+del condado y los de reserva, dejando...
+
+4
+00:00:12,960 --> 00:00:15,598
+{\pos(320,376)}ODELL - Un tren militar
+que iba a Norfolk (Virginia),
+
+5
+00:00:15,668 --> 00:00:18,064
+{\pos(320,376)}ODELL - chocó
+con una línea ferroviaria comarcal
+
+6
+00:00:18,134 --> 00:00:21,330
+{\pos(320,376)}ODELL - tras un aparente fallo
+en el sistema automático de ruta.
+
+7
+00:00:21,400 --> 00:00:24,612
+{\pos(320,376)}ODELL - El ejército americano
+aún no ha sacado la carga del tren,
+
+8
+00:00:24,682 --> 00:00:28,023
+{\pos(320,376)}ODELL - aunque las autoridades federales
+han realizado la evacuación
+
+9
+00:00:28,093 --> 00:00:31,090
+{\pos(320,376)}ODELL - en un radio de 52 kilómetros
+alrededor de los restos.
+
+10
+00:00:31,160 --> 00:00:34,631
+{\pos(320,376)}ODELL - Aunque no se ha facilitado
+de forma oficial el número de muertos,
+
+11
+00:00:34,701 --> 00:00:38,410
+{\pos(320,376)}ODELL - las primeras informaciones indican
+que se elevan a más de 40 soldados.
+
+12
+00:00:38,480 --> 00:00:41,670
+{\pos(320,376)}ODELL - Se cree que las bajas
+de civiles son mucho menores.
+
+13
+00:00:42,400 --> 00:00:45,311
+{\pos(320,376)}GENERAL - Periódicos que hablan
+de terrorismo cibernético,
+
+14
+00:00:45,381 --> 00:00:48,644
+{\pos(320,376)}GENERAL - crisis de la información,
+una guerra de la información.
+
+15
+00:00:48,714 --> 00:00:49,980
+{\pos(320,376)}GENERAL - Sea lo que sea,
+
+16
+00:00:50,050 --> 00:00:54,810
+{\pos(320,376)}GENERAL - sepan que ningún americano
+está a salvo. Mientras no movilicemos...
+
+17
+00:00:54,880 --> 00:00:58,250
+{\pos(320,376)}ODELL - Los equipos de rescate,
+sin red de información,
+
+18
+00:00:58,320 --> 00:01:01,570
+{\pos(320,376)}ODELL - tardaron casi una hora
+en reaccionar ante el accidente.
+
+19
+00:01:01,640 --> 00:01:04,630
+{\pos(320,376)}ODELL - Los heridos se convirtieron
+en víctimas mientras...
+
+20
+00:01:04,700 --> 00:01:06,250
+{\pos(320,376)}ODELL - Para Kombayn Nikoladze,
+
+21
+00:01:06,320 --> 00:01:09,170
+{\pos(320,376)}ODELL - el presidente georgiano
+en paradero desconocido.
+
+22
+00:01:09,240 --> 00:01:13,010
+{\pos(320,376)}ODELL - Aunque su primer ciberataque
+se centró en objetivos militares,
+
+23
+00:01:13,080 --> 00:01:15,230
+{\pos(320,376)}ODELL - según la inteligencia,
+
+24
+00:01:15,300 --> 00:01:18,550
+{\pos(320,376)}ODELL - un objetivo civil
+a gran escala podría ser fácilmente...
+
+25
+00:01:18,860 --> 00:01:21,950
+{\pos(320,376)}BOWERS - Ya se han enfrentado
+al horror y han triunfado.
+
+26
+00:01:22,380 --> 00:01:26,210
+{\pos(320,376)}BOWERS - Y prometo a los americanos
+que volveremos a triunfar.
+
+27
+00:01:26,900 --> 00:01:29,267
+{\pos(320,376)}BOWERS - La Tierra
+es un lugar demasiado pequeño
+
+28
+00:01:29,337 --> 00:01:32,690
+{\pos(320,376)}BOWERS - para que los responsables
+de estos actos puedan esconderse.
+
+29
+00:01:32,760 --> 00:01:36,889
+{\pos(320,376)}BOWERS - Los Estados Unidos y sus aliados
+promulgarán una justicia que será veloz,
+
+30
+00:01:36,959 --> 00:01:38,570
+{\pos(320,376)}BOWERS - sincera y totalmente...
+
