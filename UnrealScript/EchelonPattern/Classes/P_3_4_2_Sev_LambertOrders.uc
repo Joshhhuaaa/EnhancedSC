@@ -5,6 +5,7 @@ class P_3_4_2_Sev_LambertOrders extends EPattern;
 
 #exec OBJ LOAD FILE=..\Sounds\S3_4_2Voice.uax
 #exec OBJ LOAD FILE=..\Sounds\Lambert.uax
+#exec OBJ LOAD FILE=..\Sounds\S1_1_Voice.uax
 
 // FLAGS ///////////////////////////////////////////////////////////////////////
 
@@ -150,6 +151,11 @@ JointChiefsA:
 AlexDeathFail:
     Log("Sam killed Alekseevich, this is a Game Over Condition");
     SetProfileDeletion();
+    // cazzhmir - Lambert calls it off like the other failures, with the line borrowed from 1_1 as in 1_3_3
+    PlayerMove(false);
+    DisableMessages(true, true);
+    Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0071L", "Localization\\P_3_4_2Severonickel"), Sound'S1_1_Voice.Play_11_95_01', 1, 0, TR_HEADQUARTER, 0, true);
+    Close();
     GameOver(false, 0);
     End();
 MasseDeathFail:
@@ -168,7 +174,6 @@ WilkesDied:
     End();
 Spike:
     Log("Alekseevich head on a spike comm.");
-    PlayerMove(false); // cazzhmir
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0069L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_42_01', 1, 0, TR_NPCS, 0, false);
     Close();
     End();
