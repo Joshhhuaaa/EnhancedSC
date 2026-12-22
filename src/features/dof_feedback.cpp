@@ -119,9 +119,10 @@ namespace
         // iRenderMask 1 = SniperMode, 5 = Binoculars
         // A cinematic keeps the scope's mask so sniping resumes after it
         const int  renderMask  = ScriptEnumReader::ReadInt(L"iRenderMask");
-        const bool sniperScope = (renderMask == 1 || renderMask == 5) &&
-            !ScriptEnumReader::ReadBool(L"bInCinematic") &&
-            ScriptBoolReader::Read(L"bEnableSniperDOF");
+        // Binoculars have no DOF of their own, they only refocus the night vision one
+        const bool sniperScope = ((renderMask == 1 && ScriptBoolReader::Read(L"bEnableSniperDOF")) ||
+                                  (renderMask == 5 && nightVision)) &&
+            !ScriptEnumReader::ReadBool(L"bInCinematic");
 
         const bool stopRender = ScriptEnumReader::ReadBool(L"bStopRenderWorld");
         const bool hudValid   = ScriptEnumReader::ReadPtr(L"myHUD") != nullptr;
