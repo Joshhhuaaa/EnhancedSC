@@ -209,6 +209,11 @@ namespace
             spdlog::info("[RawInput] {}", raw ? "mouse look from raw input" : "cursor mode, stock mouse path");
         }
 
+        // A fullscreen mode switch drops the window's capture, and without it every mouse move also sends
+        // WM_NCHITTEST and WM_SETCURSOR, enough at high polling rates to keep the message loop from emptying
+        if (g_Raw && GetCapture() != hWnd)
+            SetCapture(hWnd);
+
         // Sent before UpdateInput, where the stock WM_MOUSEMOVE deltas would have arrived
         const LONG deltaX = g_DeltaX.exchange(0);
         const LONG deltaY = g_DeltaY.exchange(0);
