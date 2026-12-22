@@ -45,13 +45,13 @@ Goal_0025L=Busca el repetidor por microondas.
 Goal_0022L=Pincha el repetidor por microondas de los georgianos.
 Goal_0026L=Pincha el repetidor por microondas.
 Note_0023L=La alerta de fusión anulará todas las cámaras de seguridad.
-Speech_0007L=LAMBERT - Adelante. Alrededor de dos tercios de Nadezhda siguen activos, suministrando energía a la Madre Rusia. Así que cuidado con los daños colaterales.
+Speech_0007L=LAMBERT - Atención. Alrededor de dos tercios de Nadezhda siguen activos, suministrando energía a la Madre Rusia. Así que cuidado con los daños colaterales.
 Speech_0008L=FISHER - ¿Por qué iban los rusos a permitir que la gente de Nikoladze utilice la central?
 Speech_0009L=LAMBERT - Nosotros nos encargamos de la política, Fisher. Tu misión es la antena.
 Note_0011L=Hay civiles trabajando en la central nuclear. Evita daños colaterales.
-Speech_0006L=LAMBERT - Vaya, Fisher. Esos empleados son civiles. Estamos metiendo la pata. No podemos permitirnos hacer peor las cosas.
-Speech_0005L=LAMBERT - Dios Santo, Fisher. Deja de matar civiles. Tú no tienes que preocuparte de la parte política, pero yo sí, y nuestra relación con Rusia no es buena. Un error más como este y la misión habrá acabado.
-Speech_0014L=LAMBERT - Maldita sea, Fisher. No podemos seguir ocultando los cadáveres de estos civiles. Voy a sacarte de ahí antes de que empeores aun más nuestra relación con Rusia. La misión ha acabado.
+Speech_0006L=LAMBERT - Vaya, Fisher. Esos empleados son civiles. Ya andamos con pies de plomo con los rusos. No podemos permitirnos que empeores las cosas.
+Speech_0005L=LAMBERT - Maldita sea, Fisher. No podemos seguir ocultando los cadáveres de estos civiles. Voy a sacarte de ahí antes de que empeores aun más nuestra relación con Rusia. La misión ha acabado.
+Speech_0014L=LAMBERT - Buen trabajo, Fisher. Deberías ver la central desde nuestro Darkstar, parece que hayamos inundado un hormiguero.
 Speech_0015L=LAMBERT - Las tropas rusas están ignorando la alarma.
 Speech_0016L=FISHER - ¿Crees que saben que es una trampa?
 Speech_0017L=LAMBERT - O eso o es que les pagan un montón de dinero. Hay una gran actividad alrededor de los trenes de evacuación residual. Te mantendré informado.
@@ -65,7 +65,7 @@ Speech_0003L=MEGAFONÍA - Sistema de refrigeración al 50
 Speech_0004L=MEGAFONÍA - Sistema de refrigeración al 75
 
 [P_3_2_1_NPP_MeltdownHalfway]
-Speech_0001L=SOLDADO - (estático) …Tengo a un empleado de la central histérico por una posible fusión. Fyodor y yo nos dirigimos a la sala de barras de refrigeración para ver lo que pasa.
+Speech_0001L=SOLDADO - …Tengo a un empleado de la central histérico por una posible fusión. Fyodor y yo nos dirigimos a la sala de barras de refrigeración para ver lo que pasa.
 
 [P_3_2_1_NPP_MeltdownRoomAlarm]
 
@@ -88,7 +88,7 @@ Speech_0029L=EMPLEADO DE LA CENTRAL - Tienes que hacerlo. Si alguien averigua qu
 [P_3_2_1_NPP_PistonInterro]
 Speech_0007L=FISHER - Eh, Esfir, te estaba buscando.
 Speech_0008L=ESFIR - ¿Qué demonios…?
-Speech_0009L=FISHER - (interrumpiendo) No te muevas hasta que oigas una pregunta. Tengo que entrar en la Sala de control de refrigeración.
+Speech_0009L=FISHER - No te muevas hasta que oigas una pregunta. Tengo que entrar en la Sala de control de refrigeración.
 Speech_0010L=ESFIR - No sé…(¡ah!)
 Speech_0011L=FISHER - Espera a la pregunta. ¿Preparado? Ahí va: ¿cuál es el código de acceso de la sala?
 Speech_0012L=ESFIR - 560627
