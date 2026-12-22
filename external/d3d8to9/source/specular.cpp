@@ -644,9 +644,14 @@ IDirect3DVertexShader9 *Direct3DDevice8::CreateEnvMapVS(std::string Source)
 	// r6 = camera-space normal, r7 = camera-space position; r0 and r1 are free at this point.
 	std::string Code;
 	if (Source.find("dp4 r7.x, r0, c92") >= Pos)
-		Code = "    dp4 r7.x, v0, c92\n    dp4 r7.y, v0, c93\n    dp4 r7.z, v0, c94\n"
+	{
+		// A wobbling mesh has its animated position in r0, the register oPos was built from.
+		const size_t Wobble = Source.find("dp4 oPos.w, r0, c5\n");
+		const std::string P = Wobble < Pos && Source.find("r0", Source.find('\n', Wobble)) > Pos ? "r0" : "v0";
+		Code = "    dp4 r7.x, " + P + ", c92\n    dp4 r7.y, " + P + ", c93\n    dp4 r7.z, " + P + ", c94\n"
 		       "    dp3 r6.x, v1, c88\n    dp3 r6.y, v1, c89\n    dp3 r6.z, v1, c90\n"
 		       "    dp3 r6.w, r6, r6\n    rsq r6.w, r6.w\n    mul r6.xyz, r6, r6.w\n";
+	}
 	Code += "    dp3 r0.w, r7, r7\n    rsq r0.w, r0.w\n"
 	        "    dp3 r1.w, r6, r7\n    add r1.w, r1.w, r1.w\n"
 	        "    mad r0.xyz, r6, -r1.w, r7\n    mul oT3, r0, r0.w\n";
@@ -654,6 +659,16 @@ IDirect3DVertexShader9 *Direct3DDevice8::CreateEnvMapVS(std::string Source)
 	// The longest variants exceed the 128 instructions of vs_1_1; vs_2_0 wants an explicit rsq/rcp component.
 	Source = std::regex_replace(Source, std::regex("vs_1_[01]"), "vs_2_0");
 	Source = std::regex_replace(Source, std::regex("(rsq|rcp) ([^,\\n]+), (-?[rcv][0-9]+)(?![0-9.])"), "$1 $2, $3.w");
+	// vs_1_1 expp puts frac(src.w) in .y; vs_2_0 expp is 2^x on every component, so only that use converts.
+	Source = std::regex_replace(Source, std::regex("(expp r[0-9]+\\.y, -?[rcv][0-9]+)(?![0-9.])"), "$1.w");
+	Source = std::regex_replace(Source, std::regex("expp (r[0-9]+\\.y, -?[rcv][0-9]+\\.[xyzw])(?![xyzw])"), "frc $1");
+	if (Source.find("expp") != std::string::npos || Source.find("logp") != std::string::npos)
+	{
+		std::ofstream Log(Settings::LogPath(), std::ios::app);
+		if (Log)
+			Log << "SC_SPECFIX: one-pass reflection VS skipped, expp/logp form has no vs_2_0 equivalent\n";
+		return nullptr;
+	}
 
 	IDirect3DVertexShader9 *Shader = nullptr;
 	ID3DXBuffer *Assembly = nullptr, *ErrorBuffer = nullptr;
