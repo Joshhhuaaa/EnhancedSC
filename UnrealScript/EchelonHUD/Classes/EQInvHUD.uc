@@ -2179,7 +2179,9 @@ function DrawHandItemPS2(ECanvas Canvas, int yPos, bool bDisplayState)
 		{
 			iItemWidth = eLevel.TICON.GetWidth(Item.HUDTex);
 			iItemHeight = eLevel.TICON.GetHeight(Item.HUDTex);
-			if (Item.MaxQuantity > 1)
+			if (Item.HUDTex == eLevel.TICON.qi_ic_lockjam) // Joshua - Adjust the Disposable Pick's position to align with its quantity, 2px left to keep the tip off the "x"
+				Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 28 - iItemWidth / 2, yPos + 33 - iItemHeight / 2);
+			else if (Item.MaxQuantity > 1)
 				Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 30 - iItemWidth / 2, yPos + 38 - iItemHeight / 2);
 			else
 				Canvas.SetPos(xPos + width - PS2_ITEMBOX_WIDTH + 7, yPos + 38 - iItemHeight / 2);
