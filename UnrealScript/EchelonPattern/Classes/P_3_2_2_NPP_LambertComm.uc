@@ -107,9 +107,6 @@ Radioactive:
     Sleep(0.1);
     Close();
     AddGoal('2', "", 5, "", "P_3_2_2_NPP_LambertComm", "Goal_0005L", "Localization\\P_3_2_2_PowerPlant", "P_3_2_2_NPP_LambertComm", "Goal_0036L", "Localization\\P_3_2_2_PowerPlant");
-    AddGoal('3', "", 8, "", "P_3_2_2_NPP_LambertComm", "Goal_0012L", "Localization\\P_3_2_2_PowerPlant", "P_3_2_2_NPP_LambertComm", "Goal_0037L", "Localization\\P_3_2_2_PowerPlant");
-    AddGoal('4', "", 9, "", "P_3_2_2_NPP_LambertComm", "Goal_0013L", "Localization\\P_3_2_2_PowerPlant", "P_3_2_2_NPP_LambertComm", "Goal_0038L", "Localization\\P_3_2_2_PowerPlant");
-    AddRecon(class 'EReconFullText3_2AF_B');
     Sleep(11);
     Jump('WayOut');
     End();
