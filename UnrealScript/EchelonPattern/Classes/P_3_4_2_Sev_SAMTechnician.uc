@@ -43,7 +43,10 @@ function InitPattern()
     ForEach DynamicActors(class'Pawn', P)
     {
         if (P.name == 'EMercenaryTechnician2')
+        {
             Characters[1] = P.controller;
+            EAIController(Characters[1]).bAllowKnockout = true;
+        }
     }
 
     if (!bInit)
