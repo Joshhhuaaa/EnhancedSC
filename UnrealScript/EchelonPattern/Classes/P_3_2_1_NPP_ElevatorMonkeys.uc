@@ -62,6 +62,47 @@ Perch:
     Log("Sam is on top of the elevator.");
     // cazzhmir - Holds Sam still for the ride, so he can't spook the employees or fall down the shaft
     PlayerMove(false);
+    // Joshua - Force goggles up once Sam has landed
+    Sleep(1);
+    EPlayerController(Characters[0]).Goggle.ForceGoggleUp();
+    // Joshua - Sam takes off the snow suit unless the player chose it as their suit override
+    if (Characters[0].Pawn.Mesh == SkeletalMesh'ESam.samEMesh' && EchelonGameInfo(Level.Game).ESam_PowerPlant != SMT_WhiteBalaclava)
+    {
+        Sleep(1);
+        FadeToBlack(true, 1);
+        Sleep(1.25);
+        // Joshua - Fake footsteps to make it sound like Sam is walking to the corner
+        Characters[0].Pawn.SoundWalkingRatio = 0.5;
+        EPawn(Characters[0].Pawn).PlayRightFootStep();
+        Sleep(0.5);
+        EPawn(Characters[0].Pawn).PlayLeftFootStep();
+        Sleep(0.5);
+        EPawn(Characters[0].Pawn).PlayRightFootStep();
+        Sleep(0.5);
+        EPawn(Characters[0].Pawn).PlayLeftFootStep();
+        Sleep(0.5);
+        ESam(Characters[0].Pawn).SetSamMesh(EchelonGameInfo(Level.Game).ESam_PowerPlant);
+        GetMatchingActor('SnowSuit').bHidden = false;
+        // Joshua - Placeholder for an undressing sound
+        Characters[0].Pawn.PlaySound(Sound'FisherFoley.Play_Fisher_CrouchToStandGear', SLOT_SFX);
+        Sleep(0.75);
+        Characters[0].Pawn.PlaySound(Sound'FisherFoley.Play_FisherCarryBody', SLOT_SFX);
+        Sleep(2);
+        // Joshua - Fake footsteps to make it sound like Sam is walking back to where he dropped
+        EPawn(Characters[0].Pawn).PlayRightFootStep();
+        Sleep(0.5);
+        EPawn(Characters[0].Pawn).PlayLeftFootStep();
+        Sleep(0.5);
+        EPawn(Characters[0].Pawn).PlayRightFootStep();
+        Sleep(0.5);
+        EPawn(Characters[0].Pawn).PlayLeftFootStep();
+        Sleep(0.5);
+        Teleport(0, 'SamElevatorRoof');
+        Characters[0].Pawn.bWantsToCrouch = true;
+        Sleep(1.5);
+        FadeToBlack(false, 1);
+        Sleep(1);
+    }
     SendUnrealEvent('TopDoor');
     Sleep(2);
     Goal_Set(1, GOAL_MoveTo, 9, , 'Billy', 'Billy', 'InElevatorTop1', , false, , , , );
