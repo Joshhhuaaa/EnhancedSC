@@ -1,65 +1,65 @@
 [P_3_2_2_NPP_Bathroom]
-Speech_0001L=FISHER - Stay quiet, you don't want your life to end in the boy's room. I want you to answer some questions.
-Speech_0002L=TECHNICIAN - Okay.
-Speech_0003L=FISHER - Why are you here?
-Speech_0004L=TECHNICIAN - I had to make water GAH!
-Speech_0005L=FISHER - Why is the Russian military here?
-Speech_0006L=TECHNICIAN - We're assisting in the removal of waste, it's a government initiative for.. GAH!
-Speech_0007L=FISHER - That's what happens when you lie. Again, why are you here?
-Speech_0008L=TECHNICIAN - We're not really military. The uniforms are salvaged.
-Speech_0017L=FISHER - Who do you work for?
-Speech_0018L=TECHNICIAN - Georgians, Kombayn Nikoladze. I answer to a Russian. I... I don't want to say his name.
-Speech_0009L=FISHER - Vyacheslav Grinko?
-Speech_0010L=TECHNICIAN - I didn't tell you.
-Speech_0011L=FISHER - What do you need a nuclear power plant for?
-Speech_0012L=TECHNICIAN - At first it was just another microwave relay. But now we've started shipping things to the East. I don't know what we're shipping, not many people do.
-Speech_0013L=FISHER - Where's it going?
-Speech_0014L=TECHNICIAN - I don't know. But the script on the receiving logs looks Chinese.
-Speech_0015L=TECHNICIAN - I'm sorry I lied, please don't hurt me.
-Speech_0016L=TECHNICIAN - I don't know anything else.
+Speech_0001L=FISHER - Tais-toi, tu ne veux pas finir ta vie dans les toilettes. Je veux que tu répondes à quelques questions.
+Speech_0002L=TECHNICIEN - D'accord.
+Speech_0003L=FISHER - Pourquoi tu es ici ?
+Speech_0004L=TECHNICIEN - J'avais envie de pisser... AAH !
+Speech_0005L=FISHER - Pourquoi l'armée russe est ici ?
+Speech_0006L=TECHNICIEN - On aide à évacuer les déchets, c'est une initiative du gouvernement pour... AAH !
+Speech_0007L=FISHER - Voilà ce qui arrive quand on ment. Je répète : pourquoi vous êtes ici ?
+Speech_0008L=TECHNICIEN - On n'est pas vraiment des militaires. Les uniformes sont de la récupération.
+Speech_0017L=FISHER - Pour qui tu travailles ?
+Speech_0018L=TECHNICIEN - Des Géorgiens, Kombayn Nikoladze. Je suis sous les ordres d'un Russe. Je... je ne veux pas dire son nom.
+Speech_0009L=FISHER - Vyacheslav Grinko ?
+Speech_0010L=TECHNICIEN - Ce n'est pas moi qui vous l'ai dit.
+Speech_0011L=FISHER - Pourquoi vous avez besoin d'une centrale nucléaire ?
+Speech_0012L=TECHNICIEN - Au début, c'était juste un relais à micro-ondes de plus. Mais maintenant, on expédie des choses vers l'Est. Je ne sais pas quoi, peu de gens le savent.
+Speech_0013L=FISHER - Ça va où ?
+Speech_0014L=TECHNICIEN - Je ne sais pas. Mais l'écriture sur les registres de réception a l'air chinoise.
+Speech_0015L=TECHNICIEN - Désolé d'avoir menti, je vous en prie, ne me faites pas de mal.
+Speech_0016L=TECHNICIEN - Je ne sais rien d'autre.
 
 [P_3_2_2_NPP_EphemeralChimp]
 
 [P_3_2_2_NPP_InventoryGuards]
-Speech_0001L=RSOLDA - ...a day's pay.
-Speech_0002L=RSOLDB - A day's pay that the shipment is plutonium?
-Speech_0003L=RSOLDA - No, I'll bet you a day's pay that it's radioactive.
-Speech_0004L=RSOLDB - Of course it's radioactive, everything in this godforsaken place is radioactive.
-Speech_0005L=RSOLDA - So are you taking the bet?
-Speech_0006L=RSOLDB - ...No. I need to get back on the catwalks.
+Speech_0001L=SOLDAT 1 - ...un jour de paie.
+Speech_0002L=SOLDAT 2 - Un jour de paie que la cargaison, c'est du plutonium ?
+Speech_0003L=SOLDAT 1 - Non, je te parie un jour de paie que c'est radioactif.
+Speech_0004L=SOLDAT 2 - Bien sûr que c'est radioactif, tout est radioactif dans ce trou perdu.
+Speech_0005L=SOLDAT 1 - Alors, tu prends le pari ?
+Speech_0006L=SOLDAT 2 - ...Non. Il faut que je retourne sur les passerelles.
 
 [P_3_2_2_NPP_InventoryPanic]
 
 [P_3_2_2_NPP_InventoryTech]
-Speech_0003L=FISHER - Not a sound. If you talk when I'm not asking, your life becomes short and painful. Understand?
-Speech_0004L=TECHNICIAN - Y-Yes.
-Speech_0005L=FISHER - Good. What's being loaded onto the train?
-Speech_0006L=TECHNICIAN - I don't know; something heavy, something dangerous.
-Speech_0007L=FISHER - Convince me you don't know.
-Speech_0008L=TECHNICIAN - I just monitor the dials, the contents are checked by network. But...
-Speech_0009L=FISHER - But what?
-Speech_0010L=TECHNICIAN - I think they might contain nuclear waste.
-Speech_0011L=FISHER - Why?
-Speech_0012L=TECHNICIAN - The way they treat it. I've seen one of the compartments empty, the walls were ten centimetres thick at least.
-Speech_0013L=FISHER - Where is this train heading?
-Speech_0014L=TECHNICIAN - I don't know. China? India? Further into Russia? The tracks branch.
-Speech_0015L=FISHER - You don't know much.
-Speech_0016L=TECHNICIAN - It's so true.
-Speech_0017L=FISHER - Why do they trust somebody who knows so little to do so important a job?
-Speech_0018L=TECHNICIAN - Higher security. The less people know, the less information can escape.
-Speech_0019L=TECHNICIAN - That's all I know, I swear.
-Speech_0020L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0021L=TECHNICIAN - That's all I know, I swear.
-Speech_0022L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0023L=TECHNICIAN - That's all I know, I swear.
-Speech_0024L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0025L=TECHNICIAN - That's all I know, I swear.
-Speech_0026L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0027L=TECHNICIAN - That's all I know, I swear.
-Speech_0028L=TECHNICIAN - Please, don't kill me. I don't know anything.
-Speech_0029L=TECHNICIAN - That's all I know, I swear.
-Speech_0001L=FISHER - Say monkey.
-Speech_0002L=TECHNICIAN - Monkey.
+Speech_0003L=FISHER - Pas un bruit. Si tu parles sans que je te le demande, ta vie sera courte et douloureuse. Compris ?
+Speech_0004L=TECHNICIEN 1 - O-Oui.
+Speech_0005L=FISHER - Bien. Qu'est-ce qu'on charge dans le train ?
+Speech_0006L=TECHNICIEN 1 - Je ne sais pas ; quelque chose de lourd, quelque chose de dangereux.
+Speech_0007L=FISHER - Convaincs-moi que tu ne sais pas.
+Speech_0008L=TECHNICIEN 1 - Je surveille juste les cadrans, le contenu est vérifié par le réseau. Mais...
+Speech_0009L=FISHER - Mais quoi ?
+Speech_0010L=TECHNICIEN 1 - Je crois qu'ils pourraient contenir des déchets nucléaires.
+Speech_0011L=FISHER - Pourquoi ?
+Speech_0012L=TECHNICIEN 1 - Leur façon de les manipuler. J'ai vu un des compartiments vide, les parois faisaient au moins dix centimètres d'épaisseur.
+Speech_0013L=FISHER - Où va ce train ?
+Speech_0014L=TECHNICIEN 1 - Je ne sais pas. La Chine ? L'Inde ? Plus loin en Russie ? Les voies se séparent.
+Speech_0015L=FISHER - Tu ne sais pas grand-chose.
+Speech_0016L=TECHNICIEN 1 - C'est bien vrai.
+Speech_0017L=FISHER - Pourquoi confier un travail aussi important à quelqu'un qui en sait si peu ?
+Speech_0018L=TECHNICIEN 1 - Pour plus de sécurité. Moins les gens en savent, moins il y a de fuites.
+Speech_0019L=TECHNICIEN 1 - C'est tout ce que je sais, je le jure.
+Speech_0020L=TECHNICIEN 1 - Pitié, ne me tuez pas. Je ne sais rien.
+Speech_0021L=TECHNICIEN 1 - C'est tout ce que je sais, je le jure.
+Speech_0022L=TECHNICIEN 1 - Pitié, ne me tuez pas. Je ne sais rien.
+Speech_0023L=TECHNICIEN 1 - C'est tout ce que je sais, je le jure.
+Speech_0024L=TECHNICIEN 1 - Pitié, ne me tuez pas. Je ne sais rien.
+Speech_0025L=TECHNICIEN 1 - C'est tout ce que je sais, je le jure.
+Speech_0026L=TECHNICIEN 1 - Pitié, ne me tuez pas. Je ne sais rien.
+Speech_0027L=TECHNICIEN 1 - C'est tout ce que je sais, je le jure.
+Speech_0028L=TECHNICIEN 1 - Pitié, ne me tuez pas. Je ne sais rien.
+Speech_0029L=TECHNICIEN 1 - C'est tout ce que je sais, je le jure.
+Speech_0001L=FISHER - Dis singe.
+Speech_0002L=TECHNICIEN 2 - Singe.
 
 [P_3_2_2_NPP_LambertComm]
 Speech_0001L=LAMBERT- Vous chauffez, Fisher, mais c'est pas ce qu'on cherche. C'est un relais local. Il nous donnerait peut-être des infos sur la centrale, mais sans liaison hertzienne directe, on ne peut pas remonter le réseau. Continuez à chercher.
@@ -104,25 +104,25 @@ Note_0014L=Le code de cette porte est le suivant : 55555.
 [P_3_2_2_NPP_RelayRoom]
 
 [P_3_2_2_NPP_RelayTech]
-Speech_0001L=TECHNICIAN - Christ Yurchenko, you took your sweet time. What was all that noise out there? ...Fine, don't answer. Christ, but this thing is complicated.
+Speech_0001L=TECHNICIEN - Bon Dieu, Yurchenko, tu as pris ton temps. C'était quoi, tout ce bruit dehors ? ...Très bien, ne réponds pas. Bon Dieu, ce truc est compliqué.
 
 [P_3_2_2_NPP_RelayTechConversatio]
-Speech_0001L=FISHER - Stay quiet. I want you to answer some questions.
-Speech_0002L=TECHNICIAN - Okay.
-Speech_0003L=FISHER - Why is the Russian military here?
-Speech_0004L=TECHNICIAN - We're assisting in the removal of waste, it's a government initiative for... gah!
-Speech_0005L=FISHER - That's what happens when you lie. Again, why are you here?
-Speech_0006L=TECHNICIAN - We're not really military. The uniforms are salvaged.
-Speech_0007L=FISHER - Who do you work for?
-Speech_0008L=TECHNICIAN - Georgians. Kombayn Nikoladze. I answer to a Russian. I... I don't want to say his name.
-Speech_0009L=FISHER - Vyacheslav Grinko?
-Speech_0010L=TECHNICIAN - I didn't tell you.
-Speech_0011L=FISHER - What do you need a nuclear power plant for?
-Speech_0012L=TECHNICIAN - At first it was just another microwave relay. But now we've started shipping things East. I don't know what we're shipping, not many people do.
-Speech_0013L=FISHER - Where's it going?
-Speech_0014L=TECHNICIAN - I don't know. But the script on the receiving logs looks Chinese.
-Speech_0015L=TECHNICIAN - I'm sorry I lied, please don't hurt me.
-Speech_0016L=TECHNICIAN - I don't know anything else.
+Speech_0001L=FISHER - Tais-toi. Je veux que tu répondes à quelques questions.
+Speech_0002L=TECHNICIEN - D'accord.
+Speech_0003L=FISHER - Pourquoi l'armée russe est ici ?
+Speech_0004L=TECHNICIEN - On aide à évacuer les déchets, c'est une initiative du gouvernement pour... AAH !
+Speech_0005L=FISHER - Voilà ce qui arrive quand on ment. Je répète : pourquoi vous êtes ici ?
+Speech_0006L=TECHNICIEN - On n'est pas vraiment des militaires. Les uniformes sont de la récupération.
+Speech_0007L=FISHER - Pour qui tu travailles ?
+Speech_0008L=TECHNICIEN - Des Géorgiens, Kombayn Nikoladze. Je suis sous les ordres d'un Russe. Je... je ne veux pas dire son nom.
+Speech_0009L=FISHER - Vyacheslav Grinko ?
+Speech_0010L=TECHNICIEN - Ce n'est pas moi qui vous l'ai dit.
+Speech_0011L=FISHER - Pourquoi vous avez besoin d'une centrale nucléaire ?
+Speech_0012L=TECHNICIEN - Au début, c'était juste un relais à micro-ondes de plus. Mais maintenant, on expédie des choses vers l'Est. Je ne sais pas quoi, peu de gens le savent.
+Speech_0013L=FISHER - Ça va où ?
+Speech_0014L=TECHNICIEN - Je ne sais pas. Mais l'écriture sur les registres de réception a l'air chinoise.
+Speech_0015L=TECHNICIEN - Désolé d'avoir menti, je vous en prie, ne me faites pas de mal.
+Speech_0016L=TECHNICIEN - Je ne sais rien d'autre.
 
 [P_3_2_2_NPP_SassyPrimate]
 
@@ -131,7 +131,7 @@ Speech_0016L=TECHNICIAN - I don't know anything else.
 [P_3_2_2_NPP_ShutterDudesDeux]
 
 [P_3_2_2_NPP_TurretDetector]
-Speech_0001L=RSOLD - Intruder! Help!
+Speech_0001L=SOLDAT - Un intrus ! À l'aide !
 
 [P_3_2_2_NPP_TurretMassacre]
 

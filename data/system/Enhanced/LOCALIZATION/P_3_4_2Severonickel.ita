@@ -1,35 +1,35 @@
 [P_3_4_1_Sev_Alekseevich]
-Speech_0004L=ALEKSEEVICH - Why have we not passed a checkpoint?
-Speech_0005L=SPETSNAZ - Sir?
-Speech_0006L=ALEKSEEVICH - We've come from open ground through three points of entry into a highly secure area without being stopped once.
-Speech_0007L=SPETSNAZ - You have an escort.
-Speech_0008L=ALEKSEEVICH - Don't second guess me Tovarich.
-Speech_0009L=SPETSNAZ - Yes, sir, Alekseevich, sir.
+Speech_0004L=ALEKSEEVICH - Perché non abbiamo passato nessun posto di controllo?
+Speech_0005L=SPETSNAZ - Signore?
+Speech_0006L=ALEKSEEVICH - Siamo arrivati dall'esterno, attraverso tre punti d'accesso, fino a un'area di massima sicurezza senza essere fermati nemmeno una volta.
+Speech_0007L=SPETSNAZ - Avete una scorta.
+Speech_0008L=ALEKSEEVICH - Non mettere in discussione le mie parole, tovarich.
+Speech_0009L=SPETSNAZ - Sì, signor colonnello Alekseevich.
 
 [P_3_4_1_Sev_PhoneCall]
-Speech_0001L=SPETZ - Alekseevich? How close is he?...What sort of stories?...God help us all. The Georgians are in a panic over the reports from Oktyabr, the colonels are at each other's throats...I can hardly wait. If nothing else, he has a good Russian name. 'Alekseevich'. I like him already...you too.
+Speech_0001L=SPETSNAZ - Alekseevich?! Quanto è vicino? In elicottero. Che genere di storie?|8.5|SPETSNAZ - Haha... Che Dio ci aiuti. I georgiani sono nel panico per i rapporti da Oktyabr.|15.5|SPETSNAZ - I colonnelli si stanno scannando a vicenda. Non vedo l'ora.|21.0|SPETSNAZ - Se non altro, ha un buon nome russo. Alekseevich... Mi piace già... Anche tu.
 
 [P_3_4_1Sev_4]
-Speech_0001L=SPETZ - Vasya!
-Speech_0002L=TECH - What?
-Speech_0003L=SPETZ - I hooked up the generator cable!
-Speech_0004L=TECH - What?
-Speech_0005L=SPETZ - The cable! For the uninteruptible power supply!
-Speech_0006L=TECH - I can't hear you !
-Speech_0007L=SPETZ - The generator is hooked up to the UPS!
-Speech_0008L=TECH - Oh, great, thanks!
+Speech_0001L=SPETSNAZ - Vasya!
+Speech_0002L=TECNICO - Cosa?
+Speech_0003L=SPETSNAZ - Ho collegato il cavo del generatore!
+Speech_0004L=TECNICO - Hai fatto cosa?
+Speech_0005L=SPETSNAZ - Il cavo! Per il gruppo di continuità!
+Speech_0006L=TECNICO - Non ti sento!
+Speech_0007L=SPETSNAZ - Il generatore è collegato all'UPS!
+Speech_0008L=TECNICO - Oh, ottimo, grazie!
 Note_0001L=Un cavo connette l'UPS al generatore di riserva.
 
 [P_3_4_1Sev_5]
-Speech_0001L=FISHER - Hello, Vasya.
-Speech_0002L=TECHNICIAN - Who...who are you?
-Speech_0003L=FISHER - I want you to tell me about the UPS.
-Speech_0004L=TECHNICIAN - The...the Uniterruptable Power Supply?
-Speech_0005L=FISHER - What's it for?
-Speech_0006L=TECHNICIAN - Communications. It protects the satellite dish from power spikes. Last week we had to power the dish directly from the generator while we tested the alarm system. A power surge completely burnt out the dishes microwave transistors. Took two days to repair.
-Speech_0008L=FISHER - And the UPS will keep that from happening again?
-Speech_0009L=TECHNICIAN - Y...yes.
-Speech_0016L=FISHER - Thank you.
+Speech_0001L=FISHER - Ciao, Vasya.
+Speech_0002L=TECNICO - Chi... chi sei?
+Speech_0003L=FISHER - Voglio che mi parli dell'UPS.
+Speech_0004L=TECNICO - Il gruppo di continuità?
+Speech_0005L=FISHER - A cosa serve?
+Speech_0006L=TECNICO - Alle comunicazioni. Protegge il disco satellitare dagli sbalzi di tensione.|4.75|TECNICO - La settimana scorsa abbiamo dovuto alimentare il disco direttamente dal generatore mentre provavamo il sistema d'allarme.|11.50|TECNICO - Uno sbalzo ha bruciato completamente i transistor a microonde del disco. Ci sono voluti due giorni per ripararlo.
+Speech_0008L=FISHER - E l'UPS impedirà che succeda di nuovo?
+Speech_0009L=TECNICO - S... sì. E l'idiota che ha fatto scattare l'allarme l'abbiamo messo di guardia all'interruttore d'emergenza del disco.
+Speech_0016L=FISHER - Grazie.
 
 [P_3_4_2_Sev_AlekseevichExit]
 
@@ -54,15 +54,15 @@ Goal_0035L=Disattiva l'UPS che protegge il disco satellitare dagli sbalzi.
 Goal_0052L=Disattiva l'UPS.
 Goal_0036L=Attiva il generatore di riserva per causare uno sbalzo che distruggerà il disco satellitare.
 Goal_0053L=Attiva il generatore di riserva.
-Speech_0026L=LAMBERT - Fisher, Grim has a plan for taking out the satellite dish.
-Speech_0027L=FISHER - Way ahead of you. The UPS?
-Speech_0028L=GRIMSDOTTIR - Right. So that it looks like an accident.
-Speech_0029L=LAMBERT - Details on your OPSAT.
+Speech_0026L=LAMBERT - Fisher, Grim ha un piano per distruggere il disco satellitare.
+Speech_0027L=FISHER - Fammi indovinare... Il gruppo di continuità?
+Speech_0028L=GRIMSDOTTIR - Sì... così sembrerà un incidente!
+Speech_0029L=LAMBERT - Dettagli trasmessi al tuo OPSAT.
 Goal_0038L=Non interferire col Colonnello Alekseevich.
 Goal_0054L=Non interferire con Alekseevich.
-Speech_0039L=LAMBERT - Fisher, you've got a Georgian Colonel named Alekseevich incoming.
-Speech_0040L=FISHER - Is he a target?
-Speech_0041L=LAMBERT - On the contrary. Stay out of his way until you've got Masse. Don't kill Alekseevich. Don't even let him see you.
+Speech_0039L=LAMBERT - Fisher, sta arrivando un Colonnello georgiano di nome Alekseevich.
+Speech_0040L=FISHER - È un bersaglio?
+Speech_0041L=LAMBERT - Assolutamente no! Stagli alla larga, finché non hai catturato Masse. Non uccidere Alekseevich e, soprattutto, non farti vedere!
 Speech_0042L=FISHER- Posso chiedere perché?
 Speech_0043L=LAMBERT- Solo se non ti aspetti una risposta!
 Goal_0044L=Costringi Phillip Masse ad accedere al suo computer e lanciare il programma Pickett Gap.
@@ -77,76 +77,86 @@ Speech_0058L=FISHER- Suona come “fagli lanciare un attacco agli Stati Uniti!”
 Speech_0059L=LAMBERT- Infatti! Ma non possiamo sapere come funziona se non è in esecuzione. Grímsdóttir dice di poterlo terminare prima che faccia danni.
 Speech_0060L=FISHER- Mi pare rischioso...
 Speech_0061L=LAMBERT- Direi folle... ma non abbiamo alternative. Stiamo verificando con i Capi di Stato Maggiore. Ti ricontatterò.
-Speech_0069L=ALEKSEEVICH - Attention, this is Colonel Alekseevich, acting commander. All personnel to full alert, we have enemy forces on site. Possibly multiple hostiles, definitely armed. All personnel to full alert, we have an intruder and I want his head on a spike.
+Speech_0069L=ALEKSEEVICH - Attenzione, qui è il colonnello Alekseevich, comandante in carica. Massima allerta per tutto il personale, ci sono forze nemiche nel complesso. Forse più di un ostile, sicuramente armati. Massima allerta per tutto il personale, abbiamo un intruso e voglio la sua testa su una picca.
 Speech_0070L=LAMBERT- Dio mio, Fisher... ma sei impazzito? La missione è finita.
 Speech_0071L=LAMBERT - Cosa diavolo avevi intenzione di dimostrare, Fisher? La missione è finita.
 
 [P_3_4_2_Sev_MassePanic]
-Speech_0005L=MASSE - Crap crap crap! Just stay out of my way. Shoo! Shoo! You incompetent buffoons. Crap. I can't think surrounded by you drooling troglodyte communists.
-Speech_0006L=SPETZ - Idi na khuy.
-Speech_0007L=MASSE - What? What was that Nikolai? Did you say something?
-Speech_0008L=SPETZ - Nothing.
-Speech_0009L=MASSE - Oh, Christ. Where are my files on the Ark? Bad, bad, bad. Did I already torch those? Does anybody see my Ark files? Nikolai?
-Speech_0010L=SPETZ - Nothing.
-Speech_0011L=MASSE - What?
-Speech_0012L=SPETZ - I see nothing, tovarich.
-Speech_0013L=MASSE - Nothing. Crap. Nikolai the wooden Ruskie. You sabby the English you illiterate red? Talk the lingua franca, commie. God damn Nikoladze. 'We'll hire Russians. The Mafia, ex-Spetsnaz. Cheap and professional labor. 'Yeah, knuckle head, and they really did a classy job. God damn a-hole.
+Speech_0005L=MASSE - Merda, merda, merda! Toglietevi dai piedi. Sciò! Sciò! Buffoni incompetenti.|7.0|MASSE - Merda. Non riesco a pensare, circondato da voi trogloditi comunisti sbavanti.
+Speech_0006L=SPETSNAZ - Idi na khuy.
+Speech_0007L=MASSE - Cosa? Cos'era, Nikolai? Hai detto qualcosa?
+Speech_0008L=SPETSNAZ - Niente.
+Speech_0009L=MASSE - Oh, Cristo. Dove sono i miei file sull'Arca? Male, male, male. Li ho già distrutti? Qualcuno vede i miei file sull'Arca? Nikolai?
+Speech_0010L=SPETSNAZ - Niente.
+Speech_0011L=MASSE - Cosa?
+Speech_0012L=SPETSNAZ - Non vedo niente, tovarich.
+Speech_0013L=MASSE - Niente. Merda. Nikolai, il russo di legno. Tu capire inglese, rosso analfabeta? Parla la lingua franca, compagno.||MASSE - Maledetto Nikoladze. 'Assumeremo dei russi. La mafia, ex Spetsnaz. Manodopera professionale e a buon mercato.'||MASSE - Sì, testone, hanno fatto davvero un lavoro di classe. Maledetto stronzo.
 
 [P_3_4_2_Sev_MercLife]
-Speech_0001L=SPETSNAZ1 - You're a professional criminal. The only treatment you should count on is money.
-Speech_0002L=SPETSNAZ2 - And we know how well you're being paid.
-Speech_0003L=SPETSNAZ1 - In American dollars, no less.
-Speech_0004L=MAFIOSO - What good is all this money if we have to live in squalor?
-Speech_0005L=SPETSNAZ1 - What do you know about squalor?
-Speech_0006L=MAFIOSO - An abandoned nickel smelting plant? A thin mattress on a concrete floor. I haven't seen toilet paper in two weeks.
-Speech_0007L=SPETSNAZ2 - The food is good.
-Speech_0008L=MAFIOSO - The food is good, I'll give you that. But I'm tired of wiping my ass with newspaper.
-Speech_0009L=SPETSNAZ1 - So put all those American dollars to good use.
-Speech_0010L=MAFIOSO - I'll admit they are more absorbent than rubles.
+Speech_0001L=SPETSNAZ 1 - Sei un criminale di professione. L'unico trattamento su cui puoi contare è il denaro.
+Speech_0002L=SPETSNAZ 2 - E sappiamo quanto ti pagano bene.
+Speech_0003L=SPETSNAZ 1 - E in dollari americani, per giunta.
+Speech_0004L=MAFIOSO 1 - A che servono tutti questi soldi se dobbiamo vivere nello squallore?
+Speech_0005L=SPETSNAZ 1 - Che ne sai tu dello squallore?
+Speech_0006L=MAFIOSO 1 - Una fonderia di nichel abbandonata? Un materasso sottile sul cemento. Non vedo carta igienica da due settimane.
+Speech_0007L=SPETSNAZ 2 - Il cibo è buono.
+Speech_0008L=MAFIOSO 1 - Il cibo è buono, te lo concedo. Ma sono stufo di pulirmi il culo con i giornali.
+Speech_0009L=SPETSNAZ 1 - Allora fai buon uso di tutti quei dollari americani.
+Speech_0010L=MAFIOSO 1 - Ammetto che assorbono meglio dei rubli.
+Speech_0031L=MAFIOSO 1 - (ride)
 Speech_0030L=(null)
-Speech_0021L=TECHNICIAN - Seriously?
-Speech_0022L=SPETSNAZ - Yeah, I was just a kid at the time, I think my second year with the Spetsnaz.
-Speech_0023L=TECHNICIAN - Was Grinko new?
-Speech_0024L=SPETSNAZ - No, no. That guy saw action in Afghanistan, he's been in the game since the eighties.
-Speech_0025L=TECHNICIAN - So the first two drunks...
-Speech_0026L=SPETSNAZ - Well the first ended up in a coma, the other one Grinko broke off three of his fingers.
-Speech_0027L=TECHNICIAN - Jesus. And the third?
-Speech_0028L=SPETSNAZ - Blinded him with a spoon.
-Speech_0029L=TECHNICIAN - Gross.
-Speech_0011L=MAFIOSO1 - Alekseevich thinks the Americans are coming.
-Speech_0012L=MAFIOSO2 - They will eventually.
-Speech_0013L=MAFIOSO1 - Let them.
-Speech_0014L=MAFIOSO2 - Don't be an ass.
-Speech_0015L=MAFIOSO1 - Haven't you seen our missile batteries?
-Speech_0016L=MAFIOSO2 - Sure, I helped assemble all four.
-Speech_0017L=MAFIOSO1 - Those things are no joke, tovarich. I watched them install the two in the courtyard. Very strong ordinance.
-Speech_0018L=MAFIOSO2 - Yes, I'm sure.
-Speech_0019L=MAFIOSO1 - You don't sound sincere.
-Speech_0020L=MAFIOSO2 - I'm sure it's a wonderful weapon. But if it comes to a contest of technology with the Americans we're screwed.
+Speech_0021L=TECNICO - Sul serio?
+Speech_0022L=SPETSNAZ 3 - Sì, all'epoca ero solo un ragazzo, credo fosse il mio secondo anno negli Spetsnaz.
+Speech_0023L=TECNICO - Grinko era nuovo?
+Speech_0024L=SPETSNAZ 3 - No, no. Quello ha combattuto in Afghanistan, è nel giro dagli anni Ottanta.
+Speech_0025L=TECNICO - Quindi i primi due ubriachi...
+Speech_0026L=SPETSNAZ 3 - Beh, il primo è finito in coma, all'altro Grinko ha staccato tre dita.
+Speech_0027L=TECNICO - Cristo. E il terzo?
+Speech_0028L=SPETSNAZ 3 - L'ha accecato con un cucchiaio.
+Speech_0029L=TECNICO - Che schifo.
+Speech_0011L=MAFIOSO 2 - Alekseevich pensa che gli americani stiano arrivando.
+Speech_0012L=MAFIOSO 3 - Prima o poi arriveranno.
+Speech_0013L=MAFIOSO 2 - Che vengano.
+Speech_0014L=MAFIOSO 3 - Non fare l'idiota.
+Speech_0015L=MAFIOSO 2 - Non hai visto le nostre batterie di missili?
+Speech_0016L=MAFIOSO 3 - Certo, ho aiutato a montarle tutte e quattro.
+Speech_0017L=MAFIOSO 2 - Quelle cose non sono uno scherzo, tovarich. Li ho visti installare le due nel cortile. Armi molto potenti.
+Speech_0018L=MAFIOSO 3 - Sì, ne sono certo.
+Speech_0019L=MAFIOSO 2 - Non sembri sincero.
+Speech_0020L=MAFIOSO 3 - Sono certo che sia un'arma magnifica. Ma se si arriva a una sfida tecnologica con gli americani, siamo fottuti.
 
 [P_3_4_2_Sev_Reinforcements]
 
 [P_3_4_2_Sev_SAMTechnician]
-Speech_0008L=FISHER - Where's Phillip Masse?
-Speech_0009L=TECHNICIAN - Who are you?
-Speech_0010L=TECHNICIAN - Gack!
-Speech_0011L=FISHER - Where's Masse?
-Speech_0012L=TECHNICIAN - I don't know. I saw him go into the foundry, he was probably heading towards the ballroom.
-Speech_0013L=FISHER - What's in the ballroom?
-Speech_0001L=TECHNICIAN - His office. He...
-Speech_0002L=FISHER - How do I get there?
-Speech_0003L=TECHNICIAN - You'll need a code. It's 1888.
-Speech_0004L=FISHER - Thanks.
+Speech_0008L=FISHER - Dov'è Phillip Masse?
+Speech_0009L=TECNICO - Chi sei?
+Speech_0010L=TECNICO - Argh!
+Speech_0011L=FISHER - Dov'è Masse?
+Speech_0012L=TECNICO - Non lo so. L'ho visto entrare nella fonderia, probabilmente andava verso la sala da ballo.
+Speech_0013L=FISHER - Cosa c'è nella sala da ballo?
+Speech_0001L=TECNICO - Il suo ufficio. Lui...
+Speech_0002L=FISHER - Come ci arrivo?
+Speech_0003L=TECNICO - Ti serve un codice. È 1888.
+Speech_0004L=FISHER - Grazie.
 Note_0005L=Il codice per la porta della sala controllo è 1888.
-Speech_0006L=TECHNICIAN - Please, I swear that's all I know.
-Speech_0007L=TECHNICIAN - That's all I know. 1888.
+Speech_0006L=TECNICO - Ti prego, giuro che non so altro.
+Speech_0007L=TECNICO - È tutto quello che so. 1888.
 
 [P_3_4_2_Sev_UPSandGenny]
 
+[P_3_4_2_Sev_WilkesTalk]
+Speech_0001L=WILKES - Ci siamo, amico! Se funzionerà, troveremo Nikoladze.
+Speech_0002L=FISHER - Può darsi.
+Speech_0003L=WILKES - Odio l'idea di separarmi da lei!
+Speech_0004L=FISHER - “Lei” chi?
+Speech_0005L=WILKES - La mia auto!
+Speech_0006L=FISHER - Ci vediamo sull'Osprey?
+Speech_0007L=WILKES - Già. Buona fortuna!
+
 [P_3_4_2_Sev_SubspaceConduit]
-Goal_0037L=Interroga il tecnico che sa come disattivare il collegamento satellitare di Severonickel.
-Goal_0049L=Interroga il tecnico addetto al satellite.
-Goal_0033L=Non far scattare allarmi prima di disattivare il collegamento satellitare.
-Goal_0050L=Non far scattare allarmi.
-Goal_0034L=Individua il programmatore Phillip Masse.
-Goal_0051L=Individua Phillip Masse.
+Goal_0001L=Interroga il tecnico che sa come disattivare il collegamento satellitare di Severonickel.
+Goal_0002L=Interroga il tecnico addetto al satellite.
+Goal_0003L=Non far scattare allarmi prima di disattivare il collegamento satellitare.
+Goal_0004L=Non far scattare allarmi.
+Goal_0005L=Individua il programmatore Phillip Masse.
+Goal_0006L=Individua Phillip Masse.

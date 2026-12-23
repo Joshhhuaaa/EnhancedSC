@@ -3,10 +3,10 @@
 [P_3_4_3_Sev_DefendComputer]
 
 [P_3_4_3_Sev_DoNotDisturb]
-Speech_0001L=MAFIA - Out of my way, I need to see Alekseevich.
-Speech_0002L=SPETS - No admittance.
-Speech_0003L=MAFIA - This is important.
-Speech_0004L=SPETS - I have instructions. Nothing is important enough. The Colonel is not to be disturbed any further.
+Speech_0001L=MAFIOSO - Levati di mezzo, devo vedere Alekseevich.
+Speech_0002L=SPETSNAZ - Vietato entrare.
+Speech_0003L=MAFIOSO - È importante.
+Speech_0004L=SPETSNAZ - Ho le mie istruzioni. Niente è abbastanza importante. Il colonnello non deve più essere disturbato.
 
 [P_3_4_3_Sev_Finale]
 
@@ -35,7 +35,7 @@ Speech_0069L=LAMBERT- Il GPS indica che hai superato le unità superficie-aria. T
 Speech_0060L=LAMBERT- Grande, Fisher! E con questa tutte le unità SAM sono sistemate! Vedrai che bello spettacolo pirotecnico quando uscirai di scena! Ora torna al server... non ci rimane molto tempo!
 Speech_0006L=LAMBERT- Quanto ti manca per il server?
 Speech_0007L=FISHER- Ci sto lavorando.
-Speech_0008L=LAMBERT- Well work faster, damnit. Youve got moments before we poison a few hundred Americans.
+Speech_0008L=LAMBERT - Beh, lavora più in fretta, dannazione! Tra pochi istanti avveleneremo centinaia di americani.
 Speech_0038L=GRÍMSDOTTIR- Fatto! Programma terminato!
 Speech_0039L=LAMBERT- E Pickett Gap?
 Speech_0040L=GRIMSDOTTIR- Tutto OK! 
@@ -45,7 +45,7 @@ Speech_0043L=LAMBERT- Ci manca solo Nikoladze! Fisher, sei ancora in territorio 
 Speech_0044L=LAMBERT- Ora possiamo scovare Nikoladze! È ora di tagliare la corda, Fisher. Troviamoci sull’Osprey.
 Goal_0045L=Raggiungi l'Osprey per l'estrazione.
 Goal_0064L=Vai al punto d'estrazione.
-Speech_0070L=LAMBERT- Oh Christ.
+Speech_0070L=LAMBERT - Dannazione!
 Speech_0020L=LAMBERT- La diga si è aperta! La missione è finita.
 Speech_0048L=GRIMSDOTTIR- Non c'è più tempo... i programmi sono in esecuzione!
 Speech_0025L=LAMBERT- Dannazione! La missione è finita, Fisher. Non aver fretta di tornare a casa... non ne hai più una! 
@@ -55,9 +55,9 @@ Speech_0067L=LAMBERT- Vai, Fisher! Bloccalo su quel computer... ORA!
 Speech_0068L=LAMBERT- Dannazione!
 
 [P_3_4_3_Sev_MafiaHallPatrol]
-Speech_0001L=Thank you Tvarich
-Speech_0002L=No problem.
-Speech_0003L=I'm heading back downstairs.
+Speech_0001L=MAFIOSO 1 - Grazie, tovarich.
+Speech_0002L=MAFIOSO 2 - Nessun problema.
+Speech_0003L=MAFIOSO 1 - Torno di sotto.
 
 [P_3_4_3_Sev_Masse]
 Speech_0001L=MASSE- (Urla di shock/arrabbiato)
@@ -65,9 +65,9 @@ Speech_0002L=FISHER- Fai il bravo e ti risparmierò la vita.
 Speech_0003L=MASSE- Chi sei...
 Speech_0004L=FISHER- (interrompendo) Chiudi il becco! Voglio solo che lanci il programma Pickett Gap. All’uno, sparerò. Quattro. Tre. Due... (Masse digita freneticamente)
 Speech_0005L=MASSE- Fatto! Lanciato!
-Speech_0007L=MASSE - Huh? Who's there? This is my office. It's off limits.
-Speech_0008L=MASSE - I must be letting Nikoladze make me paranoid.
-Speech_0006L=MASSE - Who the hell are you?
+Speech_0007L=MASSE - Eh? Chi c'è? Questo è il mio ufficio. È vietato entrare.
+Speech_0008L=MASSE - Mi sto facendo rendere paranoico da Nikoladze.
+Speech_0006L=MASSE - Chi diavolo sei?
 
 [P_3_4_3_Sev_SAMdeactivations]
 
@@ -80,9 +80,9 @@ Speech_0006L=MASSE - Who the hell are you?
 [P_3_4_3_Sev_SentinelleD]
 
 [P_3_4_3_Sev_SniperSAM]
-Speech_0001L=INTERCEPT - Colonel Alekseevich wants to know if our Surface-to-Air units in the courtyard are covered.
-Speech_0002L=INTERCEPT - They're fine. We have a sniper tower overlooking both of them.
-Speech_0003L=INTERCEPT - Copy that.
+Speech_0001L=RADIO - Il colonnello Alekseevich vuole sapere se le nostre unità superficie-aria nel cortile sono coperte.
+Speech_0002L=RADIO - Sono a posto. Abbiamo una torre con un cecchino che le domina entrambe.
+Speech_0003L=RADIO - Ricevuto.
 
 [P_3_4_3_Sev_StairPatrol]
 
@@ -118,36 +118,36 @@ Goal_0041L=Disattiva i server di Severonickel
 Note_0040L=I server principali di Severonickel sono posti in un edificio basso a nord-ovest. Cerca i generatori sul tetto.
 
 [P_3_4_3_Sev_TrainYard]
-Speech_0001L=ALEKSEEVICH - He sends the Cross, but He also sends the strength to bear it...
+Speech_0001L=ALEKSEEVICH - Egli manda la Croce, ma manda anche la forza di portarla...
 
 [P_3_4_3_SevE3_Help]
-Training_0012L=E3 Demo Tip: Move Sam using the Left Analog stick. The Right Analog controls the camera.
-Training_0001L=E3 Demo Tip: To equip your weapon press the X button. Double tap the X button for sniper view. Right trigger fires.
-Training_0002L=Sometimes a more subtle route is preferable to the obvious path.
-Training_0003L=E3 Demo Tip: Quietly sneak up on Phillip Masse and push Interact to force him to use his computer.
-Training_0006L=Codes are needed to unlock key pad doors. You can often find these codes by searching fallen enemies for memory sticks.
-Training_0007L=E3 Demo Tip: Hold the Black Button to open the Quick Inventory. Navigate with the D-Pad to select Night Vision and then release.
-Training_0010L=The optic cable can be slipped under the door to see if there are enemies on the other side. Simply equip the camera from your inventory and press the Right Trigger to activate it when you are within the interaction radius of a door.
-Training_0008L=Fuel drums can explode, killing or injuring people nearby. To blow up a fuel barrel, shoot it to create a leak, and then generate a spark in the pool of gasoline by shooting the puddle that forms.
-Training_0009L=E3 Demo Tip: To climb a pipe, simply walk forward into it, then move up or down.
-Training_0011L=This is the end of the demo...more to come at E3
-Training_0016L=E3 Demo Tip: To search a body, hold down A and select the search interaction icon using the D-Pad.
-Training_0017L=E3 Demo Tip: Phillip Masse has detected you! Grab him within the next 30 seconds.
-Training_0018L=Blind corners can be very dangerous, especially when alert guards are known to be nearby.
-Training_0019L=The Sticky Camera, which can be launched from the F2000, can provide an excellent view of the area ahead, while allowing Sam to remain in the safety of the shadows.
-Training_0037L=To load a Sticky Cam into the F2000 launcher, simply select it from the Quick Inventory. Hold down the Black Button and use the D-Pad to move through the inventory to select the Sticky Cam
-Training_0044L=Use the Left Trigger to fire the F2000 launcher.
-Training_0020L=E3 Demo Tip: By walking squarely at a wall, Sam can turn and place his back to the wall. Sam will automatically peek around corners, and the X button draws your side arm.
-Training_0022L=E3 Demo Tip: Push A over a fallen enemy to pick him up. Move to a dark area and push A again to hide the body.
-Training_0027L=Some enemies carry flashlights. Needless to say that, when alerted, such enemies can be extremely dangerous, as they are able to virtually eliminate your ability to hide.
-Training_0028L=Sam can set a pick line and rappell from objects near the edges of buildings or other steep drops.
-Training_0029L=To do this, simply stand next to the object and interact with it. This will swing Sam around into the rappelling position over the edge of the building.
-Training_0030L=In addition to his regular night vision gear, Sam also has a thermal vision attachment.
-Training_0031L=Thermal vision is useful for spotting enemies or when looking for distinct heat sources such as hot water mains...
-Training_0032L=...or servers.
-Training_0039L=E3 Demo Tip: Push Y under a zip line to jump up and catch it.
-Note_0046L=The code to the back door of the server room is 62773.
-Training_0047L=E3 Demo Tip: You have found a Memory Stick revealing that the code to the hidden back door of this room is 62773. To access the Notes in your PDA press the Start Button.
+Training_0012L=Suggerimento demo E3: muovi Sam con la levetta sinistra. La levetta destra controlla la telecamera.
+Training_0001L=Suggerimento demo E3: per equipaggiare l'arma premi il pulsante X. Premi due volte X per la visuale da cecchino. Il grilletto destro spara.
+Training_0002L=A volte un percorso più discreto è preferibile a quello più ovvio.
+Training_0003L=Suggerimento demo E3: avvicinati di soppiatto a Phillip Masse e premi Interagisci per costringerlo a usare il suo computer.
+Training_0006L=Per aprire le porte con tastierino servono dei codici. Spesso puoi trovarli perquisendo i nemici a terra in cerca di moduli di memoria.
+Training_0007L=Suggerimento demo E3: tieni premuto il pulsante nero per aprire l'Inventario rapido. Usa il D-pad per selezionare il Visore notturno, poi rilascia.
+Training_0010L=Il cavo ottico può essere infilato sotto la porta per vedere se ci sono nemici dall'altra parte. Selezionalo dall'inventario e premi il grilletto destro per attivarlo quando sei a portata di interazione di una porta.
+Training_0008L=I fusti di carburante possono esplodere, uccidendo o ferendo chi si trova vicino. Per far saltare un fusto, sparagli per creare una perdita, poi genera una scintilla sparando alla pozza di benzina che si forma.
+Training_0009L=Suggerimento demo E3: per arrampicarti su un tubo, camminaci contro, poi muoviti verso l'alto o verso il basso.
+Training_0011L=Questa è la fine della demo... il resto all'E3.
+Training_0016L=Suggerimento demo E3: per perquisire un corpo, tieni premuto A e seleziona l'icona di perquisizione con il D-pad.
+Training_0017L=Suggerimento demo E3: Phillip Masse ti ha scoperto! Afferralo entro i prossimi 30 secondi.
+Training_0018L=Gli angoli ciechi possono essere molto pericolosi, soprattutto se nelle vicinanze ci sono guardie in allerta.
+Training_0019L=La Microcamera adesiva, che può essere lanciata dall'F2000, offre un'ottima visuale dell'area davanti a te, permettendo a Sam di restare al sicuro nell'ombra.
+Training_0037L=Per caricare una Microcamera adesiva nel lanciatore dell'F2000, selezionala dall'Inventario rapido. Tieni premuto il pulsante nero e usa il D-pad per scorrere l'inventario fino alla Microcamera adesiva.
+Training_0044L=Usa il grilletto sinistro per sparare con il lanciatore dell'F2000.
+Training_0020L=Suggerimento demo E3: camminando dritto verso un muro, Sam può girarsi e appoggiarvi la schiena. Sam si sporgerà automaticamente dagli angoli e il pulsante X estrae la pistola.
+Training_0022L=Suggerimento demo E3: premi A sopra un nemico a terra per raccoglierlo. Spostati in una zona buia e premi di nuovo A per nascondere il corpo.
+Training_0027L=Alcuni nemici hanno delle torce. Inutile dire che, se allertati, possono essere estremamente pericolosi, perché ti tolgono quasi ogni possibilità di nasconderti.
+Training_0028L=Sam può fissare una corda e calarsi da oggetti vicini ai bordi degli edifici o ad altri dislivelli ripidi.
+Training_0029L=Per farlo, mettiti accanto all'oggetto e interagisci con esso. Sam si metterà in posizione di discesa oltre il bordo dell'edificio.
+Training_0030L=Oltre al normale Visore notturno, Sam dispone anche di un Visore termico.
+Training_0031L=La visione termica è utile per individuare i nemici o per cercare particolari fonti di calore, come le condutture dell'acqua calda...
+Training_0032L=...o i server.
+Training_0039L=Suggerimento demo E3: premi Y sotto una teleferica per saltare e afferrarla.
+Note_0046L=Il codice per la porta sul retro della sala server è 62773.
+Training_0047L=Suggerimento demo E3: hai trovato un modulo di memoria che rivela il codice della porta nascosta sul retro di questa stanza: 62773. Per accedere alle note del PDA premi il pulsante Start.
 
 [P_3_4_3_SevE3_KillCount]
 
