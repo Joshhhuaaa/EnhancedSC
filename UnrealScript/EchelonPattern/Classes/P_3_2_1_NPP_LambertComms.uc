@@ -81,6 +81,8 @@ Init:
     AddGoal('4', "", 9, "", "P_3_2_1_NPP_LambertComms", "Goal_0022L", "Localization\\P_3_2_1_PowerPlant", "P_3_2_1_NPP_LambertComms", "Goal_0026L", "Localization\\P_3_2_1_PowerPlant");
     AddNote("", "P_3_2_1_NPP_LambertComms", "Note_0023L", "Localization\\P_3_2_1_PowerPlant");
     AddRecon(class 'EReconFullText3_2AF_B');
+    // cazzhmir - Restores the cut cooling room map recon
+    AddRecon(class 'EReconMap3_2Cooling');
     Close();
     End();
 Collaterals:

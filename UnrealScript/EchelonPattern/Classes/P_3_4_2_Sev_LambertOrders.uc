@@ -113,6 +113,9 @@ SatelliteMethod:
 AlexIsComing:
     Log("Lambert informs Sam that Alekseevich is en route.");
     AddGoal('ALEKS', "", 10, "", "P_3_4_2_Sev_LambertOrders", "Goal_0038L", "Localization\\P_3_4_2Severonickel", "P_3_4_2_Sev_LambertOrders", "Goal_0054L", "Localization\\P_3_4_2Severonickel");
+    // cazzhmir - Restores the cut Alekseevich case file and photo recons
+    AddRecon(class 'EReconFullTextAlek');
+    AddRecon(class 'EReconPicAlekseevich');
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0039L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_22_01', 1, 0, TR_HEADQUARTER, 0, false);
     Sleep(0.1);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0040L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_22_02', 0, 0, TR_HEADQUARTER, 0, false);
@@ -129,7 +132,8 @@ AlexIsComing:
     End();
 JointChiefsB:
     Log("Lambert tells Sam they have the okay from the JCOS.");
-    AddGoal('PICKETTGAP', "", 1, "", "P_3_4_2_Sev_LambertOrders", "Goal_0044L", "Localization\\P_3_4_2Severonickel", "P_3_4_2_Sev_LambertOrders", "Goal_0055L", "Localization\\P_3_4_2Severonickel");
+    // cazzhmir - Originally PICKETTGAP, renamed to COOPMASSE to match 3_4_3's goal, carrying over under the ID 3_4_3 completes
+    AddGoal('COOPMASSE', "", 1, "", "P_3_4_2_Sev_LambertOrders", "Goal_0044L", "Localization\\P_3_4_2Severonickel", "P_3_4_2_Sev_LambertOrders", "Goal_0055L", "Localization\\P_3_4_2Severonickel");
     SendPatternEvent('Alekseevich', 'AlexCue2'); // cazzhmir
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0045L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_34_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0046L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_34_02', 0, 0, TR_HEADQUARTER, 0, false);
@@ -139,6 +143,8 @@ JointChiefsB:
     End();
 JointChiefsA:
     Log("lambert tells Sam they are looking for approval from the JCOS for Grims plan");
+    // cazzhmir - Restores the cut Pickett Gap program recon
+    AddRecon(class 'EReconFullProgDesc');
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0056L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_09_01', 1, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0057L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_09_02', 2, 0, TR_HEADQUARTER, 0, false);
     Speech(Localize("P_3_4_2_Sev_LambertOrders", "Speech_0058L", "Localization\\P_3_4_2Severonickel"), Sound'S3_4_2Voice.Play_34_09_03', 0, 0, TR_HEADQUARTER, 0, false);
