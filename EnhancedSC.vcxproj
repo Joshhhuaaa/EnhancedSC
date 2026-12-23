@@ -121,6 +121,7 @@
     <ClCompile Include="src\fixes\light_effect_tick.cpp" />
     <ClCompile Include="src\fixes\tex_modifier_tick.cpp" />
     <ClCompile Include="src\fixes\rain_volume_tick.cpp" />
+    <ClCompile Include="src\fixes\fake_backdrop_hit.cpp" />
     <ClCompile Include="src\fixes\walk_ledge_tick.cpp" />
     <ClCompile Include="src\fixes\softbody_tick.cpp" />
     <ClCompile Include="src\fixes\ledge_grab_tick.cpp" />
@@ -209,6 +210,7 @@
     <ClInclude Include="src\fixes\light_effect_tick.hpp" />
     <ClInclude Include="src\fixes\tex_modifier_tick.hpp" />
     <ClInclude Include="src\fixes\rain_volume_tick.hpp" />
+    <ClInclude Include="src\fixes\fake_backdrop_hit.hpp" />
     <ClInclude Include="src\fixes\walk_ledge_tick.hpp" />
     <ClInclude Include="src\fixes\softbody_tick.hpp" />
     <ClInclude Include="src\fixes\ledge_grab_tick.hpp" />
