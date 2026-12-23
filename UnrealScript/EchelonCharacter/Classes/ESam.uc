@@ -415,6 +415,10 @@ function PostBeginPlay()
             break;
 
 		case "3_2_1_PowerPlant":
+			// Joshua - Always starts in the snow suit, P_3_2_1_NPP_ElevatorMonkeys applies the chosen suit
+			SetSamMesh(5);
+            break;
+
         case "3_2_2_PowerPlant":
 			SetSamMesh(EchelonGameInfo(Level.Game).ESam_PowerPlant);
             break;
