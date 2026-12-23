@@ -49,7 +49,10 @@ function InitPattern()
         if (P.name == 'spetsnaz3')
             Characters[1] = P.controller;
         if (P.name == 'EMercenaryTechnician1')
+        {
             Characters[2] = P.controller;
+            EAIController(Characters[2]).bAllowKnockout = true;
+        }
     }
 
     if (!bInit)
