@@ -58,6 +58,7 @@ var(FootPrint) int		iDirtynessFactor;
 var(Ambience) Texture WaterSplashTexture; // Joshua - Removes the Vselka level hack by letting designers set the splash texture per volume
 var() bool 			  bWaterVolume; // Joshua - NPCs can drown if unconscious in water
 var() bool			  bRumbleTrigger; // Joshua - SCPT feature: trigger vibration while in this volume
+var() bool			  bDestroyAirCameras; // Joshua - Destroys sticky and diversion cameras shot into this volume, like a fake backdrop surface
 
 function PostBeginPlay()
 {
@@ -229,6 +230,10 @@ function Touch(actor Other)
 		if (EGO.bIsProjectile)
 			EGO.PlaySound(Sound'ThrowObject.Play_WaterImpact', SLOT_SFX);
 	}
+
+	// Joshua - After the liquid splash above, since this destroys the camera
+	if (bDestroyAirCameras && EGO != None && EGO.IsA('EAirCamera') && EGO.GetStateName() == 's_Flying')
+		EGO.HitFakeBackDrop();
 
 	// Joshua - SCPT vibration support
 	if ((bRumbleTrigger) && (Other.bIsPlayerPawn))
