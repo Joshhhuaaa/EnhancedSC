@@ -71,6 +71,7 @@
 #include "tex_modifier_tick.hpp"
 #include "rain_volume_tick.hpp"
 #include "fake_backdrop_hit.hpp"
+#include "throw_reticle.hpp"
 #include "walk_ledge_tick.hpp"
 #include "softbody_tick.hpp"
 #include "ledge_grab_tick.hpp"
@@ -110,6 +111,7 @@ void InitEchelon() //g_GameDLLs.Echelon
     AIMoveTick::InitEchelonHooks();
     HOHFUCamera::InitEchelonHooks();
     BTWThrow::InitEchelonHooks();
+    ThrowReticle::InitEchelonHooks();
 }
 void InitEchelonHUD() //g_GameDLLs.EchelonHUD
 {
