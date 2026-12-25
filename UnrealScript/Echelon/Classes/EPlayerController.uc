@@ -2121,6 +2121,8 @@ exec function Mission(optional float i)
 	if ((eGame.bEliteMode || eGame.bPermadeathMode) && !bDebugMode)
 		return;
 
+	playerStats.bCheatsActive = true;
+
 	EndMission(i == 0, 4);
 }
 
