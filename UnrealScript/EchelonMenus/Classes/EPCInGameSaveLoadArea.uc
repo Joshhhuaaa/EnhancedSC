@@ -446,11 +446,12 @@ function bool IsPrototypeMap(string MapName)
 
 function Load()
 {
-    // Joshua - Check if this is a prototype map that needs a warning
+    // Joshua - Check if this is a prototype map that needs a warning, shown once per level
     if (!m_LoadGameButton.m_bSelected &&
         EPCListBoxItem(m_ListBox.SelectedItem) != None &&
         !EPCListBoxItem(m_ListBox.SelectedItem).m_bLocked &&
-        IsPrototypeMap(EPCListBoxItem(m_ListBox.SelectedItem).Caption))
+        IsPrototypeMap(EPCListBoxItem(m_ListBox.SelectedItem).Caption) &&
+        class'EPCPrototypeMapWarning'.static.ShouldShow(EPCListBoxItem(m_ListBox.SelectedItem).Caption))
     {
         m_bPendingPrototypeMapLoad = true;
         EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "PrototypeMap", "Localization\\Enhanced"), Localize("Common", "PrototypeMapWarning", "Localization\\Enhanced"), MB_OK, MR_OK, MR_OK, false);
