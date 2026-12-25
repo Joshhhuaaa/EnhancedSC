@@ -42,10 +42,11 @@ jobs:
     - name: Setup and Compile .asi File
       uses: microsoft/setup-msbuild@v1.1
 
-    - name: Compile .asi File
+    - name: Compile .asi File and d3d8.dll
       run: |
-        msbuild ${{ github.event.repository.name }}.sln /m -t:rebuild -verbosity:minimal -property:Configuration=Release -property:Platform=x86
-        mv Release\${{ github.event.repository.name }}.asi .\_staging\system\plugins\${{ github.event.repository.name }}.asi
+        msbuild ${{ github.event.repository.name }}.sln /m -t:rebuild -verbosity:minimal -property:Configuration=Release -property:Platform=x86 -property:OutDir=${{ github.workspace }}\_build\
+        mv .\_build\${{ github.event.repository.name }}.asi .\_staging\system\plugins\${{ github.event.repository.name }}.asi
+        mv .\_build\d3d8.dll .\_staging\system\d3d8.dll
 
     - name: Download ASI Loader
       uses: robinraju/release-downloader@v1.8
@@ -59,27 +60,7 @@ jobs:
       run: |
         unzip Ultimate-ASI-Loader.zip -d .\_staging\
         curl -o .\_staging\system\UltimateASILoader_LICENSE.md https://raw.githubusercontent.com/ThirteenAG/Ultimate-ASI-Loader/master/license
-        copy .\_staging\dinput8.dll .\_staging\system\msacm32.dll
-        move .\_staging\dinput8.dll .\_staging\system\msvfw32.dll
-
-    - name: Download 13AG Widescreen Fix
-      run: |
-        curl -L -o WidescreenFix.zip https://github.com/ThirteenAG/WidescreenFixesPack/releases/download/sc/SplinterCell.WidescreenFix.zip
-        7z e WidescreenFix.zip -i!system\scripts\* -o"./_staging/system/scripts" -y
-
-    - name: Download Xidi (dinput8.dll)
-      shell: pwsh
-      env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        $headers = @{ Authorization = "token $env:GH_TOKEN" }
-        $response = Invoke-RestMethod -Uri "https://api.github.com/repos/samuelgr/Xidi/releases/latest" -Headers $headers
-        $asset = $response.assets | Where-Object { $_.name -like "*.zip" }
-        Invoke-WebRequest -Uri $asset.browser_download_url -OutFile "Xidi.zip"
-        7z x Xidi.zip -o"xidi_extracted" -y
-        $subfolder = Get-ChildItem -Directory "xidi_extracted" | Where-Object { $_.Name -like "Xidi-v*" } | Select-Object -First 1
-        $dllPath = Join-Path $subfolder.FullName "Win32\dinput8.dll"
-        Move-Item $dllPath "_staging/system/dinput8.dll"
+        move .\_staging\dinput8.dll .\_staging\system\winmm.dll
 
     - name: Copy Top-Level Config Files to System Folder
       shell: pwsh
@@ -88,31 +69,22 @@ jobs:
           Copy-Item $_.FullName -Destination "_staging/system"
         }
 
-    - name: Package Release (Windows and Linux)
+    - name: Package Release
       shell: pwsh
       run: |
         # Move and log README
         Move-Item .\README.md .\_staging\${{ github.event.repository.name }}_README.md
         Copy-Item .\_staging\${{ github.event.repository.name }}_README.md .\_staging\system\plugins\${{ github.event.repository.name }}.log
 
-    - name: Create Windows zip
+    - name: Create zip
       run: |
         7z a -tzip "${{ github.event.repository.name }}_${{ steps.extract_version.outputs.version }}.zip" .\_staging\*
-
-    - name: Overwrite System files for Linux
-      run: |
-        Copy-Item -Path "data/System/linux/*" -Destination "_staging/system" -Recurse -Force
-
-    - name: Create Linux zip
-      run: |
-        7z a -tzip "${{ github.event.repository.name }}_${{ steps.extract_version.outputs.version }}_linux.zip" .\_staging\*
 
     - name: Upload Release
       uses: ncipollo/release-action@v1
       with:
         artifacts: |
           ${{ github.event.repository.name }}_${{ steps.extract_version.outputs.version }}.zip
-          ${{ github.event.repository.name }}_${{ steps.extract_version.outputs.version }}_linux.zip
         token: ${{ secrets.GITHUB_TOKEN }}
         tag: ${{ steps.extract_version.outputs.version }}
         name: "${{ steps.extract_version.outputs.version }}"
