@@ -300,6 +300,14 @@ function bool IsStockMap(string MapName)
         || MapName == "1_7_1_1VselkaInfiltration" || MapName == "1_7_1_2Vselka";
 }
 
+// Joshua - Power Plant and Severonickel aren't stock maps, but they are part of the game
+function bool IsCustomMap(string MapName)
+{
+    return !IsStockMap(MapName)
+        && MapName != "3_2_1_PowerPlant"  && MapName != "3_2_2_PowerPlant"
+        && MapName != "3_4_2Severonickel" && MapName != "3_4_3Severonickel";
+}
+
 function int GetMissionIndex(string MapName)
 {
     if (MapName == "0_0_3_Training")           return 0;
