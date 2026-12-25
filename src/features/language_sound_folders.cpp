@@ -53,6 +53,8 @@ namespace
 
     GetLanguageFn              g_GetLanguage = nullptr;
     safetyhook::InlineHook     g_hookSetCurrentLanguage{};
+    const char*                g_requestedFolder = nullptr;
+    bool                       g_mapUsesEnglish  = false;
 
     bool DirectoryExists(const char* path)
     {
@@ -70,6 +72,19 @@ namespace
         return DirectoryExists(rel);
     }
 
+    // Shipped maps keep their sounds in the ASI loader's System\Enhanced override
+    bool MapSoundFolderExists(const char* mapName, const char* folder)
+    {
+        for (const char* root : { "..\\Sounds", "Enhanced\\Sounds" })
+        {
+            char rel[192];
+            _snprintf_s(rel, sizeof(rel), _TRUNCATE, "%s\\%s\\%s", root, mapName, folder);
+            if (DirectoryExists(rel))
+                return true;
+        }
+        return false;
+    }
+
     const char* FolderForCode(const wchar_t* code)
     {
         if (!code)
@@ -83,6 +98,8 @@ namespace
     // ELangType has no Korean or Chinese, so the folder comes from GetLanguage() instead
     void __stdcall SetCurrentLanguage_Detour(const char* folder)
     {
+        g_requestedFolder = folder;
+
         char code[16] = "?";
         const char* chosen = folder;
 
@@ -105,12 +122,34 @@ namespace
             chosen = kFallbackFolder;
         }
 
+        if (g_mapUsesEnglish)
+            chosen = kFallbackFolder;
+
         if (chosen != folder)
             spdlog::info("[LangFolders] language '{}' -> Sounds\\{} (engine requested '{}').",
                          code, chosen ? chosen : "(null)", folder ? folder : "(null)");
 
         g_hookSetCurrentLanguage.stdcall<void>(chosen);
     }
+}
+
+void LanguageSoundFolders::SelectForMap(const char* mapName)
+{
+    const wchar_t* lang   = g_GetLanguage ? g_GetLanguage() : nullptr;
+    const char*    folder = FolderForCode(lang);
+
+    // The whole language switches, the map's English banks also stream from the shared English files
+    const bool useEnglish = mapName[0] != '\0' && folder != nullptr &&
+                            !MapSoundFolderExists(mapName, folder) &&
+                            MapSoundFolderExists(mapName, kFallbackFolder);
+    if (useEnglish == g_mapUsesEnglish)
+        return;
+
+    g_mapUsesEnglish = useEnglish;
+    spdlog::info("[LangFolders] map '{}' -> {}", mapName,
+                 useEnglish ? "no voices for this language, using English" : "using the player's language");
+    if (g_requestedFolder != nullptr)
+        SetCurrentLanguage_Detour(g_requestedFolder);
 }
 
 void LanguageSoundFolders::InitSNDHooks()
