@@ -729,7 +729,6 @@ K_QuickLoad=Quick Load
 K_NightVision=Night Vision
 K_HeatVision=Thermal Vision
 K_Pause=Pause
-K_ToggleHUD=Toggle HUD
 
 Title_Inventory=Inventory
 K_QuickInventory=Quick Inventory
