@@ -240,6 +240,22 @@ namespace
         }
         return g_origSetWindowPos(hwnd, after, x, y, cx, cy, flags);
     }
+
+    // STARTMINIMIZED minimizes first and leaves the link to the next engine tick, which doesn't run while frozen
+    SafetyHookInline g_setClientTravelHook{};
+    void __fastcall SetClientTravel_Hook(void* self, void*, void* player, const wchar_t* url, int items, int travelType, const wchar_t* extra)
+    {
+        const wchar_t* link = url;
+        while (link != nullptr && *link == L' ')
+            ++link;
+        if (link != nullptr && _wcsnicmp(link, L"https://", 8) == 0)
+        {
+            const auto result = reinterpret_cast<INT_PTR>(ShellExecuteW(nullptr, L"open", link, nullptr, nullptr, SW_SHOWNORMAL));
+            spdlog::log(result > 32 ? spdlog::level::info : spdlog::level::warn, "[FocusLoss] web link opened: result {}", result);
+            return;
+        }
+        g_setClientTravelHook.thiscall<void>(self, player, url, items, travelType, extra);
+    }
 }
 
 void FocusLoss::Tick()
@@ -286,6 +302,11 @@ void FocusLoss::InitDareAudioHooks()
 void FocusLoss::Initialize()
 {
     ScriptBoolReader::RegisterBool(kPropPause, true);
+
+    if (auto* travel = GetProcAddress(g_GameDLLs.Engine, "?SetClientTravel@UGameEngine@@UAEXPAVUPlayer@@PBGHW4ETravelType@@1@Z"))
+        g_setClientTravelHook = safetyhook::create_inline(travel, &SetClientTravel_Hook);
+    spdlog::log(g_setClientTravelHook ? spdlog::level::info : spdlog::level::warn,
+        "[FocusLoss] web links: SetClientTravel={}", g_setClientTravelHook ? "hooked" : "FAILED");
 
     HANDLE thread = CreateThread(nullptr, 0, PollThread, nullptr, 0, nullptr);
     if (thread != nullptr)
