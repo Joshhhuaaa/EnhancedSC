@@ -20,6 +20,10 @@ namespace
     constexpr unsigned kAActorLevelOffset    = 0x6c;
     constexpr unsigned kALevelInfoGameOffset = 0x4a8;
 
+    constexpr unsigned kPlayerInfoOffset             = 0x3c8; // on AEPlayerController
+    constexpr unsigned kPlayerInfoDifficultyOffset   = 0x2b8;
+    constexpr unsigned kPlayerInfoMapCompletedOffset = 0x304;
+
     constexpr unsigned kUObjectNameOffset         = 0x20;
     constexpr unsigned kUObjectClassOffset        = 0x24;
     constexpr unsigned kUStructChildrenOffset     = 0x38;
@@ -958,20 +962,59 @@ namespace
         }
     }
 
-    // engine -> local player -> PC -> Level -> Game
+    void* ReadPtr(void* p, unsigned off)
+    {
+        if (!IsValidPtr(p)) return nullptr;
+        return *reinterpret_cast<void**>(reinterpret_cast<char*>(p) + off);
+    }
+
+    // engine -> local player -> PC
+    void* PCFromEngine(void* engineThis)
+    {
+        void* v1 = ReadPtr(engineThis, 0x48);
+        void* v2 = ReadPtr(v1, 0x30);
+        void* v3 = ReadPtr(v2, 0x00);
+        return ReadPtr(v3, 0x34);
+    }
+
+    // PC -> Level -> Game
     void* GameInfoFromEngine(void* engineThis)
     {
-        auto rd = [](void* p, unsigned off) -> void*
+        void* level = ReadPtr(PCFromEngine(engineThis), kAActorLevelOffset);
+        return ReadPtr(level, kALevelInfoGameOffset);
+    }
+
+    // Up to v1.4b the modes were stored as difficulty 2 (Elite), 3 (Hard Permadeath) and 4 (Elite Permadeath).
+    // The profile keeps that value until its next native save, so this isn't limited to the first load.
+    bool ConvertOldProfile(void* engineThis, bool firstLoad, ProfileFlags& f)
+    {
+        bool changed = false;
+        __try
         {
-            if (!IsValidPtr(p)) return nullptr;
-            return *reinterpret_cast<void**>(reinterpret_cast<char*>(p) + off);
-        };
-        void* v1    = rd(engineThis, 0x48);
-        void* v2    = rd(v1, 0x30);
-        void* v3    = rd(v2, 0x00);
-        void* pc    = rd(v3, 0x34);
-        void* level = rd(pc, kAActorLevelOffset);
-        return rd(level, kALevelInfoGameOffset);
+            char* info = static_cast<char*>(ReadPtr(PCFromEngine(engineThis), kPlayerInfoOffset));
+            if (!IsValidPtr(info))
+                return false;
+
+            int& difficulty = *reinterpret_cast<int*>(info + kPlayerInfoDifficultyOffset);
+            if (difficulty >= 2 && difficulty <= 4)
+            {
+                const bool elite      = difficulty != 3;
+                const bool permadeath = difficulty != 2;
+                changed      = f.elite != elite || f.permadeath != permadeath;
+                f.elite      = elite;
+                f.permadeath = permadeath;
+                difficulty   = 1;
+            }
+
+            // Only set to 10 by finishing Presidential Palace
+            if (firstLoad && *reinterpret_cast<int*>(info + kPlayerInfoMapCompletedOffset) == 10)
+            {
+                f.pp    = true;
+                changed = true;
+            }
+        }
+        __except (EXCEPTION_EXECUTE_HANDLER) {}
+        return changed;
     }
 
     void SafeApplyCacheFromEngine(void* engineThis)
@@ -1097,7 +1140,8 @@ namespace
             g_lastFloatWriteGI = nullptr; // re-seed arrays onto the next live gi
             g_lastByteWriteGI  = nullptr;
 
-            if (ProfileFileExists(name))
+            const bool firstLoad = !ProfileFileExists(name);
+            if (!firstLoad)
             {
                 ProfileFlags loaded;
                 if (LoadProfileData(name, loaded))
@@ -1121,6 +1165,13 @@ namespace
                 SaveProfileData(name, g_cache);
                 spdlog::info("EnhancedProfile: created clean EnhancedConfig.ini for '{}'",
                              Util::WideToUTF8(name));
+            }
+
+            if (ConvertOldProfile(engineThis, firstLoad, g_cache))
+            {
+                SaveProfileData(name, g_cache);
+                spdlog::info("EnhancedProfile: converted older profile '{}' (Elite={} Permadeath={} PP={})",
+                             Util::WideToUTF8(name), g_cache.elite, g_cache.permadeath, g_cache.pp);
             }
 
             // Reset at load: the script SaveProfile path is unreliable at the menu
