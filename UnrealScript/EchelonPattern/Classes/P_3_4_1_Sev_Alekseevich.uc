@@ -46,6 +46,21 @@ function EventCallBack(EAIEvent Event,Actor TriggerActor)
         case AI_GRABBED:
             EventJump('AlexAlerted');
             break;
+        case AI_SEE_PLAYER_AGAIN:
+            EventJump('AlexAlerted');
+            break;
+        case AI_PLAYER_FAR:
+            EventJump('AlexAlerted');
+            break;
+        case AI_PLAYER_CLOSE:
+            EventJump('AlexAlerted');
+            break;
+        case AI_PLAYER_VERYCLOSE:
+            EventJump('AlexAlerted');
+            break;
+        case AI_LOST_PLAYER:
+            EventJump('AlexAlerted');
+            break;
         default:
             break;
         }
@@ -196,7 +211,7 @@ AlexKilled:
     SendPatternEvent('LambertAI', 'AlexDeathFail');
     End();
 AlexAlerted:
-    Log("Alekseevich was hurt, shot at, saw Sam, heard an alarm or was grabbed. This is a Game Over Condition.");
+    Log("Alekseevich was hurt, shot at, saw Sam, heard an alarm, was grabbed or went after Sam. This is a Game Over Condition.");
     DisableMessages(true, true);
     SendPatternEvent('LambertAI', 'AlexDeathFail');
     End();
