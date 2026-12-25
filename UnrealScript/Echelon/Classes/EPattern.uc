@@ -4563,11 +4563,7 @@ function SetProfileDeletion()
 
     EPC = EPlayerController(Characters[0]);
 
-	if (EPC.eGame.bPermadeathMode)
-	{
-		EPC.bProfileDeletionPending = true;
-		EPC.eGame.bProgressionResetRequested = true; // Joshua - Mark for reset on next load
-	}
+	EPC.SetProfileDeletion();
 }
 
 //--------------------------------[Joshua - May 21st 2025]-----

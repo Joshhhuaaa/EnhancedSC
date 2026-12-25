@@ -488,6 +488,16 @@ function RestartProgression()
 	bProfileDeletionPending = false;
 }
 
+// Joshua - Failing a mission in Permadeath mode restarts progression, except on custom maps
+function SetProfileDeletion()
+{
+	if (!eGame.bPermadeathMode || (playerStats != None && playerStats.IsCustomMap(GetCurrentMapName())))
+		return;
+
+	bProfileDeletionPending = true;
+	eGame.bProgressionResetRequested = true; // Joshua - Mark for reset on next load
+}
+
 exec function RestartMission()
 {
 	local string Mission;
@@ -2845,11 +2855,7 @@ function EndMission(bool bMissionComplete, int iFailureType)
 	}
 	else
 	{
-		if (eGame.bPermadeathMode)
-		{
-			bProfileDeletionPending = true;
-			eGame.bProgressionResetRequested = true; // Joshua - Mark for reset on next load
-		}
+		SetProfileDeletion();
 		myHUD.GoToState('s_Mission', 'Failed');
 	}
 }
@@ -12996,11 +13002,7 @@ state s_Dead
 		// Prevents having another EndMission overwrite this one, set failure type
 		iGameOverMsg = 0;
 
-		if (eGame.bPermadeathMode)
-		{
-			bProfileDeletionPending = true;
-			eGame.bProgressionResetRequested = true; // Joshua - Mark for reset on next load
-		}
+		SetProfileDeletion();
 
 		ePawn.bCollideSB = false;
 
