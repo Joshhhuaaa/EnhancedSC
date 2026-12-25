@@ -93,7 +93,7 @@ function UnlockAchievement(EAchievementID Ach)
 {
     local int Index;
 
-    //if (CheatsActive()) return;
+    if (CheatsActive()) return;
 
     Index = int(Ach);
 
@@ -111,7 +111,7 @@ function AddProgress(EAchievementID Ach, int Amount)
 {
     local int i;
     local int cur;
-    //if (CheatsActive()) return;
+    if (CheatsActive()) return;
     i = int(Ach);
     if (m_EPC == None || m_EPC.eGame == None || Amount <= 0) return;
     cur = m_EPC.eGame.AchievementProgress[i];
@@ -131,7 +131,7 @@ function AddProgressQuiet(EAchievementID Ach, int Amount)
 {
     local int i;
     local int cur;
-    //if (CheatsActive()) return;
+    if (CheatsActive()) return;
     i = int(Ach);
     if (m_EPC == None || m_EPC.playerStats == None || Amount <= 0) return;
     cur = m_EPC.playerStats.AchPending[i];
