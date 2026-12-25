@@ -85,11 +85,13 @@ MilestoneNVCRoom:
     ChangeVariableValue(V1_7_1_1VselkaInfiltration(Level.VarObject).DisableDoor, 1, PEDVMT_SetTo);
 SkipCloseDoors:
     Log("SkipCloseDoors");
-    Goal_Set(1, GOAL_MoveTo, 9, , , , 'FloorSecond', , false, , MOVE_JogAlert, , MOVE_JogAlert);
+    // cazzhmir - He leads the rush, so the teleport now waits for him at the first landing instead of the floor above
+    Goal_Set(1, GOAL_MoveTo, 9, , , , 'StairsPApathH', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Sleep(2);
     Goal_Set(2, GOAL_MoveTo, 9, , , , 'StairsPApathG', , false, , MOVE_JogAlert, , MOVE_JogAlert);
     Goal_Set(3, GOAL_MoveTo, 9, , , , 'StairsPApathH', , false, , MOVE_JogAlert, , MOVE_JogAlert);
-    WaitForGoal(3, GOAL_MoveTo, );
+    // cazzhmir - Waited on soldier 3, who could never reach StairsPApathH while soldier 1 stood on it
+    WaitForGoal(1, GOAL_MoveTo, );
     Teleport(1, 'OtherPathFourthC');
     Teleport(2, 'NVtelA');
     Teleport(3, 'NVtelB');
