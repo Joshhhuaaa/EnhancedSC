@@ -29,15 +29,13 @@ The latest version of Enhanced SC can be found in the [Releases](https://github.
 ## Linux / Steam Deck Installation
 **This section is intended for Linux only, and should be skipped if installing on Windows.**
 
-Download the latest Linux (Steam Deck) build from the [Releases](https://github.com/Joshhhuaaa/EnhancedSC/releases) page, rather than the standard release. This version includes dgVoodoo v2.81.3 for Linux, since newer versions currently cause the game to crash.
-
-Enhanced SC, [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2), [ThirteenAG Widescreen Fix](https://github.com/ThirteenAG/WidescreenFixesPack), and [Xidi](https://github.com/samuelgr/Xidi) won't load without a DLL override in your Wine prefix.
+Enhanced SC won't load without a DLL override in your Wine prefix.
 
 To add the DLL override in Steam, right-click the game in the library and select `Properties`.
 
 In the General tab, add the following to the launch options:
 ```
-WINEDLLOVERRIDES="d3d8,msacm32,msvfw32,dinput8,dsound=n,b" %command%
+WINEDLLOVERRIDES="winmm,d3d8,dsound=n,b" %command%
 ```
 
 In the Compatibility tab, check `Force the use of a specific Steam Play compatibility tool` and select `Proton 10.0-1`. Other versions may work, but this one has been tested.
@@ -54,22 +52,11 @@ For more detailed instructions on how to override a DLL, refer to this [guide](h
 > You can manually save in the pause menu or use the checkpoint system. Optionally, you can modify this layout to assign Quick Save (F5) and Quick Load (F8) to the rear grip buttons or either trackpad.
 
 ## Uninstallation
-To manually remove Enhanced SC from your game installation:
-- Navigate to the `System` folder, delete the `Enhanced` folder, and `Enhanced.ini`.
-- Navigate to the `System/plugins` folder and delete `EnhancedSC.asi`.
+To manually remove Enhanced SC from your game installation, navigate to the `System` folder and delete:
+- The `Enhanced` and `plugins` folders
+- `Enhanced.ini`, `d3d8.dll`, `winmm.dll`, `dsound.dll`, and `dsoal-aldrv.dll`
 
-This patch also includes [dgVoodoo2](https://github.com/dege-diosg/dgVoodoo2), [ThirteenAG Widescreen Fix](https://github.com/ThirteenAG/WidescreenFixesPack), and [Xidi](https://github.com/samuelgr/Xidi).
-
-#### dgVoodoo2
-- Delete `d3d8.dll` and `dgVoodoo.conf`.
-
-#### ThirteenAG Widescreen Fix
-- Delete `SplinterCell.WidescreenFix.asi` from the `System/scripts` folder.
-- Both Enhanced SC and ThirteenAG Widescreen Fix depend on `msacm32.dll` and `msvfw32.dll`.
-  - If removing both mods, these `.dll` files can also be deleted.
-
-#### Xidi
-- Delete `dinput8.dll`, `Xidi.32.dll`, and `Xidi.ini`.
+UnrealEd and reDARE don't affect the game and can be left in place. To remove them as well, delete `UnrealEd.exe` and `reDARE.exe`.
 
 ## Mission Statistics
 Mission Statistics can be viewed while playing a mission by pressing `Tab` on keyboard or upon completing a mission.
@@ -95,6 +82,21 @@ Mission Statistics feature two rating systems: Ghost and Stealth. Ghost penalize
 - If an NPC must be taken out and can be done stealthily, you must remain undetected and hide the body.
 - NPCs who carry required data such as door codes in their satchel will not penalize you for knocking them out. You are not expected to remember codes from previous playthroughs.
 
+## <img width="32" height="32" alt="UnrealEd" src="https://github.com/user-attachments/assets/826f7570-2712-4766-ba12-ce1646f6fbd5"/> UnrealEd
+Enhanced SC includes a rebuilt UnrealEd, which allows you to create custom maps or edit any of the game's content. To open it, run `UnrealEd.exe` located in the `System` folder.
+
+<img width="2560" height="1410" alt="UnrealEd" src="https://github.com/user-attachments/assets/13d46520-b396-4b6a-98c0-30fe80a40d78"/>
+
+## <img width="32" height="32" alt="reDARE" src="https://github.com/user-attachments/assets/516a1811-613a-4fa1-b255-5ef6c5c5e545"/> reDARE
+Enhanced SC includes [reDARE](https://github.com/Joshhhuaaa/reDARE), a sound editor for Splinter Cell's DARE audio engine. It allows you to browse, play, and extract the game's sounds, as well as build or edit sound banks for custom maps.
+
+- Run `reDARE.exe` located in the `System` folder, or press the Sound Editor button in the UnrealEd toolbar.
+- reDARE automatically finds the game's sounds in the `Sounds` folder.
+
+<img width="2560" height="1410" alt="reDARE" src="https://github.com/user-attachments/assets/78d419f4-8976-49ba-8d21-500d39970304"/>
+
+For more information, refer to the [reDARE](https://github.com/Joshhhuaaa/reDARE) page.
+
 ## Language Pack
 The Steam version of Splinter Cell only includes English and French by default. The original release of the game included English, French, Italian, German, and Spanish. If you would like to play in a missing language, download the language pack below.
 
@@ -102,16 +104,23 @@ The Steam version of Splinter Cell only includes English and French by default. 
 - After downloading the language pack, extract the contents to your Splinter Cell directory and overwrite all existing files when prompted.
 - To change the language, open `SplinterCell.ini` in the System folder and modify the `Language=int` line to the code for your desired language:
 
-| Language Code  | Language                |
-| -------------- | ------------------------|
-| deu            | German                  |
-| esp            | Spanish                 |
-| fra            | French                  |
-| int            | English / International |
-| ita            | Italian                 |
+| Language Code | Language                | Game Text | Enhanced Text | Audio | Subtitles | Loading Screens |
+|---------------|-------------------------|:---------:|:-------------:|:-----:|:---------:|:---------------:|
+| int           | English / International | ✅        | ✅            | ✅    | ✅        | ✅            |
+| fra           | French                  | ✅        | ✅            | ✅    | ⚠️        | ✅            |
+| deu           | German                  | ✅        | ✅            | ✅    | ⚠️        | ✅            |
+| ita           | Italian                 | ✅        | ✅            | ✅    | ⚠️        | ✅            |
+| esp           | Spanish                 | ✅        | ✅            | ✅    | ✅        | ✅            |
+| pol           | Polish                  | ✅        | ✅            | ❌    | ✅        | ⚠️            |
+| rus           | Russian                 | ✅        | ✅            | ✅    | ⚠️        | ⚠️            |
+
+- Languages without audio use the English voices. Severonickel and Nuclear Power Plant only have English audio support.
+- ⚠️ means partially translated, and help from volunteers is needed to complete it.
 
 > [!NOTE]
-> Russian, Polish, and Korean translations were released for this game, but Enhanced SC does not currently support them due to font incompatibility.
+> The following languages can also be used once they are translated: Brazilian Portuguese (`bra`), Bulgarian (`bul`), Simplified Chinese (`chn`), Croatian (`hrv`), Czech (`cze`), Danish (`dan`), Finnish (`fin`), Greek (`gre`), Hungarian (`hun`), Japanese (`jpn`), Korean (`kor`), Norwegian (`nor`), Portuguese (`por`), Romanian (`ron`), Serbian (`srp`), Turkish (`tur`), and Ukrainian (`ukr`).
+>
+> If you would like to help translate Enhanced SC or add subtitles for your language, reach out on [Discord](https://discord.gg/k6mZJcfjSh) or in [GitHub Discussions](https://github.com/Joshhhuaaa/EnhancedSC/discussions).
 
 ## PlayStation 3 HD Textures for Enhanced SC
 Enhanced SC includes an improved character texture package that replaces the original PS3 `ETexCharacter.utx`. It also uses the `System\Enhanced\Textures` directory to override the original texture packages without overwriting them. This download has been specifically made to be used with Enhanced SC.
