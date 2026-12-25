@@ -11357,6 +11357,7 @@ state s_HOHFUTargeting extends s_FirstPersonTargeting
 		// If sam is shot dead
 		if (JumpLabelPrivate != 'HOHFallDown' && JumpLabelPrivate != 'FromTarget' && JumpLabelPrivate != 'TakeGunOut')
 		{
+			ePawn.Move(vect(0.0, 0.0, -1.0) * eGame.m_HOHFeetUpColVertOffset); // Joshua - Full height starts inside the pipe and SC1 lands on it
 			ePawn.SetCollisionSize(ePawn.default.CollisionRadius, ePawn.default.CollisionHeight);
 			ePawn.ResetZones();
 		}
