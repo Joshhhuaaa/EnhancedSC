@@ -27,8 +27,6 @@ UnrealScript/*/Inc/
 *.u
 *.bik
 
-external/SDL3/
-
 Directory.Build.local.targets
 .local/ 
 
