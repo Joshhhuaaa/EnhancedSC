@@ -2,6 +2,7 @@
 #include "map_sound_folders.hpp"
 #include "script_bool_reader.hpp"
 #include "subtitles.hpp"
+#include "language_sound_folders.hpp"
 #include "achievement_overlay.hpp"
 
 #include "helper.hpp"
@@ -389,6 +390,8 @@ namespace
     void __fastcall LoadData_Detour(void* thisptr, void* edx)
     {
         InjectPerMapRoots();
+        LanguageSoundFolders::SelectForMap(!g_folderPrioritized ? "" :
+            MapFolderExists(g_soundMapName) ? g_soundMapName : g_currentMapName);
         g_hookLoadData.unsafe_fastcall<void>(thisptr, edx);
 
         // Common after base, so its re-encoded Music_*.SS0 copies don't shadow the stock ones ("ADPCM ... is too old")
