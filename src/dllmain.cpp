@@ -65,6 +65,7 @@
 #include "bsp_wireframe.hpp"
 #include "stale_lightmap.hpp"
 #include "fog_echelon_lights.hpp"
+#include "shadow_buffers.hpp"
 #include "font_import.hpp"
 #include "texture_tick.hpp"
 #include "light_effect_tick.hpp"
@@ -165,6 +166,7 @@ void InitD3DDrv() //g_GameDLLs.D3DDrv
     GlowResolution::InitD3DDrvHooks();
     NightVisionGreen::InitD3DDrvHooks();
     ShadowResolution::InitD3DDrvHooks();
+    ShadowBuffers::InitD3DDrvHooks();
 }
 
 void InitializeSubsystems()

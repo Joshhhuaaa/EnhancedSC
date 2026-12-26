@@ -168,7 +168,7 @@ void VisionGrain::InitD3DDrvHooks()
         redirected += RedirectCluster<0>(p + 0x04, p + 0x0E, p + 0x1C);
         scaleHook = safetyhook::create_mid(p + 0x04, &ScaleNightVisionGrain);
     }
-    // Fixed-function path (GeForce 2 class hardware, EmulateGF2Mode=1)
+    // Fixed-function path (GeForce 2 class hardware)
     if (uint8_t* p = Memory::PatternScan(g_GameDLLs.D3DDrv,
             "D9 5C 24 28 FF 15 ? ? ? ? D9 5C 24 1C FF 15 ? ? ? ? D8 4C 24 28 D9 5C 24 7C FF 15 ? ? ? ? D8 4C 24 14",
             "Night vision grain (fixed function)"))

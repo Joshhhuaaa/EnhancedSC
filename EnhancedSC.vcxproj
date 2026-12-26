@@ -116,6 +116,7 @@
     <ClCompile Include="src\fixes\thermal_backdrop.cpp" />
     <ClCompile Include="src\fixes\stale_lightmap.cpp" />
     <ClCompile Include="src\fixes\fog_echelon_lights.cpp" />
+    <ClCompile Include="src\fixes\shadow_buffers.cpp" />
     <ClCompile Include="src\fixes\font_import.cpp" />
     <ClCompile Include="src\fixes\texture_tick.cpp" />
     <ClCompile Include="src\fixes\light_effect_tick.cpp" />
@@ -206,6 +207,7 @@
     <ClInclude Include="src\fixes\thermal_backdrop.hpp" />
     <ClInclude Include="src\fixes\stale_lightmap.hpp" />
     <ClInclude Include="src\fixes\fog_echelon_lights.hpp" />
+    <ClInclude Include="src\fixes\shadow_buffers.hpp" />
     <ClInclude Include="src\fixes\font_import.hpp" />
     <ClInclude Include="src\fixes\texture_tick.hpp" />
     <ClInclude Include="src\fixes\light_effect_tick.hpp" />

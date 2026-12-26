@@ -182,6 +182,9 @@
     <ClCompile Include="src\fixes\fog_echelon_lights.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
+    <ClCompile Include="src\fixes\shadow_buffers.cpp">
+      <Filter>Fixes</Filter>
+    </ClCompile>
     <ClCompile Include="src\fixes\font_import.cpp">
       <Filter>Fixes</Filter>
     </ClCompile>
@@ -461,6 +464,9 @@
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\fog_echelon_lights.hpp">
+      <Filter>Fixes\Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fixes\shadow_buffers.hpp">
       <Filter>Fixes\Headers</Filter>
     </ClInclude>
     <ClInclude Include="src\fixes\font_import.hpp">
