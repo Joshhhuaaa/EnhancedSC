@@ -163,6 +163,7 @@ void InitD3DDrv() //g_GameDLLs.D3DDrv
     UnlockGuard::InitD3DDrvHooks();
     VisionGrain::InitD3DDrvHooks();
     GlowResolution::InitD3DDrvHooks();
+    NightVisionGreen::InitD3DDrvHooks();
     ShadowResolution::InitD3DDrvHooks();
 }
 
@@ -191,6 +192,7 @@ void InitializeSubsystems()
         INITIALIZE(RestoreEAX::Initialize());
         INITIALIZE(RestoreLogWindow::Initialize());
         INITIALIZE(RestoreScriptLog::Initialize());
+        INITIALIZE(CheckINIReadPermissions::CheckStatus()); // Before anything writes to SplinterCellUser.ini
         INITIALIZE(DefaultBinds::Initialize());
         INITIALIZE(DOFFeedback::Initialize());
         INITIALIZE(VideoSettings::Initialize());
@@ -223,7 +225,6 @@ void InitializeSubsystems()
         INITIALIZE(FieldOfView::Initialize());
         INITIALIZE(Hud::Initialize());
         INITIALIZE(ControllerRumble::Fix());
-        INITIALIZE(CheckINIReadPermissions::CheckStatus());
         INITIALIZE(CheckGamesaveFolderWritable::CheckStatus());
 
 
