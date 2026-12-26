@@ -9,6 +9,7 @@ var config String   Resolution;
 var config BYTE     Brightness;			 // Values from 0-100
 var config BYTE     Gamma;				 // Values from 0-100, Joshua - Ubisoft mislabeled this as Gamma, it actually controls Contrast in SplinterCell.ini
 var config BYTE		EffectsQuality;		 //0 = Low, 1 = Medium, 2 = High, 3 = Very High
+var config BYTE 	AntiAliasing;
 
 var config BYTE		GraphicsCaps;		 //		HW Pixel Shader		HW Vertex Shader	HW Shadow Buffer
 										 // 0 =	No					No					No
@@ -17,7 +18,6 @@ var config BYTE		GraphicsCaps;		 //		HW Pixel Shader		HW Vertex Shader	HW Shadow
 var config BYTE		VidMem;				 // 0 =	32 MB Frame Buffer
 										 // 1 =	64 MB Frame Buffer
 										 // 2 =	128+ MB Frame Buffer
-var config BYTE AntiAliasing;
 
 //Sound
 var config BYTE AmbiantVolume;           // Values from 0-100

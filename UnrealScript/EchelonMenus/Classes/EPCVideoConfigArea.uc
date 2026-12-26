@@ -145,7 +145,7 @@ function InitVideoOptions()
     AddLineItem();
 
     AddComboBoxItem("SHADOWRES", m_ComboShadowResolution);
-    InitShadowResolutionCombo(m_ComboShadowResolution, GO);
+    InitShadowResolutionCombo(m_ComboShadowResolution);
     AddLineItem();
 
     AddEnhancedComboBoxItem("TurnOffDistanceScale", m_ComboTurnOffDistanceScale);
@@ -157,7 +157,7 @@ function InitVideoOptions()
     AddLineItem();
 
     AddComboBoxItem("EFFECTSQUALITY", m_ComboEffectsQuality);
-    InitEffectsQualityCombo(m_ComboEffectsQuality, GO);
+    InitEffectsQualityCombo(m_ComboEffectsQuality);
     AddLineItem();
 
     AddEnhancedComboBoxItem("VisionDOF", m_ComboVisionDOF);
@@ -285,16 +285,10 @@ function InitResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
     if (InStr(Modes, "x") < 0)
     {
         ComboBox.AddItem("640x480");
-        if (GO.VidMem != 0)
-        {
-            ComboBox.AddItem("800x600");
-            ComboBox.AddItem("1024x768");
-            ComboBox.AddItem("1280x1024");
-        }
-        if (GO.VidMem == 2)
-        {
-            ComboBox.AddItem("1600x1200");
-        }
+        ComboBox.AddItem("800x600");
+        ComboBox.AddItem("1024x768");
+        ComboBox.AddItem("1280x1024");
+        ComboBox.AddItem("1600x1200");
     }
     while (InStr(Modes, "x") >= 0)
     {
@@ -315,16 +309,13 @@ function InitResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
     ComboBox.SetValue(GO.Resolution); // Joshua - Borderless runs at the monitor resolution, show the selected one
 }
 
-function InitShadowResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
+function InitShadowResolutionCombo(EPCComboControl ComboBox)
 {
     // Joshua - Very High is EnhancedSC's 4096 shadow buffer
     ComboBox.AddItem(Localize("HUD","LOW","Localization\\HUD"));
     ComboBox.AddItem(Localize("HUD","MEDIUM","Localization\\HUD"));
-    if (GO.VidMem == 2)
-    {
-        ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
-        ComboBox.AddItem(Localize("HUD","VERYHIGH","Localization\\HUD"));
-    }
+    ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD","VERYHIGH","Localization\\HUD"));
     ComboBox.SetSelectedIndex(0);
 }
 
@@ -336,18 +327,12 @@ function InitShadowCombo(EPCComboControl ComboBox)
     ComboBox.SetSelectedIndex(0);
 }
 
-function InitEffectsQualityCombo(EPCComboControl ComboBox, EPCGameOptions GO)
+function InitEffectsQualityCombo(EPCComboControl ComboBox)
 {
     ComboBox.AddItem(Localize("HUD","LOW","Localization\\HUD"));
     ComboBox.AddItem(Localize("HUD","MEDIUM","Localization\\HUD"));
-    if (GO.VidMem != 0)
-    {
-        ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
-    }
-    if (GO.VidMem == 2)
-    {
-        ComboBox.AddItem(Localize("HUD","VERYHIGH","Localization\\HUD"));
-    }
+    ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD","VERYHIGH","Localization\\HUD"));
     ComboBox.SetSelectedIndex(0);
 }
 
