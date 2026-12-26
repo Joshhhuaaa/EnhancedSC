@@ -26,6 +26,15 @@ void CheckINIReadPermissions::CheckStatus()
 
         if (Util::IsFileReadOnly(filePath))
         {
+            // The GOG release ships these two read-only, any other file may have been locked on purpose
+            const std::wstring fileName = filePath.filename().wstring();
+            if ((_wcsicmp(fileName.c_str(), L"SplinterCellUser.ini") == 0 || _wcsicmp(fileName.c_str(), L"SplinterCellSettings.ini") == 0)
+                && SetFileAttributesW(filePath.c_str(), GetFileAttributesW(filePath.c_str()) & ~FILE_ATTRIBUTE_READONLY))
+            {
+                spdlog::info("Made read-only .ini file writable: {}", filePath);
+                continue;
+            }
+
             spdlog::warn("Detected read-only .ini file: {}", filePath);
             ++readOnlyCount;
         }
