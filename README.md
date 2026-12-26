@@ -20,9 +20,6 @@ The latest version of Enhanced SC can be found in the [Releases](https://github.
 - After downloading Enhanced SC, extract the contents to your Splinter Cell directory and overwrite all existing files when prompted.
 - You can adjust additional settings in the Enhanced tab within the in-game settings.
 
-> [!WARNING]
-> On the latest GOG release, `SplinterCellUser.ini` and `SplinterCellSettings.ini` are set to read-only in the `System` folder. You must make them writable, or the patch will not work correctly.
-
 > [!NOTE]
 > Your original saves will not be deleted, but they will appear as missing. Enhanced intentionally hides them because they aren't compatible with this version.
 
@@ -35,7 +32,7 @@ To add the DLL override in Steam, right-click the game in the library and select
 
 In the General tab, add the following to the launch options:
 ```
-WINEDLLOVERRIDES="winmm,d3d8,dsound=n,b" %command%
+WINEDLLOVERRIDES="msvfw32,winmm,d3d8,dsound=n,b" %command%
 ```
 
 In the Compatibility tab, check `Force the use of a specific Steam Play compatibility tool` and select `Proton 10.0-1`. Other versions may work, but this one has been tested.
@@ -54,7 +51,7 @@ For more detailed instructions on how to override a DLL, refer to this [guide](h
 ## Uninstallation
 To manually remove Enhanced SC from your game installation, navigate to the `System` folder and delete:
 - The `Enhanced` and `plugins` folders
-- `Enhanced.ini`, `d3d8.dll`, `winmm.dll`, `dsound.dll`, and `dsoal-aldrv.dll`
+- `Enhanced.ini`, `d3d8.dll`, `msvfw32.dll`, `winmm.dll`, `dsound.dll`, and `dsoal-aldrv.dll`
 
 UnrealEd and reDARE don't affect the game and can be left in place. To remove them as well, delete `UnrealEd.exe` and `reDARE.exe`.
 
