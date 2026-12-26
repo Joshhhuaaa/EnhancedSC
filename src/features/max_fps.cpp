@@ -144,6 +144,12 @@ void MaxFPS::Initialize()
         InstallFrameWait(p);
     }
 
-    spdlog::log(g_patched ? spdlog::level::info : spdlog::level::warn,
-        "[MaxFPS] Initialized (limiter {})", g_patched ? "patched" : "PATTERN NOT FOUND");
+    // The GOG release's Engine.dll returns 60 here instead of 0, a second cap that ignores MaxFPS
+    FARPROC tickRate = GetProcAddress(g_GameDLLs.Engine, "?GetMaxTickRate@UGameEngine@@UAEMXZ");
+    if (tickRate)
+        Memory::PatchBytes(reinterpret_cast<uintptr_t>(tickRate), "\xD9\xEE\xC3", 3); // fldz; ret
+
+    spdlog::log(g_patched && tickRate ? spdlog::level::info : spdlog::level::warn,
+        "[MaxFPS] Initialized (limiter {}, engine cap {})", g_patched ? "patched" : "PATTERN NOT FOUND",
+        tickRate ? "removed" : "NOT FOUND");
 }
