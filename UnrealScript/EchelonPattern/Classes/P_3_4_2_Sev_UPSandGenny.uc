@@ -104,6 +104,8 @@ DishCriteriaMet:
     // Joshua - Alekseevich becomes active from the switch object instead of the volumes
     ToggleGroupAI(true, 'Alekseevich', 'AlekseevichGuards', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__', 'UNUSED_GROUP_TAG__');
     SendPatternEvent('LambertAI', 'AlexIsComing');
+    // cazzhmir - The furnace room keypad door unjams together with Alekseevich's entry, so the UPS laptop's code can't skip either
+    LockDoor('FurnaceKeypadDoor', false, true);
     End();
 DoNothing:
     Log("Doing nothing");
