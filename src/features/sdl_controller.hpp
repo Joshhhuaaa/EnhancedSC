@@ -9,8 +9,8 @@ public:
     bool  bFeedInput          = true;
     bool  bSuppressNativeInput = true;
 
-    float leftDeadzone        = 0.15f;
-    float rightDeadzone       = 0.15f;
+    float leftDeadzone        = 0.3f;
+    float rightDeadzone       = 0.3f;
     float triggerThreshold    = 0.25f;
     bool  bInvertLookY        = false;
     bool  bInvertMoveY        = true;

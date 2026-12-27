@@ -310,8 +310,8 @@ namespace
 
     constexpr const wchar_t* kBackgroundInputProp = L"bBackgroundInput";
 
-    constexpr const wchar_t* kMoveDeadZoneProp = L"ControllerMoveDeadZone";
-    constexpr const wchar_t* kLookDeadZoneProp = L"ControllerLookDeadZone";
+    constexpr const wchar_t* kMoveDeadZoneProp = L"LeftStickDeadZone";
+    constexpr const wchar_t* kLookDeadZoneProp = L"RightStickDeadZone";
 
     // Script bumps Seq and sets Strength per event, because which trigger fired is no longer known
     // by the UpdateRumble hook
@@ -626,6 +626,13 @@ void SDLController::Initialize()
         "A1 ? ? ? ? 81 EC 44 02 00 00 55 56 8B F1 8B 08 33 ED 57",
         "Poll SDL gamepad in UWindowsViewport::UpdateInput", {
             SDLController_OnUpdateInput(reinterpret_cast<void*>(ctx.ecx));
+        });
+
+    // UInput::Exec, after it parses an Axis bind's DEADZONE=. Only the sticks' own radial deadzone applies
+    MAKE_HOOK_MID(g_GameDLLs.Engine, "D9 44 24 28 D8 1D ? ? ? ? 83 C4 18 DF E0 F6 C4 44 0F 8B",
+        "Ignore DeadZone in the axis binds while an SDL gamepad is open", {
+            if (s_pad)
+                *reinterpret_cast<float*>(ctx.esp + 0x28) = 0.0f;
         });
 
     s_origGetKeyState = reinterpret_cast<KeyStateFn>(

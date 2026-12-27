@@ -244,8 +244,8 @@ var int   LTriggerImpulseSeq, RTriggerImpulseSeq;
 var float LTriggerImpulseStrength, RTriggerImpulseStrength;
 
 var(Enhanced) config bool bBackgroundInput; // Joshua - Allows controller input while the game window is unfocused
-var(Enhanced) config float ControllerMoveDeadZone;
-var(Enhanced) config float ControllerLookDeadZone;
+var(Enhanced) config float LeftStickDeadZone; // Joshua - Replaces DeadZone in the JoyX/Y/Z/V binds, which is ignored
+var(Enhanced) config float RightStickDeadZone;
 
 // Graphics
 var(Enhanced) config bool bEnableVisionDOF; // Joshua - Night Vision
@@ -615,6 +615,8 @@ defaultproperties
     ESam_CustomMap=SMT_Default
     bEnableRumble=True
     bImpulseTriggerRumble=True
+    LeftStickDeadZone=0.300000
+    RightStickDeadZone=0.300000
     FontType=Font_Xbox
     TurnOffDistanceScale=TurnOffDistance_4x
     bEnableVisionDOF=True
