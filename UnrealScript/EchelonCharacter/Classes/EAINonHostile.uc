@@ -136,6 +136,10 @@ class EAINonHostile extends EAIPawn;
 #exec MESH ATTACHNAME		MESH=PrisonerAMesh			BONE="B R Hand" TAG="WeaponBone" YAW=0.34 PITCH=-3.057 ROLL=9.804 X=5.63 Y=-3.39 Z=0.868
 #exec MESH ATTACHNAME		MESH=CristaviMesh			BONE="B R Hand" TAG="WeaponBone" YAW=0.34 PITCH=-3.057 ROLL=9.804 X=5.63 Y=-3.39 Z=0.868
 
+// Joshua - Grunt is used by armed NPCs, without these the holstered weapon sits at the center of the mesh
+#exec MESH ATTACHNAME		MESH=Grunt					BONE="B Spine2"	 TAG="TwoHandAwayBone" YAW=0 PITCH=150 ROLL=00.0 X=-10 Y=13 Z=-5
+#exec MESH ATTACHNAME		MESH=Grunt					BONE="B R Thigh" TAG="OneHandAwayBone" YAW=0 PITCH=1 ROLL=191.25 X=8 Y=10.5 Z=-5
+
 // hat bones
 #exec MESH ATTACHNAME		MESH=BobrovMesh				BONE="B Head" TAG="HatBone" YAW=00.0 PITCH=-64.0 ROLL=5.36 X=0 Y=0 Z=0
 #exec MESH ATTACHNAME		MESH=GrinkoMesh				BONE="B Head" TAG="HatBone" YAW=00.0 PITCH=-64.0 ROLL=5.36 X=0 Y=0 Z=0
