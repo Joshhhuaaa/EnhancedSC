@@ -108,7 +108,7 @@ The Steam version of Splinter Cell only includes English and French by default. 
 | deu           | German                  | ✅        | ✅            | ✅    | ⚠️        | ✅            |
 | ita           | Italian                 | ✅        | ✅            | ✅    | ⚠️        | ✅            |
 | esp           | Spanish                 | ✅        | ✅            | ✅    | ✅        | ✅            |
-| pol           | Polish                  | ✅        | ✅            | ❌    | ✅        | ⚠️            |
+| pol           | Polish                  | ✅        | ✅            | ❌    | ⚠️        | ⚠️            |
 | rus           | Russian                 | ✅        | ✅            | ✅    | ⚠️        | ⚠️            |
 
 - Languages without audio use the English voices. Severonickel and Nuclear Power Plant only have English audio support.
