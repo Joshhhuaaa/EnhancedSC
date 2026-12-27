@@ -179,7 +179,7 @@ function DrawPlayerStats(ECanvas Canvas)
     playerStats = Epc.playerStats;
 
     // Xbox font is too large to display here
-    if (Epc.eGame.FontType == Font_Xbox)
+    if (Canvas.ETextFont == Canvas.ETextFontXbox)
         Canvas.Font = Font'Engine.ETextFont';
     else
         Canvas.Font = Canvas.ETextFont;
@@ -201,7 +201,7 @@ function DrawPlayerStats(ECanvas Canvas)
     SectionColor.A = PlayerStatsAlpha;
 
     // Position and layout
-    spacing = yLen + 2;
+    spacing = Min(yLen + 2, 16); // Joshua - Taller localized fonts push the rating off the screen
     headerHeight = 28;
     leftMargin = 20;
     boxWidth = 480;
