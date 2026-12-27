@@ -6818,8 +6818,8 @@ state s_Throw
 
 		ePawn.AimAt(AAVERT, Vector(Rotation), Vector(ePawn.Rotation), 0, 0, -60, 80);
 
-		// Joshua - Controller support
-		if (eGame.bUseController)
+		// Joshua - Controller support, aAltFire stays 0 when AltFire isn't bound to a trigger
+		if (eGame.bUseController && aAltFire > 0.0)
 		{
 			m_ThrowSpeed = DampVec(m_ThrowSpeed, ((1.0 - aAltFire) * m_ThrowMinSpeed) + (aAltFire * m_ThrowMaxSpeed), m_ThrowVarSpeed, DeltaTime);
 		}
@@ -6958,7 +6958,13 @@ state s_PlayerBTWThrow extends s_Throw
 
 		//--SC1--ePawn.AimAt(AAVERT, Vector(Rotation), Vector(ePawn.Rotation), 0, 0, -60, 80);
 
-		m_ThrowSpeed = DampVec(m_ThrowSpeed, ((1.0 - aAltFire) * m_ThrowMinSpeed) + (aAltFire * m_ThrowMaxSpeed), m_ThrowVarSpeed, DeltaTime);
+		// Joshua - aAltFire is only set by the triggers, use bAltFire for keyboard, mouse and other buttons
+		if (aAltFire > 0.0)
+			m_ThrowSpeed = DampVec(m_ThrowSpeed, ((1.0 - aAltFire) * m_ThrowMinSpeed) + (aAltFire * m_ThrowMaxSpeed), m_ThrowVarSpeed, DeltaTime);
+		else if (bAltFire != 0)
+			m_ThrowSpeed = DampVec(m_ThrowSpeed, m_ThrowMaxSpeed, m_ThrowVarSpeed, DeltaTime);
+		else
+			m_ThrowSpeed = DampVec(m_ThrowSpeed, m_ThrowMinSpeed, m_ThrowVarSpeed, DeltaTime);
 
 		if (bInTransition || CheckForCrouchBTW())
 			return;
