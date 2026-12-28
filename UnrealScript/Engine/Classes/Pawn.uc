@@ -220,11 +220,11 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 	Canvas.SetPos(4, YPos);
 
 	// Joshua - Debug cleanup
-	//T = "Floor "$Floor$" DesiredSpeed "$DesiredSpeed$" Crouched "$bIsCrouched$" Try to uncrouch "$UncrouchTime;
+	//T = "Floor " $ Floor $ " DesiredSpeed " $ DesiredSpeed $ " Crouched " $ bIsCrouched $ " Try to uncrouch " $ UncrouchTime;
 	//Canvas.DrawText(T);
 	//YPos += YL;
 	//Canvas.SetPos(4, YPos);
-	//Canvas.DrawText("EyeHeight "$Eyeheight$" BaseEyeHeight "$BaseEyeHeight$" Physics Anim "$bPhysicsAnimUpdate);
+	//Canvas.DrawText("EyeHeight " $ Eyeheight $ " BaseEyeHeight " $ BaseEyeHeight $ " Physics Anim " $ bPhysicsAnimUpdate);
 	//YPos += YL;
 	//Canvas.SetPos(4, YPos);
 	//Canvas.SetDrawColor(255, 0, 0);
@@ -236,7 +236,7 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 		Canvas.SetPos(4, YPos);
 	}
 	else
-		Controller.DisplayDebug(Canvas,YL,YPos);
+		Controller.DisplayDebug(Canvas, YL, YPos);
 }
 
 //***************************************
@@ -347,8 +347,8 @@ function KilledBy(pawn EventInstigator)
 
 function ClientReStart()
 {
-	Velocity = vect(0,0,0);
-	Acceleration = vect(0,0,0);
+	Velocity = vect(0, 0, 0);
+	Acceleration = vect(0, 0, 0);
 	BaseEyeHeight = Default.BaseEyeHeight;
 	EyeHeight = BaseEyeHeight;
 }
@@ -386,7 +386,7 @@ singular event BaseChange()
 		SetPhysics(PHYS_Falling);
 	else if (Pawn(Base) != None)
 	{
-		Base.TakeDamage((1 - Velocity.Z / 400) * Mass / Base.Mass, Self,Location,vect(0,0,1), 0.5 * Velocity , class'Crushed');
+		Base.TakeDamage((1 - Velocity.Z / 400) * Mass / Base.Mass, Self, Location, vect(0, 0, 1), 0.5 * Velocity, class'Crushed');
 		JumpOffPawn();
 	}
 }
@@ -424,7 +424,7 @@ the offset from the Pawn's location at which to place the camera
 */
 function vector EyePosition()
 {
-	return EyeHeight * vect(0,0,1);
+	return EyeHeight * vect(0, 0, 1);
 }
 
 //=============================================================================

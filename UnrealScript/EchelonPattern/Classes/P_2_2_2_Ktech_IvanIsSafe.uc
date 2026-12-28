@@ -15,7 +15,7 @@ var int ConversationA;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -37,11 +37,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BarkA =" @ BarkA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BarkB =" @ BarkB $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BarkC =" @ BarkC $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BarkD =" @ BarkD $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ConversationA =" @ ConversationA $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BarkA =" @ BarkA $ "LINE_BREAK";
+    strOutput = strOutput @ "BarkB =" @ BarkB $ "LINE_BREAK";
+    strOutput = strOutput @ "BarkC =" @ BarkC $ "LINE_BREAK";
+    strOutput = strOutput @ "BarkD =" @ BarkD $ "LINE_BREAK";
+    strOutput = strOutput @ "ConversationA =" @ ConversationA $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -172,7 +172,7 @@ function PostBeginPlay()
 
 	RandomizedAnimRate = 0.97f + RandRange(0.0f, 0.06f);
 
-	SetIKFade(1.666f,1.666f);		// set ik fade for AimAt
+	SetIKFade(1.666f, 1.666f);		// set ik fade for AimAt
 
 	Super(EPawn).PostBeginPlay();
 
@@ -203,21 +203,21 @@ function SwitchAnims()
 {
 	switch (BaseMoveFlags)
 	{
-		case MOVE_WalkRelaxed :
-		case MOVE_WalkNormal :
-		case MOVE_WalkAlert :
+		case MOVE_WalkRelaxed:
+		case MOVE_WalkNormal:
+		case MOVE_WalkAlert:
 
 			AWait					 = 'WaitStFmFd0';
 			ABlendMovement.m_forward = 'WalkStFmFd0';
 			SoundWalkingRatio = 0.60;
 			break;
 
-		case MOVE_JogAlert :
+		case MOVE_JogAlert:
 		case MOVE_JogNoWeapon:
 
 		// should be replaced?
-		case MOVE_CrouchWalk :
-		case MOVE_CrouchJog :
+		case MOVE_CrouchWalk:
+		case MOVE_CrouchJog:
 		case MOVE_Search:
 		case MOVE_Snipe:
 
@@ -252,14 +252,14 @@ event GetRandomWaitAnim(out name ReturnName)
 
 	switch (WeaponStance)
 	{
-		case 0 :
+		case 0:
 			switch (choice)
 			{
-				case 0 : ReturnName = 'PrsoStFmAA0'; break;
-				case 1 : ReturnName = 'PrsoStFmBB0'; break;
-				case 2 : ReturnName = 'PrsoStFmCC0'; break;
-				case 3 : ReturnName = 'PrsoStFmDD0'; break;
-				case 4 : ReturnName = 'PrsoStFmEE0'; break;
+				case 0: ReturnName = 'PrsoStFmAA0'; break;
+				case 1: ReturnName = 'PrsoStFmBB0'; break;
+				case 2: ReturnName = 'PrsoStFmCC0'; break;
+				case 3: ReturnName = 'PrsoStFmDD0'; break;
+				case 4: ReturnName = 'PrsoStFmEE0'; break;
 			}
 
 			return;
@@ -267,7 +267,10 @@ event GetRandomWaitAnim(out name ReturnName)
 }
 
 
-function bool IsExtraWaiting(optional int f) { return false; }
+function bool IsExtraWaiting(optional int f)
+{
+	return false;
+}
 
 defaultproperties
 {

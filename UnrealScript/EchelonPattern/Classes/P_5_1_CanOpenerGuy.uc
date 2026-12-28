@@ -8,7 +8,7 @@ class P_5_1_CanOpenerGuy extends EPattern;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {

@@ -70,7 +70,7 @@ state s_Rotating
 		{
 			bPlayBounce = true;
 
-			ForEach TouchingActors(class'EVolume',V)
+			ForEach TouchingActors(class'EVolume', V)
 			{
 				if (V.bLiquid)
 					bPlayBounce = false;

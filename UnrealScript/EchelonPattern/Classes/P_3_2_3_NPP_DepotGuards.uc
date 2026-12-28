@@ -8,7 +8,7 @@ class P_3_2_3_NPP_DepotGuards extends EPattern;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {

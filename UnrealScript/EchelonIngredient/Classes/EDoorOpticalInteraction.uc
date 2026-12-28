@@ -32,7 +32,7 @@ function InitInteract(Controller Instigator)
                 EPawn(Instigator.Pawn).Transition_WeaponAway();
 
             OpticCableItem.Door = MyDoor;
-            OpticCableItem.GotoState('s_InteractSelected','AutoUse');
+            OpticCableItem.GotoState('s_InteractSelected', 'AutoUse');
         }
     }
 }
@@ -75,7 +75,7 @@ function SetInteractLocation(Pawn InteractPawn)
     }
     else
     {
-        if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+        if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
         {
             HitLocation.Z += InteractEPawn.CollisionHeight;
             MovePos = HitLocation;

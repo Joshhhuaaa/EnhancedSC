@@ -10,7 +10,7 @@ function InitInteract(Controller Instigator)
 	// Make pawn interact
 	Instigator.Interaction = self;
 	if (Instigator.GetStateName() == 's_Grab')
-		Instigator.GotoState(,'Computer');
+		Instigator.GotoState(, 'Computer');
 	else
 		Instigator.GotoState('s_Computer');
 
@@ -51,7 +51,7 @@ function PostInteract(Controller Instigator)
 	{
 		for (i = 0; i < FoundMems.Length; i++)
 		{
-			//Log("Adding memory information in "$Instigator.Pawn$"'s Inventory.");
+			//Log("Adding memory information in " $ Instigator.Pawn $ "'s Inventory.");
 			FoundMems[i].NotifyPickup(Instigator);
 		}
 
@@ -66,7 +66,7 @@ function PostInteract(Controller Instigator)
 
 		// Joshua - Achievement support
 		AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
-		
+
 		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_CyberWarfare))
 		{
 			AchObj.StepUpCountQuiet(Achievement_Bronze_CyberWarfare);
@@ -87,7 +87,7 @@ function PostInteract(Controller Instigator)
 
 	// No reset if in Grab
 	if (Instigator.GetStateName() == 's_Grab')
-		Instigator.GotoState(,'ComputerEnd');
+		Instigator.GotoState(, 'ComputerEnd');
 
 	EPlayerController(Instigator).ePawn.PlaySound(Sound'Electronic.Stop_Sq_ComputerKeyBoard', SLOT_SFX);
 
@@ -97,14 +97,14 @@ function PostInteract(Controller Instigator)
 
 function SetInteractLocation(Pawn InteractPawn)
 {
-	local vector MovePos, X,Y,Z;
+	local vector MovePos, X, Y, Z;
 	local EPawn InteractEPawn;
 
 	InteractEPawn = EPawn(InteractPawn);
 	if (InteractEPawn == None)
 		return;
 
-	GetAxes(Owner.Rotation, X,Y,Z);
+	GetAxes(Owner.Rotation, X, Y, Z);
 
 	// set location depending on state
 	MovePos		= Owner.Location;

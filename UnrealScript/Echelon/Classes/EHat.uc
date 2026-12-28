@@ -47,7 +47,7 @@ function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector
 
 	// Making collision more accurante around helmet
 	PrePivot.Z = 12;
-	SetCollisionSize(7,7);
+	SetCollisionSize(7, 7);
 }
 
 state s_Flying

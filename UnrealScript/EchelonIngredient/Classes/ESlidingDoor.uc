@@ -8,7 +8,7 @@ var bool	HasBeenCrackedOpened;
 //------------------------------------------------------------------------
 function bool CanOpenSpecial()
 {
-	//Log(self$" Can open special "@HasBeenCrackedOpened);
+	//Log(self $ " Can open special " @ HasBeenCrackedOpened);
 	return HasBeenCrackedOpened;
 }
 
@@ -33,39 +33,39 @@ function bool CanDoTrigger(Actor Other, Pawn EventInstigator)
 	AlarmTrigger = EAlarm(Other);
 	if (AlarmTrigger != None)
 	{
-//		Log("AE_ENABLE_ALARM "@self);
-//		Log("	Event="$AlarmTrigger.Event);
-//		Log("	KeyNum="$KeyNum);
-//		Log("	Location="$Location$" Rotation="$Rotation);
-//		Log("	BasePos="$BasePos$" BaseRot="$BaseRot);
-//		Log("	IsOpened()"@IsOpened());
-//		Log("	BaseRot & BasePos"@baserot == rotation && basepos == location);
+//		Log("AE_ENABLE_ALARM " @ self);
+//		Log("	Event=" $ AlarmTrigger.Event);
+//		Log("	KeyNum=" $ KeyNum);
+//		Log("	Location=" $ Location $ " Rotation=" $ Rotation);
+//		Log("	BasePos=" $ BasePos $ " BaseRot=" $ BaseRot);
+//		Log("	IsOpened()" @ IsOpened());
+//		Log("	BaseRot & BasePos" @ baserot == rotation && basepos == location);
 
 		switch (AlarmTrigger.Event)
 		{
-		case AE_ENABLE_ALARM :
+		case AE_ENABLE_ALARM:
 
 			// Lock the door
-			//Log(self@"gets locked by alarm");
+			//Log(self @ "gets locked by alarm");
 			Locked = true;
 
 			// Don't trigger door if it's already closed
 			if (!IsOpened())
 			{
-				//Log(self$" Don't trigger already closed door for enable alarm");
+				//Log(self $ " Don't trigger already closed door for enable alarm");
 				return false;
 			}
 
 			break;
 
-		case AE_DISABLE_ALARM :
+		case AE_DISABLE_ALARM:
 
 			// Unlock door
-			//Log(self@"gets Unlocked by alarm");
+			//Log(self @ "gets Unlocked by alarm");
 			Locked = false;
 
 			// Do nothing in this event mode
-			//Log(self$" Don't trigger door for disable alarm");
+			//Log(self $ " Don't trigger door for disable alarm");
 			return false;
 			break;
 		}
@@ -80,7 +80,7 @@ function MakeGroupReturn(Actor Other)
 {
 	Super.MakeGroupReturn(Other);
 
-	//Log(name$" MakeGroupReturn"@bSlave@LinkedDoor@LinkedDoor.bSlave);
+	//Log(name $ " MakeGroupReturn" @ bSlave @ LinkedDoor @ LinkedDoor.bSlave);
 
 	if (LinkedDoor != None && Other != LinkedDoor && !LinkedDoor.bSlave)
 	{

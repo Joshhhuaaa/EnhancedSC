@@ -13,7 +13,7 @@ class EPCInGameMenu extends EPCMenuPage
 var EPCTextButton   m_MainMenu, m_GoToGame;
 var INT             m_IMainButtonsXPos, m_IMainButtonsHeight, m_IMainButtonsWidth, m_IMainButtonsYPos, m_IGoToGameButtonXPos;
 
-var EPCInGameMenuMainButtons   m_BInventory ,m_BSaveLoad, m_BSettings, m_BMissionInfo;
+var EPCInGameMenuMainButtons   m_BInventory, m_BSaveLoad, m_BSettings, m_BMissionInfo;
 var INT             m_IYFirstButtonPos, m_IYButtonOffset, m_IButtonHeight, m_IXButtonPos, m_IButtonWidth;
 
 var EPCInGameMissionInfoArea m_MissionInfoArea;
@@ -58,28 +58,28 @@ function Created()
     local string DifficultyString;
 
     m_MainMenu  = EPCTextButton(CreateControl(class'EPCTextButton', m_IMainButtonsXPos, m_IMainButtonsYPos, m_IMainButtonsWidth, m_IMainButtonsHeight, self));
-    m_MainMenu.SetButtonText(Caps(Localize("HUD","MAINMENU","Localization\\HUD")) ,TXT_CENTER);
+    m_MainMenu.SetButtonText(Caps(Localize("HUD", "MAINMENU", "Localization\\HUD")), TXT_CENTER);
     m_MainMenu.Font = F_Normal;
 
     m_GoToGame = EPCTextButton(CreateControl(class'EPCTextButton', m_IGoToGameButtonXPos, m_IMainButtonsYPos, m_IMainButtonsWidth, m_IMainButtonsHeight, self));
-    m_GoToGame.SetButtonText(Caps(Localize("HUD","BACK_TO_GAME","Localization\\HUD")) ,TXT_CENTER);
+    m_GoToGame.SetButtonText(Caps(Localize("HUD", "BACK_TO_GAME", "Localization\\HUD")), TXT_CENTER);
     m_GoToGame.Font = F_Normal;
 
     m_BInventory = EPCInGameMenuMainButtons(CreateControl(class'EPCInGameMenuMainButtons', m_IXButtonPos, m_IYFirstButtonPos, m_IButtonWidth, m_IButtonHeight, self));
     m_BInventory.SetupTextures(EchelonLevelInfo(GetLevel()).TICON.inv_ic_inv);
-    m_BInventory.ToolTipString = Caps(Localize("HUD","INVENTORY","Localization\\HUD"));
+    m_BInventory.ToolTipString = Caps(Localize("HUD", "INVENTORY", "Localization\\HUD"));
 
     m_BMissionInfo = EPCInGameMenuMainButtons(CreateControl(class'EPCInGameMenuMainButtons', m_IXButtonPos, m_BInventory.Wintop + m_IButtonHeight + m_IYButtonOffset, m_IButtonWidth, m_IButtonHeight, self));
     m_BMissionInfo.SetupTextures(EchelonLevelInfo(GetLevel()).TICON.inv_ic_goals_notes);
-    m_BMissionInfo.ToolTipString = Caps(Localize("HUD","MISSIONINFORMATION","Localization\\HUD"));
+    m_BMissionInfo.ToolTipString = Caps(Localize("HUD", "MISSIONINFORMATION", "Localization\\HUD"));
 
     m_BSettings = EPCInGameMenuMainButtons(CreateControl(class'EPCInGameMenuMainButtons', m_IXButtonPos, m_BMissionInfo.Wintop + m_IButtonHeight + m_IYButtonOffset, m_IButtonWidth, m_IButtonHeight, self));
     m_BSettings.SetupTextures(EchelonLevelInfo(GetLevel()).TICON.inv_ic_menus);
-    m_BSettings.ToolTipString = Caps(Localize("HUD","SETTINGS","Localization\\HUD"));
+    m_BSettings.ToolTipString = Caps(Localize("HUD", "SETTINGS", "Localization\\HUD"));
 
     m_BSaveLoad = EPCInGameMenuMainButtons(CreateControl(class'EPCInGameMenuMainButtons', m_IXButtonPos, m_BSettings.Wintop + m_IButtonHeight + m_IYButtonOffset, m_IButtonWidth, m_IButtonHeight, self));
     m_BSaveLoad.SetupTextures(EchelonLevelInfo(GetLevel()).TICON.inv_ic_save);
-    m_BSaveLoad.ToolTipString = Caps(Localize("HUD","SAVELOAD","Localization\\HUD"));
+    m_BSaveLoad.ToolTipString = Caps(Localize("HUD", "SAVELOAD", "Localization\\HUD"));
 
     m_MissionInfoArea = EPCInGameMissionInfoArea(CreateWindow(class'EPCInGameMissionInfoArea', m_IAreaXPos, m_IAreaYPos, m_IAreaWidth, m_IAreaHeight, self));
     m_InventoryArea = EPCInGameInventoryArea(CreateWindow(class'EPCInGameInventoryArea', m_IAreaXPos, m_IAreaYPos, m_IAreaWidth, m_IAreaHeight, self));
@@ -122,8 +122,8 @@ function Created()
             DifficultyString = Localize("HUD", "Hard", "Localization\\HUD");
     }
 
-    m_ProfileLabel.SetLabelText(Localize("PlayerStats","Profile","Localization\\Enhanced") @ PlayerName, TXT_LEFT);
-    m_DifficultyLabel.SetLabelText(Localize("PlayerStats","Difficulty","Localization\\Enhanced") @ DifficultyString, TXT_RIGHT);
+    m_ProfileLabel.SetLabelText(Localize("PlayerStats", "Profile", "Localization\\Enhanced") @ PlayerName, TXT_LEFT);
+    m_DifficultyLabel.SetLabelText(Localize("PlayerStats", "Difficulty", "Localization\\Enhanced") @ DifficultyString, TXT_RIGHT);
     m_ProfileLabel.TextColor.R = 51;
     m_ProfileLabel.TextColor.G = 51;
     m_ProfileLabel.TextColor.B = 51;
@@ -147,7 +147,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
     local bool bControllerMode;
 
 	GetLevel().bIsInGameMenu = true;
-    Render(C , MouseX, MouseY);
+    Render(C, MouseX, MouseY);
 
     bControllerMode = EPCMainMenuRootWindow(Root).m_bControllerModeActive;
 
@@ -353,14 +353,14 @@ function Notify(UWindowDialogControl C, byte E)
 				m_bAskExitToMenu = true;
 				m_heldKey = 0;
 				m_keyHoldTime = 0;
-				m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS","SETTINGSCHANGE","Localization\\HUD")), Caps(Localize("OPTIONS","SETTINGSCHANGEMESSAGE","Localization\\HUD")), MB_YesNo, MR_No, MR_No);
+				m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
 			}
 			else
 			{
 				m_bAskExitToMenu = false;
 				m_heldKey = 0;
 				m_keyHoldTime = 0;
-	            m_MessageBoxMain = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS","QUITCURRENTGAME","Localization\\HUD")), Localize("OPTIONS","QUITCURRENTGAMEMESSAGE","Localization\\HUD"), MB_YesNo, MR_No, MR_No);
+	            m_MessageBoxMain = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "QUITCURRENTGAME", "Localization\\HUD")), Localize("OPTIONS", "QUITCURRENTGAMEMESSAGE", "Localization\\HUD"), MB_YesNo, MR_No, MR_No);
 			}
             break;
         case m_GoToGame:
@@ -372,7 +372,7 @@ function Notify(UWindowDialogControl C, byte E)
 					m_bStartGame = true;    //Return to game after Message box
 					m_heldKey = 0;
 					m_keyHoldTime = 0;
-					m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS","SETTINGSCHANGE","Localization\\HUD")), Caps(Localize("OPTIONS","SETTINGSCHANGEMESSAGE","Localization\\HUD")), MB_YesNo, MR_No, MR_No);
+					m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
 				}
 				else
 					EPCConsole(Root.Console).LaunchGame();
@@ -389,7 +389,7 @@ function Notify(UWindowDialogControl C, byte E)
                 {
                     m_heldKey = 0;
                     m_keyHoldTime = 0;
-                    m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS","SETTINGSCHANGE","Localization\\HUD")), Caps(Localize("OPTIONS","SETTINGSCHANGEMESSAGE","Localization\\HUD")), MB_YesNo, MR_No, MR_No);
+                    m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
                 }
 
                 ChangeMenuSection(UWindowButton(C));
@@ -506,7 +506,7 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
 		else if (m_bAskExitToMenu)
 		{
 			m_bAskExitToMenu = false;
-			m_MessageBoxMain = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS","QUITCURRENTGAME","Localization\\HUD")), Localize("OPTIONS","QUITCURRENTGAMEMESSAGE","Localization\\HUD"), MB_YesNo, MR_No, MR_No);
+			m_MessageBoxMain = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "QUITCURRENTGAME", "Localization\\HUD")), Localize("OPTIONS", "QUITCURRENTGAMEMESSAGE", "Localization\\HUD"), MB_YesNo, MR_No, MR_No);
 		}
 
 
@@ -807,7 +807,7 @@ function SelectPreviousSection()
         // Clear held key state to prevent auto-scroll while message box is shown
         m_heldKey = 0;
         m_keyHoldTime = 0;
-        m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS","SETTINGSCHANGE","Localization\\HUD")), Caps(Localize("OPTIONS","SETTINGSCHANGEMESSAGE","Localization\\HUD")), MB_YesNo, MR_No, MR_No);
+        m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
     }
 
     m_selectedSection = newSection;
@@ -831,7 +831,7 @@ function SelectNextSection()
         // Clear held key state to prevent auto-scroll while message box is shown
         m_heldKey = 0;
         m_keyHoldTime = 0;
-        m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS","SETTINGSCHANGE","Localization\\HUD")), Caps(Localize("OPTIONS","SETTINGSCHANGEMESSAGE","Localization\\HUD")), MB_YesNo, MR_No, MR_No);
+        m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
     }
 
     m_selectedSection = newSection;

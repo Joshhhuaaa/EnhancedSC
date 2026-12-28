@@ -109,14 +109,14 @@ function bool CheckWallInFront()
 
 	if (Controller.bIsPlayer)
 	{
-		StartTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * Vect(1,0,0));
-		StartTrace += Controller.Pawn.CollisionHeight * Vect(0,0,0.5);
-		EndTrace = StartTrace + Controller.Pawn.ToWorldDir(15.f * Vect(1,0,0));
+		StartTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * Vect(1, 0, 0));
+		StartTrace += Controller.Pawn.CollisionHeight * Vect(0, 0, 0.5);
+		EndTrace = StartTrace + Controller.Pawn.ToWorldDir(15.f * Vect(1, 0, 0));
 	}
 	else
 	{
-		StartTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * Vect(0,1,0));	// offset to the right
-		EndTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * 2.0f * Vect(1,0,0));	// check in front of pawn
+		StartTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * Vect(0, 1, 0));	// offset to the right
+		EndTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * 2.0f * Vect(1, 0, 0));	// check in front of pawn
 	}
 
 	Hit = Controller.Pawn.Trace(HitLocation, HitNormal, EndTrace, StartTrace);
@@ -167,13 +167,13 @@ state s_PawnPlacement
 	function BeginState()
 	{
 		// make sure timer is resetted
-		SetTimer(0,false);
+		SetTimer(0, false);
 	}
 
 	function EndState()
 	{
 		// make sure timer is resetted
-		SetTimer(0,false);
+		SetTimer(0, false);
 	}
 
 	function Timer()
@@ -185,14 +185,14 @@ state s_PawnPlacement
 	{
 		if (!CheckWallInFront())
 		{
-			Controller.GotoState(,'Aborted');
+			Controller.GotoState(, 'Aborted');
 			GotoState('s_Selected');
 		}
 	}
 
 	function bool CalculatePosition(bool bTest)
 	{
-		local Vector	X,Y,Z, HitLocation, HitNormal, start, end;
+		local Vector	X, Y, Z, HitLocation, HitNormal, start, end;
 		local Actor		Hit;
 
 		// Check if there's a wall near
@@ -213,7 +213,7 @@ state s_PawnPlacement
 		// Abort if no wall in front or already a wallmine
 		if (Hit == None || Hit.class == self.class)
 		{
-			Log(self$" WARNING: Wallmine HitActor moved or not valid.");
+			Log(self $ " WARNING: Wallmine HitActor moved or not valid.");
 			return false;
 		}
 
@@ -237,7 +237,7 @@ QuickCheck:
 	// Quick check for spot before doing loop cycle
 	if (!CalculatePosition(true))
 	{
-		Controller.GotoState(,'Aborted');
+		Controller.GotoState(, 'Aborted');
 		GotoState('s_Selected');
 	}
 	Stop;
@@ -247,7 +247,7 @@ PlaceOnWall:
 	// Find real spot for actual placement
 	if (!CalculatePosition(false))
 	{
-		Controller.GotoState(,'Aborted');
+		Controller.GotoState(, 'Aborted');
 		GotoState('s_Selected');
 	}
 	// activate collision to be able to shoot it
@@ -297,7 +297,7 @@ state() s_OnWall
 	{
 		SetTimer(0.f, false);
 
-		Skins[1]=Material'ETexIngredient.Object.wallminegreenGLW';
+		Skins[1] = Material'ETexIngredient.Object.wallminegreenGLW';
 		LastTimeChange = Level.TimeSeconds;
 		HeatIntensity = 0;
 		Emitting = false;
@@ -323,7 +323,7 @@ state() s_OnWall
 		else
 			MovementThreshold = default.MovementThreshold;
 
-		//Log("VolumeTriggered Emitting="$Emitting$" Displacement="$VSize(EventInstigator.Velocity)$" MovementThreshold="$MovementThreshold$" Trace="$TraceTarget(EventInstigator.Location, Location, EventInstigator)@VSize(EventInstigator.Velocity) > MovementThreshold);
+		//Log("VolumeTriggered Emitting=" $ Emitting $ " Displacement=" $ VSize(EventInstigator.Velocity) $ " MovementThreshold=" $ MovementThreshold $ " Trace=" $ TraceTarget(EventInstigator.Location, Location, EventInstigator) @ VSize(EventInstigator.Velocity) > MovementThreshold);
 		if (Emitting && VSize(EventInstigator.Velocity) > MovementThreshold && TraceTarget(EventInstigator.Location, Location, EventInstigator))
 			GotoState('s_Activated');
 	}
@@ -332,13 +332,13 @@ state() s_OnWall
 	{
 		// stop light
 		HeatIntensity = 0;
-		Skins[1]=Material'ETexIngredient.Object.wallminegreenGLW';
+		Skins[1] = Material'ETexIngredient.Object.wallminegreenGLW';
 		Disable('Timer');
 
 		// No more need for this
 		DetectionVolume.Destroy();
 
-		//log("trying to deactivate .. will explode?"@Emitting@Success);
+		//log("trying to deactivate .. will explode?" @ Emitting @ Success);
 
 		Global.Deactivate(Success);
 	}
@@ -349,11 +349,11 @@ state() s_OnWall
 		if (Emitting)
 		{
 			PlaySound(Sound'FisherEquipement.Play_WallMineActivated', SLOT_SFX);
-			Skins[1]=Material'ETexIngredient.Object.wallmineredGLW';
+			Skins[1] = Material'ETexIngredient.Object.wallmineredGLW';
 		}
 		else
 		{
-			Skins[1]=Material'ETexIngredient.Object.wallminegreenGLW';
+			Skins[1] = Material'ETexIngredient.Object.wallminegreenGLW';
 		}
 
 		LastTimeChange = Level.TimeSeconds;
@@ -364,7 +364,7 @@ state() s_Activated
 {
 	function BeginState()
 	{
-		Skins[1]=Material'ETexIngredient.Object.wallmineredGLW';
+		Skins[1] = Material'ETexIngredient.Object.wallmineredGLW';
 
 		// Play detected sound
 		PlaySound(Sound'FisherEquipement.Play_Sq_WallMineWarning', SLOT_SFX);
@@ -381,11 +381,11 @@ state() s_Activated
 	{
 		if (Skins[1] == Material'ETexIngredient.Object.wallminegreenGLW')
 		{
-			Skins[1]=Material'ETexIngredient.Object.wallmineredGLW';
+			Skins[1] = Material'ETexIngredient.Object.wallmineredGLW';
 		}
 		else
 		{
-			Skins[1]=Material'ETexIngredient.Object.wallminegreenGLW';
+			Skins[1] = Material'ETexIngredient.Object.wallminegreenGLW';
 		}
 	}
 
@@ -394,16 +394,16 @@ state() s_Activated
 		if (Interaction != None && Defuser != None && Defuser.GetStateName() == 's_DisableWallMine')
 		{
 			Defuser.Interaction = None;
-			Defuser.GotoState(,'Aborted');
+			Defuser.GotoState(, 'Aborted');
 		}
 
 		// Joshua - Use the planter as instigator for triggered explosions
 		if (Instigator != None)
-			Super.TakeDamage(HitPoints, Instigator.Pawn, Vect(0,0,0), Vect(0,0,0), Vect(0,0,0), None);
+			Super.TakeDamage(HitPoints, Instigator.Pawn, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), None);
 		else if (Planter != None && Planter.Pawn != None)
-			Super.TakeDamage(HitPoints, Planter.Pawn, Vect(0,0,0), Vect(0,0,0), Vect(0,0,0), None);
+			Super.TakeDamage(HitPoints, Planter.Pawn, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), None);
 		else
-			Super.TakeDamage(HitPoints, None, Vect(0,0,0), Vect(0,0,0), Vect(0,0,0), None);
+			Super.TakeDamage(HitPoints, None, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), None);
 	}
 
 begin:

@@ -21,7 +21,7 @@ function Paint(Canvas C, float X, float Y)
     local bool  bUseAreaFont;     // Use the area font for display
 
     // if no lines add in TextArea...
-    //log("Lines: "$Lines);
+    //log("Lines: " $ Lines);
 	if (Lines == 0)
 		return;
 
@@ -68,7 +68,7 @@ function Paint(Canvas C, float X, float Y)
 
     for (j = 0; j < VisibleRows && i + j < Lines; j++)
     {
-        C.SetDrawColor(TextColorArea[i + j].R,TextColorArea[i + j].G,TextColorArea[i + j].B);
+        C.SetDrawColor(TextColorArea[i + j].R, TextColorArea[i + j].G, TextColorArea[i + j].B);
 
         if (bUseAreaFont) //&& (i + j < Lines)) // the last condition is to prevent the empty add line at the end
             C.Font = TextFontArea[i + j];

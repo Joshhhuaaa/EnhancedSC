@@ -61,7 +61,7 @@ state s_Microiing
 	{
 		Epc = EPlayerController(controller);
 		if (Epc == None)
-			Log(self$" ERROR: Controller is not a EPlayerController");
+			Log(self $ " ERROR: Controller is not a EPlayerController");
 
 		// Joshua - Clear zoom input buttons
 		Epc.bIncSpeedPressed = false;
@@ -203,7 +203,7 @@ state s_Microiing
 	function Tick(float DeltaTime)
 	{
 		// Update mic location for sound engine
-		Micro.SetLocation(Epc.m_TargetLocation - Epc.ToWorldDir(vect(25,0,0)));
+		Micro.SetLocation(Epc.m_TargetLocation - Epc.ToWorldDir(vect(25, 0, 0)));
 
 		// Always look up CurrentTarget if it's a Mic Mover, in case the conversation is turned on/off while pointing it.
 		// Else, the conversation will only get detected unless you change to a different target
@@ -212,7 +212,7 @@ state s_Microiing
 			// Only change target (and log) when actually true
 			if (Epc.m_targetActor != CurrentTarget)
 			{
-				//Log("s_Microiing new TARGET ="@Epc.m_targetActor);
+				//Log("s_Microiing new TARGET =" @ Epc.m_targetActor);
 				CurrentTarget = Epc.m_targetActor;
 			}
 
@@ -226,7 +226,7 @@ state s_Microiing
 				// Set sound object when touching a valid mic mover
 				Epc.MicroTarget = Micro;
 
-				//Log("Valid Target"@LaserMicTarget);
+				//Log("Valid Target" @ LaserMicTarget);
 			}
 			// If not touching a valid target, reset flags
 			else if (LaserMicTarget != None)

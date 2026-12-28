@@ -10,7 +10,7 @@ var int Released;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -44,8 +44,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Dispatched =" @ Dispatched $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Released =" @ Released $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Dispatched =" @ Dispatched $ "LINE_BREAK";
+    strOutput = strOutput @ "Released =" @ Released $ "LINE_BREAK";
 
     return strOutput;
 }

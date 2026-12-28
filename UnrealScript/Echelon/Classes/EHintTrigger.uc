@@ -11,7 +11,7 @@ function Touch(actor Other)
         }
 
 		if (bTriggerOnceOnly)
-			SetCollision(False);
+			SetCollision(false);
 		else if (RepeatTriggerTime > 0)
 			SetTimer(RepeatTriggerTime, false);
 	}

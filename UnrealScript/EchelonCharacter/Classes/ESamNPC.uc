@@ -108,7 +108,7 @@ function PostBeginPlay()
 	//
 	// Weaponry
 	//
-	for (i = 0; i<DynInitialInventory.Length; i++)
+	for (i = 0; i < DynInitialInventory.Length; i++)
 	{
 		if (DynInitialInventory[i] == class'EF2000')
 		{
@@ -233,8 +233,8 @@ function SwitchAnims()
 
 	switch (BaseMoveFlags)
 	{
-		case MOVE_CrouchJog :
-		case MOVE_CrouchWalk :
+		case MOVE_CrouchJog:
+		case MOVE_CrouchWalk:
 
 			// CROUCHED ANIMS
 
@@ -242,7 +242,7 @@ function SwitchAnims()
 
 			break;
 
-		default :
+		default:
 
 			// UNCROUCHED ANIMS
 
@@ -257,25 +257,25 @@ function SwitchAnims()
 
 		// no weapon :
 
-		case 0 :
+		case 0:
 
 		// one handed weapon :
 
-		case 1 :
+		case 1:
 
 		// two handed weapon :
 
-		case 2 :
+		case 2:
 
 			switch (BaseMoveFlags)
 			{
-				case MOVE_NotSpecified :
+				case MOVE_NotSpecified:
 
 					Log("SwitchAnims called with MOVE_NotSpecified -- using MOVE_WalkRelaxed and forcing BaseMoveFlags.");
 					BaseMoveFlags = MOVE_WalkRelaxed;
 
-				case MOVE_WalkRelaxed :				// note : MOVE_WalkRelaxed ==> s_Default
-				case MOVE_WalkNormal:				// note : MOVE_WalkNormal ==> s_Investigate
+				case MOVE_WalkRelaxed:              // note : MOVE_WalkRelaxed ==> s_Default
+				case MOVE_WalkNormal:               // note : MOVE_WalkNormal ==> s_Investigate
 				case MOVE_Search:
 				case MOVE_WalkAlert:				// note : MOVE_WalkAlert ==> s_Alert
 				case MOVE_Snipe:
@@ -290,8 +290,8 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_JogAlert :
-				case MOVE_JogNoWeapon :
+				case MOVE_JogAlert:
+				case MOVE_JogNoWeapon:
 
 					AWaitIn							= '';
 					AWait							= 'waitStAlFd0';
@@ -303,7 +303,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchWalk :
+				case MOVE_CrouchWalk:
 
 					AWaitIn							= '';
 					AWait							= 'waitCrAlFd0';
@@ -315,7 +315,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchJog :
+				case MOVE_CrouchJog:
 
 					AWaitIn							= '';
 					AWait							= 'waitCrAlFd0';
@@ -368,7 +368,7 @@ function SetSamMesh(int SamMeshType)
 			Mesh = EchelonLevelInfo(Level).SamMesh;
 			if (Mesh == none)
 			{
-				Mesh=SkeletalMesh'ESam.samAMesh';
+				Mesh = SkeletalMesh'ESam.samAMesh';
 			}
             break;
     }

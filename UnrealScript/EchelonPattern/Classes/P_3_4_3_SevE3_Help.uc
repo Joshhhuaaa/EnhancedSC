@@ -13,7 +13,7 @@ var int SearchPlayed;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -35,11 +35,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DrumsPlayed =" @ DrumsPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "EndSafe =" @ EndSafe $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MafiaDead =" @ MafiaDead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SafeCable =" @ SafeCable $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SearchPlayed =" @ SearchPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DrumsPlayed =" @ DrumsPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "EndSafe =" @ EndSafe $ "LINE_BREAK";
+    strOutput = strOutput @ "MafiaDead =" @ MafiaDead $ "LINE_BREAK";
+    strOutput = strOutput @ "SafeCable =" @ SafeCable $ "LINE_BREAK";
+    strOutput = strOutput @ "SearchPlayed =" @ SearchPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

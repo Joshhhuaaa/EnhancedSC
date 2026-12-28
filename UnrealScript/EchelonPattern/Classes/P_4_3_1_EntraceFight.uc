@@ -9,7 +9,7 @@ var int AlreadyTriggered;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -28,7 +28,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadyTriggered =" @ AlreadyTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadyTriggered =" @ AlreadyTriggered $ "LINE_BREAK";
 
     return strOutput;
 }

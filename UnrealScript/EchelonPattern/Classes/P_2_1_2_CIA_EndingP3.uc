@@ -11,7 +11,7 @@ var int RunningToIt;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -54,9 +54,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "MitchThere =" @ MitchThere $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pass1 =" @ Pass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RunningToIt =" @ RunningToIt $ "LINE_BREAK" ;
+    strOutput = strOutput @ "MitchThere =" @ MitchThere $ "LINE_BREAK";
+    strOutput = strOutput @ "Pass1 =" @ Pass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "RunningToIt =" @ RunningToIt $ "LINE_BREAK";
 
     return strOutput;
 }

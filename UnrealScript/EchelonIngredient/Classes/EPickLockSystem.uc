@@ -58,7 +58,7 @@ function MoveAxis(float aUpDown, float aLeftRight)
 	// if we moved the pick in the same quadrant
 	if (Quadrant == CurrentQuadrant && Abs(PrevF - aUpDown) + Abs(PrevS - aLeftRight) > PLI.MyDoor.MoveThreshold)
 	{
-		//Log("Tilting same quadrant"@CurrentQuadrant@TiltInQuadrant@fTimeElapsedInQuadrant@aUpDown@aLeftRight);
+		//Log("Tilting same quadrant" @ CurrentQuadrant @ TiltInQuadrant @ fTimeElapsedInQuadrant @ aUpDown @ aLeftRight);
 
 		// Send event
 		Tilt(Quadrant, aUpDown, aLeftRight);
@@ -66,7 +66,7 @@ function MoveAxis(float aUpDown, float aLeftRight)
 	// if we moved in a different Quadrant
 	else if (Quadrant != CurrentQuadrant)
 	{
-		//Log("Changing quadrant from"@CurrentQuadrant@"to"@Quadrant);
+		//Log("Changing quadrant from" @ CurrentQuadrant @ "to" @ Quadrant);
 
 		// Set current quadrant
 		CurrentQuadrant = Quadrant;
@@ -136,7 +136,7 @@ function ChangeQuadrant(EPickLockQuadrant Q);
 function ClickNext()
 {
 	local name Anim;
-	//Log("Q["$CurrentPin+1$"] down .. ");
+	//Log("Q[" $ CurrentPin + 1 $ "] down .. ");
 
 	if (CurrentPin == 0 || PLI.MyDoor.Combinaison[CurrentPin - 1] == PL_None)
 	{
@@ -146,11 +146,11 @@ function ClickNext()
 	{
 		switch (CurrentPin)
 		{
-		case 1 : Anim = 'Nt5'; break;
-		case 2 : Anim = 'Nt4'; break;
-		case 3 : Anim = 'Nt3'; break;
-		case 4 : Anim = 'Nt2'; break;
-		case 5 : Anim = 'Nt1'; break;
+		case 1: Anim = 'Nt5'; break;
+		case 2: Anim = 'Nt4'; break;
+		case 3: Anim = 'Nt3'; break;
+		case 4: Anim = 'Nt2'; break;
+		case 5: Anim = 'Nt1'; break;
 		}
 		PlayAnim(Anim, , 0.05);
 
@@ -179,7 +179,7 @@ state s_PickLocking
 {
 	function BeginState()
 	{
-		//Log("Valid quadrant["$CurrentPin+1$"] found ...");
+		//Log("Valid quadrant[" $ CurrentPin + 1 $ "] found ...");
 
 		// Joshua - SCPT vibration support
 		//Level.RumbleShake(0.05f, 1.f);
@@ -206,7 +206,7 @@ state s_PickLocking
 		global.tick(deltaTime);
 
 		// After [PLI.MyDoor.TimePerQuadrant] sec. in this quadrant and [TiltInQuadrant] Tilt, change to next
-		//Log(DeltaTime@fTimeElapsedInQuadrant@TiltInQuadrant);
+		//Log(DeltaTime @ fTimeElapsedInQuadrant @ TiltInQuadrant);
 		if (fTimeElapsedInQuadrant >= PLI.MyDoor.TimePerQuadrant && TiltInQuadrant > PLI.MyDoor.TiltPerQuadrant)
 			ClickNext();
 	}
@@ -226,17 +226,17 @@ state s_PickLocking
 
 		switch (CurrentPin)
 		{
-		case 0 : Anim = 'Pin6'; break;
-		case 1 : Anim = 'Pin5'; break;
-		case 2 : Anim = 'Pin4'; break;
-		case 3 : Anim = 'Pin3'; break;
-		case 4 : Anim = 'Pin2'; break;
-		case 5 : Anim = 'Pin1'; break;
+		case 0: Anim = 'Pin6'; break;
+		case 1: Anim = 'Pin5'; break;
+		case 2: Anim = 'Pin4'; break;
+		case 3: Anim = 'Pin3'; break;
+		case 4: Anim = 'Pin2'; break;
+		case 5: Anim = 'Pin1'; break;
 		}
 
 		if (!IsAnimating())
 		{
-			PlayAnim(Anim,2);
+			PlayAnim(Anim, 2);
 
 			// Joshua - SCPT vibration support
 			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_LEFT, 3000, false, 0.4, 0.3);

@@ -17,7 +17,7 @@ var int SkippedSAMPlayed;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -33,11 +33,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FinalePlayed =" @ FinalePlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MoveEmOutPlayed =" @ MoveEmOutPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NearDisasterPlayed =" @ NearDisasterPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ServerActive =" @ ServerActive $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SkippedSAMPlayed =" @ SkippedSAMPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FinalePlayed =" @ FinalePlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "MoveEmOutPlayed =" @ MoveEmOutPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "NearDisasterPlayed =" @ NearDisasterPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "ServerActive =" @ ServerActive $ "LINE_BREAK";
+    strOutput = strOutput @ "SkippedSAMPlayed =" @ SkippedSAMPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

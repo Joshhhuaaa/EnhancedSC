@@ -133,7 +133,7 @@ function StartInterpolation()
 
 function Timer()
 {
-	if (Velocity != vect(0,0,0))
+	if (Velocity != vect(0, 0, 0))
 	{
 		bClientPause = false;
 		return;
@@ -212,7 +212,7 @@ event KeyFrameReached()
 	if (KeyNum > 0 && KeyNum < OldKeyNum)
 	{
 		// Chain to previous.
-		InterpolateTo(KeyNum - 1,MoveTime);
+		InterpolateTo(KeyNum - 1, MoveTime);
 	}
 	else if (KeyNum < NumKeys - 1 && KeyNum > OldKeyNum)
 	{
@@ -306,7 +306,7 @@ function DoClose()
 	bClosing = true;	// UBI MODIF
 	bOpening = false;
 	bDelaying = false;
-	InterpolateTo(Max(0,KeyNum - 1), MoveTime);
+	InterpolateTo(Max(0, KeyNum - 1), MoveTime);
 // ***********************************************************************************************
 // * BEGIN UBI MODIF mlaforce
 // ***********************************************************************************************
@@ -409,13 +409,13 @@ function bool EncroachingOn(actor Other)
 {
 	if ((Pawn(Other) != None) && (Pawn(Other).Controller == None))
 	{
-		Other.TakeDamage(10000, None, Other.Location, vect(0,0,0), vect(0,0,0), class'Crushed');
+		Other.TakeDamage(10000, None, Other.Location, vect(0, 0, 0), vect(0, 0, 0), class'Crushed');
 		return false;
 	}
 
 	// Damage the encroached actor.
 	if (EncroachDamage != 0)
-		Other.TakeDamage(EncroachDamage, Instigator, Other.Location, vect(0,0,0), vect(0,0,0), class'Crushed');
+		Other.TakeDamage(EncroachDamage, Instigator, Other.Location, vect(0, 0, 0), vect(0, 0, 0), class'Crushed');
 
 	// Stop, return, or whatever.
 	if (Other.bIsGameplayObject && Other.bIsProjectile)
@@ -437,7 +437,7 @@ function bool EncroachingOn(actor Other)
 	else if (MoverEncroachType == ME_CrushWhenEncroach)
 	{
 		// Kill it.
-		Other.TakeDamage(2000, None, Other.Location, vect(0,0,0), Velocity, None);
+		Other.TakeDamage(2000, None, Other.Location, vect(0, 0, 0), Velocity, None);
 		return false;
 	}
 	else if (MoverEncroachType == ME_IgnoreWhenEncroach)
@@ -455,7 +455,7 @@ function Bump(actor Other, optional int Pill)
 	P = Pawn(Other);
 	if (bUseTriggered && (P != None) && !P.IsHumanControlled() && P.IsPlayerPawn())
 	{
-		Trigger(P,P);
+		Trigger(P, P);
 		P.Controller.WaitForMover(self);
 	}
 	if ((BumpType != BT_AnyBump) && (P == None))
@@ -677,7 +677,7 @@ state() TriggerControl
 	function UnTrigger(actor Other, pawn EventInstigator, optional name InTag) // UBI MODIF - Additional parameter
 	{
 		numTriggerEvents--;
-		if (numTriggerEvents <=0)
+		if (numTriggerEvents <= 0)
 		{
 			numTriggerEvents = 0;
 			SavedTrigger = Other;

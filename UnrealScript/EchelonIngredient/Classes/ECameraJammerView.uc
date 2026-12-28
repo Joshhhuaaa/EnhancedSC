@@ -63,7 +63,7 @@ function PostBeginPlay()
 
      Description:
 -----------------------------------------------------------------------------*/
-function DrawView(HUD Hud,ECanvas Canvas)
+function DrawView(HUD Hud, ECanvas Canvas)
 {
     local int xPos, yPos;
     local EPlayerController EPC; // Joshua - Show crosshair toggle

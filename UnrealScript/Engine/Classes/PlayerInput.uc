@@ -36,7 +36,7 @@ event PlayerInput(float simDeltaTime)
 		aLookUp = -aLookUp;
 
 	// Joshua - Prevent the player from moving while typing in the console. The engine marks keys held before the
-	// console sees them, and the typing console is InteractionMaster.Console 
+	// console sees them, and the typing console is InteractionMaster.Console
 	if (bStopInput || bStopInputAlternate || (Player.InteractionMaster != None && Player.InteractionMaster.Console != None && Player.InteractionMaster.Console.IsInState('Typing')))
 	{
 		AStrafe = 0;

@@ -23,7 +23,7 @@ var int Two;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -42,19 +42,19 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Eight =" @ Eight $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Eleven =" @ Eleven $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Five =" @ Five $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Four =" @ Four $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Nine =" @ Nine $ "LINE_BREAK" ;
-    strOutput = strOutput @ "One =" @ One $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Seven =" @ Seven $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Six =" @ Six $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Ten =" @ Ten $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Thirteen =" @ Thirteen $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Three =" @ Three $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Twelve =" @ Twelve $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Two =" @ Two $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Eight =" @ Eight $ "LINE_BREAK";
+    strOutput = strOutput @ "Eleven =" @ Eleven $ "LINE_BREAK";
+    strOutput = strOutput @ "Five =" @ Five $ "LINE_BREAK";
+    strOutput = strOutput @ "Four =" @ Four $ "LINE_BREAK";
+    strOutput = strOutput @ "Nine =" @ Nine $ "LINE_BREAK";
+    strOutput = strOutput @ "One =" @ One $ "LINE_BREAK";
+    strOutput = strOutput @ "Seven =" @ Seven $ "LINE_BREAK";
+    strOutput = strOutput @ "Six =" @ Six $ "LINE_BREAK";
+    strOutput = strOutput @ "Ten =" @ Ten $ "LINE_BREAK";
+    strOutput = strOutput @ "Thirteen =" @ Thirteen $ "LINE_BREAK";
+    strOutput = strOutput @ "Three =" @ Three $ "LINE_BREAK";
+    strOutput = strOutput @ "Twelve =" @ Twelve $ "LINE_BREAK";
+    strOutput = strOutput @ "Two =" @ Two $ "LINE_BREAK";
 
     return strOutput;
 }

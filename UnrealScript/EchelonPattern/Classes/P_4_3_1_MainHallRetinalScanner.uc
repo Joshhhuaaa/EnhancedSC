@@ -13,7 +13,7 @@ var int SpeechAlreadyDone;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -35,9 +35,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadyTiggered =" @ AlreadyTiggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CanKillColonel =" @ CanKillColonel $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpeechAlreadyDone =" @ SpeechAlreadyDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadyTiggered =" @ AlreadyTiggered $ "LINE_BREAK";
+    strOutput = strOutput @ "CanKillColonel =" @ CanKillColonel $ "LINE_BREAK";
+    strOutput = strOutput @ "SpeechAlreadyDone =" @ SpeechAlreadyDone $ "LINE_BREAK";
 
     return strOutput;
 }

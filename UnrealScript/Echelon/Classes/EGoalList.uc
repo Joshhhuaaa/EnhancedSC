@@ -113,7 +113,7 @@ function bool Replace(EGoal G)
 //------------------------------------------------------------------------
 function ReplaceDefaultGoal(EGoal G)
 {
-	local EGoal PrevGoal,CurGoal;
+	local EGoal PrevGoal, CurGoal;
 
 	// base case
 	if (pHead == none)
@@ -137,7 +137,7 @@ function ReplaceDefaultGoal(EGoal G)
 		//reach the default goal
 		while (CurGoal.Next != None)
 		{
-			PrevGoal= CurGoal;
+			PrevGoal = CurGoal;
 			CurGoal = CurGoal.Next;
 		}
 
@@ -157,7 +157,7 @@ function ReplaceDefaultGoal(EGoal G)
 //
 //------------------------------------------------------------------------
 
-function bool RecursiveReplace (EGoal G, EGoal Current)
+function bool RecursiveReplace(EGoal G, EGoal Current)
 {
 	local EGoal tempGoal;
 
@@ -241,7 +241,7 @@ function Pop()
 				pHead.bInitialized = false;
 
 				//reset NPC
-				EAIController(Owner).m_vPrevDestination = vect(0,0,0);
+				EAIController(Owner).m_vPrevDestination = vect(0, 0, 0);
                 EAIController(Owner).EPawn.Anchor = None;
                 EAIController(Owner).ClearRoutes();
 
@@ -256,7 +256,7 @@ function Pop()
 		}
 		else
 		{
-			//log("** Trying to POP the default goal - Operation aborted - Owner: "$pOwner$" **");
+			//log("** Trying to POP the default goal - Operation aborted - Owner: " $ pOwner $ " **");
 		}
 
 		/*
@@ -423,54 +423,54 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 			// setup goalstring based on goal Type
 			switch (Current.m_GoalType)
 			{
-				case GOAL_Guard			: goalstring = "GOAL_Guard";			break;
-				case GOAL_Defend		: goalstring = "GOAL_Defend";			break;
-				case GOAL_Patrol		: goalstring = "GOAL_Patrol";			break;
-				case GOAL_Action		: goalstring = "GOAL_Action";			break;
-				case GOAL_MoveTo		: goalstring = "GOAL_MoveTo";			break;
-				case GOAL_Search		: goalstring = "GOAL_Search";			break;
-				case GOAL_QuickSearch	: goalstring = "GOAL_QuickSearch";		break;
-				case GOAL_Wander		: goalstring = "GOAL_Wander";			break;
-				case GOAL_Attack		: goalstring = "GOAL_Attack";			break;
-				case GOAL_InteractWith	: goalstring = "GOAL_InteractWith";		break;
-				case GOAL_Transmission	: goalstring = "GOAL_Transmission";		break;
+				case GOAL_Guard:          goalstring = "GOAL_Guard";			break;
+				case GOAL_Defend:         goalstring = "GOAL_Defend";			break;
+				case GOAL_Patrol:         goalstring = "GOAL_Patrol";			break;
+				case GOAL_Action:         goalstring = "GOAL_Action";			break;
+				case GOAL_MoveTo:         goalstring = "GOAL_MoveTo";			break;
+				case GOAL_Search:         goalstring = "GOAL_Search";			break;
+				case GOAL_QuickSearch:    goalstring = "GOAL_QuickSearch";		break;
+				case GOAL_Wander:         goalstring = "GOAL_Wander";			break;
+				case GOAL_Attack:         goalstring = "GOAL_Attack";			break;
+				case GOAL_InteractWith:   goalstring = "GOAL_InteractWith";		break;
+				case GOAL_Transmission:   goalstring = "GOAL_Transmission";		break;
 
-				case GOAL_Wait			: goalstring = "GOAL_Wait";				break;
+				case GOAL_Wait:           goalstring = "GOAL_Wait";				break;
 
-				case GOAL_Follow		: goalstring = "GOAL_Follow";			break;
-				case GOAL_Attack_Follow : goalstring = "GOAL_Attack_Follow";    break;
-				case GOAL_Charge		: goalstring = "GOAL_Charge";			break;
-				case GOAL_MoveAndAttack : goalstring = "GOAL_MoveAndAttack";	break;
-				case GOAL_Stop			: goalstring = "GOAL_Stop";				break;
-				case GOAL_ThrowGrenade  : goalstring = "GOAL_ThrowGrenade";		break;
-				case GOAL_SprayFire		: goalstring = "GOAL_SprayFire";		break;
-				case GOAL_PlaceWallMine : goalstring = "GOAL_PlaceWallMine";	break;
+				case GOAL_Follow:         goalstring = "GOAL_Follow";			break;
+				case GOAL_Attack_Follow:  goalstring = "GOAL_Attack_Follow";    break;
+				case GOAL_Charge:         goalstring = "GOAL_Charge";			break;
+				case GOAL_MoveAndAttack:  goalstring = "GOAL_MoveAndAttack";	break;
+				case GOAL_Stop:           goalstring = "GOAL_Stop";				break;
+				case GOAL_ThrowGrenade:   goalstring = "GOAL_ThrowGrenade";		break;
+				case GOAL_SprayFire:      goalstring = "GOAL_SprayFire";		break;
+				case GOAL_PlaceWallMine:  goalstring = "GOAL_PlaceWallMine";	break;
 
-				case GOAL_TEMP_1		: goalstring = "GOAL_TEMP_1";			break;
-				case GOAL_TEMP_2		: goalstring = "GOAL_TEMP_2";			break;
-				case GOAL_TEMP_3		: goalstring = "GOAL_TEMP_3";			break;
-				case GOAL_TEMP_4		: goalstring = "GOAL_TEMP_4";			break;
+				case GOAL_TEMP_1:         goalstring = "GOAL_TEMP_1";			break;
+				case GOAL_TEMP_2:         goalstring = "GOAL_TEMP_2";			break;
+				case GOAL_TEMP_3:         goalstring = "GOAL_TEMP_3";			break;
+				case GOAL_TEMP_4:         goalstring = "GOAL_TEMP_4";			break;
 			}
 
 			T = T $ goalstring $ " Priority: " $ Current.Priority;
 
 			switch (Current.GoalMoveFlags)
 			{
-				case MOVE_WalkRelaxed   : T = T @ "Move: WalkRelaxed";			break;
-				case MOVE_WalkNormal	: T = T @ "Move: WalkNormal";			break;
-				case MOVE_WalkAlert		: T = T @ "Move: WalkAlert";			break;
-				case MOVE_JogAlert		: T = T @ "Move: JogAlert";				break;
-				case MOVE_JogNoWeapon	: T = T @ "Move: JogNoWeapon";			break;
-				case MOVE_CrouchWalk	: T = T @ "Move: CrouchWalk";			break;
-				case MOVE_CrouchJog		: T = T @ "Move: CrouchJog";			break;
-				case MOVE_Snipe			: T = T @ "Move: Snipe";				break;
-				case MOVE_Search		: T = T @ "Move: Search";				break;
+				case MOVE_WalkRelaxed:    T = T @ "Move: WalkRelaxed";			break;
+				case MOVE_WalkNormal:     T = T @ "Move: WalkNormal";			break;
+				case MOVE_WalkAlert:      T = T @ "Move: WalkAlert";			break;
+				case MOVE_JogAlert:       T = T @ "Move: JogAlert";				break;
+				case MOVE_JogNoWeapon:    T = T @ "Move: JogNoWeapon";			break;
+				case MOVE_CrouchWalk:     T = T @ "Move: CrouchWalk";			break;
+				case MOVE_CrouchJog:      T = T @ "Move: CrouchJog";			break;
+				case MOVE_Snipe:          T = T @ "Move: Snipe";				break;
+				case MOVE_Search:         T = T @ "Move: Search";				break;
 			}
 
 
-			if (Current.GoalLocation != vect(0,0,0))
+			if (Current.GoalLocation != vect(0, 0, 0))
 				T = T @ "Location: "	$ Current.GoalLocation;
-			if (Current.GoalFocus != vect(0,0,0))
+			if (Current.GoalFocus != vect(0, 0, 0))
 				T = T @ "Focus: "		$ Current.GoalFocus;
 			if (Current.GoalTarget != none)
 				T = T @ "Target: "		$ Current.GoalTarget;
@@ -488,7 +488,7 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 
 			Canvas.DrawText(T, false);
 			YPos += YL * 2;
-			Canvas.SetPos(4,YPos);
+			Canvas.SetPos(4, YPos);
 		}
 	}
 }

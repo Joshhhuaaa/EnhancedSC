@@ -24,7 +24,7 @@ function PostBeginPlay()
 	Emitters[0].Initialized	= false;
 
 	// Velocity from explosion
-	if (Owner.Velocity != Vect(0,0,0))
+	if (Owner.Velocity != Vect(0, 0, 0))
 	{
 		local_velocity = ToLocalDir(Owner.Velocity);// / 10.f;
 		Emitters[0].StartVelocityRange.X.Max = local_velocity.X;

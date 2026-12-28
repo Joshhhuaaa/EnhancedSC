@@ -10,7 +10,7 @@ var int TwoAlive;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -26,8 +26,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "OneAlive =" @ OneAlive $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TwoAlive =" @ TwoAlive $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OneAlive =" @ OneAlive $ "LINE_BREAK";
+    strOutput = strOutput @ "TwoAlive =" @ TwoAlive $ "LINE_BREAK";
 
     return strOutput;
 }

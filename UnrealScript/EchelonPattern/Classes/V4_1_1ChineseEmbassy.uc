@@ -9,7 +9,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GoalAgencyContact =" @ GoalAgencyContact $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GoalAgencyContact =" @ GoalAgencyContact $ "LINE_BREAK";
 
     return strOutput;
 }

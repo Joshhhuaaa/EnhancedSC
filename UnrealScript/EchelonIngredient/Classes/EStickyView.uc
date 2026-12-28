@@ -90,21 +90,21 @@ function DrawButtons(ECanvas Canvas)
         yPos = SCREEN_END_Y - BOTTOM_CAM_Y - (BUTTONBAR_HEIGHT / 2) - 6;
 
         Canvas.SetPos(xPos + BUTTON_THERMAL_BOX_X - 5, yPos);
-        Canvas.DrawTextAligned(Canvas.LocalizeStr("THERMAL"),TXT_RIGHT);
+        Canvas.DrawTextAligned(Canvas.LocalizeStr("THERMAL"), TXT_RIGHT);
 
         Canvas.SetPos(xPos + BUTTON_NIGHT_BOX_X - 5, yPos);
-        Canvas.DrawTextAligned(Canvas.LocalizeStr("NIGHT"),TXT_RIGHT);
+        Canvas.DrawTextAligned(Canvas.LocalizeStr("NIGHT"), TXT_RIGHT);
 
         xPos = SCREEN_END_X - CAM_X - SIDEBAR_WIDTH;
 
         Canvas.SetPos(xPos - BUTTON_ZOOMP_BOX_X - 5, yPos);
-        Canvas.DrawTextAligned(Canvas.LocalizeStr("ZOOMPLUS"),TXT_RIGHT);
+        Canvas.DrawTextAligned(Canvas.LocalizeStr("ZOOMPLUS"), TXT_RIGHT);
 
         Canvas.SetPos(xPos - BUTTON_ZOOMM_BOX_X - 5, yPos);
-        Canvas.DrawTextAligned(Canvas.LocalizeStr("ZOOMMINUS"),TXT_RIGHT);
+        Canvas.DrawTextAligned(Canvas.LocalizeStr("ZOOMMINUS"), TXT_RIGHT);
 
         Canvas.SetPos(xPos - BUTTON_EXIT_BOX_X - 5, yPos);
-        Canvas.DrawTextAligned(Canvas.LocalizeStr("EXIT"),TXT_RIGHT);
+        Canvas.DrawTextAligned(Canvas.LocalizeStr("EXIT"), TXT_RIGHT);
 
     if (eGame.bUseController) // Joshua - Controller prompts for Sticky Camera
     {
@@ -204,7 +204,7 @@ function UpdateDistanceMeter(float DeltaTime)
 
     TraceEnd = Location + (vector(Camera.camera_rotation) * 5000);
 
-    Traced = Trace(HitLocation, HitNormal, TraceEnd, Location, True);
+    Traced = Trace(HitLocation, HitNormal, TraceEnd, Location, true);
 
     if (Traced != None)
     {
@@ -237,7 +237,7 @@ function DrawZoomMeter(ECanvas Canvas)
     if (fZoomRatio < 1.0)
         fZoomRatio = 1.0;
 
-    strZoom = (int(fZoomRatio)$"X");
+    strZoom = (int(fZoomRatio) $ "X");
 
     Canvas.Font = Font'EHUDFont';
     Canvas.DrawColor = Green;

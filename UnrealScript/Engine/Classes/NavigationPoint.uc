@@ -6,7 +6,7 @@
 //
 //=============================================================================
 class NavigationPoint extends Actor
-	hidecategories(Lighting,LightColor,Force)
+	hidecategories(Lighting, LightColor, Force)
 	native;
 
 #exec Texture Import File=Textures\S_Pickup.pcx Name=S_Pickup Mips=Off MASKED=1 NOCONSOLE
@@ -83,7 +83,7 @@ event bool Accept(actor Incoming, actor Source)
 	taken = Incoming.SetLocation(Location);
 	if (taken)
 	{
-		Incoming.Velocity = vect(0,0,0);
+		Incoming.Velocity = vect(0, 0, 0);
 		Incoming.SetRotation(Rotation);
 	}
 	Level.Game.PlayTeleportEffect(Incoming, true, false);
@@ -223,12 +223,12 @@ event NavigationPoint GetNext(optional bool bNoReverse)
 	if (Patrol != none)
 	{
 		// IF WE ARE MOVING FORWARDS ..
-		if  (!Patrol.m_bPatrolBackwards)
+		if (!Patrol.m_bPatrolBackwards)
 		{
-			if  (Patrol.m_pNext.Length > 0)
+			if (Patrol.m_pNext.Length > 0)
 			{
 				// choose randomly from dynarray
-				return Patrol.m_pNext[ rand(Patrol.m_pNext.Length) ];
+				return Patrol.m_pNext[rand(Patrol.m_pNext.Length)];
 			}
 			else
 			{
@@ -238,16 +238,16 @@ event NavigationPoint GetNext(optional bool bNoReverse)
 				// at path's end .. reverse our direction
 				SetAllPatrolDirections(true);
 
-				return Patrol.m_pPrevious[ rand(Patrol.m_pPrevious.Length) ];
+				return Patrol.m_pPrevious[rand(Patrol.m_pPrevious.Length)];
 			}
 		}
 
 		// GOING BACKWARDS
 		else
 		{
-			if  (Patrol.m_pPrevious.Length > 0)
+			if (Patrol.m_pPrevious.Length > 0)
 			{
-				return Patrol.m_pPrevious[ rand(Patrol.m_pPrevious.Length) ];
+				return Patrol.m_pPrevious[rand(Patrol.m_pPrevious.Length)];
 			}
 			else
 			{
@@ -257,7 +257,7 @@ event NavigationPoint GetNext(optional bool bNoReverse)
 				// reverse our direction
 				SetAllPatrolDirections(false);
 
-				return Patrol.m_pNext[ rand(Patrol.m_pNext.Length) ];
+				return Patrol.m_pNext[rand(Patrol.m_pNext.Length)];
 			}
 		}
 	}

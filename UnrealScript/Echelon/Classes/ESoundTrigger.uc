@@ -30,24 +30,24 @@ var()	ESoundTriggerNoiseType		SoundTriggerNoiseType;
 //timer before sending AI event
 function Timer()
 {
-	log("Sound Trigger "$self$" sent an AI sound event");
+	log("Sound Trigger " $ self $ " sent an AI sound event");
 
 	Instigator = PawnInstigator;
 
 
 	switch (SoundTriggerNoiseType)
 	{
-		case ST_UseNoiseRadiusOnly :
+		case ST_UseNoiseRadiusOnly:
 
 			PawnInstigator.MakeNoise(Radius, NOISE_Object_Falling);
 			return;
 
-		case ST_UseExistingFootstepInfo :
+		case ST_UseExistingFootstepInfo:
 
 			FootstepNoise = EPawn(PawnInstigator).GetFootstepNoiseInfo(FootstepSurfaceType);
 			break;
 
-		case ST_UseNewFootstepInfo :
+		case ST_UseNewFootstepInfo:
 
 			// FootstepNoise specified by designer
 			break;

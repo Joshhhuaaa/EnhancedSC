@@ -17,7 +17,7 @@ function Interact(Controller Instigator)
 {
 	// Trigger object
 	Owner.Trigger(Self, Instigator.Pawn);
-	Instigator.GotoState(,'Aborted');
+	Instigator.GotoState(, 'Aborted');
 }
 
 function PostInteract(Controller Instigator)
@@ -42,7 +42,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	MovePos.Z = InteractEPawn.Location.Z;
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
 	InteractEPawn.m_orientationEnd	= Rotator(-X);
 }

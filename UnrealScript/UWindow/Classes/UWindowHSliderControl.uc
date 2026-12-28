@@ -137,7 +137,8 @@ function LMouseUp(float X, float Y)
 function LMouseDown(float X, float Y)
 {
 	Super.LMouseDown(X, Y);
-	if ((X >= TrackStart) && (X <= TrackStart + TrackWidth)) {
+	if ((X >= TrackStart) && (X <= TrackStart + TrackWidth))
+	{
 		bSliding = true;
 		Root.CaptureMouse();
 	}

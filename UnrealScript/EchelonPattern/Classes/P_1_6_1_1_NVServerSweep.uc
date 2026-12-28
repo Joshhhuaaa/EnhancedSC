@@ -9,7 +9,7 @@ var int SweepStarted;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -40,7 +40,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "SweepStarted =" @ SweepStarted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SweepStarted =" @ SweepStarted $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -72,14 +72,14 @@ function Created()
     m_DiscordLabel = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IDiscordLabelXPos, m_IDiscordLabelYPos, 200, 18, self)); // Joshua - Discord label
 
     //Buttons will have Root.Font[0] as default font wich is what we want
-    m_StarGame.SetButtonText(Localize("HUD","START","Localization\\HUD") ,TXT_CENTER);
-    m_Settings.SetButtonText(Localize("HUD","SETTINGSMENU","Localization\\HUD") ,TXT_CENTER);
-    m_PlayIntro.SetButtonText(Localize("HUD","PLAYINTRO","Localization\\HUD") ,TXT_CENTER);
-    m_Credits.SetButtonText(Localize("HUD","CREDIT","Localization\\HUD") ,TXT_CENTER);
-    m_ExitGame.SetButtonText(Localize("HUD","EXIT","Localization\\HUD") ,TXT_CENTER);
+    m_StarGame.SetButtonText(Localize("HUD", "START", "Localization\\HUD"), TXT_CENTER);
+    m_Settings.SetButtonText(Localize("HUD", "SETTINGSMENU", "Localization\\HUD"), TXT_CENTER);
+    m_PlayIntro.SetButtonText(Localize("HUD", "PLAYINTRO", "Localization\\HUD"), TXT_CENTER);
+    m_Credits.SetButtonText(Localize("HUD", "CREDIT", "Localization\\HUD"), TXT_CENTER);
+    m_ExitGame.SetButtonText(Localize("HUD", "EXIT", "Localization\\HUD"), TXT_CENTER);
     // Joshua - Replaced website with Enhanced
-    //m_GoOnline.SetButtonText(Localize("HUD","WEBSITE","Localization\\HUD") ,TXT_CENTER);
-    m_GoOnline.SetButtonText(Localize("Common","Website","Localization\\Enhanced") ,TXT_CENTER);
+    //m_GoOnline.SetButtonText(Localize("HUD", "WEBSITE", "Localization\\HUD"), TXT_CENTER);
+    m_GoOnline.SetButtonText(Localize("Common", "Website", "Localization\\Enhanced"), TXT_CENTER);
     m_VersionLabel.SetLabelText("Enhanced v1.5", TXT_RIGHT); // Joshua - Enhanced version label
     m_DiscordLabel.SetLabelText("Discord", TXT_LEFT); // Joshua - Discord label
 
@@ -275,7 +275,7 @@ function SelectedOption(INT selectedItem_)
     m_heldKey = 0;
     m_keyHoldTime = 0;
 
-    switch(selectedItem_)
+    switch (selectedItem_)
     {
         case 0:
             Notify(m_StarGame, DE_Click);
@@ -308,7 +308,7 @@ function HighlightSelectedItem(INT selectedItem_)
     m_ExitGame.m_bSelected = false;
     m_GoOnline.m_bSelected = false;
 
-    switch(selectedItem_)
+    switch (selectedItem_)
     {
         case 0:
             m_StarGame.m_bSelected = true;
@@ -394,7 +394,7 @@ function Notify(UWindowDialogControl C, byte E)
             // Joshua - Show QR code instead of opening the link on Steam Deck
             if (EPlayerController(GetPlayerOwner()).eGame.bSteamDeckMode)
             {
-                m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common","Website","Localization\\Enhanced"), "", MB_OK, MR_OK, MR_OK);
+                m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "Website", "Localization\\Enhanced"), "", MB_OK, MR_OK, MR_OK);
                 m_oQRTexture = EPCImageButton(m_MessageBox.CreateControl(class'EPCImageButton', 140, 26, 96, 96));
                 m_oQRTexture.NormalTexture = Texture'HUD_Enhanced.HUD.QR_GitHub';
                 m_oQRTexture.HoverTexture = Texture'HUD_Enhanced.HUD.QR_GitHub';
@@ -402,16 +402,16 @@ function Notify(UWindowDialogControl C, byte E)
                 m_oQRTexture.bNoKeyboard = true;
             }
             else
-                GetLevel().ConsoleCommand("startminimized "@"https://github.com/Joshhhuaaa/EnhancedSC");
+                GetLevel().ConsoleCommand("startminimized " @ "https://github.com/Joshhhuaaa/EnhancedSC");
             break;
         case m_ExitGame:
-            m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS","QUITSPLINTER","Localization\\HUD"), Localize("OPTIONS","QUITSPLINTERMESSAGE","Localization\\HUD"), MB_YesNo, MR_No, MR_No);
+            m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS", "QUITSPLINTER", "Localization\\HUD"), Localize("OPTIONS", "QUITSPLINTERMESSAGE", "Localization\\HUD"), MB_YesNo, MR_No, MR_No);
             break;
         case m_oDiscordLogo:
             // Joshua - Show QR code instead of opening the link on Steam Deck
             if (EPlayerController(GetPlayerOwner()).eGame.bSteamDeckMode)
             {
-                m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common","DiscordServer","Localization\\Enhanced"), "", MB_OK, MR_OK, MR_OK);
+                m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Common", "DiscordServer", "Localization\\Enhanced"), "", MB_OK, MR_OK, MR_OK);
                 m_oQRTexture = EPCImageButton(m_MessageBox.CreateControl(class'EPCImageButton', 140, 26, 96, 96));
                 m_oQRTexture.NormalTexture = Texture'HUD_Enhanced.HUD.QR_Discord';
                 m_oQRTexture.HoverTexture = Texture'HUD_Enhanced.HUD.QR_Discord';
@@ -419,7 +419,7 @@ function Notify(UWindowDialogControl C, byte E)
                 m_oQRTexture.bNoKeyboard = true;
             }
             else
-                GetLevel().ConsoleCommand("startminimized "@"https://discord.gg/k6mZJcfjSh");
+                GetLevel().ConsoleCommand("startminimized " @ "https://discord.gg/k6mZJcfjSh");
             break;
         }
     }

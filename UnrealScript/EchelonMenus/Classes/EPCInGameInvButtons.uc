@@ -41,8 +41,8 @@ function SetupTextures(INT _TextureId, ETextureManager _TM)
     DisabledTexture  =  _TM.ArrayTexture[_TextureId].TextureOwner;
 
 
-    ImageX = (WinWidth - UpRegion.W) /2;
-    ImageY = (WinHeight - UpRegion.H) /2;
+    ImageX = (WinWidth - UpRegion.W) / 2;
+    ImageY = (WinHeight - UpRegion.H) / 2;
 
     if (m_bInvertHorizontalCoord)
     {
@@ -56,7 +56,7 @@ function SetupTextures(INT _TextureId, ETextureManager _TM)
         OverRegion.W = OverRegion.W * -1;
         DisabledRegion.W = DisabledRegion.W * -1;
 
-        m_CoordModifier= -1;
+        m_CoordModifier = -1;
 
     }
 }

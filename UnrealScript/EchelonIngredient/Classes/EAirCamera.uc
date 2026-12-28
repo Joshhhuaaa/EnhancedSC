@@ -25,8 +25,8 @@ function TakeView()
 	Epc.backupRotation = Epc.Rotation;
 	Epc.SetCameraFOV(self, Epc.DesiredFov);
 	Epc.SetBase(self);
-	Epc.SetRelativeLocation(-CameraAdjustment * Vect(1,0,0));
-	Epc.SetRelativeRotation(Rot(0,32767,0));
+	Epc.SetRelativeLocation(-CameraAdjustment * Vect(1, 0, 0));
+	Epc.SetRelativeRotation(Rot(0, 32767, 0));
 	Epc.m_camera.GoToState('s_Fixed');
 	if (!Epc.bVideoMode)
 		Epc.bLockedCamera = true;
@@ -34,13 +34,13 @@ function TakeView()
 
 	Epc.bUsingCamera = true; // Joshua - True when the player is using a camera, prevents movement speed changes with mouse wheel
 
-	BackupThermalTexture= Epc.ThermalTexture;
+	BackupThermalTexture = Epc.ThermalTexture;
     BackupbBigPixels	= Epc.bBigPixels;
 
 	RenderingMode		= REN_DynLight;
 	Epc.SetCameraMode(self, RenderingMode);
 
-	//log("* * * TAKE"@RelativeLocation@RelativeRotation@Epc.backupRotation@Epc.FovAngle@Epc.Base@Epc.RelativeLocation@Epc.RelativeRotation@Epc.bLockedCamera@Epc.ViewTarget);
+	//log("* * * TAKE" @ RelativeLocation @ RelativeRotation @ Epc.backupRotation @ Epc.FovAngle @ Epc.Base @ Epc.RelativeLocation @ Epc.RelativeRotation @ Epc.bLockedCamera @ Epc.ViewTarget);
 
 	ObjectHud.GotoState('s_Online');
 }
@@ -168,7 +168,7 @@ function bool CanSwitchTo()
 
 function HudView(bool bIn)
 {
-	//Log("HUD VIEW!!!"@bIn@Controller);
+	//Log("HUD VIEW!!!" @ bIn @ Controller);
 
 	if (Controller == None)
 		return;
@@ -184,8 +184,8 @@ function HudView(bool bIn)
 function WallAdjust()
 {
 	// set once Camera location
-	Epc.SetRelativeLocation(CameraAdjustment * Vect(1,0,0));
-	Epc.SetRelativeRotation(Rot(0,0,0));
+	Epc.SetRelativeLocation(CameraAdjustment * Vect(1, 0, 0));
+	Epc.SetRelativeRotation(Rot(0, 0, 0));
 }
 
 function Select(EInventory Inv)
@@ -274,7 +274,7 @@ state s_Flying
 		// Don't stick if wall ...
 		if ((Controller == None && !bDirectShot) ||	// was already used
 			Wall.bIsPawn ||							// is a pawn
-			(Wall.bIsGameplayObject && (EInventoryItem(Wall)!=None || EGameplayObject(Wall).DestroyTime == Level.TimeSeconds)) || // is another inventory item
+			(Wall.bIsGameplayObject && (EInventoryItem(Wall) != None || EGameplayObject(Wall).DestroyTime == Level.TimeSeconds)) || // is another inventory item
 			(Wall.bIsGameplayObject && Wall.CollisionPrimitive == None && Wall.bStaticMeshCylColl) ||
 			(!bDirectShot && HitNormal.Z < 0.7f) ||	// is a rebound and foor z too abrupt
 			Wall.IsA('EBreakableGlass'))			// is a breakable glass because will shatter
@@ -296,7 +296,7 @@ state s_Flying
 		// Do this to prevent camera from moving on wall
 		SetPhysics(PHYS_None);
 		bFixedRotationDir = false;
-		RotationRate = Rot(0,0,0);
+		RotationRate = Rot(0, 0, 0);
 
 		// Has to stick on wall,mover, etc .. if it moves
 		SetBase(Wall);
@@ -396,7 +396,7 @@ state s_Camera
 
 		// Motor rumble
 		delta_rotation = previous_rotation - camera_rotation;
-		if (delta_rotation != Rot(0,0,0))
+		if (delta_rotation != Rot(0, 0, 0))
 		{
 			deltaMov = (FMax(Abs(delta_rotation.Pitch), Abs(delta_rotation.Yaw)) / MaxDamping);
 			if (FRand() > 0.5)
@@ -413,7 +413,7 @@ state s_Camera
 		bShouldExitOnDuck = !Epc.eGame.bUseController || Epc.ControllerScheme == CS_Default;
 
 		// if player is dead, stop processing
-		if (Epc.bFire != 0 || (bShouldExitOnDuck && Epc.bDuck != 0)|| Epc.Pawn.Health <= 0)
+		if (Epc.bFire != 0 || (bShouldExitOnDuck && Epc.bDuck != 0) || Epc.Pawn.Health <= 0)
 		{
 			Epc.bFire = 0;
 			if (bShouldExitOnDuck)

@@ -30,13 +30,13 @@ function Tick(float DeltaTime)
 	if (HeatIntensity == DesiredHeatIntensity)
 		return;
 
-	//Log(name$" * * Was["$HeatIntensity$"] to be ["$DesiredHeatIntensity$"]");
+	//Log(name $ " * * Was[" $ HeatIntensity $ "] to be [" $ DesiredHeatIntensity $ "]");
 	// Adjust progressively HeatIntensity on lights
 	if (HeatIntensity > DesiredHeatIntensity)
 		HeatIntensity = FMax(DesiredHeatIntensity, HeatIntensity - DeltaTime);
 	else
 		HeatIntensity = FMin(DesiredHeatIntensity, HeatIntensity + DeltaTime);
-	//Log(name$" Is["$HeatIntensity$"] to be ["$DesiredHeatIntensity$"]");
+	//Log(name $ " Is[" $ HeatIntensity $ "] to be [" $ DesiredHeatIntensity $ "]");
 }
 
 //------------------------------------------------------------------------
@@ -179,7 +179,7 @@ state s_Destructed
 	function BeginState()
 	{
 		Super.BeginState();
-		Global.TurnOff(CHANGE_LightShotOut,Instigator);
+		Global.TurnOff(CHANGE_LightShotOut, Instigator);
 	}
 
 	// Can't interact with light object anymore

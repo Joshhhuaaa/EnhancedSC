@@ -146,7 +146,7 @@ out and floor checks
 native(526) final function bool PickWallAdjust(vector HitNormal);
 
 /* WaitForLanding()
-latent function returns when pawn is on ground (no longer falling)
+latent function returns when pawn is on ground(no longer falling)
 */
 native(527) final latent function WaitForLanding();
 
@@ -195,15 +195,15 @@ list important controller attributes on canvas
 function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 {
 	Canvas.SetDrawColor(255, 0, 0);
-	Canvas.DrawText("PAWN "$Pawn);
+	Canvas.DrawText("PAWN " $ Pawn);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 	if (Pawn == None)
 	{
-		Super.DisplayDebug(Canvas,YL,YPos);
+		Super.DisplayDebug(Canvas, YL, YPos);
 		return;
 	}
-	Canvas.DrawText("CONTROLLER "$GetItemName(string(self)) $ "   STATE: " $ GetStateName());
+	Canvas.DrawText("CONTROLLER " $ GetItemName(string(self)) $ "   STATE: " $ GetStateName());
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 }
@@ -226,7 +226,7 @@ interface for hearing appropriate sounds instead
 // ***********************************************************************************************
 // * BEGIN UBI MODIF mlaforce
 // ***********************************************************************************************
-event AIHearSound (
+event AIHearSound(
 	actor Actor,
 	sound S
 );
@@ -362,7 +362,7 @@ function NotifyKilled(Controller Killer, Controller Killed, pawn Other)
 		Enemy = None;
 }
 
-function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType,optional int PillTag); //UBI MODIF - Additional parameter
+function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType, optional int PillTag); //UBI MODIF - Additional parameter
 
 function ServerReStartPlayer();
 
@@ -391,8 +391,8 @@ ignores SeePlayer, HearNoise, KilledBy, NotifyBump, HitWall, NotifyPhysicsVolume
 		{
 			Pawn.bPhysicsAnimUpdate = false;
 			Pawn.StopAnimating();
-			Pawn.SetCollision(false,false,false);
-			Pawn.Velocity = vect(0,0,0);
+			Pawn.SetCollision(false, false, false);
+			Pawn.Velocity = vect(0, 0, 0);
 			Pawn.SetPhysics(PHYS_None);
 			Pawn.UnPossessed();
 		}

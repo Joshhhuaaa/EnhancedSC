@@ -15,7 +15,7 @@ var int TorpedoDoorOpen;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -31,8 +31,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "SubWentDown =" @ SubWentDown $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TorpedoDoorOpen =" @ TorpedoDoorOpen $ "LINE_BREAK" ;
+    strOutput = strOutput @ "SubWentDown =" @ SubWentDown $ "LINE_BREAK";
+    strOutput = strOutput @ "TorpedoDoorOpen =" @ TorpedoDoorOpen $ "LINE_BREAK";
 
     return strOutput;
 }

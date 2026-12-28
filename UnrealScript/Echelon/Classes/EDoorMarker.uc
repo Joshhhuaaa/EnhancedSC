@@ -133,7 +133,7 @@ state s_Touched
         local bool    pawnOpen, playerOpen;
 		local vector  dist2D;
 
-		//plog("tick: "@ Door @ Door.IsOpened() @ !Door.bOpening @ !Door.bClosing);
+		//plog("tick: " @ Door @ Door.IsOpened() @ !Door.bOpening @ !Door.bClosing);
 
 		if (Door != none && Door.IsOpened() && !Door.bOpening && !Door.bClosing)
 		{

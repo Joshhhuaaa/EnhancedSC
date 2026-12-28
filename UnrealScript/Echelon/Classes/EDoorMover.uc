@@ -84,7 +84,7 @@ function PostBeginPlay()
 // Description
 //
 //------------------------------------------------------------------------
-function SetUsable (bool _bUsable)
+function SetUsable(bool _bUsable)
 {
     Usable = _bUsable;
 
@@ -105,14 +105,14 @@ function EDoorSide GetPawnSide(Pawn A)
 {
 	// NOTE : using BaseRot and BasePos instead of Rotation and Location (because they change during gameplay)
 
-	if (((Vect(1,0,0) >> Rotation) Cross (A.Location - Location)).Z <= 0)
+	if (((Vect(1, 0, 0) >> Rotation) Cross (A.Location - Location)).Z <= 0)
 	{
-		//Log("Bump in front"@FrontOpener);
+		//Log("Bump in front" @ FrontOpener);
 		return ESide_Front;
 	}
 	else
 	{
-		//Log("Bump on back"@BackOpener);
+		//Log("Bump on back" @ BackOpener);
 		return ESide_Back;
 	}
 }
@@ -127,14 +127,14 @@ event EDoorSide GetActorSide(Actor A)
 {
 	// NOTE : using BaseRot and BasePos instead of Rotation and Location (because they change during gameplay)
 
-	if (((Vect(1,0,0) >> BaseRot) Cross (A.Location - BasePos)).Z <= 0)
+	if (((Vect(1, 0, 0) >> BaseRot) Cross (A.Location - BasePos)).Z <= 0)
 	{
-		//Log("Bump in front"@FrontOpener);
+		//Log("Bump in front" @ FrontOpener);
 		return ESide_Front;
 	}
 	else
 	{
-		//Log("Bump on back"@BackOpener);
+		//Log("Bump on back" @ BackOpener);
 		return ESide_Back;
 	}
 }
@@ -149,7 +149,7 @@ event EDoorSide GetActorSide(Actor A)
 
 event EDoorSide GetDoorSide()
 {
-	if (((Vect(1,0,0) >> Rotation) cross (Vect(1,0,0) >> BaseRot)).Z <= 0)
+	if (((Vect(1, 0, 0) >> Rotation) cross (Vect(1, 0, 0) >> BaseRot)).Z <= 0)
 		return ESide_Back;
 	else
 		return ESide_Front;
@@ -213,12 +213,12 @@ function Bump(actor Other, optional int Pill)
 {
 	local EPawn  P;
 
-	//Log(Other$" Bumps in Door mover "$self);
+	//Log(Other $ " Bumps in Door mover " $ self);
 
 	// if door locked
 	if (Locked || !bClosed)
 	{
-		//Log(self$" is locked");
+		//Log(self $ " is locked");
 		return;
 	}
 
@@ -230,12 +230,12 @@ function Bump(actor Other, optional int Pill)
 	// If door is opened by door opener AND no special Case of opening
 	if (GetInteraction(P) != None && !CanOpenSpecial())
 	{
-		//Log(self@GetInteraction(P) != None@!CanOpenSpecial());
+		//Log(self @ GetInteraction(P) != None @ !CanOpenSpecial());
 		return;
 	}
 
 	// do the trigger
-		Trigger(P,P);
+		Trigger(P, P);
 }
 
 //------------------------------------------------------------------------
@@ -259,7 +259,7 @@ function DoOpen()
 	// Joshua - SCPT vibration support
 	if (RumbleWhenOpenMode > 0 && SavedTrigger != None && SavedTrigger.bIsPlayerPawn && GetActorSide(SavedTrigger) == ESide_Front)
 	{
-		if ((RumbleWhenOpenMode == 2) && (GetActorSide(SavedTrigger) == ESide_Front) || ( RumbleWhenOpenMode == 1) && (GetActorSide(SavedTrigger) == ESide_Back))
+		if ((RumbleWhenOpenMode == 2) && (GetActorSide(SavedTrigger) == ESide_Front) || (RumbleWhenOpenMode == 1) && (GetActorSide(SavedTrigger) == ESide_Back))
 			EchelonLevelInfo(Level).RumbleTrigger(RUMBLE_INTERACTION, 3000, false, 0.3, 1.5);
 	}
 
@@ -288,7 +288,7 @@ function DoOpen()
 		return;
 
 	bOpenAlreadyTriggered = true;
-	OpenGroupAi.SendJumpEvent(OpenJumpLabel,false,false);
+	OpenGroupAi.SendJumpEvent(OpenJumpLabel, false, false);
 }
 
 //------------------------------------------------------------------------
@@ -327,7 +327,7 @@ function FinishedClosing()
 		return;
 
 	bCloseAlreadyTriggered = true;
-	CloseGroupAi.SendJumpEvent(CloseJumpLabel,false,false);
+	CloseGroupAi.SendJumpEvent(CloseJumpLabel, false, false);
 }
 
 //------------------------------------------------------------------------
@@ -343,7 +343,7 @@ event StayOpen(Actor Other, bool pawnOpen, bool playerOpen)
 {
 	if (bClosed)
 	{
-		//Log(self$" NEVER EVER!!!! Call stay open on a closed door");
+		//Log(self $ " NEVER EVER!!!! Call stay open on a closed door");
 		return;
 	}
 	if ((!bNoPlayerStayOpen && playerOpen) || pawnOpen)
@@ -366,7 +366,7 @@ state s_StayOpen
 	function BeginState()
 	{
 		if (bClosed)
-			Log(self$" In s_StayOpen but closes PROBLEM!!!!");
+			Log(self $ " In s_StayOpen but closes PROBLEM!!!!");
 		SetTimer(StayOpenTime, false);
 	}
 

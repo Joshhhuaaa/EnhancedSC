@@ -68,10 +68,10 @@ function Created()
     m_LevelsButton       = EPCTextButton(CreateControl(class'EPCTextButton', m_iLevelsXPos, m_iTopButtonsYPos, m_iTopButtonsWidth, m_IBackButtonsHeight, self));
 
 
-    m_Back.SetButtonText(Caps(Localize("HUD","Back","Localization\\HUD"))      ,TXT_CENTER);
-    m_SaveGamesButton.SetButtonText(Localize("HUD","SAVES","Localization\\HUD")  ,TXT_CENTER);
-    m_LevelsButton.SetButtonText(Localize("HUD","LEVELS","Localization\\HUD")    ,TXT_CENTER);
-    m_ConfirmationButton.SetButtonText(Localize("HUD","START","Localization\\HUD"),TXT_CENTER);
+    m_Back.SetButtonText(Caps(Localize("HUD", "Back", "Localization\\HUD")), TXT_CENTER);
+    m_SaveGamesButton.SetButtonText(Localize("HUD", "SAVES", "Localization\\HUD"), TXT_CENTER);
+    m_LevelsButton.SetButtonText(Localize("HUD", "LEVELS", "Localization\\HUD"), TXT_CENTER);
+    m_ConfirmationButton.SetButtonText(Localize("HUD", "START", "Localization\\HUD"), TXT_CENTER);
 
     m_Back.Font                 = F_Normal;
     m_SaveGamesButton.Font      = F_Normal;
@@ -89,19 +89,19 @@ function Created()
     m_FileListBox.DateWidth = m_LDateWidth;
 
     m_LName       = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IListBoxXPos, m_IListBoxYPos, m_NameWidth, m_ILabelHeight, self));
-    m_LName.SetLabelText(Caps(Localize("HUD","NAME","Localization\\HUD")),TXT_LEFT); // Joshua - All caps, matching the in-game load area
+    m_LName.SetLabelText(Caps(Localize("HUD", "NAME", "Localization\\HUD")), TXT_LEFT); // Joshua - All caps, matching the in-game load area
     m_LName.Font       = F_Normal;
     m_LName.TextColor  = m_TextColor;
     m_LName.m_fLMarge  = 2;
 
     m_LDate       = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_LName.WinLeft + m_LName.WinWidth, m_IListBoxYPos, m_LDateWidth, m_ILabelHeight, self));
-    m_LDate.SetLabelText(Caps(Localize("HUD","DATE","Localization\\HUD")),TXT_LEFT);
+    m_LDate.SetLabelText(Caps(Localize("HUD", "DATE", "Localization\\HUD")), TXT_LEFT);
     m_LDate.Font       = F_Normal;
     m_LDate.TextColor  = m_TextColor;
     m_LDate.m_fLMarge  = 2;
 
     m_LTime       = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_LDate.WinLeft + m_LDate.WinWidth, m_IListBoxYPos, m_IListBoxWidth - m_LDateWidth - m_NameWidth, m_ILabelHeight, self));
-    m_LTime.SetLabelText(Caps(Localize("HUD","TIME","Localization\\HUD")),TXT_LEFT);
+    m_LTime.SetLabelText(Caps(Localize("HUD", "TIME", "Localization\\HUD")), TXT_LEFT);
     m_LTime.Font       = F_Normal;
     m_LTime.TextColor  = m_TextColor;
     m_LTime.m_fLMarge  = 2;
@@ -143,8 +143,8 @@ function UpdateButtonLabelsForInputMode()
         m_Back.ShowWindow();
         m_ConfirmationButton.ShowWindow();
 
-        m_Back.SetButtonText(Caps(Localize("HUD","Back","Localization\\HUD")), TXT_CENTER);
-        m_ConfirmationButton.SetButtonText(Localize("HUD","START","Localization\\HUD"), TXT_CENTER);
+        m_Back.SetButtonText(Caps(Localize("HUD", "Back", "Localization\\HUD")), TXT_CENTER);
+        m_ConfirmationButton.SetButtonText(Localize("HUD", "START", "Localization\\HUD"), TXT_CENTER);
     }
 }
 
@@ -174,7 +174,7 @@ function FillListBox()
     m_FileListBox.Clear();
     //Filling Save Games
     FileManager = EPCMainMenuRootWindow(Root).m_FileManager;
-    Path = "..\\Save\\"$PlayerInfo.PlayerName$"\\*.en5"; // Joshua - Enhanced save games are not compatible, changing extension to avoid confusion
+    Path = "..\\Save\\" $ PlayerInfo.PlayerName $ "\\*.en5"; // Joshua - Enhanced save games are not compatible, changing extension to avoid confusion
     FileManager.DetailedFindFiles(Path);
 
     for (i = 0; i < FileManager.m_pDetailedFileList.Length; i++)
@@ -389,7 +389,7 @@ function bool IsMapInList(string Name)
 
 function Paint(Canvas C, float MouseX, float MouseY)
 {
-    Render(C , MouseX, MouseY);
+    Render(C, MouseX, MouseY);
     if (m_ListBox.bWindowVisible)
         m_ListBox.DrawHeader(C, m_IListBoxXPos, m_IListBoxYPos, m_ILabelHeight);
 
@@ -617,7 +617,7 @@ function LoadSelectedMap()
 			// Joshua - Store pending load name in Console (survives load) to restore after
 			EPCConsole(Root.Console).PendingLoadSaveName = EPCListBoxItem(m_FileListBox.SelectedItem).Caption;
 			// Added extension (.sav) (YM)
-            Error = GetPlayerOwner().ConsoleCommand("LoadGame Filename="$EPCListBoxItem(m_FileListBox.SelectedItem).Caption$".en5"); // Joshua - Enhanced save games are not compatible, changing extension to avoid confusion
+            Error = GetPlayerOwner().ConsoleCommand("LoadGame Filename=" $ EPCListBoxItem(m_FileListBox.SelectedItem).Caption $ ".en5"); // Joshua - Enhanced save games are not compatible, changing extension to avoid confusion
         }
         else
             return;
@@ -626,7 +626,7 @@ function LoadSelectedMap()
     {
         if ((EPCListBoxItem(m_ListBox.SelectedItem) != None) && (!EPCListBoxItem(m_ListBox.SelectedItem).m_bLocked))
         {
-			Error = GetPlayerOwner().ConsoleCommand("Open "$EPCListBoxItem(m_ListBox.SelectedItem).Caption);
+			Error = GetPlayerOwner().ConsoleCommand("Open " $ EPCListBoxItem(m_ListBox.SelectedItem).Caption);
 			EPCConsole(Root.Console).ReturnToGame();
         }
         else
@@ -636,7 +636,7 @@ function LoadSelectedMap()
     if (Error == "")
         EPCConsole(Root.Console).LaunchGame();
     else
-        log("Load Error:"@Error);
+        log("Load Error:" @ Error);
 }
 
 function ChangeTopButtonSelection(EPCTextButton _SelectMe)
@@ -673,8 +673,8 @@ function ShowListHeader(bool bLevels)
     }
     else
     {
-        m_LDate.SetLabelText(Caps(Localize("HUD","DATE","Localization\\HUD")), TXT_LEFT);
-        m_LTime.SetLabelText(Caps(Localize("HUD","TIME","Localization\\HUD")), TXT_LEFT);
+        m_LDate.SetLabelText(Caps(Localize("HUD", "DATE", "Localization\\HUD")), TXT_LEFT);
+        m_LTime.SetLabelText(Caps(Localize("HUD", "TIME", "Localization\\HUD")), TXT_LEFT);
     }
     m_LName.ShowWindow();
     m_LDate.ShowWindow();

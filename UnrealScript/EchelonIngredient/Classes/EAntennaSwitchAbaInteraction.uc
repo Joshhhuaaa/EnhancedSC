@@ -16,7 +16,7 @@ function InitInteract(Controller Instigator)
 
 	// Enable damage on the object so it can be destroyed by the interaction
 	if (Owner.IsA('EGameplayObject'))
-		EGameplayObject(Owner).bDamageable = True;
+		EGameplayObject(Owner).bDamageable = true;
 
 	if (Instigator.bIsPlayer)
 	{
@@ -42,7 +42,7 @@ function Interact(Controller Instigator)
 
 	// Continue to finish animation and return to walking
 	if (Instigator.bIsPlayer)
-		Instigator.GotoState(,'FinishInteraction');
+		Instigator.GotoState(, 'FinishInteraction');
 }
 
 function PostInteract(Controller Instigator)
@@ -74,7 +74,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	MovePos.Z = InteractEPawn.Location.Z;
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
 	InteractEPawn.m_orientationEnd	= Rotator(-X);
 }

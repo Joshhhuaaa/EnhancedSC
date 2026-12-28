@@ -78,9 +78,9 @@ function SwitchAnims()
 
 	switch (BaseMoveFlags)
 	{
-		case MOVE_WalkRelaxed :
-		case MOVE_WalkNormal :
-		case MOVE_WalkAlert :
+		case MOVE_WalkRelaxed:
+		case MOVE_WalkNormal:
+		case MOVE_WalkAlert:
 
 
 			AWait					 = 'waitstnmfd0';
@@ -88,7 +88,7 @@ function SwitchAnims()
 			SoundWalkingRatio = 0.60;
 			break;
 
-		case MOVE_JogAlert :
+		case MOVE_JogAlert:
 		case MOVE_JogNoWeapon:
 
 			AWait					 = 'waitstalfd0';
@@ -96,8 +96,8 @@ function SwitchAnims()
 			SoundWalkingRatio = 1.0;
 			break;
 
-		case MOVE_CrouchWalk :
-		case MOVE_CrouchJog :
+		case MOVE_CrouchWalk:
+		case MOVE_CrouchJog:
 			AWait					 = 'waitcrnmfd0';
 			bWantsToCrouch = true;
 			break;
@@ -148,7 +148,7 @@ event float GetMoveSpeed(MoveFlags MoveFlags)
 	// apply speed based on move flag
 	switch (MoveFlags)
 	{
-		case MOVE_JogAlert :
+		case MOVE_JogAlert:
 		case MOVE_JogNoWeapon:
 
 			if (Goal.m_GoalType == GOAL_Charge && dist < 90)
@@ -314,7 +314,7 @@ event bool RotateTowardsRotator(rotator Target, optional int TurnSpeed, optional
 function ResolveDamageType(int PillTag, vector Momentum, class<DamageType> DamageType)
 {
 	local int Speed;
-	//Log("Global ResolveDamageType"@PillTag@Momentum@DamageType);
+	//Log("Global ResolveDamageType" @ PillTag @ Momentum @ DamageType);
 
 	if (DamageType == None)
 		return;
@@ -331,7 +331,7 @@ function ResolveDamageType(int PillTag, vector Momentum, class<DamageType> Damag
 		case 'ESleepingGas':
 		case 'EBurned':
 			if (Speed < 0.7f * GetMoveSpeed(MOVE_JogAlert) || Health <= 50)
-				GotoState('s_Stunned','Gassed');
+				GotoState('s_Stunned', 'Gassed');
 			break;
 	}
 }
@@ -357,7 +357,7 @@ state s_Stunned
 {
 	function Timer()
 	{
-		TakeDamage(1000, None, Vect(0,0,0), Vect(0,0,0), Vect(0,0,0), None);
+		TakeDamage(1000, None, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), None);
 	}
 
 	function bool IsOnFire()

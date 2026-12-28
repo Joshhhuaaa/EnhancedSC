@@ -22,20 +22,20 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BasementDataDone =" @ BasementDataDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BothKeypadADied =" @ BothKeypadADied $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ColonelOnRetinal =" @ ColonelOnRetinal $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DestroyFeirongComputer =" @ DestroyFeirongComputer $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DoorPassed =" @ DoorPassed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FeirongSawSam =" @ FeirongSawSam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KeypadAColonelSwitch =" @ KeypadAColonelSwitch $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KeypadASoldierSwitch =" @ KeypadASoldierSwitch $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KeypadExpiredToggle =" @ KeypadExpiredToggle $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KeypadWasUsed =" @ KeypadWasUsed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RetinalColonelSwitch =" @ RetinalColonelSwitch $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RetinalSoldierSwitch =" @ RetinalSoldierSwitch $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamSwitch =" @ SamSwitch $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ThermalKeypadADoorClosed =" @ ThermalKeypadADoorClosed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BasementDataDone =" @ BasementDataDone $ "LINE_BREAK";
+    strOutput = strOutput @ "BothKeypadADied =" @ BothKeypadADied $ "LINE_BREAK";
+    strOutput = strOutput @ "ColonelOnRetinal =" @ ColonelOnRetinal $ "LINE_BREAK";
+    strOutput = strOutput @ "DestroyFeirongComputer =" @ DestroyFeirongComputer $ "LINE_BREAK";
+    strOutput = strOutput @ "DoorPassed =" @ DoorPassed $ "LINE_BREAK";
+    strOutput = strOutput @ "FeirongSawSam =" @ FeirongSawSam $ "LINE_BREAK";
+    strOutput = strOutput @ "KeypadAColonelSwitch =" @ KeypadAColonelSwitch $ "LINE_BREAK";
+    strOutput = strOutput @ "KeypadASoldierSwitch =" @ KeypadASoldierSwitch $ "LINE_BREAK";
+    strOutput = strOutput @ "KeypadExpiredToggle =" @ KeypadExpiredToggle $ "LINE_BREAK";
+    strOutput = strOutput @ "KeypadWasUsed =" @ KeypadWasUsed $ "LINE_BREAK";
+    strOutput = strOutput @ "RetinalColonelSwitch =" @ RetinalColonelSwitch $ "LINE_BREAK";
+    strOutput = strOutput @ "RetinalSoldierSwitch =" @ RetinalSoldierSwitch $ "LINE_BREAK";
+    strOutput = strOutput @ "SamSwitch =" @ SamSwitch $ "LINE_BREAK";
+    strOutput = strOutput @ "ThermalKeypadADoorClosed =" @ ThermalKeypadADoorClosed $ "LINE_BREAK";
 
     return strOutput;
 }

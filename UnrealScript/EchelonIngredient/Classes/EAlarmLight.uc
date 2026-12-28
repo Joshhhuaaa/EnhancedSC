@@ -18,7 +18,7 @@ function PostBeginPlay()
 //------------------------------------------------------------------------
 event Trigger(Actor Other, Pawn EventInstigator, optional name InTag)
 {
-	//log(self@"IM TRIGGERED");
+	//log(self @ "IM TRIGGERED");
 
 	// Special case where we only want to trigger the light to be blinking not from an Alarm
 	if (EPattern(Other) != None)
@@ -30,18 +30,18 @@ event Trigger(Actor Other, Pawn EventInstigator, optional name InTag)
 	if (Other != Alarm)
 		return;
 
-	//log(alarm@alarm.event);
+	//log(alarm @ alarm.event);
 
 	Switch (Alarm.Event)
 	{
-	case AE_ENABLE_ALARM :
+	case AE_ENABLE_ALARM:
 		if (GetStateName() != 's_Alert')
 			GotoState('s_Alert');
 		else
 			BeginState();
 		break;
 
-	case AE_DISABLE_ALARM :
+	case AE_DISABLE_ALARM:
 		GotoState('');
 		break;
 	}

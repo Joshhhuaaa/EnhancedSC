@@ -10,7 +10,7 @@ var int GrinkoAttackPass2;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -26,8 +26,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GrinkoAttackPass1 =" @ GrinkoAttackPass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GrinkoAttackPass2 =" @ GrinkoAttackPass2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GrinkoAttackPass1 =" @ GrinkoAttackPass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "GrinkoAttackPass2 =" @ GrinkoAttackPass2 $ "LINE_BREAK";
 
     return strOutput;
 }

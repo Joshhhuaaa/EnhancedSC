@@ -32,7 +32,7 @@ function InitInteract(Controller Instigator)
 		// Make pawn interact
 	Instigator.Interaction = self;
 	if (Instigator.GetStateName() == 's_Grab')
-		Instigator.GotoState(,'RetinalScan');
+		Instigator.GotoState(, 'RetinalScan');
 	else
 		Instigator.GotoState('s_RetinalScanner');
 }
@@ -54,12 +54,12 @@ function PostInteract(Controller Instigator)
 	Instigator.Interaction = None;
 
 	// Alone or grab both call this
-	Instigator.GotoState(,'RetinalEnd');
+	Instigator.GotoState(, 'RetinalEnd');
 }
 
 function SetInteractLocation(Pawn InteractPawn)
 {
-	local vector MovePos, X,Y,Z;
+	local vector MovePos, X, Y, Z;
 	local EPawn InteractEPawn;
 	local vector HitLocation, HitNormal;
 
@@ -70,7 +70,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	if (InteractEPawn == None)
 		return;
 
-	GetAxes(Scanner.Rotation, X,Y,Z);
+	GetAxes(Scanner.Rotation, X, Y, Z);
 
 	// set location depending on state
 	MovePos		= Scanner.Location;
@@ -92,7 +92,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 	else
 	{
-		if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+		if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
 		{
 			HitLocation.Z += InteractEPawn.CollisionHeight;
 			MovePos = HitLocation;

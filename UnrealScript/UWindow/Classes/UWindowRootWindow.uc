@@ -217,26 +217,28 @@ function bool CheckCaptureMouseUp()
 {
 	local float X, Y;
 
-	if (bMouseCapture) {
+	if (bMouseCapture)
+	{
 		MouseWindow.GetMouseXY(X, Y);
 		MouseWindow.LMouseUp(X, Y);
 		bMouseCapture = false;
-		return True;
+		return true;
 	}
-	return False;
+	return false;
 }
 
 function bool CheckCaptureMouseDown()
 {
 	local float X, Y;
 
-	if (bMouseCapture) {
+	if (bMouseCapture)
+	{
 		MouseWindow.GetMouseXY(X, Y);
 		MouseWindow.LMouseDown(X, Y);
 		bMouseCapture = false;
-		return True;
+		return true;
 	}
-	return False;
+	return false;
 }
 
 
@@ -262,12 +264,12 @@ function Texture GetLookAndFeelTexture()
 
 function bool IsActive()
 {
-	Return True;
+	Return true;
 }
 
 function AddHotkeyWindow(UWindowWindow W)
 {
-//	Log("Adding hotkeys for "$W);
+//	Log("Adding hotkeys for " $ W);
 	UWindowHotkeyWindowList(HotkeyWindows.Insert(class'UWindowHotkeyWindowList')).Window = W;
 }
 
@@ -275,7 +277,7 @@ function RemoveHotkeyWindow(UWindowWindow W)
 {
 	local UWindowHotkeyWindowList L;
 
-//	Log("Removing hotkeys for "$W);
+//	Log("Removing hotkeys for " $ W);
 
 	L = HotkeyWindows.FindWindow(W);
 	if (L != None)
@@ -296,7 +298,8 @@ function BOOL IsAHotKeyWindow(UWindowWindow W)
 
 function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     {
-	switch (Msg) {
+	switch (Msg)
+	{
     case WM_Paint:
         Paint(C, X, Y);
 		PaintClients(C, X, Y);
@@ -332,11 +335,11 @@ function bool HotKeyDown(int Key, float X, float Y)
 	l = UWindowHotkeyWindowList(HotkeyWindows.Next);
 	while (l != None)
 	{
-		if (l.Window != Self && l.Window.HotKeyDown(Key, X, Y)) return True;
+		if (l.Window != Self && l.Window.HotKeyDown(Key, X, Y)) return true;
 		l = UWindowHotkeyWindowList(l.Next);
 	}
 
-	return False;
+	return false;
 }
 
 function bool HotKeyUp(int Key, float X, float Y)
@@ -346,11 +349,11 @@ function bool HotKeyUp(int Key, float X, float Y)
 	l = UWindowHotkeyWindowList(HotkeyWindows.Next);
 	while (l != None)
 	{
-		if (l.Window != Self && l.Window.HotKeyUp(Key, X, Y)) return True;
+		if (l.Window != Self && l.Window.HotKeyUp(Key, X, Y)) return true;
 		l = UWindowHotkeyWindowList(l.Next);
 	}
 
-	return False;
+	return false;
 }
 
 function bool MouseUpDown(int Key, float X, float Y)
@@ -360,11 +363,11 @@ function bool MouseUpDown(int Key, float X, float Y)
 	l = UWindowHotkeyWindowList(HotkeyWindows.Next);
 	while (l != None)
 	{
-		if (l.Window != Self && l.Window.MouseUpDown(Key, X, Y)) return True;
+		if (l.Window != Self && l.Window.MouseUpDown(Key, X, Y)) return true;
 		l = UWindowHotkeyWindowList(l.Next);
 	}
 
-	return False;
+	return false;
 }
 
 function CloseActiveWindow()

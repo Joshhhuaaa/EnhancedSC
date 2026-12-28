@@ -47,7 +47,7 @@ function Created()
 	ResolutionCombo.SetText(ResolutionText);
 	ResolutionCombo.SetHelpText(ResolutionHelp);
 	ResolutionCombo.SetFont(F_Normal);
-	ResolutionCombo.SetEditable(False);
+	ResolutionCombo.SetEditable(false);
 	ControlOffset += 25;
 
 	// Brightness
@@ -171,7 +171,7 @@ function SettingsChanged()
 
 		if (NewSettings != OldSettings)
 		{
-			GetPlayerOwner().ConsoleCommand("SetRes "$NewSettings);
+			GetPlayerOwner().ConsoleCommand("SetRes " $ NewSettings);
 			LoadAvailableSettings();
 			ConfirmSettings = MessageBox(ConfirmSettingsTitle, ConfirmSettingsText, MB_YesNo, MR_No, MR_None, 10);
 		}
@@ -185,7 +185,7 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
 		ConfirmSettings = None;
 		if (Result != MR_Yes)
 		{
-			GetPlayerOwner().ConsoleCommand("SetRes "$OldSettings);
+			GetPlayerOwner().ConsoleCommand("SetRes " $ OldSettings);
 			LoadAvailableSettings();
 			MessageBox(ConfirmSettingsCancelTitle, ConfirmSettingsCancelText, MB_OK, MR_OK, MR_OK);
 		}
@@ -196,8 +196,8 @@ function BrightnessChanged()
 {
 	if (bInitialized)
 	{
-		GetPlayerOwner().ConsoleCommand("set ini:Engine.Engine.ViewportManager Brightness "$(BrightnessSlider.Value / 10));
-		GetPlayerOwner().ConsoleCommand("Brightness "$(BrightnessSlider.Value / 10));
+		GetPlayerOwner().ConsoleCommand("set ini:Engine.Engine.ViewportManager Brightness " $ (BrightnessSlider.Value / 10));
+		GetPlayerOwner().ConsoleCommand("Brightness " $ (BrightnessSlider.Value / 10));
 		GetPlayerOwner().ConsoleCommand("FLUSH");
 	}
 }

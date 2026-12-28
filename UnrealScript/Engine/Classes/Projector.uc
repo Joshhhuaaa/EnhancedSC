@@ -90,7 +90,7 @@ event PostBeginPlay()
 	}
 	if (bProjectActor)
 	{
-		SetCollision(True, False, False);
+		SetCollision(true, false, false);
 		// GotoState('ProjectActors');  //FIXME - state doesn't exist
 	}
 }

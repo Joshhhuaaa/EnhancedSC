@@ -100,7 +100,7 @@ state s_Flying
 					else
 					{
 						// Stun NPCs (half of their health)
-						Victims.TakeDamage(EPawn(Victims).InitialHealth / 2, Controller(Owner).Pawn, Location, dir, vect(0,0,0), class'EStunned', 0);
+						Victims.TakeDamage(EPawn(Victims).InitialHealth / 2, Controller(Owner).Pawn, Location, dir, vect(0, 0, 0), class'EStunned', 0);
 					}
 				}
 				// Handle gameplay objects (destructible objects)

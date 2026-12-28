@@ -35,7 +35,7 @@ state s_Flying
 
 		PlaySound(Sound'FisherEquipement.Play_GasGrenadeExplosion', SLOT_SFX);
 		AddSoundRequest(Sound'FisherEquipement.Stop_GasGrenadeExplosion', SLOT_SFX, 4.0f);
-		Smoke = spawn(class'ESmokeCloud', self, , Location + (vect(2,0,0)>>Rotation));
+		Smoke = spawn(class'ESmokeCloud', self, , Location + (vect(2, 0, 0) >> Rotation));
 
 		SetTimer(0.2f, true);
 	}
@@ -53,9 +53,9 @@ state s_Flying
 		{
 			// Joshua - Scaling damage as NPCs have 150 HP on Hard diffculty
 			if (EchelonGameInfo(Level.Game).pPlayer.playerInfo.Difficulty > 0 && EchelonGameInfo(Level.Game).bScaleGadgetDamage)
-				P.TakeDamage(2 * 1.5f, Controller.Pawn, P.Location, Vect(0,0,0), Vect(0,0,0), class'ESleepingGas');
+				P.TakeDamage(2 * 1.5f, Controller.Pawn, P.Location, Vect(0, 0, 0), Vect(0, 0, 0), class'ESleepingGas');
 			else
-				P.TakeDamage(2, Controller.Pawn, P.Location, Vect(0,0,0), Vect(0,0,0), class'ESleepingGas');
+				P.TakeDamage(2, Controller.Pawn, P.Location, Vect(0, 0, 0), Vect(0, 0, 0), class'ESleepingGas');
 		}
 	}
 }

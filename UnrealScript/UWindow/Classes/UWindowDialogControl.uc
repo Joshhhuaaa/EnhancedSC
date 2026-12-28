@@ -83,7 +83,7 @@ function Notify(byte E)
 
 function bool ExternalDragOver(UWindowDialogControl ExternalControl, float X, float Y)
 {
-	return False;
+	return false;
 }
 
 function UWindowDialogControl CheckExternalDrag(float X, float Y)
@@ -124,7 +124,7 @@ function KeyDown(int Key, float X, float Y)
 			while (N != Self && !N.bWindowVisible)
 				N = N.TabNext;
 
-			N.ActivateWindow(0, False);
+			N.ActivateWindow(0, false);
 		}
 		break;
 	default:

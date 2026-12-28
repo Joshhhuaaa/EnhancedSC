@@ -13,11 +13,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GateGuardInPosition =" @ GateGuardInPosition $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GatePosition =" @ GatePosition $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LaserMicCompleted =" @ LaserMicCompleted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LastMikDone =" @ LastMikDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LimoAtFrontGate =" @ LimoAtFrontGate $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GateGuardInPosition =" @ GateGuardInPosition $ "LINE_BREAK";
+    strOutput = strOutput @ "GatePosition =" @ GatePosition $ "LINE_BREAK";
+    strOutput = strOutput @ "LaserMicCompleted =" @ LaserMicCompleted $ "LINE_BREAK";
+    strOutput = strOutput @ "LastMikDone =" @ LastMikDone $ "LINE_BREAK";
+    strOutput = strOutput @ "LimoAtFrontGate =" @ LimoAtFrontGate $ "LINE_BREAK";
 
     return strOutput;
 }

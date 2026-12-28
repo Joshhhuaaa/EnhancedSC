@@ -11,7 +11,7 @@ class P_1_7_1_2_TorpedoDefendC extends EPattern;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -65,7 +65,7 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+    bInit = true;
     }
 
 }

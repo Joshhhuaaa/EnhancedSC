@@ -11,7 +11,7 @@ var	EElevatorPanel	ControllerPanel;
 function SetController(EElevatorPanel Panel)
 {
 	if (Panel == None)
-		Log(self$" PROBLEM: controller not valid");
+		Log(self $ " PROBLEM: controller not valid");
 
 	ControllerPanel = Panel;
 }

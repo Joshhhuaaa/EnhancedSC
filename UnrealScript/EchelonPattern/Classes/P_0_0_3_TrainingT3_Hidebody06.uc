@@ -13,7 +13,7 @@ var int ReachedMidPoint;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -70,10 +70,10 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    CongratsPlayed=0;
-    PatrolStarted=0;
-    ReachedMidPoint=0;
+    bInit = true;
+    CongratsPlayed = 0;
+    PatrolStarted = 0;
+    ReachedMidPoint = 0;
     }
 
 }

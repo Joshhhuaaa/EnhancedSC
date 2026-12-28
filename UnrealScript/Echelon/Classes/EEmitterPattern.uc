@@ -5,7 +5,7 @@ var() float			TurnedOffTime;
 
 function Trigger(Actor Other, Pawn EventInstigator, optional name InTag) // UBI MODIF
 {
-	Log("EEmitterPattern Triggered"@Other);
+	Log("EEmitterPattern Triggered" @ Other);
 	//Super.Trigger(Other, EventInstigator);
 
 	Kill();
@@ -16,7 +16,7 @@ function Trigger(Actor Other, Pawn EventInstigator, optional name InTag) // UBI 
 
 function Timer()
 {
-	Log("EEmitterPattern Timer"@TurnedOffTime);
+	Log("EEmitterPattern Timer" @ TurnedOffTime);
 	if (LinkedVolume != None)
 		LinkedVolume.SetCollision(false);
 }

@@ -10,8 +10,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "F2000get =" @ F2000get $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ServerDone =" @ ServerDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "F2000get =" @ F2000get $ "LINE_BREAK";
+    strOutput = strOutput @ "ServerDone =" @ ServerDone $ "LINE_BREAK";
 
     return strOutput;
 }

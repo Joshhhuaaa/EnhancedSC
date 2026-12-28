@@ -17,7 +17,7 @@ function bool SwitchROF()
 {
 	switch (eROFMode)
 	{
-		case ROF_Single : eROFMode = ROF_Single; return false;
+		case ROF_Single: eROFMode = ROF_Single; return false;
 	}
 }
 

@@ -19,7 +19,7 @@ var int FeirongTalksCDone;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -41,15 +41,15 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BarkA =" @ BarkA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BarkB =" @ BarkB $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BarkC =" @ BarkC $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BarkD =" @ BarkD $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BarkE =" @ BarkE $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FeinrongTalksDone =" @ FeinrongTalksDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FeirongTalkOver =" @ FeirongTalkOver $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FeirongTalksBDone =" @ FeirongTalksBDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FeirongTalksCDone =" @ FeirongTalksCDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BarkA =" @ BarkA $ "LINE_BREAK";
+    strOutput = strOutput @ "BarkB =" @ BarkB $ "LINE_BREAK";
+    strOutput = strOutput @ "BarkC =" @ BarkC $ "LINE_BREAK";
+    strOutput = strOutput @ "BarkD =" @ BarkD $ "LINE_BREAK";
+    strOutput = strOutput @ "BarkE =" @ BarkE $ "LINE_BREAK";
+    strOutput = strOutput @ "FeinrongTalksDone =" @ FeinrongTalksDone $ "LINE_BREAK";
+    strOutput = strOutput @ "FeirongTalkOver =" @ FeirongTalkOver $ "LINE_BREAK";
+    strOutput = strOutput @ "FeirongTalksBDone =" @ FeirongTalksBDone $ "LINE_BREAK";
+    strOutput = strOutput @ "FeirongTalksCDone =" @ FeirongTalksCDone $ "LINE_BREAK";
 
     return strOutput;
 }

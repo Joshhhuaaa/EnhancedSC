@@ -328,20 +328,20 @@ function KeyDown(int Key, float X, float Y)
 function bool HotKeyDown(int Key, float X, float Y)
 {
 	// Implemented in child class
-	//Log("UWindowWindow: Checking HotKeyDown for "$Self);
-	return False;
+	//Log("UWindowWindow: Checking HotKeyDown for " $ Self);
+	return false;
 }
 
 function bool HotKeyUp(int Key, float X, float Y)
 {
 	// Implemented in child class
-	//Log("UWindowWindow: Checking HotKeyUp for "$Self);
-	return False;
+	//Log("UWindowWindow: Checking HotKeyUp for " $ Self);
+	return false;
 }
 
 function bool MouseUpDown(INT Key, FLOAT X, FLOAT Y)
 {
-	return False;
+	return false;
 }
 
 function KeyType(int Key, float X, float Y)
@@ -367,7 +367,7 @@ function KeyFocusExit()
 
 function RMouseDown(float X, float Y)
 {
-	ActivateWindow(0, False);
+	ActivateWindow(0, false);
 	bRMouseDown = true;
 }
 
@@ -394,7 +394,7 @@ function RMouseUp(float X, float Y)
 
 function MMouseDown(float X, float Y)
 {
-	ActivateWindow(0, False);
+	ActivateWindow(0, false);
 	/* DEBUG
 	HideWindow();
 	*/
@@ -405,7 +405,7 @@ function MMouseUp(float X, float Y)
 {
 	if (bMMouseDown)
 	{
-		if (!bIgnoreMDoubleClick && Abs(X - MClickX) <= 1 && (Y - MClickY)<=1 && GetTime() < MClickTime + 0.600)
+		if (!bIgnoreMDoubleClick && Abs(X - MClickX) <= 1 && (Y - MClickY) <= 1 && GetTime() < MClickTime + 0.600)
 		{
 			MDoubleClick(X, Y);
 			MClickTime = 0;
@@ -434,7 +434,7 @@ function MouseWheelUp(FLOAT X, FLOAT Y)
 
 function LMouseDown(float X, float Y)
 {
-	ActivateWindow(0, False);
+	ActivateWindow(0, false);
 	bMouseDown = true;
 }
 
@@ -479,10 +479,10 @@ function Close(optional bool bByParent)
 {
 	local UWindowWindow Prev, Child;
 
-	for (Child = LastChildWindow;Child != None;Child = Prev)
+	for (Child = LastChildWindow; Child != None; Child = Prev)
 	{
 		Prev = Child.PrevSiblingWindow;
-		Child.Close(True);
+		Child.Close(true);
 	}
 	SaveConfigs();
 	if (!bByParent)
@@ -544,7 +544,7 @@ final function PaintClients(Canvas C, float X, float Y)
 	{
 		Child.bUWindowActive = bUWindowActive;
 
-		C.SetPos(0,0);
+		C.SetPos(0, 0);
 		C.Style = GetPlayerOwner().ERenderStyle.STY_Normal;
 		C.SetDrawColor(255, 255, 255);
 		C.SpaceX = 0;
@@ -649,7 +649,7 @@ function bool PropagateKey(WinMessage Msg, Canvas C, float X, float Y, int Key)
 {
 	local UWindowWindow Child;
 
-//     log("PropagateKey::Self"@Self@"Msg"@Msg@"Key"@Key);
+//     log("PropagateKey::Self" @ Self @ "Msg" @ Msg @ "Key" @ Key);
 
 	// Check from WinTopmost for windows which accept focus
 	Child = LastChildWindow;
@@ -669,15 +669,15 @@ function bool PropagateKey(WinMessage Msg, Canvas C, float X, float Y, int Key)
 		{
 
 			Child.WindowEvent(Msg, C, X - Child.WinLeft, Y - Child.WinTop, Key);
-// 			log("PropagateKey Returned true because of Child "$Child);
-			return True;
+// 			log("PropagateKey Returned true because of Child " $ Child);
+			return true;
 		}
 		//else
-			//Log("Ignoring child:  "$Child);
+			//Log("Ignoring child:  " $ Child);
 		Child = Child.PrevSiblingWindow;
 	}
 //     log("PropagateKey Returned false");
-	return False;
+	return false;
 }
 
 
@@ -734,14 +734,14 @@ final function bool MessageClients(WinMessage Msg, Canvas C, float X, float Y, i
 			   (!Child.CheckMousePassThrough(X - Child.WinLeft, Y - Child.WinTop)))
 			{
 				Child.WindowEvent(Msg, C, X - Child.WinLeft, Y - Child.WinTop, Key);
-				return True;
+				return true;
 			}
 		}
 
 		Child = Child.PrevSiblingWindow;
 	}
 
-	return False;
+	return false;
 }
 
 //This will turn a window Active, it uses recursion through the genealogy
@@ -764,7 +764,7 @@ final function ActivateWindow(int Depth, bool bTransientNoDeactivate)
 		ParentWindow.ShowChildWindow(Self);
 	}
 
-	//Log("Activating Window "$Self);
+	//Log("Activating Window " $ Self);
 
 	if (!(bTransient || bTransientNoDeactivate))
 	{
@@ -774,13 +774,13 @@ final function ActivateWindow(int Depth, bool bTransientNoDeactivate)
 		}
 
 		ParentWindow.ActiveWindow = Self;
-		ParentWindow.ActivateWindow(Depth + 1, False);
+		ParentWindow.ActivateWindow(Depth + 1, false);
 
 		Activated();
 	}
 	else
 	{
-		ParentWindow.ActivateWindow(Depth + 1, True);
+		ParentWindow.ActivateWindow(Depth + 1, true);
 	}
 
 	if (Depth == 0)
@@ -804,7 +804,7 @@ final function BringToFront()
 final function SendToBack()
 {
 	ParentWindow.HideChildWindow(Self);
-	ParentWindow.ShowChildWindow(Self, True);
+	ParentWindow.ShowChildWindow(Self, true);
 }
 
 final function HideChildWindow(UWindowWindow Child)
@@ -974,7 +974,7 @@ final function ShowChildWindow(UWindowWindow Child, optional bool bAtBack)
 	else
 	{
 		W = LastChildWindow;
-		while (True)
+		while (true)
 		{
 			if ((Child.bAlwaysOnTop) || (W == None) || (!W.bAlwaysOnTop))
 			{
@@ -1041,7 +1041,7 @@ final function UWindowWindow CreateWindow(class<UWindowWindow> WndClass, float X
 
 	if (bUnique)
 	{
-		Child = Root.FindChildWindow(WndClass, True);
+		Child = Root.FindChildWindow(WndClass, true);
 
 		if (Child != None)
 		{
@@ -1197,13 +1197,13 @@ function DrawSimpleBorder(Canvas C)
     C.SetDrawColor(m_BorderColor.R, m_BorderColor.G, m_BorderColor.B);
 
     //Top
-    DrawStretchedTextureSegment(C, 0, 0, WinWidth, m_BorderTextureRegion.H , m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
+    DrawStretchedTextureSegment(C, 0, 0, WinWidth, m_BorderTextureRegion.H, m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
     //Bottom
-    DrawStretchedTextureSegment(C, 0, WinHeight  - m_BorderTextureRegion.H, WinWidth, m_BorderTextureRegion.H , m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
+    DrawStretchedTextureSegment(C, 0, WinHeight  - m_BorderTextureRegion.H, WinWidth, m_BorderTextureRegion.H, m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
     //Left
-    DrawStretchedTextureSegment(C, 0, m_BorderTextureRegion.H, m_BorderTextureRegion.W, WinHeight - (2* m_BorderTextureRegion.H), m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
+    DrawStretchedTextureSegment(C, 0, m_BorderTextureRegion.H, m_BorderTextureRegion.W, WinHeight - (2 * m_BorderTextureRegion.H), m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
     //Right
-    DrawStretchedTextureSegment(C, WinWidth - m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTextureRegion.W, WinHeight - (2* m_BorderTextureRegion.H), m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
+    DrawStretchedTextureSegment(C, WinWidth - m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTextureRegion.W, WinHeight - (2 * m_BorderTextureRegion.H), m_BorderTextureRegion.X, m_BorderTextureRegion.Y, m_BorderTextureRegion.W, m_BorderTextureRegion.H, m_BorderTexture);
 }
 
 //final function ClipText(Canvas C, float X, float Y, coerce string S, optional bool bCheckHotkey)
@@ -1279,7 +1279,7 @@ final function int WrapClipText(Canvas C, float X, float Y, coerce string S, opt
 		if (WordPos == -1)
 			Temp = Out;
 		else
-			Temp = Left(Out, WordPos)$" ";
+			Temp = Left(Out, WordPos) $ " ";
 		TotalPos += WordPos;
 
 		TextSize(C, Temp, W, H);
@@ -1314,7 +1314,7 @@ final function int WrapClipText(Canvas C, float X, float Y, coerce string S, opt
 		X += W;
 		if (bCR)
 		{
-			X =0;
+			X = 0;
 			Y += H;
 			NumLines++;
 		}
@@ -1344,7 +1344,7 @@ final function DrawClippedActor(Canvas C, float X, float Y, Actor A, bool WireFr
 	A.SetRotation(RotOffset);
 	A.SetLocation(MeshLoc + LocOffset);
 
-	// C.DrawClippedActor(A, WireFrame, ClippingRegion.W * Root.GUIScale, ClippingRegion.H * Root.GUIScale, C.OrgX + ClippingRegion.X * Root.GUIScale, C.OrgY + ClippingRegion.Y * Root.GUIScale, True);
+	// C.DrawClippedActor(A, WireFrame, ClippingRegion.W * Root.GUIScale, ClippingRegion.H * Root.GUIScale, C.OrgX + ClippingRegion.X * Root.GUIScale, C.OrgY + ClippingRegion.Y * Root.GUIScale, true);
 }
 
 
@@ -1463,7 +1463,7 @@ final function string RemoveAmpersand(string S)
 	local string Result;
 	local string Underline;
 
-	ParseAmpersand(S, Result, Underline, False);
+	ParseAmpersand(S, Result, Underline, false);
 
 	return Result;
 }
@@ -1480,7 +1480,7 @@ final function byte ParseAmpersand(string S, out string Result, out string Under
 	Result = "";
 	Underline = "";
 
-	while (True)
+	while (true)
 	{
 		Temp = Mid(S, Pos);
 
@@ -1508,7 +1508,7 @@ final function byte ParseAmpersand(string S, out string Result, out string Under
 
 			if (bCalcUnderline)
 			{
-				for (i = 0;i < NewPos - 1; i++)
+				for (i = 0; i < NewPos - 1; i++)
 					Underline = Underline $ " ";
 				Underline = Underline $ "_";
 			}
@@ -1585,7 +1585,7 @@ final function UWindowWindow FindChildWindow(class<UWindowWindow> ChildClass, op
 {
 	local UWindowWindow Child, Found;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 	{
 		if (bExactClass)
 		{
@@ -1611,10 +1611,10 @@ function GetDesiredDimensions(out float W, out float H)
 	MaxW = 0;
 	MaxH = 0;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 	{
 		Child.GetDesiredDimensions(TW, TH);
-		//Log("Calling: "$GetPlayerOwner().GetItemName(string(Child)));
+		//Log("Calling: " $ GetPlayerOwner().GetItemName(string(Child)));
 
 
 		if (TW > MaxW) MaxW = TW;
@@ -1622,7 +1622,7 @@ function GetDesiredDimensions(out float W, out float H)
 	}
 	W = MaxW;
 	H = MaxH;
-	//Log(GetPlayerOwner().GetItemName(string(Self))$": DesiredHeight: "$H);
+	//Log(GetPlayerOwner().GetItemName(string(Self)) $ ": DesiredHeight: " $ H);
 }
 
 //final function TextSize(Canvas C, string Text, out float W, out float H)
@@ -1649,7 +1649,7 @@ function ResolutionChanged(float W, float H)
 {
 	local UWindowWindow Child;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 	{
 		Child.ResolutionChanged(W, H);
 	}
@@ -1665,18 +1665,18 @@ function ShowModal(UWindowWindow W)
 function bool WaitModal()
 {
 	if (ModalWindow != None && ModalWindow.bWindowVisible)
-		return True;
+		return true;
 
 	ModalWindow = None;
 
-	return False;
+	return false;
 }
 
 function WindowHidden()
 {
 	local UWindowWindow Child;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 		Child.WindowHidden();
 }
 
@@ -1684,23 +1684,23 @@ function WindowShown()
 {
 	local UWindowWindow Child;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 		Child.WindowShown();
 }
 
 // Should mouse events at these co-ordinates be passed through to underlying windows?
 function bool CheckMousePassThrough(float X, float Y)
 {
-	return False;
+	return false;
 }
 
 final function bool WindowIsVisible()
 {
 	if (Self == Root)
-		return True;
+		return true;
 
 	if (!bWindowVisible)
-		return False;
+		return false;
 	return ParentWindow.WindowIsVisible();
 }
 
@@ -1720,7 +1720,7 @@ function UWindowMessageBox MessageBox(string Title, string Message, MessageBoxBu
 	W.SetupMessageBox(Title, Message, Buttons, ESCResult, EnterResult, TimeOut);
 	F = UWindowFramedWindow(GetParent(class'UWindowFramedWindow'));
 
-	if (F!= None)
+	if (F != None)
 		F.ShowModal(W);
 	else
 		Root.ShowModal(W);
@@ -1736,7 +1736,7 @@ function NotifyQuitUnreal()
 {
 	local UWindowWindow Child;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 		Child.NotifyQuitUnreal();
 }
 
@@ -1744,7 +1744,7 @@ function NotifyBeforeLevelChange()
 {
 	local UWindowWindow Child;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 		Child.NotifyBeforeLevelChange();
 }
 
@@ -1754,7 +1754,7 @@ function SetCursor(MouseCursor C)
 
 	Cursor = C;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 		Child.SetCursor(C);
 }
 
@@ -1762,7 +1762,7 @@ function NotifyAfterLevelChange()
 {
 	local UWindowWindow Child;
 
-	for (Child = LastChildWindow;Child != None;Child = Child.PrevSiblingWindow)
+	for (Child = LastChildWindow; Child != None; Child = Child.PrevSiblingWindow)
 		Child.NotifyAfterLevelChange();
 }
 
@@ -1785,7 +1785,7 @@ final function ReplaceText(out string Text, string Replace, string With)
 
 function StripCRLF(out string Text)
 {
-	ReplaceText(Text, Chr(13)$Chr(10), "");
+	ReplaceText(Text, Chr(13) $ Chr(10), "");
 	ReplaceText(Text, Chr(13), "");
 	ReplaceText(Text, Chr(10), "");
 }

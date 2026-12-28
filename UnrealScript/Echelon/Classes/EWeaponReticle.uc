@@ -15,7 +15,7 @@ function PostBeginPlay()
 	// get weapon
 	Weapon = EWeapon(Owner);
 	if (Weapon == None)
-		Log(self$" ERROR : EWeaponReticle Owner not a weapon");
+		Log(self $ " ERROR : EWeaponReticle Owner not a weapon");
 }
 
 // called only when Weapon goes into Inventory
@@ -25,7 +25,7 @@ function SetEpc()
 		Epc = EPlayerController(Weapon.Owner);
 }
 
-function DrawView(HUD Hud,ECanvas Canvas)
+function DrawView(HUD Hud, ECanvas Canvas)
 {
 	Super.DrawView(Hud, Canvas);
 
@@ -89,7 +89,7 @@ state s_Reloading
         bDrawCrosshair = !bDrawCrosshair;
 	}
 
-    function DrawView(HUD Hud,ECanvas Canvas)
+    function DrawView(HUD Hud, ECanvas Canvas)
     {
 		Super.DrawView(Hud, Canvas);
         Canvas.SetDrawColor(128, 128, 128);

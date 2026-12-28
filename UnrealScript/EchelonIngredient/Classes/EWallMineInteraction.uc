@@ -29,7 +29,7 @@ function InitInteract(Controller Instigator)
 	if (Instigator.bIsPlayer)
 	{
 		Epc = EPlayerController(Instigator);
-		//Log("defuse height"@DefuseHeight);
+		//Log("defuse height" @ DefuseHeight);
 
 		if (DefuseHeight > 60)
 		{
@@ -106,7 +106,7 @@ function Interact(Controller Instigator)
 	if (!DefuseSuccessful)
 	{
 		WallMine.Detonate(Instigator);
-		Instigator.GotoState(,'Aborted');
+		Instigator.GotoState(, 'Aborted');
 	}
 	// AI
 	else if (AI != None)
@@ -115,7 +115,7 @@ function Interact(Controller Instigator)
 	else if (EPawn(Instigator.Pawn).FullInventory.CanAddItem(WallMine))
 	{
 		EPlayerController(Instigator).ChangeHandObject(WallMine);
-		Instigator.GotoState(,'SheathMine');
+		Instigator.GotoState(, 'SheathMine');
 
 		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Collector))
 		{
@@ -130,7 +130,7 @@ function Interact(Controller Instigator)
 		WallMine.GotoState('');			// Stop doing the emitting stuff
 		WallMine.Interaction = None;	// Remove link to this interaction
 		WallMine.StoppedMoving();		// bPickable = true and Interaction = None will spawn a pickup interaction
-		Instigator.GotoState(,'Aborted');
+		Instigator.GotoState(, 'Aborted');
 
 		if (AchObj != None && !AchObj.IsUnlocked(Achievement_Bronze_Collector))
 		{
@@ -207,7 +207,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 	else
 	{
-		if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+		if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
 		{
 			HitLocation.Z += InteractEPawn.CollisionHeight;
 			MovePos = HitLocation;
@@ -215,7 +215,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
 	InteractEPawn.m_orientationEnd	= Rotator(-X);
 }

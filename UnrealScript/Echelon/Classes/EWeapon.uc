@@ -81,7 +81,7 @@ function PostBeginPlay()
 	WeaponReticle = EWeaponReticle(ObjectHud);
 
 	if (WeaponReticle == None)
-		Log(self$" ERROR: Defined ObjectHud not a EWeaponReticle");
+		Log(self $ " ERROR: Defined ObjectHud not a EWeaponReticle");
 
     ReticuleTex = EchelonLevelInfo(Level).TGAME.tar_pistol;
 
@@ -142,10 +142,10 @@ function ResetMagazine()
 		return;
 
 	Magazine.SetBase(self);
-	if (MagazineOffset == Vect(0,0,0))
-		Log(self$" WARNING: MagazineMesh specified without offset");
+	if (MagazineOffset == Vect(0, 0, 0))
+		Log(self $ " WARNING: MagazineMesh specified without offset");
 	Magazine.SetRelativeLocation(MagazineOffset);
-	Magazine.SetRelativeRotation(rot(0,0,0));
+	Magazine.SetRelativeRotation(rot(0, 0, 0));
 	Magazine.bHidden = false;
 }
 
@@ -206,7 +206,7 @@ function bool Reload()
 {
 	if (Controller(Owner) != None  && Controller(Owner).Pawn != None && Controller(owner).Pawn.Health > 0 && Owner.GetStateName() != 's_Unconscious' && Owner.GetStateName() != 's_Groggy')
 	{
-		//Log("Reload Ammo["$ammo$"] ClipAmmo["$clipammo$"] MaxAmmo["$maxammo$"] ClipMaxAmmo["$clipmaxammo$"]");
+		//Log("Reload Ammo[" $ ammo $ "] ClipAmmo[" $ clipammo $ "] MaxAmmo[" $ maxammo $ "] ClipMaxAmmo[" $ clipmaxammo $ "]");
 
 		if (Ammo > ClipAmmo && ClipAmmo != ClipMaxAmmo && Controller.MayReload())
 		{
@@ -293,7 +293,7 @@ final function FireWeapon()
 	// Reduce ammo
 	if (ClipAmmo > 0)
 	{
-		if(!IsA('EFn7') && Controller.bIsPlayer)
+		if (!IsA('EFn7') && Controller.bIsPlayer)
 		{
 			AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
 			if (AchObj != None && !AchObj.IsUnlocked(Achievement_Silver_FiveSeveN))
@@ -353,7 +353,7 @@ function SpawnWallHit(Actor HitActor, vector HitLocation, vector HitNormal, Mate
 		BulletMaterial		= HitMaterial;
 		projRot				= Rotator(HitNormal);
 		projRot.Roll		= FRand() * 65536;
-		Spark				= Spawn(class'EWallHit', Controller(owner).Pawn, , HitLocation+HitNormal, projRot);
+		Spark				= Spawn(class'EWallHit', Controller(owner).Pawn, , HitLocation + HitNormal, projRot);
 		Spark.hitMaterial	= HitMaterial;
         Spark.HitActor		= HitActor;
 		Spark.SndBullet		= BulletSound;
@@ -390,7 +390,7 @@ function TraceFire()
 		EndTrace = StartTrace + (ShootingRange * Controller.AdjustTarget(ShotDirection));
 
 	HitActor = Controller.Pawn.TraceBone(PillTag, HitLocation, HitNormal, EndTrace, StartTrace, HitMaterial, true);
-	//Log("Hitting"@HitActor@"on bone"@PillTag);
+	//Log("Hitting" @ HitActor @ "on bone" @ PillTag);
 
 	InflictedDamage = BaseDamage;
 
@@ -411,7 +411,7 @@ function TraceFire()
 			}
 			else
 			{
-				//Log("Npc["$Controller.Pawn$"] cancel target["$HitActor$" "$HitActor.GetStateName()$"]");
+				//Log("Npc[" $ Controller.Pawn $ "] cancel target[" $ HitActor $ " " $ HitActor.GetStateName() $ "]");
 				HitActor = None;
 				return;
 			}
@@ -442,7 +442,7 @@ function TraceFire()
 
 	if (HitActor != self && HitActor != Controller.Pawn && !HitActor.bWorldGeometry)
 	{
-		//Log("["$Controller.Pawn$"] deals damage["$InflictedDamage$"] to ["$HitActor$"]");
+		//Log("[" $ Controller.Pawn $ "] deals damage[" $ InflictedDamage $ "] to [" $ HitActor $ "]");
 		HitActor.TakeDamage(InflictedDamage, Controller.Pawn, HitLocation, HitNormal, Normal(HitLocation - GetFireStart()) * BaseMomentum, None, PillTag);
 	}
 }
@@ -478,8 +478,8 @@ function CheckBulletNearMiss(vector StartTrace, vector EndTrace, Actor HitActor)
 		HeadLocation = CheckPawn.GetBoneCoords(CheckPawn.EyeBoneName).Origin;
 
 		// If bone coords fail, use approximate head position
-		if (HeadLocation == vect(0,0,0))
-			HeadLocation = CheckPawn.Location + vect(0,0,1) * CheckPawn.CollisionHeight * 0.85;
+		if (HeadLocation == vect(0, 0, 0))
+			HeadLocation = CheckPawn.Location + vect(0, 0, 1) * CheckPawn.CollisionHeight * 0.85;
 
 		// Calculate distance from head to bullet trajectory
 		Distance = DistancePointToLine(HeadLocation, StartTrace, EndTrace);
@@ -547,8 +547,8 @@ state s_Flying
 		bBounce				= false;
 		bFixedRotationDir	= false;
 		bRotateToDesired	= true;
-		RotationRate		= Rot(65535,65535,65535);
-		DesiredRotation		= Rot(0,0,16383); // Should be floor normal
+		RotationRate		= Rot(65535, 65535, 65535);
+		DesiredRotation		= Rot(0, 0, 16383); // Should be floor normal
 	}
 
 	function Landed(vector HitNormal)
@@ -591,7 +591,7 @@ state s_Selected
 {
 	function BeginState()
 	{
-		//Log("Ammo["$Ammo$"] MaxAmmo["$MaxAmmo$"] ClipAmmo["$ClipAmmo$"] ClipMaxAmmo["$ClipMaxAmmo$"] C0["$Ammo/ClipMaxAmmo$"] C1["$(Ammo-ClipAmmo)/ClipMaxAmmo$"] C2["$(Ammo-ClipMaxAmmo)/ClipMaxAmmo$"] C3["$(Ammo-ClipAmmo)/ClipMaxAmmo$"]");
+		//Log("Ammo[" $ Ammo $ "] MaxAmmo[" $ MaxAmmo $ "] ClipAmmo[" $ ClipAmmo $ "] ClipMaxAmmo[" $ ClipMaxAmmo $ "] C0[" $ Ammo / ClipMaxAmmo $ "] C1[" $ (Ammo - ClipAmmo) / ClipMaxAmmo $ "] C2[" $ (Ammo - ClipMaxAmmo) / ClipMaxAmmo $ "] C3[" $ (Ammo - ClipAmmo) / ClipMaxAmmo $ "]");
 
 		if (WeaponReticle != None)
 			WeaponReticle.GotoState('s_Selected');
@@ -646,7 +646,7 @@ state s_Reloading
 
 		// Do not reload if there's no clip left || clip is already full
 		if (Ammo == 0 || ClipAmmo == ClipMaxAmmo)
-			Log(self$" ERROR: Shouldn't be in reload state");
+			Log(self $ " ERROR: Shouldn't be in reload state");
 
 		// Check if Controller can go into states to play animation
 		Controller.NotifyReloading();
@@ -685,8 +685,8 @@ state s_Reloading
 		{
 			case 1:
 				EPawn(Controller.Pawn).AttachToBone(Magazine, 'LeftHandBone');
-				Magazine.SetRelativeLocation(vect(0,0,0));
-				Magazine.SetRelativeRotation(rot(0,0,0));
+				Magazine.SetRelativeLocation(vect(0, 0, 0));
+				Magazine.SetRelativeRotation(rot(0, 0, 0));
 				break;
 			case 2:
 				Magazine.bHidden = true;
@@ -740,7 +740,7 @@ state s_Firing
 		// Shoot a bullet now
 		FireWeapon();
 
-		SetTimer(RateOfFire,false);
+		SetTimer(RateOfFire, false);
 	}
 
 	event Timer()
@@ -755,7 +755,7 @@ state s_Firing
 		}
 		else
 		{
-			SetTimer(RateOfFire,false);
+			SetTimer(RateOfFire, false);
 			FireWeapon();
 		}
 	}

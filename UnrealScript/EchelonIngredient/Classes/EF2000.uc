@@ -60,14 +60,14 @@ function bool SwitchROF()
 	{
 		switch (eROFMode)
 		{
-			case ROF_Single :
+			case ROF_Single:
 				if (EPC.bF2000BurstFire)  // Joshua - Restoring burst fire from early Splinter Cell builds
 					eROFMode = ROF_Burst;
 				else
 					eROFMode = ROF_Auto;
 				break;
-			case ROF_Burst : eROFMode = ROF_Auto; break;
-			case ROF_Auto :	eROFMode = ROF_Single; break;
+			case ROF_Burst: eROFMode = ROF_Auto; break;
+			case ROF_Auto:	eROFMode = ROF_Single; break;
 		}
 	}
 

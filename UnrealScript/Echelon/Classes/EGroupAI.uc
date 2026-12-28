@@ -69,7 +69,7 @@ var float                       ChangeHistory_PrevChangeBark;
 
 var(Enhanced) bool bPlayerIdentifiedCounted;
 
-native(1418) final function Broadcast(EAIController Instigator,BroadCastType _BCType, Vector _EventLocation, optional bool bOnlyRadio);
+native(1418) final function Broadcast(EAIController Instigator, BroadCastType _BCType, Vector _EventLocation, optional bool bOnlyRadio);
 
 native(1550) final function int ChangeHistory_AddChangeAndSuggestBehavior(Vector Location, EChangeType ChangeType);
 
@@ -112,7 +112,7 @@ function PostBeginPlay()
 		//set exclusivity flag
 		ScriptedPattern.bEventExclusivity = bEventExclusivity;
 
-		//log("ScriptedPatternClass created... "$ScriptedPattern);
+		//log("ScriptedPatternClass created... " $ ScriptedPattern);
 	}
 
 	Player =  EchelonGameInfo(Level.Game).pPlayer;
@@ -147,7 +147,7 @@ function AddAIMember(EAIController _AI)
 
 	if (!bFound)
 	{
-		//	log("NPC: "$_AI$" added to group: "$self);
+		//	log("NPC: " $ _AI $ " added to group: " $ self);
 		AIMembers.InsertAtEnd(_AI);
 		MemberNb++;
 	}
@@ -170,12 +170,12 @@ function RequestPatternChange(class<EPattern> PatternClass, bool EventEx)
 	}
 
 	//set the new scripted pattern
-	ScriptedPattern	= spawn(PatternClass,self);
+	ScriptedPattern	= spawn(PatternClass, self);
 
 	//set the flag
 	ScriptedPattern.bEventExclusivity = EventEx;
 
-	ScriptedPattern.Assign(AIMembers,None);
+	ScriptedPattern.Assign(AIMembers, None);
 	ScriptedPattern.StartPattern();
 }
 
@@ -272,7 +272,7 @@ function SetDefaultPattern()
 // Description: Jump to a specific label in the current scripted event
 //
 //------------------------------------------------------------------------
-event SendJumpEvent(name LabelName,bool bAffectLastZone, bool bForceJump)
+event SendJumpEvent(name LabelName, bool bAffectLastZone, bool bForceJump)
 {
 	if (ScriptedPattern == None)
 	{
@@ -288,7 +288,7 @@ event SendJumpEvent(name LabelName,bool bAffectLastZone, bool bForceJump)
 				//set exclusivity flag
 				ScriptedPattern.bEventExclusivity = bEventExclusivity;
 
-				//ScriptedPattern.Assign(None,C);
+				//ScriptedPattern.Assign(None, C);
 				ScriptedPattern.InitPattern();
 
 			}
@@ -562,7 +562,7 @@ function SendEnterZone()
 	while (Node != None)
 	{
 		//EAIController(Node.Data).Pattern.TriggerEvent.set(Event);
-		//EAIController(Node.Data).Pattern.EventCallBack(AI.Pattern.TriggerEvent,AI);
+		//EAIController(Node.Data).Pattern.EventCallBack(AI.Pattern.TriggerEvent, AI);
 
 		Node = Node.NextNode;
 	}
@@ -574,7 +574,7 @@ function ProcessGroupLost()
 	local EListNode Node;
 	local int i;
 	//local EAIEvent Event;
-	local EAIController C,AI;
+	local EAIController C, AI;
 
 	i = 0;
 	Node = AIMembers.FirstNode;
@@ -592,7 +592,7 @@ function ProcessGroupLost()
 	AI.AIEvent.EventType = AI_GROUP_LOST_PLAYER;
 
 	AI.Pattern.TriggerEvent.set(AI.AIEvent);
-	AI.Pattern.EventCallBack(AI.Pattern.TriggerEvent,AI);
+	AI.Pattern.EventCallBack(AI.Pattern.TriggerEvent, AI);
 
 
 	while (Node != None)
@@ -605,7 +605,7 @@ function ProcessGroupLost()
 		if (AI != C)
 		{
 			  C.Pattern.TriggerEvent.set(C.AIEvent);
-			  C.Pattern.EventCallBack(C.Pattern.TriggerEvent,C);
+			  C.Pattern.EventCallBack(C.Pattern.TriggerEvent, C);
 		}
 
 		Node = Node.NextNode;
@@ -686,7 +686,7 @@ function ChangeStates(name State)
 	local EAIController AI;
 
 	//be sure to reset the Alarm timer
-	SetTimer(0,false);
+	SetTimer(0, false);
 
 	Node = AIMembers.FirstNode;
 
@@ -700,8 +700,8 @@ function ChangeStates(name State)
 			if (State == 's_default')
 			{
 				AI.Pattern.GotoState('idle');
-				EchelonLevelInfo(Level).SendMusicRequest(0,false,AI.Pattern);
-				EchelonLevelInfo(Level).SendMusicRequest(1,false,AI.Pattern);
+				EchelonLevelInfo(Level).SendMusicRequest(0, false, AI.Pattern);
+				EchelonLevelInfo(Level).SendMusicRequest(1, false, AI.Pattern);
 			}
 
 		}
@@ -722,7 +722,7 @@ function ResetDefaultPatternStates()
 	local EAIController AI;
 
 	//be sure to reset the Alarm timer
-	SetTimer(0,false);
+	SetTimer(0, false);
 
 	Node = AIMembers.FirstNode;
 
@@ -746,7 +746,7 @@ function ResetDefaultPatternStates()
 //				a alarm call.
 //
 //------------------------------------------------------------------------
-function StartAlarmBehavior(EAIEvent Event,optional bool bForceUpdatePos)
+function StartAlarmBehavior(EAIEvent Event, optional bool bForceUpdatePos)
 {
 	local EListNode Node;
 
@@ -784,7 +784,7 @@ function StopConversations()
 	local EAIController AI;
 
 	//be sure to reset the Alarm timer
-	SetTimer(0,false);
+	SetTimer(0, false);
 
 	Node = AIMembers.FirstNode;
 
@@ -828,7 +828,7 @@ event AIAlarmCallBack(EAlarm A, EAIEvent Event, optional bool bForceUpdatePos)
 	{
 		//send back the alarm event to the pattern
 		ScriptedPattern.TriggerEvent.set(Event);
-		ScriptedPattern.EventCallBack(ScriptedPattern.TriggerEvent,None);
+		ScriptedPattern.EventCallBack(ScriptedPattern.TriggerEvent, None);
 
 		if (ScriptedPattern.bEventExclusivity)
 			return;
@@ -854,7 +854,7 @@ event AIAlarmCallBack(EAlarm A, EAIEvent Event, optional bool bForceUpdatePos)
 			if (!PlayerIsVisible())
 			{
 				//jump at the alarmBegin in members patterns
-				StartAlarmBehavior(Event,bForceUpdatePos);
+				StartAlarmBehavior(Event, bForceUpdatePos);
 			}
 
 			bExternEventWasSent = true;
@@ -873,7 +873,7 @@ event AIAlarmCallBack(EAlarm A, EAIEvent Event, optional bool bForceUpdatePos)
 			CurrentAlarm = None;
 
 			if (!bIsPrimary)
-				SetTimer(30,false);
+				SetTimer(30, false);
 			break;
 		default:
 			break;
@@ -931,7 +931,7 @@ function InitPatterns()
 	//Check if the group is controlled by a scripted pattern
 	if (ScriptedPattern != none)
 	{
-		//ScriptedPattern.Assign(None,C);
+		//ScriptedPattern.Assign(None, C);
 		ScriptedPattern.InitPattern();
 	}
 
@@ -943,11 +943,11 @@ function InitPatterns()
 		C = EAIController(Node.Data);
 
 		//spawn the default pattern - FBlais
-		C.Pattern = spawn(C.ePawn.BasicPatternClass,self);
+		C.Pattern = spawn(C.ePawn.BasicPatternClass, self);
 
 		if (C.Pattern != None)
 		{
-			C.Pattern.Assign(None,C);
+			C.Pattern.Assign(None, C);
 			C.Pattern.InitPattern();
 		}
 
@@ -1100,7 +1100,7 @@ function checkInterrogation(EAIController Instigator, EAIEvent Event)
             fSeeInterrogationTimer = Level.TimeSeconds;
 			Event.EventTarget = Instigator.eGame.pPlayer.m_AttackTarget.controller;
 			Event.EventType   = AI_SEE_INTERROGATION;
-			log("GroupAI - AI_SEE_INTERROGATION "$Event.EventTarget);
+			log("GroupAI - AI_SEE_INTERROGATION " $ Event.EventTarget);
 
 		}
 
@@ -1139,7 +1139,7 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 	//ignored changed actors added by one member of the group
 	if (Event.EventType == AI_SEE_CHANGED_ACTOR)
 	{
-		//log("Event.EventTarget: "$Event.EventTarget$" Instigator: "$Event.EventTarget.Instigator$" Controller: "$Event.EventTarget.Instigator.controller);
+		//log("Event.EventTarget: " $ Event.EventTarget $ " Instigator: " $ Event.EventTarget.Instigator $ " Controller: " $ Event.EventTarget.Instigator.controller);
 
 		if (IsAMember(Event.EventTarget.Instigator.controller))
 		{
@@ -1154,64 +1154,64 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 	// comment out to turn off ...
 	switch (Event.EventType)
 	{
-        case AI_NONE                        : S = "AI_NONE"; break;
-        case AI_INVESTIGATE                 : S = "AI_INVESTIGATE"; break;
-        case AI_ATTACK                      : S = "AI_ATTACK"; break;
-        case AI_EXTERN_EVENTS               : S = "AI_EXTERN_EVENTS"; break;
-        case AI_SEE_NPC                     : S = "AI_SEE_NPC"; break;
-        case AI_SEE_CHANGED_ACTOR           : S = "AI_SEE_CHANGED_ACTOR"; break;
-        case AI_SEE_INTERROGATION           : S = "AI_SEE_INTERROGATION"; break;
-        case AI_SEE_PLAYER_INVESTIGATE      : S = "AI_SEE_PLAYER_INVESTIGATE"; break;
-        case AI_HEAR_SOMETHING              : S = "AI_HEAR_SOMETHING"; break;
-        case AI_SMELL_SOMETHING             : S = "AI_SMELL_SOMETHING"; break;
-        case AI_SHOT_JUST_MISSED            : S = "AI_SHOT_JUST_MISSED"; break;
-        case AI_TAKE_DAMAGE                 : S = "AI_TAKE_DAMAGE"; break;
-        case AI_SEE_PLAYER_SURPRISED        : S = "AI_SEE_PLAYER_SURPRISED"; break;
-        case AI_SEE_PLAYER_ALERT            : S = "AI_SEE_PLAYER_ALERT"; break;
-        case AI_INTERN_EVENTS               : S = "AI_INTERN_EVENTS"; break;
-        case AI_GOAL_COMPLETE               : S = "AI_GOAL_COMPLETE"; break;
-        case AI_GOAL_FAILURE                : S = "AI_GOAL_FAILURE"; break;
-        case AI_DEAD                        : S = "AI_DEAD"; break;
-        case AI_UNCONSCIOUS                 : S = "AI_UNCONSCIOUS"; break;
-        case AI_REVIVED                     : S = "AI_REVIVED"; break;
-        case AI_GRABBED                     : S = "AI_GRABBED"; break;
-        case AI_RELEASED                    : S = "AI_RELEASED"; break;
-        case AI_LOST_PLAYER                 : S = "AI_LOST_PLAYER"; break;
-        case AI_LOST_PLAYER_AFTER           : S = "AI_LOST_PLAYER_AFTER"; break;
-        case AI_SEE_PLAYER_AGAIN            : S = "AI_SEE_PLAYER_AGAIN"; break;
-        case AI_UPDATE_SEARCH               : S = "AI_UPDATE_SEARCH"; break;
-        case AI_SHOT_BLOCKED                : S = "AI_SHOT_BLOCKED"; break;
-        case AI_STUCK                       : S = "AI_STUCK"; break;
-        case AI_NEARLY_DEAD                 : S = "AI_NEARLY_DEAD"; break;
-        case AI_WEAPON_INEFFECTIVE          : S = "AI_WEAPON_INEFFECTIVE"; break;
-        case AI_LOW_AMMO                    : S = "AI_LOW_AMMO"; break;
-        case AI_NO_AMMO                     : S = "AI_NO_AMMO"; break;
-        case AI_PLAYER_FAR                  : S = "AI_PLAYER_FAR"; break;
-        case AI_PLAYER_CLOSE                : S = "AI_PLAYER_CLOSE"; break;
-        case AI_PLAYER_VERYCLOSE            : S = "AI_PLAYER_VERYCLOSE"; break;
-        case AI_PLAYER_DEAD                 : S = "AI_PLAYER_DEAD"; break;
-        case AI_UPDATE_STRATEGY_REQUEST     : S = "AI_UPDATE_STRATEGY_REQUEST"; break;
-        case AI_ALARM_ON_PRIMARY            : S = "AI_ALARM_ON_PRIMARY"; break;
-        case AI_ALARM_ON_SECONDARY          : S = "AI_ALARM_ON_SECONDARY"; break;
-        case AI_ALARM_UPDATE_POSITION       : S = "AI_ALARM_UPDATE_POSITION"; break;
-        case AI_ALARM_OFF                   : S = "AI_ALARM_OFF"; break;
-        case AI_INTERROGATION_QUERY_NPC     : S = "AI_INTERROGATION_QUERY_NPC"; break;
-        case AI_INTERROGATION_QUERY_SAM     : S = "AI_INTERROGATION_QUERY_SAM"; break;
-        case AI_FORCED_RETINAL_SCAN         : S = "AI_FORCED_RETINAL_SCAN"; break;
-        case AI_OUT_OF_DEFEND_RADIUS        : S = "AI_OUT_OF_DEFEND_RADIUS"; break;
-        case AI_PATROL_TIMEOUT              : S = "AI_PATROL_TIMEOUT"; break;
-        case AI_GET_DOWN                    : S = "AI_GET_DOWN"; break;
-        case AI_COVERPOINT_TOUCHED          : S = "AI_COVERPOINT_TOUCHED"; break;
-        case AI_COVER_LOST_PLAYER           : S = "AI_COVER_LOST_PLAYER"; break;
-        case AI_GROUP_LAST_MEMBER           : S = "AI_GROUP_LAST_MEMBER"; break;
-        case AI_GROUP_LOST_PLAYER           : S = "AI_GROUP_LOST_PLAYER"; break;
-        case AI_GROUP_SEE_PLAYER_AGAIN      : S = "AI_GROUP_SEE_PLAYER_AGAIN"; break;
-        case AI_MASTER_OUT_OF_RADIUS        : S = "AI_MASTER_OUT_OF_RADIUS"; break;
-        case AI_HEAR_RICOCHET               : S = "AI_HEAR_RICOCHET"; break;
-        case AI_COMMUNICATION_EVENTS        : S = "AI_COMMUNICATION_EVENTS"; break;
-        case AI_ARE_YOU_OK                  : S = "AI_ARE_YOU_OK"; break;
-        case AI_LET_HIM_GO                  : S = "AI_LET_HIM_GO"; break;
-        case AI_MASTER_DEAD                 : S = "AI_MASTER_DEAD"; break;
+        case AI_NONE:                        S = "AI_NONE"; break;
+        case AI_INVESTIGATE:                 S = "AI_INVESTIGATE"; break;
+        case AI_ATTACK:                      S = "AI_ATTACK"; break;
+        case AI_EXTERN_EVENTS:               S = "AI_EXTERN_EVENTS"; break;
+        case AI_SEE_NPC:                     S = "AI_SEE_NPC"; break;
+        case AI_SEE_CHANGED_ACTOR:           S = "AI_SEE_CHANGED_ACTOR"; break;
+        case AI_SEE_INTERROGATION:           S = "AI_SEE_INTERROGATION"; break;
+        case AI_SEE_PLAYER_INVESTIGATE:      S = "AI_SEE_PLAYER_INVESTIGATE"; break;
+        case AI_HEAR_SOMETHING:              S = "AI_HEAR_SOMETHING"; break;
+        case AI_SMELL_SOMETHING:             S = "AI_SMELL_SOMETHING"; break;
+        case AI_SHOT_JUST_MISSED:            S = "AI_SHOT_JUST_MISSED"; break;
+        case AI_TAKE_DAMAGE:                 S = "AI_TAKE_DAMAGE"; break;
+        case AI_SEE_PLAYER_SURPRISED:        S = "AI_SEE_PLAYER_SURPRISED"; break;
+        case AI_SEE_PLAYER_ALERT:            S = "AI_SEE_PLAYER_ALERT"; break;
+        case AI_INTERN_EVENTS:               S = "AI_INTERN_EVENTS"; break;
+        case AI_GOAL_COMPLETE:               S = "AI_GOAL_COMPLETE"; break;
+        case AI_GOAL_FAILURE:                S = "AI_GOAL_FAILURE"; break;
+        case AI_DEAD:                        S = "AI_DEAD"; break;
+        case AI_UNCONSCIOUS:                 S = "AI_UNCONSCIOUS"; break;
+        case AI_REVIVED:                     S = "AI_REVIVED"; break;
+        case AI_GRABBED:                     S = "AI_GRABBED"; break;
+        case AI_RELEASED:                    S = "AI_RELEASED"; break;
+        case AI_LOST_PLAYER:                 S = "AI_LOST_PLAYER"; break;
+        case AI_LOST_PLAYER_AFTER:           S = "AI_LOST_PLAYER_AFTER"; break;
+        case AI_SEE_PLAYER_AGAIN:            S = "AI_SEE_PLAYER_AGAIN"; break;
+        case AI_UPDATE_SEARCH:               S = "AI_UPDATE_SEARCH"; break;
+        case AI_SHOT_BLOCKED:                S = "AI_SHOT_BLOCKED"; break;
+        case AI_STUCK:                       S = "AI_STUCK"; break;
+        case AI_NEARLY_DEAD:                 S = "AI_NEARLY_DEAD"; break;
+        case AI_WEAPON_INEFFECTIVE:          S = "AI_WEAPON_INEFFECTIVE"; break;
+        case AI_LOW_AMMO:                    S = "AI_LOW_AMMO"; break;
+        case AI_NO_AMMO:                     S = "AI_NO_AMMO"; break;
+        case AI_PLAYER_FAR:                  S = "AI_PLAYER_FAR"; break;
+        case AI_PLAYER_CLOSE:                S = "AI_PLAYER_CLOSE"; break;
+        case AI_PLAYER_VERYCLOSE:            S = "AI_PLAYER_VERYCLOSE"; break;
+        case AI_PLAYER_DEAD:                 S = "AI_PLAYER_DEAD"; break;
+        case AI_UPDATE_STRATEGY_REQUEST:     S = "AI_UPDATE_STRATEGY_REQUEST"; break;
+        case AI_ALARM_ON_PRIMARY:            S = "AI_ALARM_ON_PRIMARY"; break;
+        case AI_ALARM_ON_SECONDARY:          S = "AI_ALARM_ON_SECONDARY"; break;
+        case AI_ALARM_UPDATE_POSITION:       S = "AI_ALARM_UPDATE_POSITION"; break;
+        case AI_ALARM_OFF:                   S = "AI_ALARM_OFF"; break;
+        case AI_INTERROGATION_QUERY_NPC:     S = "AI_INTERROGATION_QUERY_NPC"; break;
+        case AI_INTERROGATION_QUERY_SAM:     S = "AI_INTERROGATION_QUERY_SAM"; break;
+        case AI_FORCED_RETINAL_SCAN:         S = "AI_FORCED_RETINAL_SCAN"; break;
+        case AI_OUT_OF_DEFEND_RADIUS:        S = "AI_OUT_OF_DEFEND_RADIUS"; break;
+        case AI_PATROL_TIMEOUT:              S = "AI_PATROL_TIMEOUT"; break;
+        case AI_GET_DOWN:                    S = "AI_GET_DOWN"; break;
+        case AI_COVERPOINT_TOUCHED:          S = "AI_COVERPOINT_TOUCHED"; break;
+        case AI_COVER_LOST_PLAYER:           S = "AI_COVER_LOST_PLAYER"; break;
+        case AI_GROUP_LAST_MEMBER:           S = "AI_GROUP_LAST_MEMBER"; break;
+        case AI_GROUP_LOST_PLAYER:           S = "AI_GROUP_LOST_PLAYER"; break;
+        case AI_GROUP_SEE_PLAYER_AGAIN:      S = "AI_GROUP_SEE_PLAYER_AGAIN"; break;
+        case AI_MASTER_OUT_OF_RADIUS:        S = "AI_MASTER_OUT_OF_RADIUS"; break;
+        case AI_HEAR_RICOCHET:               S = "AI_HEAR_RICOCHET"; break;
+        case AI_COMMUNICATION_EVENTS:        S = "AI_COMMUNICATION_EVENTS"; break;
+        case AI_ARE_YOU_OK:                  S = "AI_ARE_YOU_OK"; break;
+        case AI_LET_HIM_GO:                  S = "AI_LET_HIM_GO"; break;
+        case AI_MASTER_DEAD:                 S = "AI_MASTER_DEAD"; break;
 	}
 
 	if (S == "")
@@ -1238,11 +1238,11 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 
 		//just send back the event to the member pattern
 		LInfo.Pattern.TriggerEvent.set(Event);
-		LInfo.Pattern.EventCallBack(LInfo.Pattern.TriggerEvent,Instigator);
+		LInfo.Pattern.EventCallBack(LInfo.Pattern.TriggerEvent, Instigator);
 	}
 
     //check if the player is interrogating a NPC
-	checkInterrogation(Instigator,Event);
+	checkInterrogation(Instigator, Event);
 
 	//check if we have to put back the member
 	if ((Event.EventType == AI_REVIVED) || (Event.EventType == AI_RELEASED))
@@ -1269,11 +1269,11 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 	switch (Event.EventType)
 	{
 		case AI_GOAL_COMPLETE:
-			UpdateGoalState(Instigator,1);
+			UpdateGoalState(Instigator, 1);
 			Instigator.m_pGoalList.Pop();
 			break;
 		case AI_GOAL_FAILURE:
-			UpdateGoalState(Instigator,0);
+			UpdateGoalState(Instigator, 0);
 			Instigator.m_pGoalList.Pop();
 			break;
 		case AI_DEAD:
@@ -1301,7 +1301,7 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 	if (C != None && C.ConversationPattern != None && SendToCallBack)
 	{
 		//send back the stimuli to the conversation pattern
-		C.ConversationPattern.EventCallBack(Event,Instigator);
+		C.ConversationPattern.EventCallBack(Event, Instigator);
 	}
 
 	///////////////////////////////////////////////////////////////////////////////////////
@@ -1319,14 +1319,14 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 				{
 					Event.EventType = AI_HEAR_RICOCHET;
 					ScriptedPattern.TriggerEvent.set(Event);
-					ScriptedPattern.EventCallBack(ScriptedPattern.TriggerEvent,Instigator);
+					ScriptedPattern.EventCallBack(ScriptedPattern.TriggerEvent, Instigator);
 					Event.EventType = AI_HEAR_SOMETHING;
 				}
 			}
 
 			//just send back the event to the member pattern
 			ScriptedPattern.TriggerEvent.set(Event);
-			ScriptedPattern.EventCallBack(ScriptedPattern.TriggerEvent,Instigator);
+			ScriptedPattern.EventCallBack(ScriptedPattern.TriggerEvent, Instigator);
 		}
 
 		//check if the pattern wants exclusivity
@@ -1375,7 +1375,7 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 				if (AI.Pattern != None)
 				{
 					AI.Pattern.TriggerEvent.set(Event);
-					AI.Pattern.EventCallBack(AI.Pattern.TriggerEvent,AI);
+					AI.Pattern.EventCallBack(AI.Pattern.TriggerEvent, AI);
 				}
 
 			}
@@ -1392,7 +1392,7 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 					if (Instigator.Pattern != None)
 					{
 						Instigator.Pattern.TriggerEvent.set(Event);
-						Instigator.Pattern.EventCallBack(Instigator.Pattern.TriggerEvent,Instigator);
+						Instigator.Pattern.EventCallBack(Instigator.Pattern.TriggerEvent, Instigator);
 					}
 				}
 
@@ -1403,7 +1403,7 @@ event AIEventCallBack(EAIController Instigator, EAIEvent Event)
 				if (Instigator.Pattern != None)
 				{
 					Instigator.Pattern.TriggerEvent.set(Event);
-					Instigator.Pattern.EventCallBack(Instigator.Pattern.TriggerEvent,Instigator);
+					Instigator.Pattern.EventCallBack(Instigator.Pattern.TriggerEvent, Instigator);
 				}
 			}
 		}

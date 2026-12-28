@@ -13,7 +13,7 @@ var int ThirdSpokenMonkey;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -29,9 +29,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FirstSpoken =" @ FirstSpoken $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpokenSecond =" @ SpokenSecond $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ThirdSpokenMonkey =" @ ThirdSpokenMonkey $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstSpoken =" @ FirstSpoken $ "LINE_BREAK";
+    strOutput = strOutput @ "SpokenSecond =" @ SpokenSecond $ "LINE_BREAK";
+    strOutput = strOutput @ "ThirdSpokenMonkey =" @ ThirdSpokenMonkey $ "LINE_BREAK";
 
     return strOutput;
 }

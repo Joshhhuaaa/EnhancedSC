@@ -28,7 +28,7 @@ auto state idle
 
 	function BeginState()
 	{
-		if ((Characters[1]!= None) && (Characters[1].GetStateName() == 's_Alert'))
+		if ((Characters[1] != None) && (Characters[1].GetStateName() == 's_Alert'))
 		{
 			EAIController(Characters[1]).GotoStateSafe('s_Investigate');
 		}
@@ -72,7 +72,7 @@ auto state idle
 	function CommunicationCallBack(AIEventType eType){}
 
 
-	function EventCallBack(EAIEvent Event,Actor TriggerActor)
+	function EventCallBack(EAIEvent Event, Actor TriggerActor)
 	{
 		if (!bDisableMessages)
 		{
@@ -85,7 +85,7 @@ auto state idle
 				case AI_SEE_PLAYER_ALERT:
 				case AI_TAKE_DAMAGE:
 				case AI_ATTACK:
-				case AI_SEE_INTERROGATION :
+				case AI_SEE_INTERROGATION:
 
 					EventJump('SeePlayer');
 					break;
@@ -99,10 +99,10 @@ auto state idle
 
 					switch (Event.EventNoiseType)
 					{
-						case NOISE_LightFootstep :
-						case NOISE_Object_Falling :
-						case NOISE_HeavyFootstep :
-						case NOISE_Object_Breaking :
+						case NOISE_LightFootstep:
+						case NOISE_Object_Falling:
+						case NOISE_HeavyFootstep:
+						case NOISE_Object_Breaking:
 
 							EventJump('HearSomethingInvestigate');
 							break;
@@ -124,11 +124,11 @@ auto state idle
 
 					switch (Event.EventTarget.ChangeType)
 					{
-						case CHANGE_Unconscious :
+						case CHANGE_Unconscious:
 							EventJump('SeeUnconsciousBody');
 							break;
 
-						case CHANGE_Dead :
+						case CHANGE_Dead:
 							EventJump('SeeDeadBody');
 							break;
 
@@ -188,7 +188,7 @@ MasterIncapacitated:
 
 	plog("MasterIncapacitated");
     Goal(1, GOAL_Wait, 2, TriggerEvent.EventTarget.Location, , , , 'LookStNmUp0', , , , MOVE_JogAlert);
-    //Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+    //Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
     //Broadcast(1, BC_BACKUP_BARK_INVESTIGATE);
     //ePawn(Characters[1].Pawn).PlayDogHit();
     //Sleep(3);
@@ -211,7 +211,7 @@ SmellSomethingInvestigate:
 
 	plog("SmellSomethingInvestigate");
     eDog(Characters[1].Pawn).PlayDogBark();
-	CheckSmellPoints(1,'SmellPointFound');
+	CheckSmellPoints(1, 'SmellPointFound');
 	Jump('Search_Location');
 
 SmellPointFound:
@@ -272,7 +272,7 @@ state Search
 	//
 	//------------------------------------------------------------------------
 
-	function EventCallBack(EAIEvent Event,Actor TriggerActor)
+	function EventCallBack(EAIEvent Event, Actor TriggerActor)
 	{
 		if (!bDisableMessages)
 		{
@@ -286,7 +286,7 @@ state Search
 				case AI_SEE_PLAYER_ALERT:
 				case AI_TAKE_DAMAGE:
 				case AI_ATTACK:
-				case AI_SEE_INTERROGATION :
+				case AI_SEE_INTERROGATION:
 
 					EventJump('SeePlayer');
 					break;
@@ -304,10 +304,10 @@ state Search
 
 					switch (Event.EventNoiseType)
 					{
-						case NOISE_LightFootstep :
-						case NOISE_Object_Falling :
-						case NOISE_HeavyFootstep :
-						case NOISE_Object_Breaking :
+						case NOISE_LightFootstep:
+						case NOISE_Object_Falling:
+						case NOISE_HeavyFootstep:
+						case NOISE_Object_Breaking:
 
 							EventJump('Search_Location');
 							break;
@@ -341,9 +341,9 @@ state Search
 WaitSearch:
 
 	plog("WaitSearch");
-	WaitForGoal(1,GOAL_MoveTo);
+	WaitForGoal(1, GOAL_MoveTo);
     RemoveUsedSmellPoint(1);
-	CheckSmellPoints(1,'SmellPointFound');
+	CheckSmellPoints(1, 'SmellPointFound');
 
 SearchFailed:
 
@@ -357,7 +357,7 @@ SmellPointFound:
 	plog("SmellPointFound");
 	ResetGoals(1);
 	Goal_Stop(1, 14, 1.0f, , MOVE_Search, , AlertLocation);
-	Goal(1,GOAL_MoveTo, 9, AlertLocation, , , , , , , , MOVE_Search);
+	Goal(1, GOAL_MoveTo, 9, AlertLocation, , , , , , , , MOVE_Search);
 	Jump('WaitSearch');
 
 
@@ -383,7 +383,7 @@ Search_Location:
 
 	ResetGoals(1);
 	Goal_Stop(1, 14, 1.0f, , MOVE_Search, , TriggerEvent.EventLocation);
-	Goal(1,GOAL_MoveTo, 9,TriggerEvent.EventLocation , , , , , , , , MOVE_Search);
+	Goal(1, GOAL_MoveTo, 9, TriggerEvent.EventLocation, , , , , , , , MOVE_Search);
 	Jump('WaitSearch');
 
 
@@ -422,7 +422,7 @@ state Wait
 		GotoState('Wait', label);
 	}
 
-	function EventCallBack(EAIEvent Event,Actor TriggerActor)
+	function EventCallBack(EAIEvent Event, Actor TriggerActor)
 	{
 		if (!bDisableMessages)
 		{
@@ -432,7 +432,7 @@ state Wait
 				case AI_SEE_PLAYER_SURPRISED:
 				case AI_SEE_PLAYER_ALERT:
 				case AI_TAKE_DAMAGE:
-				case AI_SEE_INTERROGATION :
+				case AI_SEE_INTERROGATION:
 
 					EventJump('SeePlayer');
 					break;
@@ -451,7 +451,7 @@ state Wait
 							EventJump('AttackRequest');
 							break;
 
-						case NOISE_Ricochet :
+						case NOISE_Ricochet:
 							EventJump('SeePlayer');
 							break;
 
@@ -474,23 +474,23 @@ state Wait
 
 	function Tick(float delta)
 	{
-		if ((VSize(Characters[0].Pawn.Location - Characters[1].Pawn.Location) < 100) &&  Characters[1].Pawn.Velocity != vect(0,0,0) && (Level.TimeSeconds - LastTimeDamage) > 1.0)
+		if ((VSize(Characters[0].Pawn.Location - Characters[1].Pawn.Location) < 100) &&  Characters[1].Pawn.Velocity != vect(0, 0, 0) && (Level.TimeSeconds - LastTimeDamage) > 1.0)
 		{
 			if (EPawn(Characters[1].Pawn).ICanBark())
-				Characters[1].Pawn.Playsound(Sound'play_random_dogbark',SLOT_Barks);
+				Characters[1].Pawn.Playsound(Sound'play_random_dogbark', SLOT_Barks);
 
 			NumberOfTry = 0;
 			LastTimeDamage = Level.TimeSeconds;
-			MakeDamage(Characters[0].Pawn,120);
+			MakeDamage(Characters[0].Pawn, 120);
 		}
-		else if ((VSize(Characters[0].Pawn.Location - Characters[1].Pawn.Location) < 130) &&  Characters[1].Pawn.Velocity != vect(0,0,0) && (Level.TimeSeconds - LastTimeDamage) > 1.0)
+		else if ((VSize(Characters[0].Pawn.Location - Characters[1].Pawn.Location) < 130) &&  Characters[1].Pawn.Velocity != vect(0, 0, 0) && (Level.TimeSeconds - LastTimeDamage) > 1.0)
 		{
 			if (EPawn(Characters[1].Pawn).ICanBark())
-				Characters[1].Pawn.Playsound(Sound'play_random_dogbark',SLOT_Barks);
+				Characters[1].Pawn.Playsound(Sound'play_random_dogbark', SLOT_Barks);
 
 			NumberOfTry = 0;
 			LastTimeDamage = Level.TimeSeconds;
-			MakeDamage(Characters[0].Pawn,60);
+			MakeDamage(Characters[0].Pawn, 60);
 		}
 
 	}
@@ -499,20 +499,20 @@ state Wait
 WaitBark:
 
 	plog("WaitBark");
-	CheckFlags(bCharge,true,'WaitCharge');
-	WaitForGoal(1,GOAL_Stop);
-	CheckDistanceGreaterThan(1,'PlayerLost', 100);
-	CheckIfDirectLine(1,Characters[0].Pawn,'MakeDamage');
+	CheckFlags(bCharge, true, 'WaitCharge');
+	WaitForGoal(1, GOAL_Stop);
+	CheckDistanceGreaterThan(1, 'PlayerLost', 100);
+	CheckIfDirectLine(1, Characters[0].Pawn, 'MakeDamage');
 	Jump('WaitBark');
 
 
 WaitCharge:
 
 	plog("WaitCharge");
-	WaitForGoal(1,GOAL_Charge,'AfterChargefailure');
+	WaitForGoal(1, GOAL_Charge, 'AfterChargefailure');
 	bCharge = 0;
-	CheckDistanceGreaterThan(1,'AfterChargeCompleted', 100);
-	CheckIfDirectLine(1,Characters[0].Pawn,'MakeDamage');
+	CheckDistanceGreaterThan(1, 'AfterChargeCompleted', 100);
+	CheckIfDirectLine(1, Characters[0].Pawn, 'MakeDamage');
 	Jump('PlayerLost');
 
 AfterChargefailure:
@@ -529,7 +529,7 @@ AfterChargeCompleted:
 	if (EAIController(Characters[1]).bPlayerSeen)
 	{
 		if (EPawn(Characters[1].Pawn).ICanBark())
-			Characters[1].Pawn.Playsound(Sound'play_random_dogbark',SLOT_Barks);
+			Characters[1].Pawn.Playsound(Sound'play_random_dogbark', SLOT_Barks);
 
 		BroadcastToMaster();
 		Jump('PlayerLost');
@@ -565,7 +565,7 @@ AfterChargeFailed:
 		if ((VSize(Characters[0].Pawn.Location - Characters[1].Pawn.Location) > 500))
 		{
 			NumberOfTry = 0;
-			Goal_Charge(1,15,Characters[0].Pawn,MOVE_JogAlert, , BestDest);
+			Goal_Charge(1, 15, Characters[0].Pawn, MOVE_JogAlert, , BestDest);
 	Jump('WaitCharge');
 		}
 		else
@@ -589,7 +589,7 @@ MakeDamage:
 	}
 	else
 	{
-		MakeDamage(Characters[0].Pawn,150);
+		MakeDamage(Characters[0].Pawn, 150);
 		Broadcast(1, BC_BACKUP_BARK_ATTACK);
 		Goal_Stop(1, 15, 0.3f, Characters[0].Pawn, MOVE_Snipe);
 		Jump('WaitBark');
@@ -603,11 +603,11 @@ SeePlayer:
 	BroadcastToMaster();
 
 	if (EPawn(Characters[1].Pawn).ICanBark())
-		Characters[1].Pawn.Playsound(Sound'play_random_dogbark',SLOT_Barks);
+		Characters[1].Pawn.Playsound(Sound'play_random_dogbark', SLOT_Barks);
 
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
-	CheckDistanceGreaterThan(1,'PlayerLost', 100);
-	CheckIfDirectLine(1,Characters[0].Pawn,'MakeDamage');
+	CheckDistanceGreaterThan(1, 'PlayerLost', 100);
+	CheckIfDirectLine(1, Characters[0].Pawn, 'MakeDamage');
 	Jump('PlayerLost');
 
 
@@ -631,8 +631,8 @@ AttackRequest:
 
 	plog("AttackRequest");
 	ForceUpdatePlayerLocation(1);
-	CheckFlags(bCharge,true,'PlayerLost');
-	PlayerIsVisible(1,'PlayerLost');
+	CheckFlags(bCharge, true, 'PlayerLost');
+	PlayerIsVisible(1, 'PlayerLost');
 	ResetGoals(1);
 	BroadcastToMaster();
 	Goal_Stop(1, 15, 0.5f, Characters[0].Pawn, MOVE_Snipe);
@@ -644,7 +644,7 @@ PlayerLost:
 	plog("PlayerLost");
 	ResetGoals(1);
 	bCharge = 1;
-	Goal_Charge(1,15,Characters[0].Pawn,MOVE_JogAlert, , , ,);
+	Goal_Charge(1, 15, Characters[0].Pawn, MOVE_JogAlert, , , ,);
 	Jump('WaitCharge');
 
 

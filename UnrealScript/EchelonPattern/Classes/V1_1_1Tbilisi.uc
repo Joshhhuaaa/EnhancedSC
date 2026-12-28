@@ -12,10 +12,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GoalBlackBox =" @ GoalBlackBox $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GoalFollow =" @ GoalFollow $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GoalStreets =" @ GoalStreets $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OKtoKODrunk =" @ OKtoKODrunk $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GoalBlackBox =" @ GoalBlackBox $ "LINE_BREAK";
+    strOutput = strOutput @ "GoalFollow =" @ GoalFollow $ "LINE_BREAK";
+    strOutput = strOutput @ "GoalStreets =" @ GoalStreets $ "LINE_BREAK";
+    strOutput = strOutput @ "OKtoKODrunk =" @ OKtoKODrunk $ "LINE_BREAK";
 
     return strOutput;
 }

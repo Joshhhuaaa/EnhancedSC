@@ -46,7 +46,7 @@ function Tick(float DeltaTime)
 
 function StopDamage()
 {
-	//LOG("DAMAGE TIMER STOPPED"@StopDamageTime);
+	//LOG("DAMAGE TIMER STOPPED" @ StopDamageTime);
 	Disable('Tick');
 	Disable('Touch');
 	Disable('UnTouch');
@@ -70,23 +70,23 @@ state s_RayTracing
 			TestLocation = P.Location;
 			PawnDir = Normal(TestLocation - Location);
 			DotP = EmittingDir Dot PawnDir;
-			//log("hitting"@P@DotP);
+			//log("hitting" @ P @ DotP);
 			// If we're not in range, try on head
 			if (DotP <= 0.75)
 			{
-				TestLocation += 0.8f * P.CollisionHeight * Vect(0,0,1);
+				TestLocation += 0.8f * P.CollisionHeight * Vect(0, 0, 1);
 				PawnDir = Normal(TestLocation - Location);
 				DotP = EmittingDir Dot PawnDir;
 			}
 
-			//log("hitting"@P@DotP);
+			//log("hitting" @ P @ DotP);
 			if (DotP > 0.75)
 			{
 				// Joshua - Scaling damage as NPCs have 150 HP on Hard diffculty
 				if (EchelonGameInfo(Level.Game).pPlayer.playerInfo.Difficulty > 0 && EchelonGameInfo(Level.Game).bScaleGadgetDamage)
-					P.TakeDamage(SprayDamage * 1.5f, None, P.Location, Vect(0,0,0), Vect(0,0,0), DamageType);
+					P.TakeDamage(SprayDamage * 1.5f, None, P.Location, Vect(0, 0, 0), Vect(0, 0, 0), DamageType);
 				else
-					P.TakeDamage(SprayDamage, None, P.Location, Vect(0,0,0), Vect(0,0,0), DamageType);
+					P.TakeDamage(SprayDamage, None, P.Location, Vect(0, 0, 0), Vect(0, 0, 0), DamageType);
 			}
 		}
 	}

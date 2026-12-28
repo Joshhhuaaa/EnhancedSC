@@ -55,7 +55,7 @@ function SendInitialPattern()
 	{
 		foreach DynamicActors(class'EGroupAI', Group, GroupTag)
 		{
-			Group.SendJumpEvent(JumpLabel,false,false);
+			Group.SendJumpEvent(JumpLabel, false, false);
 			break;
 		}
 	}

@@ -52,7 +52,7 @@ var bool bReleased;
 function SetHTML(string HTML)
 {
 	Clear();
-	ReplaceText(HTML, Chr(13)$Chr(10), " ");
+	ReplaceText(HTML, Chr(13) $ Chr(10), " ");
 	ReplaceText(HTML, Chr(13), " ");
 	ReplaceText(HTML, Chr(10), " ");
 	AddText(HTML);
@@ -80,22 +80,22 @@ function Click(float X, float Y)
 
 function ProcessURL(string URL)
 {
-	Log("Clicked Link: >>"$URL$"<<");
+	Log("Clicked Link: >>" $ URL $ "<<");
 
 	if (Left(URL, 7) ~= "mailto:")
-		GetPlayerOwner().ConsoleCommand("start "$URL);
+		GetPlayerOwner().ConsoleCommand("start " $ URL);
 	if (Left(URL, 7) ~= "http://")
-		GetPlayerOwner().ConsoleCommand("start "$URL);
+		GetPlayerOwner().ConsoleCommand("start " $ URL);
 	if (Left(URL, 6) ~= "ftp://")
-		GetPlayerOwner().ConsoleCommand("start "$URL);
+		GetPlayerOwner().ConsoleCommand("start " $ URL);
 	if (Left(URL, 9) ~= "telnet://")
-		GetPlayerOwner().ConsoleCommand("start "$URL);
+		GetPlayerOwner().ConsoleCommand("start " $ URL);
 	if (Left(URL, 9) ~= "gopher://")
-		GetPlayerOwner().ConsoleCommand("start "$URL);
+		GetPlayerOwner().ConsoleCommand("start " $ URL);
 	if (Left(URL, 4) ~= "www.")
-		GetPlayerOwner().ConsoleCommand("start http://"$URL);
+		GetPlayerOwner().ConsoleCommand("start http://" $ URL);
 	if (Left(URL, 4) ~= "ftp.")
-		GetPlayerOwner().ConsoleCommand("start ftp://"$URL);
+		GetPlayerOwner().ConsoleCommand("start ftp://" $ URL);
 	else
 	if (Left(URL, 9) ~= "unreal://")
 		LaunchUnrealURL(URL);

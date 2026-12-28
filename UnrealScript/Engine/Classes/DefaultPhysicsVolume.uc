@@ -7,7 +7,7 @@ class DefaultPhysicsVolume extends PhysicsVolume
 
 function Destroyed()
 {
-	log(self$" destroyed!");
+	log(self $ " destroyed!");
 	assert(false);
 }
 

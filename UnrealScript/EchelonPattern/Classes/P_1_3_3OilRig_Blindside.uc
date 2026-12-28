@@ -10,7 +10,7 @@ var int Hub;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -35,8 +35,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Blinded =" @ Blinded $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Hub =" @ Hub $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Blinded =" @ Blinded $ "LINE_BREAK";
+    strOutput = strOutput @ "Hub =" @ Hub $ "LINE_BREAK";
 
     return strOutput;
 }

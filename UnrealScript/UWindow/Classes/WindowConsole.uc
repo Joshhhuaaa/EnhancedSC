@@ -90,9 +90,9 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 		break;
 	}
 
-	return False;
+	return false;
 	//!! because of ConsoleKey
-	//!! return Super.KeyEvent(Key, Action, Delta);
+	//!!return Super.KeyEvent(Key, Action, Delta);
 }
 
 function ShowConsole()
@@ -144,7 +144,7 @@ state UWindow
 	{
 		if (Root != None)
 			Root.WindowEvent(WM_KeyType, None, MouseX, MouseY, Key);
-		return True;
+		return true;
 	}
 
 	function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
@@ -262,7 +262,7 @@ function LaunchUWindow()
 function CloseUWindow()
 {
 	if (!bQuickKeyEnable && ViewportOwner.Actor != None)
-		ViewportOwner.Actor.SetPause(False);
+		ViewportOwner.Actor.SetPause(false);
 
 	bQuickKeyEnable = false;
 	bUWindowActive = false;
@@ -289,7 +289,7 @@ function CreateRootWindow(Canvas Canvas)
 		OldClipY = 0;
 	}
 
-	Log("Creating root window: "$RootWindow);
+	Log("Creating root window: " $ RootWindow);
 
 	Root = New(None) class<UWindowRootWindow>(DynamicLoadObject(RootWindow, class'Class'));
 
@@ -394,7 +394,7 @@ function RenderUWindow(Canvas Canvas)
 	i = InStr(CurrentRes, "x");
 	if (i > 0)
 	{
-		ResX = int(Left(CurrentRes, i)  );
+		ResX = int(Left(CurrentRes, i));
 		ResY = int(Mid(CurrentRes, i + 1));
 		AspectRatio = float(ResX) / float(ResY);
 
@@ -470,7 +470,7 @@ function HistoryDown()
 	if (HistoryCur < HistoryBot)
 		TypedStr = History[++HistoryCur % MaxHistory];
 	else
-		TypedStr="";
+		TypedStr = "";
 }
 
 function NotifyLevelChange()

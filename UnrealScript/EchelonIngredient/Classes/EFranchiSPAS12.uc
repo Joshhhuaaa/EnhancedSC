@@ -30,7 +30,7 @@ function TraceFire()
 		EndTrace = StartTrace + ShootingRange * GetVectorFrom(Rotator(ShotDirection), SpreadDegree);
 
 		HitActor = Controller.Pawn.TraceBone(PillTag, HitLocation, HitNormal, EndTrace, StartTrace, HitMaterial, true);
-		//Log("Hitting"@HitActor@"on bone"@PillTag);
+		//Log("Hitting" @ HitActor @ "on bone" @ PillTag);
 
 		// Be sure that the intention of the NPC is not to shoot another NPC
 		if (!Controller.bIsPlayer && EAIController(Controller).TargetActorToFire != HitActor)
@@ -50,10 +50,10 @@ event bool IsROFModeAvailable(ERateOfFireMode rof)
 {
 	switch (rof)
 	{
-	case ROF_Single :
+	case ROF_Single:
 		return true;
-	case ROF_Burst :
-	case ROF_Auto :
+	case ROF_Burst:
+	case ROF_Auto:
 		return false;
 	}
 }

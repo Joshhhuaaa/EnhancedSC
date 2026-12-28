@@ -16,7 +16,7 @@ function PostBeginPlay()
 	if (ObjectLights.Length > 0)
 	{
 		ObjectLights[0].bMovable = true;
-		AttachToBone(ObjectLights[0],'Bone03');
+		AttachToBone(ObjectLights[0], 'Bone03');
 	}
 
 	LoopAnim('Swing');

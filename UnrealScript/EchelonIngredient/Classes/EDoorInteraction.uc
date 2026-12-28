@@ -130,7 +130,7 @@ function InitInteract(Controller Instigator)
 
 	// Get door opening direction
 	LeftSideInteraction = MyDoor.GetPawnSide(EPawn(Instigator.Pawn)) == ESide_Front;
-	//Log("	Left side? "@LeftSideInteraction);
+	//Log("	Left side? " @ LeftSideInteraction);
 
 	//	if (Instigator.bIsPlayer && Instigator.GetStateName() == 's_FirstPersonTargeting')
 	//		EPlayerController(Instigator).JumpLabel = 'BackToFirstPerson';
@@ -166,7 +166,7 @@ function InitInteract(Controller Instigator)
 				if (EPawn(Instigator.Pawn).WeaponStance > 0)
 					EPawn(Instigator.Pawn).Transition_WeaponAway();
 
-				LockpickItem.GotoState('s_Selected','AutoUse');
+				LockpickItem.GotoState('s_Selected', 'AutoUse');
 			}
 			// If we got here by using a disposable pick interaction, use it instead
 			else if (self == BreakLockInteraction)
@@ -178,7 +178,7 @@ function InitInteract(Controller Instigator)
 					if (EPawn(Instigator.Pawn).WeaponStance > 0)
 						EPawn(Instigator.Pawn).Transition_WeaponAway();
 
-					DisposablePickItem.GotoState('s_Selected','AutoUse');
+					DisposablePickItem.GotoState('s_Selected', 'AutoUse');
 				}
 			}
 			else if (self == OpticalInteraction)
@@ -190,7 +190,7 @@ function InitInteract(Controller Instigator)
 					if (EPawn(Instigator.Pawn).WeaponStance > 0)
 						EPawn(Instigator.Pawn).Transition_WeaponAway();
 
-					OpticCableItem.GotoState('s_InteractSelected','AutoUse');
+					OpticCableItem.GotoState('s_InteractSelected', 'AutoUse');
 				}
 			}
 		}
@@ -372,7 +372,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 	else
 	{
-		if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+		if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
 		{
 			HitLocation.Z += InteractEPawn.CollisionHeight;
 			MovePos = HitLocation;
@@ -380,7 +380,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
 	InteractEPawn.m_orientationEnd	= Rotator(Y);
 }

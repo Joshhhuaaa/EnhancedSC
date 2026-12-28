@@ -43,8 +43,8 @@ var		byte					Priority;				// goal priority (0 = lowest, 10 = highest, can chang
 //------------------------------------------------------------------------
 function Clear()
 {
-	GoalLocation	= vect(0,0,0);
-	GoalFocus		= vect(0,0,0);
+	GoalLocation	= vect(0, 0, 0);
+	GoalFocus		= vect(0, 0, 0);
 	GoalTarget		= none;
 	GoalTag			= '';
 	GoalSound		= none;

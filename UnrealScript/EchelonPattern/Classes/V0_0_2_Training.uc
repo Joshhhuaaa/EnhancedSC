@@ -9,7 +9,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BoxTipPlayed =" @ BoxTipPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BoxTipPlayed =" @ BoxTipPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

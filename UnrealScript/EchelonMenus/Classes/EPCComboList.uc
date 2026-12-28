@@ -50,7 +50,7 @@ function Paint(Canvas C, float X, float Y)
 
 	Count = 0;
 
-	for (I = UWindowComboListItem(Items.Next);I != None; I = UWindowComboListItem(I.Next))
+	for (I = UWindowComboListItem(Items.Next); I != None; I = UWindowComboListItem(I.Next))
 	{
 		if (VertSB.bWindowVisible)
 		{

@@ -11,7 +11,7 @@ var		PlayerController	oPC;
 function ValidateUser(Pawn Scanned)
 {
 	User = EPawn(Scanned);
-	GotoState(,'Validate');
+	GotoState(, 'Validate');
 }
 
 function bool IsValid(Pawn Scanned)

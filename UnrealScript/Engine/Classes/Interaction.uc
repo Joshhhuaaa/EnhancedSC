@@ -139,7 +139,7 @@ function PostRender(Canvas Canvas);
 
 function SetFocus()
 {
-	Master.SetFocusTo(self,ViewportOwner);
+	Master.SetFocusTo(self, ViewportOwner);
 
 } // SetFocus
 

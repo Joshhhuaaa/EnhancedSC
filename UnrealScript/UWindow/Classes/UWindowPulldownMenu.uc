@@ -141,7 +141,7 @@ function BeforePaint(Canvas C, float X, float Y)
 	C.Font = Root.Fonts[F_Normal];
 	C.SetPos(0, 0);
 
-	for (I = UWindowPulldownMenuItem(Items.Next);I != None; I = UWindowPulldownMenuItem(I.Next))
+	for (I = UWindowPulldownMenuItem(Items.Next); I != None; I = UWindowPulldownMenuItem(I.Next))
 	{
 		Count++;
 		TextSize(C, RemoveAmpersand(I.Caption), W, H);
@@ -176,7 +176,7 @@ function Paint(Canvas C, float X, float Y)
 
 	Count = 0;
 
-	for (I = UWindowPulldownMenuItem(Items.Next);I != None; I = UWindowPulldownMenuItem(I.Next))
+	for (I = UWindowPulldownMenuItem(Items.Next); I != None; I = UWindowPulldownMenuItem(I.Next))
 	{
 		DrawItem(C, I, HBorder, VBorder + (ItemHeight * Count), WinWidth - (2 * HBorder), ItemHeight);
 		Count++;
@@ -200,7 +200,7 @@ function BeforeExecuteItem(UWindowPulldownMenuItem I)
 
 function ExecuteItem(UWindowPulldownMenuItem I)
 {
-	MyMenuBar.MenuItemSelected(Self,I);
+	MyMenuBar.MenuItemSelected(Self, I);
 	CloseUp();
 }
 
@@ -216,9 +216,9 @@ function CloseUp(optional bool bByOwner)
 	}
 
 	// tell our children to close up
-	for (I = UWindowPulldownMenuItem(Items.Next);I != None; I = UWindowPulldownMenuItem(I.Next))
+	for (I = UWindowPulldownMenuItem(Items.Next); I != None; I = UWindowPulldownMenuItem(I.Next))
 		if (I.SubMenu != None)
-			I.SubMenu.CloseUp(True);
+			I.SubMenu.CloseUp(true);
 }
 
 function UWindowMenuBar GetMenuBar()
@@ -345,7 +345,7 @@ function KeyUp(int Key, float X, float Y)
 	if (Key >= 0x41 && Key <= 0x60)
 	{
 		// Check for hotkeys in each menu item
-		for (I = UWindowPulldownMenuItem(Items.Next);I != None; I = UWindowPulldownMenuItem(I.Next))
+		for (I = UWindowPulldownMenuItem(Items.Next); I != None; I = UWindowPulldownMenuItem(I.Next))
 		{
 			if (Key == I.HotKey)
 			{
@@ -365,7 +365,7 @@ function MenuCmd(int Item)
 	local int j;
 	local UWindowPulldownMenuItem I;
 
-	for (I = UWindowPulldownMenuItem(Items.Next);I != None; I = UWindowPulldownMenuItem(I.Next))
+	for (I = UWindowPulldownMenuItem(Items.Next); I != None; I = UWindowPulldownMenuItem(I.Next))
 	{
 		if (j == Item)
 		{

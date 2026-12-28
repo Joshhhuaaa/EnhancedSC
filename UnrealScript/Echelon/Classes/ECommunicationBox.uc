@@ -135,7 +135,7 @@ function PostBeginPlay()
 	bLock = false;
 	bFree = true;
 
-	SetTimer(0.5,false);
+	SetTimer(0.5, false);
 
     eGame  = EchelonGameInfo(Level.Game);
     eLevel = EchelonLevelInfo(Level);
@@ -430,7 +430,7 @@ function ScrollText(ECanvas Canvas, float _yLen, int iNbrOfBoxLine, int iNbrOfLi
 		fTimePerLine = fDuration / iNbrOfLine;
 
 		// Find first and last line to display based on time elapsed since first line displayed.
-		iStartLine = iNbrOfLine - int((fDuration - fTimer + (iNbrOfBoxLine * fTimePerLine) - fTimePerLine) / fTimePerLine) ;
+		iStartLine = iNbrOfLine - int((fDuration - fTimer + (iNbrOfBoxLine * fTimePerLine) - fTimePerLine) / fTimePerLine);
 		if (iStartLine < 1) iStartLine = 1;
 
 		iEndLine = iStartLine + iNbrOfBoxLine - 1;
@@ -454,9 +454,9 @@ function ScrollText(ECanvas Canvas, float _yLen, int iNbrOfBoxLine, int iNbrOfLi
 event SetClipZone(ECanvas C)
 {
     C.Font = C.ETextFont;
-	C.SetOrigin(eGame.HUD_OFFSET_X + 7,eGame.HUD_OFFSET_Y + 7);
-    C.SetPos(0,0);
-	C.SetClip(COMBOX_WIDTH - 16 - ICON_WIDTH,480);
+	C.SetOrigin(eGame.HUD_OFFSET_X + 7, eGame.HUD_OFFSET_Y + 7);
+    C.SetPos(0, 0);
+	C.SetClip(COMBOX_WIDTH - 16 - ICON_WIDTH, 480);
 }
 
 /*-----------------------------------------------------------------------------
@@ -466,9 +466,9 @@ event SetClipZone(ECanvas C)
 -----------------------------------------------------------------------------*/
 event ResetClipZone(ECanvas C)
 {
-	C.SetOrigin(0,0);
-    C.SetPos(0,0);
-	C.SetClip(640,480);
+	C.SetOrigin(0, 0);
+    C.SetPos(0, 0);
+	C.SetClip(640, 480);
 }
 
 /*-----------------------------------------------------------------------------
@@ -654,7 +654,7 @@ state() StandardDisplay
 						Canvas.SetDrawColor(128, 128, 128);
 					Canvas.Style = ERenderStyle.STY_Normal;
 
-					Canvas.SetPos(xTextPos,yTextPos);
+					Canvas.SetPos(xTextPos, yTextPos);
 
 					// Display the word OBJECTIVE in a blinking way
 					if (!bBlink)
@@ -663,15 +663,15 @@ state() StandardDisplay
 					}
 
 					Canvas.DrawColor = GetTextBlack(Canvas);
-					Canvas.SetPos(0,18);
+					Canvas.SetPos(0, 18);
 				}
 				else
-					Canvas.SetPos(xTextPos,yTextPos);
+					Canvas.SetPos(xTextPos, yTextPos);
 
 				if (bWithVoice)
 					ScrollText(Canvas, yLen, iNbrOfBoxLine, iNbrOfLine, T.Data);
 				else
-					Canvas.DrawText(T.Data,false);
+					Canvas.DrawText(T.Data, false);
 
 				yTextPos += T.YSpace;
 				Node = Node.NextNode;
@@ -780,10 +780,10 @@ state s_Cinematic
             //if ((CurrentTransmission != TR_CONVERSATION) && (CurrentTransmission != TR_HEADQUARTER))
 
             // DRAW TEXT//
-            Canvas.SetPos(320,yTextPos);
-			Canvas.DrawTextAligned(T.Data , TXT_CENTER);
+            Canvas.SetPos(320, yTextPos);
+			Canvas.DrawTextAligned(T.Data, TXT_CENTER);
 
-            Canvas.SetPos(0,0);
+            Canvas.SetPos(0, 0);
             yTextPos += yLen * Canvas.GetNbStringLines(T.Data, 1.0f);
 
 			//yTextPos += T.YSpace;
@@ -814,9 +814,9 @@ state s_Menu
         Node = GetCurrentNode();
 
         // Joshua - Replaces GetCurrentSize, which sums a YSpace that can be 0 after a load
-        Canvas.SetOrigin(640 - COMBOX_WIDTH - eGame.HUD_OFFSET_X + 7,eGame.HUD_OFFSET_Y + 7);
-        Canvas.SetPos(0,0);
-        Canvas.SetClip(COMBOX_WIDTH - 16 - ICON_WIDTH,480);
+        Canvas.SetOrigin(640 - COMBOX_WIDTH - eGame.HUD_OFFSET_X + 7, eGame.HUD_OFFSET_Y + 7);
+        Canvas.SetPos(0, 0);
+        Canvas.SetClip(COMBOX_WIDTH - 16 - ICON_WIDTH, 480);
         height = GetTextHeight(Canvas, Node, yLen);
         ResetClipZone(Canvas);
 
@@ -839,9 +839,9 @@ state s_Menu
             yTextPos = 0;
 
             Canvas.Font = Canvas.ETextFont;
-	        Canvas.SetOrigin(640 - COMBOX_WIDTH - eGame.HUD_OFFSET_X + 7,eGame.HUD_OFFSET_Y + 7);
-            Canvas.SetPos(0,0);
-	        Canvas.SetClip(COMBOX_WIDTH - 16 - ICON_WIDTH,480);
+	        Canvas.SetOrigin(640 - COMBOX_WIDTH - eGame.HUD_OFFSET_X + 7, eGame.HUD_OFFSET_Y + 7);
+            Canvas.SetPos(0, 0);
+	        Canvas.SetClip(COMBOX_WIDTH - 16 - ICON_WIDTH, 480);
 
             while (Node != None)
 		    {
@@ -849,8 +849,8 @@ state s_Menu
                 Canvas.DrawColor = Canvas.TextBlack;
 
                 // DRAW TEXT//
-                Canvas.SetPos(xTextPos,yTextPos);
-			    Canvas.DrawText(T.Data,false);
+                Canvas.SetPos(xTextPos, yTextPos);
+			    Canvas.DrawText(T.Data, false);
 
 			    yTextPos += T.YSpace;
 

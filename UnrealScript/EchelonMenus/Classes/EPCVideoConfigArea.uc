@@ -211,7 +211,7 @@ function AddComboBoxItem(string LocalizationKey, out EPCComboControl ComboBox)
 
     ComboBox = EPCComboControl(CreateControl(class'EPCComboControl', 0, 0, 150, 18));
     ComboBox.SetFont(F_Normal);
-    ComboBox.SetEditable(False);
+    ComboBox.SetEditable(false);
 
     NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
     // Joshua - Enhanced settings use different Localization file
@@ -230,7 +230,7 @@ function AddEnhancedComboBoxItem(string LocalizationKey, out EPCComboControl Com
 
     ComboBox = EPCComboControl(CreateControl(class'EPCComboControl', 0, 0, 150, 18));
     ComboBox.SetFont(F_Normal);
-    ComboBox.SetEditable(False);
+    ComboBox.SetEditable(false);
 
     NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
     // Joshua - Enhanced settings use different Localization file
@@ -312,27 +312,27 @@ function InitResolutionCombo(EPCComboControl ComboBox, EPCGameOptions GO)
 function InitShadowResolutionCombo(EPCComboControl ComboBox)
 {
     // Joshua - Very High is EnhancedSC's 4096 shadow buffer
-    ComboBox.AddItem(Localize("HUD","LOW","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","MEDIUM","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","VERYHIGH","Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "LOW", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "MEDIUM", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "HIGH", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "VERYHIGH", "Localization\\HUD"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitShadowCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("HUD","LOW","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","MEDIUM","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "LOW", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "MEDIUM", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "HIGH", "Localization\\HUD"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitEffectsQualityCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("HUD","LOW","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","MEDIUM","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
-    ComboBox.AddItem(Localize("HUD","VERYHIGH","Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "LOW", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "MEDIUM", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "HIGH", "Localization\\HUD"));
+    ComboBox.AddItem(Localize("HUD", "VERYHIGH", "Localization\\HUD"));
     ComboBox.SetSelectedIndex(0);
 }
 
@@ -355,9 +355,9 @@ function InitMaxFPSCombo(EPCComboControl ComboBox)
         if (m_MaxFPSValues[i] > 0)
             ComboBox.AddItem(string(m_MaxFPSValues[i]) $ " FPS");
         else if (m_MaxFPSValues[i] < 0)
-            ComboBox.AddItem(Localize("Graphics","MaxFPS_RefreshRate","Localization\\Enhanced"));
+            ComboBox.AddItem(Localize("Graphics", "MaxFPS_RefreshRate", "Localization\\Enhanced"));
         else
-            ComboBox.AddItem(Localize("Graphics","MaxFPS_Unlimited","Localization\\Enhanced"));
+            ComboBox.AddItem(Localize("Graphics", "MaxFPS_Unlimited", "Localization\\Enhanced"));
     }
     ComboBox.SetSelectedIndex(0);
 }
@@ -380,86 +380,86 @@ function int GetMaxFPSIndex(int Value)
 
 function InitTurnOffDistanceScaleCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","TurnOffDistanceScale_1x","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","TurnOffDistanceScale_2x","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","TurnOffDistanceScale_4x","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","TurnOffDistanceScale_8x","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "TurnOffDistanceScale_1x", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "TurnOffDistanceScale_2x", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "TurnOffDistanceScale_4x", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "TurnOffDistanceScale_8x", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitLODDistanceCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","LODDistance_Default","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","LODDistance_Enhanced","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "LODDistance_Default", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "LODDistance_Enhanced", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitAnisotropicFilteringCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_Off","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_2x","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_4x","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_8x","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","AnisotropicFiltering_16x","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "AnisotropicFiltering_Off", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "AnisotropicFiltering_2x", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "AnisotropicFiltering_4x", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "AnisotropicFiltering_8x", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "AnisotropicFiltering_16x", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitSMAACombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","SMAA_Disabled","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","SMAA_Enabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "SMAA_Disabled", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "SMAA_Enabled", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitVisionDOFCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","VisionDOF_Disabled","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","VisionDOF_Enabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "VisionDOF_Disabled", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "VisionDOF_Enabled", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitObjectDOFCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","ObjectDOF_Disabled","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","ObjectDOF_Enabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "ObjectDOF_Disabled", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "ObjectDOF_Enabled", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitSniperDOFCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","SniperDOF_Disabled","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","SniperDOF_Enabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "SniperDOF_Disabled", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "SniperDOF_Enabled", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitDisplayModeCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","DisplayMode_Fullscreen","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","DisplayMode_Windowed","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","DisplayMode_Borderless","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "DisplayMode_Fullscreen", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "DisplayMode_Windowed", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "DisplayMode_Borderless", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitHudAspectRatioCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","HudAspectRatio_Auto","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","HudAspectRatio_4_3","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","HudAspectRatio_16_9","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","HudAspectRatio_21_9","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "HudAspectRatio_Auto", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "HudAspectRatio_4_3", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "HudAspectRatio_16_9", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "HudAspectRatio_21_9", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitVSyncCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","VSync_Disabled","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","VSync_Enabled","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "VSync_Disabled", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "VSync_Enabled", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
 function InitPauseOnFocusLossCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Disable","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Graphics","PauseOnFocusLoss_Enable","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "PauseOnFocusLoss_Disable", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Graphics", "PauseOnFocusLoss_Enable", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
@@ -471,8 +471,8 @@ function Refresh()
     GO = class'Actor'.static.GetGameOptions();
     EPC = EPlayerController(GetPlayerOwner());
 
-	m_GammaScroll.Pos = Clamp(GO.Gamma,0,100); // Joshua - Set 99 clamp to be 100 instead for full 0.0 to 1.0 range
-	m_BrightnessScroll.Pos = Clamp(GO.Brightness,0,100); // Joshua - Set 99 clamp to be 100 instead for full 0.0 to 1.0 range
+	m_GammaScroll.Pos = Clamp(GO.Gamma, 0, 100); // Joshua - Set 99 clamp to be 100 instead for full 0.0 to 1.0 range
+	m_BrightnessScroll.Pos = Clamp(GO.Brightness, 0, 100); // Joshua - Set 99 clamp to be 100 instead for full 0.0 to 1.0 range
 
     // Joshua - Update value labels for scrollbars
     if (m_LGammaValue != None)
@@ -484,9 +484,9 @@ function Refresh()
         m_ComboMaxFPS.SetSelectedIndex(GetMaxFPSIndex(EPC.eGame.MaxFPS));
 
     m_ComboResolution.SetValue(GO.Resolution); // Joshua - Borderless runs at the monitor resolution, show the selected one
-    m_ComboShadowResolution.SetSelectedIndex(Clamp(GO.ShadowResolution,0,m_ComboShadowResolution.List.Items.Count() -1));
-    m_ComboShadow.SetSelectedIndex(Clamp(GO.ShadowLevel,0,m_ComboShadow.List.Items.Count() -1));
-    m_ComboEffectsQuality.SetSelectedIndex(Clamp(GO.EffectsQuality,0,m_ComboEffectsQuality.List.Items.Count() -1));
+    m_ComboShadowResolution.SetSelectedIndex(Clamp(GO.ShadowResolution, 0, m_ComboShadowResolution.List.Items.Count() - 1));
+    m_ComboShadow.SetSelectedIndex(Clamp(GO.ShadowLevel, 0, m_ComboShadow.List.Items.Count() - 1));
+    m_ComboEffectsQuality.SetSelectedIndex(Clamp(GO.EffectsQuality, 0, m_ComboEffectsQuality.List.Items.Count() - 1));
 
     if (m_ComboTurnOffDistanceScale != None && EPC != None)
         m_ComboTurnOffDistanceScale.SetSelectedIndex(Clamp(EPC.eGame.TurnOffDistanceScale, 0, m_ComboTurnOffDistanceScale.List.Items.Count() - 1));

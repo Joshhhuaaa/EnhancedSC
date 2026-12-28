@@ -10,7 +10,7 @@ var int WithSave;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -26,8 +26,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CamAVidPlayed =" @ CamAVidPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WithSave =" @ WithSave $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CamAVidPlayed =" @ CamAVidPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "WithSave =" @ WithSave $ "LINE_BREAK";
 
     return strOutput;
 }
@@ -65,11 +65,11 @@ OpenDoor01:
     AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0033L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_DOWN_MASK | KEY_INTERACTION_MASK, false);
     if (EchelonGameInfo(Level.Game).bNewDoorInteraction)
     {
-        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1006L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_DOWN_MASK | KEY_INTERACTION_MASK, FALSE);
+        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1006L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_DOWN_MASK | KEY_INTERACTION_MASK, false);
     }
     else
     {
-        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1007L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_DOWN_MASK | KEY_INTERACTION_MASK, FALSE);
+        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1007L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_DOWN_MASK | KEY_INTERACTION_MASK, false);
     }
     End();
 LockPick02:
@@ -78,29 +78,29 @@ LockPick02:
     {
         if (EchelonGameInfo(Level.Game).bNewDoorInteraction)
         {
-            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0004L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK, TRUE);
+            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0004L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK, true);
         }
         else
         {
-            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1001L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK | KEY_QUICK_MASK, FALSE);
-            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1005L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_FIRE_MASK, FALSE);
+            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1001L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK | KEY_QUICK_MASK, false);
+            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1005L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_FIRE_MASK, false);
         }
-        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1002L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, FALSE);
-        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1003L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, FALSE);
+        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1002L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, false);
+        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1003L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, false);
     }
     else
     {
         if (EchelonGameInfo(Level.Game).bNewDoorInteraction)
         {
-            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0004L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK, TRUE);
+            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0004L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK, true);
         }
         else
         {
-            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0001L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK | KEY_QUICK_MASK, FALSE);
-            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1005L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_FIRE_MASK, FALSE);
+            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0001L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK | KEY_QUICK_MASK, false);
+            AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_1005L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_FIRE_MASK, false);
         }
-        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0056L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, FALSE);
-        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0066L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK, TRUE);
+        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0056L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK | KEY_MOVE_UP_MASK | KEY_MOVE_DOWN_MASK | KEY_MOVE_LEFT_MASK | KEY_MOVE_RIGHT_MASK, false);
+        AddTrainingData(Localize("P_0_0_3_Training_T3_Desc", "Training_0066L", "Localization\\P_0_0_3_Training"), KEY_NONE_MASK, true);
     }
     End();
 Keypad03:

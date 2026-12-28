@@ -51,7 +51,7 @@ function InitAnims()
 function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, optional eReactionAnimGroup ReactionGroup)
 {
 	if (!bDrunk)
-		Super.GetReactionAnim(Anim, AnimB, BlendAlpha,ReactionGroup);
+		Super.GetReactionAnim(Anim, AnimB, BlendAlpha, ReactionGroup);
 }
 
 function name GetWeaponSelectAnim()

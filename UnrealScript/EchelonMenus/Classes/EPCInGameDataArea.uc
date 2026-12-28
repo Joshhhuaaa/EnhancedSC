@@ -38,7 +38,7 @@ function FillListBox()
     {
         L = EPCListBoxItem(m_ListBox.Items.Append(class'EPCListBoxItem'));
         L.m_Object = ERecon(Node.Data);
-        L.Caption  = Localize("Recon",ERecon(Node.Data).ReconName,"Localization\\HUD");
+        L.Caption  = Localize("Recon", ERecon(Node.Data).ReconName, "Localization\\HUD");
 
         Node = Node.NextNode;
     }

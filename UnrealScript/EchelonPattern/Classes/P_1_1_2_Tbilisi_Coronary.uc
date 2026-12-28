@@ -13,7 +13,7 @@ var int IntTwoPlayed;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -29,9 +29,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GrinkoGravyPlayed =" @ GrinkoGravyPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "IntOnePlayed =" @ IntOnePlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "IntTwoPlayed =" @ IntTwoPlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GrinkoGravyPlayed =" @ GrinkoGravyPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "IntOnePlayed =" @ IntOnePlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "IntTwoPlayed =" @ IntTwoPlayed $ "LINE_BREAK";
 
     return strOutput;
 }

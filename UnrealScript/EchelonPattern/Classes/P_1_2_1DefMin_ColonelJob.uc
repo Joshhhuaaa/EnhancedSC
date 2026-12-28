@@ -13,7 +13,7 @@ var int DoorUnlocked;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -47,8 +47,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ColAlert =" @ ColAlert $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DoorUnlocked =" @ DoorUnlocked $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ColAlert =" @ ColAlert $ "LINE_BREAK";
+    strOutput = strOutput @ "DoorUnlocked =" @ DoorUnlocked $ "LINE_BREAK";
 
     return strOutput;
 }

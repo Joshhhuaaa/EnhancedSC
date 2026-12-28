@@ -13,7 +13,7 @@ var int TruckBExploded;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -29,8 +29,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "TruckAExploded =" @ TruckAExploded $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TruckBExploded =" @ TruckBExploded $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TruckAExploded =" @ TruckAExploded $ "LINE_BREAK";
+    strOutput = strOutput @ "TruckBExploded =" @ TruckBExploded $ "LINE_BREAK";
 
     return strOutput;
 }

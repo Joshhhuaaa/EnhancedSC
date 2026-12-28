@@ -21,14 +21,14 @@ function PostBeginPlay()
 	{
 		// Validate Receiver
 		if (Receiver == None)
-			Log(self$" ERROR: EIRSensor should have a End");
+			Log(self $ " ERROR: EIRSensor should have a End");
 		else if (Receiver.SensorType != IRT_Receiver)
-			Log(self$" ERROR: EIRSensor Receiver's Type is not a IRT_Receiver");
+			Log(self $ " ERROR: EIRSensor Receiver's Type is not a IRT_Receiver");
 
 		// Create laser
 		Laser = spawn(class'EGameplayObject', self, , , Rotator(Receiver.Location - Location));
 		if (Laser == None)
-			Log(self$" ERROR: Can't create Laser for EIRSensor");
+			Log(self $ " ERROR: Can't create Laser for EIRSensor");
 		Laser.SetStaticMesh(StaticMesh'EGO_OBJ.GenObjGO.GO_Laser');
 		Laser.SetCollision(false);
 		Laser.bHidden		= true;
@@ -54,7 +54,7 @@ function UnTouch(Actor Other)
 */
 function AdjustScale(vector LaserEnd)
 {
-	Laser.SetDrawScale3D(((VSize(Location - LaserEnd) + 2.f) * Vect(1,0,0)) + DrawScale3D);
+	Laser.SetDrawScale3D(((VSize(Location - LaserEnd) + 2.f) * Vect(1, 0, 0)) + DrawScale3D);
 }
 
 // Should not call base EGameplayObject::Trigger

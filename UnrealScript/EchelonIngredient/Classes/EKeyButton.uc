@@ -53,7 +53,7 @@ state Pushed
 {
 	function BeginState()
 	{
-		SetRelativeLocation(RelativeOffset + Vect(-0.22,0,0));
+		SetRelativeLocation(RelativeOffset + Vect(-0.22, 0, 0));
 		SetTimer(0.2, false);
 	}
 

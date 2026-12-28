@@ -36,7 +36,7 @@ function Created()
     SetAcceptsFocus();
 
     m_TitleLabel = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_ITitleXPos, m_ITitleYPos, m_ISaveGameWidth, m_ITextHeight, self));
-    m_TitleLabel.SetLabelText(Localize("HUD","SAVE","Localization\\HUD"),TXT_CENTER);
+    m_TitleLabel.SetLabelText(Localize("HUD", "SAVE", "Localization\\HUD"), TXT_CENTER);
     m_TitleLabel.Font        = F_Normal;
     m_TitleLabel.TextColor   = m_EditBorderColor;
 
@@ -47,8 +47,8 @@ function Created()
 
     m_OKButton          = EPCTextButton(CreateControl(class'EPCTextButton', m_IOKXPos, m_IButtonsYPos, m_IButtonWidth, m_ITextHeight, self));
     m_CancelButton      = EPCTextButton(CreateControl(class'EPCTextButton', m_ICancelXPos, m_IButtonsYPos, m_IButtonWidth, m_ITextHeight, self));
-    m_OKButton.SetButtonText(Caps(Localize("MESSAGEBOX","OK","Localization\\HUD")),TXT_CENTER);
-    m_CancelButton.SetButtonText(Caps(Localize("MESSAGEBOX","CANCEL","Localization\\HUD")),TXT_CENTER);
+    m_OKButton.SetButtonText(Caps(Localize("MESSAGEBOX", "OK", "Localization\\HUD")), TXT_CENTER);
+    m_CancelButton.SetButtonText(Caps(Localize("MESSAGEBOX", "CANCEL", "Localization\\HUD")), TXT_CENTER);
 
 }
 
@@ -349,7 +349,7 @@ defaultproperties
     m_BGTexture=Texture'UWindow.WhiteTexture'
     m_SelectedButton=0
     m_SaveNameIndex=1
-    m_bControllerMode=false
+    m_bControllerMode=False
     m_initialDelay=0.5
     m_repeatRate=0.1
 }

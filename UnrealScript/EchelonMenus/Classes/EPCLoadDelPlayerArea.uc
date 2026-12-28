@@ -49,7 +49,7 @@ function Created()
     m_LDifficulty       = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IDifficultyXPos, m_IDifficultyYPos, m_IDifficultyWidth, m_IDifficultyHeight, self));
     m_LDifficultyValue  = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_IDifficultyXPos, m_IDifficultyYPos + m_IDifficultyYOffset, m_IDifficultyWidth, m_IDifficultyHeight, self));
 
-    m_LDifficulty.SetLabelText(Caps(Localize("HUD","DIFFICULTY","Localization\\HUD")),TXT_CENTER);
+    m_LDifficulty.SetLabelText(Caps(Localize("HUD", "DIFFICULTY", "Localization\\HUD")), TXT_CENTER);
     m_LDifficultyValue.Text = "";
 
     m_LDifficulty.Font          = F_Normal;
@@ -63,7 +63,7 @@ function Created()
     m_ListBox.Align     = TXT_CENTER;
 
     m_DeleteButton  = EPCTextButton(CreateControl(class'EPCTextButton', m_IDeleteXPos, m_IDeleteButtonYPos, m_IDeleteButtonWidth, m_IDeleteButtonHeight, self));
-    m_DeleteButton.SetButtonText(Caps(Localize("HUD","DELETEPROFILE","Localization\\HUD")) ,TXT_CENTER);
+    m_DeleteButton.SetButtonText(Caps(Localize("HUD", "DELETEPROFILE", "Localization\\HUD")), TXT_CENTER);
     m_DeleteButton.Font             = F_Normal;
 
     CreateRestartControls();
@@ -129,7 +129,7 @@ function FillListBox()
 
     for (i = 0; i < FileManager.m_pFileList.Length; i++)
     {
-        if (GetPlayerOwner().ConsoleCommand("LOADPROFILE Name="$FileManager.m_pFileList[i]) != "INVALID_PROFILE")
+        if (GetPlayerOwner().ConsoleCommand("LOADPROFILE Name=" $ FileManager.m_pFileList[i]) != "INVALID_PROFILE")
         {
             L = EPCListBoxItem(m_ListBox.Items.Append(class'EPCListBoxItem'));
             L.Caption = FileManager.m_pFileList[i];
@@ -203,7 +203,7 @@ function Notify(UWindowDialogControl C, byte E)
 
     if ((E == DE_Click) && (m_ListBox.SelectedItem != None))
     {
-        //log("m_ListBox.SelectedItem "@m_ListBox.SelectedItem);
+        //log("m_ListBox.SelectedItem " @ m_ListBox.SelectedItem);
 
         switch (C)
         {
@@ -211,7 +211,7 @@ function Notify(UWindowDialogControl C, byte E)
             m_LDifficultyValue.SetLabelText(EPCListBoxItem(m_ListBox.SelectedItem).HelpText, TXT_CENTER);
             break;
         case m_DeleteButton:
-            m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS","DELETEPROFILE","Localization\\HUD"), Localize("OPTIONS","DELETEPROFILEMESSAGE","Localization\\HUD"), MB_YesNo, MR_No, MR_No);
+            m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS", "DELETEPROFILE", "Localization\\HUD"), Localize("OPTIONS", "DELETEPROFILEMESSAGE", "Localization\\HUD"), MB_YesNo, MR_No, MR_No);
 
             break;
         case m_RestartButton:
@@ -264,7 +264,7 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
             // Joshua - Remember current index before deletion
             OldIndex = m_selectedIndex;
 
-            Path = "..\\Save\\"$EPCListBoxItem(m_ListBox.SelectedItem).Caption;
+            Path = "..\\Save\\" $ EPCListBoxItem(m_ListBox.SelectedItem).Caption;
             FileManager.DeleteDirectory(Path, true);
             FillListBox();
 
@@ -488,7 +488,7 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 function CreateRestartControls()
 {
     m_RestartButton = EPCTextButton(CreateControl(class'EPCTextButton', m_IRestartXPos, m_IRestartYPos, m_IRestartWidth, m_IRestartHeight, self));
-    m_RestartButton.SetButtonText(Caps(Localize("Common","RestartProgression","Localization\\Enhanced")), TXT_CENTER);
+    m_RestartButton.SetButtonText(Caps(Localize("Common", "RestartProgression", "Localization\\Enhanced")), TXT_CENTER);
     m_RestartButton.Font = F_Normal;
 
 }
@@ -532,8 +532,8 @@ function OpenRestartMode()
 
      // MR_Cancel gives the dialog focus and makes Enter harmless.
     m_RestartDialog = EPCRestartBox(m_RestartCW.CreateMessageBox(Self,
-        Localize("Common","RestartProgression","Localization\\Enhanced"),
-        Localize("Common","RestartProgressionMessage","Localization\\Enhanced"),
+        Localize("Common", "RestartProgression", "Localization\\Enhanced"),
+        Localize("Common", "RestartProgressionMessage", "Localization\\Enhanced"),
         MB_OKCancel, MR_Cancel, MR_Cancel));
 
     m_RestartDialog.SetupRestart(Name, m_restartDifficulty, m_bRestartPermadeath);

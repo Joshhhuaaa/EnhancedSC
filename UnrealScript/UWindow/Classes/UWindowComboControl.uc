@@ -199,7 +199,7 @@ function CloseUp()
 function DropDown()
 {
 	bListVisible = true;
-	EditBox.SetEditable(False);
+	EditBox.SetEditable(false);
 	List.ShowWindow();
 }
 

@@ -64,13 +64,13 @@ function PostBeginPlay()
 	}
 	else
 	{
-		Log(self@"Problem with opening direction");
+		Log(self @ "Problem with opening direction");
 	}
 
 	// Spawn knob
 	GetBoundingBox(min, max);
 	DoorPos  = Location;
-	DoorPos += KnobOffsetX * (Vect(1,0,0)>>Rotation);
+	DoorPos += KnobOffsetX * (Vect(1, 0, 0) >> Rotation);
 	DoorPos.Z += (min.Z + 90.f);
 
 	if (InitialState != 'BumpOpenTimed')
@@ -107,7 +107,7 @@ function PostBeginPlay()
 // Set AI vars
 function ResetNpcVars()
 {
-	//Log("NPC RESET TO"@IniFrontOpener@IniBackOpener);
+	//Log("NPC RESET TO" @ IniFrontOpener @ IniBackOpener);
 	AIFrontOpener = IniFrontOpener;
 	AIBackOpener = IniBackOpener;
 }
@@ -135,10 +135,10 @@ function SetInteraction(class<EInteractObject> ClassName)
 {
 	if (MyKnob.InteractionClass != None)
 	{
-		//Log("Changing interaction for door knob from "$myknob.interactionclass$" to "$classname);
+		//Log("Changing interaction for door knob from " $ myknob.interactionclass $ " to " $ classname);
 
 		if (MyKnob.Interaction == None)
-			Log(self$" Problem with my knob interaction");
+			Log(self $ " Problem with my knob interaction");
 
 		MyKnob.Interaction.Destroy();
 		MyKnob.InteractionClass	= ClassName;
@@ -154,13 +154,13 @@ function SetOpeningDirection(EPawn Pawn)
 {
 	if (GetPawnSide(Pawn) == ESide_Front)
 	{
-		//Log("Setting key[1] as Front"@Pawn);
+		//Log("Setting key[1] as Front" @ Pawn);
 		KeyRot[1] = FrontRotation;
 		KeyPos[1] = FrontPosition;
 	}
 	else
 	{
-		//Log("Setting key[1] as Back"@Pawn);
+		//Log("Setting key[1] as Back" @ Pawn);
 		KeyRot[1] = BackRotation;
 		KeyPos[1] = BackPosition;
 	}
@@ -238,7 +238,7 @@ function Bump(actor Other, optional int Pill)
 
 	if (Locked || !bClosed)
 	{
-		//Log(self$" is locked");
+		//Log(self $ " is locked");
 		return;
 	}
 
@@ -285,8 +285,8 @@ function OpenerTrigger(EDoorOpener Other, Pawn EventInstigator)
 //------------------------------------------------------------------------
 function bool CanDoTrigger(Actor Other, Pawn EventInstigator)
 {
-	//Log(self$" get triggered by"@other@EventInstigator@savedtrigger);
-	//Log("Opening["$bOpening$"] Closing["$bClosing$"] Closed["$bClosed$"] InUse["$bInUse$"]");
+	//Log(self $ " get triggered by" @ other @ EventInstigator @ savedtrigger);
+	//Log("Opening[" $ bOpening $ "] Closing[" $ bClosing $ "] Closed[" $ bClosed $ "] InUse[" $ bInUse $ "]");
 
 	// Make sure this is set here too
 	if (EAIPawn(SavedTrigger) != None)
@@ -360,7 +360,7 @@ function OpticCableAchievement()
 {
 	local EAchievement AchObj;
 
-	if(!bUsedOpticCable &&  (LinkedDoor == None || !LinkedDoor.bUsedOpticCable))
+	if (!bUsedOpticCable &&  (LinkedDoor == None || !LinkedDoor.bUsedOpticCable))
 	{
 		bUsedOpticCable = true;
 		if (LinkedDoor != None)

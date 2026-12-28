@@ -47,7 +47,7 @@ function PostBeginPlay()
 
 	for (i = 0; i < MaxMusicRequest; i++)
 	{
-		MusicR[i].RequestOwner=  None;
+		MusicR[i].RequestOwner =  None;
 		MusicR[i].RequestType = -1;
 	}
 
@@ -92,9 +92,9 @@ function SendMusicRequest(int _Type, bool _bPlay, Actor _Instigator, optional bo
 	local int RequestType;
 	local bool bInstigatorFound;
 
-	RequestType=-1;
+	RequestType = -1;
 
-	//log("SendMusicRequest    Type: "$_Type$"  Play: "$_bPlay$" Instigator: "$_Instigator);
+	//log("SendMusicRequest    Type: " $ _Type $ "  Play: " $ _bPlay $ " Instigator: " $ _Instigator);
 	//log(EPattern(_Instigator).Characters[1].Pawn);
 
 	if (_Instigator == None)
@@ -155,7 +155,7 @@ function SendMusicRequest(int _Type, bool _bPlay, Actor _Instigator, optional bo
 				{
 					bInstigatorFound = true;
 
-					MusicR[i].RequestOwner=  None;
+					MusicR[i].RequestOwner =  None;
 					MusicR[i].RequestType = -1;
 				}
 
@@ -163,7 +163,7 @@ function SendMusicRequest(int _Type, bool _bPlay, Actor _Instigator, optional bo
 			}
 		}
 
-		RequestType=-1;
+		RequestType = -1;
 
 		if (bInstigatorFound)
 		{
@@ -177,7 +177,7 @@ function SendMusicRequest(int _Type, bool _bPlay, Actor _Instigator, optional bo
 			}
 
 			CurrentOwner = _Instigator;
-			CurrentMusicType= RequestType;
+			CurrentMusicType = RequestType;
 			PlayPunch = !DontPlayPunch;
 		}
 	}

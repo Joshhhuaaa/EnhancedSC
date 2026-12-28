@@ -10,7 +10,7 @@ var int InitialTwo;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -35,8 +35,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Initial =" @ Initial $ "LINE_BREAK" ;
-    strOutput = strOutput @ "InitialTwo =" @ InitialTwo $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Initial =" @ Initial $ "LINE_BREAK";
+    strOutput = strOutput @ "InitialTwo =" @ InitialTwo $ "LINE_BREAK";
 
     return strOutput;
 }

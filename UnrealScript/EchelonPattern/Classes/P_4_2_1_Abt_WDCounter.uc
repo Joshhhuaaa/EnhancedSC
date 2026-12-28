@@ -12,7 +12,7 @@ var int U3dead;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -28,10 +28,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DeathCount1 =" @ DeathCount1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "U1dead =" @ U1dead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "U2dead =" @ U2dead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "U3dead =" @ U3dead $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DeathCount1 =" @ DeathCount1 $ "LINE_BREAK";
+    strOutput = strOutput @ "U1dead =" @ U1dead $ "LINE_BREAK";
+    strOutput = strOutput @ "U2dead =" @ U2dead $ "LINE_BREAK";
+    strOutput = strOutput @ "U3dead =" @ U3dead $ "LINE_BREAK";
 
     return strOutput;
 }

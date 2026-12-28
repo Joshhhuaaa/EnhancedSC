@@ -23,21 +23,21 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ChattyDone =" @ ChattyDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ConversationOver =" @ ConversationOver $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CopOut =" @ CopOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DickIsAlert =" @ DickIsAlert $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DickIsTeled =" @ DickIsTeled $ "LINE_BREAK" ;
-    strOutput = strOutput @ "InWelcome =" @ InWelcome $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LambertTalks =" @ LambertTalks $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MichWentHiding =" @ MichWentHiding $ "LINE_BREAK" ;
-    strOutput = strOutput @ "mitchcomp =" @ mitchcomp $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MitchReachSmoke =" @ MitchReachSmoke $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MitchThere =" @ MitchThere $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ordertokidnap =" @ ordertokidnap $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PutINafterWelcome =" @ PutINafterWelcome $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamThere =" @ SamThere $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WelcomeDone =" @ WelcomeDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ChattyDone =" @ ChattyDone $ "LINE_BREAK";
+    strOutput = strOutput @ "ConversationOver =" @ ConversationOver $ "LINE_BREAK";
+    strOutput = strOutput @ "CopOut =" @ CopOut $ "LINE_BREAK";
+    strOutput = strOutput @ "DickIsAlert =" @ DickIsAlert $ "LINE_BREAK";
+    strOutput = strOutput @ "DickIsTeled =" @ DickIsTeled $ "LINE_BREAK";
+    strOutput = strOutput @ "InWelcome =" @ InWelcome $ "LINE_BREAK";
+    strOutput = strOutput @ "LambertTalks =" @ LambertTalks $ "LINE_BREAK";
+    strOutput = strOutput @ "MichWentHiding =" @ MichWentHiding $ "LINE_BREAK";
+    strOutput = strOutput @ "mitchcomp =" @ mitchcomp $ "LINE_BREAK";
+    strOutput = strOutput @ "MitchReachSmoke =" @ MitchReachSmoke $ "LINE_BREAK";
+    strOutput = strOutput @ "MitchThere =" @ MitchThere $ "LINE_BREAK";
+    strOutput = strOutput @ "ordertokidnap =" @ ordertokidnap $ "LINE_BREAK";
+    strOutput = strOutput @ "PutINafterWelcome =" @ PutINafterWelcome $ "LINE_BREAK";
+    strOutput = strOutput @ "SamThere =" @ SamThere $ "LINE_BREAK";
+    strOutput = strOutput @ "WelcomeDone =" @ WelcomeDone $ "LINE_BREAK";
 
     return strOutput;
 }

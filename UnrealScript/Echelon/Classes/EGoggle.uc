@@ -17,7 +17,7 @@ function PostBeginPlay()
 
 	Epc = EPlayerController(Owner);
 	if (Epc == None)
-		Log(self$" ERROR: Goggle owner is not a PlayerController.");
+		Log(self $ " ERROR: Goggle owner is not a PlayerController.");
 
 	SetBase(Epc.ePawn);
 	CurrentMode = REN_DynLight;
@@ -25,7 +25,7 @@ function PostBeginPlay()
 
 function Activate()
 {
-	//Log("Activating"@CurrentMode);
+	//Log("Activating" @ CurrentMode);
 	Epc.SetCameraMode(Epc, CurrentMode);
 
 	if (CurrentMode == REN_ThermalVision)
@@ -72,12 +72,12 @@ function bool ForceGoggleUp()
 
 	if (Epc.CanSwitchGoggleManually())
 	{
-		Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL,true);
+		Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0', 0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL, true);
 		Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.3);
 	}
 	else
 	{
-		Epc.ePawn.BlendAnimOverCurrent('Goglstaldn2',0, 'B Head',/*rate*/,/*tween*/,Epc.ePawn.PERSONALITYCHANNEL, true);
+		Epc.ePawn.BlendAnimOverCurrent('Goglstaldn2', 0, 'B Head',/*rate*/,/*tween*/, Epc.ePawn.PERSONALITYCHANNEL, true);
 		Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.15);
 	}
 
@@ -92,7 +92,7 @@ auto state GoggleUp
 {
 	function SwitchGoggle(int NewRenderingMode)
 	{
-		//Log("GoggleUp SwitchGoggle to "$NewRenderingMode);
+		//Log("GoggleUp SwitchGoggle to " $ NewRenderingMode);
 		// change to new mode
 		CurrentMode = NewRenderingMode;
 
@@ -105,12 +105,12 @@ auto state GoggleUp
 		//Log("Play anim goggle down");
 		if (Epc.CanSwitchGoggleManually())
 		{
-			Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL);
+			Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0', 0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL);
 			Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.3);
 		}
 		else
 		{
-			Epc.ePawn.BlendAnimOverCurrent('Goglstaldn2',0, 'B Head',/*rate*/,/*tween*/,Epc.ePawn.PERSONALITYCHANNEL);
+			Epc.ePawn.BlendAnimOverCurrent('Goglstaldn2', 0, 'B Head',/*rate*/,/*tween*/, Epc.ePawn.PERSONALITYCHANNEL);
 			Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.15);
 		}
 	}
@@ -122,7 +122,7 @@ auto state GoggleUp
 
 	function Up()
 	{
-		//Log("GoggleUp Up()"@CurrentMode);
+		//Log("GoggleUp Up()" @ CurrentMode);
 		if (CurrentMode != REN_DynLight)
 			GotoState('GoggleDown');
 	}
@@ -139,7 +139,7 @@ state GoggleDown
 			speed = 10;
 
 		// move goggle bone down on the eyes
-		Epc.ePawn.SetBoneRotation('BGoggles',Rot(0,0,-5400), , speed, , 0.01);
+		Epc.ePawn.SetBoneRotation('BGoggles', Rot(0, 0, -5400), , speed, , 0.01);
 	}
 
 	function EndState()
@@ -151,13 +151,13 @@ state GoggleDown
 			speed = 30;
 
 		// move goggles up on the head
-		Epc.ePawn.SetBoneRotation('BGoggles',Rot(0,0,-5400), , , speed,1);
+		Epc.ePawn.SetBoneRotation('BGoggles', Rot(0, 0, -5400), , , speed, 1);
 	}
 
 	function SwitchGoggle(int NewRenderingMode)
 	{
 		local int PrevMode;
-		//Log("GoggleDown SwitchGoggle to "$NewRenderingMode);
+		//Log("GoggleDown SwitchGoggle to " $ NewRenderingMode);
 
 		// change to new mode
 		PrevMode = CurrentMode;
@@ -171,12 +171,12 @@ state GoggleDown
 			//Log("Play anim goggle up");
 			if (Epc.CanSwitchGoggleManually())
 			{
-				Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0',0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL,true);
+				Epc.ePawn.BlendAnimOverCurrent('Goglcraldn0', 0, 'B L Clavicle', , , Epc.ePawn.PERSONALITYCHANNEL, true);
 				Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.3);
 			}
 			else
 			{
-				Epc.ePawn.BlendAnimOverCurrent('Goglstaldn2',0, 'B Head',/*rate*/,/*tween*/,Epc.ePawn.PERSONALITYCHANNEL, true);
+				Epc.ePawn.BlendAnimOverCurrent('Goglstaldn2', 0, 'B Head',/*rate*/,/*tween*/, Epc.ePawn.PERSONALITYCHANNEL, true);
 				Epc.ePawn.AnimBlendToAlpha(Epc.ePawn.PERSONALITYCHANNEL, 1, 0.15);
 			}
 		}
@@ -191,7 +191,7 @@ state GoggleDown
 
 	function Down()
 	{
-		//Log("GoggleDown Down()"@CurrentMode);
+		//Log("GoggleDown Down()" @ CurrentMode);
 		// switch to new mode, if is coming from Up, will be new rendering, else, will be 0
 		Activate();
 

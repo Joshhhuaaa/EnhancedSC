@@ -73,9 +73,9 @@ function SetInteractLocation(Pawn InteractPawn)
 	MovePos.Z	= InteractEPawn.Location.Z;
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
-	InteractEPawn.m_orientationEnd	= Rotator(Y) + YawAligner * Rot(0,1,0);
+	InteractEPawn.m_orientationEnd	= Rotator(Y) + YawAligner * Rot(0, 1, 0);
 }
 
 defaultproperties

@@ -16,7 +16,7 @@ var int TimerStarted;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -53,12 +53,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "HeardOnce =" @ HeardOnce $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HeardThrice =" @ HeardThrice $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HeardTwice =" @ HeardTwice $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MasseKilled =" @ MasseKilled $ "LINE_BREAK" ;
-    strOutput = strOutput @ "StopHearing =" @ StopHearing $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TimerStarted =" @ TimerStarted $ "LINE_BREAK" ;
+    strOutput = strOutput @ "HeardOnce =" @ HeardOnce $ "LINE_BREAK";
+    strOutput = strOutput @ "HeardThrice =" @ HeardThrice $ "LINE_BREAK";
+    strOutput = strOutput @ "HeardTwice =" @ HeardTwice $ "LINE_BREAK";
+    strOutput = strOutput @ "MasseKilled =" @ MasseKilled $ "LINE_BREAK";
+    strOutput = strOutput @ "StopHearing =" @ StopHearing $ "LINE_BREAK";
+    strOutput = strOutput @ "TimerStarted =" @ TimerStarted $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -11,9 +11,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BobrovHadTalk =" @ BobrovHadTalk $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DropGGpass1 =" @ DropGGpass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TVactifYN =" @ TVactifYN $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BobrovHadTalk =" @ BobrovHadTalk $ "LINE_BREAK";
+    strOutput = strOutput @ "DropGGpass1 =" @ DropGGpass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "TVactifYN =" @ TVactifYN $ "LINE_BREAK";
 
     return strOutput;
 }

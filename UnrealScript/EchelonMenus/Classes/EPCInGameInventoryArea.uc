@@ -25,7 +25,7 @@ var INT             m_ISelectedItem;
 
 var BOOL            m_bGadgetVideoIsPlaying;
 
-var INT             m_IXVideoPos,m_IYVideoPos,m_IVideoWidth,m_IXVideoHeight;
+var INT             m_IXVideoPos, m_IYVideoPos, m_IVideoWidth, m_IXVideoHeight;
 
 
 var   EPCVScrollBar     m_ScrollBar;
@@ -73,9 +73,9 @@ function Created()
     m_InventoryButtons[2].m_bHideWhenDisabled = true;
     m_InventoryButtons[3].m_bHideWhenDisabled = true;
 
-    m_sc20kButton.SetButtonText(Caps(Localize("HUD",   "FN2000","Localization\\HUD"))        ,TXT_CENTER);
-    m_GadgetsButton.SetButtonText(Caps(Localize("HUD", "GADGETS","Localization\\HUD"))       ,TXT_CENTER);
-    m_ItemsButton.SetButtonText(Caps(Localize("HUD",   "ITEMS","Localization\\HUD"))         ,TXT_CENTER);
+    m_sc20kButton.SetButtonText(Caps(Localize("HUD",   "FN2000", "Localization\\HUD")), TXT_CENTER);
+    m_GadgetsButton.SetButtonText(Caps(Localize("HUD", "GADGETS", "Localization\\HUD")), TXT_CENTER);
+    m_ItemsButton.SetButtonText(Caps(Localize("HUD",   "ITEMS", "Localization\\HUD")), TXT_CENTER);
 
     m_ArrowLeftButton.SetupTextures(EchelonLevelInfo(GetLevel()).TICON.inv_fleche_icones, EchelonLevelInfo(GetLevel()).TICON);
     m_ArrowRightButton.m_bInvertHorizontalCoord = true;
@@ -108,25 +108,25 @@ function Paint(Canvas C, FLOAT X, FLOAT Y)
         if (m_INbScroll > m_INbLinesDisplayed)
         {
             m_ScrollBar.ShowWindow();
-            m_ScrollBar.SetRange(0, m_INbScroll,m_INbLinesDisplayed);
+            m_ScrollBar.SetRange(0, m_INbScroll, m_INbLinesDisplayed);
         }
         else
             m_ScrollBar.HideWindow();
 
-        m_BInitScrollBar= false;
+        m_BInitScrollBar = false;
     }
 }
 
 function MouseWheelDown(FLOAT X, FLOAT Y)
 {
     if ((m_ScrollBar != None) && (Y >= m_ScrollBar.WinTop))
-	    m_ScrollBar.MouseWheelDown(X,Y);
+	    m_ScrollBar.MouseWheelDown(X, Y);
 }
 
 function MouseWheelUp(FLOAT X, FLOAT Y)
 {
     if ((m_ScrollBar != None) && (Y >= m_ScrollBar.WinTop))
-        m_ScrollBar.MouseWheelUp(X,Y);
+        m_ScrollBar.MouseWheelUp(X, Y);
 }
 
 
@@ -154,10 +154,10 @@ function Notify(UWindowDialogControl C, byte E)
             ChangeMenuSection(EPCTextButton(C));
             break;
         case m_ArrowLeftButton:
-            SetupInventory(m_InventoryButtons[0].m_iButtonID  -1);
+            SetupInventory(m_InventoryButtons[0].m_iButtonID  - 1);
             break;
         case m_ArrowRightButton:
-            SetupInventory(m_InventoryButtons[0].m_iButtonID  +1);
+            SetupInventory(m_InventoryButtons[0].m_iButtonID  + 1);
             break;
         case m_InventoryButtons[0]:
         case m_InventoryButtons[1]:
@@ -227,7 +227,7 @@ function SetCurrentItem(INT currentItem)
         // Start the new one
         C.m_bLoopVideo = true;
         C.VideoOpen(Item.ItemVideoName, 0, false, false);
-        C.VideoPlay(m_IXVideoPos,m_IYVideoPos,0);
+        C.VideoPlay(m_IXVideoPos, m_IYVideoPos, 0);
 
         m_bGadgetVideoIsPlaying = true;
     }
@@ -322,9 +322,9 @@ function SetupButtons(INT _StartPos, INT _MaxElements)
            Item = EpcInventory.GetItemInCategory(m_CurrentCategory, i + 1);
 
            if (i == m_ISelectedItem)
-               m_InventoryButtons[j].m_bSelected= true;
+               m_InventoryButtons[j].m_bSelected = true;
            else
-               m_InventoryButtons[j].m_bSelected= false;
+               m_InventoryButtons[j].m_bSelected = false;
 
            m_InventoryButtons[j].SetupTextures(Item.InventoryTex, EchelonLevelInfo(GetLevel()).TICON);
            m_InventoryButtons[j].m_iButtonID = i;

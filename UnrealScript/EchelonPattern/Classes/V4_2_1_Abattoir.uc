@@ -14,12 +14,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadySwitched =" @ AlreadySwitched $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RoofLightPass =" @ RoofLightPass $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Room1Pass1 =" @ Room1Pass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpetzOnRoof =" @ SpetzOnRoof $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SwitchActive =" @ SwitchActive $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TowerTeleported =" @ TowerTeleported $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadySwitched =" @ AlreadySwitched $ "LINE_BREAK";
+    strOutput = strOutput @ "RoofLightPass =" @ RoofLightPass $ "LINE_BREAK";
+    strOutput = strOutput @ "Room1Pass1 =" @ Room1Pass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "SpetzOnRoof =" @ SpetzOnRoof $ "LINE_BREAK";
+    strOutput = strOutput @ "SwitchActive =" @ SwitchActive $ "LINE_BREAK";
+    strOutput = strOutput @ "TowerTeleported =" @ TowerTeleported $ "LINE_BREAK";
 
     return strOutput;
 }

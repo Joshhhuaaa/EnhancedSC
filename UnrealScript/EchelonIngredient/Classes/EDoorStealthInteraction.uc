@@ -168,24 +168,24 @@ function PostInteract(Controller Instigator)
 		{
 			if (!bInterrupted)
 			{
-				MyDoor.GotoState('TriggerOpenTimed','Open');
-				Instigator.GotoState(,'OpenDoor');
+				MyDoor.GotoState('TriggerOpenTimed', 'Open');
+				Instigator.GotoState(, 'OpenDoor');
 			}
 			else
 			{
-				Instigator.GotoState(,'InterruptOpening');
+				Instigator.GotoState(, 'InterruptOpening');
 			}
 		}
 		// Interruption while trying to open door
 		else if (bInterrupted)
 		{
-			Instigator.GotoState(,'InterruptStealth');
+			Instigator.GotoState(, 'InterruptStealth');
 		}
 		// Wanna close it .. check for interruption
 		else
 		{
-			MyDoor.GotoState('TriggerOpenTimed','Close');
-			Instigator.GotoState(,'CloseDoor');
+			MyDoor.GotoState('TriggerOpenTimed', 'Close');
+			Instigator.GotoState(, 'CloseDoor');
 		}
 	}
 }
@@ -198,24 +198,24 @@ function KeyEvent(String Key, EInputAction Action, FLOAT Delta, optional bool bA
 
 	switch (Key)
 	{
-	case "Neutral" :
+	case "Neutral":
 		if (StillMoving) break;
 		bStoppedPushing = true;
 		break;
 
-	case "Forward" :
+	case "Forward":
 		if (StillMoving) break;
 		bStealthOpenDoor = true;
 		PostInteract(ActiveController);
 		break;
 
-	case "Backward" :
+	case "Backward":
 		if (StillMoving || !bStoppedPushing) break;
 		bStealthOpenDoor = false;
 		PostInteract(ActiveController);
 		break;
 
-	case "Interrupted" :
+	case "Interrupted":
 		bInterrupted = true;
 		PostInteract(ActiveController);
 		break;
@@ -256,7 +256,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 	else
 	{
-		if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+		if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
 		{
 			HitLocation.Z += InteractEPawn.CollisionHeight;
 			MovePos = HitLocation;
@@ -264,7 +264,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
 	InteractEPawn.m_orientationEnd	= Rotator(Y);
 }

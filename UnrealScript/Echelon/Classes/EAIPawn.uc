@@ -24,9 +24,9 @@ function PostBeginPlay()
 
 	RandomizedAnimRate = 0.97f + RandRange(0.0f, 0.06f);
 
-	//log(Tag @ " / " @ Name @ ":" @ RandomizedAnimRate,,LAICONTROLLER);
+	//log(Tag @ " / " @ Name @ ":" @ RandomizedAnimRate, , LAICONTROLLER);
 
-	SetIKFade(1.666f,1.666f);		// set ik fade for AimAt
+	SetIKFade(1.666f, 1.666f);		// set ik fade for AimAt
 
 	// link animation packages
 
@@ -116,7 +116,7 @@ function InitAnims()
 {
 	// fill most anim reference's w/ dummy names so if something is called w/out being set,
 	// we know which animation is missing
-	//plog("************************* InitAnims ******************************* PAWN: "$self);
+	//plog("************************* InitAnims ******************************* PAWN: " $ self);
 
 	AWaitCrouch					= 'AWaitCrouch';
 	AJumpStart					= 'AJumpStart';
@@ -306,7 +306,7 @@ function SwitchAnims()
 
 	switch (lmoveflag)
 	{
-		case MOVE_Sit :
+		case MOVE_Sit:
 
 			bWantsToCrouch = false;
 
@@ -338,8 +338,8 @@ function SwitchAnims()
 
 			break;
 
-		case MOVE_CrouchJog :
-		case MOVE_CrouchWalk :
+		case MOVE_CrouchJog:
+		case MOVE_CrouchWalk:
 
 			// CROUCHED ANIMS
 
@@ -361,7 +361,7 @@ function SwitchAnims()
 			// anims switched on weapon stance, crouch vs uncrouch
 			switch (WeaponStance)
 			{
-				case 0 :
+				case 0:
 
 					ADamageHeadShotForward		= 'PainCrAlCf0';
 					ADamageHeadShotBack			= 'PainCrAlCb0';
@@ -382,7 +382,7 @@ function SwitchAnims()
 
 					break;
 
-				case 1 :
+				case 1:
 
 					ADamageHeadShotForward		= 'PainCrAlCf1';
 					ADamageHeadShotBack			= 'PainCrAlCb1';
@@ -403,7 +403,7 @@ function SwitchAnims()
 
 					break;
 
-				case 2 :
+				case 2:
 
 					ADamageHeadShotForward		= 'PainCrAlCf2';
 					ADamageHeadShotBack			= 'PainCrAlCb2';
@@ -428,7 +428,7 @@ function SwitchAnims()
 			break;
 
 
-		default :
+		default:
 
 			// UNCROUCHED ANIMS
 
@@ -450,7 +450,7 @@ function SwitchAnims()
 			// damage anims switched on weapon stance
 			switch (WeaponStance)
 			{
-				case 0 :
+				case 0:
 
 					ADamageHeadShotForward		= 'PainStAlCf0';
 					ADamageHeadShotBack			= 'PainStAlCb0';
@@ -471,7 +471,7 @@ function SwitchAnims()
 
 					break;
 
-				case 1 :
+				case 1:
 
 
 					ADamageHeadShotForward		= 'PainStAlCf1';
@@ -493,7 +493,7 @@ function SwitchAnims()
 
 					break;
 
-				case 2 :
+				case 2:
 
 					ADamageHeadShotForward		= 'PainStAlCf2';
 					ADamageHeadShotBack			= 'PainStAlCb2';
@@ -527,26 +527,26 @@ function SwitchAnims()
 
 	switch (lmoveflag)
 	{
-		case MOVE_WalkRelaxed :
-		case MOVE_WalkNormal :
-		case MOVE_WalkAlert :
-		case MOVE_Search :
-		case MOVE_Snipe :
-		case MOVE_CrouchWalk :
+		case MOVE_WalkRelaxed:
+		case MOVE_WalkNormal:
+		case MOVE_WalkAlert:
+		case MOVE_Search:
+		case MOVE_Snipe:
+		case MOVE_CrouchWalk:
 
 			SoundWalkingRatio = 0.60;
 			break;
 
-		case MOVE_JogAlert :
-		case MOVE_JogNoWeapon :
-		case MOVE_CrouchJog :
+		case MOVE_JogAlert:
+		case MOVE_JogNoWeapon:
+		case MOVE_CrouchJog:
 
 			SoundWalkingRatio = 1.0;
 			break;
 
 
 		// DesignerWalk is a special case -- reset most references and return
-		case MOVE_DesignerWalk :
+		case MOVE_DesignerWalk:
 			bNoBlending = true;
 
 			AWaitIn							= '';
@@ -579,7 +579,7 @@ function SwitchAnims()
 
 	/*	switch (lmoveflag)
 		{
-			case MOVE_WalkRelaxed :
+			case MOVE_WalkRelaxed:
 
 			if (bSleeping)
 			{
@@ -594,14 +594,14 @@ function SwitchAnims()
 			}
 			break;
 
-			case MOVE_Search :
-			case MOVE_WalkNormal :
-			case MOVE_WalkAlert :
-			case MOVE_Snipe :
-			case MOVE_JogAlert :
-			case MOVE_JogNoWeapon :
-			case MOVE_CrouchWalk :
-			case MOVE_CrouchJog :
+			case MOVE_Search:
+			case MOVE_WalkNormal:
+			case MOVE_WalkAlert:
+			case MOVE_Snipe:
+			case MOVE_JogAlert:
+			case MOVE_JogNoWeapon:
+			case MOVE_CrouchWalk:
+			case MOVE_CrouchJog:
 
 
 			if (bSleeping)
@@ -630,7 +630,7 @@ function SwitchAnims()
 	{
 		// no weapon :
 
-		case 0 :
+		case 0:
 
 			AReload						= '';
 			AReloadCrouch				= '';
@@ -649,7 +649,7 @@ function SwitchAnims()
 
 			switch (lmoveflag)
 			{
-				case MOVE_WalkRelaxed :
+				case MOVE_WalkRelaxed:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -668,10 +668,10 @@ function SwitchAnims()
 					break;
 
 
-				case MOVE_Search :
-				case MOVE_WalkNormal :
-				case MOVE_WalkAlert :
-				case MOVE_Snipe :
+				case MOVE_Search:
+				case MOVE_WalkNormal:
+				case MOVE_WalkAlert:
+				case MOVE_Snipe:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -688,8 +688,8 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_JogAlert :
-				case MOVE_JogNoWeapon :
+				case MOVE_JogAlert:
+				case MOVE_JogNoWeapon:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -706,7 +706,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchWalk :
+				case MOVE_CrouchWalk:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -724,7 +724,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchJog :
+				case MOVE_CrouchJog:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -748,7 +748,7 @@ function SwitchAnims()
 
 		// one handed weapon :
 
-		case 1 :
+		case 1:
 
 			AReload						= 'ReloStAlNt1';
 			AReloadCrouch				= 'ReloCrAlNt1';
@@ -767,7 +767,7 @@ function SwitchAnims()
 
 			switch (lmoveflag)
 			{
-				case MOVE_WalkRelaxed :
+				case MOVE_WalkRelaxed:
 
 					// Walk Relaxed ==> gun away
 
@@ -791,7 +791,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_WalkNormal :
+				case MOVE_WalkNormal:
 
 
 					AWaitIn							= '';
@@ -815,9 +815,9 @@ function SwitchAnims()
 					break;
 
 
-				case MOVE_WalkAlert :
-				case MOVE_Search :
-				case MOVE_Snipe :
+				case MOVE_WalkAlert:
+				case MOVE_Search:
+				case MOVE_Snipe:
 
 					// wait alert / walk alert animations both have gun out
 
@@ -844,7 +844,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_JogAlert :
+				case MOVE_JogAlert:
 				case MOVE_JogNoWeapon:
 
 					AWaitIn							= '';
@@ -870,7 +870,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchWalk :
+				case MOVE_CrouchWalk:
 
 					//AWaitIn							= 'DrawCrAlSb1';
 					//AWaitOut						= 'DrawCrAlSe1';
@@ -892,7 +892,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchJog :
+				case MOVE_CrouchJog:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -924,7 +924,7 @@ function SwitchAnims()
 
 		// two handed weapon :
 
-		case 2 :
+		case 2:
 
 			AReload						= 'ReloStAlNt2';
 			AReloadCrouch				= 'ReloCrAlNt2';
@@ -943,12 +943,12 @@ function SwitchAnims()
 
 			switch (lmoveflag)
 			{
-				case MOVE_NotSpecified :
+				case MOVE_NotSpecified:
 
 					Log("SwitchAnims called with MOVE_NotSpecified -- using MOVE_WalkRelaxed and forcing BaseMoveFlags.");
 					BaseMoveFlags = MOVE_WalkRelaxed;
 
-				case MOVE_WalkRelaxed :				// note : MOVE_WalkRelaxed ==> s_Default
+				case MOVE_WalkRelaxed:              // note : MOVE_WalkRelaxed ==> s_Default
 
 					// Walk Relaxed ==> gun away
 
@@ -1028,8 +1028,8 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_JogAlert :
-				case MOVE_JogNoWeapon :
+				case MOVE_JogAlert:
+				case MOVE_JogNoWeapon:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -1051,7 +1051,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchWalk :
+				case MOVE_CrouchWalk:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -1073,7 +1073,7 @@ function SwitchAnims()
 
 					break;
 
-				case MOVE_CrouchJog :
+				case MOVE_CrouchJog:
 
 					AWaitIn							= '';
 					AWaitOut						= '';
@@ -1102,9 +1102,9 @@ function SwitchAnims()
 function PlayReload(optional bool upperOnly, optional bool bigTween)
 {
 	if (!bIsCrouched)
-		BlendAnimOverCurrent(AReload, 1, UpperBodyBoneName,1.0,0.2);
+		BlendAnimOverCurrent(AReload, 1, UpperBodyBoneName, 1.0, 0.2);
 	else
-		BlendAnimOverCurrent(AReloadCrouch, 1, UpperBodyBoneName,1.0,0.2);
+		BlendAnimOverCurrent(AReloadCrouch, 1, UpperBodyBoneName, 1.0, 0.2);
 }
 
 //---------------------------------------[David Kalina - 25 Mar 2002]-----
@@ -1123,52 +1123,52 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 	switch (WeaponStance)
 	{
-		case 0 :
+		case 0:
 			switch (ReactionGroup)
 			{
 
 				// STRAIGHT UP REACTION ANIMS
-				case REACT_ImmediateThreat :
+				case REACT_ImmediateThreat:
 					Anim		= 'ReacStNmBB0';
 					break;
 
-				case REACT_MovingObject :
+				case REACT_MovingObject:
 					Anim		= 'LookStNmFd0';
 					break;
 
-				case REACT_BrokenObject :
+				case REACT_BrokenObject:
 					Anim		= 'LookStNmDn0';
 					break;
 
-				case REACT_SeeUnknownPerson :
+				case REACT_SeeUnknownPerson:
 					Anim		= 'LookStNmFd0';
 					break;
 
-				case REACT_SeeGrenade :
+				case REACT_SeeGrenade:
 					break;
 
-				case REACT_Blinded :
+				case REACT_Blinded:
 					Anim		= 'FlshStAlBg0';
 					break;
 
-				case REACT_SearchFailed :
+				case REACT_SearchFailed:
 					Anim		= 'ReacStNmAA0';
 					break;
 
-				case REACT_SeeInterrogation :
+				case REACT_SeeInterrogation:
 					Anim		= 'SignStAlFd0';
 					break;
 
-				case REACT_Surprised :
+				case REACT_Surprised:
 					Anim		= 'ReacStNmZZ0';
 					break;
 
-				case REACT_AboutToDie :
+				case REACT_AboutToDie:
                     Anim        = 'PrsoCrALAA0';
 					break;
 
 				// BLENDED REACTIONS
-				case REACT_CuriousNoise :
+				case REACT_CuriousNoise:
 
 					Anim		= 'ReacStNmFd0';
 					AnimB		= 'ReacStAlFd0';
@@ -1176,20 +1176,20 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_CuriousObject :
+				case REACT_CuriousObject:
 
 					Anim		= 'ReacStNmFd0';
 					AnimB		= 'ReacStAlFd0';
 					BlendAlpha  = 0.0f;
 					break;
 
-				case REACT_SeeLightsOut :
+				case REACT_SeeLightsOut:
 					Anim		= 'ReacStNmFd0';
 					AnimB		= 'ReacStAlFd0';
 					BlendAlpha  = 0.35f;
 					break;
 
-				case REACT_AlarmingNoise :
+				case REACT_AlarmingNoise:
 
 					Anim		= 'ReacStNmFd0';
 					AnimB		= 'ReacStAlFd0';
@@ -1197,13 +1197,13 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_SeeWallMine :
+				case REACT_SeeWallMine:
 					Anim		= 'ReacStNmFd0';
 					AnimB		= 'ReacStAlFd0';
 					BlendAlpha  = 0.75f;
 					break;
 
-				case REACT_DistantThreat :
+				case REACT_DistantThreat:
 
 					Anim		= 'ReacStNmFd0';
 					AnimB		= 'ReacStAlFd0';
@@ -1211,7 +1211,7 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_SeeBody :
+				case REACT_SeeBody:
 					Anim		= 'ReacStNmFd0';
 					AnimB		= 'ReacStAlFd0';
 					BlendAlpha  = 1.0f;
@@ -1222,53 +1222,53 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 			break;
 
 
-		case 1 :
+		case 1:
 
 			switch (ReactionGroup)
 			{
 
 				// STRAIGHT UP REACTION ANIMS
-				case REACT_ImmediateThreat :
+				case REACT_ImmediateThreat:
 					Anim		= 'ReacStNmBB1';
 					break;
 
-				case REACT_MovingObject :
+				case REACT_MovingObject:
 					Anim		= 'LookStNmFd1';
 					break;
 
-				case REACT_BrokenObject :
+				case REACT_BrokenObject:
 					Anim		= 'LookStNmDn1';
 					break;
 
-				case REACT_SeeUnknownPerson :
+				case REACT_SeeUnknownPerson:
 					Anim		= 'LookStNmFd1';
 					break;
 
-				case REACT_SeeGrenade :
+				case REACT_SeeGrenade:
 					break;
 
-				case REACT_Blinded :
+				case REACT_Blinded:
 					Anim		= 'FlshStAlBg1';
 					break;
 
-				case REACT_SearchFailed :
+				case REACT_SearchFailed:
 					Anim		= 'ReacStNmAA1';
 					break;
 
-				case REACT_SeeInterrogation :
+				case REACT_SeeInterrogation:
 					Anim		= 'SignStAlFd1';
 					break;
 
-				case REACT_Surprised :
+				case REACT_Surprised:
 					Anim		= 'ReacStNmZZ1';
 					break;
 
-				case REACT_AboutToDie :
+				case REACT_AboutToDie:
                     Anim        = 'PrsoCrALAA1';
 					break;
 
 				// BLENDED REACTIONS
-				case REACT_CuriousNoise :
+				case REACT_CuriousNoise:
 
 					Anim		= 'ReacStNmFd1';
 					AnimB		= 'ReacStAlFd1';
@@ -1276,20 +1276,20 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_CuriousObject :
+				case REACT_CuriousObject:
 
 					Anim		= 'ReacStNmFd1';
 					AnimB		= 'ReacStAlFd1';
 					BlendAlpha  = 0.0f;
 					break;
 
-				case REACT_SeeLightsOut :
+				case REACT_SeeLightsOut:
 					Anim		= 'ReacStNmFd1';
 					AnimB		= 'ReacStAlFd1';
 					BlendAlpha  = 0.35f;
 					break;
 
-				case REACT_AlarmingNoise :
+				case REACT_AlarmingNoise:
 
 					Anim		= 'ReacStNmFd1';
 					AnimB		= 'ReacStAlFd1';
@@ -1297,13 +1297,13 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_SeeWallMine :
+				case REACT_SeeWallMine:
 					Anim		= 'ReacStNmFd1';
 					AnimB		= 'ReacStAlFd1';
 					BlendAlpha  = 0.75f;
 					break;
 
-				case REACT_DistantThreat :
+				case REACT_DistantThreat:
 
 					Anim		= 'ReacStNmFd1';
 					AnimB		= 'ReacStAlFd1';
@@ -1311,7 +1311,7 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_SeeBody :
+				case REACT_SeeBody:
 					Anim		= 'ReacStNmFd1';
 					AnimB		= 'ReacStAlFd1';
 					BlendAlpha  = 1.0f;
@@ -1321,53 +1321,53 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 			break;
 
-		case 2 :
+		case 2:
 
 			switch (ReactionGroup)
 			{
 
 				// STRAIGHT UP REACTION ANIMS
-				case REACT_ImmediateThreat :
+				case REACT_ImmediateThreat:
 					Anim		= 'ReacStNmBB2';
 					break;
 
-				case REACT_MovingObject :
+				case REACT_MovingObject:
 					Anim		= 'LookStNmFd2';
 					break;
 
-				case REACT_BrokenObject :
+				case REACT_BrokenObject:
 					Anim		= 'LookStNmDn2';
 					break;
 
-				case REACT_SeeUnknownPerson :
+				case REACT_SeeUnknownPerson:
 					Anim		= 'LookStNmFd2';
 					break;
 
-				case REACT_SeeGrenade :
+				case REACT_SeeGrenade:
 					break;
 
-				case REACT_Blinded :
+				case REACT_Blinded:
 					Anim		= 'FlshStAlBg2';
 					break;
 
-				case REACT_SearchFailed :
+				case REACT_SearchFailed:
 					Anim		= 'ReacStNmAA2';
 					break;
 
-				case REACT_SeeInterrogation :
+				case REACT_SeeInterrogation:
 					Anim		= 'SignStAlFd2';
 					break;
 
-				case REACT_Surprised :
+				case REACT_Surprised:
 					Anim		= 'ReacStNmZZ2';
 					break;
 
-				case REACT_AboutToDie :
+				case REACT_AboutToDie:
                     Anim        = 'PrsoCrALAA2';
 					break;
 
 				// BLENDED REACTIONS
-				case REACT_CuriousNoise :
+				case REACT_CuriousNoise:
 
 					Anim		= 'ReacStNmFd2';
 					AnimB		= 'ReacStAlFd2';
@@ -1375,20 +1375,20 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_CuriousObject :
+				case REACT_CuriousObject:
 
 					Anim		= 'ReacStNmFd2';
 					AnimB		= 'ReacStAlFd2';
 					BlendAlpha  = 0.0f;
 					break;
 
-				case REACT_SeeLightsOut :
+				case REACT_SeeLightsOut:
 					Anim		= 'ReacStNmFd2';
 					AnimB		= 'ReacStAlFd2';
 					BlendAlpha  = 0.35f;
 					break;
 
-				case REACT_AlarmingNoise :
+				case REACT_AlarmingNoise:
 
 					Anim		= 'ReacStNmFd2';
 					AnimB		= 'ReacStAlFd2';
@@ -1396,13 +1396,13 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_SeeWallMine :
+				case REACT_SeeWallMine:
 					Anim		= 'ReacStNmFd2';
 					AnimB		= 'ReacStAlFd2';
 					BlendAlpha  = 0.75f;
 					break;
 
-				case REACT_DistantThreat :
+				case REACT_DistantThreat:
 
 					Anim		= 'ReacStNmFd2';
 					AnimB		= 'ReacStAlFd2';
@@ -1410,7 +1410,7 @@ function GetReactionAnim(out name Anim, out name AnimB, out float BlendAlpha, op
 
 					break;
 
-				case REACT_SeeBody :
+				case REACT_SeeBody:
 					Anim		= 'ReacStNmFd2';
 					AnimB		= 'ReacStAlFd2';
 					BlendAlpha  = 1.0f;
@@ -1440,12 +1440,12 @@ event CheckForTransition(MoveFlags NewMoveFlags)
 
 	switch (BaseMoveFlags)
 	{
-		case MOVE_WalkRelaxed :
-		case MOVE_WalkNormal :
-		case MOVE_WalkAlert :
-		case MOVE_Search :
+		case MOVE_WalkRelaxed:
+		case MOVE_WalkNormal:
+		case MOVE_WalkAlert:
+		case MOVE_Search:
 		case MOVE_JogAlert:
-		case MOVE_JogNoWeapon :
+		case MOVE_JogNoWeapon:
 
 			// are we crouching?
 			if (!bIsCrouched)
@@ -1456,13 +1456,13 @@ event CheckForTransition(MoveFlags NewMoveFlags)
 					case MOVE_CrouchWalk:
 						switch (WeaponStance)
 						{
-							case 0 :
+							case 0:
 								Transition_Standard('WaitCrAlBg0', 0.3f, true);
 								break;
-							case 1 :
+							case 1:
 								Transition_Standard('WaitCrAlBg1', 0.3f, true);
 								break;
-							case 2 :
+							case 2:
 								Transition_Standard('WaitCrAlBg2', 0.3f, true);
 								break;
 						}
@@ -1491,13 +1491,13 @@ event CheckForTransition(MoveFlags NewMoveFlags)
 						switch (WeaponStance)
 						{
 							// uncrouch anims are crouch begin animations played backwards
-							case 0 :
+							case 0:
 								Transition_Standard('WaitCrAlBg0', 0.3f, true, true);
 								break;
-							case 1 :
+							case 1:
 								Transition_Standard('WaitCrAlBg1', 0.3f, true, true);
 								break;
-							case 2 :
+							case 2:
 								Transition_Standard('WaitCrAlBg2', 0.3f, true, true);
 								break;
 						}
@@ -1515,19 +1515,19 @@ event CheckForTransition(MoveFlags NewMoveFlags)
 
 	switch (BaseMoveFlags)
 	{
-		case MOVE_WalkRelaxed :
-		case MOVE_Sit :
-		case MOVE_JogNoWeapon :
+		case MOVE_WalkRelaxed:
+		case MOVE_Sit:
+		case MOVE_JogNoWeapon:
 
 			// draw weapon
 			switch (NewMoveFlags)
 			{
-				case MOVE_WalkNormal :
-				case MOVE_WalkAlert :
-				case MOVE_Search :
+				case MOVE_WalkNormal:
+				case MOVE_WalkAlert:
+				case MOVE_Search:
 				case MOVE_JogAlert:
-				case MOVE_CrouchJog :
-				case MOVE_CrouchWalk :
+				case MOVE_CrouchJog:
+				case MOVE_CrouchWalk:
 
 					if (WeaponHandedness > 0 && WeaponStance == 0)
 					{
@@ -1541,12 +1541,12 @@ event CheckForTransition(MoveFlags NewMoveFlags)
 			break;
 
 		case MOVE_WalkRelaxed:
-		case MOVE_WalkNormal :
-		case MOVE_WalkAlert :
-		case MOVE_Search :
+		case MOVE_WalkNormal:
+		case MOVE_WalkAlert:
+		case MOVE_Search:
 		case MOVE_JogAlert:
-		case MOVE_CrouchJog :
-		case MOVE_CrouchWalk :
+		case MOVE_CrouchJog:
+		case MOVE_CrouchWalk:
 
 			// put away weapon
 			if (WeaponStance > 0)
@@ -1590,10 +1590,10 @@ event GetRandomWaitAnim(out name ReturnName)
 
 		switch (choice)
 		{
-			case 0 : ReturnName = 'TalkStNmAA0'; break;
-			case 1 : ReturnName = 'TalkStNmBB0'; break;
-			case 2 : ReturnName = 'TalkStNmCC0'; break;
-			case 3 : ReturnName = 'TalkStNmDD0'; break;
+			case 0: ReturnName = 'TalkStNmAA0'; break;
+			case 1: ReturnName = 'TalkStNmBB0'; break;
+			case 2: ReturnName = 'TalkStNmCC0'; break;
+			case 3: ReturnName = 'TalkStNmDD0'; break;
 		}
 	}
 
@@ -1610,7 +1610,7 @@ event GetRandomWaitAnim(out name ReturnName)
 
 		switch (WeaponStance)
 		{
-			case 0 :
+			case 0:
 				if (choice < 5)  { ReturnName = 'PrsoStNmAA0'; return; }
 				if (choice < 8)  { ReturnName = 'PrsoStNmBB0'; return; }
 				if (choice < 12) { ReturnName = 'PrsoStNmCC0'; return; }
@@ -1625,7 +1625,7 @@ event GetRandomWaitAnim(out name ReturnName)
 
 				return;
 
-			case 1 :
+			case 1:
 				if (choice < 5)  { ReturnName = 'PrsoStNmAA1'; return; }
 				if (choice < 8)  { ReturnName = 'PrsoStNmBB1'; return; }
 				if (choice < 15) { ReturnName = 'PrsoStNmCC1'; return; }
@@ -1638,7 +1638,7 @@ event GetRandomWaitAnim(out name ReturnName)
 
 				return;
 
-			case 2 :
+			case 2:
 				if (choice < 5)  { ReturnName = 'PrsoStNmAA2'; return; }
 				if (choice < 12) { ReturnName = 'PrsoStNmBB2'; return; }
 				if (choice < 20) { ReturnName = 'PrsoStNmCC2'; return; }
@@ -1672,7 +1672,7 @@ function bool IsExtraWaiting(optional int f)
 
 	switch (WeaponStance)
 	{
-		case 0 :
+		case 0:
 
 			return CurrentAnimSeq == 'PrsoStNmAA0' ||
 				   CurrentAnimSeq == 'PrsoStNmBB0' ||
@@ -1685,7 +1685,7 @@ function bool IsExtraWaiting(optional int f)
 				   CurrentAnimSeq == 'LookStNmUp0' ||
 				   CurrentAnimSeq == 'ReacStNmFd0';
 
-		case 1 :
+		case 1:
 
 			return CurrentAnimSeq == 'PrsoStNmAA1' ||
 				   CurrentAnimSeq == 'PrsoStNmBB1' ||
@@ -1697,7 +1697,7 @@ function bool IsExtraWaiting(optional int f)
 				   CurrentAnimSeq == 'LookStNmUp1' ||
 				   CurrentAnimSeq == 'ReacStNmFd1';
 
-		case 2 :
+		case 2:
 
 			return CurrentAnimSeq == 'PrsoStNmAA2' ||
 				   CurrentAnimSeq == 'PrsoStNmBB2' ||
@@ -1729,27 +1729,27 @@ event float GetMoveSpeed(MoveFlags MoveFlags)
 	// apply speed based on move flag
 	switch (MoveFlags)
 	{
-		case MOVE_WalkRelaxed :
+		case MOVE_WalkRelaxed:
 			return 130.0f;
 			break;
 
-		case MOVE_WalkNormal :
+		case MOVE_WalkNormal:
 			return 130.0f;
 			break;
 
-		case MOVE_Search :
+		case MOVE_Search:
 			return 130.0f;
 			break;
 
-		case MOVE_Snipe :
+		case MOVE_Snipe:
 			return 130.0f;
 			break;
 
-		case MOVE_WalkAlert :
+		case MOVE_WalkAlert:
 			return 130.0f;
 			break;
 
-		case MOVE_JogAlert :
+		case MOVE_JogAlert:
 			return 350.0f;
 			break;
 
@@ -1757,15 +1757,15 @@ event float GetMoveSpeed(MoveFlags MoveFlags)
 			return 350.0f;
 			break;
 
-		case MOVE_CrouchWalk :
+		case MOVE_CrouchWalk:
 			return 85.0f;
 			break;
 
-		case MOVE_CrouchJog :
+		case MOVE_CrouchJog:
 			return 200.0f;
 			break;
 
-		case MOVE_DesignerWalk :
+		case MOVE_DesignerWalk:
 			return DesignerWalkSpeed;
 			break;
 	}
@@ -1792,9 +1792,9 @@ event MoveFlags UpdateMoveFlagState(MoveFlags NewMoveFlags, optional bool _bForc
 	switch (NewMoveFlags)
 	{
 		// regardless of MOVE_Walk -- always return the MOVE_Walk<X> based on state
-		case MOVE_WalkNormal :
-		case MOVE_WalkRelaxed :
-		case MOVE_WalkAlert :
+		case MOVE_WalkNormal:
+		case MOVE_WalkRelaxed:
+		case MOVE_WalkAlert:
 		case MOVE_Search:
 
 			if (AI.GetStateName() == 's_Default')
@@ -1901,13 +1901,13 @@ function name GetWeaponSelectAnim()
 		// weapon selection depends on the handedness of the weapon this AI owns
 		switch (WeaponHandedness)
 		{
-			case 0 :
+			case 0:
 				return '';
 
-			case 1 :
+			case 1:
 				return 'DrawCrAlLb1';
 
-			case 2 :
+			case 2:
 				return 'DrawCrAlBg2';
 		}
 	}
@@ -1916,13 +1916,13 @@ function name GetWeaponSelectAnim()
 		// weapon selection depends on the handedness of the weapon this AI owns
 		switch (WeaponHandedness)
 		{
-			case 0 :
+			case 0:
 				return '';
 
-			case 1 :
+			case 1:
 				return 'DrawStAlLb1';
 
-			case 2 :
+			case 2:
 				return 'DrawStAlBg2';
 		}
 	}

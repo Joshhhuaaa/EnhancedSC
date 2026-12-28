@@ -95,7 +95,7 @@ function bool SetPause(BOOL bPause, PlayerController P)
 		Level.Pauser = P;
 	else
 		Level.Pauser = None;
-	return True;
+	return true;
 }
 
 function bool GetPause()
@@ -132,17 +132,17 @@ event DetailChange()
 //
 function bool GrabOption(out string Options, out string Result)
 {
-	if (Left(Options,1)=="?")
+	if (Left(Options, 1) == "?")
 	{
 		// Get result.
-		Result = Mid(Options,1);
-		if (InStr(Result,"?")>=0)
-			Result = Left(Result, InStr(Result,"?"));
+		Result = Mid(Options, 1);
+		if (InStr(Result, "?") >= 0)
+			Result = Left(Result, InStr(Result, "?"));
 
 		// Update options.
-		Options = Mid(Options,1);
-		if (InStr(Options,"?")>=0)
-			Options = Mid(Options, InStr(Options,"?"));
+		Options = Mid(Options, 1);
+		if (InStr(Options, "?") >= 0)
+			Options = Mid(Options, InStr(Options, "?"));
 		else
 			Options = "";
 
@@ -156,10 +156,10 @@ function bool GrabOption(out string Options, out string Result)
 //
 function GetKeyValue(string Pair, out string Key, out string Value)
 {
-	if (InStr(Pair,"=")>=0)
+	if (InStr(Pair, "=") >= 0)
 	{
-		Key   = Left(Pair,InStr(Pair,"="));
-		Value = Mid(Pair,InStr(Pair,"=") + 1);
+		Key   = Left(Pair, InStr(Pair, "="));
+		Value = Mid(Pair, InStr(Pair, "=") + 1);
 	}
 	else
 	{
@@ -190,7 +190,7 @@ function int GetIntOption(string Options, string ParseString, int CurrentValue)
 	InOpt = ParseOption(Options, ParseString);
 	if (InOpt != "")
 	{
-		log(ParseString@InOpt);
+		log(ParseString @ InOpt);
 		return int(InOpt);
 	}
 	return CurrentValue;
@@ -227,12 +227,12 @@ event PlayerController Login
 
 	if (PlayerControllerClass == None)
 		PlayerControllerClass = class<PlayerController>(DynamicLoadObject(PlayerControllerClassName, class'Class'));
-	NewPlayer = spawn(PlayerControllerClass, , , StartSpot.Location,StartSpot.Rotation);
+	NewPlayer = spawn(PlayerControllerClass, , , StartSpot.Location, StartSpot.Rotation);
 
 	// Handle spawn failure.
 	if (NewPlayer == None)
 	{
-		log("Couldn't spawn player controller of class "$PlayerControllerClass);
+		log("Couldn't spawn player controller of class " $ PlayerControllerClass);
 		return None;
 	}
 
@@ -288,7 +288,7 @@ function RestartPlayer(Controller aPlayer)
 {
 	local NavigationPoint StartSpot;
 	local bool foundStart;
-	local int TeamNum,i;
+	local int TeamNum, i;
 	local class<Pawn> DefaultPlayerClass;
 
 	if (bRestartLevel)
@@ -304,16 +304,16 @@ function RestartPlayer(Controller aPlayer)
 	}
 
 	if (aPlayer.PawnClass != None)
-		aPlayer.Pawn = Spawn(aPlayer.PawnClass, , , StartSpot.Location,StartSpot.Rotation);
+		aPlayer.Pawn = Spawn(aPlayer.PawnClass, , , StartSpot.Location, StartSpot.Rotation);
 
 	if (aPlayer.Pawn == None)
 	{
 		DefaultPlayerClass = class<Pawn>(DynamicLoadObject(GetDefaultPlayerClassName(aPlayer), class'Class'));
-		aPlayer.Pawn = Spawn(DefaultPlayerClass, , , StartSpot.Location,StartSpot.Rotation);
+		aPlayer.Pawn = Spawn(DefaultPlayerClass, , , StartSpot.Location, StartSpot.Rotation);
 	}
 	if (aPlayer.Pawn == None)
 	{
-		log("Couldn't spawn player of type "$aPlayer.PawnClass$" at "$StartSpot);
+		log("Couldn't spawn player of type " $ aPlayer.PawnClass $ " at " $ StartSpot);
 		aPlayer.GotoState('Dead');
 		return;
 	}
@@ -350,7 +350,7 @@ function Killed(Controller Killer, Controller Killed, Pawn KilledPawn, class<Dam
 	local String Message, KillerWeapon, OtherWeapon;
 	local name logtype;
 
-	NotifyKilled(Killer,Killed,KilledPawn);
+	NotifyKilled(Killer, Killed, KilledPawn);
 }
 
 //-------------------------------------------------------------------------------------
@@ -386,16 +386,16 @@ function NavigationPoint FindPlayerStart(Controller Player, optional byte InTeam
 	}
 
 	// if incoming start is specified, then just use it
-	if (incomingName!="")
+	if (incomingName != "")
 		foreach AllActors(class 'Teleporter', Tel)
-			if (string(Tel.Tag)~=incomingName)
+			if (string(Tel.Tag) ~= incomingName)
 				return Tel;
 
 	Team = InTeam;
 
 	for (N = Level.NavigationPointList; N != None; N = N.NextNavigationPoint)
 	{
-		NewRating = RatePlayerStart(N,InTeam,Player);
+		NewRating = RatePlayerStart(N, InTeam, Player);
 		if (NewRating > BestRating)
 		{
 			BestRating = NewRating;
@@ -408,7 +408,7 @@ function NavigationPoint FindPlayerStart(Controller Player, optional byte InTeam
 		log("Warning - PATHS NOT DEFINED or NO PLAYERSTART");
 		foreach AllActors(class 'NavigationPoint', N)
 		{
-			NewRating = RatePlayerStart(N,0,Player);
+			NewRating = RatePlayerStart(N, 0, Player);
 			if (NewRating > BestRating)
 			{
 				BestRating = NewRating;

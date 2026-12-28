@@ -86,7 +86,7 @@ function SwitchAnims()
 
 	//special case for grabbed NPCs that were sit
 	if (GetStateName() == 's_Grabbed')
-		lmoveflag= MOVE_WalkNormal;
+		lmoveflag = MOVE_WalkNormal;
 
 	switch (lmoveflag)
 	{
@@ -200,19 +200,19 @@ event float GetMoveSpeed(MoveFlags MoveFlags)
 	// apply speed based on move flag
 	switch (BaseMoveFlags)
 	{
-		case MOVE_CrouchWalk :
-		case MOVE_CrouchJog :
-		case MOVE_WalkAlert :
-		case MOVE_WalkRelaxed :
-		case MOVE_WalkNormal :
-		case MOVE_Search :
-		case MOVE_Snipe :
+		case MOVE_CrouchWalk:
+		case MOVE_CrouchJog:
+		case MOVE_WalkAlert:
+		case MOVE_WalkRelaxed:
+		case MOVE_WalkNormal:
+		case MOVE_Search:
+		case MOVE_Snipe:
 
 			GroundSpeed = WalkSpeed;
 			break;
 
-		case MOVE_JogAlert :
-		case MOVE_JogNoWeapon :
+		case MOVE_JogAlert:
+		case MOVE_JogNoWeapon:
 
 			GroundSpeed = RunSpeed;
 			break;

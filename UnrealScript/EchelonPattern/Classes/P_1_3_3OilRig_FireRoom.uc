@@ -18,7 +18,7 @@ var int Shot;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -34,13 +34,13 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Fire1Out =" @ Fire1Out $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Fire2Out =" @ Fire2Out $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Flame2 =" @ Flame2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FootDoor =" @ FootDoor $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Ignition =" @ Ignition $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Set =" @ Set $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Shot =" @ Shot $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Fire1Out =" @ Fire1Out $ "LINE_BREAK";
+    strOutput = strOutput @ "Fire2Out =" @ Fire2Out $ "LINE_BREAK";
+    strOutput = strOutput @ "Flame2 =" @ Flame2 $ "LINE_BREAK";
+    strOutput = strOutput @ "FootDoor =" @ FootDoor $ "LINE_BREAK";
+    strOutput = strOutput @ "Ignition =" @ Ignition $ "LINE_BREAK";
+    strOutput = strOutput @ "Set =" @ Set $ "LINE_BREAK";
+    strOutput = strOutput @ "Shot =" @ Shot $ "LINE_BREAK";
 
     return strOutput;
 }

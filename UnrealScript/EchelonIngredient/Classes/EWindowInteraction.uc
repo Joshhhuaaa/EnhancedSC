@@ -16,7 +16,7 @@ function PostBeginPlay()
 
 	Window = Mover(Owner);
 	if (Window == None)
-		Log(self$" ERROR: EWindowInteraction owner is not a mover.");
+		Log(self $ " ERROR: EWindowInteraction owner is not a mover.");
 
 	// To fit animation
 	Window.StayOpenTime = 10.f;
@@ -75,7 +75,7 @@ function bool IsAvailable()
 	}
 
 	// Must return a trace from a higher location on Pawn else, high windows hit bsp
-	return Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.ToWorld(Vect(0,0,50)), Owner.Location, true) == InteractionPlayerController.Pawn;
+	return Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.ToWorld(Vect(0, 0, 50)), Owner.Location, true) == InteractionPlayerController.Pawn;
 }
 
 function string	GetDescription()
@@ -118,7 +118,7 @@ function SetInteractLocation(Pawn InteractPawn)
 		MoveRot.Pitch	= 0;
 
 		InteractEPawn.m_locationStart	= InteractEPawn.Location;
-		InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+		InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 		InteractEPawn.m_locationEnd		= InteractEPawn.Location;
 		InteractEPawn.m_orientationEnd	= MoveRot;
 	}

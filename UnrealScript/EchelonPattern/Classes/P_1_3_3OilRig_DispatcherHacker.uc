@@ -14,7 +14,7 @@ var int Check6;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -30,12 +30,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Check1 =" @ Check1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check2 =" @ Check2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check3 =" @ Check3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check4 =" @ Check4 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check5 =" @ Check5 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check6 =" @ Check6 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Check1 =" @ Check1 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check2 =" @ Check2 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check3 =" @ Check3 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check4 =" @ Check4 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check5 =" @ Check5 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check6 =" @ Check6 $ "LINE_BREAK";
 
     return strOutput;
 }

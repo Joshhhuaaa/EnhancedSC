@@ -13,7 +13,7 @@ var int ServerActive;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -29,9 +29,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FinalePlayed =" @ FinalePlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MoveEmOutPlayed =" @ MoveEmOutPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ServerActive =" @ ServerActive $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FinalePlayed =" @ FinalePlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "MoveEmOutPlayed =" @ MoveEmOutPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "ServerActive =" @ ServerActive $ "LINE_BREAK";
 
     return strOutput;
 }

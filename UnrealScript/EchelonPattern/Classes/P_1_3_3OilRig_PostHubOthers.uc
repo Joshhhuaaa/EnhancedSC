@@ -15,7 +15,7 @@ var int WindowTriggered;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -31,11 +31,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DaKitchen =" @ DaKitchen $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NotQuiteSassy =" @ NotQuiteSassy $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TeleportDone =" @ TeleportDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WindowGunfirePlayedOnce =" @ WindowGunfirePlayedOnce $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WindowTriggered =" @ WindowTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DaKitchen =" @ DaKitchen $ "LINE_BREAK";
+    strOutput = strOutput @ "NotQuiteSassy =" @ NotQuiteSassy $ "LINE_BREAK";
+    strOutput = strOutput @ "TeleportDone =" @ TeleportDone $ "LINE_BREAK";
+    strOutput = strOutput @ "WindowGunfirePlayedOnce =" @ WindowGunfirePlayedOnce $ "LINE_BREAK";
+    strOutput = strOutput @ "WindowTriggered =" @ WindowTriggered $ "LINE_BREAK";
 
     return strOutput;
 }

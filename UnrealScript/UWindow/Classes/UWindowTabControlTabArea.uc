@@ -41,7 +41,7 @@ function SizeTabsSingleLine(Canvas C)
 
 	Selected = UWindowTabControl(ParentWindow).SelectedTab;
 
-	while (True)
+	while (true)
 	{
 		ItemX = LookAndFeel.Size_TabXOffset;
 		Count = 0;
@@ -251,7 +251,7 @@ function LMouseDown(float X, float Y)
 				DragTab = I;
 				Root.CaptureMouse();
 			}
-			UWindowTabControl(ParentWindow).GotoTab(I, True);
+			UWindowTabControl(ParentWindow).GotoTab(I, true);
 		}
 	}
 }
@@ -299,9 +299,9 @@ function RMouseDown(float X, float Y)
 function DrawItem(Canvas C, UWindowList Item, float X, float Y, float W, float H, bool bShowText)
 {
 	if (Item == UWindowTabControl(ParentWindow).SelectedTab)
-		LookAndFeel.Tab_DrawTab(Self, C, True, FirstShown == Item, X, Y, W, H, UWindowTabControlItem(Item).Caption, bShowText);
+		LookAndFeel.Tab_DrawTab(Self, C, true, FirstShown == Item, X, Y, W, H, UWindowTabControlItem(Item).Caption, bShowText);
 	else
-		LookAndFeel.Tab_DrawTab(Self, C, False, FirstShown == Item, X, Y, W, H, UWindowTabControlItem(Item).Caption, bShowText);
+		LookAndFeel.Tab_DrawTab(Self, C, false, FirstShown == Item, X, Y, W, H, UWindowTabControlItem(Item).Caption, bShowText);
 }
 
 function bool CheckMousePassThrough(float X, float Y)

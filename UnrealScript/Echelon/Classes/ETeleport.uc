@@ -140,7 +140,7 @@ function ProcessZoning()
 		{
 			if (NPC.m_GroupTag == EnableGroupTags[i])
 			{
-				//log("NPC "$NPC$" was reenabled...");
+				//log("NPC " $ NPC $ " was reenabled...");
 				NPC.bDisableAI = false;
 				NPC.bDisableAIforSound = false;
 			}
@@ -150,7 +150,7 @@ function ProcessZoning()
 		{
 			if (NPC.m_GroupTag == DisableGroupTags[i])
 			{
-				//log("NPC "$NPC$" was disabled...");
+				//log("NPC " $ NPC $ " was disabled...");
 				NPC.bDisableAI = true;
 				NPC.bDisableAIforSound = true;
 			}
@@ -191,7 +191,7 @@ function Touch(actor Other)
 			{
 				foreach DynamicActors(class'EGroupAI', Group, GroupTag)
 				{
-					Group.SendJumpEvent(JumpLabel,false,false);
+					Group.SendJumpEvent(JumpLabel, false, false);
 					break;
 				}
 			}
@@ -240,7 +240,7 @@ function Touch(actor Other)
             P.Health = 400;
 
 			//reset all changed actors
-			//Level->ChangedActorsList = None;
+			//Level - > ChangedActorsList = None;
 
 		}
 	}

@@ -776,8 +776,8 @@ function bool KeyEvent(string Key, EInputAction Action, float Delta)
 
 				break;
 
-			case "FullInventory" :
-			//case "BackButton" :
+			case "FullInventory":
+			//case "BackButton":
 
 				// Exit when selecting Fullinventory or ghost
 				GotoState('');
@@ -847,7 +847,7 @@ function bool KeyEvent(string Key, EInputAction Action, float Delta)
 
 	function Timer()
 	{
-		//Log("QUICK"@Epc.CanAccessQuick()@!Epc.bStopInput);
+		//Log("QUICK" @ Epc.CanAccessQuick() @ !Epc.bStopInput);
 
 		// Get out!
 		if (!Epc.CanAccessQuick() || Epc.bStopInput)
@@ -1528,7 +1528,7 @@ function DrawNavigationText(ECanvas Canvas)
         if (j == hold)
         {
             drawColor = TextSelectedColor;
-            szText = "-"$szText$"-";
+            szText = "-" $ szText $ "-";
         }
         else if (IsCategoryAvailable(GetCategory(j)))
             drawColor = TextColor;
@@ -1887,11 +1887,11 @@ function DisplayCurrentGoal(ECanvas Canvas)
 
 	// LEFT BORDER
 	Canvas.SetPos(xPos, yPos + 3);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v,2, blackHeight - 3, 0, 0, 2, 1);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v, 2, blackHeight - 3, 0, 0, 2, 1);
 
 	// RIGHT
 	Canvas.SetPos(xPos + CURRENT_GOAL_WIDTH - 2, yPos + 3);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v,2, blackHeight - 3, 2, 1, -2, -1);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v, 2, blackHeight - 3, 2, 1, -2, -1);
 
 	// TOP
 	Canvas.SetPos(xPos + 3, yPos);
@@ -1918,7 +1918,7 @@ function DisplayCurrentGoal(ECanvas Canvas)
 		Canvas.DrawTextAligned(Epc.CurrentGoal, TXT_RIGHT);
 
 	Canvas.Style = ERenderStyle.STY_Normal;
-	Canvas.SetClip(640,480);
+	Canvas.SetClip(640, 480);
 }
 
 /*-----------------------------------------------------------------------------
@@ -1928,7 +1928,7 @@ function DisplayCurrentGoal(ECanvas Canvas)
 -----------------------------------------------------------------------------*/
 function DrawAnimText(ECanvas Canvas, int xPos, int yPos, FLOAT xLen, FLOAT yLen)
 {
-    local int length, i, iEmptySpot,y;
+    local int length, i, iEmptySpot, y;
 
     // Update text
     if (fTime > ALARM_TEXT_ROT_TIME)
@@ -2001,7 +2001,7 @@ function DisplayIconsGoalNoteRecon(ECanvas Canvas)
 		if (fNbrGoalBlink > MAX_BLINK_TIME)
 			bStopBlinkGoal = true;
 
-		Canvas.SetPos(xPos + (temp / 2) - eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_goals) / 2 ,yPos);
+		Canvas.SetPos(xPos + (temp / 2) - eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_goals) / 2, yPos);
 		eLevel.TGAME.DrawTileFromManager(Canvas,
 										  eLevel.TGAME.com_ic_goals,
 		                                  eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_goals),
@@ -2026,7 +2026,7 @@ function DisplayIconsGoalNoteRecon(ECanvas Canvas)
 		if (fNbrNoteBlink > MAX_BLINK_TIME)
 			bStopBlinkNote = true;
 
-		Canvas.SetPos(xPos + temp + (temp / 2) - eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_notes) / 2 ,yPos);
+		Canvas.SetPos(xPos + temp + (temp / 2) - eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_notes) / 2, yPos);
 		eLevel.TGAME.DrawTileFromManager(Canvas,
 										  eLevel.TGAME.com_ic_notes,
 		                                  eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_notes),
@@ -2051,7 +2051,7 @@ function DisplayIconsGoalNoteRecon(ECanvas Canvas)
 		if (fNbrReconBlink > MAX_BLINK_TIME)
 			bStopBlinkRecon = true;
 
-		Canvas.SetPos(xPos + 2 * temp + (temp / 2) - eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_recon) / 2 ,yPos);
+		Canvas.SetPos(xPos + 2 * temp + (temp / 2) - eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_recon) / 2, yPos);
 		eLevel.TGAME.DrawTileFromManager(Canvas,
 										  eLevel.TGAME.com_ic_recon,
 		                                  eLevel.TGAME.GetWidth(eLevel.TGAME.com_ic_recon),
@@ -2446,7 +2446,7 @@ function bool HaveTheMainGun()
 			return true;
 		}
 	}
-	until(i > PCInventory.GetNbItemInCategory(GetCategory(0)));
+	until (i > PCInventory.GetNbItemInCategory(GetCategory(0)));
 	return false;
 }
 
@@ -2484,7 +2484,7 @@ function CheckNextWeapon()
 			if (CurCategory > PCInventory.GetNumberOfCategories())
 				return;
 		}
-		until(PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) > 0);
+		until (PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) > 0);
 
 	}
 	else
@@ -2503,7 +2503,7 @@ function CheckNextWeapon()
 			{
 				CurItem++;
 			}
-			until(MySecItem == PCInventory.GetItemInCategory(GetCategory(0), CurItem + 1)); // Joshua - Secondary ammo for the SC-20K is CAT_MAINGUN in SC1
+			until (MySecItem == PCInventory.GetItemInCategory(GetCategory(0), CurItem + 1)); // Joshua - Secondary ammo for the SC-20K is CAT_MAINGUN in SC1
 		}
 		else
 		{
@@ -2512,7 +2512,7 @@ function CheckNextWeapon()
 			{
 				CurItem++;
 			}
-			until(PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1).IsA('EMainGun'));
+			until (PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1).IsA('EMainGun'));
 
 		}
 	}
@@ -2523,7 +2523,7 @@ function CheckNextWeapon()
 		{
 			CurItem++;
 		}
-		until(MyItem == PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1));
+		until (MyItem == PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1));
 	}
 	else
 	{
@@ -2553,7 +2553,7 @@ function CheckNextWeapon()
 					CurItem = 0;
 				CheckItem = PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1);
 			}
-			until(loopCounter > PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) || (CheckItem.IsA('EMainGun') == false && CheckItem.Quantity != 0));
+			until (loopCounter > PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) || (CheckItem.IsA('EMainGun') == false && CheckItem.Quantity != 0));
 		}
 	}
 	else
@@ -2561,7 +2561,7 @@ function CheckNextWeapon()
 		// Gun is undrawn
 		do
 		{
-			if (MyItem == None || MyItem.IsA('EMainGun') || CurItem == PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) -1) // Go to the end
+			if (MyItem == None || MyItem.IsA('EMainGun') || CurItem == PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) - 1) // Go to the end
 			{
 				// Find not empty category
 				do
@@ -2577,7 +2577,7 @@ function CheckNextWeapon()
 					else
 						CurCategory++;
 				}
-				until(PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) != 0);
+				until (PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) != 0);
 				CurItem = 0;
 			}
 			else if (MyItem != None)
@@ -2595,7 +2595,7 @@ function CheckNextWeapon()
 	if (CurCategory == 0 && MySecItem != None && Epc.ePawn.WeaponStance == 0)
 		Item = MySecItem;
 
-	if (Item !=None && MyItem != Item)
+	if (Item != None && MyItem != Item)
 	{
 		PCInventory.SetSelectedItem(Item);
 		// Joshua - Briefly displays the gadget name after selection (GameCube feature)
@@ -2638,7 +2638,7 @@ function CheckPreviousWeapon()
 			if (CurCategory < 0)
 				return;
 		}
-		until(PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) > 0);
+		until (PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) > 0);
 	}
 	else
 		CurCategory = MyItem.Category - 1; // I have a item so get the category directly
@@ -2656,7 +2656,7 @@ function CheckPreviousWeapon()
 			{
 				CurItem++;
 			}
-			until(MySecItem == PCInventory.GetItemInCategory(GetCategory(0), CurItem + 1)); // Joshua - Secondary ammo for the SC-20K is CAT_MAINGUN in SC1
+			until (MySecItem == PCInventory.GetItemInCategory(GetCategory(0), CurItem + 1)); // Joshua - Secondary ammo for the SC-20K is CAT_MAINGUN in SC1
 		}
 		else
 		{
@@ -2665,7 +2665,7 @@ function CheckPreviousWeapon()
 			{
 				CurItem++;
 			}
-			until(PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1).IsA('EMainGun'));
+			until (PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1).IsA('EMainGun'));
 		}
 	}
 	else if (MyItem != None)
@@ -2675,7 +2675,7 @@ function CheckPreviousWeapon()
 		{
 			CurItem++;
 		}
-		until(MyItem == PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1));
+		until (MyItem == PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1));
 	}
 	else
 	{
@@ -2706,7 +2706,7 @@ function CheckPreviousWeapon()
 
 				CheckItem = PCInventory.GetItemInCategory(GetCategory(CurCategory), CurItem + 1);
 			}
-			until(loopCounter > PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) || (CheckItem.IsA('EMainGun') == false && CheckItem.Quantity !=0));
+			until (loopCounter > PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) || (CheckItem.IsA('EMainGun') == false && CheckItem.Quantity != 0));
 		}
 	}
 	else
@@ -2730,7 +2730,7 @@ function CheckPreviousWeapon()
 					else
 						CurCategory--;
 				}
-				until(PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) != 0);
+				until (PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) != 0);
 
 				CurItem = PCInventory.GetNbItemInCategory(GetCategory(CurCategory)) - 1;
 			}

@@ -54,7 +54,7 @@ function Created()
 
     //Setup Size and positions
     MessageBox.SetupLabel(m_ILabelXpos, m_ILabelYpos, m_ILabelWidth, m_ILabelHeight, m_ITitleTextFont, TXT_CENTER, m_TitleTextColor);
-    MessageBox.SetupMessageArea(m_IMessageAreaXpos, m_IMessageAreaYpos, m_IMessageAreaWidth, m_IMessageAreaHeight,m_IMessageAreaXTextOffset, m_IMessageAreaYTextOffset, m_IMessageTextFont, true, true,m_MessageTextColor);
+    MessageBox.SetupMessageArea(m_IMessageAreaXpos, m_IMessageAreaYpos, m_IMessageAreaWidth, m_IMessageAreaHeight, m_IMessageAreaXTextOffset, m_IMessageAreaYTextOffset, m_IMessageTextFont, true, true, m_MessageTextColor);
     MessageBox.SetupButtons(m_RButtonLeft, m_RButtonMid, m_RButtonRight, m_IButtonTextFont, TXT_CENTER, m_ButtonTextColor);
 
 }

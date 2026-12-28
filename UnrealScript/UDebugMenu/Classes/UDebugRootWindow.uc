@@ -52,7 +52,7 @@ function bool KeyEvent(out Console.EInputKey Key, out Console.EInputAction Actio
 		return true;
 	}
 
-	return Super.KeyEvent(Key,Action,Delta);
+	return Super.KeyEvent(Key, Action, Delta);
 }
 */
 /*

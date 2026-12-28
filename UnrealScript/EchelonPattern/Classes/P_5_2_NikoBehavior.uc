@@ -16,7 +16,7 @@ var int NikoIsTeleported;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -109,11 +109,11 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    DontMove=1;
-    GuysAreHere=0;
-    LambertHasSpoken=0;
-    NikoIsTeleported=0;
+    bInit = true;
+    DontMove = 1;
+    GuysAreHere = 0;
+    LambertHasSpoken = 0;
+    NikoIsTeleported = 0;
     }
 
 }

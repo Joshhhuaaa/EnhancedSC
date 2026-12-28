@@ -1016,7 +1016,7 @@ native(1260) final function bool IsAnimBackward(optional int Channel);
 
 // Animation notifications.
 event AnimEnd(int Channel);
-native final function EnableChannelNotify (int Channel, int Switch);
+native final function EnableChannelNotify(int Channel, int Switch);
 native final function int GetNotifyChannel();
 
 // Skeletal animation.
@@ -1331,21 +1331,21 @@ event BeginPlay();
 
 /* AllActors() - avoid using AllActors() too often as it iterates through the whole actor list and is therefore slow
 */
-native(304) final iterator function AllActors     (class<actor> BaseClass, out actor Actor, optional name MatchTag);
+native(304) final iterator function AllActors(class<actor> BaseClass, out actor Actor, optional name MatchTag);
 
 /* DynamicActors() only iterates through the non-static actors on the list (still relatively slow, bu
  much better than AllActors).  This should be used in most cases and replaces AllActors in most of
  Epic's game code.
 */
-native(313) final iterator function DynamicActors     (class<actor> BaseClass, out actor Actor, optional name MatchTag);
+native(313) final iterator function DynamicActors(class<actor> BaseClass, out actor Actor, optional name MatchTag);
 
 /* ChildActors() returns all actors owned by this actor.  Slow like AllActors()
 */
-native(305) final iterator function ChildActors   (class<actor> BaseClass, out actor Actor);
+native(305) final iterator function ChildActors(class<actor> BaseClass, out actor Actor);
 
 /* BasedActors() returns all actors based on the current actor (slow, like AllActors)
 */
-native(306) final iterator function BasedActors   (class<actor> BaseClass, out actor Actor);
+native(306) final iterator function BasedActors(class<actor> BaseClass, out actor Actor);
 
 /* TouchingActors() returns all actors touching the current actor (fast)
 */
@@ -1353,27 +1353,27 @@ native(307) final iterator function TouchingActors(class<actor> BaseClass, out a
 
 /* TraceActors() return all actors along a traced line.  Reasonably fast (like any trace)
 */
-native(309) final iterator function TraceActors   (class<actor> BaseClass, out actor Actor, out vector HitLoc, out vector HitNorm, vector End, optional vector Start, optional vector Extent);
+native(309) final iterator function TraceActors(class<actor> BaseClass, out actor Actor, out vector HitLoc, out vector HitNorm, vector End, optional vector Start, optional vector Extent);
 
 /* RadiusActors() returns all actors within a give radius.  Slow like AllActors().  Use CollidingActors() or VisibleCollidingActors() instead if desired actor types are visible
 (not bHidden) and in the collision hash (bCollideActors is true)
 */
-native(310) final iterator function RadiusActors  (class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
+native(310) final iterator function RadiusActors(class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
 
 /* VisibleActors() returns all visible actors within a radius.  Slow like AllActors().  Use VisibleCollidingActors() instead if desired actor types are
 in the collision hash (bCollideActors is true)
 */
-native(311) final iterator function VisibleActors (class<actor> BaseClass, out actor Actor, optional float Radius, optional vector Loc);
+native(311) final iterator function VisibleActors(class<actor> BaseClass, out actor Actor, optional float Radius, optional vector Loc);
 
 /* VisibleCollidingActors() returns visible (not bHidden) colliding (bCollideActors == true) actors within a certain radius.
 Much faster than AllActors() since it uses the collision hash
 */
-native(312) final iterator function VisibleCollidingActors (class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc, optional bool bIgnoreHidden);
+native(312) final iterator function VisibleCollidingActors(class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc, optional bool bIgnoreHidden);
 
 /* CollidingActors() returns colliding (bCollideActors == true) actors within a certain radius.
 Much faster than AllActors() for reasonably small radii since it uses the collision hash
 */
-native(321) final iterator function CollidingActors (class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
+native(321) final iterator function CollidingActors(class<actor> BaseClass, out actor Actor, float Radius, optional vector Loc);
 
 //=============================================================================
 // Color functions
@@ -1406,7 +1406,7 @@ event PreBeginPlay()
 event PostBeginPlay()
 {
 	if (InteractionClass != None)
-		Interaction = Spawn(InteractionClass,self);
+		Interaction = Spawn(InteractionClass, self);
 
 	// add any actors with initial change type to change list
 	if (ChangeType > CHANGE_None)
@@ -1421,7 +1421,7 @@ event PostBeginPlay()
 event SetInitialState()
 {
 	bScriptInitialized = true;
-	if (InitialState!='')
+	if (InitialState != '')
 		GotoState(InitialState);
 	else
 		GotoState('Auto');
@@ -1445,9 +1445,9 @@ final function HurtRadius(float DamageAmount, float DamageRadius, class<DamageTy
 		if (Victims != self)
 		{
 			dir = Victims.Location - HitLocation;
-			dist = FMax(1,VSize(dir));
+			dist = FMax(1, VSize(dir));
 			dir = dir / dist;
-			damageScale = 1 - FMax(0,(dist - Victims.CollisionRadius) / DamageRadius);
+			damageScale = 1 - FMax(0, (dist - Victims.CollisionRadius) / DamageRadius);
 			Victims.TakeDamage
 			(
 				damageScale * DamageAmount,
@@ -1534,7 +1534,7 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 	Canvas.SetDrawColor(255, 0, 0);
 	T = GetItemName(string(self));
 	if (bDeleteMe)
-		T = T$" DELETED (bDeleteMe == true)";
+		T = T $ " DELETED (bDeleteMe == true)";
 
 	Canvas.DrawText(T, false);
 	YPos += YL;
@@ -1544,65 +1544,65 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 	T = "Physics ";
 	Switch (PHYSICS)
 	{
-		case PHYS_None: T = T$"None"; break;
-		case PHYS_Walking: T = T$"Walking"; break;
-		case PHYS_Falling: T = T$"Falling"; break;
-		case PHYS_Flying: T = T$"Flying"; break;
-		case PHYS_Rotating: T = T$"Rotating"; break;
-		case PHYS_Projectile: T = T$"Projectile"; break;
-		case PHYS_Interpolating: T = T$"Interpolating"; break;
-		case PHYS_MovingBrush: T = T$"MovingBrush"; break;
-		case PHYS_Trailer: T = T$"Trailer"; break;
+		case PHYS_None: T = T $ "None"; break;
+		case PHYS_Walking: T = T $ "Walking"; break;
+		case PHYS_Falling: T = T $ "Falling"; break;
+		case PHYS_Flying: T = T $ "Flying"; break;
+		case PHYS_Rotating: T = T $ "Rotating"; break;
+		case PHYS_Projectile: T = T $ "Projectile"; break;
+		case PHYS_Interpolating: T = T $ "Interpolating"; break;
+		case PHYS_MovingBrush: T = T $ "MovingBrush"; break;
+		case PHYS_Trailer: T = T $ "Trailer"; break;
 // ***********************************************************************************************
 // * BEGIN UBI MODIF
 // * ATurcotte (MTL) (12 Jul 2001)
 // * Purpose : Add new physics
 // ***********************************************************************************************
-		case PHYS_Linear: T = T$"Linear"; break;
-		case PHYS_Fence: T = T$"Fence"; break;
-		case PHYS_RootMotion: T = T$"RootMotion"; break;
+		case PHYS_Linear: T = T $ "Linear"; break;
+		case PHYS_Fence: T = T $ "Fence"; break;
+		case PHYS_RootMotion: T = T $ "RootMotion"; break;
 // ***********************************************************************************************
 // * END UBI MODIF
 // * ATurcotte (MTL) (12 Jul 2001)
 // ***********************************************************************************************
 	}
-	T = T$" in physicsvolume "$GetItemName(string(PhysicsVolume))$" on base "$GetItemName(string(Base));
+	T = T $ " in physicsvolume " $ GetItemName(string(PhysicsVolume)) $ " on base " $ GetItemName(string(Base));
 	if (bBounce)
-		T = T$" - will bounce";
+		T = T $ " - will bounce";
 	Canvas.DrawText(T, false);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
-	Canvas.DrawText("Location: "$Location, false);
+	Canvas.DrawText("Location: " $ Location, false);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
-	Canvas.DrawText("Rotation: "$Rotation, false);
+	Canvas.DrawText("Rotation: " $ Rotation, false);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
-	Canvas.DrawText("Velocity: "$Velocity$" Speed "$VSize(Velocity), false);
+	Canvas.DrawText("Velocity: " $ Velocity $ " Speed " $ VSize(Velocity), false);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
-	Canvas.DrawText("Acceleration: "$Acceleration, false);
+	Canvas.DrawText("Acceleration: " $ Acceleration, false);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
 	Canvas.SetDrawColor(255, 255, 0);
-	Canvas.DrawText("Collision Radius "$CollisionRadius$" Height "$CollisionHeight);
+	Canvas.DrawText("Collision Radius " $ CollisionRadius $ " Height " $ CollisionHeight);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
-	Canvas.DrawText("Collides with Actors "$bCollideActors$", world "$bCollideWorld$", and target "$bBlockProj);
+	Canvas.DrawText("Collides with Actors " $ bCollideActors $ ", world " $ bCollideWorld $ ", and target " $ bBlockProj);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 // UBI MODIF
-	Canvas.DrawText("Blocks Actors "$bBlockActors$", players "$bBlockPlayers$", camera "$bBlockCamera);
+	Canvas.DrawText("Blocks Actors " $ bBlockActors $ ", players " $ bBlockPlayers $ ", camera " $ bBlockCamera);
 // END UBI MODIF
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
 	T = "Touching ";
 	ForEach TouchingActors(class'Actor', A)
-		T = T$GetItemName(string(A))$" ";
+		T = T $ GetItemName(string(A)) $ " ";
 	if (T == "Touching ")
 		T = "Touching nothing";
 	Canvas.DrawText(T, false);
@@ -1614,38 +1614,38 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 	Switch (Style)
 	{
 		case STY_None: T = T; break;
-		case STY_Normal: T = T$"Normal"; break;
-		case STY_Masked: T = T$"Masked"; break;
-		case STY_Translucent: T = T$"Translucent"; break;
-		case STY_Modulated: T = T$"Modulated"; break;
-		case STY_Alpha: T = T$"Alpha"; break;
+		case STY_Normal: T = T $ "Normal"; break;
+		case STY_Masked: T = T $ "Masked"; break;
+		case STY_Translucent: T = T $ "Translucent"; break;
+		case STY_Modulated: T = T $ "Modulated"; break;
+		case STY_Alpha: T = T $ "Alpha"; break;
 	}
 
 	Switch (DrawType)
 	{
-		case DT_None: T = T$" None"; break;
-		case DT_Sprite: T = T$" Sprite "; break;
-		case DT_Mesh: T = T$" Mesh "; break;
-		case DT_Brush: T = T$" Brush "; break;
-		case DT_RopeSprite: T = T$" RopeSprite "; break;
-		case DT_VerticalSprite: T = T$" VerticalSprite "; break;
-		case DT_Terraform: T = T$" Terraform "; break;
-		case DT_SpriteAnimOnce: T = T$" SpriteAnimOnce "; break;
-		case DT_StaticMesh: T = T$" StaticMesh "; break;
+		case DT_None: T = T $ " None"; break;
+		case DT_Sprite: T = T $ " Sprite "; break;
+		case DT_Mesh: T = T $ " Mesh "; break;
+		case DT_Brush: T = T $ " Brush "; break;
+		case DT_RopeSprite: T = T $ " RopeSprite "; break;
+		case DT_VerticalSprite: T = T $ " VerticalSprite "; break;
+		case DT_Terraform: T = T $ " Terraform "; break;
+		case DT_SpriteAnimOnce: T = T $ " SpriteAnimOnce "; break;
+		case DT_StaticMesh: T = T $ " StaticMesh "; break;
 	}
 
 	if (DrawType == DT_Mesh)
 	{
-		T = T$Mesh;
+		T = T $ Mesh;
 		if (Skins.length > 0)
 		{
-			T = T$" skins: ";
+			T = T $ " skins: ";
 			for (i = 0; i < Skins.length; i++)
 			{
 				if (skins[i] == None)
 					break;
 				else
-					T =T$skins[i]$", ";
+					T = T $ skins[i] $ ", ";
 			}
 		}
 
@@ -1654,32 +1654,32 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 		Canvas.SetPos(4, YPos);
 
 		// mesh animation
-		GetAnimParams(0,Anim,frame,rate);
-		T = "AnimSequence "$Anim$" Frame "$frame$" Rate "$rate;
+		GetAnimParams(0, Anim, frame, rate);
+		T = "AnimSequence " $ Anim $ " Frame " $ frame $ " Rate " $ rate;
 	}
 	else if ((DrawType == DT_Sprite) || (DrawType == DT_SpriteAnimOnce))
-		T = T$Texture;
+		T = T $ Texture;
 	else if (DrawType == DT_Brush)
-		T = T$Brush;
+		T = T $ Brush;
 
 	Canvas.DrawText(T, false);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
 	Canvas.SetDrawColor(0, 255, 255);
-	Canvas.DrawText("Tag: "$Tag$" Event: "$Event$" STATE: "$GetStateName(), false);
+	Canvas.DrawText("Tag: " $ Tag $ " Event: " $ Event $ " STATE: " $ GetStateName(), false);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
-	Canvas.DrawText("Instigator "$GetItemName(string(Instigator))$" Owner "$GetItemName(string(Owner)));
+	Canvas.DrawText("Instigator " $ GetItemName(string(Instigator)) $ " Owner " $ GetItemName(string(Owner)));
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
-	Canvas.DrawText("Timer: "$TimerCounter$" LifeSpan "$LifeSpan);
+	Canvas.DrawText("Timer: " $ TimerCounter $ " LifeSpan " $ LifeSpan);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 
-	Canvas.DrawText("AmbientSound "$AmbientPlaySound);
+	Canvas.DrawText("AmbientSound " $ AmbientPlaySound);
 	YPos += YL;
 	Canvas.SetPos(4, YPos);
 }
@@ -1733,7 +1733,7 @@ beginning at Dest
 function StartInterpolation()
 {
 	GotoState('');
-	SetCollision(True,false,false);
+	SetCollision(true, false, false);
 	bCollideWorld = false;
 	bInterpolating = true;
 	SetPhysics(PHYS_None);
@@ -1803,7 +1803,7 @@ function bool IsInVolume(Volume aVolume)
 {
 	local Volume V;
 
-	ForEach TouchingActors(class'Volume',V)
+	ForEach TouchingActors(class'Volume', V)
 		if (V == aVolume)
 			return true;
 	return false;
@@ -1813,7 +1813,7 @@ function bool IsInPain()
 {
 	local PhysicsVolume V;
 
-	ForEach TouchingActors(class'PhysicsVolume',V)
+	ForEach TouchingActors(class'PhysicsVolume', V)
 		if (V.bPainCausing && (V.DamagePerSec > 0))
 			return true;
 	return false;
@@ -1837,7 +1837,7 @@ native(1233) final function vector GetVectorFrom(Rotator RotationDir, int ConeAn
 //------------------------------------------------------------------------
 event VisibilityRating VisibilityTableLookup(float BaseVisibility)
 {
-	if		(BaseVisibility >= Level.Game.VisFullyThreshold)		return VIS_Fully;
+	if (BaseVisibility >= Level.Game.VisFullyThreshold)		return VIS_Fully;
 	else if (BaseVisibility > Level.Game.VisMostlyThreshold)		return VIS_Mostly;
 	else if (BaseVisibility > Level.Game.VisPartiallyThreshold)		return VIS_Partially;
 	else if (BaseVisibility > Level.Game.VisBarelyThreshold)		return VIS_Barely;
@@ -1911,7 +1911,7 @@ function Actor GetMatchingActor(Name matchTag, optional bool bUseName)
 }
 
 // Get any actor BB
-native(1405) final function int GetBoundingBox(out vector Min ,out vector Max, optional bool bGetCollPrim);
+native(1405) final function int GetBoundingBox(out vector Min, out vector Max, optional bool bGetCollPrim);
 
 // Force end to sleep
 native(1406) final function StopSleep();

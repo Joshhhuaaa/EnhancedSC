@@ -11,7 +11,7 @@ var int Over;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -57,7 +57,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Over =" @ Over $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Over =" @ Over $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -8,7 +8,7 @@ class P_1_2_2DefMin_ParkingRush extends EPattern;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -46,7 +46,7 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+    bInit = true;
     }
 
 }

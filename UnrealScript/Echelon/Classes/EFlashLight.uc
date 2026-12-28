@@ -23,7 +23,7 @@ function ToggleLight(bool bOn)
 
 	if (Level.Game.PlayerC.ShadowMode == 0)
 	{
-		LightEffect=LE_Spotlight;
+		LightEffect = LE_Spotlight;
 	}
 }
 

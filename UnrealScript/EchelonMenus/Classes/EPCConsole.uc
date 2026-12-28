@@ -61,7 +61,7 @@ function UpdateLastSaveName()
     if (FileManager == None)
         return;
 
-    Path = "..\\Save\\"$PlayerInfo.PlayerName$"\\*.en5";
+    Path = "..\\Save\\" $ PlayerInfo.PlayerName $ "\\*.en5";
     FileManager.DetailedFindFiles(Path);
 
     // Find the newest save by comparing FileCompletTime
@@ -110,7 +110,7 @@ function string GetOldestCheckpointName()
     CheckpointNames[1] = class'Actor'.static.Localize("Common", "CheckpointName", "Localization\\Enhanced") $ "2";
     CheckpointNames[2] = class'Actor'.static.Localize("Common", "CheckpointName", "Localization\\Enhanced") $ "3";
 
-    Path = "..\\Save\\"$PlayerInfo.PlayerName$"\\*.en5";
+    Path = "..\\Save\\" $ PlayerInfo.PlayerName $ "\\*.en5";
     FileManager.DetailedFindFiles(Path);
 
     // Check which checkpoints exist and get their timestamps
@@ -288,7 +288,7 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
     local string CurrentTransmissionText;
 
     if (bShowLog)
-        log("Maint KeyEvent Key"@Key@"Action"@Action);
+        log("Maint KeyEvent Key" @ Key @ "Action" @ Action);
 
 
 //
@@ -341,7 +341,8 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 						return true;
 					}
 				}
-			}			EPCMainMenuRootWindow(Root).m_InGameMenu.CheckSubMenu();
+			}
+			EPCMainMenuRootWindow(Root).m_InGameMenu.CheckSubMenu();
 			return true;
 		}
     }
@@ -397,7 +398,7 @@ state FakeWindow extends UWindow
 	{
 		if (!bMainMenuActive)
 		{
-			ViewportOwner.Actor.SetPause(True);
+			ViewportOwner.Actor.SetPause(true);
 			ViewportOwner.Actor.PauseSound(true);
 		}
 	}
@@ -406,7 +407,7 @@ state FakeWindow extends UWindow
 	{
 		if (!bMainMenuActive)
 		{
-			ViewportOwner.Actor.SetPause(False);
+			ViewportOwner.Actor.SetPause(false);
 			ViewportOwner.Actor.ResumeSound(true);
 		}
 	}
@@ -419,7 +420,7 @@ state FakeWindow extends UWindow
         k = eKey;
 
         if (bShowLog)
-			log("Console state FakeWindow KeyEvent eAction"@eAction@"Key"@eKey);
+			log("Console state FakeWindow KeyEvent eAction" @ eAction @ "Key" @ eKey);
 
         switch (eAction)
         {
@@ -594,7 +595,7 @@ state UWindow
         k = eKey;
 
         if (bShowLog)
-            log("Console state Uwindow KeyEvent eAction"@eAction@"Key"@eKey);
+            log("Console state Uwindow KeyEvent eAction" @ eAction @ "Key" @ eKey);
 
         // Joshua - Reset inactivity timer on PC menus
         MenuHUD = EchelonMainHUD(ViewportOwner.Actor.myHUD).MainMenuHUD;
@@ -951,11 +952,11 @@ function string ConvertKeyToLocalisation(BYTE _Key, string _szEnumKeyName)
 	// F1 to F24
 	else if ((_Key > EInputKey.IK_F1 - 1) && (_Key < EInputKey.IK_F24 + 1))
 	{
-		szResult = "F"$(_Key - EInputKey.IK_F1 + 1); //+1 because of the substraction
+		szResult = "F" $ (_Key - EInputKey.IK_F1 + 1); //+1 because of the substraction
 	}
 	else
 	{
-		szResult = Localize("Interactions", "IK_"$_szEnumKeyName, "Localization\\HUD");
+		szResult = Localize("Interactions", "IK_" $ _szEnumKeyName, "Localization\\HUD");
 
 		// if the key is not define
 		if (szResult == Localize("Interactions", "IK_None", "Localization\\HUD"))

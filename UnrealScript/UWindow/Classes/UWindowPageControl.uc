@@ -132,7 +132,7 @@ function UWindowPageControlPage GetPage(string Caption)
 
 function DeletePage(UWindowPageControlPage P)
 {
-	P.Page.Close(True);
+	P.Page.Close(true);
 	P.Page.HideWindow();
 	DeleteTab(P);
 }
@@ -143,7 +143,7 @@ function Close(optional bool bByParent)
 
 	for (I = UWindowPageControlPage(Items.Next); I != None; I = UWindowPageControlPage(I.Next))
 		if (I.Page != None)
-			I.Page.Close(True);
+			I.Page.Close(true);
 
 	Super.Close(bByParent);
 }
@@ -154,7 +154,7 @@ function GotoTab(UWindowTabControlItem NewSelected, optional bool bByUser)
 
 	Super.GotoTab(NewSelected, bByUser);
 
-	for (I = UWindowPageControlPage(Items.Next);I != None;I = UWindowPageControlPage(I.Next))
+	for (I = UWindowPageControlPage(Items.Next); I != None; I = UWindowPageControlPage(I.Next))
 	{
 		if (I != NewSelected)
 			I.Page.HideWindow();

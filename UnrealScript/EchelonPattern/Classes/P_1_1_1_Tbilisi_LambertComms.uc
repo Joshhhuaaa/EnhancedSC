@@ -15,7 +15,7 @@ var int WindowBroken;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -31,10 +31,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Civil01Dead =" @ Civil01Dead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Civil02Dead =" @ Civil02Dead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Civil03Dead =" @ Civil03Dead $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WindowBroken =" @ WindowBroken $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Civil01Dead =" @ Civil01Dead $ "LINE_BREAK";
+    strOutput = strOutput @ "Civil02Dead =" @ Civil02Dead $ "LINE_BREAK";
+    strOutput = strOutput @ "Civil03Dead =" @ Civil03Dead $ "LINE_BREAK";
+    strOutput = strOutput @ "WindowBroken =" @ WindowBroken $ "LINE_BREAK";
 
     return strOutput;
 }

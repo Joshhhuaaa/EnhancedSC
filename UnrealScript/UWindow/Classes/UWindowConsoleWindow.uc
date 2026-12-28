@@ -39,7 +39,9 @@ function SetDimensions()
 	if (ParentWindow.WinWidth < 500)
 	{
 		SetSize(200, 150);
-	} else {
+	}
+	else
+	{
 		SetSize(410, 310);
 	}
 	WinLeft = ParentWindow.WinWidth / 2 - WinWidth / 2;
@@ -48,7 +50,7 @@ function SetDimensions()
 
 function Close(optional bool bByParent)
 {
-	ClientArea.Close(True);
+	ClientArea.Close(true);
 	Root.GotoState('');
 }
 

@@ -50,9 +50,9 @@ singular function Touch(Actor Other)
 
 	if ((Other.bBlockActors && Other.bBlockPlayers))
 	{
-		if (Velocity == vect(0,0,0))
+		if (Velocity == vect(0, 0, 0))
 		{
-			ProcessTouch(Other,Location);
+			ProcessTouch(Other, Location);
 			return;
 		}
 
@@ -79,10 +79,10 @@ singular function Touch(Actor Other)
 function ProcessTouch(Actor Other, Vector HitLocation)
 {
 	if (Other != Instigator)
-		Explode(HitLocation,Normal(HitLocation - Other.Location));
+		Explode(HitLocation, Normal(HitLocation - Other.Location));
 }
 
-function HitWall (vector HitNormal, actor Wall)
+function HitWall(vector HitNormal, actor Wall)
 {
 	if (Mover(Wall) != None)
 		Wall.TakeDamage(Damage, instigator, Location, HitNormal, MomentumTransfer * Normal(Velocity), MyDamageType);
@@ -91,12 +91,12 @@ function HitWall (vector HitNormal, actor Wall)
 
 	Explode(Location + ExploWallOut * HitNormal, HitNormal);
 	if ((ExplosionDecal != None))
-		Spawn(ExplosionDecal,self, , Location, rotator(-HitNormal));
+		Spawn(ExplosionDecal, self, , Location, rotator(-HitNormal));
 }
 
 function BlowUp(vector HitLocation)
 {
-	HurtRadius(Damage,DamageRadius, MyDamageType, MomentumTransfer, HitLocation);
+	HurtRadius(Damage, DamageRadius, MyDamageType, MomentumTransfer, HitLocation);
 	MakeNoise(1.0);
 }
 
@@ -108,9 +108,9 @@ function Explode(vector HitLocation, vector HitNormal)
 final function RandSpin(float spinRate)
 {
 	DesiredRotation = RotRand();
-	RotationRate.Yaw = spinRate * 2 *FRand() - spinRate;
-	RotationRate.Pitch = spinRate * 2 *FRand() - spinRate;
-	RotationRate.Roll = spinRate * 2 *FRand() - spinRate;
+	RotationRate.Yaw = spinRate * 2 * FRand() - spinRate;
+	RotationRate.Pitch = spinRate * 2 * FRand() - spinRate;
+	RotationRate.Roll = spinRate * 2 * FRand() - spinRate;
 }
 
 static function vector GetTossVelocity(Pawn P, Rotator R)

@@ -196,7 +196,7 @@ function FrameHitTest FW_HitTest(UWindowFramedWindow W, float X, float Y)
 //		return HT_NW;
 //	if ((X > W.WinWidth - SIZEBORDER && Y < BRSIZEBORDER) || (X > W.WinWidth - BRSIZEBORDER && Y < SIZEBORDER))
 //		return HT_NE;
-//	if ((X < BRSIZEBORDER && Y > W.WinHeight - SIZEBORDER)|| (X < SIZEBORDER && Y > W.WinHeight - BRSIZEBORDER))
+//	if ((X < BRSIZEBORDER && Y > W.WinHeight - SIZEBORDER) || (X < SIZEBORDER && Y > W.WinHeight - BRSIZEBORDER))
 //		return HT_SW;
 //	if ((X > W.WinWidth - BRSIZEBORDER) && (Y > W.WinHeight - BRSIZEBORDER))
 //		return HT_SE;

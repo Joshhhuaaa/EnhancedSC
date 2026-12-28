@@ -122,7 +122,7 @@ function Resized()
 
 	if (ClientArea == None)
 	{
-		Log("Client Area is None for "$Self);
+		Log("Client Area is None for " $ Self);
 		return;
 	}
 

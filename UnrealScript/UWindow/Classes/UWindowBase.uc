@@ -147,7 +147,7 @@ static function Object BuildObjectWithProperties(string Text)
 	if (i == -1)
 	{
 		ObjectClass = Text;
-		Text="";
+		Text = "";
 	}
 	else
 	{
@@ -155,7 +155,7 @@ static function Object BuildObjectWithProperties(string Text)
 		Text = Mid(Text, i + 1);
 	}
 
-	//Log("Class: "$ObjectClass);
+	//Log("Class: " $ ObjectClass);
 
 	C = class<Object>(DynamicLoadObject(ObjectClass, class'Class'));
 	O = new C;
@@ -165,7 +165,7 @@ static function Object BuildObjectWithProperties(string Text)
 		i = InStr(Text, "=");
 		if (i == -1)
 		{
-			Log("Missing value for property "$ObjectClass$"."$Text);
+			Log("Missing value for property " $ ObjectClass $ "." $ Text);
 			PropertyName = Text;
 			PropertyValue = "";
 		}
@@ -180,14 +180,14 @@ static function Object BuildObjectWithProperties(string Text)
 			i = InStrAfter(Text, "\"", 1);
 			if (i == -1)
 			{
-				Log("Missing quote for "$ObjectClass$"."$PropertyName);
+				Log("Missing quote for " $ ObjectClass $ "." $ PropertyName);
 				return O;
 			}
 			PropertyValue = Mid(Text, 1, i - 1);
 
 			Temp = Mid(Text, i + 1, 1);
 			if (Temp != "" && Temp != ",")
-				Log("Missing comma after close quote for "$ObjectClass$"."$PropertyName);
+				Log("Missing comma after close quote for " $ ObjectClass $ "." $ PropertyName);
 			Text = Mid(Text, i + 2);
 		}
 		else
@@ -196,7 +196,7 @@ static function Object BuildObjectWithProperties(string Text)
 			if (i == -1)
 			{
 				PropertyValue = Text;
-				Text="";
+				Text = "";
 			}
 			else
 			{
@@ -205,7 +205,7 @@ static function Object BuildObjectWithProperties(string Text)
 			}
 		}
 
-		//Log("Property: "$PropertyName$" => "$PropertyValue);
+		//Log("Property: " $ PropertyName $ " => " $ PropertyValue);
 		O.SetPropertyText(PropertyName, PropertyValue);
 	}
 

@@ -68,7 +68,7 @@ function ResetController()
 		OwnerPawn = EPawn(Controller.Pawn);
 		if (OwnerPawn != none)
 		{
-			OwnerPawn.FullInventory.RemoveItem(self,1);
+			OwnerPawn.FullInventory.RemoveItem(self, 1);
 		}
 	}
 
@@ -89,7 +89,7 @@ function bool NotifyPickup(Controller Instigator)
 	// Controller needs to be set before going into s_Selected
 	Controller = Instigator;
 	if (Controller == None)
-		Log(self$" ERROR: EInventoryItem should always have an owner controller.");
+		Log(self $ " ERROR: EInventoryItem should always have an owner controller.");
 
 	if (Controller.bIsPlayer)
 		EPlayerController(Controller).SendTransmissionMessage(Localize("InventoryItem", ItemName, "Localization\\HUD") $ Localize("Transmission", "PickUp", "Localization\\HUD"), TR_INVENTORY);
@@ -146,7 +146,7 @@ function ProcessUseItem()
 	Inv = EPawn(Controller.Pawn).FullInventory;
 
 	// Remove it from inventory
-	Inv.RemoveItem(self,1);
+	Inv.RemoveItem(self, 1);
 
 	// Equip the next one
 	NextItem = Inv.GetItemByClass(self.class.name);
@@ -202,7 +202,7 @@ function Add(Actor NewOwner, Controller NewController, EInventory Inventory)
 
 	// Add to Inventory
 	if (Inventory == None)
-		Log(self@"Problem in EInventoryItem::Add inventory == None");
+		Log(self @ "Problem in EInventoryItem::Add inventory == None");
 
 	// Joshua - Save selected items before adding (native code may change selection)
 	PrevSecondary = Inventory.BackPackSecSelectedItem;
@@ -242,7 +242,10 @@ function Add(Actor NewOwner, Controller NewController, EInventory Inventory)
 // Joshua - Implemented in EAirCamera, needs to be called by EPlayerController so declared here
 function ClearPreviousCamera() { }
 function SwitchToCamera() { }
-function bool CanSwitchTo() { return false; } // Default returns false, EAirCamera overrides
+function bool CanSwitchTo()
+{
+	return false;
+} // Default returns false, EAirCamera overrides
 
 // ----------------------------------------------------------------------
 // state s_Pickup
@@ -257,7 +260,7 @@ state s_Pickup
 		// Give interaction
 		ResetInteraction();
 		if (InteractionClass != None)
-			Interaction = Spawn(InteractionClass,self);
+			Interaction = Spawn(InteractionClass, self);
 
 		// turn on collision
 		SetCollision(true);
@@ -278,10 +281,10 @@ state s_Inventory
 	{
 		// Checks
 		if (Controller == None)
-			Log(self$" ERROR: has no Controller");
+			Log(self $ " ERROR: has no Controller");
 
 		if (Owner == None)
-			Log(self$" PROBLEM: has no Owner");
+			Log(self $ " PROBLEM: has no Owner");
 
 		// Restore valid StaticMesh if it was changed for qty
 		if (StaticMesh != default.StaticMesh)

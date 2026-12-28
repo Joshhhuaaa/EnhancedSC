@@ -12,7 +12,7 @@ var int InCombat;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -46,8 +46,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DestroyedByNPC =" @ DestroyedByNPC $ "LINE_BREAK" ;
-    strOutput = strOutput @ "InCombat =" @ InCombat $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DestroyedByNPC =" @ DestroyedByNPC $ "LINE_BREAK";
+    strOutput = strOutput @ "InCombat =" @ InCombat $ "LINE_BREAK";
 
     return strOutput;
 }

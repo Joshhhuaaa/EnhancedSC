@@ -20,7 +20,7 @@ function Created()
     m_ListBox.TitleFont = F_Normal;
 
     m_ResetToDefault = EPCTextButton(CreateControl(class'EPCTextButton', m_IResetToDefaultXPos, m_IResetToDefaultYPos, m_IResetToDefaultWidth, m_IResetToDefaultHeight, self));
-    m_ResetToDefault.SetButtonText(Caps(Localize("OPTIONS","RESETTODEFAULT","Localization\\HUD")) ,TXT_CENTER);
+    m_ResetToDefault.SetButtonText(Caps(Localize("OPTIONS", "RESETTODEFAULT", "Localization\\HUD")), TXT_CENTER);
     m_ResetToDefault.Font = F_Normal;
 }
 
@@ -33,7 +33,7 @@ function Notify(UWindowDialogControl C, byte E)
            ResetToDefault();
 	}
     else
-        Super.Notify(C,E);
+        Super.Notify(C, E);
 }
 
 // Joshua - Hide Reset to Default button in controller mode

@@ -136,11 +136,11 @@ state s_FinalMapStats
         {
             switch (Key)
 			{
-                case "FullInventory" :
-                case "PlayerStats" :
-                case "Interaction" :
-                case "Fire" :
-                case "AltFire" :
+                case "FullInventory":
+                case "PlayerStats":
+                case "Interaction":
+                case "Fire":
+                case "AltFire":
                     GotoState('');
                     Owner.GotoState(EchelonMainHud(Owner).RestoreState());
 

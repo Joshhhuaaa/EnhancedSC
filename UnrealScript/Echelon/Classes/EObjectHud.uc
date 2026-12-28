@@ -141,17 +141,17 @@ function DrawSniperMask(ECanvas Canvas)
     Canvas.SetDrawColor(128, 128, 128);
 	Canvas.Style = ERenderStyle.STY_Alpha;
     // Black Mask
-    Canvas.SetPos(0,0);
-    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width ,height, 0, 0, width, height);
+    Canvas.SetPos(0, 0);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width, height, 0, 0, width, height);
 
     Canvas.SetPos(0, SCREEN_END_Y - height);
-    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width ,height, 0, height, width, -height);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width, height, 0, height, width, -height);
 
     Canvas.SetPos(SCREEN_END_X - width, 0);
-    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width ,height, width, 0, -width, height);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width, height, width, 0, -width, height);
 
     Canvas.SetPos(SCREEN_END_X - width, SCREEN_END_Y - height);
-    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width ,height, width, height, -width, -height);
+    eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.svf2_bordernoir, width, height, width, height, -width, -height);
 	Canvas.Style = ERenderStyle.STY_Normal;
 }
 

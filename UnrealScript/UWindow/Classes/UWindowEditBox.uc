@@ -88,7 +88,7 @@ function SetValue(string NewValue, optional string NewValue2, optional bool noUp
 			CurrentHistory = UWindowEditBoxHistory(HistoryList.Insert(class'UWindowEditBoxHistory'));
 			CurrentHistory.HistoryText = Value;
             if (bShowLog)
-				log("Set value CurrentHistory.HistoryText"@CurrentHistory.HistoryText);
+				log("Set value CurrentHistory.HistoryText" @ CurrentHistory.HistoryText);
 
 		}
 		CurrentHistory = HistoryList;
@@ -99,8 +99,8 @@ function SetValue(string NewValue, optional string NewValue2, optional bool noUp
 function Clear()
 {
 	CaretOffset = 0;
-	Value="";
-	Value2="";
+	Value = "";
+	Value2 = "";
 	bAllSelected = false;
 	if (bDelayedNotify)
 		bChangePending = true;
@@ -141,7 +141,9 @@ function Notify(byte E)
 	if (NotifyOwner != None)
 	{
 		NotifyOwner.Notify(E);
-	} else {
+	}
+	else
+	{
 		Super.Notify(E);
 	}
 }
@@ -151,7 +153,7 @@ function InsertText(string Text)
 	local int i;
 
 	for (i = 0; i < Len(Text); i++)
-		Insert(Asc(Mid(Text,i,1)));
+		Insert(Asc(Mid(Text, i, 1)));
 }
 
 // Inserts a character at the current caret position
@@ -162,7 +164,7 @@ function bool Insert(byte C)
 	NewValue = Left(Value, CaretOffset) $ Chr(C) $ Mid(Value, CaretOffset);
 
 	if (Len(NewValue) > MaxLength)
-		return False;
+		return false;
 
 	CaretOffset++;
 
@@ -171,14 +173,14 @@ function bool Insert(byte C)
 		bChangePending = true;
 	else
 		Notify(DE_Change);
-	return True;
+	return true;
 }
 
 function bool Backspace()
 {
 	local string	NewValue;
 
-	if (CaretOffset == 0) return False;
+	if (CaretOffset == 0) return false;
 
 	NewValue = Left(Value, CaretOffset - 1) $ Mid(Value, CaretOffset);
 	CaretOffset--;
@@ -188,20 +190,20 @@ function bool Backspace()
 		bChangePending = true;
 	else
 		Notify(DE_Change);
-	return True;
+	return true;
 }
 
 function bool Delete()
 {
 	local string	NewValue;
 
-	if (CaretOffset == Len(Value)) return False;
+	if (CaretOffset == Len(Value)) return false;
 
 	NewValue = Left(Value, CaretOffset) $ Mid(Value, CaretOffset + 1);
 
 	Value = NewValue;
 	Notify(DE_Change);
-	return True;
+	return true;
 }
 
 function bool WordLeft()
@@ -214,29 +216,29 @@ function bool WordLeft()
 	LastDrawTime = GetTime();
 	bShowCaret = true;
 
-	return True;
+	return true;
 }
 
 function bool MoveLeft()
 {
-	if (CaretOffset == 0) return False;
+	if (CaretOffset == 0) return false;
 	CaretOffset--;
 
 	LastDrawTime = GetTime();
 	bShowCaret = true;
 
-	return True;
+	return true;
 }
 
 function bool MoveRight()
 {
-	if (CaretOffset == Len(Value)) return False;
+	if (CaretOffset == Len(Value)) return false;
 	CaretOffset++;
 
 	LastDrawTime = GetTime();
 	bShowCaret = true;
 
-	return True;
+	return true;
 }
 
 function bool WordRight()
@@ -249,7 +251,7 @@ function bool WordRight()
 	LastDrawTime = GetTime();
 	bShowCaret = true;
 
-	return True;
+	return true;
 }
 
 function bool MoveHome()
@@ -259,7 +261,7 @@ function bool MoveHome()
 	LastDrawTime = GetTime();
 	bShowCaret = true;
 
-	return True;
+	return true;
 }
 
 function bool MoveEnd()
@@ -269,7 +271,7 @@ function bool MoveEnd()
 	LastDrawTime = GetTime();
 	bShowCaret = true;
 
-	return True;
+	return true;
 }
 
 function EditCopy()
@@ -309,7 +311,7 @@ function KeyType(int Key, float MouseX, float MouseY)
 	result = "";
 
     if (bShowLog)
-		log("UWindowEditBox::KeyType bCanEdit"@bCanEdit@"bKeyDown"@bKeyDown@"m_CurrentlyEditing"@m_CurrentlyEditing);
+		log("UWindowEditBox::KeyType bCanEdit" @ bCanEdit @ "bKeyDown" @ bKeyDown @ "m_CurrentlyEditing" @ m_CurrentlyEditing);
 
 
     if (bCanEdit && bKeyDown && m_CurrentlyEditing)
@@ -333,7 +335,7 @@ function KeyType(int Key, float MouseX, float MouseY)
 				//clauzon 11/29/2002, validate aditional characters
 				result = GetPlayerOwner().ConsoleCommand("VALIDATECHAR CHAR=" $ Key);
 
-				if (Key >= 0x20 && Key < 0x80 && result=="TRUE")
+				if (Key >= 0x20 && Key < 0x80 && result == "TRUE")
 				{
 					Insert(Key);
 				}
@@ -379,16 +381,16 @@ function KeyDown(int Key, float X, float Y)
 
             if (!bHistory)
             {
-                SetValue(OldValue, "",true);
+                SetValue(OldValue, "", true);
             }
 			else if (CurrentHistory != None && CurrentHistory.Next != None)
 			{
                 if (bShowLog)
-					log("CurrentHistory.HistoryText"@CurrentHistory.HistoryText);
+					log("CurrentHistory.HistoryText" @ CurrentHistory.HistoryText);
                 if (bShowLog)
-					log("CurrentHistory.Next.HistoryText"@UWindowEditBoxHistory(CurrentHistory.Next).HistoryText);
+					log("CurrentHistory.Next.HistoryText" @ UWindowEditBoxHistory(CurrentHistory.Next).HistoryText);
 
-				SetValue(UWindowEditBoxHistory(CurrentHistory.Next).HistoryText, "",true);
+				SetValue(UWindowEditBoxHistory(CurrentHistory.Next).HistoryText, "", true);
 			}
             MoveEnd();
             DropSelection();
@@ -408,7 +410,7 @@ function KeyDown(int Key, float X, float Y)
 					CurrentHistory = UWindowEditBoxHistory(HistoryList.Insert(class'UWindowEditBoxHistory'));
 					CurrentHistory.HistoryText = Value;
                     if (bShowLog)
-						log("Set value CurrentHistory.HistoryText"@CurrentHistory.HistoryText);
+						log("Set value CurrentHistory.HistoryText" @ CurrentHistory.HistoryText);
 				}
 				CurrentHistory = HistoryList;
 			}
@@ -459,7 +461,7 @@ function KeyDown(int Key, float X, float Y)
 			if (CurrentHistory != None && CurrentHistory.Next != None)
 			{
 				CurrentHistory = UWindowEditBoxHistory(CurrentHistory.Next);
-				SetValue(CurrentHistory.HistoryText,"",true);
+				SetValue(CurrentHistory.HistoryText, "", true);
 				MoveEnd();
 			}
 		}
@@ -471,7 +473,7 @@ function KeyDown(int Key, float X, float Y)
 			if (CurrentHistory != None && CurrentHistory.Prev != None)
 			{
 				CurrentHistory = UWindowEditBoxHistory(CurrentHistory.Prev);
-				SetValue(CurrentHistory.HistoryText,"",true);
+				SetValue(CurrentHistory.HistoryText, "", true);
 				MoveEnd();
 			}
 		}
@@ -579,7 +581,7 @@ function Paint(Canvas C, float X, float Y)
 	//			Offset = Offset + 1;
 	//			break;
 	//		case TA_Right:
-	//			TextX = WinWidth - W - (Len(Text) * m_fFontSpacing) -m_fVBorderWidth;
+	//			TextX = WinWidth - W - (Len(Text) * m_fFontSpacing) - m_fVBorderWidth;
 	//			break;
 			case TXT_CENTER:
 				Offset = (WinWidth - W - 14) / 2; // 14 is the button size
@@ -589,14 +591,14 @@ function Paint(Canvas C, float X, float Y)
 				break;
 		}
 
-		C.SetDrawColor(TextColor.R,TextColor.G,TextColor.B);
+		C.SetDrawColor(TextColor.R, TextColor.G, TextColor.B);
 
 		if (m_CurrentlyEditing && bAllSelected)
 		{
 			DrawStretchedTexture(C, Offset, TextY, W, H, Texture'UWindow.WhiteTexture');
 
 			// Invert Colors
-			C.SetDrawColor(255 ^ C.DrawColor.R,255 ^ C.DrawColor.G,255 ^ C.DrawColor.B);
+			C.SetDrawColor(255 ^ C.DrawColor.R, 255 ^ C.DrawColor.G, 255 ^ C.DrawColor.B);
 		}
 
 		// display the text
@@ -618,7 +620,7 @@ function Paint(Canvas C, float X, float Y)
 		    if (Offset > 0) Offset = 0;
 	    }
 
-	    C.SetDrawColor(TextColor.R,TextColor.G,TextColor.B);
+	    C.SetDrawColor(TextColor.R, TextColor.G, TextColor.B);
 
 	    if (m_CurrentlyEditing && bAllSelected)
 	    {
@@ -711,7 +713,7 @@ function KeyFocusExit()
 				CurrentHistory = UWindowEditBoxHistory(HistoryList.Insert(class'UWindowEditBoxHistory'));
 				CurrentHistory.HistoryText = Value;
                 if (bShowLog)
-					log("Set value CurrentHistory.HistoryText"@CurrentHistory.HistoryText);
+					log("Set value CurrentHistory.HistoryText" @ CurrentHistory.HistoryText);
 			}
 			CurrentHistory = HistoryList;
 		}

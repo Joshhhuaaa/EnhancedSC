@@ -23,13 +23,13 @@ function PostBeginPlay()
 
 	RequiredViewDir = cos(MaxViewAngle * PI / 180);
 	if ((SeenActorTag != '') && (SeenActorTag != 'None'))
-		ForEach AllActors(class'Actor',SeenActor,SeenActorTag)
+		ForEach AllActors(class'Actor', SeenActor, SeenActorTag)
 			break;
 }
 
 event PlayerSeesMe(PlayerController P)
 {
-	TriggerEvent(Event,self,P.Pawn);
+	TriggerEvent(Event, self, P.Pawn);
 	bTriggered = true;
 }
 

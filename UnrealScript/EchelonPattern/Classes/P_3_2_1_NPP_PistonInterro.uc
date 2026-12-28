@@ -14,7 +14,7 @@ var int Twice;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -33,10 +33,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Foursies =" @ Foursies $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Once =" @ Once $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Thrice =" @ Thrice $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Twice =" @ Twice $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Foursies =" @ Foursies $ "LINE_BREAK";
+    strOutput = strOutput @ "Once =" @ Once $ "LINE_BREAK";
+    strOutput = strOutput @ "Thrice =" @ Thrice $ "LINE_BREAK";
+    strOutput = strOutput @ "Twice =" @ Twice $ "LINE_BREAK";
 
     return strOutput;
 }

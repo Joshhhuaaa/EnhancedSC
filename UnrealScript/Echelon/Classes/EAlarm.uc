@@ -62,7 +62,7 @@ function LinkObject(Actor A)
 //------------------------------------------------------------------------
 function EnableAlarm(Actor Instigator, Controller Triggerer, optional bool _bForceUpdatePos)
 {
-	//Log("Enable alarm"@Instigator@Triggerer);
+	//Log("Enable alarm" @ Instigator @ Triggerer);
 
 	//don't start the alarm if it's already started
 	if (GetStateName() != 's_On')
@@ -96,7 +96,7 @@ function EnableAlarm(Actor Instigator, Controller Triggerer, optional bool _bFor
 //------------------------------------------------------------------------
 function DisableAlarm(Actor Instigator)
 {
-	//Log(Instigator$" disables alarm");
+	//Log(Instigator $ " disables alarm");
 
 	GotoState('s_Off');
 }
@@ -126,10 +126,10 @@ state() s_On
 		}
 
 		//go throught the object list
-		//Log("Alarm objects:"@AlarmObjects.Length);
+		//Log("Alarm objects:" @ AlarmObjects.Length);
 		for (i = 0; i < AlarmObjects.Length; i++)
 		{
-			//Log("   "@i@AlarmObjects[i]);
+			//Log("   " @ i @ AlarmObjects[i]);
 			AlarmObjects[i].Trigger(self, None);
 		}
 

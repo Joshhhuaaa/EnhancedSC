@@ -21,12 +21,12 @@ function int Main(string Parms)
 	log("Testing cast to int.");
 	floattemp = 3.0;
 	temp = int(floattemp);
-	log("Temp is cast from "$floattemp$" to "$temp);
+	log("Temp is cast from " $ floattemp $ " to " $ temp);
 	log("Testing min()");
 	temp = Min(32, TestFunction());
-	log("Temp is min(32, 666): "$Temp);
+	log("Temp is min(32, 666): " $ Temp);
 	textstring = "wookie";
-	log("3 is a "$Left(textstring, 3));
+	log("3 is a " $ Left(textstring, 3));
 	otherstring = "skywalker";
 	otherstring = Mid(otherstring, InStr(otherstring, "a"));
 	log("otherstring:" @ otherstring);

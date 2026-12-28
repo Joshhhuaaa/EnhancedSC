@@ -35,7 +35,7 @@ function PostBeginPlay()
 	{
 		bHidden			= true;
 		bPickable		= false;
-		InteractionClass= None; // do this before Super.PostBeginPlay()
+		InteractionClass = None; // do this before Super.PostBeginPlay()
 	}
 
 	Super.PostBeginPlay();

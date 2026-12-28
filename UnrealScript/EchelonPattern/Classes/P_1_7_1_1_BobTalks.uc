@@ -14,7 +14,7 @@ var int TalkedTwice;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -30,10 +30,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "TalkedFourth =" @ TalkedFourth $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TalkedOnce =" @ TalkedOnce $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TalkedThree =" @ TalkedThree $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TalkedTwice =" @ TalkedTwice $ "LINE_BREAK" ;
+    strOutput = strOutput @ "TalkedFourth =" @ TalkedFourth $ "LINE_BREAK";
+    strOutput = strOutput @ "TalkedOnce =" @ TalkedOnce $ "LINE_BREAK";
+    strOutput = strOutput @ "TalkedThree =" @ TalkedThree $ "LINE_BREAK";
+    strOutput = strOutput @ "TalkedTwice =" @ TalkedTwice $ "LINE_BREAK";
 
     return strOutput;
 }

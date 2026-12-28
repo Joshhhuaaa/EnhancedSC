@@ -16,7 +16,7 @@ function InitInteract(Controller Instigator)
 {
 	PLS = spawn(class'EPickLockSystem');
 	if (PLS == None)
-		Log(self$" ERROR: Couldn't spawn pick lock system");
+		Log(self $ " ERROR: Couldn't spawn pick lock system");
 	// For base processing in EPopObjectInteraction
 	SetOwner(PLS);
 
@@ -77,12 +77,12 @@ function SetInteractLocation(Pawn InteractPawn)
 	MovePos.Z	= InteractEPawn.Location.Z;
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
 	if (isSideFront)
-		InteractEPawn.m_orientationEnd	= Rotator(Y) - Rot(0,7000,0);
+		InteractEPawn.m_orientationEnd	= Rotator(Y) - Rot(0, 7000, 0);
 	else
-		InteractEPawn.m_orientationEnd	= Rotator(Y) + Rot(0,7000,0);
+		InteractEPawn.m_orientationEnd	= Rotator(Y) + Rot(0, 7000, 0);
 }
 
 defaultproperties

@@ -58,7 +58,7 @@ function PostBeginPlay()
 
 	Camera = EAirCamera(Owner);
 	if (Camera == None)
-		Log(self$" ERROR : ECameraView Owner not a EAirCamera");
+		Log(self $ " ERROR : ECameraView Owner not a EAirCamera");
 }
 
 /*=============================================================================
@@ -87,7 +87,7 @@ state s_Online
 
         Description:    -
     -----------------------------------------------------------------------------*/
-	function DrawView(HUD Hud,ECanvas Canvas)
+	function DrawView(HUD Hud, ECanvas Canvas)
 	{
         local EPlayerController EPC; // Joshua - Show cam toggle
         EPC = EPlayerController(Camera.Owner);
@@ -211,7 +211,7 @@ function DrawNoiseBars(ECanvas Canvas)
     Canvas.Font = Font'EHUDFont';
 
     Canvas.SetPos(SCREEN_HALF_X - rPos, yPos - 16);
-    Canvas.DrawText("["$szFirstDir$"]");
+    Canvas.DrawText("[" $ szFirstDir $ "]");
 
     Canvas.SetPos(SCREEN_HALF_X - rPos + p1, yPos - 9);
     Canvas.DrawText(".");
@@ -219,7 +219,7 @@ function DrawNoiseBars(ECanvas Canvas)
     Canvas.DrawText(".");
 
     Canvas.SetPos(SCREEN_HALF_X + (630 - rPos), yPos - 16);
-    Canvas.DrawText("["$szSecondDir$"]");
+    Canvas.DrawText("[" $ szSecondDir $ "]");
 
     Canvas.SetPos(SCREEN_HALF_X + (630 - rPos) + p2, yPos - 9);
     Canvas.DrawText(".");
@@ -227,8 +227,8 @@ function DrawNoiseBars(ECanvas Canvas)
     Canvas.DrawText(".");
 
     // Draw noise bars //
-    DrawNoiseBar(CAM_X + SIDEBAR_WIDTH , yPos - 4, SCREEN_END_X - CAM_X - SIDEBAR_WIDTH, yPos, rPos % 126, Canvas);
-    DrawNoiseBar(CAM_X + SIDEBAR_WIDTH , yPos + 2, SCREEN_END_X - CAM_X - SIDEBAR_WIDTH, yPos + 6, -rPos % 126, Canvas);
+    DrawNoiseBar(CAM_X + SIDEBAR_WIDTH, yPos - 4, SCREEN_END_X - CAM_X - SIDEBAR_WIDTH, yPos, rPos % 126, Canvas);
+    DrawNoiseBar(CAM_X + SIDEBAR_WIDTH, yPos + 2, SCREEN_END_X - CAM_X - SIDEBAR_WIDTH, yPos + 6, -rPos % 126, Canvas);
 }
 
 /*-----------------------------------------------------------------------------
@@ -284,10 +284,10 @@ function DrawSideBars(ECanvas Canvas)
     }
 
     // Left Bar Border //
-    Canvas.DrawRectangle(CAM_X    , TOP_CAM_Y    , SIDEBAR_WIDTH    , SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y    , 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawRectangle(CAM_X, TOP_CAM_Y, SIDEBAR_WIDTH, SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y, 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawRectangle(CAM_X + 1, TOP_CAM_Y + 1, SIDEBAR_WIDTH - 2, SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y - 2, 1, Green, -1, eLevel.TGAME);
     // Right Bar Border //
-    Canvas.DrawRectangle(SCREEN_END_X - CAM_X - SIDEBAR_WIDTH    , TOP_CAM_Y    , SIDEBAR_WIDTH    , SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y    , 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawRectangle(SCREEN_END_X - CAM_X - SIDEBAR_WIDTH, TOP_CAM_Y, SIDEBAR_WIDTH, SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y, 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawRectangle(SCREEN_END_X - CAM_X - SIDEBAR_WIDTH + 1, TOP_CAM_Y + 1, SIDEBAR_WIDTH - 2, SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y - 2, 1, Green, -1, eLevel.TGAME);
 }
 
@@ -299,10 +299,10 @@ function DrawSideBars(ECanvas Canvas)
 function DrawButtons(ECanvas Canvas)
 {
     // Borders //
-    Canvas.DrawRectangle(CAM_X + SIDEBAR_WIDTH - 1, SCREEN_END_Y - BOTTOM_CAM_Y - BUTTONBAR_HEIGHT    ,
-                         SCREEN_END_X - (CAM_X + SIDEBAR_WIDTH - 1) * 2, BUTTONBAR_HEIGHT   , 1, Canvas.black, -1, eLevel.TGAME);
-    Canvas.DrawRectangle(CAM_X + SIDEBAR_WIDTH    , SCREEN_END_Y - BOTTOM_CAM_Y - BUTTONBAR_HEIGHT + 1,
-                         SCREEN_END_X - (CAM_X + SIDEBAR_WIDTH) * 2    , BUTTONBAR_HEIGHT - 2, 1, Green, -1, eLevel.TGAME);
+    Canvas.DrawRectangle(CAM_X + SIDEBAR_WIDTH - 1, SCREEN_END_Y - BOTTOM_CAM_Y - BUTTONBAR_HEIGHT,
+                         SCREEN_END_X - (CAM_X + SIDEBAR_WIDTH - 1) * 2, BUTTONBAR_HEIGHT, 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawRectangle(CAM_X + SIDEBAR_WIDTH, SCREEN_END_Y - BOTTOM_CAM_Y - BUTTONBAR_HEIGHT + 1,
+                         SCREEN_END_X - (CAM_X + SIDEBAR_WIDTH) * 2, BUTTONBAR_HEIGHT - 2, 1, Green, -1, eLevel.TGAME);
 
     // Fill with green //
     Canvas.DrawLine(CAM_X + SIDEBAR_WIDTH + 1, SCREEN_END_Y - BOTTOM_CAM_Y - BUTTONBAR_HEIGHT + 2,
@@ -323,8 +323,8 @@ function DrawTopAndBottomBars(ECanvas Canvas)
     width = SCREEN_END_X - (CAM_X + SIDEBAR_WIDTH) * 2;
 
     // Bottom Bar Borders //
-    Canvas.DrawRectangle(xPos - 1, yPos    , width + 2, BOTTOMBAR_HEIGHT    , 1, Canvas.black, -1, eLevel.TGAME);
-    Canvas.DrawRectangle(xPos    , yPos + 1, width    , BOTTOMBAR_HEIGHT - 2, 1, Green, -1, eLevel.TGAME);
+    Canvas.DrawRectangle(xPos - 1, yPos, width + 2, BOTTOMBAR_HEIGHT, 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawRectangle(xPos, yPos + 1, width, BOTTOMBAR_HEIGHT - 2, 1, Green, -1, eLevel.TGAME);
 
     // Fill Bottom Box //
     Canvas.DrawLine(xPos + 1, yPos + 2, width - 2, BOTTOMBAR_HEIGHT - 3, Green, 128, eLevel.TGAME);
@@ -332,26 +332,26 @@ function DrawTopAndBottomBars(ECanvas Canvas)
     // Top Bar H Borders //
     yPos = TOP_CAM_Y;
 
-    Canvas.DrawLine(xPos, yPos    , width, 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawLine(xPos, yPos, width, 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawLine(xPos, yPos + 1, width, 1, Green, -1, eLevel.TGAME);
 
-    Canvas.DrawLine(xPos, yPos + TOPBAR_HEIGHT - 1, TOPBAR_CORNER_X    , 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawLine(xPos, yPos + TOPBAR_HEIGHT - 1, TOPBAR_CORNER_X, 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawLine(xPos, yPos + TOPBAR_HEIGHT - 2, TOPBAR_CORNER_X - 1, 1, Green, -1, eLevel.TGAME);
 
-    Canvas.DrawLine(xPos + width - TOPBAR_CORNER_X    , yPos + TOPBAR_HEIGHT - 1, TOPBAR_CORNER_X    , 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawLine(xPos + width - TOPBAR_CORNER_X, yPos + TOPBAR_HEIGHT - 1, TOPBAR_CORNER_X, 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawLine(xPos + width - TOPBAR_CORNER_X + 1, yPos + TOPBAR_HEIGHT - 2, TOPBAR_CORNER_X - 1, 1, Green, -1, eLevel.TGAME);
 
-    Canvas.DrawLine(xPos + TOPBAR_CORNER_X - 1, yPos + TOPBAR_CORNER_Y - 1, width - TOPBAR_CORNER_X * 2 + 2 , 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawLine(xPos + TOPBAR_CORNER_X - 1, yPos + TOPBAR_CORNER_Y - 1, width - TOPBAR_CORNER_X * 2 + 2, 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawLine(xPos + TOPBAR_CORNER_X - 2, yPos + TOPBAR_CORNER_Y - 2, width - TOPBAR_CORNER_X * 2 + 4, 1, Green, -1, eLevel.TGAME);
 
     // Top Bar V Borders //
-    Canvas.DrawLine(xPos            , yPos + 2, 1, TOPBAR_HEIGHT - 4, Green, -1, eLevel.TGAME);
+    Canvas.DrawLine(xPos, yPos + 2, 1, TOPBAR_HEIGHT - 4, Green, -1, eLevel.TGAME);
     Canvas.DrawLine(xPos + width - 1, yPos + 2, 1, TOPBAR_HEIGHT - 4, Green, -1, eLevel.TGAME);
 
-    Canvas.DrawLine(xPos + TOPBAR_CORNER_X - 1, yPos + TOPBAR_CORNER_Y    , 1, TOPBAR_HEIGHT - TOPBAR_CORNER_Y - 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawLine(xPos + TOPBAR_CORNER_X - 1, yPos + TOPBAR_CORNER_Y, 1, TOPBAR_HEIGHT - TOPBAR_CORNER_Y - 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawLine(xPos + TOPBAR_CORNER_X - 2, yPos + TOPBAR_CORNER_Y - 1, 1, TOPBAR_HEIGHT - TOPBAR_CORNER_Y - 1, Green, -1, eLevel.TGAME);
 
-    Canvas.DrawLine(xPos + width - TOPBAR_CORNER_X    , yPos + TOPBAR_CORNER_Y    , 1, TOPBAR_HEIGHT - TOPBAR_CORNER_Y - 1, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawLine(xPos + width - TOPBAR_CORNER_X, yPos + TOPBAR_CORNER_Y, 1, TOPBAR_HEIGHT - TOPBAR_CORNER_Y - 1, Canvas.black, -1, eLevel.TGAME);
     Canvas.DrawLine(xPos + width - TOPBAR_CORNER_X + 1, yPos + TOPBAR_CORNER_Y - 1, 1, TOPBAR_HEIGHT - TOPBAR_CORNER_Y - 1, Green, -1, eLevel.TGAME);
 
     // Fill Top Border //
@@ -372,7 +372,7 @@ function DrawBlackMask(ECanvas Canvas)
     // BOTTOM //
     Canvas.DrawLine(0, SCREEN_END_Y - BOTTOM_CAM_Y, SCREEN_END_X, TOP_CAM_Y, Canvas.black, -1, eLevel.TGAME);
     // LEFT //
-    Canvas.DrawLine(0,TOP_CAM_Y, CAM_X, SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y, Canvas.black, -1, eLevel.TGAME);
+    Canvas.DrawLine(0, TOP_CAM_Y, CAM_X, SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y, Canvas.black, -1, eLevel.TGAME);
     // RIGHT //
     Canvas.DrawLine(SCREEN_END_X - CAM_X, TOP_CAM_Y, CAM_X, SCREEN_END_Y - TOP_CAM_Y - BOTTOM_CAM_Y, Canvas.black, -1, eLevel.TGAME);
 }

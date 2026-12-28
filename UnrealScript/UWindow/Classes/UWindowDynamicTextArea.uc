@@ -101,7 +101,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 
 	if (OldW != WinWidth || OldH != WinHeight)
 	{
-		WordWrap(C, True);
+		WordWrap(C, true);
 		OldW = WinWidth;
 		OldH = WinHeight;
 		bWrapped = true;
@@ -109,7 +109,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 	else
 	if (bDirty)
 	{
-		WordWrap(C, False);
+		WordWrap(C, false);
 		bWrapped = true;
 	}
 
@@ -141,7 +141,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 	{
 		SkipCount = VertSB.Pos;
 		L = UWindowDynamicTextRow(List.Next);
-		for (i = 0; i < SkipCount && (L != None) ; i++)
+		for (i = 0; i < SkipCount && (L != None); i++)
 			L = UWindowDynamicTextRow(L.Next);
 
 		if (bVCenter && Count <= VisibleRows)
@@ -184,7 +184,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 	{
 		SkipCount = Max(0, Count - (VisibleRows + VertSB.Pos));
 		L = UWindowDynamicTextRow(List.Last);
-		for (i = 0; i < SkipCount && (L != List) ; i++)
+		for (i = 0; i < SkipCount && (L != List); i++)
 			L = UWindowDynamicTextRow(L.Prev);
 
 		Y = WinHeight - DefaultTextHeight;
@@ -286,7 +286,7 @@ function WrapRow(Canvas C, UWindowDynamicTextRow L)
 	RemoveWrap(L);
 	CurrentRow = L;
 
-	while (True)
+	while (true)
 	{
 		WrapPos = GetWrapPos(C, CurrentRow, MaxWidth);
 		if (WrapPos == -1)

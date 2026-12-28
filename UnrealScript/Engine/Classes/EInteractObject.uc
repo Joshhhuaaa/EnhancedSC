@@ -82,7 +82,7 @@ function bool IsAvailable()
 		return true;
 
 	// Else check with higher point on player's body
-	TraceHit = Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.ToWorld(0.7f * InteractionPlayerController.Pawn.CollisionHeight * Vect(0,0,1)), Location, true, , , , true);
+	TraceHit = Trace(HitLocation, HitNormal, InteractionPlayerController.Pawn.ToWorld(0.7f * InteractionPlayerController.Pawn.CollisionHeight * Vect(0, 0, 1)), Location, true, , , , true);
 
 	//log("	IsAvailable 1 -- HitActor : " $ TraceHit $ "  HitLocation :  " $ HitLocation $ "  TRACE from : " $ InteractionPlayerController.Pawn.Location $ " to : " $ Location);
 
@@ -99,7 +99,7 @@ function Touch(actor Other)
 
 	InteractionPlayerController = PlayerController(P.Controller);
 
-	//log(self$" Touch--AddToManager."@InteractionPlayerController.CanAddInteract(self)@IsAvailable());
+	//log(self $ " Touch--AddToManager." @ InteractionPlayerController.CanAddInteract(self) @ IsAvailable());
 
 	if (InteractionPlayerController.CanAddInteract(self) && IsAvailable())
 		InteractionPlayerController.IManager.AddInteractionObj(Self);
@@ -115,7 +115,7 @@ function UnTouch(actor Other)
 	if (P == None || !P.bIsPlayerPawn || InteractionPlayerController == None)
 		return;
 
-	//log(self$" UnTouch--RemoveInteractionObj called.");
+	//log(self $ " UnTouch--RemoveInteractionObj called.");
 
 	InteractionPlayerController.IManager.RemoveInteractionObj(Self);
 	InteractionPlayerController = None;

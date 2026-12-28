@@ -24,17 +24,17 @@ function Created()
 	OkButton    = UDebugSmallLoadMapButton(CreateWindow(class'UDebugSmallLoadMapButton', WinWidth - 120, WinHeight - 24, 58, 16));
 
 	GameCombo   = UWindowComboControl(CreateWindow(class'UWindowComboControl', 5, WinHeight - 24, WinWidth - 130, 16));
-	GameCombo.SetButtons(True);
+	GameCombo.SetButtons(true);
 	GameCombo.SetText("Game Type:");
 	GameCombo.SetFont(F_Normal);
-	GameCombo.SetEditable(False);
+	GameCombo.SetEditable(false);
 
 	GameCombo.AddItem("Engine.GameInfo");
 	GameCombo.AddItem("WarfareGame.WarfareDeathMatch");
 	GameCombo.AddItem("WarfareGame.WarfareTeamGame");
 	GameCombo.AddItem("WarfareGame.WarfareCTFGame");
 	GameCombo.EditBox.WinWidth = GameCombo.WinWidth - 60;
-	if (LastGameType!="")
+	if (LastGameType != "")
 	{
 		index = GameCombo.List.FindItemIndex(LastGameType);
 		GameCombo.SetSelectedIndex(Index);
@@ -42,11 +42,11 @@ function Created()
 	else
 		GameCombo.SetSelectedIndex(0);
 
-	NetworkCombo   = UWindowComboControl(CreateWindow(class'UWindowComboControl', 5, WinHeight - 20, WinWidth - 130,16));
-	NetworkCombo.SetButtons(True);
+	NetworkCombo   = UWindowComboControl(CreateWindow(class'UWindowComboControl', 5, WinHeight - 20, WinWidth - 130, 16));
+	NetworkCombo.SetButtons(true);
 	NetworkCombo.SetText("Network Game:");
 	NetworkCombo.SetFont(F_Normal);
-	NetworkCombo.SetEditable(False);
+	NetworkCombo.SetEditable(false);
 	NetworkCombo.AddItem("Single Player");
 	NetworkCombo.AddItem("Listen Server");
 	NetworkCombo.SetSelectedIndex(0);
@@ -54,7 +54,7 @@ function Created()
 
 function BeforePaint(Canvas C, float X, float Y)
 {
-	Super.BeforePaint(c,x,y);
+	Super.BeforePaint(c, x, y);
 }
 
 function Paint(Canvas C, float X, float Y)
@@ -141,6 +141,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 		return;
 	}
 
-	Super.WindowEvent(MSg,C,X,Y,Key);
+	Super.WindowEvent(MSg, C, X, Y, Key);
 }
 

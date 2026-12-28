@@ -98,13 +98,13 @@ event SceneStarted()	// Called from C++ when the scene starts.
 		Viewer = AffectedActor;
 	else
 	{
-		for (P = Level.ControllerList ; P != None ; P = P.nextController)
+		for (P = Level.ControllerList; P != None; P = P.nextController)
 			if (P.IsA('PlayerController') && (P.Pawn != None))
 			{
 				Viewer = P;
 				OldPawn = PlayerController(Viewer).Pawn;
-				OldPawn.Velocity = vect(0,0,0);
-				OldPawn.Acceleration = vect(0,0,0);
+				OldPawn.Velocity = vect(0, 0, 0);
+				OldPawn.Acceleration = vect(0, 0, 0);
 				OldPawn.bPhysicsAnimUpdate = false;
 				OldPawn.StopAnimating();
 				PlayerController(Viewer).UnPossess();
@@ -114,7 +114,7 @@ event SceneStarted()	// Called from C++ when the scene starts.
 			}
 	}
 
-	Viewer.SetCollision(False, False, False);
+	Viewer.SetCollision(false, false, false);
 }
 
 event SceneEnded()		// Called from C++ when the scene ends.

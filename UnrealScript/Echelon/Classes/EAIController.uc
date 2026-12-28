@@ -576,7 +576,7 @@ function Possess(Pawn aPawn)
 	ePawn = EPawn(aPawn);
 	eGame = EchelonGameInfo(Level.Game);
 
-	if	(ePawn == none)
+	if (ePawn == none)
 		Log("WARNING!!  AIController Pawn is NOT an EPawn.  This is bad.");
 
 	// SPAWN INTERACTION ZONE FOR NPC
@@ -671,7 +671,7 @@ function SetupInitialGoal()
 
 
 	// spawn list and add goal
-	m_pGoalList = Spawn(class'EGoalList',self);
+	m_pGoalList = Spawn(class'EGoalList', self);
 	m_pGoalList.pOwner = self;
 	m_pGoalList.Insert(goal);
 }
@@ -690,7 +690,7 @@ event InitPatrolNetwork(Name PatrolPointTag)
 {
     local NavigationPoint pCurrentPoint;
 
-    if  (PatrolPointTag != '')
+    if (PatrolPointTag != '')
     {
         // pawn has specified start point for patrol network
         foreach AllActors(class'NavigationPoint', pCurrentPoint, PatrolPointTag)
@@ -751,28 +751,28 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 	Canvas.DrawColor.R = 170;
 	Canvas.DrawColor.G = 190;
 
-	T = "AICycles:  " $ AICycles $ " bPlayerSeen:  " $ bPlayerSeen $ " GroupAI: "$Group$"  CurrentGEID : " $ CurrentGEID $ "  SpecialMoveDoor:  " $ SpecialMoveDoor $ "  StrictFocus:  " $ StrictFocus $ "  BaseMoveFlags : " ;
+	T = "AICycles:  " $ AICycles $ " bPlayerSeen:  " $ bPlayerSeen $ " GroupAI: " $ Group $ "  CurrentGEID : " $ CurrentGEID $ "  SpecialMoveDoor:  " $ SpecialMoveDoor $ "  StrictFocus:  " $ StrictFocus $ "  BaseMoveFlags : ";
 
 	switch (ePawn.BaseMoveFlags)
 	{
-		case MOVE_WalkRelaxed   : T = T @ "WalkRelaxed";		break;
-		case MOVE_WalkNormal	: T = T @ "WalkNormal";			break;
-		case MOVE_WalkAlert		: T = T @ "WalkAlert";			break;
-		case MOVE_JogAlert		: T = T @ "JogAlert";			break;
-		case MOVE_JogNoWeapon	: T = T @ "MOVE_JogNoWeapon";	break;
-		case MOVE_CrouchWalk	: T = T @ "CrouchWalk";			break;
-		case MOVE_CrouchJog		: T = T @ "CrouchJog";			break;
-		case MOVE_Snipe			: T = T @ "Snipe";				break;
-		case MOVE_Search		: T = T @ "Search";				break;
+		case MOVE_WalkRelaxed:    T = T @ "WalkRelaxed";		break;
+		case MOVE_WalkNormal:     T = T @ "WalkNormal";			break;
+		case MOVE_WalkAlert:      T = T @ "WalkAlert";			break;
+		case MOVE_JogAlert:       T = T @ "JogAlert";			break;
+		case MOVE_JogNoWeapon:    T = T @ "MOVE_JogNoWeapon";	break;
+		case MOVE_CrouchWalk:     T = T @ "CrouchWalk";			break;
+		case MOVE_CrouchJog:      T = T @ "CrouchJog";			break;
+		case MOVE_Snipe:          T = T @ "Snipe";				break;
+		case MOVE_Search:         T = T @ "Search";				break;
 	}
 
 	YPos += YL;
-	Canvas.SetPos(4,YPos);
-	Canvas.DrawText(T,false);
+	Canvas.SetPos(4, YPos);
+	Canvas.DrawText(T, false);
 
 	AICycles = 0.0f;
 	YPos += YL * 2;
-	Canvas.SetPos(4,YPos);
+	Canvas.SetPos(4, YPos);
 
 	if (m_pGoalList != none)
 		m_pGoalList.DisplayDebug(Canvas, YL, YPos);
@@ -810,7 +810,7 @@ function touch(actor other)
 
 	if (Nav != None)
 	{
-		//log("*************************** ---- Nav point was touched --- by pawn: "$Pawn$" *****************");
+		//log("*************************** ---- Nav point was touched --- by pawn: " $ Pawn $ " *****************");
 
 		/**** FOR TOUCHING LADDER POINTS ****/
 
@@ -829,7 +829,7 @@ function touch(actor other)
 		//check if the AIController is currently controlled by a scripted pattern
 		else if ((Group.ScriptedPattern == None) || (Group.bExternEventWasSent && !Group.bEventExclusivity))
 		{
-			//log(" ---- Nav point was touched --- by pawn: "$Pawn$" TAKE 2");
+			//log(" ---- Nav point was touched --- by pawn: " $ Pawn $ " TAKE 2");
 
 			//check it is a cover point
 			if (TakenPoint != Nav)
@@ -844,7 +844,7 @@ function touch(actor other)
 				if (VSize(eGame.pPlayer.ePawn.Location - LastKnownPlayerLocation) > 150)
 					return;
 
-				if (EvaluateCorner(Nav,eGame.pPlayer.ePawn.Location) > CA_OFF)
+				if (EvaluateCorner(Nav, eGame.pPlayer.ePawn.Location) > CA_OFF)
 				{
 					LockNavPoint(Nav);
 
@@ -911,7 +911,7 @@ event bool NotifyBump(Actor Other, optional int Pill)
 	local Controller Bumpee;
 	local Vector BumpLoc, BumpDir;
 
-	local Vector PVect,LocationEnd;
+	local Vector PVect, LocationEnd;
 	local EGoal Goal;
 
 	BumpeePawn = EPawn(Other);
@@ -925,7 +925,7 @@ event bool NotifyBump(Actor Other, optional int Pill)
 			BumpLoc = Bumpee.Pawn.Location;
 			BumpDir = Normal(BumpLoc - ePawn.Location);
 
-			//Log("BUMP:  " $BumpDir dot Vector(EPawn.Rotation));
+			//Log("BUMP:  " $ BumpDir dot Vector(EPawn.Rotation));
 
 			if (BumpDir dot Vector(ePawn.Rotation) < -0.2f)
 			{
@@ -1128,23 +1128,23 @@ event AttackFromCover(CoverAttackDir dir)
 {
 	switch (dir)
 	{
-		case CA_Off :
+		case CA_Off:
 
 			// reset animation set
 			ePawn.CoverPeekEnd();
 			break;
 
-		case CA_Right :
+		case CA_Right:
 
 			ePawn.CoverPeekRight();
 			break;
 
-		case CA_Left :
+		case CA_Left:
 
 			ePawn.CoverPeekLeft();
 			break;
 
-		case CA_Up :
+		case CA_Up:
 
 			ePawn.CoverPeekUp();
 			break;
@@ -1219,7 +1219,7 @@ function NavigationPoint GetNavigationPoint(Name NavPointTag)
 {
 	local NavigationPoint nav;
 
-	if  (NavPointTag != '')
+	if (NavPointTag != '')
     {
 		// faster than iteration
 		for (nav = Level.NavigationPointList; nav != None; nav = nav.NextNavigationPoint)
@@ -1340,7 +1340,7 @@ event ETransitionType CheckTransitionTable(VisibilityRating VisRating, float dis
 	if (ePawn.bSniper)
 	{
 		//if the NPC is a sniper just consider one transition table
-		if (distance < ePawn.VisTable_Alert[ VisRating ])
+		if (distance < ePawn.VisTable_Alert[VisRating])
 		{
 			//log("CheckTransitionTable (SniperMode) -- VisRating " $ VisRating $ " at distance " $ distance $ "  returns TRAN_Alert");
 			return TRAN_Alert;
@@ -1367,19 +1367,19 @@ event ETransitionType CheckTransitionTable(VisibilityRating VisRating, float dis
 		}
 
 
-		if (ModDistance < ePawn.VisTable_Surprised[ VisRating ])
+		if (ModDistance < ePawn.VisTable_Surprised[VisRating])
 		{
 			//log("CheckTransitionTable -- VisRating " $ VisRating $ " at distance " $ distance $ "  returns TRAN_Surprised");
 			return TRAN_Surprised;
 		}
 
-		if (ModDistance < ePawn.VisTable_Alert[ VisRating ])
+		if (ModDistance < ePawn.VisTable_Alert[VisRating])
 		{
 			//log("CheckTransitionTable -- VisRating " $ VisRating $ " at distance " $ distance $ "  returns TRAN_Alert");
 			return TRAN_Alert;
 		}
 
-		if (ModDistance < ePawn.VisTable_Investigate[ VisRating ])
+		if (ModDistance < ePawn.VisTable_Investigate[VisRating])
 		{
 			//log("CheckTransitionTable -- VisRating " $ VisRating $ " at distance " $ distance $ "  returns TRAN_Investigate");
 			return TRAN_Investigate;
@@ -1458,11 +1458,11 @@ event SeePlayer(Pawn SeenPlayer)
 
 			switch (CheckTransitionTable(SeenPlayer.GetActorVisibility(), Distance))
 			{
-				case TRAN_None :
+				case TRAN_None:
 
 					return;
 
-				case TRAN_Investigate :
+				case TRAN_Investigate:
 
 					// compose AIEvent message to send to group
 					AIEvent.Reset();
@@ -1474,10 +1474,10 @@ event SeePlayer(Pawn SeenPlayer)
 
 					break;
 
-				case TRAN_Alert :
+				case TRAN_Alert:
 
 					// send message to group if player has not already been seen
-					if  (!bPlayerSeen)
+					if (!bPlayerSeen)
 					{
 						UpdatePlayerLocation(SeenPlayer, true);
 
@@ -1493,10 +1493,10 @@ event SeePlayer(Pawn SeenPlayer)
 
 					break;
 
-				case TRAN_Surprised :
+				case TRAN_Surprised:
 
 					// send message to group if player has not already been seen
-					if  (!bPlayerSeen)
+					if (!bPlayerSeen)
 					{
 						UpdatePlayerLocation(SeenPlayer, true);
 
@@ -1517,7 +1517,7 @@ event SeePlayer(Pawn SeenPlayer)
 		else
 		{
 
-			if  (!bPlayerSeen)
+			if (!bPlayerSeen)
 			{
 				// compose AIEvent message to send to group
 				AIEvent.Reset();
@@ -1606,12 +1606,12 @@ function MonitorAlertState(float deltaTime)
 
 event PlayerCalcEye(out vector EyeLocation, out rotator EyeRotation)
 {
-	local vector X,Y,Z;
+	local vector X, Y, Z;
 
 	EyeLocation = ePawn.GetBoneCoords(ePawn.EyeBoneName).Origin;
 
 	// if get bone coords returns null vector, character is off screen
-	if (EyeLocation == vect(0,0,0))
+	if (EyeLocation == vect(0, 0, 0))
 	{
 		// position and rotate according to pawn location
 		EyeLocation = ePawn.Location; // + vect(0,0, ePawn.CollisionHeight * 0.8);
@@ -1655,7 +1655,7 @@ function Vector AdjustTarget(Vector ShotDirection)
 {
 	local Rotator AdjustedAim;
 	local float DistanceModifier;
-	local float	AccuracyResult,VisFact;
+	local float	AccuracyResult, VisFact;
 
 	AdjustedAim = Rotator(ShotDirection);
 
@@ -1685,7 +1685,7 @@ function Vector AdjustTarget(Vector ShotDirection)
 	}
 
 	// -0.5 to get it varying from -0.5 to 0.5
-	AdjustedAim.Yaw	+=  AccuracyResult * ((FRand() * 0.6f) -0.3f) * DistanceModifier ;
+	AdjustedAim.Yaw	+=  AccuracyResult * ((FRand() * 0.6f) - 0.3f) * DistanceModifier;
 	AdjustedAim.Pitch	+=  AccuracyResult * ((FRand() * 0.6f) - 0.3f) * DistanceModifier;
 
 
@@ -1709,7 +1709,7 @@ function bool ReachedCurrentGoalLocation()
 
 	goal = m_pGoalList.GetCurrent();
 
-	if (goal.GoalLocation != vect(0,0,0))
+	if (goal.GoalLocation != vect(0, 0, 0))
 	{
 		dist = VSize(goal.GoalLocation - ePawn.Location);
 
@@ -1767,8 +1767,8 @@ function AdjustAttackLocation()
 		if (Target != none)
 		{
 			// check extents to target so weapon has room to operate
-			WidthLeft  = ((vect(0,-1,0) >> ePawn.Rotation) * (ePawn.CollisionRadius + 5.0));
-			WidthRight = ((vect(0, 1,0) >> ePawn.Rotation) * (ePawn.CollisionRadius + 5.0));
+			WidthLeft  = ((vect(0, -1, 0) >> ePawn.Rotation) * (ePawn.CollisionRadius + 5.0));
+			WidthRight = ((vect(0, 1, 0) >> ePawn.Rotation) * (ePawn.CollisionRadius + 5.0));
 
 			if (FastTrace(Target.Location + widthLeft, ePawn.Location + WidthLeft))
 			{
@@ -1825,7 +1825,7 @@ event StartedMoving()
 //----------------------------------------[David Kalina - 6 Jan 2002]-----
 //
 // Description
-//		Event called when Pawn movement stops (StopMovement called).
+//		Event called when Pawn movement stops(StopMovement called).
 //
 //------------------------------------------------------------------------
 
@@ -1879,8 +1879,8 @@ function UpdateFocusSwitching(MoveFlags CurMoveFlags)
 {
 	switch (CurMoveFlags)
 	{
-		case MOVE_WalkNormal :
-		case MOVE_Search :
+		case MOVE_WalkNormal:
+		case MOVE_Search:
 
 			if (bIsMoving)
 			{
@@ -1908,8 +1908,8 @@ function UpdateFocusSwitching(MoveFlags CurMoveFlags)
 
 			break;
 
-		case MOVE_WalkAlert :
-		case MOVE_JogAlert :
+		case MOVE_WalkAlert:
+		case MOVE_JogAlert:
 
 			if (bIsMoving)
 			{
@@ -2013,7 +2013,7 @@ function RemoveReferencesInPatrolInfo()
 	{
         if ((Nav.Patrol != None) && (Nav.Patrol.m_waitingController == self))
         {
-            //log("Removing reference in"@Nav@Nav.Patrol);
+            //log("Removing reference in" @ Nav @ Nav.Patrol);
             Nav.Patrol.m_waitingController = None;
         }
 	}
@@ -2090,7 +2090,7 @@ event EchelonEnums.GoalStatus ExecGoal_Wander(float deltaTime, EGoal goal)
 	if (InternalGoalTimer > goal.GoalTimer)		// timer exceeded random value
 	{
 		// reset focus temporarily
-		goal.GoalFocus = vect(0,0,0);
+		goal.GoalFocus = vect(0, 0, 0);
 
 		// choose random nav point as goal location
 
@@ -2125,7 +2125,7 @@ event EchelonEnums.GoalStatus ExecGoal_Wander(float deltaTime, EGoal goal)
 		}
 
 		// always set new focus randomly if not previously set
-		if (goal.GoalFocus == vect(0,0,0))
+		if (goal.GoalFocus == vect(0, 0, 0))
 		{
 			RandomRotation.Yaw   = rand(32768) * 2;
 			RandomRotation.Pitch = 0;
@@ -2150,13 +2150,13 @@ event EchelonEnums.GoalStatus ExecGoal_Wander(float deltaTime, EGoal goal)
 
 	switch (SubGoal_NavigateTo(goal.GoalLocation, Goal.GoalMoveFlags))
 	{
-		case GS_Complete :
-		case GS_Failure :
+		case GS_Complete:
+		case GS_Failure:
 			InternalGoalTimer += deltaTime;
 			StopMovement(goal.GoalFocus, goal.GoalWaitFlags);
 			return GS_Executing;
 
-		case GS_Executing :
+		case GS_Executing:
 			return GS_Executing;
 	}
 }
@@ -2203,7 +2203,7 @@ event EchelonEnums.GoalStatus ExecGoal_QuickSearch(float deltaTime, EGoal goal)
 
 		// play initial anim if it exists
 		if (goal.GoalAnim != '')
-			ePawn.BlendAnimOverCurrent(goal.GoalAnim,0.5,'B Spine2', , 0.2);
+			ePawn.BlendAnimOverCurrent(goal.GoalAnim, 0.5, 'B Spine2', , 0.2);
 
 		if (goal.GoalValue == 0.0f)
 			goal.GoalValue = 800.0f;		// TODO : add var QuickSearchVisibilityDistance??
@@ -2346,7 +2346,7 @@ event AddGoal(EchelonEnums.GoalType					_Type,
 
 event SetDefaultGuard()
 {
-	ReplaceDefaultGoal(GOAL_Guard,0,ePawn.Location);
+	ReplaceDefaultGoal(GOAL_Guard, 0, ePawn.Location);
 }
 //---------------------------------------[Frederic Blais]------------
 //
@@ -2428,7 +2428,7 @@ event TimeoutHidePoint(NavigationPoint oNP, optional float fTime)
 
 	if ((oNP == None) || (IsTimedOut(oNP)))
     {
-        //log("Can't disable hide point"@ oNP);
+        //log("Can't disable hide point" @ oNP);
         return;
     }
 
@@ -2444,7 +2444,7 @@ event TimeoutHidePoint(NavigationPoint oNP, optional float fTime)
 
     NavPointsTimedOut[NavPointsTimedOut.Length] = SNPT;
 
-    //log("TimingOut " $ oNP $ " for " $ fTime@"seconds");
+    //log("TimingOut " $ oNP $ " for " $ fTime @ "seconds");
     //log("NavPointsTimedOut.Length =  " $ NavPointsTimedOut.Length);
 }
 
@@ -2573,19 +2573,19 @@ state s_Init
 
 		switch (ePawn.InitialAIState)
 		{
-			case EAIS_Default :
+			case EAIS_Default:
 				GotoStateSafe('s_Default');
 				break;
 
-			case EAIS_Aware :
+			case EAIS_Aware:
 				GotoStateSafe('s_Investigate');
 				break;
 
-			case EAIS_Alert :
+			case EAIS_Alert:
 				GotoStateSafe('s_Alert');
 				break;
 
-			case EAIS_Dead :
+			case EAIS_Dead:
 
 				if (!ePawn.bScriptInitialized)
 					ePawn.InitialState = 's_InitiallyDead';
@@ -2595,7 +2595,7 @@ state s_Init
 				GotoStateSafe('s_Dead');
 				break;
 
-			case EAIS_Unconscious :
+			case EAIS_Unconscious:
 
 				if (!ePawn.bScriptInitialized)
 					ePawn.InitialState = 's_InitiallyUnconscious';
@@ -2637,12 +2637,12 @@ state s_Default
 		{
 			switch (ExecuteCurrentGoal())
 			{
-				case GS_Executing :
+				case GS_Executing:
 
 					// keep on merrily executing
 					break;
 
-				case GS_Complete :
+				case GS_Complete:
 
 					// send message to group
 					AIEvent.Reset();
@@ -2650,7 +2650,7 @@ state s_Default
 					Group.AIEventCallBack(self, AIEvent);
 					break;
 
-				case GS_Failure :
+				case GS_Failure:
 
 					// send message to group
 					AIEvent.Reset();
@@ -2737,11 +2737,11 @@ state s_Investigate
 		{
 			switch (ExecuteCurrentGoal())
 			{
-				case GS_Executing :
+				case GS_Executing:
 					// keep on merrily executing
 					break;
 
-				case GS_Complete :
+				case GS_Complete:
 
 					// send message to group
 					AIEvent.Reset();
@@ -2749,7 +2749,7 @@ state s_Investigate
 					Group.AIEventCallBack(self, AIEvent);
 					break;
 
-				case GS_Failure :
+				case GS_Failure:
 
 					// send message to group
 					AIEvent.Reset();
@@ -2847,11 +2847,11 @@ state s_Alert
 
 			switch (ExecuteCurrentGoal())
 			{
-				case GS_Executing :
+				case GS_Executing:
 					// keep on merrily executing
 					break;
 
-				case GS_Complete :
+				case GS_Complete:
 
 					// send message to group
 					AIEvent.Reset();
@@ -2859,7 +2859,7 @@ state s_Alert
 					Group.AIEventCallBack(self, AIEvent);
 					break;
 
-				case GS_Failure :
+				case GS_Failure:
 
 					// send message to group
 					AIEvent.Reset();
@@ -2873,7 +2873,7 @@ state s_Alert
 		if (ePawn.bSniper)
 		{
 			//check if the pawn is moving
-			if (ePawn.Velocity != vect(0,0,0))
+			if (ePawn.Velocity != vect(0, 0, 0))
 			{
 				ePawn.m_VisibilityMaxDistance = 1800;
 
@@ -2939,9 +2939,9 @@ state s_Alert
 				{
 					// VISIBILITY DETECTION IS AUTOMATIC if it's been less than TimeBeforeLosingPlayer
 					// OR if the player is within PlayerCanHideDistance radius
-					//log("*** LastKnownPlayerLocation is : "$LastKnownPlayerLocation$" for Pawn: "$pawn);
+					//log("*** LastKnownPlayerLocation is : " $ LastKnownPlayerLocation $ " for Pawn: " $ pawn);
 
-					if ((LastKnownPlayerTime > 0) && (LastKnownPlayerLocation != vect(0,0,0)) &&
+					if ((LastKnownPlayerTime > 0) && (LastKnownPlayerLocation != vect(0, 0, 0)) &&
 						 (Level.TimeSeconds - LastKnownPlayerTime < ePawn.TimeBeforePlayerCanHide ||
 						  VSize(LastKnownPlayerLocation - SeenPlayer.Location) < ePawn.PlayerCanHideDistance))
 					{
@@ -2987,10 +2987,10 @@ state s_Alert
 							switch (CheckTransitionTable(SeenPlayer.GetActorVisibility(), Distance))
 							{
 
-								case TRAN_None :
+								case TRAN_None:
 									return;
 
-								default :
+								default:
 
 									// compose AIEvent message to send to group
 									AIEvent.Reset();
@@ -3260,7 +3260,7 @@ event UnlockLadder()
 
 	//plog("Unlocking Ladder : " $ CurrentGEID);
 
-	if (eGame.ELevel.IsLadderLockedBy(CurrentGEID,Pawn))
+	if (eGame.ELevel.IsLadderLockedBy(CurrentGEID, Pawn))
 		eGame.ELevel.UnlockLadder(CurrentGEID);
 
 	//plog("resetting my ladder info : " $ CurrentGEID);
@@ -3268,7 +3268,7 @@ event UnlockLadder()
 	// reset my ladder info
 	CurrentGEID = -1;
 	myLadderLockInfo = 0;
-	LadderExitLocation = vect(0,0,0);
+	LadderExitLocation = vect(0, 0, 0);
 
 	// are we touching another ladder point?  if so, call SetCurrentLadder!
 	for (i = 0; i < ePawn.Touching.Length; i++)
@@ -3341,11 +3341,11 @@ state s_ClimbLadderNEW
 		{
 			switch (ExecuteCurrentGoal())
 			{
-				case GS_Executing :
+				case GS_Executing:
 					// keep on merrily executing
 					break;
 
-				case GS_Complete :
+				case GS_Complete:
 
 					// send message to group
 					AIEvent.Reset();
@@ -3353,7 +3353,7 @@ state s_ClimbLadderNEW
 					Group.AIEventCallBack(self, AIEvent);
 					break;
 
-				case GS_Failure :
+				case GS_Failure:
 
 					// send message to group
 					AIEvent.Reset();
@@ -3477,7 +3477,7 @@ state s_ClimbLadder
 		// only "land" and exit state if climbing down (in transition)
 		if (!bClimbingUp)
 		{
-			GotoState(,'OutBottom');
+			GotoState(, 'OutBottom');
 		}
 
 		Disable('NotifyLanded');
@@ -3499,7 +3499,7 @@ state s_ClimbLadder
 	{
 		local vector Z;
 
-		Z = Vect(0,0,1) >> ePawn.Rotation;
+		Z = Vect(0, 0, 1) >> ePawn.Rotation;
 
 		ePawn.LinearSpeed = 106.666;
 		ePawn.Acceleration = Z * ePawn.LinearSpeed;  // (32.0f / GetAnimTime(ePawn.ANLUpLeft));           //eGame.m_NLUpwAardSpeed;
@@ -3509,7 +3509,7 @@ state s_ClimbLadder
 	{
 		local vector Z;
 
-		Z = Vect(0,0,1) >> ePawn.Rotation;
+		Z = Vect(0, 0, 1) >> ePawn.Rotation;
 
 		ePawn.LinearSpeed = 106.666;
 		Pawn.Acceleration = Z * ePawn.LinearSpeed * -1.0f;
@@ -3517,7 +3517,7 @@ state s_ClimbLadder
 
 
 	// s_ladder damage - send event to group but don't force a state change
-	function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType,optional int PillTag)
+	function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType, optional int PillTag)
 	{
 		if (Other != none && Damage > 0 && DamageType == None)
 		{
@@ -3645,12 +3645,12 @@ ClimbUpTop:
 	ePawn.m_locationEnd = ePawn.Location + (ePawn.m_NLOutTopAnimOffset >> ePawn.Rotation);
 
 	// Already at most top, get out
-	ePawn.Acceleration = vect(0,0,0);
+	ePawn.Acceleration = vect(0, 0, 0);
 	ePawn.bCollideWorld = false;
 
 	bIsOnLadder = true;								// disable flag once leaving ladder
 
-	ePawn.SetCollision(true,false,false);
+	ePawn.SetCollision(true, false, false);
 
 	switch (ePawn.m_climbingUpperHand)
 	{
@@ -3668,7 +3668,7 @@ ClimbUpTop:
 
 	ePawn.ExitRootMotion('WaitStNmFd0');
 	ePawn.bCollideWorld = true;
-	ePawn.SetCollision(true,true,true);
+	ePawn.SetCollision(true, true, true);
 
 	GoToState(m_LastStateName);
 
@@ -3874,7 +3874,7 @@ state s_OpenDoor
 				if (FRand() > 0.5f)
 				{
 					ePawn.Bark_Type = BARK_Mystified;
-					ePawn.Playsound(ePawn.Sounds_Barks,SLOT_Barks);
+					ePawn.Playsound(ePawn.Sounds_Barks, SLOT_Barks);
 				}
 
 				bWaitForDoor = true;
@@ -3902,12 +3902,12 @@ state s_OpenDoor
 		{
 			switch (ExecuteCurrentGoal())
 			{
-				case GS_Executing :
+				case GS_Executing:
 
 					// keep on merrily executing
 					break;
 
-				case GS_Complete :
+				case GS_Complete:
 
 					// send message to group
 					AIEvent.Reset();
@@ -3915,7 +3915,7 @@ state s_OpenDoor
 					Group.AIEventCallBack(self, AIEvent);
 					break;
 
-				case GS_Failure :
+				case GS_Failure:
 
 					// send message to group
 					AIEvent.Reset();
@@ -3975,7 +3975,7 @@ UnLockedRt:
 	if (IsBumpingDoor())
 	{
 		Interaction.Interact(self);
-		Interaction.Owner.Owner.Bump(ePawn,0);
+		Interaction.Owner.Owner.Bump(ePawn, 0);
 	}
 	else
 	{
@@ -4002,7 +4002,7 @@ UnLockedLt:
 	if (IsBumpingDoor())
 	{
 		Interaction.Interact(self);
-		Interaction.Owner.Owner.Bump(ePawn,0);
+		Interaction.Owner.Owner.Bump(ePawn, 0);
 	}
 	else
 	{
@@ -4270,15 +4270,15 @@ state s_SitDown extends s_Default
 
 	function GotoStateSafe(name State)
 	{
-		plog("--------------------> GotoStateSafe called : " $ State$" EPawn current state: "$ePawn.GetStateName());
+		plog("--------------------> GotoStateSafe called : " $ State $ " EPawn current state: " $ ePawn.GetStateName());
 
 		m_LastStateName = State;
 
 		// only stand when first interaction (sitting) is complete
 		/*if (bInteractionComplete && !ePawn.bInTransition && (ePawn.GetStateName() != 's_Transition'))
 		{
-			log("Standing up... "$bTableChair);
-			ePawn.StandUp(true,bTableChair);
+			log("Standing up... " $ bTableChair);
+			ePawn.StandUp(true, bTableChair);
 		}*/
 
 		//else
@@ -4296,7 +4296,7 @@ state s_SitDown extends s_Default
 	{
 		local EGoal goal;
 
-		log("TransitionEnd: "$ePawn.TransitionQueue[0].ATransition$" EPawn.AStandUpR: "$ePawn.AStandUpR$" for Pawn: "$Pawn);
+		log("TransitionEnd: " $ ePawn.TransitionQueue[0].ATransition $ " EPawn.AStandUpR: " $ ePawn.AStandUpR $ " for Pawn: " $ Pawn);
 
 		// 1st transition = sitting down
 		//if (!bInteractionComplete)
@@ -4317,7 +4317,7 @@ state s_SitDown extends s_Default
 		// 2nd transition = standing up
 		else
 		{
-			//log("Pawn: "$pawn$" GotoState: "$m_LastStateName);
+			//log("Pawn: " $ pawn $ " GotoState: " $ m_LastStateName);
 			//RelocatePawnOnGround();
 
 			ePawn.ADeathForward				    = 'XxxxStAlFd0';
@@ -4328,7 +4328,7 @@ state s_SitDown extends s_Default
 
 			bInteractionComplete = true;
 
-			plog("bInteractionComplete is true -- we just finished standing up PAWN: "$m_LastStateName);
+			plog("bInteractionComplete is true -- we just finished standing up PAWN: " $ m_LastStateName);
 			GotoState(m_LastStateName);
 		}
 	}
@@ -4351,7 +4351,7 @@ state s_SitDown extends s_Default
 		{
 			AdjustStandUp();
 
-			ePawn.StandUp(true,bTableChair);
+			ePawn.StandUp(true, bTableChair);
 			return;
 		}
 
@@ -4365,10 +4365,10 @@ state s_SitDown extends s_Default
 			{
 				if ((bInteractionComplete) && !ePawn.bInTransition && (ePawn.GetStateName() != 's_Transition'))
 				{
-					//log("Standing up... "$bTableChair);
+					//log("Standing up... " $ bTableChair);
 					AdjustStandUp();
 
-					ePawn.StandUp(true,bTableChair);
+					ePawn.StandUp(true, bTableChair);
 				}
 
 				return;
@@ -4379,12 +4379,12 @@ state s_SitDown extends s_Default
 
 			switch (ExecuteCurrentGoal())
 			{
-				case GS_Executing :
+				case GS_Executing:
 
 					// keep on merrily executing
 					break;
 
-				case GS_Complete :
+				case GS_Complete:
 
 					// send message to group
 					AIEvent.Reset();
@@ -4392,7 +4392,7 @@ state s_SitDown extends s_Default
 					Group.AIEventCallBack(self, AIEvent);
 					break;
 
-				case GS_Failure :
+				case GS_Failure:
 
 					// send message to group
 					AIEvent.Reset();
@@ -4405,7 +4405,7 @@ state s_SitDown extends s_Default
 
 	function BeginState()
 	{
-		//log("BeginState sitdown state: for pawm: "$pawn);
+		//log("BeginState sitdown state: for pawm: " $ pawn);
 
 		bInTransition = true;
 		bStandUpASAP = false;
@@ -4414,7 +4414,7 @@ state s_SitDown extends s_Default
 
 	function EndState()
 	{
-		//log("Exiting sitdown state: for pawm: "$pawn);
+		//log("Exiting sitdown state: for pawm: " $ pawn);
 		ePawn.bYawDiffSet = false;
 
 		Interaction.PostInteract(self);
@@ -4426,7 +4426,7 @@ state s_SitDown extends s_Default
 		Interaction				= none;
 	}
 
-	function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType,optional int PillTag)
+	function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType, optional int PillTag)
 	{
 		local bool bNoStand;
 
@@ -4441,7 +4441,7 @@ state s_SitDown extends s_Default
 				//plog("Taking damage - getttonup...");
 				AdjustStandUp();
 
-				ePawn.StandUp(true,bTableChair);
+				ePawn.StandUp(true, bTableChair);
 			}
 			else
 			{
@@ -4498,21 +4498,21 @@ state s_SitDown extends s_Default
 	}
 LeftSide:
 	WalkToDestination(ePawn.m_locationEnd);
-	ePawn.SitDown(false,true);
+	ePawn.SitDown(false, true);
 	SetWaitAnim(0);
 	bTableChair = true;
 	Stop;
 
 RightSide:
 	WalkToDestination(ePawn.m_locationEnd);
-	ePawn.SitDown(true,true);
+	ePawn.SitDown(true, true);
 	SetWaitAnim(1);
 	bTableChair = true;
 	Stop;
 
 FrontSide:
 	WalkToDestination(ePawn.m_locationEnd);
-	ePawn.SitDown(true,false);
+	ePawn.SitDown(true, false);
 	SetWaitAnim(2);
 	bTableChair = false;
 	Stop;
@@ -4580,7 +4580,7 @@ state s_Throw extends s_Alert
 		{
 			if (ePawn.HandItem != none)
 			{
-				log("s_Throw: "$ePawn.HandItem);
+				log("s_Throw: " $ ePawn.HandItem);
 				ePawn.HandItem.SetLocation(ePawn.GetBoneCoords('WeaponBone', true).Origin);
 				ePawn.HandItem.Throw(self, Direction);
 
@@ -4599,7 +4599,7 @@ state s_Throw extends s_Alert
 	}
 
 
-	function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType,optional int PillTag)
+	function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType, optional int PillTag)
 	{
 		local vector DropVelocity;
 		local name   CurrentAnimSeq;
@@ -4611,7 +4611,7 @@ state s_Throw extends s_Alert
 
 		// plog(" EPawn Frame # " $ CurrentFrame);
 
-		DropVelocity   = vect(0,0,0);
+		DropVelocity   = vect(0, 0, 0);
 		DropVelocity.X = 100.0f * CurrentFrame;
 
 		DropSelectedItem(DropVelocity);
@@ -4730,7 +4730,7 @@ begin:
 
 	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMine, , 0.2);
 	FinishAnim();
-	ePawn.HandItem.GotoState('s_PawnPlacement','PlaceOnWall');
+	ePawn.HandItem.GotoState('s_PawnPlacement', 'PlaceOnWall');
 
 	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd, , 0.2);
 	FinishAnim();
@@ -4755,7 +4755,7 @@ state s_DisableWallMine
 
 Begin:
 	ePawn.CurrentYawDiff = 0;
-	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd, , 0.1,true);
+	ePawn.PlayAnimNoMovement(ePawn.APlaceWallMineEnd, , 0.1, true);
 	FinishAnim();
 
 	ePawn.LoopAnimOnly(ePawn.APlaceWallMine, , 0.1);
@@ -4857,10 +4857,10 @@ begin:
 // ----------------------------------------------------------------------
 
 
-function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType,optional int PillTag)
+function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType, optional int PillTag)
 {
 	local EGoal goal;
-	log("damageAttitudeTo: Other: "$Other$" Damage: "$Damage$" damageType: "$damageType$" PillTag: "$PillTag);
+	log("damageAttitudeTo: Other: " $ Other $ " Damage: " $ Damage $ " damageType: " $ damageType $ " PillTag: " $ PillTag);
 
     //log("damageAttitudeTo");
 
@@ -4877,19 +4877,19 @@ function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType
 		//check if the NPC is in a reaction
 		goal = m_pGoalList.GetCurrent();
 
-		log("Goal priority: "$goal.priority);
+		log("Goal priority: " $ goal.priority);
 
 		if (goal.priority >= 50)
 		{
 			//stun the NPC
-			ePawn.GotoState('s_Stunned','Stunned');
+			ePawn.GotoState('s_Stunned', 'Stunned');
 		}
 		else
 		{
 
 			if (Pattern != None &&  Pattern.GetStateName() == 'attack')
 			{
-				ePawn.BlendAnimOverCurrent(ePawn.ADamageHeadShotForward, 1, ePawn.UpperBodyBoneName,1.0,0.2);
+				ePawn.BlendAnimOverCurrent(ePawn.ADamageHeadShotForward, 1, ePawn.UpperBodyBoneName, 1.0, 0.2);
 
 				return;
 			}
@@ -4988,7 +4988,7 @@ state s_TakingDamage extends s_Alert
 	}
 
 begin:
-	ePawn.Acceleration = vect(0,0,0);
+	ePawn.Acceleration = vect(0, 0, 0);
 }
 
 
@@ -5036,7 +5036,7 @@ state s_Falling
 
 state s_Grabbed
 {
-	ignores GotoStateSafe,SeePlayer, HearNoise, KilledBy, NotifyBump, BaseChange;
+	ignores GotoStateSafe, SeePlayer, HearNoise, KilledBy, NotifyBump, BaseChange;
 
 	function BeginState()
 	{
@@ -5050,8 +5050,8 @@ state s_Grabbed
 				AchObj.UnlockAchievement(Achievement_Bronze_FatalEmbrace);
 		}
 
-		EchelonLevelInfo(Level).SendMusicRequest(0,false,Pattern);
-		EchelonLevelInfo(Level).SendMusicRequest(1,false,Pattern);
+		EchelonLevelInfo(Level).SendMusicRequest(0, false, Pattern);
+		EchelonLevelInfo(Level).SendMusicRequest(1, false, Pattern);
 
 		ePawn.StopAllSoundsActor(true);
 		ePawn.GotoState('s_Grabbed');
@@ -5085,7 +5085,7 @@ state s_Grabbed
 		goal = m_pGoalList.GetCurrent();
 		goal.bInitialized = false;
 
-		m_vPrevDestination = vect(0,0,0);
+		m_vPrevDestination = vect(0, 0, 0);
 
 		//if the NPC is out of his ZoneAI kill him
 		if (ePawn.bDisableAI)
@@ -5140,7 +5140,7 @@ Release:
 	FinishAnim();
 	ePawn.PlayAnimOnly(ePawn.AWait);
 	ePawn.SetCollision(false);
-	ePawn.Move(ToWorldDir(vect(72,0,0)));
+	ePawn.Move(ToWorldDir(vect(72, 0, 0)));
 	ePawn.SetCollision(true);
 	Goto('EndConscious');
 
@@ -5158,7 +5158,7 @@ EndConscious:
 
 state s_Carried
 {
-	ignores SeePlayer, HearNoise, KilledBy, NotifyBump, BaseChange,damageAttitudeTo;
+	ignores SeePlayer, HearNoise, KilledBy, NotifyBump, BaseChange, damageAttitudeTo;
 
 	function EndState()
 	{
@@ -5284,7 +5284,7 @@ state s_Groggy
 		if (ePawn.Interaction != None)
 			ePawn.Interaction.SetCollision(false);
 
-      	ePawn.SetCollision(true,true,true);
+      	ePawn.SetCollision(true, true, true);
 	}
 
 	function EndState()
@@ -5304,7 +5304,7 @@ state s_Groggy
 
 	}
 
-    function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType,optional int PillTag)
+    function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType, optional int PillTag)
     {
         m_LastStateName = 's_alert';
 
@@ -5315,12 +5315,12 @@ state s_Groggy
 begin:
 
 	//be sure to set back the physic
-	//ePawn.LoopAnimOnly(Epawn.ARecover,,0.2);
+	//ePawn.LoopAnimOnly(Epawn.ARecover, , 0.2);
     m_LastStateName = 's_Investigate'; //be sure to not go back in unconscious
 
 	ePawn.CurrentYawDiff = 0;
 	SetTimer(1.0f, false);
-	ePawn.SetCollision(false,false,false);
+	ePawn.SetCollision(false, false, false);
 
 
     if (!ePawn.bKeepNPCAlive)          // This lets the NPC up on its feet real quick for E3 resets in DemoX
@@ -5366,8 +5366,8 @@ state s_Inert
 			}
 		}
 
-		EchelonLevelInfo(Level).SendMusicRequest(0,false,Pattern);
-		EchelonLevelInfo(Level).SendMusicRequest(1,false,Pattern);
+		EchelonLevelInfo(Level).SendMusicRequest(0, false, Pattern);
+		EchelonLevelInfo(Level).SendMusicRequest(1, false, Pattern);
 
 		bPlayerSeen = false;			// no need to call UpdatePlayerLocation, just set this to false
 		bNotResponsive = true;			// either dead or unconscious, no longer respond to / search for stimuli
@@ -5389,7 +5389,7 @@ state s_Inert
 
 		ClearRoutes();					// clear the existing WeightedRoute array and the route cache
 
-		DropSelectedItem(vect(0,0,0));	// drop ITEM if in hand (not weapons!)
+		DropSelectedItem(vect(0, 0, 0));	// drop ITEM if in hand (not weapons!)
 
 		Interaction = none;				// drop any existing interactions - if not, and we are destroyed, the Interaction will be destroyed!!
 	}
@@ -5524,7 +5524,7 @@ state s_Unconscious extends s_Inert
 		{
 			// Boot Call achievement: verify this NPC heard the player's whistle
 			(EchelonGameInfo(Level.Game).pPlayer).CheckBootCallAchievement(ePawn);
-			
+
 			// Special handling for dogs
 			if (ePawn.bIsDog)
 			{

@@ -183,9 +183,9 @@ function PostBeginPlay()
 	if (Epc == None)
 		Log("ERROR: invalid PlayerController for EchelonMainHud");
 
-    QuickInvAndCurrentItems 	= spawn(class'EQInvHUD',self);
-    GameMenuHUD             	= spawn(class'EGameMenuHUD',self);
-    PlayerStatsHUD         		= spawn(class'EPlayerStatsHUD',self); // Joshua - Player statistics screen
+    QuickInvAndCurrentItems 	= spawn(class'EQInvHUD', self);
+    GameMenuHUD             	= spawn(class'EGameMenuHUD', self);
+    PlayerStatsHUD         		= spawn(class'EPlayerStatsHUD', self); // Joshua - Player statistics screen
 
 /*
     MainMenuHUD            		= spawn(class'EMainMenuHUD', self);
@@ -372,10 +372,10 @@ function DrawDebugInfo(ECanvas Canvas)
 {
 	local float YL, YPos; // Joshua - Temporary PlayerStats debug
 
-	if	(Epc.bDebugInput)
+	if (Epc.bDebugInput)
 	{
 		Canvas.Font = Font'SmallFont';
-		Canvas.SetPos(0,0);
+		Canvas.SetPos(0, 0);
 		YPos = 0.0;
 
 		// Joshua - Refactored for clearer formatting
@@ -394,12 +394,12 @@ function DrawDebugInfo(ECanvas Canvas)
 	if (Epc.bDebugStats)
 	{
 		Canvas.Font = Font'SmallFont';
-		Canvas.SetPos(0,0);
+		Canvas.SetPos(0, 0);
 		YPos = 0.0;
 
 		Epc.ShowDebugStats(Canvas, YL, YPos);
 	}
-	
+
 	// Joshua - View pattern variables with command for debugging
 	if (Epc.bShowPatternStats)
 	{
@@ -737,7 +737,7 @@ function TickLifeBarEffectPS2(float DeltaTime)
 -----------------------------------------------------------------------------*/
 function DisplayInteractBox(ECanvas Canvas, int iNbrOfInter, int iCurrentInter)
 {
-    local int xPos, yPos , INTER_BOX_WIDTH, INTER_BOX_HEIGHT, INTER_OPT_BOX_HEIGHT, INTER_OPT_BOX_WIDTH;
+    local int xPos, yPos, INTER_BOX_WIDTH, INTER_BOX_HEIGHT, INTER_OPT_BOX_HEIGHT, INTER_OPT_BOX_WIDTH;
 	local float xLen, yLen;
     local EInteractObject	IO;
 
@@ -915,7 +915,7 @@ function DisplayInteractIcons(ECanvas Canvas, bool bSetPos)
 		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.qi_coin2, 8, 4, 8, 4, -8, -4);
 
 		// BOTTOM LEFT CORNER
-		Canvas.SetPos(xPos, yPos+ INTER_BOX_HEIGHT - 7);
+		Canvas.SetPos(xPos, yPos + INTER_BOX_HEIGHT - 7);
 		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.qi_coin1, 8, 7, 0, 0, 8, 7);
 
 		// TOP RIGHT CORNER
@@ -928,11 +928,11 @@ function DisplayInteractIcons(ECanvas Canvas, bool bSetPos)
 
 		// LEFT BORDER
 		Canvas.SetPos(xPos, yPos + 4);
-		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.qi_bord_v,5, INTER_BOX_HEIGHT - 11, 0, 0, 5, 1);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.qi_bord_v, 5, INTER_BOX_HEIGHT - 11, 0, 0, 5, 1);
 
 		// RIGHT
 		Canvas.SetPos(xPos + INTER_BOX_WIDTH - 5, yPos + 4);
-		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.qi_bord_v,5, INTER_BOX_HEIGHT - 11, 5, 0, -5, 1);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.qi_bord_v, 5, INTER_BOX_HEIGHT - 11, 5, 0, -5, 1);
 
 		// TOP
 		Canvas.SetPos(xPos + 8, yPos);
@@ -1010,7 +1010,7 @@ function DisplayInteractIcons(ECanvas Canvas, bool bSetPos)
 		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_coin, 3, 3, 0, 3, 3, -3);
 
 		// BOTTOM LEFT CORNER
-		Canvas.SetPos(xPos, yPos+ INTER_OPT_BOX_HEIGHT - 3);
+		Canvas.SetPos(xPos, yPos + INTER_OPT_BOX_HEIGHT - 3);
 		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_coin, 3, 3, 0, 0, 3, 3);
 
 		// TOP RIGHT CORNER
@@ -1023,11 +1023,11 @@ function DisplayInteractIcons(ECanvas Canvas, bool bSetPos)
 
 		// LEFT BORDER
 		Canvas.SetPos(xPos, yPos + 3);
-		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v,2, INTER_OPT_BOX_HEIGHT - 3, 0, 0, 2, 1);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v, 2, INTER_OPT_BOX_HEIGHT - 3, 0, 0, 2, 1);
 
 		// RIGHT
 		Canvas.SetPos(xPos + INTER_OPT_BOX_WIDTH - 2, yPos + 3);
-		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v,2, INTER_OPT_BOX_HEIGHT - 3, 2, 1, -2, -1);
+		eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.int_bord_v, 2, INTER_OPT_BOX_HEIGHT - 3, 2, 1, -2, -1);
 
 		// TOP
 		Canvas.SetPos(xPos + 3, yPos);
@@ -1296,7 +1296,7 @@ event DrawErrorMsgBox(ECanvas Canvas, String sErrorMsg)
 	// Compute usefull infos on text
 	Canvas.Font = Canvas.ETextFont;
 	Canvas.SetClip(ERROR_BOX_WIDTH - 100, yLen);
-	Canvas.SetPos(0,0);
+	Canvas.SetPos(0, 0);
 	Canvas.TextSize(sErrorMsg, xLen, yLen);
 	iNbrOfLine = Canvas.GetNbStringLines(sErrorMsg, 1.0f);
 	Canvas.SetClip(640, 480);
@@ -1470,7 +1470,7 @@ state MainHUD
 		{
 			switch (Key)
 			{
-			case "QuickInventory" :
+			case "QuickInventory":
 				if (Level.Pauser == None && Epc.CanAccessQuick() && !Epc.bStopInput)
 				{
 					SaveState();
@@ -1478,7 +1478,7 @@ state MainHUD
 					return true;
 				}
 				break;
-			case "PlayerStats" :
+			case "PlayerStats":
 				if (Level.Pauser == None && Epc.CanAccessPlayerStats() && Epc.PlayerStatsMode != SM_Disabled && !Epc.bStopInput)
 				{
 					SaveState();
@@ -1503,7 +1503,7 @@ state MainHUD
 
 		// Draw item selected
 		if (hud_master != None)
-			hud_Master.DrawView(self,Canvas);
+			hud_Master.DrawView(self, Canvas);
 
 		DrawInventoryItemInfo(Canvas);
 
@@ -1656,7 +1656,7 @@ state s_Slavery
 		{
 			switch (Key)
 			{
-			case "QuickInventory" :
+			case "QuickInventory":
 				if (Epc.CanAccessQuick() &&
 					!Epc.bStopInput &&
 					Level.Pauser == None &&
@@ -1671,7 +1671,7 @@ state s_Slavery
 					return true;
 				}
 				break;
-			case "PlayerStats" :
+			case "PlayerStats":
 				if (Epc.CanAccessPlayerStats() &&
 					Epc.PlayerStatsMode != SM_Disabled &&
 					!Epc.bStopInput &&
@@ -1680,7 +1680,7 @@ state s_Slavery
 					 Epc.GetStateName() == 's_GrabTargeting'		||
 					 Epc.GetStateName() == 's_RappellingTargeting'	||
 					 Epc.GetStateName() == 's_SplitTargeting'		||
-					 Epc.GetStateName() == 's_CameraJammerTargeting'||
+					 Epc.GetStateName() == 's_CameraJammerTargeting' ||
 					 Epc.GetStateName() == 's_HOHTargeting'			||
 					 Epc.GetStateName() == 's_HOHFUTargeting'))
 				{
@@ -1709,7 +1709,7 @@ state s_MainMenu
 	function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
 	{
         MainMenuHUD.DemoTimer = 0.0f;
-		return MainMenuHUD.KeyEvent(Key,Action, Delta);
+		return MainMenuHUD.KeyEvent(Key, Action, Delta);
 	}
 
 	function PostRender(Canvas C)

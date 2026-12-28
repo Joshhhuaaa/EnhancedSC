@@ -38,7 +38,7 @@ Begin:
 		if ((OutEvents[i] != '') && (OutEvents[i] != 'None'))
 		{
 			Sleep(OutDelays[i]);
-			TriggerEvent(OutEvents[i],self,Instigator);
+			TriggerEvent(OutEvents[i], self, Instigator);
 		}
 	}
 	GotoState('');

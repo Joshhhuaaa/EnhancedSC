@@ -33,7 +33,7 @@ const BUTTON_GAS_BOX_X_XBOX      = 320;
 
 state s_Online
 {
-	function DrawView(HUD Hud,ECanvas Canvas)
+	function DrawView(HUD Hud, ECanvas Canvas)
 	{
         local EPlayerController EPC; // Joshua - Show cam toggle
         EPC = EPlayerController(Camera.Owner);
@@ -189,7 +189,7 @@ function DrawButtons(ECanvas Canvas)
 
         Canvas.DrawColor = Green;
         Canvas.SetPos(xPos + BUTTON_NOISE_BOX_X + 5, yPos - BUTTON_BOX_HEIGHT + 2);
-        Canvas.DrawText("[" $ Caps(Localize("Keys","K_Interaction","Localization\\HUD")) $ "]");
+        Canvas.DrawText("[" $ Caps(Localize("Keys", "K_Interaction", "Localization\\HUD")) $ "]");
 
         // GAZ
         Canvas.DrawColor = Black;
@@ -199,7 +199,7 @@ function DrawButtons(ECanvas Canvas)
 
         Canvas.DrawColor = Green;
         Canvas.SetPos(xPos + BUTTON_GAS_BOX_X + 5, yPos - BUTTON_BOX_HEIGHT + 2);
-        Canvas.DrawText("[" $ Caps(Localize("Keys","K_AltFire","Localization\\HUD")) $ "]");
+        Canvas.DrawText("[" $ Caps(Localize("Keys", "K_AltFire", "Localization\\HUD")) $ "]");
 
         xPos = SCREEN_END_X - CAM_X - SIDEBAR_WIDTH;
 
@@ -210,7 +210,7 @@ function DrawButtons(ECanvas Canvas)
         Canvas.DrawText(Canvas.LocalizeStr("EXIT"));
         /*
         Canvas.DrawColor = Green;
-        Canvas.TextSize(Localize("Keys","K_Fire","Localization\\HUD"), xLen, yLen);
+        Canvas.TextSize(Localize("Keys", "K_Fire", "Localization\\HUD"), xLen, yLen);
 
         // Joshua - PS3 used this
         Canvas.SetPos(xPos - 20 + BUTTON_EXIT_BOX_X + 5, yPos - BUTTON_BOX_HEIGHT + 2);
@@ -220,7 +220,7 @@ function DrawButtons(ECanvas Canvas)
         Canvas.SetPos(xPos, yPos - BUTTON_BOX_HEIGHT + 2);
 
 
-        Canvas.DrawText("[" $ Caps(Localize("Keys","K_Fire","Localization\\HUD")) $ "]");
+        Canvas.DrawText("[" $ Caps(Localize("Keys", "K_Fire", "Localization\\HUD")) $ "]");
         */
     }
 }
@@ -240,7 +240,7 @@ function UpdateDistanceMeter(float DeltaTime)
 
     TraceEnd = Location + (vector(Rotation) * 5000);
 
-    Traced = Trace(HitLocation, HitNormal, TraceEnd, Location, True);
+    Traced = Trace(HitLocation, HitNormal, TraceEnd, Location, true);
 
     if (Traced != None)
     {

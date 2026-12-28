@@ -13,7 +13,7 @@ var int Second;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -29,9 +29,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "First =" @ First $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Last =" @ Last $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Second =" @ Second $ "LINE_BREAK" ;
+    strOutput = strOutput @ "First =" @ First $ "LINE_BREAK";
+    strOutput = strOutput @ "Last =" @ Last $ "LINE_BREAK";
+    strOutput = strOutput @ "Second =" @ Second $ "LINE_BREAK";
 
     return strOutput;
 }

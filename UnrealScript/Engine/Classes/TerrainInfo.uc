@@ -1,6 +1,6 @@
 class TerrainInfo extends Info
 	noexport
-	showcategories(Movement,Collision,Lighting,LightColor,Force)
+	showcategories(Movement, Collision, Lighting, LightColor, Force)
 	native
 	placeable;
 

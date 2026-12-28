@@ -124,26 +124,26 @@ function PostRender(ECanvas Canvas)
     if (boxWidth == TIMER_WITDH_LARGE)
     {
         if (min < 10)
-            szTimer = szTimer$"0"$min;
+            szTimer = szTimer $ "0" $ min;
         else
-            szTimer = szTimer$min;
+            szTimer = szTimer $ min;
 
         if (sec < 10)
-            szTimer = szTimer$":0"$sec;
+            szTimer = szTimer $ ":0" $ sec;
         else
-            szTimer = szTimer$":"$sec;
+            szTimer = szTimer $ ":" $ sec;
     }
     else
     {
         if (sec < 10)
-            szTimer = szTimer$"0"$sec;
+            szTimer = szTimer $ "0" $ sec;
         else
-            szTimer = szTimer$sec;
+            szTimer = szTimer $ sec;
     }
     if (cen < 10)
-        szTimer = szTimer$":0"$cen;
+        szTimer = szTimer $ ":0" $ cen;
     else
-        szTimer = szTimer$":"$cen;
+        szTimer = szTimer $ ":" $ cen;
 
     Canvas.TextSize(szTimer, xLen, yLen);
     Canvas.SetPos(xPos + (boxWidth - xLen) / 2, yPos + (TIMER_HEIGHT - yLen) / 2);

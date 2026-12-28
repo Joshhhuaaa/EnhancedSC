@@ -24,7 +24,7 @@ function PostBeginPlay()
 
 function SetInteractLocation(Pawn InteractPawn)
 {
-	local Vector X,Y,Z, MovePos, SearchLocation;
+	local Vector X, Y, Z, MovePos, SearchLocation;
 	local Rotator SearchDir;
 	local vector HitLocation, HitNormal;
 
@@ -40,7 +40,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	}
 	else
 	{
-		if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+		if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
 		{
 			HitLocation.Z += InteractPawn.CollisionHeight;
 			MovePos = HitLocation;
@@ -80,9 +80,9 @@ function Touch(Actor Other)
     && (EAI.Group != None))
     {
         if ((NPC.GetStateName() == 's_Dying')
-         ||(NPC.GetStateName() == 's_Unconscious')
-         ||(ENZIOther.NPC.GetStateName() == 's_Dying')
-         ||(ENZIOther.NPC.GetStateName() == 's_Unconscious'))
+         || (NPC.GetStateName() == 's_Unconscious')
+         || (ENZIOther.NPC.GetStateName() == 's_Dying')
+         || (ENZIOther.NPC.GetStateName() == 's_Unconscious'))
         {
             // Don't want to greet dead ppl, we're not making Resident Evil here
             Super.Touch(Other);
@@ -108,7 +108,7 @@ function Touch(Actor Other)
 
 function name GetValidState(optional bool bByPassGrabCheck)
 {
-	//Log("GetValidState"@ConversationPattern@Npc.bCanBeGrabbed@bByPassGrabCheck@Npc.GetStateName());
+	//Log("GetValidState" @ ConversationPattern @ Npc.bCanBeGrabbed @ bByPassGrabCheck @ Npc.GetStateName());
 
 	// In any case, we should go into grab
 	if (Npc.bCanBeGrabbed && (bByPassGrabCheck || Npc.GetStateName() != 's_Grabbed'))
@@ -200,7 +200,7 @@ state s_NpcGrabInteraction
 {
 	function BeginState()
 	{
-		//Log("BeginState() s_NpcGrabInteraction"@InitialState);
+		//Log("BeginState() s_NpcGrabInteraction" @ InitialState);
 		// move grab interaction to center of npc
 		SetStandingSize();
 
@@ -284,7 +284,7 @@ state s_NpcTalkInteraction
 	function BeginState()
 	{
 		//Log("BeginState() s_NpcTalkInteraction");
-		//Log("BeginState() s_NpcGrabInteraction"@InitialState);
+		//Log("BeginState() s_NpcGrabInteraction" @ InitialState);
 		// move grab interaction to center of npc
 		SetStandingSize();
 
@@ -317,7 +317,7 @@ state s_NpcTalkInteraction
 		// Begin interrogation with a grabbed guy .. shake him
 		if (Instigator.GetStateName() == 's_Grab')
 		{
-			Instigator.GotoState(,'ForceInterrogate');
+			Instigator.GotoState(, 'ForceInterrogate');
 			// Only increment the interrogation stat if this NPC hasn't been interrogated before
 			if (!bAlreadyInterrogated)
 			{
@@ -398,11 +398,11 @@ state s_NpcTalking
 	{
 		// Forward interrogation (while grab) .. shake him
 		if (Instigator.GetStateName() == 's_Grab')
-			Instigator.GotoState(,'ForceInterrogate');
+			Instigator.GotoState(, 'ForceInterrogate');
 		// Forward conversation (while walking) .. just freeze for safety should already be s_Conversation
 		else if (Instigator.GetStateName() != 's_Conversation')
 		{
-			Log(self$" ERROR : Player not in s_Conversation");
+			Log(self $ " ERROR : Player not in s_Conversation");
 			Instigator.GotoState('s_Conversation');
 		}
 
@@ -498,7 +498,7 @@ state s_NpcInert
 				Epc.ePawn.m_locationEnd			= Npc.Location;
 				Epc.ePawn.m_orientationStart	= Epc.ePawn.Rotation;
 				Epc.ePawn.m_orientationEnd.Yaw	= Npc.Rotation.Yaw + 16384;
-				Epc.ePawn.m_orientationEnd.Pitch= 0;
+				Epc.ePawn.m_orientationEnd.Pitch = 0;
 				Epc.ePawn.m_orientationEnd.Roll	= 0;
 				Epc.GotoState('s_Carry');
 			}

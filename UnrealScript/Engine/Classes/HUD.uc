@@ -80,7 +80,7 @@ event WorldSpaceOverlays()
 event PostRender(Canvas Canvas)
 {
 	local HUD H;
-	local float YL,YPos;
+	local float YL, YPos;
 
 	if (bShowDebugInfo)
 	{
@@ -108,11 +108,11 @@ function DrawRoute()
 	if ((C == PlayerOwner)
 		|| (C.MoveTarget == C.RouteCache[0]) && (C.MoveTarget != None))
 	{
-		if ((C == PlayerOwner) && (C.Destination != vect(0,0,0)))
+		if ((C == PlayerOwner) && (C.Destination != vect(0, 0, 0)))
 		{
 			if (C.PointReachable(C.Destination))
 			{
-				Draw3DLine(C.Pawn.Location, C.Destination, class'Canvas'.Static.MakeColor(255,255,255));
+				Draw3DLine(C.Pawn.Location, C.Destination, class'Canvas'.Static.MakeColor(255, 255, 255));
 				return;
 			}
 			C.FindPathTo(C.Destination);
@@ -122,14 +122,14 @@ function DrawRoute()
 			if (C.RouteCache[i] == None)
 				break;
 			bPath = true;
-			Draw3DLine(Start,C.RouteCache[i].Location,class'Canvas'.Static.MakeColor(0,255,0));
+			Draw3DLine(Start, C.RouteCache[i].Location, class'Canvas'.Static.MakeColor(0, 255, 0));
 			Start = C.RouteCache[i].Location;
 		}
 		if (bPath)
-			Draw3DLine(Start,C.Destination,class'Canvas'.Static.MakeColor(255,255,255));
+			Draw3DLine(Start, C.Destination, class'Canvas'.Static.MakeColor(255, 255, 255));
 	}
-	else if (PlayerOwner.ViewTarget.Velocity != vect(0,0,0))
-		Draw3DLine(Start,C.Destination,class'Canvas'.Static.MakeColor(255,255,255));
+	else if (PlayerOwner.ViewTarget.Velocity != vect(0, 0, 0))
+		Draw3DLine(Start, C.Destination, class'Canvas'.Static.MakeColor(255, 255, 255));
 
 	if (C == PlayerOwner)
 		return;
@@ -139,7 +139,7 @@ function DrawRoute()
 		End = C.Focus.Location;
 	else
 		End = C.FocalPoint;
-	Draw3DLine(PlayerOwner.ViewTarget.Location + Pawn(PlayerOwner.ViewTarget).BaseEyeHeight * vect(0,0,1),End,class'Canvas'.Static.MakeColor(255,0,0));
+	Draw3DLine(PlayerOwner.ViewTarget.Location + Pawn(PlayerOwner.ViewTarget).BaseEyeHeight * vect(0, 0, 1), End, class'Canvas'.Static.MakeColor(255, 0, 0));
 }
 
 /* DrawHUD() Draw HUD elements on canvas.
@@ -149,7 +149,7 @@ function DrawHUD(Canvas Canvas);
 function bool ProcessKeyEvent(int Key, int Action, FLOAT Delta)
 {
 	if (NextHud != None)
-		return NextHud.ProcessKeyEvent(Key,Action,Delta);
+		return NextHud.ProcessKeyEvent(Key, Action, Delta);
 	return false;
 }
 

@@ -12,10 +12,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "ArkObtained =" @ ArkObtained $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DarknessVault =" @ DarknessVault $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NikoDEAD =" @ NikoDEAD $ "LINE_BREAK" ;
-    strOutput = strOutput @ "NowSurrounded =" @ NowSurrounded $ "LINE_BREAK" ;
+    strOutput = strOutput @ "ArkObtained =" @ ArkObtained $ "LINE_BREAK";
+    strOutput = strOutput @ "DarknessVault =" @ DarknessVault $ "LINE_BREAK";
+    strOutput = strOutput @ "NikoDEAD =" @ NikoDEAD $ "LINE_BREAK";
+    strOutput = strOutput @ "NowSurrounded =" @ NowSurrounded $ "LINE_BREAK";
 
     return strOutput;
 }

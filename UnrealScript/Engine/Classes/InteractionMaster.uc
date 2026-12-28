@@ -65,11 +65,11 @@ event Interaction AddInteraction(string InteractionName, optional Player AttachT
 
 		}
 		else
-  			Log("Could not create interaction ["$InteractionName$"]",'IMaster');
+  			Log("Could not create interaction [" $ InteractionName $ "]", 'IMaster');
 
 	}
 	else
-		Log("Could not load interaction ["$InteractionName$"]",'IMaster');
+		Log("Could not load interaction [" $ InteractionName $ "]", 'IMaster');
 
 	return none;
 
@@ -85,7 +85,7 @@ event RemoveInteraction(interaction RemoveMe)			// Removes a Interaction
 		{
 			if (RemoveMe.ViewPortOwner.LocalInteractions[Index] == RemoveMe)
 			{
-				RemoveMe.ViewPortOwner.LocalInteractions.Remove(Index,1);
+				RemoveMe.ViewPortOwner.LocalInteractions.Remove(Index, 1);
 				return;
 			}
 		}
@@ -96,13 +96,13 @@ event RemoveInteraction(interaction RemoveMe)			// Removes a Interaction
 		{
 			if (GlobalInteractions[Index] == RemoveMe)
 			{
-				GlobalInteractions.Remove(Index,1);
+				GlobalInteractions.Remove(Index, 1);
 				return;
 			}
 		}
 	}
 
-	Log("Could not remove interaction ["$RemoveMe$"] (Not Found)", 'IMaster');
+	Log("Could not remove interaction [" $ RemoveMe $ "] (Not Found)", 'IMaster');
 
 } // RemoveInteraction
 
@@ -115,7 +115,7 @@ event SetFocusTo(Interaction Inter, optional Player ViewportOwner)
 {
 	local array<Interaction> InteractionArray;
 	local Interaction temp;
-	local int i,iIndex;
+	local int i, iIndex;
 
 
 	if (ViewportOwner != none)
@@ -125,7 +125,7 @@ event SetFocusTo(Interaction Inter, optional Player ViewportOwner)
 
 	if (InteractionArray.Length == 0)
 	{
-		Log("Attempt to SetFocus on an empty Array.",'IMaster');
+		Log("Attempt to SetFocus on an empty Array.", 'IMaster');
 		return;
 	}
 
@@ -145,7 +145,7 @@ event SetFocusTo(Interaction Inter, optional Player ViewportOwner)
 
 	if (iIndex < 0)
 	{
-		log("Interaction "$Inter$" is not in "$ViewportOwner$".",'IMaster');
+		log("Interaction " $ Inter $ " is not in " $ ViewportOwner $ ".", 'IMaster');
 		return;
 	}
 	else if (iIndex == 0)

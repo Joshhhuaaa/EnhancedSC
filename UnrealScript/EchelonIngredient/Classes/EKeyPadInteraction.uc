@@ -33,7 +33,7 @@ function InitInteract(Controller Instigator)
 {
 	if (MyKeyPad == None || MyKeyPad.LinkedActors.Length == 0)
 	{
-		Log("Something wrong in EKeyPadInteraction"@Owner@MyKeyPad.LinkedActors.Length);
+		Log("Something wrong in EKeyPadInteraction" @ Owner @ MyKeyPad.LinkedActors.Length);
 		return;
 	}
 
@@ -49,7 +49,7 @@ function GetKeyPad()
 {
 	MyKeyPad = EKeyPad(Owner);
 	if (MyKeyPad == None)
-		Log("ERROR: problem with EKeyPadInteraction owner "$Owner);
+		Log("ERROR: problem with EKeyPadInteraction owner " $ Owner);
 }
 
 function SetInteractLocation(Pawn InteractPawn)
@@ -74,7 +74,7 @@ function SetInteractLocation(Pawn InteractPawn)
 		}
 		else
 		{
-			if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+			if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
 			{
 				HitLocation.Z += InteractEPawn.CollisionHeight;
 				MovePos = HitLocation;
@@ -82,7 +82,7 @@ function SetInteractLocation(Pawn InteractPawn)
 		}
 
 		InteractEPawn.m_locationStart	= InteractEPawn.Location;
-		InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+		InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 		InteractEPawn.m_locationEnd		= MovePos;
 		InteractEPawn.m_orientationEnd	= Rotator(-X);
 	}
@@ -167,35 +167,35 @@ function KeyEvent(String Key, EInputAction Action, float Delta, optional bool bA
 		// Joshua - End of NumPad support
 		switch (Key)
 		{
-		case "AnalogUp" :
-		case "MoveForward" :
+		case "AnalogUp":
+		case "MoveForward":
 			if (MyKeyPad.SelectedButton > 2)
 				MyKeyPad.SelectedButton -= 3;
 			break;
 
-		case "AnalogDown" :
-		case "MoveBackward" :
+		case "AnalogDown":
+		case "MoveBackward":
 			if (MyKeyPad.SelectedButton < 9)
 				MyKeyPad.SelectedButton += 3;
 			break;
 
-		case "AnalogLeft" :
-		case "StrafeLeft" :
+		case "AnalogLeft":
+		case "StrafeLeft":
 			if (MyKeyPad.SelectedButton > 0 && MyKeyPad.SelectedButton % 3 != 0)
 				MyKeyPad.SelectedButton -= 1;
 			break;
 
-		case "AnalogRight" :
-		case "StrafeRight" :
+		case "AnalogRight":
+		case "StrafeRight":
 			if (MyKeyPad.SelectedButton < 11 && (MyKeyPad.SelectedButton + 1) % 3 != 0)
 				MyKeyPad.SelectedButton += 1;
 			break;
 
-		case "Fire" :
+		case "Fire":
 			PostInteract(InteractionController);
 			break;
 
-		case "Interaction" :
+		case "Interaction":
 			if (!EPC.eGame.bUseController) // Joshua - Adding controller support for keypads
 				if (bAuto)
 					MyKeyPad.KeyPushed();
@@ -231,7 +231,7 @@ function int GetValidkey()
 function bool CheckKeyCode(Controller Instigator, string Key)
 {
 	local EPlayerController Epc;
-	local EListNode Node ;
+	local EListNode Node;
 	local ENote Note;
 
 	Epc = EPlayerController(Instigator);
@@ -243,7 +243,7 @@ function bool CheckKeyCode(Controller Instigator, string Key)
 	While (Node != None)
 	{
 		Note = ENote(Node.Data);
-		if ((Note !=None) && (InStr(Note.Note, Key)>-1))
+		if ((Note != None) && (InStr(Note.Note, Key) > -1))
 		{
 			return true;
 		}
@@ -268,7 +268,7 @@ function Touch(actor Other)
 
 	if (EPC != None && EPC.CanAddInteract(self) && IsAvailable() && CheckKeyCode(EPC, MyKeyPad.AccessCode))
 	{
-		EPC.CurrentGoal = Localize("HUD", "Keypad_Goal", "Localization\\Enhanced")@MyKeyPad.AccessCode;
+		EPC.CurrentGoal = Localize("HUD", "Keypad_Goal", "Localization\\Enhanced") @ MyKeyPad.AccessCode;
 		EPC.bShowKeyNum = true;
 	}
 }

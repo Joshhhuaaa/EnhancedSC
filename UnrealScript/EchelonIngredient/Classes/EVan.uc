@@ -25,7 +25,7 @@ function PostBeginPlay()
 	GazTank.bBlockBullet = false;
 	GazTank.bCPBlockBullet = true;
 	GazTank.SetBase(self);
-	GazTank.SetRelativeRotation(Rot(0,-16383,0));
+	GazTank.SetRelativeRotation(Rot(0, -16383, 0));
 	//GazTank.bDamageable = false;
 
 	// Van
@@ -40,7 +40,7 @@ function PostBeginPlay()
 	//Van.bCPBlockPlayers = true;
 	//Van.bHidden = true;
 	//Van.SetBase(self);
-	//Van.SetRelativeRotation(Rot(0,-16383,0));
+	//Van.SetRelativeRotation(Rot(0, -16383, 0));
 	AttachToBone(Van, 'Front');
 
 	// Trailer

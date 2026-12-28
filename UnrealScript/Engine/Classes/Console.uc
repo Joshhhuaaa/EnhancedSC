@@ -67,7 +67,7 @@ function Type()
 {
 	if (!Master.bZoufff)
 	{
-		TypedStr="";
+		TypedStr = "";
 		GotoState('Typing');
 	}
 }
@@ -102,7 +102,7 @@ state Typing
 {
 	function Type()
 	{
-		TypedStr="";
+		TypedStr = "";
 		GotoState('');
 	}
 
@@ -122,9 +122,9 @@ state Typing
 
 		if (Key == IK_Escape)
 		{
-			if (TypedStr!="")
+			if (TypedStr != "")
 			{
-				TypedStr="";
+				TypedStr = "";
 				HistoryCur = HistoryTop;
 				return true;
 			}
@@ -165,7 +165,7 @@ state Typing
 		}
 		else if (Key == IK_Enter)
 		{
-			if (TypedStr!="")
+			if (TypedStr != "")
 			{
 				// Print to console.
 				Message(TypedStr, 6.0);
@@ -180,10 +180,10 @@ state Typing
 
 				// Make a local copy of the string.
 				Temp = TypedStr;
-				TypedStr="";
+				TypedStr = "";
 
 				if (!ConsoleCommand(Temp))
-					Message(Localize("Errors","Exec","Core"), 6.0);
+					Message(Localize("Errors", "Exec", "Core"), 6.0);
 
 				Message("", 6.0);
 				GotoState('');
@@ -208,7 +208,7 @@ state Typing
 
 				TypedStr = History[HistoryCur];
 			}
-			return True;
+			return true;
 		}
 		else if (Key == IK_Down)
 		{
@@ -228,24 +228,24 @@ state Typing
 
 	function PostRender(Canvas Canvas)
 	{
-			local float xl,yl;
+			local float xl, yl;
 			local string OutStr;
 
 			// Blank out a space
 
 			Canvas.Font	 = Canvas.ETitleFont;
-			OutStr = "(>"@TypedStr$"_";
-			Canvas.Strlen(OutStr,xl,yl);
+			OutStr = "(>" @ TypedStr $ "_";
+			Canvas.Strlen(OutStr, xl, yl);
 
-			Canvas.SetPos(10,436);
+			Canvas.SetPos(10, 436);
 			Canvas.SetDrawColor(0, 0, 0);
 			Canvas.DrawTile(Texture'ConsoleBK', 600, yl + 6, 0, 0, 32, 32);
 
-			Canvas.SetPos(10,436);
+			Canvas.SetPos(10, 436);
 			Canvas.SetDrawColor(0, 255, 0);
 			Canvas.DrawTile(Texture'ConsoleBdr', 600, 2, 0, 0, 32, 32);
 
-			Canvas.SetPos(10,440);
+			Canvas.SetPos(10, 440);
 		    Canvas.bCenter = false;
 			Canvas.SetDrawColor(128, 128, 128);
 			Canvas.DrawText(OutStr, false);

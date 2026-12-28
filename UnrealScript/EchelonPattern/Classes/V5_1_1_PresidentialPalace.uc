@@ -12,10 +12,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlarmOneActivated =" @ AlarmOneActivated $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmThreeActivated =" @ AlarmThreeActivated $ "LINE_BREAK" ;
-    strOutput = strOutput @ "AlarmTwoActivated =" @ AlarmTwoActivated $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LaptopAccessed =" @ LaptopAccessed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlarmOneActivated =" @ AlarmOneActivated $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmThreeActivated =" @ AlarmThreeActivated $ "LINE_BREAK";
+    strOutput = strOutput @ "AlarmTwoActivated =" @ AlarmTwoActivated $ "LINE_BREAK";
+    strOutput = strOutput @ "LaptopAccessed =" @ LaptopAccessed $ "LINE_BREAK";
 
     return strOutput;
 }

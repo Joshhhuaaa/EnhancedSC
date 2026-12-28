@@ -84,11 +84,11 @@ function UsingOnDoor(ESwingingDoor ESD)
 
 function GetOpticStart()
 {
-	local vector X,Y,Z, min, max, BBox;
+	local vector X, Y, Z, min, max, BBox;
 	Door.GetBoundingBox(min, max, true);
 	BBox = max - min;
 
-	GetAxes(Door.Rotation, X,Y,Z);
+	GetAxes(Door.Rotation, X, Y, Z);
 
 	// switch Y angle
 	if (Door.GetPawnSide(Controller.Pawn) != ESide_Front)
@@ -127,7 +127,7 @@ function HudView(bool bIn)
 {
 	local EPlayerController Epc;
 	Epc = EPlayerController(Controller);
-	//Log("HUD VIEW!!!"@bIn@Controller);
+	//Log("HUD VIEW!!!" @ bIn @ Controller);
 	if (bIn)
 	{
 		// Camera location
@@ -161,8 +161,8 @@ state s_Selected
 		local Vector	HitLocation, HitNormal, StartTrace, EndTrace;
 		local Actor		Hit;
 
-		StartTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * Vect(1,0,0));
-		EndTrace = StartTrace + Controller.Pawn.ToWorldDir(Vect(20,0,0));
+		StartTrace = Controller.Pawn.ToWorld(Controller.Pawn.CollisionRadius * Vect(1, 0, 0));
+		EndTrace = StartTrace + Controller.Pawn.ToWorldDir(Vect(20, 0, 0));
 		Hit = Trace(HitLocation, HitNormal, EndTrace, StartTrace, true);
 
 		// Look up door
@@ -286,7 +286,7 @@ state s_Sneaking
 		clamped_yaw	   += delta_damping;
 		clamped_yaw		= CenterToZero(clamped_yaw);
 
-		//Log("start["$start_yaw$"] range["$65535/4$"] clamped_yaw["$clamped_yaw$"] IsInRange"@IsInRange(start_yaw, 65535/4, clamped_yaw));
+		//Log("start[" $ start_yaw $ "] range[" $ 65535 / 4 $ "] clamped_yaw[" $ clamped_yaw $ "] IsInRange" @ IsInRange(start_yaw, 65535 / 4, clamped_yaw));
 		/*
 		if (IsInRange(start_yaw, valid_range, clamped_yaw))
 		{

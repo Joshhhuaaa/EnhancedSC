@@ -54,13 +54,13 @@ event bool IsSelected(EInventoryItem Item)
 //------------------------------------------------------------------------
 function SetPreviousConfig()
 {
-	//Log("Use previous config * * * * * * * * * * *"@PreviousEquipedItem);
+	//Log("Use previous config * * * * * * * * * * *" @ PreviousEquipedItem);
 	if (PreviousEquipedItem != None)
 	{
 		if (EPawn(Owner).Controller.bIsPlayer && !EPlayerController(EPawn(Owner).Controller).CanSwitchToHandItem(PreviousEquipedItem))
 			return;
 
-		//Log("... equiping"@PreviousEquipedItem);
+		//Log("... equiping" @ PreviousEquipedItem);
 		SetSelectedItem(PreviousEquipedItem);
 	}
 	else if (GetSelectedItem() != None)
@@ -68,7 +68,7 @@ function SetPreviousConfig()
 		// Sam specific
 		if (!GetSelectedItem().IsA('EMainGun'))
 		{
-			//Log("... unequiping"@GetSelectedItem());
+			//Log("... unequiping" @ GetSelectedItem());
 			UnEquipItem(GetSelectedItem());
 		}
 	}
@@ -82,16 +82,16 @@ event SetSelectedItem(EInventoryItem Item)
 {
 	if (Item == None)
 	{
-		//Log(self$" WARNING: SetSelecteditem with Item = None");
+		//Log(self $ " WARNING: SetSelecteditem with Item = None");
 		return;
 	}
 	else if (!Possesses(Item))
 	{
-		Log(self$" WARNING: SetSelectedItem with Item not present "$Item);
+		Log(self $ " WARNING: SetSelectedItem with Item not present " $ Item);
 		return;
 	}
 
-	//Log("SetSelectedItem"@Item);
+	//Log("SetSelectedItem" @ Item);
 
 	if (Item.IsA('EAbstractGoggle'))
 	{
@@ -147,16 +147,16 @@ event UnEquipItem(EInventoryItem Item, optional bool bNoUpdate, optional EInvent
 	if (Item == None)
 		return;
 
-	//Log("UnEquipItem"@Item@bNoUpdate@NewItem);
+	//Log("UnEquipItem" @ Item @ bNoUpdate @ NewItem);
 
 	// Keep last item equiped
 	if (Item == None || NewItem == None || Item.class != NewItem.class)
 	{
-		//Log("BACKUPING"@Item);
+		//Log("BACKUPING" @ Item);
 		PreviousEquipedItem	= Item;
 	}
 	//else
-	//	Log("NO BACKUP"@Item == None@NewItem == None@Item.class != NewItem.class);
+	//	Log("NO BACKUP" @ Item == None @ NewItem == None @ Item.class != NewItem.class);
 
 	if (Item == BackPackPrimSelectedItem)
 	{
@@ -174,7 +174,7 @@ event UnEquipItem(EInventoryItem Item, optional bool bNoUpdate, optional EInvent
 	}
 	else
 	{
-		Log("PROBLEM .. trying to unequip invalid item"@Item);
+		Log("PROBLEM .. trying to unequip invalid item" @ Item);
 		return;
 	}
 }
@@ -277,14 +277,14 @@ function SortCategory(eInvCategory Category)
 		for (j = 0; j < TempItems.Length - i - 1; j++)
 		{
 			PriorityI = GetInventorySortPriority(TempItems[j]);
-			PriorityJ = GetInventorySortPriority(TempItems[j+1]);
+			PriorityJ = GetInventorySortPriority(TempItems[j + 1]);
 
 			// Lower priority first
 			if (PriorityI > PriorityJ)
 			{
 				Temp = TempItems[j];
-				TempItems[j] = TempItems[j+1];
-				TempItems[j+1] = Temp;
+				TempItems[j] = TempItems[j + 1];
+				TempItems[j + 1] = Temp;
 				bSwapped = true;
 			}
 		}

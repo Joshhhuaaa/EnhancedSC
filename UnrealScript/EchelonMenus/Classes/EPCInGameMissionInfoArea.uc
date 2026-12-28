@@ -14,7 +14,7 @@ var INT             m_IFirstButtonsXPos, m_IXButtonOffset, m_IButtonsHeight, m_I
 var EPCInGameGoalsArea m_GoalsArea;
 var EPCInGameDataArea  m_DataArea;
 
-var INT                   m_IAreaXPos, m_IAreaYPos,m_IAreaWidth,m_IAreaHeight;
+var INT                   m_IAreaXPos, m_IAreaYPos, m_IAreaWidth, m_IAreaHeight;
 
 // Joshua - Controller navigation state
 var bool m_bAreaEnabled;    // Area is active (we have focus from parent)
@@ -36,15 +36,15 @@ function Created()
     m_NotesButton = EPCTextButton(CreateControl(class'EPCTextButton', m_GoalsButton.WinLeft + m_IXButtonOffset, m_IButtonsYPos, m_IButtonsWidth, m_IButtonsHeight, self));
     m_DataButton  = EPCTextButton(CreateControl(class'EPCTextButton', m_NotesButton.WinLeft + m_IXButtonOffset, m_IButtonsYPos, m_IButtonsWidth, m_IButtonsHeight, self));
 
-    m_GoalsButton.SetButtonText(Caps(Localize("HUD","GOALS","Localization\\HUD"))    ,TXT_CENTER);
-    m_NotesButton.SetButtonText(Caps(Localize("HUD","NOTES","Localization\\HUD"))    ,TXT_CENTER);
-    m_DataButton.SetButtonText(Caps(Localize("HUD","RECONS","Localization\\HUD"))    ,TXT_CENTER);
+    m_GoalsButton.SetButtonText(Caps(Localize("HUD", "GOALS", "Localization\\HUD")), TXT_CENTER);
+    m_NotesButton.SetButtonText(Caps(Localize("HUD", "NOTES", "Localization\\HUD")), TXT_CENTER);
+    m_DataButton.SetButtonText(Caps(Localize("HUD", "RECONS", "Localization\\HUD")), TXT_CENTER);
 
     m_GoalsButton.Font      = EPCMainMenuRootWindow(Root).TitleFont;
     m_NotesButton.Font      = EPCMainMenuRootWindow(Root).TitleFont;
     m_DataButton.Font       = EPCMainMenuRootWindow(Root).TitleFont;
 
-    m_GoalsArea   = EPCInGameGoalsArea(CreateWindow(class'EPCInGameGoalsArea', m_IAreaXPos, m_IAreaYPos, m_IAreaWidth, m_IAreaHeight,self));
+    m_GoalsArea   = EPCInGameGoalsArea(CreateWindow(class'EPCInGameGoalsArea', m_IAreaXPos, m_IAreaYPos, m_IAreaWidth, m_IAreaHeight, self));
     m_DataArea    = EPCInGameDataArea(CreateWindow(class'EPCInGameDataArea', m_GoalsArea.WinLeft, m_GoalsArea.WinTop, m_GoalsArea.WinWidth, m_GoalsArea.WinHeight, self));
 
     ChangeMenuSection(m_GoalsButton);

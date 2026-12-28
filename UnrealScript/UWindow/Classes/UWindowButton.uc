@@ -52,7 +52,7 @@ function SetButtonText(string _Text, ECanvas.ETextAligned _Align)
 function Paint(Canvas C, float X, float Y)
 {
 
-    Render(C , X, Y);
+    Render(C, X, Y);
 
     if (m_bDrawButtonBorders)
 	{

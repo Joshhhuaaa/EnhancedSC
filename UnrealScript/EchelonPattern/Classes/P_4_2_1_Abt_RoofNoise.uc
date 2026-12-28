@@ -12,7 +12,7 @@ var int Pass2;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -34,8 +34,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "OkayToTelep =" @ OkayToTelep $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pass2 =" @ Pass2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OkayToTelep =" @ OkayToTelep $ "LINE_BREAK";
+    strOutput = strOutput @ "Pass2 =" @ Pass2 $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -286,10 +286,10 @@ native(165) static final postoperator int  ++ (out int A);
 native(166) static final postoperator int  -- (out int A);
 
 // Integer functions.
-native(167) static final Function     int  Rand  (int Max);
-native(249) static final function     int  Min   (int A, int B);
-native(250) static final function     int  Max   (int A, int B);
-native(251) static final function     int  Clamp (int V, int A, int B);
+native(167) static final Function     int  Rand(int Max);
+native(249) static final function     int  Min(int A, int B);
+native(250) static final function     int  Max(int A, int B);
+native(251) static final function     int  Clamp(int V, int A, int B);
 
 // Float operators.
 native(169) static final preoperator  float -  (float A);
@@ -312,21 +312,21 @@ native(184) static final operator(34) float += (out float A, float B);
 native(185) static final operator(34) float -= (out float A, float B);
 
 // Float functions.
-native(186) static final function     float Abs   (float A);
-native(187) static final function     float Sin   (float A);
-native(188) static final function     float Cos   (float A);
-native(189) static final function     float Tan   (float A);
-native(190) static final function     float Atan  (float A);
-native(191) static final function     float Exp   (float A);
-native(192) static final function     float Loge  (float A);
-native(193) static final function     float Sqrt  (float A);
+native(186) static final function     float Abs(float A);
+native(187) static final function     float Sin(float A);
+native(188) static final function     float Cos(float A);
+native(189) static final function     float Tan(float A);
+native(190) static final function     float Atan(float A);
+native(191) static final function     float Exp(float A);
+native(192) static final function     float Loge(float A);
+native(193) static final function     float Sqrt(float A);
 native(194) static final function     float Square(float A);
-native(195) static final function     float FRand ();
-native(244) static final function     float FMin  (float A, float B);
-native(245) static final function     float FMax  (float A, float B);
+native(195) static final function     float FRand();
+native(244) static final function     float FMin(float A, float B);
+native(245) static final function     float FMax(float A, float B);
 native(246) static final function     float FClamp(float V, float A, float B);
-native(247) static final function     float Lerp  (float Alpha, float A, float B);
-native(248) static final function     float Smerp (float Alpha, float A, float B);
+native(247) static final function     float Lerp(float Alpha, float A, float B);
+native(248) static final function     float Smerp(float Alpha, float A, float B);
 
 // ***********************************************************************************************
 // * BEGIN UBI MODIF
@@ -372,10 +372,10 @@ native(223) static final operator(34) vector +=    (out vector A, vector B);
 native(224) static final operator(34) vector -=    (out vector A, vector B);
 
 // Vector functions.
-native(225) static final function float  VSize  (vector A);
-native(226) static final function vector Normal (vector A);
-native(227) static final function        Invert (out vector X, out vector Y, out vector Z);
-native(252) static final function vector VRand  ();
+native(225) static final function float  VSize(vector A);
+native(226) static final function vector Normal(vector A);
+native(227) static final function        Invert(out vector X, out vector Y, out vector Z);
+native(252) static final function vector VRand();
 native(300) static final function vector MirrorVectorByNormal(vector Vect, vector Normal);
 
 // Rotator operators and functions.
@@ -390,9 +390,9 @@ native(316) static final operator(20) rotator +   (rotator A, rotator B);
 native(317) static final operator(20) rotator -   (rotator A, rotator B);
 native(318) static final operator(34) rotator +=  (out rotator A, rotator B);
 native(319) static final operator(34) rotator -=  (out rotator A, rotator B);
-native(229) static final function GetAxes         (rotator A, out vector X, out vector Y, out vector Z);
-native(230) static final function GetUnAxes       (rotator A, out vector X, out vector Y, out vector Z);
-native(320) static final function rotator RotRand (optional bool bRoll);
+native(229) static final function GetAxes(rotator A, out vector X, out vector Y, out vector Z);
+native(230) static final function GetUnAxes(rotator A, out vector X, out vector Y, out vector Z);
+native(320) static final function rotator RotRand(optional bool bRoll);
 native      static final function rotator OrthoRotation(vector X, vector Y, vector Z);
 native      static final function rotator Normalize(rotator Rot);
 
@@ -408,14 +408,14 @@ native(123) static final operator(26) bool   != (string A, string B);
 native(124) static final operator(24) bool   ~= (string A, string B);
 
 // String functions.
-native(125) static final function int    Len    (coerce string S);
-native(126) static final function int    InStr  (coerce string S, coerce string t);
-native(127) static final function string Mid    (coerce string S, int i, optional int j);
-native(128) static final function string Left   (coerce string S, int i);
-native(234) static final function string Right  (coerce string S, int i);
-native(235) static final function string Caps   (coerce string S);
-native(236) static final function string Chr    (int i);
-native(237) static final function int    Asc    (string S);
+native(125) static final function int    Len(coerce string S);
+native(126) static final function int    InStr(coerce string S, coerce string t);
+native(127) static final function string Mid(coerce string S, int i, optional int j);
+native(128) static final function string Left(coerce string S, int i);
+native(234) static final function string Right(coerce string S, int i);
+native(235) static final function string Caps(coerce string S);
+native(236) static final function string Chr(int i);
+native(237) static final function int    Asc(string S);
 
 // Object operators.
 native(114) static final operator(24) bool == (Object A, Object B);

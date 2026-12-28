@@ -14,7 +14,7 @@ var int Visit6;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -36,12 +36,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "PreVisit =" @ PreVisit $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Visit1 =" @ Visit1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Visit2 =" @ Visit2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Visit3 =" @ Visit3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Visit5 =" @ Visit5 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Visit6 =" @ Visit6 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PreVisit =" @ PreVisit $ "LINE_BREAK";
+    strOutput = strOutput @ "Visit1 =" @ Visit1 $ "LINE_BREAK";
+    strOutput = strOutput @ "Visit2 =" @ Visit2 $ "LINE_BREAK";
+    strOutput = strOutput @ "Visit3 =" @ Visit3 $ "LINE_BREAK";
+    strOutput = strOutput @ "Visit5 =" @ Visit5 $ "LINE_BREAK";
+    strOutput = strOutput @ "Visit6 =" @ Visit6 $ "LINE_BREAK";
 
     return strOutput;
 }

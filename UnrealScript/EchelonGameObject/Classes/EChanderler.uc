@@ -5,16 +5,16 @@ class EChanderler extends EGamePlayObjectLight;
 
 function PostBeginPlay()
 {
-	SpawnPart(Vect(0,0,0), 20);
-	SpawnPart(Vect(5.918,10.211,-6.231), DrawScale);
-	SpawnPart(Vect(11.847,-0.001,-6.231), DrawScale);
-	SpawnPart(Vect(5.923,-10.327,-6.231), DrawScale);
-	SpawnPart(Vect(-5.984,-10.215,-6.231), DrawScale);
-	SpawnPart(Vect(-11.817,-0.001,-6.231), DrawScale);
-	SpawnPart(Vect(-5.924,10.209,-6.231), DrawScale);
+	SpawnPart(Vect(0, 0, 0), 20);
+	SpawnPart(Vect(5.918, 10.211, -6.231), DrawScale);
+	SpawnPart(Vect(11.847, -0.001, -6.231), DrawScale);
+	SpawnPart(Vect(5.923, -10.327, -6.231), DrawScale);
+	SpawnPart(Vect(-5.984, -10.215, -6.231), DrawScale);
+	SpawnPart(Vect(-11.817, -0.001, -6.231), DrawScale);
+	SpawnPart(Vect(-5.924, 10.209, -6.231), DrawScale);
 
 	// Remove linked lights once distributed among parts.
-	ObjectLights.Remove(0,ObjectLights.Length);
+	ObjectLights.Remove(0, ObjectLights.Length);
 
 	Super.PostBeginPlay();
 }

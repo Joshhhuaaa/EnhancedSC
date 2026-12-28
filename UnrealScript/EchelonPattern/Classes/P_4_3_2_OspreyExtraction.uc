@@ -17,7 +17,7 @@ var int FireTrapEAlreadyTriggered;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -33,11 +33,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FireTrapAAlreadyTriggered =" @ FireTrapAAlreadyTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FireTrapBAlreadyTriggered =" @ FireTrapBAlreadyTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FireTrapCAlreadyTriggered =" @ FireTrapCAlreadyTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FireTrapDAlreadyTriggered =" @ FireTrapDAlreadyTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FireTrapEAlreadyTriggered =" @ FireTrapEAlreadyTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FireTrapAAlreadyTriggered =" @ FireTrapAAlreadyTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "FireTrapBAlreadyTriggered =" @ FireTrapBAlreadyTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "FireTrapCAlreadyTriggered =" @ FireTrapCAlreadyTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "FireTrapDAlreadyTriggered =" @ FireTrapDAlreadyTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "FireTrapEAlreadyTriggered =" @ FireTrapEAlreadyTriggered $ "LINE_BREAK";
 
     return strOutput;
 }

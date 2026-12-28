@@ -313,9 +313,9 @@ function PostBeginPlay()
 	if (VarObjectClassName != None)
 	{
 		//spawn variable class
-		VarObject = spawn(VarObjectClassName,self);
+		VarObject = spawn(VarObjectClassName, self);
 
-		//log("Variable class for the game spawned: "$VarObject);
+		//log("Variable class for the game spawned: " $ VarObject);
 	}
 
 	// set EchelonLevelInfo reference
@@ -376,7 +376,7 @@ event PlayerController Login(string Portal,
 
     C = ECanvas(class'Actor'.static.GetCanvas());
 
-    switch(FontType)
+    switch (FontType)
 	{
 		case Font_PC:
 			C.ETextFont = Font'Engine.ETextFont';

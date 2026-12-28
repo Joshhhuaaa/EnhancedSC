@@ -238,7 +238,7 @@ function Touch(actor Other)
 
 		if (bTriggerOnceOnly)
 			// Ignore future touches.
-			SetCollision(False);
+			SetCollision(false);
 		else if (RepeatTriggerTime > 0)
 			SetTimer(RepeatTriggerTime, false);
 	}
@@ -279,7 +279,7 @@ function TakeDamage(int Damage, Pawn instigatedBy, Vector hitlocation, vector Hi
 
 		if (bTriggerOnceOnly)
 			// Ignore future touches.
-			SetCollision(False);
+			SetCollision(false);
 	}
 }
 

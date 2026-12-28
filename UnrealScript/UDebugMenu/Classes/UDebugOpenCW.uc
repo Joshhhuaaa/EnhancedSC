@@ -19,7 +19,7 @@ function Created()
 	OpenCombo.SetText(OpenText);
 	OpenCombo.SetHelpText(OpenHelp);
 	OpenCombo.SetFont(F_Normal);
-	OpenCombo.SetEditable(True);
+	OpenCombo.SetEditable(true);
 	OpenCombo.EditBoxWidth = OpenCombo.WinWidth - 40;
 
 	for (i = 0; i < 10; i++)
@@ -77,7 +77,7 @@ function OpenURL()
 	OpenCombo.ClearValue();
 	GetParent(class'UWindowFramedWindow').Close();
 	Root.GotoState('');
-	GetLevel().ConsoleCommand("open "$URL);
+	GetLevel().ConsoleCommand("open " $ URL);
 
 }
 

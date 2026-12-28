@@ -23,7 +23,7 @@ function CreateTextMesh()
 
 	for (i = 0; i < 2; i++)
 	{
-		pos = Vect(0.65,-3,0);
+		pos = Vect(0.65, -3, 0);
 		pos.Y += i * 0.6f * 8; // drawscale
 
 		MeshCode[i] = spawn(class'EGameplayObject', self);

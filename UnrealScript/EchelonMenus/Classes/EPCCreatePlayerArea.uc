@@ -98,14 +98,14 @@ function Created()
     m_PermadeathMode.ImageX         = 5;
     m_PermadeathMode.ImageY         = 5;
 
-    m_ResetAllButton.SetButtonText(Caps(Localize("HUD","CLEARALL","Localization\\HUD")) ,TXT_CENTER);
+    m_ResetAllButton.SetButtonText(Caps(Localize("HUD", "CLEARALL", "Localization\\HUD")), TXT_CENTER);
 
-    m_LPlayerName.SetLabelText(Localize("HUD","PLAYERNAME","Localization\\HUD"),TXT_LEFT);
-    m_LDifficulty.SetLabelText(Localize("HUD","DIFFICULTY","Localization\\HUD"),TXT_LEFT);
-    m_LDifficultyEasy.SetLabelText(Localize("HUD","Easy","Localization\\HUD"),TXT_LEFT);
-    m_LDifficultyNormal.SetLabelText(Localize("HUD","Normal","Localization\\HUD"),TXT_LEFT);
-    m_LDifficultyHard.SetLabelText(Localize("HUD","Hard","Localization\\HUD"),TXT_LEFT);
-    m_LDifficultyElite.SetLabelText(Localize("Common","Elite","Localization\\Enhanced"),TXT_LEFT);
+    m_LPlayerName.SetLabelText(Localize("HUD", "PLAYERNAME", "Localization\\HUD"), TXT_LEFT);
+    m_LDifficulty.SetLabelText(Localize("HUD", "DIFFICULTY", "Localization\\HUD"), TXT_LEFT);
+    m_LDifficultyEasy.SetLabelText(Localize("HUD", "Easy", "Localization\\HUD"), TXT_LEFT);
+    m_LDifficultyNormal.SetLabelText(Localize("HUD", "Normal", "Localization\\HUD"), TXT_LEFT);
+    m_LDifficultyHard.SetLabelText(Localize("HUD", "Hard", "Localization\\HUD"), TXT_LEFT);
+    m_LDifficultyElite.SetLabelText(Localize("Common", "Elite", "Localization\\Enhanced"), TXT_LEFT);
     m_LPermadeathMode.SetLabelText(Localize("Common", "PermadeathMode", "Localization\\Enhanced"), TXT_LEFT);
 
     m_ResetAllButton.Font     = F_Normal;

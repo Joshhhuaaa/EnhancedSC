@@ -423,7 +423,7 @@ function AddComboBoxItem(string LocalizationKey, out EPCComboControl ComboBox)
 
     ComboBox = EPCComboControl(CreateControl(class'EPCComboControl', 0, 0, 150, 18));
     ComboBox.SetFont(F_Normal);
-    ComboBox.SetEditable(False);
+    ComboBox.SetEditable(false);
 
     NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
     NewItem.Caption = Localize("Enhanced", LocalizationKey, "Localization\\Enhanced");
@@ -441,7 +441,7 @@ function AddComboBoxItemWithInfo(string LocalizationKey, out EPCComboControl Com
 
     ComboBox = EPCComboControl(CreateControl(class'EPCComboControl', 0, 0, 150, 18));
     ComboBox.SetFont(F_Normal);
-    ComboBox.SetEditable(False);
+    ComboBox.SetEditable(false);
 
     NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
     NewItem.Caption = Localize("Enhanced", LocalizationKey, "Localization\\Enhanced");
@@ -497,9 +497,9 @@ function AddCompactLineItem()
 
 function AddLevelUnlockCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Enhanced","LevelUnlock_Disabled","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Enhanced","LevelUnlock_Enabled","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Enhanced","LevelUnlock_AllParts","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Enhanced", "LevelUnlock_Disabled", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Enhanced", "LevelUnlock_Enabled", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Enhanced", "LevelUnlock_AllParts", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
@@ -513,9 +513,9 @@ function AddPlayerStatsModeCombo(EPCComboControl ComboBox)
 
 function AddMineDelayCombo(EPCComboControl ComboBox)
 {
-    ComboBox.AddItem(Localize("Enhanced","MineDelay_Default","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Enhanced","MineDelay_Enhanced","Localization\\Enhanced"));
-    ComboBox.AddItem(Localize("Enhanced","MineDelay_Instant","Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Enhanced", "MineDelay_Default", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Enhanced", "MineDelay_Enhanced", "Localization\\Enhanced"));
+    ComboBox.AddItem(Localize("Enhanced", "MineDelay_Instant", "Localization\\Enhanced"));
     ComboBox.SetSelectedIndex(0);
 }
 
@@ -1185,7 +1185,7 @@ function UpdateCanvasFont(EchelonGameInfo.EFontType FontType)
     if (C == None)
         return;
 
-    switch(FontType)
+    switch (FontType)
     {
         case Font_PC:
             C.ETextFont = Font'Engine.ETextFont';

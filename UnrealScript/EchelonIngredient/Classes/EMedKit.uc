@@ -71,7 +71,7 @@ function Select(EInventory Inv)
 	}
 
 	// Remove it from inventory
-	Inv.RemoveItem(self,1);
+	Inv.RemoveItem(self, 1);
 	Destroy();
 }
 

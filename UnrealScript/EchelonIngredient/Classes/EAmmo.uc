@@ -12,11 +12,11 @@ function bool NotifyPickup(Controller Instigator)
 	Epc = EPlayerController(Instigator);
 	if (Epc == None || GetAmmoWeapon(Epc) == None)
 	{
-		Throw(Instigator, Vect(0,0,0));
+		Throw(Instigator, Vect(0, 0, 0));
 		return false;
 	}
 
-	//Log("Was"@Ammo@GetAmmoWeapon(Epc).Ammo);
+	//Log("Was" @ Ammo @ GetAmmoWeapon(Epc).Ammo);
 
 	// Check what's unused in the box
 	TransferedBullets = GetAmmoWeapon(Epc).default.MaxAmmo - GetAmmoWeapon(Epc).Ammo;
@@ -25,7 +25,7 @@ function bool NotifyPickup(Controller Instigator)
 	// Update box qty
 	Ammo -= TransferedBullets;
 
-	//Log("Is"@Ammo@GetAmmoWeapon(Epc).Ammo);
+	//Log("Is" @ Ammo @ GetAmmoWeapon(Epc).Ammo);
 
 	// Joshua - Improvement: Only show pickup message if ammo was transfered
 	if (TransferedBullets > 0)
@@ -38,7 +38,7 @@ function bool NotifyPickup(Controller Instigator)
 	{
 		// Joshua - Improvement: Only show pickup message if ammo was transfered
 		EPC.SendTransmissionMessage(Localize("Transmission", "NoPickUp", "Localization\\HUD") $ Localize("InventoryItem", ItemName, "Localization\\HUD"), TR_INVENTORY);
-		Throw(Instigator, Vect(0,0,0));
+		Throw(Instigator, Vect(0, 0, 0));
 	}
 
 	return true; // no go in hand

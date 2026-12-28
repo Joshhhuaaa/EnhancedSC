@@ -37,10 +37,10 @@ function Bump(Actor Other, optional int Pill)
 	if (Other.bIsGamePlayObject)
 		ImpactMass *= Other.Mass / class'EGameplayObject'.default.Mass;
 
-	//Log("VSize(Other.Velocity)"@VSize(Other.Velocity));
-	//Log("ImpactMass"@ImpactMass@Other.Mass@class'EGameplayObject'.default.Mass);
-	//Log("ImpactResistance"@ImpactResistance);
-	//Log("Abs(ImpactForce)"@Abs(ImpactForce));
+	//Log("VSize(Other.Velocity)" @ VSize(Other.Velocity));
+	//Log("ImpactMass" @ ImpactMass @ Other.Mass @ class'EGameplayObject'.default.Mass);
+	//Log("ImpactResistance" @ ImpactResistance);
+	//Log("Abs(ImpactForce)" @ Abs(ImpactForce));
 
 	if ((!Other.bIsPawn && ImpactMass > ImpactResistance) ||
 		(Other.bIsPawn && Abs(ImpactForce) < 0.5f && ImpactMass > ImpactResistance * 1.5f))
@@ -60,7 +60,7 @@ function Bump(Actor Other, optional int Pill)
 event BulletWentTru(Actor Instigator, vector HitLocation, vector HitNormal, vector Momentum, Material HitMaterial)
 {
 	local int i;
-	local vector x,y,z;
+	local vector x, y, z;
 	local EBulletImpact bulletImpact;
 
 	HitBeforeShatter--;
@@ -106,7 +106,7 @@ function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector
 	{
 		foreach DynamicActors(class'EGroupAI', Group, GroupTag)
 		{
-			Group.SendJumpEvent(JumpLabel,false,false);
+			Group.SendJumpEvent(JumpLabel, false, false);
 			break;
 		}
 	}
@@ -140,7 +140,7 @@ function FakeDestroy()
 	//    thus messing with the array while looping
 	while (Attached.Length > 0)
 	{
-		//Log(self$" broken loses attach"@Attached[i]);
+		//Log(self $ " broken loses attach" @ Attached[i]);
 		if (Attached[0].bIsGameplayObject)
 			EGameplayObject(Attached[0]).TakeHit();
 		else

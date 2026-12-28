@@ -21,13 +21,13 @@ function name GetWeaponSelectAnim()
 		// weapon selection depends on the handedness of the weapon this AI owns
 		switch (WeaponHandedness)
 		{
-			case 0 :
+			case 0:
 				return '';
 
-			case 1 :
+			case 1:
 				return 'DrawCrAlSb1';
 
-			case 2 :
+			case 2:
 				return 'DrawCrAlBg2';
 		}
 	}
@@ -36,13 +36,13 @@ function name GetWeaponSelectAnim()
 		// weapon selection depends on the handedness of the weapon this AI owns
 		switch (WeaponHandedness)
 		{
-			case 0 :
+			case 0:
 				return '';
 
-			case 1 :
+			case 1:
 				return 'DrawStAlSb1';
 
-			case 2 :
+			case 2:
 				return 'DrawStAlBg2';
 		}
 	}

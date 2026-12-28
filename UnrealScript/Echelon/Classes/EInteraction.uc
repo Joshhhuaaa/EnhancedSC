@@ -7,6 +7,6 @@ function Setup(EPlayerController PlayerController)
 	Epc = PlayerController;
 
 	if (Epc == None)
-		Log(self$" ERROR: got an invalid PlayerController");
+		Log(self $ " ERROR: got an invalid PlayerController");
 }
 

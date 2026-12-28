@@ -45,13 +45,13 @@ function CheckExplosive(Actor weapon, Pawn Instigator);
 event PawnEnteredVolume(Pawn Other)
 {
 	if (Other.IsPlayerPawn())
-		TriggerEvent(Event,Other, Other);
+		TriggerEvent(Event, Other, Other);
 }
 
 event PawnLeavingVolume(Pawn Other)
 {
 	if (Other.IsPlayerPawn())
-		UntriggerEvent(Event,Other, Other);
+		UntriggerEvent(Event, Other, Other);
 }
 
 /*
@@ -87,7 +87,7 @@ function Trigger(actor Other, pawn EventInstigator, optional name InTag) // UBI 
 event touch(Actor Other)
 {
 	Super.Touch(Other);
-	if (bMoveProjectiles && (ZoneVelocity != vect(0,0,0)))
+	if (bMoveProjectiles && (ZoneVelocity != vect(0, 0, 0)))
 	{
 		if (Other.Physics == PHYS_Projectile)
 			Other.Velocity += ZoneVelocity;
@@ -131,7 +131,7 @@ function CausePainTo(Actor Other)
 
 	if (DamagePerSec > 0)
 	{
-		Other.TakeDamage(int(DamagePerSec * depth), None, Location, vect(0,0,0), vect(0,0,0), DamageType);
+		Other.TakeDamage(int(DamagePerSec * depth), None, Location, vect(0, 0, 0), vect(0, 0, 0), DamageType);
 		if ((P != None) && (P.Controller != None))
 			P.Controller.PawnIsInPain(self);
 	}

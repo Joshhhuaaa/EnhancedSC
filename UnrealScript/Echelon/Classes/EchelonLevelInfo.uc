@@ -165,8 +165,8 @@ function PostBeginPlay()
 /*
 	for (i = 0; i < ImpactSurfaceToEmitterLink.length; i++)
 	{
-		log("ImpactSurfaceToEmitterLink["$i$"].surfType = "$ImpactSurfaceToEmitterLink[i].surfType$";");
-		log("ImpactSurfaceToEmitterLink["$i$"].emitterClass = class'"$ImpactSurfaceToEmitterLink[i].emitterClass$"';");
+		log("ImpactSurfaceToEmitterLink[" $ i $ "].surfType = " $ ImpactSurfaceToEmitterLink[i].surfType $ ";");
+		log("ImpactSurfaceToEmitterLink[" $ i $ "].emitterClass = class'" $ ImpactSurfaceToEmitterLink[i].emitterClass $ "';");
 	}
 */
 	pProjTexture = texture'impact01';
@@ -528,7 +528,7 @@ function IncreaseAlarmStage()
 			AlarmStage++;
 			EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("AlarmTriggered");
 
-			log("**** Alarm Stage increased at level: "$AlarmStage$" ****");
+			log("**** Alarm Stage increased at level: " $ AlarmStage $ " ****");
 
 			if (AlarmPattern !=  None)
 			{
@@ -565,7 +565,7 @@ function IncreaseAlarmStage()
 			AlarmStage++;
 			EchelonGameInfo(Level.Game).pPlayer.playerStats.AddStat("AlarmTriggered");
 
-			log("**** Alarm Stage increased at level: "$AlarmStage$" ****");
+			log("**** Alarm Stage increased at level: " $ AlarmStage $ " ****");
 
 			if (AlarmPattern !=  None)
 			{
@@ -609,8 +609,8 @@ function bool GetMemoryStick(out Array<EMemoryStick> Mems, Actor AccessActor, op
 {
 	local int i, j;
 
-	//Log("Bank information"@MemoryBank.Length);
-	//Log("Asking for memory with info class="$AccessClass$" tag="$AccessTag$" actor="$AccessActor);
+	//Log("Bank information" @ MemoryBank.Length);
+	//Log("Asking for memory with info class=" $ AccessClass $ " tag=" $ AccessTag $ " actor=" $ AccessActor);
 
 	for (i = 0; i < MemoryBank.Length; i++)
 	{
@@ -627,7 +627,7 @@ function bool GetMemoryStick(out Array<EMemoryStick> Mems, Actor AccessActor, op
 			// since mem stick destroys itself in this case
 			if (MemoryBank[i].DestroyUponRead && !bTest)
 			{
-				MemoryBank.Remove(i,1);
+				MemoryBank.Remove(i, 1);
 				i--;
 			}
 
@@ -635,7 +635,7 @@ function bool GetMemoryStick(out Array<EMemoryStick> Mems, Actor AccessActor, op
 		}
 	}
 
-	//Log(Mems.Length$" found");
+	//Log(Mems.Length $ " found");
 
 	return Mems.Length > 0;
 }
@@ -647,7 +647,7 @@ function RemoveMemoryStick(EMemoryStick Ms)
 	{
 		if (MemoryBank[i] == Ms)
 		{
-			MemoryBank.Remove(i,1);
+			MemoryBank.Remove(i, 1);
 			return;
 		}
 	}

@@ -11,7 +11,7 @@ var int						Spacing;
 function Created()
 {
 	ListClass = class'UWindowMenuBarItem';
-	SetAcceptsHotKeys(True);
+	SetAcceptsHotKeys(true);
 	Super.Created();
 	Spacing = 10;
 }
@@ -21,7 +21,7 @@ function UWindowMenuBarItem AddHelpItem(string Caption)
 	Local UWindowMenuBarItem I;
 
 	I = AddItem(Caption);
-	I.SetHelp(True);
+	I.SetHelp(true);
 
 	return I;
 }
@@ -42,7 +42,7 @@ function ResolutionChanged(float W, float H)
 
 	if (Items != none)
 	{
-		for (I = UWindowMenuBarItem(Items.Next);I != None; I = UWindowMenuBarItem(I.Next))
+		for (I = UWindowMenuBarItem(Items.Next); I != None; I = UWindowMenuBarItem(I.Next))
 			if (I.Menu != None)
 				I.Menu.ResolutionChanged(W, H);
 	}
@@ -58,7 +58,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 
 	DrawMenuBar(C);
 
-	for (I = UWindowMenuBarItem(Items.Next);I != None; I = UWindowMenuBarItem(I.Next))
+	for (I = UWindowMenuBarItem(Items.Next); I != None; I = UWindowMenuBarItem(I.Next))
 	{
 		C.Font = Root.Fonts[F_Normal];
 		TextSize(C, RemoveAmpersand(I.Caption), W, H);
@@ -82,11 +82,12 @@ function MouseMove(float X, float Y)
 
 	Over = None;
 
-	for (I = UWindowMenuBarItem(Items.Next);I != None; I = UWindowMenuBarItem(I.Next))
+	for (I = UWindowMenuBarItem(Items.Next); I != None; I = UWindowMenuBarItem(I.Next))
 	{
 		if (X >= I.ItemLeft && X <= I.ItemLeft + I.ItemWidth)
 		{
-			if (Selected != None) {
+			if (Selected != None)
+			{
 				if (Selected != I)
 				{
 					Selected.DeSelect();
@@ -94,7 +95,9 @@ function MouseMove(float X, float Y)
 					Selected.Select();
 					Select(Selected);
 				}
-			} else {
+			}
+			else
+			{
 				Over = I;
 			}
 		}
@@ -115,13 +118,14 @@ function LMouseDown(float X, float Y)
 {
 	local UWindowMenuBarItem I;
 
-	for (I = UWindowMenuBarItem(Items.Next);I != None; I = UWindowMenuBarItem(I.Next))
+	for (I = UWindowMenuBarItem(Items.Next); I != None; I = UWindowMenuBarItem(I.Next))
 	{
 		if (X >= I.ItemLeft && X <= I.ItemLeft + I.ItemWidth)
 		{
-			//Log("Click "$I.Caption);
+			//Log("Click " $ I.Caption);
 
-			if (Selected != None) {
+			if (Selected != None)
+			{
 				Selected.DeSelect();
 			}
 
@@ -199,7 +203,7 @@ function bool HotKeyDown(int Key, float X, float Y)
 	if (bAltDown)
 	{
 		// Check for hotkeys in each menu item
-		for (I = UWindowMenuBarItem(Items.Next);I != None; I = UWindowMenuBarItem(I.Next))
+		for (I = UWindowMenuBarItem(Items.Next); I != None; I = UWindowMenuBarItem(I.Next))
 		{
 			if (Key == I.HotKey)
 			{
@@ -209,11 +213,11 @@ function bool HotKeyDown(int Key, float X, float Y)
 				Selected.Select();
 				Select(Selected);
 				bAltDown = false;
-				return True;
+				return true;
 			}
 		}
 	}
-	return False;
+	return false;
 }
 
 function bool HotKeyUp(int Key, float X, float Y)
@@ -221,7 +225,7 @@ function bool HotKeyUp(int Key, float X, float Y)
 	if (Key == 0x12)
 		bAltDown = false;
 
-	return False;
+	return false;
 }
 
 function KeyDown(int Key, float X, float Y)

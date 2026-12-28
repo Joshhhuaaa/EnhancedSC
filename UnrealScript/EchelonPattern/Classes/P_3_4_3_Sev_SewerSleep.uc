@@ -12,7 +12,7 @@ var int GuardBInBed;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -40,8 +40,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GuardAInBed =" @ GuardAInBed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GuardBInBed =" @ GuardBInBed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GuardAInBed =" @ GuardAInBed $ "LINE_BREAK";
+    strOutput = strOutput @ "GuardBInBed =" @ GuardBInBed $ "LINE_BREAK";
 
     return strOutput;
 }

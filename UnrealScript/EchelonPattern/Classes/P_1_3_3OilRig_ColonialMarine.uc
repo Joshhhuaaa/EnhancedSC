@@ -9,7 +9,7 @@ var int EscortNear;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -25,7 +25,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "EscortNear =" @ EscortNear $ "LINE_BREAK" ;
+    strOutput = strOutput @ "EscortNear =" @ EscortNear $ "LINE_BREAK";
 
     return strOutput;
 }

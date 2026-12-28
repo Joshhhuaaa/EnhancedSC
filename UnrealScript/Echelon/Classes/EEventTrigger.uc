@@ -77,7 +77,7 @@ function Touch(actor Other)
 
 			foreach DynamicActors(class'EGroupAI', Group, GroupTag)
 			{
-				Group.SendJumpEvent(JumpLabel,bAffectLastZone,bForceJump);
+				Group.SendJumpEvent(JumpLabel, bAffectLastZone, bForceJump);
 				break;
 			}
 		}

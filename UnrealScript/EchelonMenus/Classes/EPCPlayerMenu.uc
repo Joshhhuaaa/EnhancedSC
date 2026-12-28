@@ -59,11 +59,11 @@ function Created()
     m_LoadDelArea   = EPCLoadDelPlayerArea(CreateWindow(class'EPCLoadDelPlayerArea', m_iCreateXPos, m_iCreateYPos, m_iCreateWidth, m_iCreateHeight, self));
     m_LoadDelArea.HideWindow();
 
-    m_MainMenu.SetButtonText(Caps(Localize("HUD","MAINMENU","Localization\\HUD"))         ,TXT_CENTER);
-    m_LoadButton.SetButtonText(Caps(Localize("HUD","LOADPROFILE","Localization\\HUD"))      ,TXT_CENTER);
-    m_LoadButton.HelpText   = Caps(Localize("HUD","LOAD","Localization\\HUD"));
-    m_CreateButton.SetButtonText(Caps(Localize("HUD","CREATEPROFILE","Localization\\HUD"))    ,TXT_CENTER);
-    m_CreateButton.HelpText = Caps(Localize("HUD","Create","Localization\\HUD"));
+    m_MainMenu.SetButtonText(Caps(Localize("HUD", "MAINMENU", "Localization\\HUD")), TXT_CENTER);
+    m_LoadButton.SetButtonText(Caps(Localize("HUD", "LOADPROFILE", "Localization\\HUD")), TXT_CENTER);
+    m_LoadButton.HelpText   = Caps(Localize("HUD", "LOAD", "Localization\\HUD"));
+    m_CreateButton.SetButtonText(Caps(Localize("HUD", "CREATEPROFILE", "Localization\\HUD")), TXT_CENTER);
+    m_CreateButton.HelpText = Caps(Localize("HUD", "Create", "Localization\\HUD"));
 
     m_MainMenu.Font             = F_Normal;
     m_LoadButton.Font           = F_Normal;
@@ -141,7 +141,7 @@ function UpdateButtonLabelsForInputMode()
         m_LoadDelArea.m_DeleteButton.ShowWindow();
         m_CreateArea.m_ResetAllButton.ShowWindow();
 
-        m_MainMenu.SetButtonText(Caps(Localize("HUD","MAINMENU","Localization\\HUD")), TXT_CENTER);
+        m_MainMenu.SetButtonText(Caps(Localize("HUD", "MAINMENU", "Localization\\HUD")), TXT_CENTER);
 
         // Confirmation button text depends on selected tab
         if (m_selectedTab == 0)
@@ -149,8 +149,8 @@ function UpdateButtonLabelsForInputMode()
         else
             m_ConfirmationButton.SetButtonText(m_CreateButton.HelpText, TXT_CENTER);
 
-        m_LoadDelArea.m_DeleteButton.SetButtonText(Caps(Localize("HUD","DELETEPROFILE","Localization\\HUD")), TXT_CENTER);
-        m_CreateArea.m_ResetAllButton.SetButtonText(Caps(Localize("HUD","CLEARALL","Localization\\HUD")), TXT_CENTER);
+        m_LoadDelArea.m_DeleteButton.SetButtonText(Caps(Localize("HUD", "DELETEPROFILE", "Localization\\HUD")), TXT_CENTER);
+        m_CreateArea.m_ResetAllButton.SetButtonText(Caps(Localize("HUD", "CLEARALL", "Localization\\HUD")), TXT_CENTER);
     }
 }
 
@@ -452,24 +452,24 @@ function ConfirmButtonPressed()
 			// No map completed yet, we just created a profile.
 			GetPlayerOwner().playerInfo.MapCompleted = 0;
 
-			Error = GetPlayerOwner().ConsoleCommand("SAVEPROFILE NAME="$m_CreateArea.GetProfileName());
+			Error = GetPlayerOwner().ConsoleCommand("SAVEPROFILE NAME=" $ m_CreateArea.GetProfileName());
 
 			if (Error == "")
 			{
-				GetLevel().ConsoleCommand("Open "$GetPlayerOwner().playerInfo.UnlockedMap[0]);
+				GetLevel().ConsoleCommand("Open " $ GetPlayerOwner().playerInfo.UnlockedMap[0]);
 				EPCConsole(Root.Console).LaunchGame();
 				m_CreateArea.Reset();
 			}
 			else if (Error == "ALREADY_EXIST")
 			{
-				EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS","PROFILEEXISTS","Localization\\HUD"), Localize("OPTIONS","PROFILEEXISTSMESSAGE","Localization\\HUD"), MB_OK, MR_OK, MR_OK);
+				EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS", "PROFILEEXISTS", "Localization\\HUD"), Localize("OPTIONS", "PROFILEEXISTSMESSAGE", "Localization\\HUD"), MB_OK, MR_OK, MR_OK);
 			}
 			else if (Error == "INVALID_NAME")
 			{
 				EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, "Error, invalid file name", "Bad File Name", MB_OK, MR_OK, MR_OK);
 			}
 			else    ///////////////////error///////////////////////////
-				log("Create Profile Impossible"@Error);
+				log("Create Profile Impossible" @ Error);
 		}
     }
     ///////////////////////////////////////////////////////////////////////////////////
@@ -480,7 +480,7 @@ function ConfirmButtonPressed()
         if (m_LoadDelArea.m_ListBox.SelectedItem != None)
         {
             //We should only have valid profiles listed so we can't load a wrong profile
-            GetPlayerOwner().ConsoleCommand("LOADPROFILE NAME="$EPCListBoxItem(m_LoadDelArea.m_ListBox.SelectedItem).Caption);
+            GetPlayerOwner().ConsoleCommand("LOADPROFILE NAME=" $ EPCListBoxItem(m_LoadDelArea.m_ListBox.SelectedItem).Caption);
             Root.ChangeCurrentWidget(WidgetID_SaveGames);
         }
     }

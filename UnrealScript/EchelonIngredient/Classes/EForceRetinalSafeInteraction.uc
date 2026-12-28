@@ -20,8 +20,8 @@ function PostInteract(Controller Instigator)
 		InteractEPawn = EPawn(Instigator.Pawn);
 		InteractEPawn.m_locationStart		= InteractEPawn.Location;
 		InteractEPawn.m_orientationStart	= InteractEPawn.Rotation;
-		InteractEPawn.m_locationEnd			= InteractEPawn.ToWorld(Vect(-100,0,0));
-		InteractEPawn.m_orientationEnd		= InteractEPawn.Rotation + Rot(0,32768,0);
+		InteractEPawn.m_locationEnd			= InteractEPawn.ToWorld(Vect(-100, 0, 0));
+		InteractEPawn.m_orientationEnd		= InteractEPawn.Rotation + Rot(0, 32768, 0);
 	}
 
 	Super.PostInteract(Instigator);

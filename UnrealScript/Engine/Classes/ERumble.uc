@@ -172,145 +172,145 @@ function CheckRubleInfo(int type, out Array<RBInfo> RBInfoArray)
 	// RUMBLE_PICKLOCK, 18
 	// RUMBLE_HEARTBEAT, 19
 
-	switch(type)
+	switch (type)
 	{
 	case 0: //RUMBLE_STOP
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
 		break;
 	case 1: //RUMBLE_LEFT
-		AddRBInfo(0 , 1 , 0, RBInfoArray);
-		AddRBInfo(0 , 1 , 1, RBInfoArray);
+		AddRBInfo(0, 1, 0, RBInfoArray);
+		AddRBInfo(0, 1, 1, RBInfoArray);
 		break;
 	case 2: //RUMBLE_RIGHT
-		AddRBInfo(1 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0 , 1, RBInfoArray);
+		AddRBInfo(1, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0, 1, RBInfoArray);
 		break;
 	case 3: //RUMBLE_ALL
-		AddRBInfo(1 , 1 , 0, RBInfoArray);
-		AddRBInfo(1 , 1 , 1, RBInfoArray);
+		AddRBInfo(1, 1, 0, RBInfoArray);
+		AddRBInfo(1, 1, 1, RBInfoArray);
 		break;
 	case 4: //RUMBLE_HURT:
-		AddRBInfo(1 , 0.5 , 0, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.2, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.8, RBInfoArray);
-		AddRBInfo(1 , 0.5 , 1, RBInfoArray);
+		AddRBInfo(1, 0.5, 0, RBInfoArray);
+		AddRBInfo(1, 1, 0.2, RBInfoArray);
+		AddRBInfo(1, 1, 0.8, RBInfoArray);
+		AddRBInfo(1, 0.5, 1, RBInfoArray);
 		break;
 	case 5: //RUMBLE_SHOOT:
-		AddRBInfo(1 , 1 , 0, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.2, RBInfoArray);
-		AddRBInfo(1 , 0.5 , 0.3, RBInfoArray);
+		AddRBInfo(1, 1, 0, RBInfoArray);
+		AddRBInfo(1, 1, 0.2, RBInfoArray);
+		AddRBInfo(1, 0.5, 0.3, RBInfoArray);
 		break;
 	case 6: // RUMBLE_HANDGUN,
-		AddRBInfo(1 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.1, RBInfoArray);
+		AddRBInfo(1, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0, 0.1, RBInfoArray);
 		break;
 	case 7: //RUMBLE_INTERACTION:
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.2, RBInfoArray);
-		AddRBInfo(0 , 0.4 , 0.2, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.3, RBInfoArray);
-		AddRBInfo(0 , 0.8 , 0.35, RBInfoArray);
-		AddRBInfo(0 , 1 , 0.4, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.45, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(0, 0, 0.2, RBInfoArray);
+		AddRBInfo(0, 0.4, 0.2, RBInfoArray);
+		AddRBInfo(1, 1, 0.3, RBInfoArray);
+		AddRBInfo(0, 0.8, 0.35, RBInfoArray);
+		AddRBInfo(0, 1, 0.4, RBInfoArray);
+		AddRBInfo(0, 0, 0.45, RBInfoArray);
 		break;
 	case 8: //RUMBLE_LAND
-		AddRBInfo(0 , 0.1 , 0, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.05, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.1, RBInfoArray);
-		AddRBInfo(0 , 0.1 , 0.2, RBInfoArray);
+		AddRBInfo(0, 0.1, 0, RBInfoArray);
+		AddRBInfo(1, 1, 0.05, RBInfoArray);
+		AddRBInfo(1, 1, 0.1, RBInfoArray);
+		AddRBInfo(0, 0.1, 0.2, RBInfoArray);
 		break;
 	case 9: //RUMBLE_SLIDE:
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0.5 , 0.2, RBInfoArray);
-		AddRBInfo(1 , 0.9 , 0.3, RBInfoArray);
-		AddRBInfo(0 , 0.7 , 0.4, RBInfoArray);
-		AddRBInfo(1 , 0.9 , 0.5, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.6, RBInfoArray);
-		AddRBInfo(1 , 0 , 1.5, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0.5, 0.2, RBInfoArray);
+		AddRBInfo(1, 0.9, 0.3, RBInfoArray);
+		AddRBInfo(0, 0.7, 0.4, RBInfoArray);
+		AddRBInfo(1, 0.9, 0.5, RBInfoArray);
+		AddRBInfo(1, 0, 0.6, RBInfoArray);
+		AddRBInfo(1, 0, 1.5, RBInfoArray);
 		break;
 	case 10: //RUMBLE_ZIPSLIDE:
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.1, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.15, RBInfoArray);
-		AddRBInfo(0 , 0.4 , 0.2, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.3, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.35, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.4, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.5, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.55, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.6, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.7, RBInfoArray);
-		AddRBInfo(0 , 0.7 , 0.75, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.8, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.9, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.95, RBInfoArray);
-		AddRBInfo(0 , 0 , 1, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0, 0.1, RBInfoArray);
+		AddRBInfo(0, 0, 0.15, RBInfoArray);
+		AddRBInfo(0, 0.4, 0.2, RBInfoArray);
+		AddRBInfo(1, 0, 0.3, RBInfoArray);
+		AddRBInfo(0, 0, 0.35, RBInfoArray);
+		AddRBInfo(0, 0, 0.4, RBInfoArray);
+		AddRBInfo(1, 0, 0.5, RBInfoArray);
+		AddRBInfo(0, 0, 0.55, RBInfoArray);
+		AddRBInfo(0, 0, 0.6, RBInfoArray);
+		AddRBInfo(1, 0, 0.7, RBInfoArray);
+		AddRBInfo(0, 0.7, 0.75, RBInfoArray);
+		AddRBInfo(0, 0, 0.8, RBInfoArray);
+		AddRBInfo(1, 0, 0.9, RBInfoArray);
+		AddRBInfo(0, 0, 0.95, RBInfoArray);
+		AddRBInfo(0, 0, 1, RBInfoArray);
 		break;
 	case 11: // RUMBLE_LADDERSLIDE,
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.2, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.25, RBInfoArray);
-		AddRBInfo(0 , 0.7 , 0.3, RBInfoArray);
-		AddRBInfo(1 , 0.3 , 0.4, RBInfoArray);
-		AddRBInfo(0 , 0.7 , 0.45, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.55, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.6, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.7, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0, 0.2, RBInfoArray);
+		AddRBInfo(0, 0, 0.25, RBInfoArray);
+		AddRBInfo(0, 0.7, 0.3, RBInfoArray);
+		AddRBInfo(1, 0.3, 0.4, RBInfoArray);
+		AddRBInfo(0, 0.7, 0.45, RBInfoArray);
+		AddRBInfo(0, 0, 0.55, RBInfoArray);
+		AddRBInfo(1, 0, 0.6, RBInfoArray);
+		AddRBInfo(0, 0, 0.7, RBInfoArray);
 		break;
 	case 12: // RUMBLE_PIPESLIDE,
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(0 , 0.1 , 0.1, RBInfoArray);
-		AddRBInfo(0 , 0.5 , 0.2, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.3, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.4, RBInfoArray);
-		AddRBInfo(0 , 0.4 , 0.5, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.6, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.7, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(0, 0.1, 0.1, RBInfoArray);
+		AddRBInfo(0, 0.5, 0.2, RBInfoArray);
+		AddRBInfo(1, 0, 0.3, RBInfoArray);
+		AddRBInfo(0, 0, 0.4, RBInfoArray);
+		AddRBInfo(0, 0.4, 0.5, RBInfoArray);
+		AddRBInfo(1, 0, 0.6, RBInfoArray);
+		AddRBInfo(0, 0, 0.7, RBInfoArray);
 		break;
 	case 13: // RUMBLE_POLESLIDE
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0.5 , 0.1, RBInfoArray);
-		AddRBInfo(1 , 0.5 , 0.15, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.15, RBInfoArray);
-		AddRBInfo(1 , 0 , 1, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0.5, 0.1, RBInfoArray);
+		AddRBInfo(1, 0.5, 0.15, RBInfoArray);
+		AddRBInfo(1, 0, 0.15, RBInfoArray);
+		AddRBInfo(1, 0, 1, RBInfoArray);
 		break;
 	case 14: //RUMBLE_ROLLLEFT
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(0 , 0.6 , 0.5, RBInfoArray);
-		AddRBInfo(0 , 0.4 , 0.55, RBInfoArray);
-		AddRBInfo(0 , 0.6 , 0.65, RBInfoArray);
-		AddRBInfo(0 , 0.3 , 0.7, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(0, 0.6, 0.5, RBInfoArray);
+		AddRBInfo(0, 0.4, 0.55, RBInfoArray);
+		AddRBInfo(0, 0.6, 0.65, RBInfoArray);
+		AddRBInfo(0, 0.3, 0.7, RBInfoArray);
 		break;
 	case 15: //RUMBLE_ROLLRIGHT
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.5, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.55, RBInfoArray);
-		AddRBInfo(1 , 0 , 0.65, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.7, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0, 0.5, RBInfoArray);
+		AddRBInfo(0, 0, 0.55, RBInfoArray);
+		AddRBInfo(1, 0, 0.65, RBInfoArray);
+		AddRBInfo(0, 0, 0.7, RBInfoArray);
 		break;
 	case 16: //RUMBLE_TURNCAMERA
-		AddRBInfo(1 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0 , 1, RBInfoArray);
+		AddRBInfo(1, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0, 1, RBInfoArray);
 		break;
 	case 17: //RUMBLE_ZOOMCAMERA
-		AddRBInfo(1 , 0 , 0, RBInfoArray);
-		AddRBInfo(1 , 0 , 1, RBInfoArray);
+		AddRBInfo(1, 0, 0, RBInfoArray);
+		AddRBInfo(1, 0, 1, RBInfoArray);
 		break;
 	case 18: //RUMBLE_PICKLOCK
-		AddRBInfo(0 , 0.1 , 0, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.05, RBInfoArray);
-		AddRBInfo(1 , 1 , 0.1, RBInfoArray);
-		AddRBInfo(0 , 0.1 , 0.2, RBInfoArray);
+		AddRBInfo(0, 0.1, 0, RBInfoArray);
+		AddRBInfo(1, 1, 0.05, RBInfoArray);
+		AddRBInfo(1, 1, 0.1, RBInfoArray);
+		AddRBInfo(0, 0.1, 0.2, RBInfoArray);
 		break;
 	case 19: //RUMBLE_HEARTBEAT:
-		AddRBInfo(0 , 0 , 0, RBInfoArray);
-		AddRBInfo(0 , 0 , 0.5, RBInfoArray);
-		AddRBInfo(1 , 0.7 , 0.5, RBInfoArray);
-		AddRBInfo(0 , 0.4 , 0.55, RBInfoArray);
-		AddRBInfo(0 , 0.9 , 0.8, RBInfoArray);
-		AddRBInfo(0 , 0 , 1, RBInfoArray);
-		AddRBInfo(0 , 0 , 1.5, RBInfoArray);
+		AddRBInfo(0, 0, 0, RBInfoArray);
+		AddRBInfo(0, 0, 0.5, RBInfoArray);
+		AddRBInfo(1, 0.7, 0.5, RBInfoArray);
+		AddRBInfo(0, 0.4, 0.55, RBInfoArray);
+		AddRBInfo(0, 0.9, 0.8, RBInfoArray);
+		AddRBInfo(0, 0, 1, RBInfoArray);
+		AddRBInfo(0, 0, 1.5, RBInfoArray);
 		break;
 	}
 }
@@ -348,7 +348,7 @@ function bool RBItemUpdate(out RBItem Item, out float lRumble, out float hRumble
 
 	if (Item.bRBItemIsCircle)
 	{
-		if (RumbleTimer > Item.fStartTimer + Item.RBItemInfoArray[Item.RBItemInfoArray.Length-1].Time)
+		if (RumbleTimer > Item.fStartTimer + Item.RBItemInfoArray[Item.RBItemInfoArray.Length - 1].Time)
 		{
 			Item.fStartTimer = RumbleTimer;
 
@@ -359,7 +359,7 @@ function bool RBItemUpdate(out RBItem Item, out float lRumble, out float hRumble
 	}
 	else
 	{
-		if (RumbleTimer > Item.fStartTimer + Item.RBItemInfoArray[Item.RBItemInfoArray.Length-1].Time)
+		if (RumbleTimer > Item.fStartTimer + Item.RBItemInfoArray[Item.RBItemInfoArray.Length - 1].Time)
 		{
 			lRumble = 0;
 			hRumble = 0;
@@ -369,20 +369,21 @@ function bool RBItemUpdate(out RBItem Item, out float lRumble, out float hRumble
 
 	// Find the correct position
 	i = -1;
-	do {
+	do
+	{
 		i++;
-	} until(RumbleTimer >= Item.fStartTimer + Item.RBItemInfoArray[i].Time
-		&& RumbleTimer <= Item.fStartTimer + Item.RBItemInfoArray[i+1].Time);
+	} until (RumbleTimer >= Item.fStartTimer + Item.RBItemInfoArray[i].Time
+		&& RumbleTimer <= Item.fStartTimer + Item.RBItemInfoArray[i + 1].Time);
 
 	// Calculate the correct lRumble and hRumble (linear interpolation between keyframes)
 	lRumble = (RumbleTimer - Item.RBItemInfoArray[i].Time - Item.fStartTimer)
-		* (Item.RBItemInfoArray[i+1].lightRumble - Item.RBItemInfoArray[i].lightRumble)
-		/ (Item.RBItemInfoArray[i+1].Time - Item.RBItemInfoArray[i].Time)
+		* (Item.RBItemInfoArray[i + 1].lightRumble - Item.RBItemInfoArray[i].lightRumble)
+		/ (Item.RBItemInfoArray[i + 1].Time - Item.RBItemInfoArray[i].Time)
 		+ Item.RBItemInfoArray[i].lightRumble;
 
 	hRumble = (RumbleTimer - Item.RBItemInfoArray[i].Time - Item.fStartTimer)
-		* (Item.RBItemInfoArray[i+1].heavyRumble - Item.RBItemInfoArray[i].heavyRumble)
-		/ (Item.RBItemInfoArray[i+1].Time - Item.RBItemInfoArray[i].Time)
+		* (Item.RBItemInfoArray[i + 1].heavyRumble - Item.RBItemInfoArray[i].heavyRumble)
+		/ (Item.RBItemInfoArray[i + 1].Time - Item.RBItemInfoArray[i].Time)
 		+ Item.RBItemInfoArray[i].heavyRumble;
 
 	return true;
@@ -405,11 +406,11 @@ event Update(float deltaTime, out float lRumble, out float hRumble)
 	RumbleTimer += deltaTime;
 
 	// Joshua - SCPT vibration support
-	switch(RumbleMode)
+	switch (RumbleMode)
 	{
 	case 0:
 	case 1:
-		for(i = 0; i < RBItemsArray.Length; i++)
+		for (i = 0; i < RBItemsArray.Length; i++)
 		{
 			if (!RBItemUpdate(RBItemsArray[i], lRB, hRB))
 			{
@@ -424,7 +425,7 @@ event Update(float deltaTime, out float lRumble, out float hRumble)
 				lCurRB += lRB;
 				hCurRB += hRB;
 			}
-			else // Max (RumbleMode == 1)
+			else // Max(RumbleMode == 1)
 			{
 				lCurRB = FMax(lCurRB, lRB);
 				hCurRB = FMax(hCurRB, hRB); // Joshua - SCPT used lRB here by mistake

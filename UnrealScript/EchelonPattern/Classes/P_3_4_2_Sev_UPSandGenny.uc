@@ -12,7 +12,7 @@ var int DishSounds;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -28,7 +28,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "DishSounds =" @ DishSounds $ "LINE_BREAK" ;
+    strOutput = strOutput @ "DishSounds =" @ DishSounds $ "LINE_BREAK";
 
     return strOutput;
 }

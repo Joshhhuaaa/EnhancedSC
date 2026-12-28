@@ -16,7 +16,7 @@ var int LightDOut;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -35,11 +35,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AllLightOut =" @ AllLightOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LightAOut =" @ LightAOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LightBOut =" @ LightBOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LightCOut =" @ LightCOut $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LightDOut =" @ LightDOut $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AllLightOut =" @ AllLightOut $ "LINE_BREAK";
+    strOutput = strOutput @ "LightAOut =" @ LightAOut $ "LINE_BREAK";
+    strOutput = strOutput @ "LightBOut =" @ LightBOut $ "LINE_BREAK";
+    strOutput = strOutput @ "LightCOut =" @ LightCOut $ "LINE_BREAK";
+    strOutput = strOutput @ "LightDOut =" @ LightDOut $ "LINE_BREAK";
 
     return strOutput;
 }

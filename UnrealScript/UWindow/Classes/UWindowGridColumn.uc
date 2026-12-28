@@ -9,7 +9,8 @@ var bool				bSizing;
 var string				ColumnHeading;
 var int					ColumnNum;
 
-function Created() {
+function Created()
+{
 	Super.Created();
 }
 

@@ -52,7 +52,7 @@ function ModifyCharge(float c)
 function Jam(EBaseCam Cam)
 {
 	local EAchievement AchObj; // Joshua - Achievement support
-	
+
 	if (!Cam.bHasBeenJammed)
 	{
 		Cam.bHasBeenJammed = true;

@@ -71,7 +71,7 @@ state s_Firing
 		Super.BeginState();
 
 		// move slider
-		Slider.SetRelativeLocation(SliderOffset - vect(5,0,0));
+		Slider.SetRelativeLocation(SliderOffset - vect(5, 0, 0));
 	}
 
 	function EndState()

@@ -27,7 +27,7 @@ function SetController(EGameplayObject obj)
 {
 	SetOwner(obj);
 	NbControllers++;
-	//Log(self$" SetController"$obj@NbControllers);
+	//Log(self $ " SetController" $ obj @ NbControllers);
 }
 
 //------------------------------------------------------------------------
@@ -36,15 +36,15 @@ function SetController(EGameplayObject obj)
 //------------------------------------------------------------------------
 function Trigger(actor Other, pawn EventInstigator, optional name InTag)
 {
-	//log(self$" gets triggered by "@Other);
+	//log(self $ " gets triggered by " @ Other);
 	switch (Other.GetStateName())
 	{
-	case 's_On' :
+	case 's_On':
 		TurnOn(CHANGE_LightTurnedOff, EventInstigator);
 		break;
 
-	case 's_Off' :
-		TurnOff(CHANGE_LightTurnedOff,EventInstigator);
+	case 's_Off':
+		TurnOff(CHANGE_LightTurnedOff, EventInstigator);
 		break;
 	}
 }
@@ -73,7 +73,7 @@ function TurnOn(optional EChangeType _Type, optional Pawn EventInstigator)
 		Level.AddChange(self, _Type);
     }
 
-    //log("Turning on"@self@lightbrightness@LightType);
+    //log("Turning on" @ self @ lightbrightness @ LightType);
 	RestoreInitialLightType = true;
 	if (Level.Game.PlayerC != None)
 		Level.Game.PlayerC.LightmapTextureCache = 1;
@@ -85,7 +85,7 @@ function TurnOn(optional EChangeType _Type, optional Pawn EventInstigator)
 //------------------------------------------------------------------------
 function TurnOff(EChangeType _Type, optional Pawn EventInstigator)
 {
-	//Log(self@LightBrightness@InitialLightBrightness@InitialLightBrightness/NbControllers@LightBrightness-InitialLightBrightness/NbControllers);
+	//Log(self @ LightBrightness @ InitialLightBrightness @ InitialLightBrightness / NbControllers @ LightBrightness - InitialLightBrightness / NbControllers);
 	if (NbControllers > 1 && LightBrightness - InitialLightBrightness / NbControllers > 0)
 	{
 		LightBrightness		= LightBrightness - InitialLightBrightness / NbControllers;
@@ -99,7 +99,7 @@ function TurnOff(EChangeType _Type, optional Pawn EventInstigator)
 
 	UsesSpotLightBeam	= false;
 
-	//Log(self$" Turned off"@LightBrightness@LightType);
+	//Log(self $ " Turned off" @ LightBrightness @ LightType);
 
 	Instigator = EventInstigator;
 	if (Owner.IsA('ESwitchObject'))

@@ -25,7 +25,7 @@ function int GetNbInteractions()
 
 function EInteractObject GetCurrentInteraction()
 {
-	//Log("GetCurrentInteraction"@Interactions.Length@SelectedInteractions@Interactions[SelectedInteractions]);
+	//Log("GetCurrentInteraction" @ Interactions.Length @ SelectedInteractions @ Interactions[SelectedInteractions]);
 	return Interactions[SelectedInteractions];
 }
 
@@ -76,12 +76,12 @@ function ShowExit(EInteractObject ExitInt)
 {
 	if (ExitInt != None)
 	{
-		Interactions.Insert(0,1);
+		Interactions.Insert(0, 1);
 		Interactions[0] = ExitInt;
 	}
 	else
 	{
-		Interactions.Remove(0,1);
+		Interactions.Remove(0, 1);
 	}
 }
 
@@ -145,20 +145,20 @@ function AddInteractionObj(EInteractObject Object)
 		switch (Res)
 		{
 		case 0:
-			//Log("Already queued["$Object.Owner$"]["$Object.iPriority$"] at position["$i$"]");
+			//Log("Already queued[" $ Object.Owner $ "][" $ Object.iPriority $ "] at position[" $ i $ "]");
 			return;
 
 		case 1:
 			if (Interactions.Length >= MAXITEM)
 				return;
 
-			//Log("Inserting ["$Object.Owner$"]["$Object.iPriority$"] at position["$i$"]");
+			//Log("Inserting [" $ Object.Owner $ "][" $ Object.iPriority $ "] at position[" $ i $ "]");
 			Interactions.Insert(i, 1);
 			Interactions[i] = Object;
 			return;
 
 		case 2:
-			//log("Interaction["$Object.Owner$"]["$Object.iPriority$"] to replace higher priority["$Interactions[i].Owner$"]["$Interactions[i].iPriority$"]");
+			//log("Interaction[" $ Object.Owner $ "][" $ Object.iPriority $ "] to replace higher priority[" $ Interactions[i].Owner $ "][" $ Interactions[i].iPriority $ "]");
 			Interactions[i] = Object;
 			return;
 		}
@@ -168,7 +168,7 @@ function AddInteractionObj(EInteractObject Object)
 		return;
 
 	// Enqueue new interaction
-	//Log("Interaction["$Object.Owner$"]["$Object.iPriority$"] enqueued");
+	//Log("Interaction[" $ Object.Owner $ "][" $ Object.iPriority $ "] enqueued");
 	Interactions.Length = Interactions.Length + 1;
 	Interactions[Interactions.Length - 1] = Object;
 }
@@ -180,8 +180,8 @@ function RemoveInteractionObj(EInteractObject Object)
 	{
 		if (Interactions[i] == Object)
 		{
-			//Log("REmoving interaction"@Object@Object.owner);
-			Interactions.Remove(i,1);
+			//Log("REmoving interaction" @ Object @ Object.owner);
+			Interactions.Remove(i, 1);
 			break;
 		}
 	}

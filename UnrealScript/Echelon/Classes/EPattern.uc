@@ -121,7 +121,7 @@ native(1271) final function LookTarget(name ActorTag, optional bool bWithStickyC
 native(1322) final function SetPatternAlwaysTick();
 
 event ReflexCallBack(EAIEvent Event) {}
-event EventCallBack(EAIEvent Event,Actor TriggerActor) {}
+event EventCallBack(EAIEvent Event, Actor TriggerActor) {}
 event AdjustDefaultPatternState(EchelonEnums.GoalType _GoalT) {}
 event CommunicationCallBack(AIEventType eType) {}
 
@@ -206,9 +206,9 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 
 	T = T $ S;
 
-	Canvas.DrawText(T,false);
+	Canvas.DrawText(T, false);
 	YPos += YL;
-	Canvas.SetPos(4,YPos);
+	Canvas.SetPos(4, YPos);
 }
 
 
@@ -247,65 +247,65 @@ function String GetTriggerEventString()
 {
 	switch (TriggerEvent.EventType)
 	{
-        case AI_NONE                        : return "AI_NONE"; break;
-        case AI_INVESTIGATE                 : return "AI_INVESTIGATE"; break;
-        case AI_ATTACK                      : return "AI_ATTACK"; break;
-        case AI_EXTERN_EVENTS               : return "AI_EXTERN_EVENTS"; break;
-        case AI_SEE_NPC                     : return "AI_SEE_NPC"; break;
-        case AI_SEE_CHANGED_ACTOR           : return "AI_SEE_CHANGED_ACTOR"; break;
-        case AI_SEE_INTERROGATION           : return "AI_SEE_INTERROGATION"; break;
-        case AI_SEE_PLAYER_INVESTIGATE      : return "AI_SEE_PLAYER_INVESTIGATE"; break;
-        case AI_HEAR_SOMETHING              : return "AI_HEAR_SOMETHING"; break;
-        case AI_SMELL_SOMETHING             : return "AI_SMELL_SOMETHING"; break;
-        case AI_SHOT_JUST_MISSED            : return "AI_SHOT_JUST_MISSED"; break;
-        case AI_TAKE_DAMAGE                 : return "AI_TAKE_DAMAGE"; break;
-        case AI_SEE_PLAYER_SURPRISED        : return "AI_SEE_PLAYER_SURPRISED"; break;
-        case AI_SEE_PLAYER_ALERT            : return "AI_SEE_PLAYER_ALERT"; break;
-        case AI_INTERN_EVENTS               : return "AI_INTERN_EVENTS"; break;
-        case AI_GOAL_COMPLETE               : return "AI_GOAL_COMPLETE"; break;
-        case AI_GOAL_FAILURE                : return "AI_GOAL_FAILURE"; break;
-        case AI_DEAD                        : return "AI_DEAD"; break;
-        case AI_UNCONSCIOUS                 : return "AI_UNCONSCIOUS"; break;
-        case AI_REVIVED                     : return "AI_REVIVED"; break;
-        case AI_GRABBED                     : return "AI_GRABBED"; break;
-        case AI_RELEASED                    : return "AI_RELEASED"; break;
-        case AI_LOST_PLAYER                 : return "AI_LOST_PLAYER"; break;
-        case AI_LOST_PLAYER_AFTER           : return "AI_LOST_PLAYER_AFTER"; break;
-        case AI_SEE_PLAYER_AGAIN            : return "AI_SEE_PLAYER_AGAIN"; break;
-        case AI_UPDATE_SEARCH               : return "AI_UPDATE_SEARCH"; break;
-        case AI_SHOT_BLOCKED                : return "AI_SHOT_BLOCKED"; break;
-        case AI_STUCK                       : return "AI_STUCK"; break;
-        case AI_NEARLY_DEAD                 : return "AI_NEARLY_DEAD"; break;
-        case AI_WEAPON_INEFFECTIVE          : return "AI_WEAPON_INEFFECTIVE"; break;
-        case AI_LOW_AMMO                    : return "AI_LOW_AMMO"; break;
-        case AI_NO_AMMO                     : return "AI_NO_AMMO"; break;
-        case AI_PLAYER_FAR                  : return "AI_PLAYER_FAR"; break;
-        case AI_PLAYER_CLOSE                : return "AI_PLAYER_CLOSE"; break;
-        case AI_PLAYER_VERYCLOSE            : return "AI_PLAYER_VERYCLOSE"; break;
-        case AI_PLAYER_DEAD                 : return "AI_PLAYER_DEAD"; break;
-        case AI_UPDATE_STRATEGY_REQUEST     : return "AI_UPDATE_STRATEGY_REQUEST"; break;
-        case AI_ALARM_ON_PRIMARY            : return "AI_ALARM_ON_PRIMARY"; break;
-        case AI_ALARM_ON_SECONDARY          : return "AI_ALARM_ON_SECONDARY"; break;
-        case AI_ALARM_UPDATE_POSITION       : return "AI_ALARM_UPDATE_POSITION"; break;
-        case AI_ALARM_OFF                   : return "AI_ALARM_OFF"; break;
-        case AI_INTERROGATION_QUERY_NPC     : return "AI_INTERROGATION_QUERY_NPC"; break;
-        case AI_INTERROGATION_QUERY_SAM     : return "AI_INTERROGATION_QUERY_SAM"; break;
-        case AI_FORCED_RETINAL_SCAN         : return "AI_FORCED_RETINAL_SCAN"; break;
-        case AI_OUT_OF_DEFEND_RADIUS        : return "AI_OUT_OF_DEFEND_RADIUS"; break;
-        case AI_PATROL_TIMEOUT              : return "AI_PATROL_TIMEOUT"; break;
-        case AI_GET_DOWN                    : return "AI_GET_DOWN"; break;
-        case AI_COVERPOINT_TOUCHED          : return "AI_COVERPOINT_TOUCHED"; break;
-        case AI_COVER_LOST_PLAYER           : return "AI_COVER_LOST_PLAYER"; break;
-        case AI_GROUP_LAST_MEMBER           : return "AI_GROUP_LAST_MEMBER"; break;
-        case AI_GROUP_LOST_PLAYER           : return "AI_GROUP_LOST_PLAYER"; break;
-        case AI_GROUP_SEE_PLAYER_AGAIN      : return "AI_GROUP_SEE_PLAYER_AGAIN"; break;
-        case AI_MASTER_OUT_OF_RADIUS        : return "AI_MASTER_OUT_OF_RADIUS"; break;
-        case AI_HEAR_RICOCHET               : return "AI_HEAR_RICOCHET"; break;
-        case AI_COMMUNICATION_EVENTS        : return "AI_COMMUNICATION_EVENTS"; break;
-        case AI_ARE_YOU_OK                  : return "AI_ARE_YOU_OK"; break;
-        case AI_LET_HIM_GO                  : return "AI_LET_HIM_GO"; break;
-        case AI_MASTER_DEAD                 : return "AI_MASTER_DEAD"; break;
-		default : return "Unknown Type: " $ TriggerEvent.EventType;
+        case AI_NONE:                        return "AI_NONE"; break;
+        case AI_INVESTIGATE:                 return "AI_INVESTIGATE"; break;
+        case AI_ATTACK:                      return "AI_ATTACK"; break;
+        case AI_EXTERN_EVENTS:               return "AI_EXTERN_EVENTS"; break;
+        case AI_SEE_NPC:                     return "AI_SEE_NPC"; break;
+        case AI_SEE_CHANGED_ACTOR:           return "AI_SEE_CHANGED_ACTOR"; break;
+        case AI_SEE_INTERROGATION:           return "AI_SEE_INTERROGATION"; break;
+        case AI_SEE_PLAYER_INVESTIGATE:      return "AI_SEE_PLAYER_INVESTIGATE"; break;
+        case AI_HEAR_SOMETHING:              return "AI_HEAR_SOMETHING"; break;
+        case AI_SMELL_SOMETHING:             return "AI_SMELL_SOMETHING"; break;
+        case AI_SHOT_JUST_MISSED:            return "AI_SHOT_JUST_MISSED"; break;
+        case AI_TAKE_DAMAGE:                 return "AI_TAKE_DAMAGE"; break;
+        case AI_SEE_PLAYER_SURPRISED:        return "AI_SEE_PLAYER_SURPRISED"; break;
+        case AI_SEE_PLAYER_ALERT:            return "AI_SEE_PLAYER_ALERT"; break;
+        case AI_INTERN_EVENTS:               return "AI_INTERN_EVENTS"; break;
+        case AI_GOAL_COMPLETE:               return "AI_GOAL_COMPLETE"; break;
+        case AI_GOAL_FAILURE:                return "AI_GOAL_FAILURE"; break;
+        case AI_DEAD:                        return "AI_DEAD"; break;
+        case AI_UNCONSCIOUS:                 return "AI_UNCONSCIOUS"; break;
+        case AI_REVIVED:                     return "AI_REVIVED"; break;
+        case AI_GRABBED:                     return "AI_GRABBED"; break;
+        case AI_RELEASED:                    return "AI_RELEASED"; break;
+        case AI_LOST_PLAYER:                 return "AI_LOST_PLAYER"; break;
+        case AI_LOST_PLAYER_AFTER:           return "AI_LOST_PLAYER_AFTER"; break;
+        case AI_SEE_PLAYER_AGAIN:            return "AI_SEE_PLAYER_AGAIN"; break;
+        case AI_UPDATE_SEARCH:               return "AI_UPDATE_SEARCH"; break;
+        case AI_SHOT_BLOCKED:                return "AI_SHOT_BLOCKED"; break;
+        case AI_STUCK:                       return "AI_STUCK"; break;
+        case AI_NEARLY_DEAD:                 return "AI_NEARLY_DEAD"; break;
+        case AI_WEAPON_INEFFECTIVE:          return "AI_WEAPON_INEFFECTIVE"; break;
+        case AI_LOW_AMMO:                    return "AI_LOW_AMMO"; break;
+        case AI_NO_AMMO:                     return "AI_NO_AMMO"; break;
+        case AI_PLAYER_FAR:                  return "AI_PLAYER_FAR"; break;
+        case AI_PLAYER_CLOSE:                return "AI_PLAYER_CLOSE"; break;
+        case AI_PLAYER_VERYCLOSE:            return "AI_PLAYER_VERYCLOSE"; break;
+        case AI_PLAYER_DEAD:                 return "AI_PLAYER_DEAD"; break;
+        case AI_UPDATE_STRATEGY_REQUEST:     return "AI_UPDATE_STRATEGY_REQUEST"; break;
+        case AI_ALARM_ON_PRIMARY:            return "AI_ALARM_ON_PRIMARY"; break;
+        case AI_ALARM_ON_SECONDARY:          return "AI_ALARM_ON_SECONDARY"; break;
+        case AI_ALARM_UPDATE_POSITION:       return "AI_ALARM_UPDATE_POSITION"; break;
+        case AI_ALARM_OFF:                   return "AI_ALARM_OFF"; break;
+        case AI_INTERROGATION_QUERY_NPC:     return "AI_INTERROGATION_QUERY_NPC"; break;
+        case AI_INTERROGATION_QUERY_SAM:     return "AI_INTERROGATION_QUERY_SAM"; break;
+        case AI_FORCED_RETINAL_SCAN:         return "AI_FORCED_RETINAL_SCAN"; break;
+        case AI_OUT_OF_DEFEND_RADIUS:        return "AI_OUT_OF_DEFEND_RADIUS"; break;
+        case AI_PATROL_TIMEOUT:              return "AI_PATROL_TIMEOUT"; break;
+        case AI_GET_DOWN:                    return "AI_GET_DOWN"; break;
+        case AI_COVERPOINT_TOUCHED:          return "AI_COVERPOINT_TOUCHED"; break;
+        case AI_COVER_LOST_PLAYER:           return "AI_COVER_LOST_PLAYER"; break;
+        case AI_GROUP_LAST_MEMBER:           return "AI_GROUP_LAST_MEMBER"; break;
+        case AI_GROUP_LOST_PLAYER:           return "AI_GROUP_LOST_PLAYER"; break;
+        case AI_GROUP_SEE_PLAYER_AGAIN:      return "AI_GROUP_SEE_PLAYER_AGAIN"; break;
+        case AI_MASTER_OUT_OF_RADIUS:        return "AI_MASTER_OUT_OF_RADIUS"; break;
+        case AI_HEAR_RICOCHET:               return "AI_HEAR_RICOCHET"; break;
+        case AI_COMMUNICATION_EVENTS:        return "AI_COMMUNICATION_EVENTS"; break;
+        case AI_ARE_YOU_OK:                  return "AI_ARE_YOU_OK"; break;
+        case AI_LET_HIM_GO:                  return "AI_LET_HIM_GO"; break;
+        case AI_MASTER_DEAD:                 return "AI_MASTER_DEAD"; break;
+		default: return "Unknown Type: " $ TriggerEvent.EventType;
 	}
 }
 
@@ -316,7 +316,7 @@ function String GetTriggerEventString()
 // Description: Assign all the members to a pattern.
 //
 //------------------------------------------------------------------------
-function Assign(ESlist Members,EAIController TriggerMember)
+function Assign(ESlist Members, EAIController TriggerMember)
 {
 	local EListNode Node;
 	local EAIController C;
@@ -477,11 +477,11 @@ function Goal_Set(int							_CharacterIndex,
 
 	//CurrentVolume = None;
 	_UpdatePlayerPos = false;
-	GrenadeLocation= vect(0.0f,0.0f,0.0f);
+	GrenadeLocation = vect(0.0f, 0.0f, 0.0f);
 
 	AI =  EAIController(Characters[_CharacterIndex]);
 
-	AI.TargetLocation = vect(0.0f,0.0f,0.0f);
+	AI.TargetLocation = vect(0.0f, 0.0f, 0.0f);
 
 	if (AI == None)
 		return;
@@ -508,18 +508,18 @@ function Goal_Set(int							_CharacterIndex,
             else
             {
                 plog("EPattern::Goal_Set() - Bad Focus Tag : " $ _FocusTag);
-                Focus = vect(0,0,0);
+                Focus = vect(0, 0, 0);
             }
 		}
 		else
-			Focus = vect(0,0,0);
+			Focus = vect(0, 0, 0);
 	}
 
 	//change the target tag to an actor reference
 	if (_TargetTag == 'PLAYER')
 	{
 		//set the player reference
-		Target= Characters[0].Pawn;
+		Target = Characters[0].Pawn;
 	}
 	else
 	{
@@ -558,14 +558,14 @@ function Goal_Set(int							_CharacterIndex,
 				_UpdatePlayerPos = true;
 			}
 
-			ChangeState(1,'s_alert');
+			ChangeState(1, 's_alert');
 
 			if (AI.Pattern != None)
 				AI.Pattern.GotoState('Attack');
 		}
 	}
 
-	AI.AddGoal(_Type,_Priority,_Location,Focus,Target,_Tag,_Anim, , _Flag,_value,_MoveFlags,_Direction,_WaitFlags,_UpdatePlayerPos);
+	AI.AddGoal(_Type, _Priority, _Location, Focus, Target, _Tag, _Anim, , _Flag, _value, _MoveFlags, _Direction, _WaitFlags, _UpdatePlayerPos);
 
 }
 
@@ -617,14 +617,14 @@ function Goal_Default(int					_CharacterIndex,
 			Focus = Target.Location;
 		}
 		else
-			Focus = vect(0,0,0);
+			Focus = vect(0, 0, 0);
 	}
 
 	//change the target tag to an actor reference
 	if (_TargetTag == 'PLAYER')
 	{
 		//set the player reference
-		Target= Characters[0].Pawn;
+		Target = Characters[0].Pawn;
 	}
 	else
 	{
@@ -640,7 +640,7 @@ function Goal_Default(int					_CharacterIndex,
 	if (_Type == GOAL_Attack)
 		bCharge = 0;
 
-	AI.ReplaceDefaultGoal(_Type,_Priority,_Location,Focus,Target,_Tag,_Anim, , _Flag,_value,_MoveFlags,_Direction,_WaitFlags);
+	AI.ReplaceDefaultGoal(_Type, _Priority, _Location, Focus, Target, _Tag, _Anim, , _Flag, _value, _MoveFlags, _Direction, _WaitFlags);
 }
 
 //--------------------------------------------------[Frederic Blais]-----
@@ -700,12 +700,12 @@ function Goal(int							_CharacterIndex,
 		if (_bAltLocation)
 		{
 			Nav = EAIController(Characters[_CharacterIndex]).ChooseSearchPoint(_Location);
-			EAIController(Characters[_CharacterIndex]).AddGoal(_Type,_Priority,Nav.Location,_Focus,_Target,_Tag,_Anim,_Sounds,_Flag,_value,_MoveFlags,_Direction,_WaitFlags, bUpdatePlayerLoc);
+			EAIController(Characters[_CharacterIndex]).AddGoal(_Type, _Priority, Nav.Location, _Focus, _Target, _Tag, _Anim, _Sounds, _Flag, _value, _MoveFlags, _Direction, _WaitFlags, bUpdatePlayerLoc);
 		}
 		else
 		{
 
-			EAIController(Characters[_CharacterIndex]).AddGoal(_Type,_Priority,_Location,_Focus,_Target,_Tag,_Anim,_Sounds,_Flag,_value,_MoveFlags,_Direction,_WaitFlags, bUpdatePlayerLoc);
+			EAIController(Characters[_CharacterIndex]).AddGoal(_Type, _Priority, _Location, _Focus, _Target, _Tag, _Anim, _Sounds, _Flag, _value, _MoveFlags, _Direction, _WaitFlags, bUpdatePlayerLoc);
 		}
 	}
 }
@@ -752,7 +752,7 @@ function Reaction(int CharIndex, int Priority, optional vector Focus, optional e
 
 	// if AnimB is specified, Goal Action will use it for blending
 	Characters[CharIndex].GetReactionAnim(Anim, AnimB, BlendAlpha, ReactionType);
-	EAIController(Characters[CharIndex]).AddGoal(GOAL_Action, Priority, , Focus,Target, , Anim, , , BlendAlpha, , , , , AnimB);
+	EAIController(Characters[CharIndex]).AddGoal(GOAL_Action, Priority, , Focus, Target, , Anim, , , BlendAlpha, , , , , AnimB);
 }
 
 //---------------------------------------[David Kalina - 18 Sep 2001]-----
@@ -812,11 +812,11 @@ function Goal_Search(int CharIndex,
 //------------------------------------------------------------------------
 
 //function Goal_Attack(int CharIndex, int Priority, vector AttackLocation, Actor AttackTarget, optional MoveFlags _MoveFlags, optional MoveFlags WaitFlags)
-function Goal_Attack(int CharIndex, int Priority, float TimeToStop , Actor AttackTarget, optional MoveFlags WaitFlags, optional bool flag,optional Name Anim, optional vector _Location, optional bool _bForceFocusTag)
+function Goal_Attack(int CharIndex, int Priority, float TimeToStop, Actor AttackTarget, optional MoveFlags WaitFlags, optional bool flag, optional Name Anim, optional vector _Location, optional bool _bForceFocusTag)
 {
 	local Actor AFocus;
 
-	if (_Location != vect(0,0,0))
+	if (_Location != vect(0, 0, 0))
 	{
 		if (VSize(Characters[CharIndex].Pawn.Location - _Location) < 800)
 		{
@@ -827,7 +827,7 @@ function Goal_Attack(int CharIndex, int Priority, float TimeToStop , Actor Attac
 		}
 	}
 
-	ForceFocusVect = vect(0,0,0);
+	ForceFocusVect = vect(0, 0, 0);
 
 	if (_bForceFocusTag)
 	{
@@ -844,8 +844,8 @@ function Goal_Attack(int CharIndex, int Priority, float TimeToStop , Actor Attac
 	}
 
 	bCharge = 0;
-	//Goal(CharIndex, GOAL_Attack, Priority, AttackLocation,, AttackTarget,,,,,,_MoveFlags,,,,WaitFlags);
-	Goal(CharIndex, GOAL_Attack, Priority,_Location, , AttackTarget, , Anim, , flag,TimeToStop,WaitFlags, , , , WaitFlags);
+	//Goal(CharIndex, GOAL_Attack, Priority, AttackLocation, , AttackTarget, , , , , , _MoveFlags, , , , WaitFlags);
+	Goal(CharIndex, GOAL_Attack, Priority, _Location, , AttackTarget, , Anim, , flag, TimeToStop, WaitFlags, , , , WaitFlags);
 }
 
 //------------------------------------------------------------------------
@@ -853,11 +853,11 @@ function Goal_Attack(int CharIndex, int Priority, float TimeToStop , Actor Attac
 // Description
 //		Wrapper function
 //------------------------------------------------------------------------
-function Goal_SprayFire(int CharIndex, int Priority, float TimeToStop , Actor AttackTarget, optional MoveFlags WaitFlags, optional bool flag)
+function Goal_SprayFire(int CharIndex, int Priority, float TimeToStop, Actor AttackTarget, optional MoveFlags WaitFlags, optional bool flag)
 {
 	bCharge = 0;
-	//Goal(CharIndex, GOAL_Attack, Priority, AttackLocation,, AttackTarget,,,,,,_MoveFlags,,,,WaitFlags);
-	Goal(CharIndex, Goal_SprayFire, Priority, , , AttackTarget, , , , flag,TimeToStop,WaitFlags, , , , WaitFlags);
+	//Goal(CharIndex, GOAL_Attack, Priority, AttackLocation, , AttackTarget, , , , , , _MoveFlags, , , , WaitFlags);
+	Goal(CharIndex, Goal_SprayFire, Priority, , , AttackTarget, , , , flag, TimeToStop, WaitFlags, , , , WaitFlags);
 }
 
 //------------------------------------------------------------------------
@@ -868,7 +868,7 @@ function Goal_SprayFire(int CharIndex, int Priority, float TimeToStop , Actor At
 function Goal_Stop(int CharIndex, int Priority, float TimeToStop, optional Actor FocusActor, optional MoveFlags WaitFlags, optional bool flag, optional Vector FocusLocation)
 {
 	bCharge = 0;
-	Goal(CharIndex, GOAL_Stop, Priority, , FocusLocation,FocusActor, , , , flag,TimeToStop,WaitFlags, , , , WaitFlags);
+	Goal(CharIndex, GOAL_Stop, Priority, , FocusLocation, FocusActor, , , , flag, TimeToStop, WaitFlags, , , , WaitFlags);
 }
 
 //------------------------------------------------------------------------
@@ -894,9 +894,9 @@ function Goal_MoveTo(int CharIndex, int Priority, vector Location, MoveFlags _Mo
 	//if (VSize(Location - EAIController(Characters[CharIndex]).ePawn.Location) > 100.0f)
 
 	if (_attack)
-		Goal(CharIndex, GOAL_MoveAndAttack, Priority, Location, Focus,characters[0].Pawn, , , , true, , _MoveFlags, , , , WaitFlags);
+		Goal(CharIndex, GOAL_MoveAndAttack, Priority, Location, Focus, characters[0].Pawn, , , , true, , _MoveFlags, , , , WaitFlags);
 	else
-		Goal(CharIndex, GOAL_MoveTo, Priority, Location, Focus,characters[0].Pawn, , , , true, , _MoveFlags, , , , WaitFlags);
+		Goal(CharIndex, GOAL_MoveTo, Priority, Location, Focus, characters[0].Pawn, , , , true, , _MoveFlags, , , , WaitFlags);
 
 }
 
@@ -909,7 +909,7 @@ function  bool ChooseStrategicPoint(EPlayerController P)
 {
 	local int i, Index;
 	local float dotproduct;
-	local float BestDistance,CurDist;
+	local float BestDistance, CurDist;
 	local Actor BestPoint;
 	local NavigationPoint CurNav;
 
@@ -939,7 +939,7 @@ function  bool ChooseStrategicPoint(EPlayerController P)
 			{
 				if (CurNav.bCoverPoint)
 				{
-					if (EAIController(Characters[1]).EvaluateCorner(CurNav,Characters[0].Pawn.Location) == CA_OFF)
+					if (EAIController(Characters[1]).EvaluateCorner(CurNav, Characters[0].Pawn.Location) == CA_OFF)
 						continue;
 				}
 
@@ -988,7 +988,7 @@ function  bool ChooseStrategicPoint(EPlayerController P)
 
 				GrenadeLocation = CurrentVolume.GrenadePoints[Index].Location;
 
-				plog("--------------------------------- Setting grenade location ------------------------------ "$GrenadeLocation);
+				plog("--------------------------------- Setting grenade location ------------------------------ " $ GrenadeLocation);
 
 				if (EFocusPoint(CurrentVolume.GrenadePoints[Index]) != None)
 				{
@@ -1032,7 +1032,7 @@ function Goal_Charge(int _CharIndex, int _Priority, Actor _Target, MoveFlags _Mo
 
 	bCharge = 1;
 
-	Goal(_CharIndex,GOAL_Charge,_Priority,Loc, , _Target, , , , _flag,_value,_MoveFlags);
+	Goal(_CharIndex, GOAL_Charge, _Priority, Loc, , _Target, , , , _flag, _value, _MoveFlags);
 
 }
 
@@ -1068,12 +1068,12 @@ function CheckIfInZone(name JumpLabel)
 
 	P = EPlayerController(Characters[0]);
 
-	plog("CheckIfInZone - Characters[0]: "$EPlayerController(Characters[0])$" Currentvol: "$P.CurrentVolume$" PAwn: "$Characters[1].Pawn);
+	plog("CheckIfInZone - Characters[0]: " $ EPlayerController(Characters[0]) $ " Currentvol: " $ P.CurrentVolume $ " PAwn: " $ Characters[1].Pawn);
 	if (P.CurrentVolume != None)
 	{
 		if (ChooseStrategicPoint(P))
 		{
-			//log("Choosing Strategic point "$characters[1].Pawn);
+			//log("Choosing Strategic point " $ characters[1].Pawn);
 			GotoPatternLabel(JumpLabel);
 		}
 
@@ -1284,7 +1284,7 @@ function SetExclusivity(bool bEnable)
 	local int i;
 	local EAIController AI;
 
-	plog("SetExclusivity : "$bEnable$" Pattern: "$self);
+	plog("SetExclusivity : " $ bEnable $ " Pattern: " $ self);
 	bEventExclusivity = bEnable;
 
 	//reset some parameters in the controller when going back to exclusivity FALSE for the default patterns
@@ -1373,7 +1373,7 @@ function Broadcast(int	_CharacterIndex, BroadCastType _BCType)
 
 	if ((EGroupAI(Owner) != None) && (!AI.EPawn.bDoesntBroadcast))
 	{
-		EGroupAI(Owner).Broadcast(EAIController(Characters[_CharacterIndex]),_BCType,TriggerEvent.EventLocation);
+		EGroupAI(Owner).Broadcast(EAIController(Characters[_CharacterIndex]), _BCType, TriggerEvent.EventLocation);
 	}
 }
 
@@ -1506,7 +1506,7 @@ function UpdateGoalMoveFlag(int	_CharacterIndex,  MoveFlags	_MoveFlag)
 // Description: Update the goal location.
 //
 //---------------------------------------------------------------------------
-function UpdateGoalLoc(int _CharacterIndex,Vector _Location)
+function UpdateGoalLoc(int _CharacterIndex, Vector _Location)
 {
 	local EGoal Goal;
 
@@ -1597,11 +1597,11 @@ function PossiblyTakeCover(int _CharIndex, float distance, name Label, optional 
 	AI = EAIController(Characters[_CharIndex]);
 
 	// reset first
-	CoverLocation = vect(0,0,0);
+	CoverLocation = vect(0, 0, 0);
 
 	if (AI != none)
 	{
-		if (TargetLocation != vect(0,0,0))
+		if (TargetLocation != vect(0, 0, 0))
 			CoverActor = AI.ChooseCoverPoint(distance, , TargetLocation);
 		else
 		{
@@ -1704,10 +1704,10 @@ function SetPostAttackBehavior(int _CharIndex)
 
 	if ((AI != None) && (AI.ePawn.PostAttackPointTag != ''))
 	{
-		plog("SetPostAttackBehavior : "$AI.ePawn.PostAttackPointTag);
+		plog("SetPostAttackBehavior : " $ AI.ePawn.PostAttackPointTag);
 
 		//change the default behavior
-		Goal_Default(1,AI.ePawn.PostAttackGoalType,0, , AI.ePawn.PostAttackFocusTag, , AI.ePawn.PostAttackPointTag,AI.ePawn.PostAttackAnim, , , , ,);
+		Goal_Default(1, AI.ePawn.PostAttackGoalType, 0, , AI.ePawn.PostAttackFocusTag, , AI.ePawn.PostAttackPointTag, AI.ePawn.PostAttackAnim, , , , ,);
 	}
 
 }
@@ -1917,7 +1917,7 @@ function EventJump(name JumpLabel)
 //------------------------------------------------------------------------
 function GotoPatternState(name State, optional name JumpLabel)
 {
-	GotoState(State,JumpLabel);
+	GotoState(State, JumpLabel);
 	ProcessAI();
 }
 
@@ -1969,7 +1969,7 @@ function JumpRandom(name JumpLabel1, float Limit1,
 		return;
 	}
 
-	log("WARNING: JumpRandom failed in pattern: "$self, , LPATTERN);
+	log("WARNING: JumpRandom failed in pattern: " $ self, , LPATTERN);
 }
 
 
@@ -2342,22 +2342,22 @@ function ResolveBlocked(int _index, name JumpLabel)
 	AI = EAIController(Characters[_index]);
 
 	//left
-	if (AI.ePawn.Trace(HitLocation,HitNormal,Characters[0].Pawn.Location,AI.ePawn.ToWorld(vect(0,-60,0)),true)  == Characters[0].Pawn)
+	if (AI.ePawn.Trace(HitLocation, HitNormal, Characters[0].Pawn.Location, AI.ePawn.ToWorld(vect(0, -60, 0)), true)  == Characters[0].Pawn)
 	{
-		if (AI.ePawn.FastPointCheck(AI.ePawn.ToWorld(vect(0,-60,0)), AI.ePawn.GetExtent(), true, true))
+		if (AI.ePawn.FastPointCheck(AI.ePawn.ToWorld(vect(0, -60, 0)), AI.ePawn.GetExtent(), true, true))
 		{
-			EAIController(Characters[1]).TargetLocation = AI.ePawn.ToWorld(vect(0,-60,0));
+			EAIController(Characters[1]).TargetLocation = AI.ePawn.ToWorld(vect(0, -60, 0));
 			GotoPatternLabel(JumpLabel);
 			return;
 		}
 	}
 
-	if (AI.ePawn.Trace(HitLocation,HitNormal,Characters[0].Pawn.Location,AI.ePawn.ToWorld(vect(0,60,0)),true) == Characters[0].Pawn)
+	if (AI.ePawn.Trace(HitLocation, HitNormal, Characters[0].Pawn.Location, AI.ePawn.ToWorld(vect(0, 60, 0)), true) == Characters[0].Pawn)
 	{
 		//right
-		if (AI.ePawn.FastPointCheck(AI.ePawn.ToWorld(vect(0,60,0)), AI.ePawn.GetExtent(), true, true))
+		if (AI.ePawn.FastPointCheck(AI.ePawn.ToWorld(vect(0, 60, 0)), AI.ePawn.GetExtent(), true, true))
 		{
-			EAIController(Characters[1]).TargetLocation = AI.ePawn.ToWorld(vect(0,60,0));
+			EAIController(Characters[1]).TargetLocation = AI.ePawn.ToWorld(vect(0, 60, 0));
 			GotoPatternLabel(JumpLabel);
 			return;
 		}
@@ -2415,7 +2415,7 @@ function Console(String Text, byte Event)
 function EndConversation()
 {
 	if (ENpcZoneInteraction(Owner) == None)
-		Log(self$" ERROR : EndConversation() called on a non-conversation pattern.");
+		Log(self $ " ERROR : EndConversation() called on a non-conversation pattern.");
 	else
 		ENpcZoneInteraction(Owner).EndEvent();
 }
@@ -2432,7 +2432,7 @@ function End()
 	// ERROR check
 	if (ENpcZoneInteraction(Owner) != None && bConversationRunning)
 	{
-		Log(self$" ERROR : Conversation Pattern End() called wihout a Close()");
+		Log(self $ " ERROR : Conversation Pattern End() called wihout a Close()");
 		Close();
 	}
 
@@ -2514,7 +2514,7 @@ function ResetAllNPCs(int iCharIndex)
 
         if ((AI != None) && (AI.EPawn != None) && (!AI.EPawn.bDisableAI))
         {
-            //log("resetting"@AI.EPawn);
+            //log("resetting" @ AI.EPawn);
             // Reset Goals for this guy/gal
             AI.LastGoalType = GOAL_TEMP_2;
             AI.LastGoalStatus = -1;
@@ -2526,14 +2526,14 @@ function ResetAllNPCs(int iCharIndex)
               && (AI.Pawn.Health > 0)
               && (AI != Characters[iCharIndex]))    // Do not reset our on pattern yet, we will do do that later)
             {
-                //log("resetting"@AI.EPawn@"'s pattern");
+                //log("resetting" @ AI.EPawn @ "'s pattern");
 			    AI.Pattern.GotoState('idle');
             }
 
             // Setup post attack if available
             if ((AI != None) && (AI.ePawn.PostAttackPointTag != ''))
 	        {
-                //log("setting post attack for"@AI.EPawn);
+                //log("setting post attack for" @ AI.EPawn);
 		        AI.Pattern.Goal_Default(iCharIndex,
                              AI.ePawn.PostAttackGoalType,
                              0, , AI.ePawn.PostAttackFocusTag, ,
@@ -2639,9 +2639,9 @@ function Radio()
 
 	MyEpawn = ePawn(Characters[1].Pawn);
 
-	Goal(1,GOAL_Action, 32, , , characters[0].Pawn, , MyEpawn.ARadioBegin, , , , MOVE_WalkNormal);
-	Goal(1,GOAL_Action, 31, , , characters[0].Pawn, , MyEpawn.ARadio,EPawn(Characters[1].Pawn).Sounds_Barks, , , MOVE_WalkNormal);
-	Goal(1,GOAL_Action, 30, , , characters[0].Pawn, , MyEpawn.ARadioEnd, , , , MOVE_WalkNormal);
+	Goal(1, GOAL_Action, 32, , , characters[0].Pawn, , MyEpawn.ARadioBegin, , , , MOVE_WalkNormal);
+	Goal(1, GOAL_Action, 31, , , characters[0].Pawn, , MyEpawn.ARadio, EPawn(Characters[1].Pawn).Sounds_Barks, , , MOVE_WalkNormal);
+	Goal(1, GOAL_Action, 30, , , characters[0].Pawn, , MyEpawn.ARadioEnd, , , , MOVE_WalkNormal);
 }
 
 //-------------------------------------------------[Frederic Blais]-----
@@ -2653,21 +2653,21 @@ function Radio()
 //------------------------------------------------------------------------
 function SetPlayerDeadAction(int	_Index)
 {
-	local  vector Tmp,Tmp2;
+	local  vector Tmp, Tmp2;
 	local EPawn MyEpawn;
 
 	MyEpawn = ePawn(Characters[_Index].Pawn);
 
 	Tmp = Characters[0].Pawn.Location + Vector(MyEpawn.Rotation) * 90;
-	Tmp2= Tmp + Normal(Characters[_Index].Pawn.Location - Tmp) * 150;
-	//Tmp2= Tmp + (Normal(Vect(0,0,-1) cross Vector(EPawn(Characters[0].Pawn).Rotation)) * 15);
+	Tmp2 = Tmp + Normal(Characters[_Index].Pawn.Location - Tmp) * 150;
+	//Tmp2 = Tmp + (Normal(Vect(0, 0, -1) cross Vector(EPawn(Characters[0].Pawn).Rotation)) * 15);
 
 	//ePawn(Characters[_Index].Pawn).Bark_Type = BARK_PlayerKilled;
     //Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
-    Goal(_Index,GOAL_MoveTo, 33,Tmp2,Tmp, , , , , , , MOVE_WalkNormal);
-	//Goal(_Index,GOAL_Action, 32,Tmp2,Tmp,,, MyEpawn.ARadioBegin,,,,MOVE_WalkNormal);
-	Goal(_Index,GOAL_Action, 31,Tmp2,Tmp, , , MyEpawn.ARadio, /*MyEpawn.Sounds_Barks*/, , , MOVE_WalkNormal);
-	//Goal(_Index,GOAL_Action, 30,Tmp2,Tmp,,, MyEpawn.ARadioEnd,,,,MOVE_WalkNormal);
+    Goal(_Index, GOAL_MoveTo, 33, Tmp2, Tmp, , , , , , , MOVE_WalkNormal);
+	//Goal(_Index, GOAL_Action, 32, Tmp2, Tmp, , , MyEpawn.ARadioBegin, , , , MOVE_WalkNormal);
+	Goal(_Index, GOAL_Action, 31, Tmp2, Tmp, , , MyEpawn.ARadio, /*MyEpawn.Sounds_Barks*/, , , MOVE_WalkNormal);
+	//Goal(_Index, GOAL_Action, 30, Tmp2, Tmp, , , MyEpawn.ARadioEnd, , , , MOVE_WalkNormal);
 }
 
 //-------------------------------------------------[Frederic Blais]-----
@@ -2740,7 +2740,7 @@ function CheckIfCanThrowGrenade(name JumpLabel)
 				if (CurrentVolume.bGrenadeAllowed)
 				{
 
-					if (GrenadeLocation != Vect(0,0,0))
+					if (GrenadeLocation != Vect(0, 0, 0))
 					{
 
 						EGroupAI(Owner).ResetGrenadeTimer();
@@ -2806,7 +2806,7 @@ function PlayZoneLocation(int _CharacterIndex)
 //
 // Description:  Play zone location.
 //------------------------------------------------------------------------
-function CheckIfCornerPeeking(int _CharacterIndex,name JumpLabel)
+function CheckIfCornerPeeking(int _CharacterIndex, name JumpLabel)
 {
 	if (EAIController(Characters[_CharacterIndex]) != None)
 	{
@@ -2837,7 +2837,7 @@ function CheckLightSwitchProximity(int _CharacterIndex, name JumpLabel, optional
 		MaxDist = 1000.0f;
 
 
-	foreach RadiusActors (class'EGamePlayObject', GObject, MaxDist, Characters[_CharacterIndex].Pawn.Location)
+	foreach RadiusActors(class'EGamePlayObject', GObject, MaxDist, Characters[_CharacterIndex].Pawn.Location)
 	{
 		if (GObject.IsA('ELightSwitch'))
 		{
@@ -2939,7 +2939,7 @@ function vector GetNearestNavPointLocation()
 		NavStart = None;
 
 		//find the nearest nav point
-		foreach RadiusActors (class'NavigationPoint', tmpNav, 1000, Characters[0].Pawn.Location)
+		foreach RadiusActors(class'NavigationPoint', tmpNav, 1000, Characters[0].Pawn.Location)
 		{
 			if (NavStart != None)
 			{
@@ -2973,7 +2973,7 @@ function vector GetNearestNavPointLocation()
 		{
 			log("WARNING: No point was found for SEARCH_CHEAT after charging the player: Player location was selected.");
 			//return Characters[0].Pawn.Location;
-			return vect(0,0,0);
+			return vect(0, 0, 0);
 		}
 
 	}
@@ -3003,7 +3003,7 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
     local EZoneInfo         EZIPanel;
     local EZoneInfo         EZIPlayer;
 
-	plog(self@"::CheckAlarmProximity()");
+	plog(self @ "::CheckAlarmProximity()");
 
     AI = EAIController(Characters[_CharacterIndex]);
 
@@ -3027,7 +3027,7 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
 				if (BestPanel.Alarm.bAlreadyTriggered)
 					return;
 
-				OffSet = (vect(50,0,0) >> BestPanel.Rotation);
+				OffSet = (vect(50, 0, 0) >> BestPanel.Rotation);
 				OffSet.Z = 0;
 
 				Pos = BestPanel.Location;
@@ -3036,7 +3036,7 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
 				//set the group to be sure nobody else will try to run for an alarm
 				EGroupAI(Owner).bGroupRunningForAlarm = true;
 
-				TriggerEvent.EventLocation = Pos + OffSet ;
+				TriggerEvent.EventLocation = Pos + OffSet;
 				TriggerEvent.EventTarget = BestPanel;
 				GotoPatternLabel(JumpLabel);
 
@@ -3045,7 +3045,7 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
 
 
 
-			foreach RadiusActors (class'EAlarmPanelObject', Panel, MaxDist, Characters[_CharacterIndex].Pawn.Location)
+			foreach RadiusActors(class'EAlarmPanelObject', Panel, MaxDist, Characters[_CharacterIndex].Pawn.Location)
 			{
 				//check if the Z is acceptable
 				if (Abs(Panel.Location.Z - Characters[_CharacterIndex].Pawn.Location.Z) <  Characters[_CharacterIndex].Pawn.CollisionHeight)
@@ -3054,11 +3054,11 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
 					if (!PanelFound && !Panel.Alarm.bAlreadyTriggered)
 					{
 						NavStart = AI.EPawn.GetAnchor();
-						NavEnd = AI.EPawn.GetAnchorForLocation(Panel.Location + (vect(50,0,0) >> Panel.Rotation));
+						NavEnd = AI.EPawn.GetAnchorForLocation(Panel.Location + (vect(50, 0, 0) >> Panel.Rotation));
 
 						BestDistance = AI.EPawn.ArePointsConnected(NavStart, NavEnd);
 
-						plog("BestDistance"@BestDistance);
+						plog("BestDistance" @ BestDistance);
 
 						if ((BestDistance != 0) || (NavStart == NavEnd))
 						{
@@ -3071,11 +3071,11 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
 						if (!Panel.Alarm.bAlreadyTriggered)
 						{
 							NavStart = AI.EPawn.GetAnchor();
-							NavEnd = AI.EPawn.GetAnchorForLocation(Panel.Location + (vect(50,0,0) >> Panel.Rotation));
+							NavEnd = AI.EPawn.GetAnchorForLocation(Panel.Location + (vect(50, 0, 0) >> Panel.Rotation));
 
 							TempDist = AI.EPawn.ArePointsConnected(NavStart, NavEnd);
 
-							plog("TempDist"@TempDist);
+							plog("TempDist" @ TempDist);
 
 							if ((TempDist != 0) || (NavStart == NavEnd))
 							{
@@ -3096,13 +3096,13 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
                 // Ignore Panel if Sam is closer to the panel than we are.
 
                 NavStart = AI.EPawn.GetAnchorForLocation(Characters[0].Pawn.Location);
-                NavEnd = AI.EPawn.GetAnchorForLocation(BestPanel.Location + (vect(50,0,0) >> BestPanel.Rotation));
+                NavEnd = AI.EPawn.GetAnchorForLocation(BestPanel.Location + (vect(50, 0, 0) >> BestPanel.Rotation));
                 TempDist = AI.EPawn.ArePointsConnected(NavStart, NavEnd);
 
                 if (((BestDistance > TempDist) && (TempDist != 0)) || (NavStart == NavEnd))
                 {
                     plog("Ignoring Panel because Sam is closer to the panel than we are");
-                    plog("my dist : " $ BestDistance@"sams dist : "$ TempDist);
+                    plog("my dist : " $ BestDistance @ "sams dist : " $ TempDist);
                     return;
                 }
 
@@ -3122,7 +3122,7 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
 				if (BestPanel.Alarm.bAlreadyTriggered)
 					return;
 
-				OffSet = (vect(50,0,0) >> BestPanel.Rotation);
+				OffSet = (vect(50, 0, 0) >> BestPanel.Rotation);
 				OffSet.Z = 0;
 
 				Pos = BestPanel.Location;
@@ -3131,7 +3131,7 @@ function CheckAlarmProximity(int _CharacterIndex, name JumpLabel, optional float
 				//set the group to be sure nobody else will try to run for an alarm
 				EGroupAI(Owner).bGroupRunningForAlarm = true;
 
-				TriggerEvent.EventLocation = Pos + OffSet ;
+				TriggerEvent.EventLocation = Pos + OffSet;
 				TriggerEvent.EventTarget = BestPanel;
 				GotoPatternLabel(JumpLabel);
 			}
@@ -3181,7 +3181,7 @@ function BroadcastToMaster()
 
 		if (AI != None && AI.group != None)
 	{
-		AI.group.Broadcast(EAIController(Characters[1]),BC_BACKUP_RADIO_ATTACK,Characters[0].Pawn.Location,true);
+		AI.group.Broadcast(EAIController(Characters[1]), BC_BACKUP_RADIO_ATTACK, Characters[0].Pawn.Location, true);
 	}
 }
 }
@@ -3191,7 +3191,7 @@ function BroadcastToMaster()
 
  Description:
 -----------------------------------------------------------------------------*/
-function CheckIfPeeking(int _CharacterIndex,name JumpLabel)
+function CheckIfPeeking(int _CharacterIndex, name JumpLabel)
 {
 	local EAIController AI;
 
@@ -3210,7 +3210,7 @@ function CheckIfPeeking(int _CharacterIndex,name JumpLabel)
 
  Description:
 -----------------------------------------------------------------------------*/
-function CheckTouchingCoverPoints(int _CharacterIndex,name JumpLabel)
+function CheckTouchingCoverPoints(int _CharacterIndex, name JumpLabel)
 {
 	local NavigationPoint CoverPoint;
 	local EAIController AI;
@@ -3227,7 +3227,7 @@ function CheckTouchingCoverPoints(int _CharacterIndex,name JumpLabel)
 			if (VSize(CoverPoint.Location - AI.EPawn.Location) <  (AI.EPawn.CollisionRadius * 2))
 				continue;
 
-			if (AI.EvaluateCorner(CoverPoint,Characters[0].Pawn.Location) > CA_OFF)
+			if (AI.EvaluateCorner(CoverPoint, Characters[0].Pawn.Location) > CA_OFF)
 			{
 				AI.LockNavPoint(CoverPoint);
 				CoverLocation = CoverPoint.Location;
@@ -3261,9 +3261,9 @@ function SetFlashLight(int iIndex, bool TurnOn)
 	ePawn = EPawn(Characters[iIndex].Pawn);
 
 	if (ePawn == None)
-		Log(self$" ERROR: Invalid Pawn in SetFlashLight");
+		Log(self $ " ERROR: Invalid Pawn in SetFlashLight");
 	if (!ePawn.MayUseGunLight)
-		Log("WARNING: Pattern Pawn is set to toggle flashLight with MayUseGunLight set to false"@self@ePawn);
+		Log("WARNING: Pattern Pawn is set to toggle flashLight with MayUseGunLight set to false" @ self @ ePawn);
 
 	ePawn.ToggleHeadLight(TurnOn);
 }
@@ -3277,7 +3277,7 @@ function KillNPC(int iIndex, optional bool bJustKnockOut, optional bool bDontAdd
 {
 	local EPawn  EP;
 
-    //log("KillNPC"@iIndex@bJustKnockOut@bDontAddToChgActLst);
+    //log("KillNPC" @ iIndex @ bJustKnockOut @ bDontAddToChgActLst);
 
 	EP = EPawn(Characters[iIndex].Pawn);
 	// Joshua - NPCs killed or knocked with the KillNPC will not affect the Stealth Rating
@@ -3289,13 +3289,13 @@ function KillNPC(int iIndex, optional bool bJustKnockOut, optional bool bDontAdd
         {
             // Kill him
 			EP.bKeepNPCAlive = false;
-            EP.TakeDamage(20000, None, Vect(0,0,0), Vect(0,0,0), Vect(0,0,0), None);
+            EP.TakeDamage(20000, None, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), None);
         }
         else
         {
             // Just knock out so the dude is unconscious
             EP.bKnockedByPlayer = !bDontAddToChgActLst;
-            EP.TakeDamage(EP.Health / 2, None, EP.Location, Vect(0,0,0), Vect(0,0,0), class'EKnocked', EP.P_Head);
+            EP.TakeDamage(EP.Health / 2, None, EP.Location, Vect(0, 0, 0), Vect(0, 0, 0), class'EKnocked', EP.P_Head);
         }
     }
 }
@@ -3382,7 +3382,7 @@ function LevelChange(string URL)
 		  (EchelonGameInfo(Level.Game).bEliteMode && EchelonLevelInfo(Level).AlarmStage != 3))
 		{
 			EPlayerController(Characters[0]).playerStats.OnLevelChange(); // Joshua - For player statistics, saves the mission time from the previous part
-			ConsoleCommand("TRAVEL MAPNAME="$URL@"ITEMS=TRUE");
+			ConsoleCommand("TRAVEL MAPNAME=" $ URL @ "ITEMS=TRUE");
 		}
 	}
 }
@@ -3420,7 +3420,7 @@ function AddToInventory(Name Tag, name JumpLabel)
 	{
 		// If it's a EGameplayObject, just pick it up and leave in hands
 		// else, if it's an inventoryItem and enough space in inventory
-		if (! EPawn(EPC.Pawn).FullInventory.CanAddItem(Item))
+		if (!EPawn(EPC.Pawn).FullInventory.CanAddItem(Item))
 		{
 			EPC.SendTransmissionMessage(Localize("Transmission", "NoPickUp", "Localization\\HUD") $ Localize("InventoryItem", Item.ItemName, "Localization\\HUD"), TR_INVENTORY);
 			GotoPatternLabel(JumpLabel);
@@ -3434,7 +3434,7 @@ function AddToInventory(Name Tag, name JumpLabel)
 	}
     else
     {
-		plog("Item to add from pattern: "$self$" is not an inventory item.");
+		plog("Item to add from pattern: " $ self $ " is not an inventory item.");
 
         // Item is None
         GotoPatternLabel(JumpLabel);
@@ -3507,7 +3507,7 @@ function int GetSmellDeltaTime(int SmellIndexFound)
 //------------------------------------------------------------------------
 function CheckSmellPoints(int Index, name JumpLabel)
 {
-	local int i,SmellPointRadius,BestSmellPoint,BestDeltaTime;
+	local int i, SmellPointRadius, BestSmellPoint, BestDeltaTime;
 	local EAIController AI;
 	local EPlayerController PC;
 
@@ -3522,7 +3522,7 @@ function CheckSmellPoints(int Index, name JumpLabel)
 	{
 		SmellPointRadius = 800; // - (GetSmellDeltaTime(i) * 10);
 
-		if (PC.SmellArray[i] == vect(0,0,0))
+		if (PC.SmellArray[i] == vect(0, 0, 0))
 			continue;
 
 		//check we are intersecting
@@ -3566,7 +3566,7 @@ function RemoveUsedSmellPoint(int Index)
         if (AlertLocation == PC.SmellArray[i])
         {
             // Remove the point from the smell point array
-            PC.SmellArray[i] = vect(0,0,0);
+            PC.SmellArray[i] = vect(0, 0, 0);
         }
 	}
 }
@@ -3632,18 +3632,18 @@ function Subtitle(string Text)
 // CheckIfDirectLine
 //
 //------------------------------------------------------------------------
-function CheckIfDirectLine(int iIndex, Actor target,name JumpLabel)
+function CheckIfDirectLine(int iIndex, Actor target, name JumpLabel)
 {
-	local vector HitLocation,HitNormal;
+	local vector HitLocation, HitNormal;
 	local Actor Result;
 	local int PillTag;
 	local Material HitMaterial;
 
     //should be NPC_SHOT
-	//Result = Characters[iIndex].Pawn.Trace(HitLocation,HitNormal,target.Location,Characters[iIndex].Pawn.Location,true);
+	//Result = Characters[iIndex].Pawn.Trace(HitLocation, HitNormal, target.Location, Characters[iIndex].Pawn.Location, true);
 
 	//Result = Characters[iIndex].Pawn.TraceBone(PillTag, HitLocation, HitNormal, target.Location, Characters[iIndex].Pawn.Location, HitMaterial, false);
-    if (Characters[iIndex].Pawn.TraceTarget(target.Location, Characters[iIndex].Pawn.Location,target,false,false,true))
+    if (Characters[iIndex].Pawn.TraceTarget(target.Location, Characters[iIndex].Pawn.Location, target, false, false, true))
         GotoPatternLabel(JumpLabel);
 
 	//if (Result == target)
@@ -3705,7 +3705,7 @@ function CheckNearestArmedNPC(name JumpLabel)
 
     NearestArmedNPC = None; // Reset
 
-	foreach RadiusActors (class'EAIPawn', P, 2500, Characters[1].Pawn.Location)
+	foreach RadiusActors(class'EAIPawn', P, 2500, Characters[1].Pawn.Location)
 	{
 		if ((P.Controller != None)
          && (EAIController(P.Controller).Pattern.GetStateName() != 'attack')
@@ -3723,7 +3723,7 @@ function CheckNearestArmedNPC(name JumpLabel)
 			{
 				if ((fBestDist == -1) || (fTempDist < fBestDist))
 				{
-					//log("Temp nearest armed"@P);
+					//log("Temp nearest armed" @ P);
 					NearestArmedNPC = P;
 					fBestDist = fTempDist;
 				}
@@ -3731,7 +3731,7 @@ function CheckNearestArmedNPC(name JumpLabel)
 		}
 	}
 
-    //log("NearestArmedNPC"@NearestArmedNPC);
+    //log("NearestArmedNPC" @ NearestArmedNPC);
     if (NearestArmedNPC != None)
     {
         GotoPatternLabel(JumpLabel);
@@ -3789,7 +3789,7 @@ function CheckSwitchAlreadyLocked(int CharIndex, Actor ASwitch)
 -----------------------------------------------------------------------------*/
 function SendUnrealEvent(name EventName)
 {
-	log("Event "$EventName$" sent...");
+	log("Event " $ EventName $ " sent...");
 	Super.TriggerEvent(EventName, self, Characters[0].Pawn);
 }
 
@@ -3860,8 +3860,8 @@ function AlarmNPC(Pawn Target)
     }
     else
     {
-        log("AlarmNPC::TriggerEvent"@TriggerEvent);
-        log("AlarmNPC::Target"@Target);
+        log("AlarmNPC::TriggerEvent" @ TriggerEvent);
+        log("AlarmNPC::Target" @ Target);
     }
 }
 
@@ -3913,7 +3913,7 @@ function SendPatternEvent(name GroupTag, name JumpLabel)
 
 	foreach DynamicActors(class'EGroupAI', Group, GroupTag)
 	{
-		Group.SendJumpEvent(JumpLabel,false,false);
+		Group.SendJumpEvent(JumpLabel, false, false);
 		break;
 	}
 }
@@ -3932,7 +3932,7 @@ function StartAlarm(name AlarmTag, optional int StartAlarm)
 	{
 		if (StartAlarm > 0)
 		{
-			Alarm.EnableAlarm(Characters[0].Pawn,None);
+			Alarm.EnableAlarm(Characters[0].Pawn, None);
 		}
 		else
 		{
@@ -3950,7 +3950,7 @@ function StartAlarm(name AlarmTag, optional int StartAlarm)
 -----------------------------------------------------------------------------*/
 function MakeDamage(Pawn _Target, int _dammage)
 {
-	_Target.TakeDamage(_dammage, None, Vect(0,0,0), Vect(0,0,0), Vect(0,0,0), None);
+	_Target.TakeDamage(_dammage, None, Vect(0, 0, 0), Vect(0, 0, 0), Vect(0, 0, 0), None);
 }
 
 /*---------------------------------[Frederic Blais - 15 Feb 2002]---------
@@ -4049,7 +4049,7 @@ function LaserMicSession(int bEndLaserMic, optional Name target, optional float 
 {
 	if (bEndLaserMic > 0)
 	{
-		plog("Laser Mic Session Ended.  Success Requested: "$SuccessRate$" Session Success: "$SessionProgress);
+		plog("Laser Mic Session Ended.  Success Requested: " $ SuccessRate $ " Session Success: " $ SessionProgress);
 		// validate stuff
 		if (SuccessRate <= SessionProgress)
 		{
@@ -4073,7 +4073,7 @@ function LaserMicSession(int bEndLaserMic, optional Name target, optional float 
 		SetLaserMicSession(true);
 
 		if (MicrophoneMover != None)
-			Log(self$" ERROR: MicrophoneMover should be None for Pattern.");
+			Log(self $ " ERROR: MicrophoneMover should be None for Pattern.");
 		else if (target != '')
 
 		{
@@ -4264,7 +4264,7 @@ function SetHideGoal(int _CharacterIndex)
         oFocus = Characters[_CharacterIndex].Pawn.Location + (Vector(Characters[_CharacterIndex].Pawn.Rotation) * 300.0f);
     }
 
-	EAIController(Characters[_CharacterIndex]).AddGoal(Goal_Wait,14, , oFocus, , , 'PrsoCrAlCC0', , , 4.0f,MOVE_CrouchJog, , MOVE_CrouchJog);
+	EAIController(Characters[_CharacterIndex]).AddGoal(Goal_Wait, 14, , oFocus, , , 'PrsoCrAlCC0', , , 4.0f, MOVE_CrouchJog, , MOVE_CrouchJog);
 }
 
 //--------------------------------[Matthew Clarke - August 25th 2002]-----
@@ -4286,7 +4286,7 @@ function QuickSaveLoad(bool bSave, bool bFade)
 		{
 			EPC.bAutoSaveLoad = true;
 			EPC.bSavingTraining = true;
-			SetTimer(0.1f,false);
+			SetTimer(0.1f, false);
 		}
 		else
 		{
@@ -4301,7 +4301,7 @@ function QuickSaveLoad(bool bSave, bool bFade)
 		{
 			EPC.bAutoSaveLoad = true;
 			EPC.bLoadingTraining = true;
-			SetTimer(0.1f,false);
+			SetTimer(0.1f, false);
 		}
 		else
 		{
@@ -4328,7 +4328,7 @@ function SetAlarmStage(int iNewStage)
     }
     else
     {
-        log("SetAlarmStage -> Invalid alram stage : "@iNewStage);
+        log("SetAlarmStage -> Invalid alram stage : " @ iNewStage);
     }
 }
 
@@ -4358,10 +4358,10 @@ function CheckIfShotAllCams(name JumpLabel)
 
     // Check if cam is flying, get out
     // CHeck if player controlling cam, get out
-    foreach DynamicActors (class'ESecondaryAmmo', ESA)
+    foreach DynamicActors(class'ESecondaryAmmo', ESA)
     {
         if ((ESA.GetStateName() == 's_Flying')
-          ||(ESA.GetStateName() == 's_Camera'))
+          || (ESA.GetStateName() == 's_Camera'))
         {
             return;
         }
@@ -4433,7 +4433,7 @@ function ToggleGroupAI(bool bEnable, Name GroupTag0, Name GroupTag1, Name GroupT
 		    {
 			    if (NPC.m_GroupTag == GroupTagsInArray[i])
 			    {
-				    log("NPC "$NPC$" was reenabled...");
+				    log("NPC " $ NPC $ " was reenabled...");
 				    NPC.bDisableAI = false;
 				    NPC.bDisableAIforSound = false;
 
@@ -4443,14 +4443,14 @@ function ToggleGroupAI(bool bEnable, Name GroupTag0, Name GroupTag1, Name GroupT
 					    // Check the current state of the default pattern
 					    if (EAIController(NPC.controller).pattern.GetStateName() == 'search')
 					    {
-						    EchelonLevelInfo(Level).SendMusicRequest(0,true,EAIController(NPC.controller).pattern, true);
-						    EchelonLevelInfo(Level).SendMusicRequest(1,false,EAIController(NPC.controller).pattern);
+						    EchelonLevelInfo(Level).SendMusicRequest(0, true, EAIController(NPC.controller).pattern, true);
+						    EchelonLevelInfo(Level).SendMusicRequest(1, false, EAIController(NPC.controller).pattern);
 					    }
 
 					    if (EAIController(NPC.controller).pattern.GetStateName() == 'attack')
 					    {
-						    EchelonLevelInfo(Level).SendMusicRequest(0,false,EAIController(NPC.controller).pattern);
-						    EchelonLevelInfo(Level).SendMusicRequest(1,true,EAIController(NPC.controller).pattern, true);
+						    EchelonLevelInfo(Level).SendMusicRequest(0, false, EAIController(NPC.controller).pattern);
+						    EchelonLevelInfo(Level).SendMusicRequest(1, true, EAIController(NPC.controller).pattern, true);
 					    }
 				    }
 			    }
@@ -4511,11 +4511,11 @@ function ToggleGroupAI(bool bEnable, Name GroupTag0, Name GroupTag1, Name GroupT
 				    if (NPC.controller != None && EAIController(NPC.controller).pattern != None)
 				    {
 					    //cancel music request for that NPC
-					    EchelonLevelInfo(Level).SendMusicRequest(0,false,EAIController(NPC.controller).pattern);
-					    EchelonLevelInfo(Level).SendMusicRequest(1,false,EAIController(NPC.controller).pattern);
+					    EchelonLevelInfo(Level).SendMusicRequest(0, false, EAIController(NPC.controller).pattern);
+					    EchelonLevelInfo(Level).SendMusicRequest(1, false, EAIController(NPC.controller).pattern);
 				    }
 
-				    log("NPC "$NPC$" was disabled...");
+				    log("NPC " $ NPC $ " was disabled...");
 				    NPC.bDisableAI = true;
 				    NPC.bDisableAIforSound = true;
 				    NPC.StopAllVoicesActor(true);

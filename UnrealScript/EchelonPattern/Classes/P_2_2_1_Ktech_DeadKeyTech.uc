@@ -13,7 +13,7 @@ var int SecondPartAlreadyTriggered;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -29,9 +29,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "FirstPartAlreadyTriggered =" @ FirstPartAlreadyTriggered $ "LINE_BREAK" ;
-    strOutput = strOutput @ "MafiosoOutDone =" @ MafiosoOutDone $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondPartAlreadyTriggered =" @ SecondPartAlreadyTriggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "FirstPartAlreadyTriggered =" @ FirstPartAlreadyTriggered $ "LINE_BREAK";
+    strOutput = strOutput @ "MafiosoOutDone =" @ MafiosoOutDone $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondPartAlreadyTriggered =" @ SecondPartAlreadyTriggered $ "LINE_BREAK";
 
     return strOutput;
 }

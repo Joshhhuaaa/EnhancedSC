@@ -18,7 +18,7 @@ var int WhatWeNeedDialog;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -34,14 +34,14 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CommCenterDialog =" @ CommCenterDialog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HoboDialog =" @ HoboDialog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HoboVolume =" @ HoboVolume $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Inventory =" @ Inventory $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LeadLiningDialog =" @ LeadLiningDialog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Relay =" @ Relay $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SmarglDialog =" @ SmarglDialog $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WhatWeNeedDialog =" @ WhatWeNeedDialog $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CommCenterDialog =" @ CommCenterDialog $ "LINE_BREAK";
+    strOutput = strOutput @ "HoboDialog =" @ HoboDialog $ "LINE_BREAK";
+    strOutput = strOutput @ "HoboVolume =" @ HoboVolume $ "LINE_BREAK";
+    strOutput = strOutput @ "Inventory =" @ Inventory $ "LINE_BREAK";
+    strOutput = strOutput @ "LeadLiningDialog =" @ LeadLiningDialog $ "LINE_BREAK";
+    strOutput = strOutput @ "Relay =" @ Relay $ "LINE_BREAK";
+    strOutput = strOutput @ "SmarglDialog =" @ SmarglDialog $ "LINE_BREAK";
+    strOutput = strOutput @ "WhatWeNeedDialog =" @ WhatWeNeedDialog $ "LINE_BREAK";
 
     return strOutput;
 }

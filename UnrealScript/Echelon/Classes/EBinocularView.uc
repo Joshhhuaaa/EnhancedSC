@@ -137,8 +137,8 @@ function DrawNoiseBars(ECanvas Canvas)
 	Canvas.DrawColor = NewTextColor;
 
     Canvas.SetPos(SCREEN_HALF_X - rPos - 8, SCREEN_HALF_Y - 14);
-    //Canvas.DrawText("["$szFirstDir$"]");
-	if ( rPos < 37 - 10)
+    //Canvas.DrawText("[" $ szFirstDir $ "]");
+	if (rPos < 37 - 10)
 		Canvas.DrawTextAligned(szFirstDir, TXT_CENTER);
 
 	/*
@@ -149,14 +149,14 @@ function DrawNoiseBars(ECanvas Canvas)
 	*/
 
     Canvas.SetPos(SCREEN_HALF_X + (75 - rPos) - 8, SCREEN_HALF_Y - 14);
-    //Canvas.DrawText("["$szSecondDir$"]");
+    //Canvas.DrawText("[" $ szSecondDir $ "]");
 	if (rPos > 37 - 10)
-		Canvas.DrawTextAligned(szSecondDir,TXT_CENTER);
+		Canvas.DrawTextAligned(szSecondDir, TXT_CENTER);
 
 	/*
-    Canvas.SetPos(SCREEN_HALF_X + (630 - rPos) + p2, SCREEN_HALF_Y + NOISE_BARS_VERT_DIST-11);
+    Canvas.SetPos(SCREEN_HALF_X + (630 - rPos) + p2, SCREEN_HALF_Y + NOISE_BARS_VERT_DIST - 11);
     Canvas.DrawText(".");
-    Canvas.SetPos(SCREEN_HALF_X + (630 - rPos) + p2, SCREEN_HALF_Y + NOISE_BARS_VERT_DIST-10);
+    Canvas.SetPos(SCREEN_HALF_X + (630 - rPos) + p2, SCREEN_HALF_Y + NOISE_BARS_VERT_DIST - 10);
     Canvas.DrawText(".");
 	*/
 
@@ -195,7 +195,7 @@ function DrawNoiseBar(int OffsetX, ECanvas Canvas)
 	}
 
 	//
-	Canvas.SetPos(xPos + OffsetX + 2*width, yPos );
+	Canvas.SetPos(xPos + OffsetX + 2 * width, yPos);
     eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.bino_bousole,
 		width - OffsetX, height, 0, 0, width - OffsetX, height);
 
@@ -249,7 +249,7 @@ function DrawDistanceMeter(ECanvas Canvas)
 
     // Only keep 4 numbers + '.'
 	fDistDistance = VSize(Epc.m_targetLocation - Epc.Location);
-    strFormattedDistance = string (fDistDistance / 100.0);
+    strFormattedDistance = string(fDistDistance / 100.0);
     iDecimal = InStr(strFormattedDistance, ".");
     strFormattedDistance = Left(strFormattedDistance, iDecimal + 3);
     strFormattedDistance = strFormattedDistance $ "M";
@@ -291,7 +291,7 @@ function DrawZoomMeter(ECanvas Canvas)
 	yPos[4] = 264;
 
     RADCurr = (EAbstractGoggle(Owner).current_fov / 180.0) * 3.1416;
-    RADDef = (90.0/180.0) * 3.1416;
+    RADDef = (90.0 / 180.0) * 3.1416;
 
     fZoomRatio = tan(RADDef / 2.0) / tan(RADCurr / 2.0);
 
@@ -312,17 +312,17 @@ function DrawGreenRing(ECanvas Canvas)
 	Canvas.Style = ERenderStyle.STY_Alpha;
 	Canvas.DrawColor = ColorObjectHUD;
 
-	Canvas.SetPos(0,0);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X ,GREEN_BORDER_TEXURE_SIZE_Y, 0, 0, eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
+	Canvas.SetPos(0, 0);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X, GREEN_BORDER_TEXURE_SIZE_Y, 0, 0, eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
 
 	Canvas.SetPos(0, SCREEN_END_Y - GREEN_BORDER_TEXURE_SIZE_Y);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X ,GREEN_BORDER_TEXURE_SIZE_Y, 0, eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular), eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  -eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X, GREEN_BORDER_TEXURE_SIZE_Y, 0, eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular), eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  -eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
 
 	Canvas.SetPos(SCREEN_END_X - GREEN_BORDER_TEXURE_SIZE_X, 0);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X ,GREEN_BORDER_TEXURE_SIZE_Y, eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular), 0, -eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X, GREEN_BORDER_TEXURE_SIZE_Y, eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular), 0, -eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
 
 	Canvas.SetPos(SCREEN_END_X - GREEN_BORDER_TEXURE_SIZE_X, SCREEN_END_Y - GREEN_BORDER_TEXURE_SIZE_Y);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X ,GREEN_BORDER_TEXURE_SIZE_Y, eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular), eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular), -eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  -eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.border_binocular, GREEN_BORDER_TEXURE_SIZE_X, GREEN_BORDER_TEXURE_SIZE_Y, eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular), eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular), -eLevel.TGAME.GetWidth(eLevel.TGAME.border_binocular),  -eLevel.TGAME.GetHeight(eLevel.TGAME.border_binocular));
 
 	Canvas.Style = ERenderStyle.STY_Normal;
 }

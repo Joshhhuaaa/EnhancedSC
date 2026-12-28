@@ -18,7 +18,7 @@ function PostBeginPlay()
 		if (TriggeredObjects[i] != None)
 			TriggeredObjects[i].SetOwner(self);
 		else
-			Log(self$" WARNING: Obsoletes actor refs in TriggeredObjects array at index:"$i);
+			Log(self $ " WARNING: Obsoletes actor refs in TriggeredObjects array at index:" $ i);
 	}
 }
 

@@ -12,7 +12,7 @@ var int CallGuards;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -28,8 +28,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Active =" @ Active $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CallGuards =" @ CallGuards $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Active =" @ Active $ "LINE_BREAK";
+    strOutput = strOutput @ "CallGuards =" @ CallGuards $ "LINE_BREAK";
 
     return strOutput;
 }

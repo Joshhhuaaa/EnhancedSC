@@ -368,7 +368,7 @@ function int CountShown()
 	local int C;
 	local UWindowList I;
 
-	for (I = Next;I != None; I = I.Next)
+	for (I = Next; I != None; I = I.Next)
 		if (I.ShowThisItem())
 			C++;
 
@@ -388,7 +388,7 @@ function UWindowList CopyExistingListItem(Class<UWindowList> ItemClass, UWindowL
 // for Listboxes only (so far)
 function bool ShowThisItem()
 {
-	return True;
+	return true;
 }
 
 /********** These things can only be called on the sentinel **********/
@@ -443,19 +443,19 @@ function Validate()
 
 	if (Sentinel != Self)
 	{
-		Log("Calling Sentinel.Validate() from "$Self);
+		Log("Calling Sentinel.Validate() from " $ Self);
 		Sentinel.Validate();
 		return;
 	}
 
-	Log("BEGIN Validate(): "$Class);
+	Log("BEGIN Validate(): " $ Class);
 
 	Count = 0;
 	Previous = Self;
 
 	for (I = Next; I != None; I = I.Next)
 	{
-		Log("Checking item: "$Count);
+		Log("Checking item: " $ Count);
 
 		if (I.Sentinel != Self)
 			Log("   I.Sentinel reference is broken");
@@ -473,7 +473,7 @@ function Validate()
 		Count++;
 	}
 
-	Log("END Validate(): "$Class);
+	Log("END Validate(): " $ Class);
 }
 
 // For sentinel only
@@ -501,7 +501,7 @@ function AppendItem(UWindowList NewElement)
 			{
 				// put at end of list
 				Node = Last;
-				Node.InsertItemAfter(NewElement, False);
+				Node.InsertItemAfter(NewElement, false);
 				Node.GraftRight(NewElement);
 				return;
 			}
@@ -517,7 +517,7 @@ function AppendItem(UWindowList NewElement)
 		}
 
 		Node = Self;
-		while (True)
+		while (true)
 		{
 			if (Node == Self)
 				Test = 1;
@@ -527,7 +527,7 @@ function AppendItem(UWindowList NewElement)
 			// special case for equality
 			if (Test == 0)
 			{
-				Node.InsertItemAfter(NewElement, False);
+				Node.InsertItemAfter(NewElement, false);
 				return;
 			}
 			else
@@ -543,7 +543,7 @@ function AppendItem(UWindowList NewElement)
 					while (Temp.Next != None && Temp.Next.ParentNode == None)
 						Temp = Temp.Next;
 
-					Temp.InsertItemAfter(NewElement, False);
+					Temp.InsertItemAfter(NewElement, false);
 					OldNode.GraftRight(NewElement);
 					return;
 				}
@@ -629,7 +629,7 @@ function AppendListCopy(UWindowList L)
 	if (L == None)
 		return;
 
-	for (L = L.Next;L != None; L = L.Next)
+	for (L = L.Next; L != None; L = L.Next)
 		CopyExistingListItem(L.Class, L);
 }
 

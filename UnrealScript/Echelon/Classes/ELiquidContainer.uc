@@ -52,27 +52,27 @@ function float GetHitLevel(vector hit_location)
 
 	hit_level = (hit_location.Z - box_zero_level) / box_height;
 
-	//Log("Location["$Location$"] min["$min$"] max["$max$"] h["$box_height$"] 0["$box_zero_level$"] hit_level["$hit_level$"]");
+	//Log("Location[" $ Location $ "] min[" $ min $ "] max[" $ max $ "] h[" $ box_height $ "] 0[" $ box_zero_level $ "] hit_level[" $ hit_level $ "]");
 
 	return hit_level;
 }
 
 function Destructed()
 {
-	local int i,j;
+	local int i, j;
 
-	//Log(self$" LC Destructed "$Spills.Length);
+	//Log(self $ " LC Destructed " $ Spills.Length);
 
 	Disable('LostChild');
 
 	// Kill all spills
 	for (i = 0; i < Spills.Length; i++)
 	{
-		//Log("0 explicitely destroying"@Spills[i].Spill@Spills[i].Spill.Owner);
+		//Log("0 explicitely destroying" @ Spills[i].Spill @ Spills[i].Spill.Owner);
 		Spills[i].Spill.PlaySound(Sound'Water.Stop_barrilFuelLeak', SLOT_SFX);
 		Spills[i].Spill.Destroy();
 	}
-	Spills.Remove(0,Spills.Length);
+	Spills.Remove(0, Spills.Length);
 
 	// make liquid disappear
 	for (i = 0; i < LiquidFlasks.Length; i++)
@@ -103,7 +103,7 @@ function Destroyed()
 	local int i;
 	for (i = 0; i < Volumes.Length; i++)
 		Volumes[i].Destroy();
-	Volumes.Remove(0,Volumes.Length);
+	Volumes.Remove(0, Volumes.Length);
 
 	Super.Destroyed();
 }
@@ -137,7 +137,7 @@ auto state s_Normal
 		local EVolumeTrigger	FlaskVolume;
 		local Actor				hitActor;
 
-		//log(self$" LC takes damage"@damage@DamageType);
+		//log(self $ " LC takes damage" @ damage @ DamageType);
 
 		// If damage comes from an explosion, destroy me!
 		// If damage comes from an Npc .. destroy me!
@@ -156,7 +156,7 @@ auto state s_Normal
 			HitLevel = GetHitLevel(HitLocation);
 			if (HitLevel <= LiquidLevelPct)
 			{
-				//Log("Adding a spill at drum "$HitLevel$"% and drum current "$LiquidLevel$"%");
+				//Log("Adding a spill at drum " $ HitLevel $ "% and drum current " $ LiquidLevel $ "%");
 
 				// Find spill rotation with Liquiddrum center
 				liquid_dir = Normal(HitNormal);
@@ -175,15 +175,15 @@ auto state s_Normal
 				if (FlaskEmitterClass != None)
 				{
 					LiquidRotation.Pitch -= 9000;
-					traceEnd = HitLocation + (Vect(500,0,0) >> LiquidRotation);
+					traceEnd = HitLocation + (Vect(500, 0, 0) >> LiquidRotation);
 					hitActor = Trace(traceHit, traceNormal, traceEnd, HitLocation, true);
 					if (hitActor == None)
-						Log("ERROR : Liquid container could not find a spot for the flask."@vsize(traceEnd - HitLocation));
+						Log("ERROR : Liquid container could not find a spot for the flask." @ vsize(traceEnd - HitLocation));
 
 					// be sure to put flask on level geometry
-					if (hitActor.bWorldGeometry && traceNormal == Vect(0,0,1))
+					if (hitActor.bWorldGeometry && traceNormal == Vect(0, 0, 1))
 					{
-						//Log("traceNormal"@traceNormal@" hitactor"@hitActor);
+						//Log("traceNormal" @ traceNormal @ " hitactor" @ hitActor);
 
 						LiquidFlasks.Length = LiquidFlasks.Length + 1;
 						LiquidFlasks[LiquidFlasks.Length - 1] = spawn(FlaskEmitterClass, self, , traceHit + traceNormal);
@@ -245,24 +245,24 @@ auto state s_Normal
 				Spills[i].IsDying = true;
 				Spills[i].Spill.GotoState('s_DyingSpill');
 
-				//Log("Spill["$i$"] dying at level="$Spills[i].Level$" and liquid="$LiquidLevel);
+				//Log("Spill[" $ i $ "] dying at level=" $ Spills[i].Level $ " and liquid=" $ LiquidLevel);
 
 				break;
 			}
 		}
-		//Log("LiquidLevel"@LiquidLevel);
+		//Log("LiquidLevel" @ LiquidLevel);
 	}
 
 	event LostChild(Actor Other)
 	{
 		local int i;
-		//Log(self@" LC lost child"@Other);
+		//Log(self @ " LC lost child" @ Other);
 		for (i = 0; i < Spills.Length; i++)
 		{
 			if (Spills[i].Spill == Other && Spills[i].IsDying)
 			{
-				//Log("In LostChild Spill["$i$"] destroyed "$Spills[i].IsDying);
-				Spills.Remove(i,1);
+				//Log("In LostChild Spill[" $ i $ "] destroyed " $ Spills[i].IsDying);
+				Spills.Remove(i, 1);
 				return;
 			}
 		}

@@ -14,14 +14,14 @@ function Trigger(actor Other, pawn EventInstigator, optional name InTag)
 function Bump(Actor Other, optional int Pill)
 {
 	if (bTurning && Other.bIsPawn)
-		Other.TakeDamage(EPawn(Other).Health, None, Other.Location, Vect(0,0,0), Vect(0,0,0), class'Crushed');
+		Other.TakeDamage(EPawn(Other).Health, None, Other.Location, Vect(0, 0, 0), Vect(0, 0, 0), class'Crushed');
 }
 
 function Tick(float DeltaTime)
 {
 	if (bTurning && RotationRate.Pitch < MaxSpeed)
 	{
-		RotationRate += DeltaSpeed * Rot(1,0,0) * DeltaTime;
+		RotationRate += DeltaSpeed * Rot(1, 0, 0) * DeltaTime;
 
 		Clamp(RotationRate.Pitch, 0, MaxSpeed);
 		Clamp(RotationRate.Yaw, 0, MaxSpeed);
@@ -29,7 +29,7 @@ function Tick(float DeltaTime)
 	}
 	else if (!bTurning && RotationRate.Pitch > 0)
 	{
-		RotationRate -= DeltaSpeed * Rot(1,0,0) * DeltaTime;
+		RotationRate -= DeltaSpeed * Rot(1, 0, 0) * DeltaTime;
 
 		Clamp(RotationRate.Pitch, 0, MaxSpeed);
 		Clamp(RotationRate.Yaw, 0, MaxSpeed);

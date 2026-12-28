@@ -113,7 +113,7 @@ state s_Jammed
 		// change camera look to reflect jamming
 		Style = STY_Translucent;
 
-		SetTimer(1,true);
+		SetTimer(1, true);
 	}
 
 	function EndState()
@@ -123,7 +123,7 @@ state s_Jammed
 
 	function Timer()
 	{
-		Spawn(class'EWallSpark', self, , location + (FRand() * Vect(10,8,5)));
+		Spawn(class'EWallSpark', self, , location + (FRand() * Vect(10, 8, 5)));
 	}
 }
 

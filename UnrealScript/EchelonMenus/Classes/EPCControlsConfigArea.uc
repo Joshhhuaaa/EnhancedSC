@@ -171,17 +171,17 @@ function InitOptionControls()
 	// MOVEMENT
 	// add items in display order
     AddLineItem();
-	AddTitleItem(Caps(Localize("Keys","Title_Move","Localization\\HUD")));
+	AddTitleItem(Caps(Localize("Keys", "Title_Move", "Localization\\HUD")));
     AddLineItem();
 
-	AddKeyItem(Localize("Keys","K_MoveForward","Localization\\HUD"),"MoveForward");
-	AddKeyItem(Localize("Keys","K_MoveBackward","Localization\\HUD"), "MoveBackward");
-    AddKeyItem(Localize("Keys","K_StrafeLeft","Localization\\HUD"),"StrafeLeft");
-	AddKeyItem(Localize("Keys","K_StrafeRight","Localization\\HUD"), "StrafeRight");
-    AddKeyItem(Localize("Keys","K_Duck","Localization\\HUD"),"Duck");
-	AddKeyItem(Localize("Keys","K_Accel","Localization\\HUD"), "IncSpeed");
-    AddKeyItem(Localize("Keys","K_Decell","Localization\\HUD"),"DecSpeed");
-    AddKeyItem(Localize("Keys","k_BackToWall","Localization\\HUD"),"BackToWall");
+	AddKeyItem(Localize("Keys", "K_MoveForward", "Localization\\HUD"), "MoveForward");
+	AddKeyItem(Localize("Keys", "K_MoveBackward", "Localization\\HUD"), "MoveBackward");
+    AddKeyItem(Localize("Keys", "K_StrafeLeft", "Localization\\HUD"), "StrafeLeft");
+	AddKeyItem(Localize("Keys", "K_StrafeRight", "Localization\\HUD"), "StrafeRight");
+    AddKeyItem(Localize("Keys", "K_Duck", "Localization\\HUD"), "Duck");
+	AddKeyItem(Localize("Keys", "K_Accel", "Localization\\HUD"), "IncSpeed");
+    AddKeyItem(Localize("Keys", "K_Decell", "Localization\\HUD"), "DecSpeed");
+    AddKeyItem(Localize("Keys", "k_BackToWall", "Localization\\HUD"), "BackToWall");
 
     //AddLineItem();
     AddCompactLineItem();
@@ -192,28 +192,28 @@ function InitOptionControls()
 
     // Actions
 	AddLineItem();
-	AddTitleItem(Caps(Localize("Keys","Title_Actions","Localization\\HUD")));
+	AddTitleItem(Caps(Localize("Keys", "Title_Actions", "Localization\\HUD")));
     AddLineItem();
 
-	AddKeyItem(Localize("Keys","K_Fire","Localization\\HUD"), "Fire");
-	AddKeyItem(Localize("Keys","K_AltFire","Localization\\HUD"), "AltFire");
-    AddKeyItem(Localize("Keys","K_ZoomToggle","Localization\\Enhanced"), "ZoomToggle");
-    //AddKeyItem(Localize("Keys","K_SwitchCam","Localization\\Enhanced"), "SwitchCam");
-    AddKeyItem(Localize("Keys","K_Scope","Localization\\HUD"), "Scope");
-    AddKeyItem(Localize("Keys","K_Jump","Localization\\HUD"), "Jump");
-    AddKeyItem(Localize("Keys","K_Interaction","Localization\\HUD"), "Interaction");
-    AddKeyItem(Localize("Keys","K_Reload","Localization\\HUD"), "ReloadGun");
-    AddKeyItem(Localize("Keys","K_SwitchROF","Localization\\HUD"), "SwitchROF");
-    AddKeyItem(Localize("Keys","K_ResetCamera","Localization\\HUD"), "ResetCamera");
-    AddKeyItem(Localize("Keys","K_Whistle","Localization\\Enhanced"), "Whistle");
-    AddKeyItem(Localize("Keys","K_QuickSave","Localization\\HUD"), "QuickSave");
-	AddKeyItem(Localize("Keys","K_QuickLoad","Localization\\HUD"), "QuickLoad");
-    AddKeyItem(Localize("Keys","K_NightVision","Localization\\HUD"), "DPadLeft");
-    AddKeyItem(Localize("Keys","K_HeatVision","Localization\\HUD"), "DPadRight");
-    AddKeyItem(Localize("Keys","K_Pause","Localization\\HUD"), "Pause");
-    AddKeyItem(Localize("Keys","K_ToggleHUD","Localization\\Enhanced"), "ToggleHUD");
-    AddKeyItem(Localize("Keys","K_PlayerStats","Localization\\Enhanced"), "PlayerStats");
-    AddKeyItem(Localize("Keys","K_Achievements","Localization\\Enhanced"), "Achievements");
+	AddKeyItem(Localize("Keys", "K_Fire", "Localization\\HUD"), "Fire");
+	AddKeyItem(Localize("Keys", "K_AltFire", "Localization\\HUD"), "AltFire");
+    AddKeyItem(Localize("Keys", "K_ZoomToggle", "Localization\\Enhanced"), "ZoomToggle");
+    //AddKeyItem(Localize("Keys", "K_SwitchCam", "Localization\\Enhanced"), "SwitchCam");
+    AddKeyItem(Localize("Keys", "K_Scope", "Localization\\HUD"), "Scope");
+    AddKeyItem(Localize("Keys", "K_Jump", "Localization\\HUD"), "Jump");
+    AddKeyItem(Localize("Keys", "K_Interaction", "Localization\\HUD"), "Interaction");
+    AddKeyItem(Localize("Keys", "K_Reload", "Localization\\HUD"), "ReloadGun");
+    AddKeyItem(Localize("Keys", "K_SwitchROF", "Localization\\HUD"), "SwitchROF");
+    AddKeyItem(Localize("Keys", "K_ResetCamera", "Localization\\HUD"), "ResetCamera");
+    AddKeyItem(Localize("Keys", "K_Whistle", "Localization\\Enhanced"), "Whistle");
+    AddKeyItem(Localize("Keys", "K_QuickSave", "Localization\\HUD"), "QuickSave");
+	AddKeyItem(Localize("Keys", "K_QuickLoad", "Localization\\HUD"), "QuickLoad");
+    AddKeyItem(Localize("Keys", "K_NightVision", "Localization\\HUD"), "DPadLeft");
+    AddKeyItem(Localize("Keys", "K_HeatVision", "Localization\\HUD"), "DPadRight");
+    AddKeyItem(Localize("Keys", "K_Pause", "Localization\\HUD"), "Pause");
+    AddKeyItem(Localize("Keys", "K_ToggleHUD", "Localization\\Enhanced"), "ToggleHUD");
+    AddKeyItem(Localize("Keys", "K_PlayerStats", "Localization\\Enhanced"), "PlayerStats");
+    AddKeyItem(Localize("Keys", "K_Achievements", "Localization\\Enhanced"), "Achievements");
 
     //AddLineItem();
     AddCompactLineItem();
@@ -224,13 +224,13 @@ function InitOptionControls()
 
     // Gadgets
 	AddLineItem();
-	AddTitleItem(Caps(Localize("Keys","Title_Inventory","Localization\\HUD")));
+	AddTitleItem(Caps(Localize("Keys", "Title_Inventory", "Localization\\HUD")));
     AddLineItem();
 
-	AddKeyItem(Localize("Keys","K_QuickInventory","Localization\\HUD"), "QuickInventory");
-    AddKeyItem(Localize("Keys","K_PreviousGadget","Localization\\Enhanced"), "PreviousGadget");
-    AddKeyItem(Localize("Keys","K_NextGadget","Localization\\Enhanced"), "NextGadget");
-    //AddKeyItem(Localize("Keys","K_FullInventory","Localization\\HUD"), "FullInventory");
+	AddKeyItem(Localize("Keys", "K_QuickInventory", "Localization\\HUD"), "QuickInventory");
+    AddKeyItem(Localize("Keys", "K_PreviousGadget", "Localization\\Enhanced"), "PreviousGadget");
+    AddKeyItem(Localize("Keys", "K_NextGadget", "Localization\\Enhanced"), "NextGadget");
+    //AddKeyItem(Localize("Keys", "K_FullInventory", "Localization\\HUD"), "FullInventory");
 
     //AddLineItem();
     AddCompactLineItem();
@@ -239,7 +239,7 @@ function InitOptionControls()
 
     // Mouse
     AddLineItem();
-	AddTitleItem(Caps(Localize("HUD","MOUSE","Localization\\HUD")));
+	AddTitleItem(Caps(Localize("HUD", "MOUSE", "Localization\\HUD")));
     AddLineItem();
 
     AddControls();
@@ -248,7 +248,7 @@ function InitOptionControls()
 
     // Controller
     AddLineItem();
-	AddTitleItem(Caps(Localize("Controls","Controller","Localization\\Enhanced")));
+	AddTitleItem(Caps(Localize("Controls", "Controller", "Localization\\Enhanced")));
     AddLineItem();
 
     AddInputModeControls();
@@ -322,7 +322,7 @@ function SaveOptions()
     EPC.eGame.bBackgroundInput = m_bBackgroundInput.m_bSelected;
 
     // Reset all m_bDrawFlipped's
-    for (ListItem = m_ListBox.Items.Next; ListItem != None ; ListItem = ListItem.Next)
+    for (ListItem = m_ListBox.Items.Next; ListItem != None; ListItem = ListItem.Next)
 	{
 		EPCOptionsKeyListBoxItem(ListItem).m_bDrawFlipped = false;
 	}
@@ -414,7 +414,7 @@ function ResetToDefault()
     local int i;
 
     // Reset all m_bDrawFlipped's
-    for (ListItem = m_ListBox.Items.Next; ListItem != None ; ListItem = ListItem.Next)
+    for (ListItem = m_ListBox.Items.Next; ListItem != None; ListItem = ListItem.Next)
 	{
 		EPCOptionsKeyListBoxItem(ListItem).m_bDrawFlipped = false;
 	}
@@ -459,7 +459,7 @@ function AddFireEquipControls()
     local EPCOptionsKeyListBoxItem NewItem;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption = Localize("HUD","FIRETODRAWGUN","Localization\\HUD");
+    NewItem.Caption = Localize("HUD", "FIRETODRAWGUN", "Localization\\HUD");
     NewItem.m_bIsNotSelectable = true;
 
     m_FireEquipGun = EPCCheckBox(CreateControl(class'EPCCheckBox', 0, 0, 20, 18, self));
@@ -479,7 +479,7 @@ function AddInitialSpeedControls()
     local EPCOptionsKeyListBoxItem NewItem;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption = Localize("Controls","InitialSpeed","Localization\\Enhanced");
+    NewItem.Caption = Localize("Controls", "InitialSpeed", "Localization\\Enhanced");
     NewItem.m_bIsNotSelectable = true;
 
     m_InitialSpeedScroll = EPCHScrollBar(CreateControl(class'EPCHScrollBar', 0, 0, 150, LookAndFeel.Size_HScrollbarHeight, self));
@@ -531,7 +531,7 @@ function AddControllerSensitivityControls()
     local EPCOptionsKeyListBoxItem NewItem;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption = Localize("Controls","ControllerSensitivity","Localization\\Enhanced");
+    NewItem.Caption = Localize("Controls", "ControllerSensitivity", "Localization\\Enhanced");
     NewItem.m_bIsNotSelectable = true;
 
     m_ControllerSensitivityScroll = EPCHScrollBar(CreateControl(class'EPCHScrollBar', 0, 0, 150, LookAndFeel.Size_HScrollbarHeight, self));
@@ -560,15 +560,15 @@ function AddInputModeControls()
     local EPCOptionsKeyListBoxItem NewItem;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption = Localize("Controls","InputMode","Localization\\Enhanced");
+    NewItem.Caption = Localize("Controls", "InputMode", "Localization\\Enhanced");
     NewItem.m_bIsNotSelectable = true;
 
     m_InputMode = EPCComboControl(CreateControl(class'EPCComboControl', 265, 105, 150, 18, self));
     m_InputMode.SetFont(F_Normal);
-	m_InputMode.SetEditable(False);
-    m_InputMode.AddItem(Localize("Controls","IM_Automatic","Localization\\Enhanced"));
-	m_InputMode.AddItem(Localize("Controls","IM_Keyboard","Localization\\Enhanced"));
-    m_InputMode.AddItem(Localize("Controls","IM_Controller","Localization\\Enhanced"));
+	m_InputMode.SetEditable(false);
+    m_InputMode.AddItem(Localize("Controls", "IM_Automatic", "Localization\\Enhanced"));
+	m_InputMode.AddItem(Localize("Controls", "IM_Keyboard", "Localization\\Enhanced"));
+    m_InputMode.AddItem(Localize("Controls", "IM_Controller", "Localization\\Enhanced"));
 	m_InputMode.SetSelectedIndex(0);
 
     NewItem.m_Control = m_InputMode;
@@ -587,16 +587,16 @@ function AddControllerSchemeControlsWithInfo()
     local string InfoText;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption = Localize("Controls","ControllerScheme","Localization\\Enhanced");
+    NewItem.Caption = Localize("Controls", "ControllerScheme", "Localization\\Enhanced");
     NewItem.m_bIsNotSelectable = true;
 
     m_ControllerScheme = EPCComboControl(CreateControl(class'EPCComboControl', 265, 105, 150, 18, self));
     m_ControllerScheme.SetFont(F_Normal);
-	m_ControllerScheme.SetEditable(False);
-    m_ControllerScheme.AddItem(Localize("Controls","CS_Default","Localization\\Enhanced"));
-	m_ControllerScheme.AddItem(Localize("Controls","CS_Xbox","Localization\\Enhanced"));
-    m_ControllerScheme.AddItem(Localize("Controls","CS_PlayStation","Localization\\Enhanced"));
-    m_ControllerScheme.AddItem(Localize("Controls","CS_User","Localization\\Enhanced"));
+	m_ControllerScheme.SetEditable(false);
+    m_ControllerScheme.AddItem(Localize("Controls", "CS_Default", "Localization\\Enhanced"));
+	m_ControllerScheme.AddItem(Localize("Controls", "CS_Xbox", "Localization\\Enhanced"));
+    m_ControllerScheme.AddItem(Localize("Controls", "CS_PlayStation", "Localization\\Enhanced"));
+    m_ControllerScheme.AddItem(Localize("Controls", "CS_User", "Localization\\Enhanced"));
 	m_ControllerScheme.SetSelectedIndex(0);
 
     NewItem.m_Control = m_ControllerScheme;
@@ -633,16 +633,16 @@ function AddControllerIconControls()
     local EPCOptionsKeyListBoxItem NewItem;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption	= Localize("Controls","ControllerIcon","Localization\\Enhanced");
+    NewItem.Caption	= Localize("Controls", "ControllerIcon", "Localization\\Enhanced");
     NewItem.m_bIsNotSelectable = true;
 
     m_ControllerIcon = EPCComboControl(CreateControl(class'EPCComboControl', 265, 105, 150, 18, self));
     m_ControllerIcon.SetFont(F_Normal);
-    m_ControllerIcon.SetEditable(False);
-    m_ControllerIcon.AddItem(Localize("Controls","CI_Xbox","Localization\\Enhanced"));
-    m_ControllerIcon.AddItem(Localize("Controls","CI_PlayStation","Localization\\Enhanced"));
-    m_ControllerIcon.AddItem(Localize("Controls","CI_GameCube","Localization\\Enhanced"));
-    m_ControllerIcon.AddItem(Localize("Controls","CI_None","Localization\\Enhanced"));
+    m_ControllerIcon.SetEditable(false);
+    m_ControllerIcon.AddItem(Localize("Controls", "CI_Xbox", "Localization\\Enhanced"));
+    m_ControllerIcon.AddItem(Localize("Controls", "CI_PlayStation", "Localization\\Enhanced"));
+    m_ControllerIcon.AddItem(Localize("Controls", "CI_GameCube", "Localization\\Enhanced"));
+    m_ControllerIcon.AddItem(Localize("Controls", "CI_None", "Localization\\Enhanced"));
     m_ControllerIcon.SetSelectedIndex(0);
 
     NewItem.m_Control = m_ControllerIcon;
@@ -660,7 +660,7 @@ function AddControllerBindItems()
 
     AddLineItem();
     m_BindItems[m_BindItems.Length] = EPCOptionsKeyListBoxItem(m_ListBox.Items.Last);
-    AddTitleItem(Caps(Localize("Controls","ControllerBindings","Localization\\Enhanced")));
+    AddTitleItem(Caps(Localize("Controls", "ControllerBindings", "Localization\\Enhanced")));
     m_BindItems[m_BindItems.Length] = EPCOptionsKeyListBoxItem(m_ListBox.Items.Last);
     AddLineItem();
     m_BindItems[m_BindItems.Length] = EPCOptionsKeyListBoxItem(m_ListBox.Items.Last);
@@ -686,22 +686,22 @@ function string GetBindRoleCaption(string Role)
 {
     switch (Role)
     {
-        case "Interaction":    return Localize("Keys","K_Interaction","Localization\\HUD") @ "/" @ Localize("Keys","K_Reload","Localization\\HUD");
-        case "Duck":           return Localize("Keys","K_Duck","Localization\\HUD");
-        case "Scope":          return Localize("Keys","K_Scope","Localization\\HUD");
-        case "Jump":           return Localize("Keys","K_Jump","Localization\\HUD");
-        case "Whistle":        return Localize("Keys","K_Whistle","Localization\\Enhanced");
-        case "QuickInventory": return Localize("Keys","K_QuickInventory","Localization\\HUD");
-        case "AltFire":        return Localize("Keys","K_AltFire","Localization\\HUD");
-        case "Fire":           return Localize("Keys","K_Fire","Localization\\HUD");
-        case "PlayerStats":    return Localize("Keys","K_PlayerStats","Localization\\Enhanced");
-        case "FullInventory":  return Localize("Keys","K_FullInventory","Localization\\HUD");
-        case "BackToWall":     return Localize("Keys","k_BackToWall","Localization\\HUD") @ "/" @ Localize("Keys","K_SwitchROF","Localization\\HUD");
-        case "ResetCamera":    return Localize("Keys","K_ZoomToggle","Localization\\Enhanced");
-        case "DPadUp":         return Localize("Keys","K_PreviousGadget","Localization\\Enhanced");
-        case "DPadDown":       return Localize("Keys","K_NextGadget","Localization\\Enhanced");
-        case "DPadLeft":       return Localize("Keys","K_NightVision","Localization\\HUD");
-        case "DPadRight":      return Localize("Keys","K_HeatVision","Localization\\HUD");
+        case "Interaction":    return Localize("Keys", "K_Interaction", "Localization\\HUD") @ "/" @ Localize("Keys", "K_Reload", "Localization\\HUD");
+        case "Duck":           return Localize("Keys", "K_Duck", "Localization\\HUD");
+        case "Scope":          return Localize("Keys", "K_Scope", "Localization\\HUD");
+        case "Jump":           return Localize("Keys", "K_Jump", "Localization\\HUD");
+        case "Whistle":        return Localize("Keys", "K_Whistle", "Localization\\Enhanced");
+        case "QuickInventory": return Localize("Keys", "K_QuickInventory", "Localization\\HUD");
+        case "AltFire":        return Localize("Keys", "K_AltFire", "Localization\\HUD");
+        case "Fire":           return Localize("Keys", "K_Fire", "Localization\\HUD");
+        case "PlayerStats":    return Localize("Keys", "K_PlayerStats", "Localization\\Enhanced");
+        case "FullInventory":  return Localize("Keys", "K_FullInventory", "Localization\\HUD");
+        case "BackToWall":     return Localize("Keys", "k_BackToWall", "Localization\\HUD") @ "/" @ Localize("Keys", "K_SwitchROF", "Localization\\HUD");
+        case "ResetCamera":    return Localize("Keys", "K_ZoomToggle", "Localization\\Enhanced");
+        case "DPadUp":         return Localize("Keys", "K_PreviousGadget", "Localization\\Enhanced");
+        case "DPadDown":       return Localize("Keys", "K_NextGadget", "Localization\\Enhanced");
+        case "DPadLeft":       return Localize("Keys", "K_NightVision", "Localization\\HUD");
+        case "DPadRight":      return Localize("Keys", "K_HeatVision", "Localization\\HUD");
     }
     return Role;
 }
@@ -798,7 +798,7 @@ function SelectBindRow(int Row)
 function StartJoyCapture(int Row)
 {
     m_CaptureRow = Row;
-    m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Controls","MapButtonTitle","Localization\\Enhanced"), Localize("Controls","MapButtonMessage","Localization\\Enhanced"), MB_Cancel, MR_Cancel, MR_None, true);
+    m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("Controls", "MapButtonTitle", "Localization\\Enhanced"), Localize("Controls", "MapButtonMessage", "Localization\\Enhanced"), MB_Cancel, MR_Cancel, MR_None, true);
 
     // Joshua - Every controller button binds, so Cancel is only for the mouse and never shown as the controller's selection
     m_MessageBox.m_selectedButton = -1;
@@ -832,7 +832,7 @@ function AddControls()
     local EPCOptionsKeyListBoxItem NewItem;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption			        = Localize("HUD","INVERTMOUSE","Localization\\HUD");
+    NewItem.Caption			        = Localize("HUD", "INVERTMOUSE", "Localization\\HUD");
     NewItem.m_bIsNotSelectable  = true;
 
     m_InvertMouseButton = EPCCheckBox(CreateControl(class'EPCCheckBox', 0, 0, 20, 18, self));
@@ -843,7 +843,7 @@ function AddControls()
     m_ListBox.m_Controls[m_ListBox.m_Controls.Length] = m_InvertMouseButton;
 
     NewItem = EPCOptionsKeyListBoxItem(m_ListBox.Items.Append(m_ListBox.ListClass));
-    NewItem.Caption			        = Localize("HUD","MOUSESENSITIVITY","Localization\\HUD");
+    NewItem.Caption			        = Localize("HUD", "MOUSESENSITIVITY", "Localization\\HUD");
     NewItem.m_bIsNotSelectable  = true;
 
     m_MouseSensitivityScroll   = EPCHScrollBar(CreateControl(class'EPCHScrollBar', 0, 0, 150, LookAndFeel.Size_HScrollbarHeight, self));
@@ -890,7 +890,7 @@ function RefreshKeyList(bool bKeysOnly) // MClarke - Patch 1 Beta 2 - Added bool
 
     EPC = EPlayerController(GetPlayerOwner());
 
-	for (ListItem = m_ListBox.Items.Next; ListItem != None ; ListItem = ListItem.Next)
+	for (ListItem = m_ListBox.Items.Next; ListItem != None; ListItem = ListItem.Next)
 	{
 		if (!EPCOptionsKeyListBoxItem(ListItem).m_bIsNotSelectable)
         {
@@ -904,7 +904,7 @@ function RefreshKeyList(bool bKeysOnly) // MClarke - Patch 1 Beta 2 - Added bool
     {
         GO = class'Actor'.static.GetGameOptions();
 
-        m_MouseSensitivityScroll.Pos = Clamp(GO.MouseSensitivity, 1,100);
+        m_MouseSensitivityScroll.Pos = Clamp(GO.MouseSensitivity, 1, 100);
 
         // Joshua - Update value label for mouse sensitivity scrollbar
         if (m_LMouseSensitivityValue != None)
@@ -912,7 +912,7 @@ function RefreshKeyList(bool bKeysOnly) // MClarke - Patch 1 Beta 2 - Added bool
 
         m_InvertMouseButton.m_bSelected = GO.InvertMouse;
 	    m_FireEquipGun.m_bSelected = GO.FireEquipGun;
-        m_InitialSpeedScroll.Pos = Clamp(EPC.eGame.m_defautSpeed, 1,6);
+        m_InitialSpeedScroll.Pos = Clamp(EPC.eGame.m_defautSpeed, 1, 6);
         // Joshua - Update value label for initial speed scrollbar
         if (m_LInitialSpeedValue != None)
             m_LInitialSpeedValue.SetLabelText(string(int(m_InitialSpeedScroll.Pos)), TXT_LEFT);
@@ -927,9 +927,9 @@ function RefreshKeyList(bool bKeysOnly) // MClarke - Patch 1 Beta 2 - Added bool
         // Joshua - Update value label for controller sensitivity scrollbar
         if (m_LControllerSensitivityValue != None)
             m_LControllerSensitivityValue.SetLabelText(string(int(m_ControllerSensitivityScroll.Pos)), TXT_LEFT);
-        m_InputMode.SetSelectedIndex(Clamp(EPC.InputMode,0,m_InputMode.List.Items.Count()));
-        m_ControllerScheme.SetSelectedIndex(Clamp(EPC.ControllerScheme,0,m_ControllerScheme.List.Items.Count()));
-        m_ControllerIcon.SetSelectedIndex(Clamp(EPC.ControllerIcon,0,m_ControllerScheme.List.Items.Count()));
+        m_InputMode.SetSelectedIndex(Clamp(EPC.InputMode, 0, m_InputMode.List.Items.Count()));
+        m_ControllerScheme.SetSelectedIndex(Clamp(EPC.ControllerScheme, 0, m_ControllerScheme.List.Items.Count()));
+        m_ControllerIcon.SetSelectedIndex(Clamp(EPC.ControllerIcon, 0, m_ControllerScheme.List.Items.Count()));
         m_bEnableRumble.m_bSelected = EPC.eGame.bEnableRumble;
         m_bBackgroundInput.m_bSelected = EPC.eGame.bBackgroundInput;
     }
@@ -1008,7 +1008,7 @@ function KeyPressed(int Key)
         return;
     }
 
-    KeyOld =GetPlayerOwner().GetKey(EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, m_ListBox.m_bDoingAltMapping);
+    KeyOld = GetPlayerOwner().GetKey(EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, m_ListBox.m_bDoingAltMapping);
     OtherKey = GetPlayerOwner().GetKey(EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, !m_ListBox.m_bDoingAltMapping);
 	szKeyToReplace = GetPlayerOwner().GetEnumName(KeyOld);
 
@@ -1024,7 +1024,7 @@ function KeyPressed(int Key)
         EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_bDrawFlipped = EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_bDrawFlipped;
     }
 
-	GetPlayerOwner().SetKey(szKeyName@ EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, szKeyToReplace);
+	GetPlayerOwner().SetKey(szKeyName @ EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_szActionKey, szKeyToReplace);
 
     // MClarke - Patch 1 Beta 2 - Added true parameter
     RefreshKeyList(true);
@@ -1173,7 +1173,7 @@ function Notify(UWindowDialogControl C, byte E)
             m_ListBox.m_bDoingAltMapping = EPCOptionsKeyListBoxItem(m_ListBox.SelectedItem).m_bDrawFlipped;
         }
 
-        m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS","MAPKEYTITLE","Localization\\HUD"), Localize("OPTIONS","MAPKEYMESSAGE","Localization\\HUD"), MB_Cancel, MR_Cancel, MR_None, true);
+        m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS", "MAPKEYTITLE", "Localization\\HUD"), Localize("OPTIONS", "MAPKEYMESSAGE", "Localization\\HUD"), MB_Cancel, MR_Cancel, MR_None, true);
     }
     else if (E == DE_Click && C == m_InvertMouseButton)
     {

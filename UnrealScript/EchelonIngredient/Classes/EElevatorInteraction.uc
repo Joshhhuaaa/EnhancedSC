@@ -11,7 +11,7 @@ function InitInteract(Controller Instigator)
 {
 	Panel = EElevatorPanel(Owner);
 	if (Panel == None)
-		Log("ERROR: problem with EElevatorInteraction owner "$Owner);
+		Log("ERROR: problem with EElevatorInteraction owner " $ Owner);
 
 	if (Panel.bPowered)
 	{
@@ -59,7 +59,7 @@ function SetInteractLocation(Pawn InteractPawn)
         }
 
 		InteractEPawn.m_locationStart	= InteractEPawn.Location;
-		InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+		InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 		InteractEPawn.m_locationEnd		= MovePos;
 		InteractEPawn.m_orientationEnd	= Rotator(-X);
 	}
@@ -87,19 +87,19 @@ function KeyEvent(String Key, EInputAction Action, float Delta, optional bool bA
 	{
 		switch (Key)
 		{
-		case "AnalogUp" :
-		case "MoveForward" :
+		case "AnalogUp":
+		case "MoveForward":
 			if (Panel.SelectedButton < Panel.KeyButtons.Length - 1)
 				Panel.SelectedButton++;
 			break;
 
-		case "AnalogDown" :
-		case "MoveBackward" :
+		case "AnalogDown":
+		case "MoveBackward":
 			if (Panel.SelectedButton > 0)
 				Panel.SelectedButton--;
 			break;
 
-		case "Interaction" :
+		case "Interaction":
 			if (!EPC.eGame.bUseController) // Joshua - Adding controller support for elevators
 				if (bAuto)
 					Panel.KeyPushed();
@@ -107,7 +107,7 @@ function KeyEvent(String Key, EInputAction Action, float Delta, optional bool bA
 				Panel.KeyPushed();
 			break;
 
-		case "Fire" :
+		case "Fire":
 			PostInteract(InteractionController);
 			break;
 		}

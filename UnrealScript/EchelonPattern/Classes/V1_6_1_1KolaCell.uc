@@ -19,17 +19,17 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BigDoorInOpen =" @ BigDoorInOpen $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BigDoorOutOpen =" @ BigDoorOutOpen $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FirstLazer =" @ FirstLazer $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KillObj =" @ KillObj $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Lazerz =" @ Lazerz $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PCObj =" @ PCObj $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PreServerLazer =" @ PreServerLazer $ "LINE_BREAK" ;
-    strOutput = strOutput @ "RetinalObj =" @ RetinalObj $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ServerDoorClosed =" @ ServerDoorClosed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ServerObj =" @ ServerObj $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SweepCancel =" @ SweepCancel $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BigDoorInOpen =" @ BigDoorInOpen $ "LINE_BREAK";
+    strOutput = strOutput @ "BigDoorOutOpen =" @ BigDoorOutOpen $ "LINE_BREAK";
+    strOutput = strOutput @ "FirstLazer =" @ FirstLazer $ "LINE_BREAK";
+    strOutput = strOutput @ "KillObj =" @ KillObj $ "LINE_BREAK";
+    strOutput = strOutput @ "Lazerz =" @ Lazerz $ "LINE_BREAK";
+    strOutput = strOutput @ "PCObj =" @ PCObj $ "LINE_BREAK";
+    strOutput = strOutput @ "PreServerLazer =" @ PreServerLazer $ "LINE_BREAK";
+    strOutput = strOutput @ "RetinalObj =" @ RetinalObj $ "LINE_BREAK";
+    strOutput = strOutput @ "ServerDoorClosed =" @ ServerDoorClosed $ "LINE_BREAK";
+    strOutput = strOutput @ "ServerObj =" @ ServerObj $ "LINE_BREAK";
+    strOutput = strOutput @ "SweepCancel =" @ SweepCancel $ "LINE_BREAK";
 
     return strOutput;
 }

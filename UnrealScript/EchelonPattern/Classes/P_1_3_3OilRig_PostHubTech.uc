@@ -18,7 +18,7 @@ var int Trippin;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -34,16 +34,16 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BlahDoor =" @ BlahDoor $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FireComplete =" @ FireComplete $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HallCrash =" @ HallCrash $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HubWindow =" @ HubWindow $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LaptopAcquired =" @ LaptopAcquired $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PathSelected =" @ PathSelected $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpecialDoor =" @ SpecialDoor $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Teased =" @ Teased $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TechRanAlready =" @ TechRanAlready $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Trippin =" @ Trippin $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BlahDoor =" @ BlahDoor $ "LINE_BREAK";
+    strOutput = strOutput @ "FireComplete =" @ FireComplete $ "LINE_BREAK";
+    strOutput = strOutput @ "HallCrash =" @ HallCrash $ "LINE_BREAK";
+    strOutput = strOutput @ "HubWindow =" @ HubWindow $ "LINE_BREAK";
+    strOutput = strOutput @ "LaptopAcquired =" @ LaptopAcquired $ "LINE_BREAK";
+    strOutput = strOutput @ "PathSelected =" @ PathSelected $ "LINE_BREAK";
+    strOutput = strOutput @ "SpecialDoor =" @ SpecialDoor $ "LINE_BREAK";
+    strOutput = strOutput @ "Teased =" @ Teased $ "LINE_BREAK";
+    strOutput = strOutput @ "TechRanAlready =" @ TechRanAlready $ "LINE_BREAK";
+    strOutput = strOutput @ "Trippin =" @ Trippin $ "LINE_BREAK";
 
     return strOutput;
 }

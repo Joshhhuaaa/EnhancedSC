@@ -15,7 +15,7 @@ var int TunnelDone;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -46,11 +46,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CanGoDefault =" @ CanGoDefault $ "LINE_BREAK" ;
-    strOutput = strOutput @ "IndoorStarted =" @ IndoorStarted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LoopingAttack =" @ LoopingAttack $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OutsideStarted =" @ OutsideStarted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TunnelDone =" @ TunnelDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CanGoDefault =" @ CanGoDefault $ "LINE_BREAK";
+    strOutput = strOutput @ "IndoorStarted =" @ IndoorStarted $ "LINE_BREAK";
+    strOutput = strOutput @ "LoopingAttack =" @ LoopingAttack $ "LINE_BREAK";
+    strOutput = strOutput @ "OutsideStarted =" @ OutsideStarted $ "LINE_BREAK";
+    strOutput = strOutput @ "TunnelDone =" @ TunnelDone $ "LINE_BREAK";
 
     return strOutput;
 }

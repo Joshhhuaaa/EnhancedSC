@@ -128,11 +128,11 @@ event Touch(Actor Other)
 //------------------------------------------------------------------------
 function TurnOff(EChangeType _Type, optional Pawn EventInstigator)
 {
-	//Log(self@LightBrightness@InitialLightBrightness@InitialLightBrightness/NbControllers@LightBrightness-InitialLightBrightness/NbControllers);
+	//Log(self @ LightBrightness @ InitialLightBrightness @ InitialLightBrightness / NbControllers @ LightBrightness - InitialLightBrightness / NbControllers);
 	/*
-	if (NbControllers > 1 && LightBrightness-InitialLightBrightness/NbControllers > 0)
+	if (NbControllers > 1 && LightBrightness - InitialLightBrightness / NbControllers > 0)
 	{
-		LightBrightness		= LightBrightness-InitialLightBrightness/NbControllers;
+		LightBrightness		= LightBrightness - InitialLightBrightness / NbControllers;
 		LastTimeChange		= Level.TimeSeconds;
 	}
 	else if (LightType != LT_None)
@@ -150,7 +150,7 @@ function TurnOff(EChangeType _Type, optional Pawn EventInstigator)
 	if (_Type == CHANGE_LightShotOut && Nbcontrollers <= 1)
 		GotoState('s_Destrocuted');
 	*/
-	Log("Shadow projector: " $ self $" Turned OFF, owner is " $ owner $ ", nbControllers==" $ Nbcontrollers);
+	Log("Shadow projector: " $ self $ " Turned OFF, owner is " $ owner $ ", nbControllers==" $ Nbcontrollers);
 
 	InitialLightType = LightType;
 	LightType = LT_None;
@@ -174,7 +174,7 @@ function TurnOn(optional EChangeType _Type, optional Pawn EventInstigator)
 	/*
 	if (LightBrightness != InitialLightBrightness && NbControllers > 1)
 	{
-		LightBrightness		= Min(LightBrightness+InitialLightBrightness/NbControllers, InitialLightBrightness);
+		LightBrightness		= Min(LightBrightness + InitialLightBrightness / NbControllers, InitialLightBrightness);
 		UsesSpotLightBeam	= InitialUsesBeam;
 		LastTimeChange		= Level.TimeSeconds;
 	}
@@ -190,7 +190,7 @@ function TurnOn(optional EChangeType _Type, optional Pawn EventInstigator)
 		Level.AddChange(self, _Type);
     }
 	*/
-    Log("Shadow projector: " $ self $" Turned ON, owner is " $ owner $ ", nbControllers==" $ Nbcontrollers $ ", going back to initial light type " $ InitialLightType);
+    Log("Shadow projector: " $ self $ " Turned ON, owner is " $ owner $ ", nbControllers==" $ Nbcontrollers $ ", going back to initial light type " $ InitialLightType);
 	if (DisableIfOppositeShadowMode == false)
 	{
 		LightType = InitialLightType;
@@ -208,15 +208,15 @@ function TurnOn(optional EChangeType _Type, optional Pawn EventInstigator)
 //------------------------------------------------------------------------
 function Trigger(actor Other, pawn EventInstigator, optional name InTag)
 {
-	//log(self$" gets triggered by "@Other);
+	//log(self $ " gets triggered by " @ Other);
 	switch (Other.GetStateName())
 	{
-	case 's_On' :
+	case 's_On':
 		TurnOn(CHANGE_LightTurnedOff, EventInstigator);
 		break;
 
-	case 's_Off' :
-		TurnOff(CHANGE_LightTurnedOff,EventInstigator);
+	case 's_Off':
+		TurnOff(CHANGE_LightTurnedOff, EventInstigator);
 		break;
 	}
 }

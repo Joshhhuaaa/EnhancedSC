@@ -27,13 +27,13 @@ function ShowGoals(Bool _ShoGoals)
     if (_ShoGoals)
     {
         m_INoteCurScroll = m_ScrollBar.Pos;
-        m_ScrollBar.SetRange(0, m_IGoalNbScroll,1);
+        m_ScrollBar.SetRange(0, m_IGoalNbScroll, 1);
         m_ScrollBar.Pos = m_IGoalCurScroll;
     }
     else
     {
         m_IGoalCurScroll = m_ScrollBar.Pos;
-        m_ScrollBar.SetRange(0, m_INoteNbScroll,1);
+        m_ScrollBar.SetRange(0, m_INoteNbScroll, 1);
         m_ScrollBar.Pos = m_INoteCurScroll;
     }
 }
@@ -42,13 +42,13 @@ function ShowGoals(Bool _ShoGoals)
 function MouseWheelDown(FLOAT X, FLOAT Y)
 {
     if (m_ScrollBar != None)
-	    m_ScrollBar.MouseWheelDown(X,Y);
+	    m_ScrollBar.MouseWheelDown(X, Y);
 }
 
 function MouseWheelUp(FLOAT X, FLOAT Y)
 {
     if (m_ScrollBar != None)
-        m_ScrollBar.MouseWheelUp(X,Y);
+        m_ScrollBar.MouseWheelUp(X, Y);
 
 }
 

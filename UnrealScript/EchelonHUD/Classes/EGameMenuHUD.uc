@@ -168,7 +168,7 @@ native(2335) final function Tick_s_MissionComplete(float DeltaTime);
 function PostBeginPlay()
 {
     Super.PostBeginPlay();
-    GameMainMenuHUD = spawn(class'EGameMainMenuHUD',self);
+    GameMainMenuHUD = spawn(class'EGameMainMenuHUD', self);
 
     EpcInventory = Epc.ePawn.FullInventory;
 	if (EpcInventory == None)
@@ -480,11 +480,20 @@ event OwnerGotoStateSafe(name newState)
 
 state s_QuickSave
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_QuickSave(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_QuickSave(Key, Action, Delta);
+    }
 
-	function PostRender(ECanvas Canvas)	{PostRender_s_QuickSave(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_QuickSave(Canvas);
+	}
 
-    function BeginState() {BeginState_s_QuickSave();}
+    function BeginState()
+    {
+        BeginState_s_QuickSave();
+    }
 }
 
 /*=============================================================================
@@ -493,11 +502,20 @@ state s_QuickSave
 
 state s_QuickLoad
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_QuickLoad(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_QuickLoad(Key, Action, Delta);
+    }
 
-	function PostRender(ECanvas Canvas)	{PostRender_s_QuickLoad(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_QuickLoad(Canvas);
+	}
 
-    function BeginState() {BeginState_s_QuickLoad();}
+    function BeginState()
+    {
+        BeginState_s_QuickLoad();
+    }
 }
 
 
@@ -522,11 +540,20 @@ auto state s_Inventory
 =============================================================================*/
 state s_GameInfo
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_GameInfo(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_GameInfo(Key, Action, Delta);
+    }
 
-	function PostRender(ECanvas Canvas)	{PostRender_s_GameInfo(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_GameInfo(Canvas);
+	}
 
-    function BeginState() {BeginState_s_GameInfo();}
+    function BeginState()
+    {
+        BeginState_s_GameInfo();
+    }
 }
 
 /*=============================================================================
@@ -534,11 +561,20 @@ state s_GameInfo
 =============================================================================*/
 state s_MainMenu
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_MainMenu(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_MainMenu(Key, Action, Delta);
+    }
 
-	function PostRender(ECanvas Canvas)	{PostRender_s_MainMenu(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_MainMenu(Canvas);
+	}
 
-    function BeginState() {BeginState_s_MainMenu();}
+    function BeginState()
+    {
+        BeginState_s_MainMenu();
+    }
 }
 
 /*=============================================================================
@@ -546,11 +582,20 @@ state s_MainMenu
 =============================================================================*/
 state s_Training
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_Training(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_Training(Key, Action, Delta);
+    }
 
-	function PostRender(ECanvas Canvas)	{PostRender_s_Training(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_Training(Canvas);
+	}
 
-    function BeginState() {BeginState_s_Training();}
+    function BeginState()
+    {
+        BeginState_s_Training();
+    }
 }
 
 /*=============================================================================
@@ -558,7 +603,10 @@ state s_Training
 =============================================================================*/
 state s_MissionFailed
 {
-	function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_MissionFailed(Key, Action, Delta);}
+	function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+	{
+		return KeyEvent_s_MissionFailed(Key, Action, Delta);
+	}
 
 	function PostRender(ECanvas Canvas)
     {
@@ -740,13 +788,25 @@ LoadLastSave:
 =============================================================================*/
 state s_MissionComplete
 {
-	function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_MissionComplete(Key, Action, Delta);}
+	function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+	{
+		return KeyEvent_s_MissionComplete(Key, Action, Delta);
+	}
 
-	function PostRender(ECanvas Canvas)	{PostRender_s_MissionComplete(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_MissionComplete(Canvas);
+	}
 
-    function BeginState() {BeginState_s_MissionComplete();}
+    function BeginState()
+    {
+        BeginState_s_MissionComplete();
+    }
 
-    function Tick(float DeltaTime) { Tick_s_MissionComplete(DeltaTime);}
+    function Tick(float DeltaTime)
+    {
+        Tick_s_MissionComplete(DeltaTime);
+    }
 }
 
 /*=============================================================================

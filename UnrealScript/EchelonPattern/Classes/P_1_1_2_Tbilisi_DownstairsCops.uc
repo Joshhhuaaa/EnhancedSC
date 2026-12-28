@@ -10,7 +10,7 @@ var int TwoDown;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -32,8 +32,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "OneDown =" @ OneDown $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TwoDown =" @ TwoDown $ "LINE_BREAK" ;
+    strOutput = strOutput @ "OneDown =" @ OneDown $ "LINE_BREAK";
+    strOutput = strOutput @ "TwoDown =" @ TwoDown $ "LINE_BREAK";
 
     return strOutput;
 }

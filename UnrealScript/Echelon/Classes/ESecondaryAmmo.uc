@@ -67,7 +67,7 @@ state s_Selected
 			SetLocation(OwnerGun.Location);
 
 		// throw interface switches our state to s_flying
-		Throw(Controller, AmmoVelocity * (Vect(1,0,0) >> Controller.Rotation));
+		Throw(Controller, AmmoVelocity * (Vect(1, 0, 0) >> Controller.Rotation));
 	}
 }
 

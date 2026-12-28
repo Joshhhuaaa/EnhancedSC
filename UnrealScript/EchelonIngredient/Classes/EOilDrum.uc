@@ -16,7 +16,7 @@ class EOilDrum extends ELiquidContainer;
 */
 function ProcessFlaskTrigger(Pawn EventInstigator)
 {
-	Super.TakeDamage(HitPoints, EventInstigator, Location, Vect(0,0,1), Vect(0,0,0), None);
+	Super.TakeDamage(HitPoints, EventInstigator, Location, Vect(0, 0, 1), Vect(0, 0, 0), None);
 }
 /*
 //------------------------------------------------------------------------
@@ -35,10 +35,10 @@ state s_Flying
 
 		Super.BeginState();
 
-		Velocity = Vect(0,0,1200);
-		RotationRate.Pitch=40000;
-		RotationRate.Yaw=25000;
-		RotationRate.Roll=15000;
+		Velocity = Vect(0, 0, 1200);
+		RotationRate.Pitch = 40000;
+		RotationRate.Yaw = 25000;
+		RotationRate.Roll = 15000;
 	}
 
 	function Tick(float DeltaTime)
@@ -46,13 +46,13 @@ state s_Flying
 		if (Velocity.Z < 0)
 		{
 			Disable('Tick');
-			SetTimer(0.5,false);
+			SetTimer(0.5, false);
 		}
 	}
 
 	function Timer()
 	{
-		HitWall(Vect(0,0,0), None);
+		HitWall(Vect(0, 0, 0), None);
 	}
 
 }

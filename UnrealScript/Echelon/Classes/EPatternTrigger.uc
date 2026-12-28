@@ -25,7 +25,7 @@ function PostBeginPlay()
 	if (!bLinkedToAGroup)
 	{
 		//spawn and start the pattern
-		Pattern  = Spawn(PatternClass,self);
+		Pattern  = Spawn(PatternClass, self);
 
 	}
 }
@@ -61,7 +61,7 @@ function Touch(actor Other)
 				if (!Pattern.PatternIsRunning())
 				{
 					// make sure not touching through wall
-					if (Trace(HitNormal, HitLocation, Other.Location, Location, true, vect(0,0,0)) == Other)
+					if (Trace(HitNormal, HitLocation, Other.Location, Location, true, vect(0, 0, 0)) == Other)
 					{
 						if (!((bAlreadyVisited) && (bTriggerOnlyOnce)))
 						{
@@ -74,7 +74,7 @@ function Touch(actor Other)
 			else
 			{
 				// make sure not touching through wall
-				if (Trace(HitNormal, HitLocation, Other.Location, Location, true, vect(0,0,0)) == Other)
+				if (Trace(HitNormal, HitLocation, Other.Location, Location, true, vect(0, 0, 0)) == Other)
 				{
 					if (!((bAlreadyVisited) && (bTriggerOnlyOnce)))
 					{
@@ -82,12 +82,12 @@ function Touch(actor Other)
 
 						if (bLinkedToAGroup)
 						{
-							log("Pattern trigger "$self$" was touched and will try to match group "$GroupTag);
+							log("Pattern trigger " $ self $ " was touched and will try to match group " $ GroupTag);
 							//try to find the groupAI
 							foreach DynamicActors(class'EGroupAI', Group, GroupTag)
 							{
-								log("Group "$Group$" found...");
-								Group.RequestPatternChange(PatternClass,bEventExclusivity);
+								log("Group " $ Group $ " found...");
+								Group.RequestPatternChange(PatternClass, bEventExclusivity);
 								break;
 							}
 						}

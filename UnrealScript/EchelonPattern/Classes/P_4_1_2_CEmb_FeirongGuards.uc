@@ -8,7 +8,7 @@ class P_4_1_2_CEmb_FeirongGuards extends EPattern;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -72,7 +72,7 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
+    bInit = true;
     }
 
 }

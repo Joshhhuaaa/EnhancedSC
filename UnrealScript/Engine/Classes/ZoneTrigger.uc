@@ -19,7 +19,7 @@ function Touch(actor Other)
 
 		if (bTriggerOnceOnly)
 			// Ignore future touches.
-			SetCollision(False);
+			SetCollision(false);
 	}
 }
 

@@ -19,7 +19,7 @@ function PostBeginPlay()
 	// get mic
 	Mic = ELaserMic(Owner);
 	if (Mic == None)
-		Log(self$" ERROR : ELaserMicView Owner not a laserMic");
+		Log(self $ " ERROR : ELaserMicView Owner not a laserMic");
 }
 
 function bool Locked()
@@ -189,7 +189,7 @@ function DrawBottomBar(ECanvas Canvas)
         fZoomRatio = tan(RADDef / 2.0) / tan(RADCurr / 2.0);
         if (fZoomRatio < 1.0)
             fZoomRatio = 1.0;
-        strZoom = Localize("HUD", "LaserMicZoom", "Localization\\Enhanced") @ int(fZoomRatio)$"X";
+        strZoom = Localize("HUD", "LaserMicZoom", "Localization\\Enhanced") @ int(fZoomRatio) $ "X";
 
         Canvas.TextSize(strZoom, xLen, yLen);
         textY = SCREEN_END_Y - BOTTOM_SCREEN_Y - 0.5f * (BOTTOMBAR_HEIGHT + yLen);
@@ -249,11 +249,11 @@ function DrawSideBars(ECanvas Canvas)
     }
 
     // Left Bar Border //
-    DrawRectangle(SCREEN_X    , TOP_SCREEN_Y    , SCREEN_X + SIDEBAR_WIDTH    , SCREEN_END_Y - BOTTOM_SCREEN_Y    , 1, EHC_BLACK, Canvas);
+    DrawRectangle(SCREEN_X, TOP_SCREEN_Y, SCREEN_X + SIDEBAR_WIDTH, SCREEN_END_Y - BOTTOM_SCREEN_Y, 1, EHC_BLACK, Canvas);
     DrawRectangle(SCREEN_X + 1, TOP_SCREEN_Y + 1, SCREEN_X + SIDEBAR_WIDTH - 1, SCREEN_END_Y - BOTTOM_SCREEN_Y - 1, 1, EHC_GREEN, Canvas);
 
     // Left Bar Border //
-    DrawRectangle(SCREEN_END_X - SCREEN_X - SIDEBAR_WIDTH    , TOP_SCREEN_Y    , SCREEN_END_X - SCREEN_X    , SCREEN_END_Y - BOTTOM_SCREEN_Y    , 1, EHC_BLACK, Canvas);
+    DrawRectangle(SCREEN_END_X - SCREEN_X - SIDEBAR_WIDTH, TOP_SCREEN_Y, SCREEN_END_X - SCREEN_X, SCREEN_END_Y - BOTTOM_SCREEN_Y, 1, EHC_BLACK, Canvas);
     DrawRectangle(SCREEN_END_X - SCREEN_X - SIDEBAR_WIDTH + 1, TOP_SCREEN_Y + 1, SCREEN_END_X - SCREEN_X - 1, SCREEN_END_Y - BOTTOM_SCREEN_Y - 1, 1, EHC_GREEN, Canvas);
 }
 
@@ -338,7 +338,7 @@ function DrawNoiseBars(ECanvas Canvas)
     Canvas.Font = Font'EHUDFont';
 
     Canvas.SetPos(SCREEN_HALF_X - rPos, yPos - 16);
-    Canvas.DrawText("["$szFirstDir$"]");
+    Canvas.DrawText("[" $ szFirstDir $ "]");
 
     Canvas.SetPos(SCREEN_HALF_X - rPos + p1, yPos - 9);
     Canvas.DrawText(".");
@@ -346,7 +346,7 @@ function DrawNoiseBars(ECanvas Canvas)
     Canvas.DrawText(".");
 
     Canvas.SetPos(SCREEN_HALF_X + (630 - rPos), yPos - 16);
-    Canvas.DrawText("["$szSecondDir$"]");
+    Canvas.DrawText("[" $ szSecondDir $ "]");
 
     Canvas.SetPos(SCREEN_HALF_X + (630 - rPos) + p2, yPos - 9);
     Canvas.DrawText(".");
@@ -354,10 +354,10 @@ function DrawNoiseBars(ECanvas Canvas)
     Canvas.DrawText(".");
 
     // Draw noise bars //
-    DrawNoiseBar(SCREEN_X + SIDEBAR_WIDTH               , yPos - 4,
+    DrawNoiseBar(SCREEN_X + SIDEBAR_WIDTH, yPos - 4,
                  SCREEN_END_X - SCREEN_X - SIDEBAR_WIDTH, yPos,
                  rPos % 126, Canvas);
-    DrawNoiseBar(SCREEN_X + SIDEBAR_WIDTH               , yPos + 2,
+    DrawNoiseBar(SCREEN_X + SIDEBAR_WIDTH, yPos + 2,
                  SCREEN_END_X - SCREEN_X - SIDEBAR_WIDTH, yPos + 6,
                  -rPos % 126, Canvas);
 }

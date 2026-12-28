@@ -17,7 +17,7 @@ function PostBeginPlay()
 function PlaceOnDoor()
 {
 	local Emitter E;
-	local Vector X,Y,Z;
+	local Vector X, Y, Z;
 	GetAxes(Door.MyKnob.Rotation, X, Y, Z);
 	// switch Y angle
 	if (Door.GetPawnSide(Controller.Pawn) != ESide_Front)

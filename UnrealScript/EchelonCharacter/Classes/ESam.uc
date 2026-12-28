@@ -804,16 +804,16 @@ singular event BaseChange()
 		{
 			// Fall tru npc
 			SetPhysics(PHYS_Falling);
-			Move(vect(0,0,-5));
+			Move(vect(0, 0, -5));
 		}
 		else
-		npc.TakeDamage(npc.Health / 2, self, npc.Location, vect(0,0,1), vect(0,0,-1), class'EKnocked', P_Head);
+		npc.TakeDamage(npc.Health / 2, self, npc.Location, vect(0, 0, 1), vect(0, 0, -1), class'EKnocked', P_Head);
 	}
-	else if (Base != None && Base.bFixedRotationDir && Base.RotationRate != rot(0,0,0))
+	else if (Base != None && Base.bFixedRotationDir && Base.RotationRate != rot(0, 0, 0))
 	{
 		// based on automatic rotating object
 		SetPhysics(PHYS_Falling);
-		Move(vect(0,0,-5));
+		Move(vect(0, 0, -5));
 	}
 }
 
@@ -854,7 +854,7 @@ function SetSamMesh(int SamMeshType)
 			Mesh = EchelonLevelInfo(Level).SamMesh;
 			if (Mesh == none)
 			{
-				Mesh=SkeletalMesh'ESam.samAMesh';
+				Mesh = SkeletalMesh'ESam.samAMesh';
 			}
             break;
     }

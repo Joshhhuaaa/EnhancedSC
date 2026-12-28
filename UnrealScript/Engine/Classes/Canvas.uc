@@ -109,7 +109,7 @@ native(469) final function DrawTextClipped(coerce string Text, optional bool bCh
 // ***********************************************************************************************
 
 //native(470) final function TextSize(coerce string String, out float XL, out float YL);
-native(470) final function string TextSize(coerce string String, out float XL, out float YL , optional INT TotalWidth, optional INT SpaceWidth);
+native(470) final function string TextSize(coerce string String, out float XL, out float YL, optional INT TotalWidth, optional INT SpaceWidth);
 // ***********************************************************************************************
 // * END UBI MODIF
 // ***********************************************************************************************

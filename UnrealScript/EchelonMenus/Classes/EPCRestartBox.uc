@@ -30,21 +30,21 @@ function Created()
     m_LPerma = UWindowLabelControl(CreateWindow(class'UWindowLabelControl', m_ILabelX, m_IRowY + m_IRowStep * 2, m_ILabelW, m_IRowH, self));
 
     m_CDiff  = EPCComboControl(CreateControl(class'EPCComboControl', m_IValueX, m_IRowY + m_IRowStep,     m_IValueW, m_IRowH, self));
-    m_KPerma = EPCCheckBox    (CreateControl(class'EPCCheckBox',     m_IValueX, m_IRowY + m_IRowStep * 2, m_ICheckW, m_IRowH, self));
+    m_KPerma = EPCCheckBox(CreateControl(class'EPCCheckBox',     m_IValueX, m_IRowY + m_IRowStep * 2, m_ICheckW, m_IRowH, self));
 
     m_CDiff.SetFont(F_Normal);
-    m_CDiff.SetEditable(False);
-    m_CDiff.AddItem(Localize("HUD","Easy","Localization\\HUD"));
-    m_CDiff.AddItem(Localize("HUD","Normal","Localization\\HUD"));
-    m_CDiff.AddItem(Localize("HUD","Hard","Localization\\HUD"));
-    m_CDiff.AddItem(Localize("Common","Elite","Localization\\Enhanced"));
+    m_CDiff.SetEditable(false);
+    m_CDiff.AddItem(Localize("HUD", "Easy", "Localization\\HUD"));
+    m_CDiff.AddItem(Localize("HUD", "Normal", "Localization\\HUD"));
+    m_CDiff.AddItem(Localize("HUD", "Hard", "Localization\\HUD"));
+    m_CDiff.AddItem(Localize("Common", "Elite", "Localization\\Enhanced"));
 
     m_KPerma.ImageX = 5;
     m_KPerma.ImageY = 5;
 
-    m_LName.SetLabelText (Localize("HUD","PLAYERNAME","Localization\\HUD"),             TXT_LEFT);
-    m_LDiff.SetLabelText (Localize("HUD","DIFFICULTY","Localization\\HUD"),             TXT_LEFT);
-    m_LPerma.SetLabelText(Localize("Common","PermadeathMode","Localization\\Enhanced"), TXT_LEFT);
+    m_LName.SetLabelText(Localize("HUD", "PLAYERNAME", "Localization\\HUD"),             TXT_LEFT);
+    m_LDiff.SetLabelText(Localize("HUD", "DIFFICULTY", "Localization\\HUD"),             TXT_LEFT);
+    m_LPerma.SetLabelText(Localize("Common", "PermadeathMode", "Localization\\Enhanced"), TXT_LEFT);
 
     m_LName.Font  = F_Normal;
     m_VName.Font  = F_Normal;

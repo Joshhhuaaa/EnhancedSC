@@ -26,6 +26,6 @@ function Paint(Canvas C, float X, float Y)
     if (isHidden())
         return;
 
-	Render(C , X, Y);
+	Render(C, X, Y);
 
 }

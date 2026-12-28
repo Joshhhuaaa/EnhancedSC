@@ -55,7 +55,7 @@ var Actor				  MicroTarget;	// if this is not None, use it in Dare to get sound 
 
 // Camera info.
 var int ShowFlags;
-var int Misc1,Misc2;
+var int Misc1, Misc2;
 var const int RendMap;
 var int ShadowMode;
 var int TextureCache;
@@ -176,7 +176,7 @@ event PostBeginPlay()
 	DesiredFOV = DefaultFOV;
 	SetViewTarget(self);  // MUST have a view target!
 	CheatManager = new CheatClass;
-	IManager      = spawn(class'EInteractionManager',self);
+	IManager      = spawn(class'EInteractionManager', self);
 	iErrorMsg = -3;
 	playerInfo = Spawn(class'EPlayerInfo', self);
 }
@@ -276,7 +276,7 @@ function HandleWalking()
 //	FOVAngle = newFOV;
 //}
 
-function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType,optional int PillTag) //UBI MODIF - Additional parameter
+function damageAttitudeTo(pawn Other, float Damage, class<DamageType> damageType, optional int PillTag) //UBI MODIF - Additional parameter
 {
 	if ((Other != None) && (Other != Pawn) && (Damage > 0))
 		Enemy = Other;
@@ -349,9 +349,9 @@ event PlayerCalcView(out actor ViewActor, out vector CameraLocation, out rotator
 // ***********************************************************************************************
 event PlayerCalcEye(out vector EyeLocation, out rotator EyeRotation)
 {
-	local vector X,Y,Z;
+	local vector X, Y, Z;
 	EyeRotation = Pawn.GetViewRotation();
-	GetAxes(EyeRotation, X,Y,Z);
+	GetAxes(EyeRotation, X, Y, Z);
 	EyeLocation = Pawn.Location;
 	EyeLocation.Z += Pawn.CollisionHeight * 0.8;
 	EyeLocation += X * Pawn.CollisionRadius / 2;

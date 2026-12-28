@@ -27,7 +27,7 @@ function SetScrollHeight(INT _iScrollHeight)
 
 function Paint(Canvas C, float X, float Y)
 {
-	Render(C , X, Y);
+	Render(C, X, Y);
 }
 
 // Joshua - Allow page scrolling when mouse is over the scrollbar

@@ -12,7 +12,7 @@ var int Seen;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -43,8 +43,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Heard =" @ Heard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Seen =" @ Seen $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Heard =" @ Heard $ "LINE_BREAK";
+    strOutput = strOutput @ "Seen =" @ Seen $ "LINE_BREAK";
 
     return strOutput;
 }

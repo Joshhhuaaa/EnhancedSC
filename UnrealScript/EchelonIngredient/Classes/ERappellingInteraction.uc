@@ -19,7 +19,7 @@ function InitInteract(Controller Instigator)
 
 	// Set max Up direction for rappelling, Can't use bsp trace for there's windows in the way
 	if (Instigator.bIsPlayer)
-		EPC.m_HoistStOffset = Owner.ToWorld(Owner.CollisionHeight * Vect(0,0,-1));
+		EPC.m_HoistStOffset = Owner.ToWorld(Owner.CollisionHeight * Vect(0, 0, -1));
 
 	// Make pawn interact
 	Instigator.Interaction = self;
@@ -52,14 +52,14 @@ function SetInteractLocation(Pawn InteractPawn)
 	if (ePawn == None)
 		return;
 
-	DestRot		= Owner.ToWorldDir(vect(1,0,0));
+	DestRot		= Owner.ToWorldDir(vect(1, 0, 0));
 	DestPos		= Owner.Location;
 	DestPos	   	+= (ePawn.CollisionRadius + Owner.default.CollisionRadius + 1) * DestRot;
 	DestPos.Z	= ePawn.Location.Z;
 
 	ePawn.m_locationStart	= ePawn.Location;
 	ePawn.m_locationEnd		= DestPos;
-	ePawn.m_orientationStart= ePawn.Rotation;
+	ePawn.m_orientationStart = ePawn.Rotation;
 	ePawn.m_orientationEnd	= Rotator(-DestRot);
 }
 

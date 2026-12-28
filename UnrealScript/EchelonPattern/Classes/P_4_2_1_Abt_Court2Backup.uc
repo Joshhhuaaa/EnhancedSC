@@ -11,7 +11,7 @@ var int SpetzOnOff;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -30,9 +30,9 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpetzOnOff =" @ SpetzOnOff $ "LINE_BREAK" ;
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK";
+    strOutput = strOutput @ "SpetzOnOff =" @ SpetzOnOff $ "LINE_BREAK";
 
     return strOutput;
 }

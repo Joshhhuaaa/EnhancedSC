@@ -77,36 +77,36 @@ function Created()
 
     m_FileManager = New(None) class'EPCFileManager';
 
-    m_MainMenuWidget = EPCMainMenu(CreateWindow(class'EPCMainMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_MainMenuWidget = EPCMainMenu(CreateWindow(class'EPCMainMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
     m_MainMenuWidget.HideWindow();
 
-    m_CreditsWidget = EPCVideoMenu(CreateWindow(class'EPCVideoMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_CreditsWidget = EPCVideoMenu(CreateWindow(class'EPCVideoMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
 	m_CreditsWidget.HideWindow();
-	m_CreditsWidget.m_VideoName="credits.bik";
+	m_CreditsWidget.m_VideoName = "credits.bik";
 
-    m_PlayerWidget = EPCPlayerMenu(CreateWindow(class'EPCPlayerMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_PlayerWidget = EPCPlayerMenu(CreateWindow(class'EPCPlayerMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
 	m_PlayerWidget.HideWindow();
 
-    m_SaveGameWidget = EPCSaveGameMenu(CreateWindow(class'EPCSaveGameMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_SaveGameWidget = EPCSaveGameMenu(CreateWindow(class'EPCSaveGameMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
     m_SaveGameWidget.HideWindow();
 
-    m_OptionsWidget = EPCOptionsMenu(CreateWindow(class'EPCOptionsMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_OptionsWidget = EPCOptionsMenu(CreateWindow(class'EPCOptionsMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
 	m_OptionsWidget.HideWindow();
 
-    m_InGameMenu = EPCInGameMenu(CreateWindow(class'EPCInGameMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_InGameMenu = EPCInGameMenu(CreateWindow(class'EPCInGameMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
 	m_InGameMenu.HideWindow();
 
-    m_InGameDataDetailsWidget= EPCInGameDataDetailsMenu(CreateWindow(class'EPCInGameDataDetailsMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_InGameDataDetailsWidget = EPCInGameDataDetailsMenu(CreateWindow(class'EPCInGameDataDetailsMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
     m_InGameDataDetailsWidget.HideWindow();
 
-    m_FakeWidget= EPCIngameFakeWindow(CreateWindow(class'EPCIngameFakeWindow', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_FakeWidget = EPCIngameFakeWindow(CreateWindow(class'EPCIngameFakeWindow', WinLeft, WinTop, WinWidth, WinHeight, self));
     m_FakeWidget.HideWindow();
 
-	m_IntroWidget = EPCVideoMenu(CreateWindow(class'EPCVideoMenu', WinLeft, WinTop, WinWidth, WinHeight,self));
+	m_IntroWidget = EPCVideoMenu(CreateWindow(class'EPCVideoMenu', WinLeft, WinTop, WinWidth, WinHeight, self));
 	m_IntroWidget.HideWindow();
-	m_IntroWidget.m_VideoName="videointro.bik";
+	m_IntroWidget.m_VideoName = "videointro.bik";
 
-    m_MessageBoxCW = EPCPopUpController(CreateWindow(class'EPCPopUpController', WinLeft, WinTop, WinWidth, WinHeight,self));
+    m_MessageBoxCW = EPCPopUpController(CreateWindow(class'EPCPopUpController', WinLeft, WinTop, WinWidth, WinHeight, self));
 
     // Joshua - Check if we should start in controller mode (quit from in-game menu via controller)
     CheckStartInControllerMode();
@@ -147,12 +147,12 @@ function ChangeCurrentWidget(eGameWidgetID widgetID)
 
     switch (widgetID)
 	{
-    case WidgetID_None :
+    case WidgetID_None:
 		EPCConsole(Console).bMainMenuActive = false;
         m_PreviousWidget    = m_CurrentWidget;
 		m_CurrentWidget     = None;
 		break;
-    case WidgetID_MainMenu :
+    case WidgetID_MainMenu:
         m_PreviousWidget    = m_CurrentWidget;
 		m_CurrentWidget     = m_MainMenuWidget;
 		m_CurrentWidget.ShowWindow();
@@ -182,13 +182,13 @@ function ChangeCurrentWidget(eGameWidgetID widgetID)
 		m_CurrentWidget     = m_IntroWidget;
 		m_CurrentWidget.ShowWindow();
 		break;
-    case WidgetID_InGameDataDetails :
+    case WidgetID_InGameDataDetails:
 		EPCConsole(Console).bMainMenuActive = false;
         m_PreviousWidget    = m_CurrentWidget;
 		m_CurrentWidget     = m_InGameDataDetailsWidget;
 		m_CurrentWidget.ShowWindow();
 		break;
-    case WidgetID_InGameMenu :
+    case WidgetID_InGameMenu:
 		EPCConsole(Console).bMainMenuActive = false;
 		EPCConsole(Console).bInGameMenuActive = true;
         m_PreviousWidget    = m_CurrentWidget;
@@ -196,7 +196,7 @@ function ChangeCurrentWidget(eGameWidgetID widgetID)
 		m_CurrentWidget.ShowWindow();
         m_InGameMenu.Reset();
 		break;
-    case WidgetID_FakeWindow :
+    case WidgetID_FakeWindow:
 		EPCConsole(Console).bMainMenuActive = false;
         m_PreviousWidget    = m_CurrentWidget;
 		m_CurrentWidget     = m_FakeWidget;
@@ -210,7 +210,7 @@ function ChangeCurrentWidget(eGameWidgetID widgetID)
             m_CurrentWidget.ShowWindow();
         }
         break;
-	default :
+	default:
 		break;
 	}
 }
@@ -413,7 +413,7 @@ function AfterPaint(Canvas C, float X, float Y)
 	if (bSkipLaptopOverlay)
 		return;
     if (m_CurrentWidget != None || m_MessageBox != None)
-	    PostRender(C , X, Y);
+	    PostRender(C, X, Y);
 }
 
 
@@ -465,7 +465,7 @@ function SetupFonts()
 		GameInfo = EchelonGameInfo(GetPlayerOwner().Level.Game);
 		if (GameInfo != None && class'Echelon.ECanvas'.static.GetLanguageFontType() != LangFont_Polish)
 		{
-			switch(GameInfo.FontType)
+			switch (GameInfo.FontType)
 			{
 				case Font_PC:
 				case Font_Xbox: // Joshua - Xbox font remains the PC font in PC menus due to the Xbox font being too large

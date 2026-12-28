@@ -15,7 +15,7 @@ var NoiseType		EventNoiseType;
 function Reset()
 {
 	EventType			= AI_NONE;
-	EventLocation		= vect(0,0,0);
+	EventLocation		= vect(0, 0, 0);
 	EventTarget			= None;
 	EventActor			= None;
 	EventBroadcastType	= BC_SELF_DIRECTED;

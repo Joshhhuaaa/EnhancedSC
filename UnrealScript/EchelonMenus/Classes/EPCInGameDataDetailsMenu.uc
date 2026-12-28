@@ -38,7 +38,7 @@ function Created()
 {
 	SetAcceptsFocus();
     m_Return  = EPCTextButton(CreateControl(class'EPCTextButton', m_IReturnButtonsXPos, m_IReturnButtonsYPos, m_IReturnButtonsWidth, m_IReturnButtonsHeight, self));
-    m_Return.SetButtonText(Caps(Localize("HUD","BACK","Localization\\HUD")) ,TXT_CENTER);
+    m_Return.SetButtonText(Caps(Localize("HUD", "BACK", "Localization\\HUD")), TXT_CENTER);
     m_Return.Font = F_Normal;
 
     m_ScrollBar =  EPCVScrollBar(CreateWindow(class'EPCVScrollBar', 561, 95, LookAndFeel.Size_ScrollbarWidth, 244));
@@ -106,7 +106,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
         C.ETitleFont = C.default.ETitleFont;
     }
 
-    Render(C , MouseX, MouseY);
+    Render(C, MouseX, MouseY);
 
     if (SavedTitleFont != None)
         C.ETitleFont = SavedTitleFont;
@@ -116,12 +116,12 @@ function Paint(Canvas C, float MouseX, float MouseY)
         if (m_INbScroll > m_INbLinesDisplayed)
         {
             m_ScrollBar.ShowWindow();
-            m_ScrollBar.SetRange(0, m_INbScroll,m_INbLinesDisplayed);
+            m_ScrollBar.SetRange(0, m_INbScroll, m_INbLinesDisplayed);
         }
         else
             m_ScrollBar.HideWindow();
 
-        m_BInitScrollBar= false;
+        m_BInitScrollBar = false;
     }
 
     // Joshua - Draw controller prompts and hide PC button in controller mode
@@ -147,7 +147,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
         m_Return.ShowWindow();
         // Joshua - Update button text based on whether we came from QuickView
         if (m_bFromQuickView)
-            m_Return.SetButtonText(Caps(Localize("HUD","BACK_TO_GAME","Localization\\HUD")), TXT_CENTER);
+            m_Return.SetButtonText(Caps(Localize("HUD", "BACK_TO_GAME", "Localization\\HUD")), TXT_CENTER);
         else
             m_Return.SetButtonText(Caps(Localize("HUD", "BACK", "Localization\\HUD")), TXT_CENTER);
         // Joshua - Reset initialization flag when leaving controller mode
@@ -209,7 +209,7 @@ function DrawControllerPrompts(Canvas C)
     C.SetPos(PromptX, PromptY + 3);
     // Joshua - Show "Back to Game" when from QuickView, otherwise just "Back"
     //if (m_bFromQuickView)
-       //m_Return.SetButtonText(Caps(Localize("HUD","BACK_TO_GAME","Localization\\HUD")), TXT_CENTER);
+       //m_Return.SetButtonText(Caps(Localize("HUD", "BACK_TO_GAME", "Localization\\HUD")), TXT_CENTER);
     //else
         PromptText = Caps(Localize("HUD", "Back", "Localization\\HUD"));
     C.DrawText(PromptText);
@@ -218,13 +218,13 @@ function DrawControllerPrompts(Canvas C)
 function MouseWheelDown(FLOAT X, FLOAT Y)
 {
     if (m_ScrollBar != None)
-	    m_ScrollBar.MouseWheelDown(X,Y);
+	    m_ScrollBar.MouseWheelDown(X, Y);
 }
 
 function MouseWheelUp(FLOAT X, FLOAT Y)
 {
     if (m_ScrollBar != None)
-        m_ScrollBar.MouseWheelUp(X,Y);
+        m_ScrollBar.MouseWheelUp(X, Y);
 }
 
 // Joshua - Move mouse cursor to a specific map coordinate index

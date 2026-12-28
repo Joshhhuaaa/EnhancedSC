@@ -12,10 +12,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CRtrapPass1 =" @ CRtrapPass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ElevCamDanger =" @ ElevCamDanger $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ElevGuard =" @ ElevGuard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "HNGpsrlPass1 =" @ HNGpsrlPass1 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CRtrapPass1 =" @ CRtrapPass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "ElevCamDanger =" @ ElevCamDanger $ "LINE_BREAK";
+    strOutput = strOutput @ "ElevGuard =" @ ElevGuard $ "LINE_BREAK";
+    strOutput = strOutput @ "HNGpsrlPass1 =" @ HNGpsrlPass1 $ "LINE_BREAK";
 
     return strOutput;
 }

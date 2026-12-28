@@ -20,7 +20,7 @@ var int ZipLinePlayed;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -36,18 +36,18 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BackToWallPlayed =" @ BackToWallPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CrouchPlayed =" @ CrouchPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FenceClimbingPlayed =" @ FenceClimbingPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "JumpAndLedgePlayed =" @ JumpAndLedgePlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "LadderPlayed =" @ LadderPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PipeHangCrouchPlayed =" @ PipeHangCrouchPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PipeHangPlayed =" @ PipeHangPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "PipePlayed =" @ PipePlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "speedplayed =" @ speedplayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SplitJumpPlayed =" @ SplitJumpPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WallJumpPlayed =" @ WallJumpPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ZipLinePlayed =" @ ZipLinePlayed $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BackToWallPlayed =" @ BackToWallPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "CrouchPlayed =" @ CrouchPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "FenceClimbingPlayed =" @ FenceClimbingPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "JumpAndLedgePlayed =" @ JumpAndLedgePlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "LadderPlayed =" @ LadderPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "PipeHangCrouchPlayed =" @ PipeHangCrouchPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "PipeHangPlayed =" @ PipeHangPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "PipePlayed =" @ PipePlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "speedplayed =" @ speedplayed $ "LINE_BREAK";
+    strOutput = strOutput @ "SplitJumpPlayed =" @ SplitJumpPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "WallJumpPlayed =" @ WallJumpPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "ZipLinePlayed =" @ ZipLinePlayed $ "LINE_BREAK";
 
     return strOutput;
 }
@@ -120,13 +120,13 @@ ZipLine:
     ChangeVariableValue(ZipLinePlayed, 1, PEDVMT_SetTo);
     if (EPlayerController(Characters[0]).bCrouchDrop)
     {
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0009L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, FALSE);
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_1000L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, FALSE);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0009L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, false);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_1000L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, false);
     }
     else
     {
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0010L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, FALSE);
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_1001L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, FALSE);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0010L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, false);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_1001L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK | KEY_JUMP_MASK, false);
     }
     End();
 Pipe:

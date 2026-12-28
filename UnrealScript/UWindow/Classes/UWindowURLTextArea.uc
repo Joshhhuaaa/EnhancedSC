@@ -47,19 +47,19 @@ function TextAreaClipText(Canvas C, float DrawX, float DrawY, coerce string S, o
 		{
 			if (bReleased)
 			{
-				Log("Clicked URL: >>"$NextBlock$"<<");
+				Log("Clicked URL: >>" $ NextBlock $ "<<");
 				if (Left(NextBlock, 7) ~= "http://")
-					GetPlayerOwner().ConsoleCommand("start "$NextBlock);
+					GetPlayerOwner().ConsoleCommand("start " $ NextBlock);
 				if (Left(NextBlock, 6) ~= "ftp://")
-					GetPlayerOwner().ConsoleCommand("start "$NextBlock);
+					GetPlayerOwner().ConsoleCommand("start " $ NextBlock);
 				if (Left(NextBlock, 9) ~= "telnet://")
-					GetPlayerOwner().ConsoleCommand("start "$NextBlock);
+					GetPlayerOwner().ConsoleCommand("start " $ NextBlock);
 				if (Left(NextBlock, 9) ~= "gopher://")
-					GetPlayerOwner().ConsoleCommand("start "$NextBlock);
+					GetPlayerOwner().ConsoleCommand("start " $ NextBlock);
 				if (Left(NextBlock, 4) ~= "www.")
-					GetPlayerOwner().ConsoleCommand("start http://"$NextBlock);
+					GetPlayerOwner().ConsoleCommand("start http://" $ NextBlock);
 				if (Left(NextBlock, 4) ~= "ftp.")
-					GetPlayerOwner().ConsoleCommand("start ftp://"$NextBlock);
+					GetPlayerOwner().ConsoleCommand("start ftp://" $ NextBlock);
 				else
 				if (Left(NextBlock, 9) ~= "unreal://")
 					LaunchUnrealURL(NextBlock);

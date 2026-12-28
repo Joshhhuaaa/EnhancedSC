@@ -12,7 +12,7 @@ var int DogAlreadyDead;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -55,8 +55,8 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    DogAlreadyDead=0;
+    bInit = true;
+    DogAlreadyDead = 0;
     }
 
 }

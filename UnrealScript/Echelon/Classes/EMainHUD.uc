@@ -102,14 +102,14 @@ function SaveState()
 {
 	in_game_state_name	= GetStateName();
 	in_game_hud_master	= hud_master;
-	//Log("SAVESTATE"@in_game_state_name@in_game_hud_master);
+	//Log("SAVESTATE" @ in_game_state_name @ in_game_hud_master);
 }
 
 final function name RestoreState()
 {
 	hud_master			= in_game_hud_master;
 	in_game_hud_master	= None;
-	//Log("RESTORESTATE"@in_game_state_name@hud_master);
+	//Log("RESTORESTATE" @ in_game_state_name @ hud_master);
 	return in_game_state_name;
 }
 

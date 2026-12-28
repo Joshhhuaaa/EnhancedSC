@@ -55,11 +55,11 @@ function Created()
 {
 	SetAcceptsFocus();
     m_MainMenu  = EPCTextButton(CreateControl(class'EPCTextButton', m_IMainButtonsXPos, m_IMainButtonsYPos, m_IMainButtonsWidth, m_IMainButtonsHeight, self));
-    m_MainMenu.SetButtonText(Caps(Localize("HUD","MAINMENU","Localization\\HUD")) ,TXT_CENTER);
+    m_MainMenu.SetButtonText(Caps(Localize("HUD", "MAINMENU", "Localization\\HUD")), TXT_CENTER);
     m_MainMenu.Font = F_Normal;
 
     m_ResetToDefault = EPCTextButton(CreateControl(class'EPCTextButton', m_IResetToDefaultXPos, m_IMainButtonsYPos, m_IMainButtonsWidth, m_IMainButtonsHeight, self));
-    m_ResetToDefault.SetButtonText(Caps(Localize("OPTIONS","RESETTODEFAULT","Localization\\HUD")) ,TXT_CENTER);
+    m_ResetToDefault.SetButtonText(Caps(Localize("OPTIONS", "RESETTODEFAULT", "Localization\\HUD")), TXT_CENTER);
     m_ResetToDefault.Font = F_Normal;
 
 
@@ -69,11 +69,11 @@ function Created()
     // Joshua - Enhanced settings
     m_Enhanced    = EPCTextButton(CreateControl(class'EPCTextButton', m_Sounds.WinLeft + m_iSectionButtonsWidth + m_iSectionButtonsXOffset, m_iSectionButtonsYPos, m_iSectionButtonsWidth, m_IMainButtonsHeight, self));
 
-    m_Controls.SetButtonText(Caps(Localize("HUD","CONTROLS","Localization\\HUD")) ,TXT_CENTER);
-    m_Graphics.SetButtonText(Caps(Localize("HUD","GRAPHICS","Localization\\HUD")) ,TXT_CENTER);
-    m_Sounds.SetButtonText(Caps(Localize("HUD","SOUNDS","Localization\\HUD")) ,TXT_CENTER);
+    m_Controls.SetButtonText(Caps(Localize("HUD", "CONTROLS", "Localization\\HUD")), TXT_CENTER);
+    m_Graphics.SetButtonText(Caps(Localize("HUD", "GRAPHICS", "Localization\\HUD")), TXT_CENTER);
+    m_Sounds.SetButtonText(Caps(Localize("HUD", "SOUNDS", "Localization\\HUD")), TXT_CENTER);
     // Joshua - Enhanced settings
-    m_Enhanced.SetButtonText(Caps(Localize("HUD","Enhanced","Localization\\Enhanced")) ,TXT_CENTER);
+    m_Enhanced.SetButtonText(Caps(Localize("HUD", "Enhanced", "Localization\\Enhanced")), TXT_CENTER);
 
     m_Controls.Font         = F_Normal;
     m_Graphics.Font         = F_Normal;
@@ -218,7 +218,7 @@ function ChangeTopButtonSelection(EPCTextButton _SelectMe)
 
 function Paint(Canvas C, float MouseX, float MouseY)
 {
-    Render(C , MouseX, MouseY);
+    Render(C, MouseX, MouseY);
 
     // Joshua - Draw controller button prompts when in controller mode
     if (EPCMainMenuRootWindow(Root).m_bControllerModeActive)
@@ -430,8 +430,8 @@ function UpdateButtonLabelsForInputMode()
         m_MainMenu.ShowWindow();
         m_ResetToDefault.ShowWindow();
 
-        m_MainMenu.SetButtonText(Caps(Localize("HUD","MAINMENU","Localization\\HUD")), TXT_CENTER);
-        m_ResetToDefault.SetButtonText(Caps(Localize("OPTIONS","RESETTODEFAULT","Localization\\HUD")), TXT_CENTER);
+        m_MainMenu.SetButtonText(Caps(Localize("HUD", "MAINMENU", "Localization\\HUD")), TXT_CENTER);
+        m_ResetToDefault.SetButtonText(Caps(Localize("OPTIONS", "RESETTODEFAULT", "Localization\\HUD")), TXT_CENTER);
     }
 }
 
@@ -468,7 +468,7 @@ function Notify(UWindowDialogControl C, byte E)
         {
         case m_MainMenu:
             if (m_SoundsArea.m_bModified || m_GraphicArea.m_bModified || m_ControlsArea.m_bModified || m_EnhancedArea.m_bModified)
-                m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS","SETTINGSCHANGE","Localization\\HUD"), Localize("OPTIONS","SETTINGSCHANGEMESSAGE","Localization\\HUD"), MB_YesNo, MR_No, MR_No);
+                m_MessageBox = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD"), Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD"), MB_YesNo, MR_No, MR_No);
             else
             {
                 ExitArea(); // Joshua - Reset areas when leaving via Main Menu button

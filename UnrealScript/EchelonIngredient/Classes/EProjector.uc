@@ -67,7 +67,7 @@ function bool GroupsSeePlayer()
 
     // Check if GroupAI's see the player
     // Use their help then
-	for (i = 0; i < SupportGroups.Length ; i++)
+	for (i = 0; i < SupportGroups.Length; i++)
     {
         if (SupportGroups[i].PlayerIsVisible())
         {
@@ -98,7 +98,7 @@ function bool IsRotationValid(vector TargetLocation)
 	targetDir = Normal(TargetLocation - Location);
 	dotP = initialDir dot targetDir;
 	Angle = (Acos(dotP) * 180.0) / PI;
-	//log("initialDir["$initialDir$"] targetDir["$targetDir$"] dotp["$dotp$"] Angle["$Angle$"]");
+	//log("initialDir[" $ initialDir $ "] targetDir[" $ targetDir $ "] dotp[" $ dotp $ "] Angle[" $ Angle $ "]");
 	return Angle < (PatrolAngle / 2);
 }
 
@@ -126,17 +126,17 @@ auto state s_ProjectorPatrol
 			return;
 
 		// Check if point is reached
-		if ((Rotation.Pitch&65535) == (DesiredRotation.Pitch&65535) &&
-			(Rotation.Yaw&65535) == (DesiredRotation.Yaw&65535)		&&
-			(Rotation.Roll&65535) == (DesiredRotation.Roll&65535)	&&
+		if ((Rotation.Pitch & 65535) == (DesiredRotation.Pitch & 65535) &&
+			(Rotation.Yaw & 65535) == (DesiredRotation.Yaw & 65535)		&&
+			(Rotation.Roll & 65535) == (DesiredRotation.Roll & 65535)	&&
 			TimerRate == 0)
 		{
-			//Log("Point "$ProjectorPoints[CurrentPoint]$" found");
+			//Log("Point " $ ProjectorPoints[CurrentPoint] $ " found");
 
 			// If this patrol point wants the projector to wait, else move to next
 			if (ProjectorPoints[CurrentPoint].PatrolWaitTime > 0)
 			{
-				//Log("Setting timer["$ProjectorPoints[CurrentPoint].PatrolWaitTime$"] at point="@ProjectorPoints[CurrentPoint]);
+				//Log("Setting timer[" $ ProjectorPoints[CurrentPoint].PatrolWaitTime $ "] at point=" @ ProjectorPoints[CurrentPoint]);
 				SetTimer(ProjectorPoints[CurrentPoint].PatrolWaitTime, false);
 			}
 			else
@@ -158,7 +158,7 @@ auto state s_ProjectorPatrol
 		CurrentPoint = GetNextPoint();
 		DesiredRotation = Rotator(ProjectorPoints[CurrentPoint].Location - Location);
 
-		//Log("Moving to next point="@ProjectorPoints[CurrentPoint]);
+		//Log("Moving to next point=" @ ProjectorPoints[CurrentPoint]);
 	}
 }
 
@@ -170,7 +170,7 @@ state s_ProjectorAlert
 {
 	function BeginState()
 	{
-		//Log(self@"alerted by"@Target);
+		//Log(self @ "alerted by" @ Target);
 
 		bAlarmMsgSent = false;
 		fDetectionElapsedTime = 0.0f;
@@ -197,18 +197,18 @@ state s_ProjectorAlert
         // If Target can not be seen, pause then go back to patrol
 		else if (FrustumScanning(Target, , , SensorDetectionType) && IsRotationValid(Target.Location))
 		{
-            //log("In frustum : "$Target);
+            //log("In frustum : " $ Target);
 
 			// Update time
 			fDetectionElapsedTime += DeltaTime;
 
 			if (fDetectionElapsedTime >= AlarmDetectionDelay && Alarm != None && !bAlarmMsgSent)
 			{
-                //log("Sending alarm primary message .... "$self);
+                //log("Sending alarm primary message .... " $ self);
                 if (Target.bIsPlayerPawn)
                 {
                     // Alarm w/ ForceUpdateLocation
-				    Alarm.EnableAlarm(Target, None,true);
+				    Alarm.EnableAlarm(Target, None, true);
                 }
                 else
                 {

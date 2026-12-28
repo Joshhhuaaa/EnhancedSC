@@ -19,7 +19,7 @@ Scale the player's size to be F * default size
 */
 exec function ChangeSize(float F)
 {
-	if (Pawn.SetCollisionSize(Pawn.Default.CollisionRadius * F,Pawn.Default.CollisionHeight * F))
+	if (Pawn.SetCollisionSize(Pawn.Default.CollisionRadius * F, Pawn.Default.CollisionHeight * F))
 	{
 		Pawn.SetDrawScale(F);
 		Pawn.SetLocation(Pawn.Location);
@@ -33,7 +33,7 @@ exec function CauseEvent(name EventName)
 
 exec function Fly()
 {
-	Pawn.SetCollision(true, true , true);
+	Pawn.SetCollision(true, true, true);
 	Pawn.bCollideWorld = true;
 	Outer.GotoState('PlayerFlying');
 }
@@ -42,7 +42,7 @@ exec function Walk()
 {
 	if (Pawn != None)
 	{
-		Pawn.SetCollision(true, true , true);
+		Pawn.SetCollision(true, true, true);
 		Pawn.SetPhysics(PHYS_Walking);
 		Pawn.bCollideWorld = true;
 		ClientReStart();
@@ -91,7 +91,7 @@ exec function Avatar(string ClassName)
 	NewClass = class<actor>(DynamicLoadObject(ClassName, class'Class'));
 	if (NewClass != None)
 	{
-		Foreach DynamicActors(class'Pawn',P)
+		Foreach DynamicActors(class'Pawn', P)
 		{
 			if ((P.Class == NewClass) && (P != Pawn))
 			{
@@ -117,7 +117,7 @@ exec function Summon(string ClassName)
 			SpawnLoc = Pawn.Location;
 		else
 			SpawnLoc = Location;
-		Spawn(NewClass, , , SpawnLoc + 72 * Vector(Rotation) + vect(0,0,1) * 15);
+		Spawn(NewClass, , , SpawnLoc + 72 * Vector(Rotation) + vect(0, 0, 1) * 15);
 	}
 }
 

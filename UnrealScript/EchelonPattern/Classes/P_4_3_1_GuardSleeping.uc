@@ -14,7 +14,7 @@ var int SamCheckFlagC;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -39,10 +39,10 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AlreadyHeard =" @ AlreadyHeard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamCheckFlagA =" @ SamCheckFlagA $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamCheckFlagB =" @ SamCheckFlagB $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamCheckFlagC =" @ SamCheckFlagC $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AlreadyHeard =" @ AlreadyHeard $ "LINE_BREAK";
+    strOutput = strOutput @ "SamCheckFlagA =" @ SamCheckFlagA $ "LINE_BREAK";
+    strOutput = strOutput @ "SamCheckFlagB =" @ SamCheckFlagB $ "LINE_BREAK";
+    strOutput = strOutput @ "SamCheckFlagC =" @ SamCheckFlagC $ "LINE_BREAK";
 
     return strOutput;
 }

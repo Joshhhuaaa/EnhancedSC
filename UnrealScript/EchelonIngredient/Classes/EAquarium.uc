@@ -89,9 +89,9 @@ function ReceiveMessage(EGameplayObject Sender, EGOMsgEvent Event)
 			//Water.MoveTime *= 1 - Glass.hit_level;
 			Water.MoveTime = 30 * (1 - Glass.hit_level);
 
-			//Log("Water.Location"@Water.Location@"Water.BasePos"@Water.BasePos);
-			//Log("Water.KeyPos[0]"@Water.KeyPos[0]@"Water.KeyPos[1]"@Water.KeyPos[1]);
-			//Log("Water.PrevKeyNum"@Water.PrevKeyNum@"Water.KeyNum"@Water.KeyNum);
+			//Log("Water.Location" @ Water.Location @ "Water.BasePos" @ Water.BasePos);
+			//Log("Water.KeyPos[0]" @ Water.KeyPos[0] @ "Water.KeyPos[1]" @ Water.KeyPos[1]);
+			//Log("Water.PrevKeyNum" @ Water.PrevKeyNum @ "Water.KeyNum" @ Water.KeyNum);
 
 			Enable('Tick');
 
@@ -114,7 +114,7 @@ function ReceiveMessage(EGameplayObject Sender, EGOMsgEvent Event)
 
 			for (i = 0; i < WaterEmitters.Length; i++)
 				WaterEmitters[i].WEmitter.Destroy();
-			WaterEmitters.Remove(0,WaterEmitters.Length);
+			WaterEmitters.Remove(0, WaterEmitters.Length);
 
 			if (WaterVolume != None)
 				WaterVolume.SetCollision(true);
@@ -147,7 +147,7 @@ auto state s_Aquarium
 		// Remove big water wave if water level is below 35%
 		if (ratio < 0.35f && Glass.SpawnableObjects.Length > 2)
 		{
-			Glass.SpawnableObjects.Remove(0,1);
+			Glass.SpawnableObjects.Remove(0, 1);
 
 			if (WaterEffectLight != None)
 				WaterEffectLight.SpotProjectedMaterial = WaterEffectLight.default.SpotProjectedMaterial;

@@ -16,7 +16,7 @@ var int Position3;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -32,12 +32,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Pass1 =" @ Pass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pass2 =" @ Pass2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Pass3 =" @ Pass3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Position1 =" @ Position1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Position2 =" @ Position2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Position3 =" @ Position3 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Pass1 =" @ Pass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pass2 =" @ Pass2 $ "LINE_BREAK";
+    strOutput = strOutput @ "Pass3 =" @ Pass3 $ "LINE_BREAK";
+    strOutput = strOutput @ "Position1 =" @ Position1 $ "LINE_BREAK";
+    strOutput = strOutput @ "Position2 =" @ Position2 $ "LINE_BREAK";
+    strOutput = strOutput @ "Position3 =" @ Position3 $ "LINE_BREAK";
 
     return strOutput;
 }

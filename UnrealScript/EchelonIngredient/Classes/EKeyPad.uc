@@ -27,18 +27,18 @@ var const	vector			CONST_TextStart;
 function PostBeginPlay()
 {
 	// Creating all buttons
-	KeyButtons[0] = CreateButton(StaticMesh'keypadt1', Vect(-0.155,2.986,0.051), "1", StaticMesh'keypad_1digit');
-	KeyButtons[1] = CreateButton(StaticMesh'keypadt2', Vect(-0.155,-0.175,0.051), "2", StaticMesh'keypad_2digit');
-	KeyButtons[2] = CreateButton(StaticMesh'keypadt3', Vect(-0.155,-3.149,0.051), "3", StaticMesh'keypad_3digit');
-	KeyButtons[3] = CreateButton(StaticMesh'keypadt4', Vect(-0.155,2.986,-1.37), "4", StaticMesh'keypad_4digit');
-	KeyButtons[4] = CreateButton(StaticMesh'keypadt5', Vect(-0.155,-0.175,-1.37), "5", StaticMesh'keypad_5digit');
-	KeyButtons[5] = CreateButton(StaticMesh'keypadt6', Vect(-0.155,-3.149,-1.37), "6", StaticMesh'keypad_6digit');
-	KeyButtons[6] = CreateButton(StaticMesh'keypadt7', Vect(-0.155,2.986,-2.856), "7", StaticMesh'keypad_7digit');
-	KeyButtons[7] = CreateButton(StaticMesh'keypadt8', Vect(-0.155,-0.175,-2.856), "8", StaticMesh'keypad_8digit');
-	KeyButtons[8] = CreateButton(StaticMesh'keypadt9', Vect(-0.155,-3.149,-2.856), "9", StaticMesh'keypad_9digit');
-	KeyButtons[9] = CreateButton(StaticMesh'keypadtStar', Vect(-0.155,2.986,-4.434), "*", StaticMesh'keypad_Sdigit');
-	KeyButtons[10] = CreateButton(StaticMesh'keypadt0', Vect(-0.155,-0.175,-4.434), "0", StaticMesh'keypad_0digit');
-	KeyButtons[11] = CreateButton(StaticMesh'keypadtNumber', Vect(-0.155,-3.149,-4.434), "#", StaticMesh'keypad_Ndigit');
+	KeyButtons[0] = CreateButton(StaticMesh'keypadt1', Vect(-0.155, 2.986, 0.051), "1", StaticMesh'keypad_1digit');
+	KeyButtons[1] = CreateButton(StaticMesh'keypadt2', Vect(-0.155, -0.175, 0.051), "2", StaticMesh'keypad_2digit');
+	KeyButtons[2] = CreateButton(StaticMesh'keypadt3', Vect(-0.155, -3.149, 0.051), "3", StaticMesh'keypad_3digit');
+	KeyButtons[3] = CreateButton(StaticMesh'keypadt4', Vect(-0.155, 2.986, -1.37), "4", StaticMesh'keypad_4digit');
+	KeyButtons[4] = CreateButton(StaticMesh'keypadt5', Vect(-0.155, -0.175, -1.37), "5", StaticMesh'keypad_5digit');
+	KeyButtons[5] = CreateButton(StaticMesh'keypadt6', Vect(-0.155, -3.149, -1.37), "6", StaticMesh'keypad_6digit');
+	KeyButtons[6] = CreateButton(StaticMesh'keypadt7', Vect(-0.155, 2.986, -2.856), "7", StaticMesh'keypad_7digit');
+	KeyButtons[7] = CreateButton(StaticMesh'keypadt8', Vect(-0.155, -0.175, -2.856), "8", StaticMesh'keypad_8digit');
+	KeyButtons[8] = CreateButton(StaticMesh'keypadt9', Vect(-0.155, -3.149, -2.856), "9", StaticMesh'keypad_9digit');
+	KeyButtons[9] = CreateButton(StaticMesh'keypadtStar', Vect(-0.155, 2.986, -4.434), "*", StaticMesh'keypad_Sdigit');
+	KeyButtons[10] = CreateButton(StaticMesh'keypadt0', Vect(-0.155, -0.175, -4.434), "0", StaticMesh'keypad_0digit');
+	KeyButtons[11] = CreateButton(StaticMesh'keypadtNumber', Vect(-0.155, -3.149, -4.434), "#", StaticMesh'keypad_Ndigit');
 
 	// Creating array of outputed mesh text
 	CreateTextMesh();
@@ -47,14 +47,14 @@ function PostBeginPlay()
 	RedLight = spawn(class'EGameplayObject', self);
 	RedLight.SetBase(self);
 	RedLight.SetStaticMesh(StaticMesh'keypadRedLgt');
-	RedLight.SetRelativeLocation(Vect(-0.242,-2.615,4.209));
+	RedLight.SetRelativeLocation(Vect(-0.242, -2.615, 4.209));
 	RedLight.bGlowdisplay = true;
 	RedLight.bHidden = true;
 
 	GreenLight = spawn(class'EGameplayObject', self);
 	GreenLight.SetBase(self);
 	GreenLight.SetStaticMesh(StaticMesh'keypadGreenLgt');
-	GreenLight.SetRelativeLocation(Vect(-0.242,-4.183,4.209));
+	GreenLight.SetRelativeLocation(Vect(-0.242, -4.183, 4.209));
 	GreenLight.bGlowdisplay = true;
 	GreenLight.bHidden = true;
 
@@ -196,7 +196,7 @@ function KeyPushed()
 		// Start thermal signature fadeout on first button
 		if (Len(InputedCode) == 0 && !bNoTimer)
 		{
-			//Log(self$" BegIN FADE"@Interaction@EKeyPadInteraction(Interaction).InteractionController);
+			//Log(self $ " BegIN FADE" @ Interaction @ EKeyPadInteraction(Interaction).InteractionController);
 			FadeElapsedTime = 0;
 			bButtonFaded = false;
 			bRunTimer = true;
@@ -261,13 +261,13 @@ function Tick(float DeltaTime)
 	// Fade out timer
 	FadeElapsedTime += DeltaTime;
 
-	//Log(self$" tick"@FadeElapsedTime@FadeOutTimer);
+	//Log(self $ " tick" @ FadeElapsedTime @ FadeOutTimer);
 	if (FadeElapsedTime < FadeOutTimer - 5) // 5 = button fading time
 		return;
 
 	if (!bButtonFaded)
 	{
-		//Log(self$" Fading buttons");
+		//Log(self $ " Fading buttons");
 		bButtonFaded = true;
 		for (i = 0; i < ArrayCount(KeyButtons); i++)
 			KeyButtons[i].bFading = true;
@@ -276,7 +276,7 @@ function Tick(float DeltaTime)
 	if (FadeElapsedTime < FadeOutTimer) // 5 = button fading time
 		return;
 
-	//Log(self$" Sending fadeout timer");
+	//Log(self $ " Sending fadeout timer");
 	if (GroupAI != None && FadeOutJumpLabel != '')
 		GroupAI.SendJumpEvent(FadeOutJumpLabel, false, false);
 	bRunTimer = false;
@@ -430,7 +430,7 @@ state s_Use
 
 		if (KeyPadInteraction != None && KeyPadInteraction.CheckKeyCode(KeyPadInteraction.InteractionController, AccessCode))
 		{
-			EPlayerController(KeyPadInteraction.InteractionController).CurrentGoal = Localize("HUD", "Keypad_Goal", "Localization\\Enhanced")@AccessCode;
+			EPlayerController(KeyPadInteraction.InteractionController).CurrentGoal = Localize("HUD", "Keypad_Goal", "Localization\\Enhanced") @ AccessCode;
 			EPlayerController(KeyPadInteraction.InteractionController).bShowKeyNum = true;
 		}
 	}

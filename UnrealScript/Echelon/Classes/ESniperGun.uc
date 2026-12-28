@@ -81,7 +81,7 @@ state s_Selected
 		{
 			Sn = spawn(class'ESniperNoise', self);
 			if (Sn == None)
-				Log("ERROR: SniperNoise could not be spawned for"@self);
+				Log("ERROR: SniperNoise could not be spawned for" @ self);
 		}
 	}
 

@@ -88,7 +88,7 @@ function SetInteractLocation(Pawn InteractPawn)
 			{
 				MovePos	   += (+5) * (vect(1, 0, 0) >> Chair.Rotation);
 				MovePos	   += (InteractEPawn.CollisionRadius + Chair.CollisionRadius) * (vect(1, 0, 0) >> Chair.Rotation);
-				InteractEPawn.m_orientationEnd		= Chair.Rotation + Rot(0,+32768,0);
+				InteractEPawn.m_orientationEnd		= Chair.Rotation + Rot(0, +32768, 0);
 
 			}
 		}
@@ -99,7 +99,7 @@ function SetInteractLocation(Pawn InteractPawn)
 		}
 		else
 		{
-			if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+			if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
 			{
 				HitLocation.Z += InteractEPawn.CollisionHeight;
 				MovePos = HitLocation;

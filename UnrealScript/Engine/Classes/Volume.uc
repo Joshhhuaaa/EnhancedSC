@@ -27,7 +27,7 @@ function PostBeginPlay()
 {
 	Super.PostBeginPlay();
 	if ((AssociatedActorTag != '') && (AssociatedActorTag != 'None'))
-		ForEach AllActors(class'Actor',AssociatedActor, AssociatedActorTag)
+		ForEach AllActors(class'Actor', AssociatedActor, AssociatedActorTag)
 			break;
 }
 

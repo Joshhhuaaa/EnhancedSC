@@ -22,7 +22,7 @@ function Created()
 
 function SetHelpText(string _szHelp)
 {
-    m_LHelpText.SetLabelText(_szHelp,TXT_CENTER);
+    m_LHelpText.SetLabelText(_szHelp, TXT_CENTER);
 }
 
 function Paint(Canvas C, FLOAT X, FLOAT Y)

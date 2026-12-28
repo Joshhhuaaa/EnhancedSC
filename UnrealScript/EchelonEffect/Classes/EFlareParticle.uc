@@ -10,7 +10,7 @@ function PostBeginPlay()
 
 function SetLifeTime(float l)
 {
-	SetTimer(l,false);
+	SetTimer(l, false);
 	if (Level.Game.PlayerC.ShadowMode == 0)
 	{
 		LightEffect = LE_None;

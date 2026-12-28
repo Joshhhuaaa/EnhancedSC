@@ -159,7 +159,7 @@ function PreBeginPlay()
 			ObjectLights[i].SetController(self);
 		}
 		else
-			Log(self$" WARNING: Obsoletes light refs in ObjectLights array at index:"$i);
+			Log(self $ " WARNING: Obsoletes light refs in ObjectLights array at index:" $ i);
 	}
 	// JFP: Set the controller for the projectors as well?
 }
@@ -182,16 +182,16 @@ function PostBeginPlay()
 	{
 		Switch (AlarmLinkType)
 		{
-		case EAlarm_Trigger :
+		case EAlarm_Trigger:
 			Alarm.LinkTrigger(self);
 			break;
 
-		case EAlarm_Object :
+		case EAlarm_Object:
 			Alarm.LinkObject(self);
 			break;
 
-		case EAlarm_None :
-			Log(self$":: Linked to Alarm["$Alarm$"] although type set to "$AlarmLinkType);
+		case EAlarm_None:
+			Log(self $ ":: Linked to Alarm[" $ Alarm $ "] although type set to " $ AlarmLinkType);
 			break;
 		}
 	}
@@ -281,12 +281,12 @@ function Throw(Controller Thrower, vector ThrowVelocity)
 //------------------------------------------------------------------------
 function StoppedMoving()
 {
-	//Log(self@"StoppedMoving");
+	//Log(self @ "StoppedMoving");
 
 	// Give default interaction back to object
 	if (bPickable && Interaction == None)
 	{
-		//Log(self$" thrown, giving pickup interaction");
+		//Log(self $ " thrown, giving pickup interaction");
 		InteractionClass = class'EPickupInteraction';
 		Interaction		 = Spawn(InteractionClass, self);
 	}
@@ -305,13 +305,13 @@ function rotator GetStillRotation(vector HitNormal)
 
 function HitFakeBackDrop()
 {
-	Log(self@"HitFakeBackDrop");
+	Log(self @ "HitFakeBackDrop");
 	Destroy();
 }
 
 function BaseChange()
 {
-	//Log(self$" Changing base to Base["$Base$"] bCollideActors["$bCollideActors$"/"$default.bCollideActors$"] bBlockActors["$bBlockActors$"/"$default.bBlockActors$"] bBlockPlayers["$bBlockPlayers$"/"$default.bBlockPlayers$"] bCollideWorld["$bCollideWorld$"/"$default.bCollideWorld$"]");
+	//Log(self $ " Changing base to Base[" $ Base $ "] bCollideActors[" $ bCollideActors $ "/" $ default.bCollideActors $ "] bBlockActors[" $ bBlockActors $ "/" $ default.bBlockActors $ "] bBlockPlayers[" $ bBlockPlayers $ "/" $ default.bBlockPlayers $ "] bCollideWorld[" $ bCollideWorld $ "/" $ default.bCollideWorld $ "]");
 	if (Base == None &&
 		(bCollideActors || default.bCollideActors) &&
 		((bBlockActors || default.bBlockActors) || (bBlockPlayers || default.bBlockPlayers)))
@@ -325,7 +325,7 @@ function BaseChange()
 		bCollideWorld = true;
 		SetCollision(true);
 		SetPhysics(PHYS_Falling);
-		SetLocation(Location + vect(0,0,-2));
+		SetLocation(Location + vect(0, 0, -2));
 	}
 }
 
@@ -358,7 +358,7 @@ event Destructed()
 	// Make all attached object lose their base(this)
 	for (i = 0; i < Attached.Length; i = i)
 	{
-		//Log(self$" destructed loses attach"@Attached[i]@Attached[i].AttachmentBone);
+		//Log(self $ " destructed loses attach" @ Attached[i] @ Attached[i].AttachmentBone);
 		if (Attached[i].bIsGameplayObject && Attached[i].AttachmentBone == '')
 			EGameplayObject(Attached[i]).TakeHit();
 		else
@@ -452,7 +452,7 @@ final function Explode()
 	MakeNoise(ExplosionNoiseRadius, NOISE_Explosion);
 
 	// Spawn emitter
-	//Log("Spawning explosion class="$ExplosionClass);
+	//Log("Spawning explosion class=" $ ExplosionClass);
 	if (ExplosionClass != None)
 		spawn(ExplosionClass, self);
 
@@ -475,17 +475,17 @@ final function Explode()
 		{
 			//Log(Victims);
 			dir = Victims.Location - Location;
-			dist = FMax(1,VSize(dir));
+			dist = FMax(1, VSize(dir));
 
 			// if distance is within the minimum radius, apply maximum damage,
 			// else, do some cals
 			damageScale = 1;
-			//Log(dist@ExplosionMaxRadius@ExplosionMinRadius);
+			//Log(dist @ ExplosionMaxRadius @ ExplosionMinRadius);
 			if (dist > ExplosionMinRadius)
-				damageScale = 1 - FMax(0,(dist - ExplosionMinRadius) / (ExplosionMaxRadius - ExplosionMinRadius));
+				damageScale = 1 - FMax(0, (dist - ExplosionMinRadius) / (ExplosionMaxRadius - ExplosionMinRadius));
 
-			//Log(explosiondamage@damagescale);
-			//Log(self$" HURT radius processing damage["$damageScale*explosiondamage$"] to: "$victims$" at dist="$dist$" with damageScale="$damageScale);
+			//Log(explosiondamage @ damagescale);
+			//Log(self $ " HURT radius processing damage[" $ damageScale * explosiondamage $ "] to: " $ victims $ " at dist=" $ dist $ " with damageScale=" $ damageScale);
 
 			dir = dir / dist;
 
@@ -522,7 +522,7 @@ final function Explode()
 //------------------------------------------------------------------------
 function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector HitNormal, vector Momentum, class<DamageType> DamageType, optional int PillTag)
 {
-	//Log(self$" EGO takes damage["$damage$"] at HitPoints["$HitPoints$"] from "$EventInstigator@GetStateName());
+	//Log(self $ " EGO takes damage[" $ damage $ "] at HitPoints[" $ HitPoints $ "] from " $ EventInstigator @ GetStateName());
 	Instigator = EventInstigator;
 
 	// Send takedamage msg
@@ -541,7 +541,7 @@ function TakeDamage(int Damage, Pawn EventInstigator, vector HitLocation, vector
 		HitPoints - Damage <= 0 &&
 		(DamageType == None || (DamageType.Name != 'Crushed' && DamageType.Name != 'EBurned')))
 	{
-		//Log(self$"bDestroyOnlyByExplosion true ignoring destructor damage");
+		//Log(self $ "bDestroyOnlyByExplosion true ignoring destructor damage");
 		Damage = 0;
 	}
 
@@ -576,7 +576,7 @@ final function DestroyObject()
 //------------------------------------------------------------------------
 function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocation, Vector HitNormal)
 {
-	local Vector	SpawnLocation, X,Y,Z, Min,Max;
+	local Vector	SpawnLocation, X, Y, Z, Min, Max;
 	local rotator	SpawnRotation;
 	local int		i, iChosenMesh;
 	local float		SmallestDelta, Delta;
@@ -599,7 +599,7 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 	if (bDamageable)
 	{
 		HitPoints = FMax(0, HitPoints - Damage);
-		//Log(self@"goes from"@HitPoints+Damage@" hp to"@hitpoints);
+		//Log(self @ "goes from" @ HitPoints + Damage @ " hp to" @ hitpoints);
 	}
 
 	/////////////////////////////////////////////////////////////////
@@ -609,9 +609,9 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 	/////////////////////////////////////////////////////////////////
 	// Error check
 	if (InitialHitPoints == 0)
-		Log(self$" Warning: Base class EGameplayObject::PostBeginPlay may have been not called in this object class hierarchy");
+		Log(self $ " Warning: Base class EGameplayObject::PostBeginPlay may have been not called in this object class hierarchy");
 	DamagePercent = 100 * (1 - HitPoints / float(InitialHitPoints));
-	//Log("default="@InitialHitPoints@"hp left="@hitpoints@"percent="@damagepercent);
+	//Log("default=" @ InitialHitPoints @ "hp left=" @ hitpoints @ "percent=" @ damagepercent);
 
 	for (i = 0; i < SpawnableObjects.Length; i++)
     {
@@ -631,15 +631,15 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 			}
 
 			// calculate offset local to self
-			if (SpawnableObjects[i].SpawnOffset != Vect(0,0,0))
+			if (SpawnableObjects[i].SpawnOffset != Vect(0, 0, 0))
 			{
-				GetAxes(Rotation, X,Y,Z);
+				GetAxes(Rotation, X, Y, Z);
 				SpawnLocation += SpawnableObjects[i].SpawnOffset.X * X +
 								 SpawnableObjects[i].SpawnOffset.Y * Y +
 								 SpawnableObjects[i].SpawnOffset.Z * Z;
 			}
 
-			//Log("Spawning "$SpawnableObjects[i].SpawnClass$" at "$SpawnableObjects[i].SpawnAtDamagePercent);
+			//Log("Spawning " $ SpawnableObjects[i].SpawnClass $ " at " $ SpawnableObjects[i].SpawnAtDamagePercent);
 
 			// spawn an object form a class name
 			if (SpawnableObjects[i].SpawnClass != None)
@@ -651,7 +651,7 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 			// Trigger linked actor
 			if (SpawnableObjects[i].TriggerableActor != None)
 			{
-				//Log(self$" Triggering from spawnable object"@SpawnableObjects[i].TriggerableActor);
+				//Log(self $ " Triggering from spawnable object" @ SpawnableObjects[i].TriggerableActor);
 				SpawnableObjects[i].TriggerableActor.Trigger(self, None);
 				bObjectModifed = true; // Joshua - Only flag as modified if there's a TriggerableActor
 			}
@@ -659,7 +659,7 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 			// remove reference once spawned
 			if (bDamageable && !SpawnableObjects[i].SpawnAlwaysOn)
 			{
-				SpawnableObjects.remove(i,1);
+				SpawnableObjects.remove(i, 1);
 				i--;
 			}
 
@@ -678,7 +678,7 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 	// If there is damage done, maybe mesh will change
 	if (bDamageable && Damage > 0 && DamagedMeshes.Length > 0)
 	{
-		//Log("Comparing with damaged mesh array["$DamagedMeshes.Length$"] for damage="$Damage);
+		//Log("Comparing with damaged mesh array[" $ DamagedMeshes.Length $ "] for damage=" $ Damage);
 		// be sure to have the greatest delta
 		SmallestDelta = 101;
 		iChosenMesh = -1;
@@ -687,10 +687,10 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 		{
 			// Find the more accurate mesh depending on DamagePercent
 			Delta = DamagePercent - DamagedMeshes[i].Percent;
-			//Log(" ... current Mesh["$DamagedMeshes[i].StaticMesh$"] at percent["$DamagedMeshes[i].Percent$"] for current DamagePercent="$DamagePercent);
+			//Log(" ... current Mesh[" $ DamagedMeshes[i].StaticMesh $ "] at percent[" $ DamagedMeshes[i].Percent $ "] for current DamagePercent=" $ DamagePercent);
 			if (DamagePercent >= DamagedMeshes[i].Percent && Delta < SmallestDelta)
 			{
-				//Log("		- Could use this mesh for Delta["$Delta$"] smaller than SmallestDelta="$SmallestDelta);
+				//Log("		- Could use this mesh for Delta[" $ Delta $ "] smaller than SmallestDelta=" $ SmallestDelta);
 				// keep this delta to be able to find a more accurate mesh in the array
 				SmallestDelta = Delta;
 
@@ -712,7 +712,7 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 
 		if (iChosenMesh == -1)
 		{
-			ForEach TouchingActors(class'EVolume',V)
+			ForEach TouchingActors(class'EVolume', V)
 			{
 				if (V.bLiquid)
 					bPlayBounce = false;
@@ -756,8 +756,8 @@ function ProcessDamage(int Damage, class<DamageType> DamageType, Vector HitLocat
 			if (ObjectLights[i] == None)
 				continue;
 
-			//Log("Destroying upon damage light"@i@"from"@self);
-			ObjectLights[i].TurnOff(CHANGE_LightShotOut,Instigator);
+			//Log("Destroying upon damage light" @ i @ "from" @ self);
+			ObjectLights[i].TurnOff(CHANGE_LightShotOut, Instigator);
 			ObjectLights[i] = None;
 			bAlreadyAdded = true;
 		}
@@ -799,7 +799,7 @@ function TriggerPattern(optional Pawn TriggerInvestigator)
 	if (GroupAI == None || JumpLabel == '')
 		return;
 
-	//Log(self$" TriggerPattern"@GroupAI@JumpLabel);
+	//Log(self $ " TriggerPattern" @ GroupAI @ JumpLabel);
 	GroupAI.SendJumpEvent(JumpLabel, false, false);
 	PatternAlreadyTrigger = true;
 }
@@ -873,7 +873,7 @@ function Bump(actor Other, optional int Pill)
 
 	CheckSBOwner(Other.Velocity * default.Mass / Mass * Other.Mass / Mass);
 
-	if (bPushable && (EPawn(Other)!=None) && (Other.Mass > 40))
+	if (bPushable && (EPawn(Other) != None) && (Other.Mass > 40))
 	{
 		oldZ = Velocity.Z;
 		speed = VSize(Other.Velocity);
@@ -886,7 +886,7 @@ function Bump(actor Other, optional int Pill)
 		SetPhysics(PHYS_Falling);
 	}
 
-	ForEach TouchingActors(class'EVolume',V)
+	ForEach TouchingActors(class'EVolume', V)
 	{
 		if (V.bLiquid)
 			bPlayBounce = false;
@@ -914,13 +914,13 @@ function SendMessage(EGOMsgEvent Event, optional EGameplayObject Sender)
 
 	if (SendTo != None && SendTo.IsA('EGameplayObject'))
 	{
-		//Log(self$" MSG SENDS == GOEvent["$Event$"] from["$Sender$"]");
+		//Log(self $ " MSG SENDS == GOEvent[" $ Event $ "] from[" $ Sender $ "]");
 		EGameplayObject(SendTo).ReceiveMessage(Sender, Event);
 	}
 }
 function ReceiveMessage(EGameplayObject Sender, EGOMsgEvent Event)
 {
-	//Log(self$" MSG RECEIVES == GOEvent["$Event$"] from["$Sender$"]");
+	//Log(self $ " MSG RECEIVES == GOEvent[" $ Event $ "] from[" $ Sender $ "]");
 
 	// Try to pass msg to owner
 	SendMessage(Event, Sender);
@@ -958,10 +958,10 @@ state s_Flying
 		bBounce				= true;
 		bFixedRotationDir	= true;
 
-		if (abs(RotationRate.Pitch)<10000)
-			RotationRate.Pitch=10000;
-		if (abs(RotationRate.Roll)<10000)
-			RotationRate.Roll=10000;
+		if (abs(RotationRate.Pitch) < 10000)
+			RotationRate.Pitch = 10000;
+		if (abs(RotationRate.Roll) < 10000)
+			RotationRate.Roll = 10000;
 
 		SetCollision(true, true, false);
 		SetPhysics(PHYS_Falling);
@@ -988,7 +988,7 @@ state s_Flying
 			return;
 
 		BumpDamage = Min(VSize(Velocity), 100) * Mass / class'EGameplayObject'.default.Mass;
-		//Log(self$" BUMPS"@BumpDamage@Other@VSize(Velocity));
+		//Log(self $ " BUMPS" @ BumpDamage @ Other @ VSize(Velocity));
 
 		if (Other.bIsPawn)
 		{
@@ -1022,7 +1022,7 @@ state s_Flying
 		local EGameplayObject HitGo;
 		local EVolume V;
 
-		//Log(self@"* * HitWall"@Wall@hitnormal@Velocity);
+		//Log(self @ "* * HitWall" @ Wall @ hitnormal @ Velocity);
 		RandSpin(100000);
 
 		if (Wall.bIsMover)
@@ -1074,7 +1074,7 @@ state s_Flying
 
 			bFixedRotationDir	= false;
 			bRotateToDesired	= false;
-			RotationRate		= Rot(0,0,0);
+			RotationRate		= Rot(0, 0, 0);
 			SetRotation(GetStillRotation(HitNormal));
 
 			StoppedMoving();
@@ -1083,7 +1083,7 @@ state s_Flying
 		{
 			bPlayBounce = true;
 
-			ForEach TouchingActors(class'EVolume',V)
+			ForEach TouchingActors(class'EVolume', V)
 			{
 				if (V.bLiquid)
 					bPlayBounce = false;
@@ -1103,9 +1103,9 @@ state s_Flying
 	{
 		DesiredRotation = RotRand();
 
-		RotationRate.Yaw	= spinRate * 2 *FRand() - spinRate;
-		RotationRate.Pitch	= spinRate * 2 *FRand() - spinRate;
-		RotationRate.Roll	= spinRate * 2 *FRand() - spinRate;
+		RotationRate.Yaw	= spinRate * 2 * FRand() - spinRate;
+		RotationRate.Pitch	= spinRate * 2 * FRand() - spinRate;
+		RotationRate.Roll	= spinRate * 2 * FRand() - spinRate;
 	}
 }
 

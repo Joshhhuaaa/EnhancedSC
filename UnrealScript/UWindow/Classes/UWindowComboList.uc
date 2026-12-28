@@ -175,7 +175,7 @@ function SetSelected(float X, float Y)
 	local int i, Count;
 
 	Count = 0;
-	for (Item = UWindowComboListItem(Items.Next);Item != None; Item = UWindowComboListItem(Item.Next))
+	for (Item = UWindowComboListItem(Items.Next); Item != None; Item = UWindowComboListItem(Item.Next))
 		Count++;
 
 	i = (Y - VBorder) / ItemHeight + VertSB.Pos;
@@ -248,7 +248,7 @@ function BeforePaint(Canvas C, float X, float Y)
 		WinHeight = (ItemHeight * Count) + (VBorder * 2);
 	}
 
-	for (I = UWindowComboListItem(Items.Next);I != None; I = UWindowComboListItem(I.Next))
+	for (I = UWindowComboListItem(Items.Next); I != None; I = UWindowComboListItem(I.Next))
 	{
 		TextSize(C, RemoveAmpersand(I.Value), W, H);
 		if (W + ExtraWidth > MaxWidth)
@@ -286,7 +286,7 @@ function Paint(Canvas C, float X, float Y)
 
 	Count = 0;
 
-	for (I = UWindowComboListItem(Items.Next);I != None; I = UWindowComboListItem(I.Next))
+	for (I = UWindowComboListItem(Items.Next); I != None; I = UWindowComboListItem(I.Next))
 	{
 		if (VertSB.bWindowVisible)
 		{

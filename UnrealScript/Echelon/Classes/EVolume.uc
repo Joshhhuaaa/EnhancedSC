@@ -85,7 +85,7 @@ function CheckExplosive(Actor weapon, Pawn Instigator)
 	local vector mom;
 	if (bExplosiveVolume)
 	{
-		ForEach TouchingActors(class'Actor',A)
+		ForEach TouchingActors(class'Actor', A)
 		{
 			mom = Normal(A.Location - weapon.Location);
 			A.TakeDamage(1000, Instigator, A.Location, -mom, mom * 20000, class'EBurned');
@@ -181,7 +181,7 @@ function Touch(actor Other)
 
 				foreach DynamicActors(class'EGroupAI', Group, GroupTag)
 				{
-					Group.SendJumpEvent(JumpLabel,bAffectLastZone,bForceJump);
+					Group.SendJumpEvent(JumpLabel, bAffectLastZone, bForceJump);
 					break;
 				}
 			}
@@ -220,7 +220,7 @@ function Touch(actor Other)
 		{
 			if ((AIController.bWasKnockedOut || AIController.bGrabFall) && EchelonGameInfo(Level.Game).pPlayer != None)
 				Killer = EchelonGameInfo(Level.Game).pPlayer.ePawn;
-			EPawn(Other).TakeDamage(1000, Killer, Other.Location, vect(0,0,0), vect(0,0,0), class'EAmbientPain', 0);
+			EPawn(Other).TakeDamage(1000, Killer, Other.Location, vect(0, 0, 0), vect(0, 0, 0), class'EAmbientPain', 0);
 		}
 	}
 
@@ -277,7 +277,7 @@ function PawnEnteredVolume(Pawn P)
 
 	if (ePawn == None)
 	{
-		Log(self$" ERROR: Pawn entering volume is not a Pawn!"@P);
+		Log(self $ " ERROR: Pawn entering volume is not a Pawn!" @ P);
 		return;
 	}
 
@@ -290,7 +290,7 @@ function PawnEnteredVolume(Pawn P)
 			if (AIController.pattern != None)
 			{
 				if (AIController.pattern.GetStateName() == 'search')
-					AIController.pattern.CheckSwitchAlreadyLocked(1,LightSwitch);
+					AIController.pattern.CheckSwitchAlreadyLocked(1, LightSwitch);
 			}
 		}
 	}
@@ -306,7 +306,7 @@ function PawnLeavingVolume(Pawn P)
 
 	if (ePawn == None)
 	{
-		Log(self$" ERROR: Pawn leaving volume is not a Pawn!"@P);
+		Log(self $ " ERROR: Pawn leaving volume is not a Pawn!" @ P);
 		return;
 	}
 

@@ -45,7 +45,7 @@ function PostInteract(Controller Instigator)
 {
 	User = None;
 	Instigator.Interaction = None;
-	Instigator.GotoState(,'End');
+	Instigator.GotoState(, 'End');
 }
 
 function SetInteractLocation(Pawn InteractPawn)
@@ -66,7 +66,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	MovePos.Z = InteractEPawn.Location.Z;
 
 	InteractEPawn.m_locationStart	= InteractEPawn.Location;
-	InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+	InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd		= MovePos;
 	InteractEPawn.m_orientationEnd	= Rotator(-X);
 }
@@ -81,7 +81,7 @@ function bool IsAvailable()
 	local Vector TurretView, CharacterDir;
 
 	// Get Character direction to check if he's in the back of the turret
-	TurretView = vect(1,0,0) >> Owner.Rotation;
+	TurretView = vect(1, 0, 0) >> Owner.Rotation;
 	CharacterDir = Normal(InteractionPlayerController.Pawn.Location - Owner.Location);
 	if (TurretView Dot CharacterDir > 0.6)
 		return Super.IsAvailable();

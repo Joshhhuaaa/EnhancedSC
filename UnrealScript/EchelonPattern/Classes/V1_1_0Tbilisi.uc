@@ -10,8 +10,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "GoalContact =" @ GoalContact $ "LINE_BREAK" ;
-    strOutput = strOutput @ "GurgCanDie =" @ GurgCanDie $ "LINE_BREAK" ;
+    strOutput = strOutput @ "GoalContact =" @ GoalContact $ "LINE_BREAK";
+    strOutput = strOutput @ "GurgCanDie =" @ GurgCanDie $ "LINE_BREAK";
 
     return strOutput;
 }

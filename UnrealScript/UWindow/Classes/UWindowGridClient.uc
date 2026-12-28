@@ -3,5 +3,6 @@
 //=============================================================================
 class UWindowGridClient extends UWindowWindow;
 
-function Created() {
+function Created()
+{
 }

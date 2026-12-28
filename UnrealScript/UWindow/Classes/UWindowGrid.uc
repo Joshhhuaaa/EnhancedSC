@@ -105,7 +105,7 @@ function Resized()
 	colColumn = FirstColumn;
 	while (colColumn != None)
 	{
-		colColumn.WinLeft = Offset ;
+		colColumn.WinLeft = Offset;
 		colColumn.WinTop = 0;
 		colColumn.WinHeight = WinHeight;
 		Offset = Offset + colColumn.WinWidth;
@@ -202,7 +202,8 @@ function MouseLeaveColumn(UWindowGridColumn Column)
 
 function KeyDown(int Key, float X, float Y)
 {
-	switch (Key) {
+	switch (Key)
+	{
 	case 0x26: // IK_Up
 	case 0xEC: // IK_MouseWheelUp
 		VertSB.Scroll(-1);

@@ -87,7 +87,7 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 				}
 
 				// Joshua - Toggle Yes/No selecton
-				if (actionName == "StrafeLeft" || actionName== "StrafeRight" || actionName == "DPadLeft" || actionName == "DPadRight")
+				if (actionName == "StrafeLeft" || actionName == "StrafeRight" || actionName == "DPadLeft" || actionName == "DPadRight")
 				{
 					Epc.bMissionFailedConfirmYes = !Epc.bMissionFailedConfirmYes;
 					return true;
@@ -275,7 +275,7 @@ function bool KeyEvent(EInputKey Key, EInputAction Action, FLOAT Delta)
 				bInteracting = true;
 
 				// Go into GameInteraction menu
-				//Log("Interaction pressed with"$Epc.IManager.GetNbInteractions()$" interaction on stack");
+				//Log("Interaction pressed with" $ Epc.IManager.GetNbInteractions() $ " interaction on stack");
 				GotoState('s_GameInteractionMenu');
 
 				return true; // Grabbed

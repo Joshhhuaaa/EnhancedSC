@@ -33,7 +33,7 @@ state s_Zooming
 		Epc = EPlayerController(controller);
 
 		if (Epc == None)
-			Log(self$" ERROR: Controller is not a EPlayerController");
+			Log(self $ " ERROR: Controller is not a EPlayerController");
 
 		// Clear zoom input buttons
 		Epc.bIncSpeedPressed = false;

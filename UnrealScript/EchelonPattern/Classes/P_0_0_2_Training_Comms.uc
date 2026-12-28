@@ -12,7 +12,7 @@ var int PoolTopDone;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -28,7 +28,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "PoolTopDone =" @ PoolTopDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "PoolTopDone =" @ PoolTopDone $ "LINE_BREAK";
 
     return strOutput;
 }
@@ -95,7 +95,7 @@ LookExp:
     // Joshua - Adding unused tip for keyboard variable speeds
     if (!EchelonGameInfo(Level.Game).bUseController)
     {
-        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0041L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, TRUE);
+        AddTrainingData(Localize("P_0_0_2_Training_T2_Desc", "Training_0041L", "Localization\\P_0_0_2_Training"), KEY_NONE_MASK, true);
     }
     End();
 OnTopOfPool:

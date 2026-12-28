@@ -17,7 +17,7 @@ var int SamSpottedOnce;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -48,11 +48,11 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "AleksPlayed =" @ AleksPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ChainAleks =" @ ChainAleks $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OKforFinale =" @ OKforFinale $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ShootoutStarted =" @ ShootoutStarted $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SamSpottedOnce =" @ SamSpottedOnce $ "LINE_BREAK" ;
+    strOutput = strOutput @ "AleksPlayed =" @ AleksPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "ChainAleks =" @ ChainAleks $ "LINE_BREAK";
+    strOutput = strOutput @ "OKforFinale =" @ OKforFinale $ "LINE_BREAK";
+    strOutput = strOutput @ "ShootoutStarted =" @ ShootoutStarted $ "LINE_BREAK";
+    strOutput = strOutput @ "SamSpottedOnce =" @ SamSpottedOnce $ "LINE_BREAK";
 
     return strOutput;
 }

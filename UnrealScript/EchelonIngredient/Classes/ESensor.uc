@@ -134,9 +134,9 @@ function bool IsWithinRotationRange(Rotator WantedRotation)
     local rotator Delta, Range;
 	Delta = Normalize(WantedRotation - InitialRotation);
 
-	Range = RealPatrolAngle / 2 * Rot(1,1,0);
+	Range = RealPatrolAngle / 2 * Rot(1, 1, 0);
 
-	//Log("Delta"@Delta@"-- Range"@Range@(Abs(Delta.Yaw) < Range.Yaw && Abs(Delta.Pitch) < Range.Pitch));
+	//Log("Delta" @ Delta @ "-- Range" @ Range @ (Abs(Delta.Yaw) < Range.Yaw && Abs(Delta.Pitch) < Range.Pitch));
 
 	// normalize does that algorithm above, for all parts of the rotator
     return (Abs(Delta.Yaw) < Range.Yaw &&
@@ -149,13 +149,13 @@ function bool IsWithinRotationRange(Rotator WantedRotation)
 //------------------------------------------------------------------------
 function AdjustTrajectory(float DeltaTime, Rotator WantedRotation, bool PlayScan)
 {
-	local int Delta, y,p;
+	local int Delta, y, p;
 	local int Ymin, Ymax, Pmin, Pmax;
 	local float distance;
 
 	Delta = DeltaTime * RotationVelocity;
 
-	WantedRotation.Pitch= InterpolateRotatorValue(Delta, CurrentRotation.Pitch, WantedRotation.Pitch);
+	WantedRotation.Pitch = InterpolateRotatorValue(Delta, CurrentRotation.Pitch, WantedRotation.Pitch);
 	WantedRotation.Yaw	= InterpolateRotatorValue(Delta, CurrentRotation.Yaw, WantedRotation.Yaw);
 
 	// Set the bone rotation
@@ -223,7 +223,7 @@ function RotateIntoValidRange(float DeltaTime)
     if (IsWithinRotationRange(tmpRot))
 	{
 		// This simple rotation is valid, get outta there
-		//Log("Inside rotation range"@tmpRot@RealRotationSpeed);
+		//Log("Inside rotation range" @ tmpRot @ RealRotationSpeed);
 		aRotation.Yaw = tmpRot.Yaw;
 	}
 	else
@@ -233,7 +233,7 @@ function RotateIntoValidRange(float DeltaTime)
 			PlaySound(SoundReverse, SLOT_SFX);
 
 		// Reverse rotation direction (left-to-right VS right-to-left)
-        //Log("* * * * * * * * Reverse at"@aRotation);
+        //Log("* * * * * * * * Reverse at" @ aRotation);
         RealRotationSpeed = -RealRotationSpeed;
 
 		aRotation.Yaw = tmpRot.Yaw;
@@ -247,13 +247,13 @@ function RotateIntoValidRange(float DeltaTime)
 
 		if (Abs(aRotation.Yaw - Low) > Abs(aRotation.Yaw - High))
 		{
-//			Log("Closer to low"@aRotation.Yaw@Low);
+//			Log("Closer to low" @ aRotation.Yaw @ Low);
 			//aRotation.Yaw = Delta;
 			aRotation.Yaw = Low;
 		}
 		else
 		{
-//			Log("Closer to high"@aRotation.Yaw@High);
+//			Log("Closer to high" @ aRotation.Yaw @ High);
 			//aRotation.Yaw -= Delta;
 			aRotation.Yaw = High;
 		}
@@ -314,10 +314,10 @@ function CheckLineTrace(float DeltaTime)
 		// muzzle flash
 		Muzzle = Spawn(class'EMuzzleFlash', self);
 		Muzzle.SetDrawScale(0.5f);
-		Muzzle.SetDrawScale3D(Vect(2,1,1));
+		Muzzle.SetDrawScale3D(Vect(2, 1, 1));
 		Muzzle.LifeSpan	= 0.01;
 		AttachToBone(Muzzle, HeadBone);
-		Muzzle.SetRelativeLocation(Vect(52,0,35));
+		Muzzle.SetRelativeLocation(Vect(52, 0, 35));
 
 		SpawnShellCase();
 
@@ -397,13 +397,13 @@ function bool ProcessDetectedPawn()
 		if (DetectedActors[i].Actor == Target)
 		{
 			DetectedActors[i].ChangeType = Target.ChangeType;
-			Log("Found at"@i);
+			Log("Found at" @ i);
 			return false;
 		}
 	}
 
 	// Not found
-	Log("Added ["$Target$"] at ["$i$"]");
+	Log("Added [" $ Target $ "] at [" $ i $ "]");
 	DetectedActors.Length = i + 1;
 	DetectedActors[i].Actor = Target;
 	DetectedActors[i].ChangeType = Target.ChangeType;
@@ -422,7 +422,7 @@ state() s_Idle
 	function BeginState()
 	{
 		StopFireSound();
-		//Log("ESensor is s_Idle:"@self.name);
+		//Log("ESensor is s_Idle:" @ self.name);
 	}
 
     function Tick(float DeltaTime)
@@ -442,7 +442,7 @@ auto state() s_Patrol
 {
 	function BeginState()
 	{
-		//Log(self@"************************************ BEGIN s_patrol");
+		//Log(self @ "************************************ BEGIN s_patrol");
 	}
 
     function Tick(float DeltaTime)
@@ -462,7 +462,7 @@ auto state() s_Patrol
 		// find target
         if (FollowUponDetection && ScanForTarget())
         {
-			//Log("Actor found"@Target@);
+			//Log("Actor found" @ Target @ );
 
 			// Detect if within sensor rotation range (without this check here, it will switch between alert and patrol repeatedly)
 			tmpRotation = Rotator(Target.Location - GetSensorPosition());
@@ -472,7 +472,7 @@ auto state() s_Patrol
 				GoToState('s_Alert');
 			}
 			//else
-			//	Log("Not in rotation range"@Target);
+			//	Log("Not in rotation range" @ Target);
         }
     }
 }
@@ -488,7 +488,7 @@ state s_Alert
 {
 	function BeginState()
 	{
-		//Log(self@"************************************ BEGIN s_Alert by"@Target);
+		//Log(self @ "************************************ BEGIN s_Alert by" @ Target);
 		bAlarmMsgSent = false;
 		fDetectionElapsedTime = 0.0f;
 
@@ -497,7 +497,7 @@ state s_Alert
 		PlaySound(Sound_Rot_End, SLOT_SFX);
 
 		if (!IsPlaying(SoundZoom))
-			PlaySound(SoundZoom,SLOT_SFX);
+			PlaySound(SoundZoom, SLOT_SFX);
 
 		if (!IsPlaying(SoundAlert))
 			PlaySound(SoundAlert, SLOT_SFX);
@@ -507,7 +507,7 @@ state s_Alert
 	{
 		StopSound(Sound_Rot_Loop);
 		if (!IsPlaying(SoundZoom))
-			PlaySound(SoundZoom,SLOT_SFX);
+			PlaySound(SoundZoom, SLOT_SFX);
 
 		StopSound(SoundAlert);
 	}
@@ -535,14 +535,14 @@ state s_Alert
 
 		if (SensorType == 1 && Target.HeatIntensity == 0)
 		{
-			//Log(self$" Target emits no more heat if in heat mode");
+			//Log(self $ " Target emits no more heat if in heat mode");
 			TargetNotVisible();
             return;
 		}
 
 		if (!TargetStillVisible())
 		{
-			//Log(self$" can't see target anymore");
+			//Log(self $ " can't see target anymore");
 			TargetNotVisible();
             return;
 		}
@@ -552,7 +552,7 @@ state s_Alert
 			SpecificLocation = Target.GetBoneCoords('B Spine').Origin;
 		else
 			SpecificLocation = Target.Location;
-		SpecificLocation += Target.ToWorldDir(GetHeightFactor() * Target.CollisionHeight * Vect(0,0,1));
+		SpecificLocation += Target.ToWorldDir(GetHeightFactor() * Target.CollisionHeight * Vect(0, 0, 1));
 
 		// If seeking dir is out of range, do not move turret over to it.
 		// So adjust only after .. else, the result will be the camera will try to move
@@ -572,7 +572,7 @@ state s_Alert
 
 			if (Alarm != None && !bAlarmMsgSent)
 			{
-				if  (self.IsA('EBasecam') && !Alarm.IsInState('s_On'))
+				if (self.IsA('EBasecam') && !Alarm.IsInState('s_On'))
 				{
 					if (Target.bIsPlayerPawn)
 					{
@@ -601,7 +601,7 @@ state s_Alert
 			{
 				if (ProcessDetectedPawn())
 				{
-					//Log(Target$" pawn detected");
+					//Log(Target $ " pawn detected");
 					TargetNotVisible();
 					return;
 				}

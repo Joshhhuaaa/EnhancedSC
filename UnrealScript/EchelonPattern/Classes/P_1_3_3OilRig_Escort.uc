@@ -47,7 +47,7 @@ var int WhatWasThat;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -87,42 +87,42 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "bHubDoor1Opened =" @ bHubDoor1Opened $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BridgeTrigger =" @ BridgeTrigger $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check1 =" @ Check1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check1Adam =" @ Check1Adam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check1Maynard =" @ Check1Maynard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check1Piotr =" @ Check1Piotr $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check2 =" @ Check2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check2Adam =" @ Check2Adam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check2Maynard =" @ Check2Maynard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check2Piotr =" @ Check2Piotr $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check3 =" @ Check3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check3Adam =" @ Check3Adam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check3Maynard =" @ Check3Maynard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check3Piotr =" @ Check3Piotr $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check4Adam =" @ Check4Adam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check4Maynard =" @ Check4Maynard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check4Piotr =" @ Check4Piotr $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check5Adam =" @ Check5Adam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check5Maynard =" @ Check5Maynard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check5Piotr =" @ Check5Piotr $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check6 =" @ Check6 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check6Adam =" @ Check6Adam $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check6Maynard =" @ Check6Maynard $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Check6Piotr =" @ Check6Piotr $ "LINE_BREAK" ;
-    strOutput = strOutput @ "CookingWithSausage =" @ CookingWithSausage $ "LINE_BREAK" ;
-    strOutput = strOutput @ "DonkeyTown =" @ DonkeyTown $ "LINE_BREAK" ;
-    strOutput = strOutput @ "FirstTimeWarning =" @ FirstTimeWarning $ "LINE_BREAK" ;
-    strOutput = strOutput @ "KitchenPosition =" @ KitchenPosition $ "LINE_BREAK" ;
-    strOutput = strOutput @ "OverGame =" @ OverGame $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SecondTimeWarning =" @ SecondTimeWarning $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpecCase =" @ SpecCase $ "LINE_BREAK" ;
-    strOutput = strOutput @ "SpeechRun =" @ SpeechRun $ "LINE_BREAK" ;
-    strOutput = strOutput @ "Started =" @ Started $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TeleportHack =" @ TeleportHack $ "LINE_BREAK" ;
-    strOutput = strOutput @ "ThirdTimeWarning =" @ ThirdTimeWarning $ "LINE_BREAK" ;
-    strOutput = strOutput @ "WhatWasThat =" @ WhatWasThat $ "LINE_BREAK" ;
+    strOutput = strOutput @ "bHubDoor1Opened =" @ bHubDoor1Opened $ "LINE_BREAK";
+    strOutput = strOutput @ "BridgeTrigger =" @ BridgeTrigger $ "LINE_BREAK";
+    strOutput = strOutput @ "Check1 =" @ Check1 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check1Adam =" @ Check1Adam $ "LINE_BREAK";
+    strOutput = strOutput @ "Check1Maynard =" @ Check1Maynard $ "LINE_BREAK";
+    strOutput = strOutput @ "Check1Piotr =" @ Check1Piotr $ "LINE_BREAK";
+    strOutput = strOutput @ "Check2 =" @ Check2 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check2Adam =" @ Check2Adam $ "LINE_BREAK";
+    strOutput = strOutput @ "Check2Maynard =" @ Check2Maynard $ "LINE_BREAK";
+    strOutput = strOutput @ "Check2Piotr =" @ Check2Piotr $ "LINE_BREAK";
+    strOutput = strOutput @ "Check3 =" @ Check3 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check3Adam =" @ Check3Adam $ "LINE_BREAK";
+    strOutput = strOutput @ "Check3Maynard =" @ Check3Maynard $ "LINE_BREAK";
+    strOutput = strOutput @ "Check3Piotr =" @ Check3Piotr $ "LINE_BREAK";
+    strOutput = strOutput @ "Check4Adam =" @ Check4Adam $ "LINE_BREAK";
+    strOutput = strOutput @ "Check4Maynard =" @ Check4Maynard $ "LINE_BREAK";
+    strOutput = strOutput @ "Check4Piotr =" @ Check4Piotr $ "LINE_BREAK";
+    strOutput = strOutput @ "Check5Adam =" @ Check5Adam $ "LINE_BREAK";
+    strOutput = strOutput @ "Check5Maynard =" @ Check5Maynard $ "LINE_BREAK";
+    strOutput = strOutput @ "Check5Piotr =" @ Check5Piotr $ "LINE_BREAK";
+    strOutput = strOutput @ "Check6 =" @ Check6 $ "LINE_BREAK";
+    strOutput = strOutput @ "Check6Adam =" @ Check6Adam $ "LINE_BREAK";
+    strOutput = strOutput @ "Check6Maynard =" @ Check6Maynard $ "LINE_BREAK";
+    strOutput = strOutput @ "Check6Piotr =" @ Check6Piotr $ "LINE_BREAK";
+    strOutput = strOutput @ "CookingWithSausage =" @ CookingWithSausage $ "LINE_BREAK";
+    strOutput = strOutput @ "DonkeyTown =" @ DonkeyTown $ "LINE_BREAK";
+    strOutput = strOutput @ "FirstTimeWarning =" @ FirstTimeWarning $ "LINE_BREAK";
+    strOutput = strOutput @ "KitchenPosition =" @ KitchenPosition $ "LINE_BREAK";
+    strOutput = strOutput @ "OverGame =" @ OverGame $ "LINE_BREAK";
+    strOutput = strOutput @ "SecondTimeWarning =" @ SecondTimeWarning $ "LINE_BREAK";
+    strOutput = strOutput @ "SpecCase =" @ SpecCase $ "LINE_BREAK";
+    strOutput = strOutput @ "SpeechRun =" @ SpeechRun $ "LINE_BREAK";
+    strOutput = strOutput @ "Started =" @ Started $ "LINE_BREAK";
+    strOutput = strOutput @ "TeleportHack =" @ TeleportHack $ "LINE_BREAK";
+    strOutput = strOutput @ "ThirdTimeWarning =" @ ThirdTimeWarning $ "LINE_BREAK";
+    strOutput = strOutput @ "WhatWasThat =" @ WhatWasThat $ "LINE_BREAK";
 
     return strOutput;
 }

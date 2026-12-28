@@ -11,7 +11,7 @@ var int Icomm2216Triggered;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -27,7 +27,7 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "Icomm2216Triggered =" @ Icomm2216Triggered $ "LINE_BREAK" ;
+    strOutput = strOutput @ "Icomm2216Triggered =" @ Icomm2216Triggered $ "LINE_BREAK";
 
     return strOutput;
 }

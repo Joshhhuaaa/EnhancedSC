@@ -91,7 +91,8 @@ function MouseMove(float X, float Y)
 	if (bSizing && bMouseDown)
 	{
 		SplitPos = X;
-	} else bSizing = false;
+	}
+	else bSizing = false;
 }
 
 defaultproperties

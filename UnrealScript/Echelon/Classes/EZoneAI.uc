@@ -18,7 +18,7 @@ function ProcessZoning()
 	local EAIPawn NPC;
 	local bool bBodyFound, bAlarmIsRunning;
 
-	//log("ProcessZoning ZoneAI "$self);
+	//log("ProcessZoning ZoneAI " $ self);
 
 	bBodyFound = false;
 
@@ -55,7 +55,7 @@ function ProcessZoning()
 		{
 			if (NPC.m_GroupTag == EnableGroupTags[i])
 			{
-				//log("NPC "$NPC$" was reenabled...");
+				//log("NPC " $ NPC $ " was reenabled...");
 				//cancel music request for that NPC
 				NPC.bDisableAI = false;
 				NPC.bDisableAIforSound = false;
@@ -65,14 +65,14 @@ function ProcessZoning()
 					//check the current state of the default pattern
 					if (EAIController(NPC.controller).pattern.GetStateName() == 'search')
 					{
-						EchelonLevelInfo(Level).SendMusicRequest(0,true,EAIController(NPC.controller).pattern, true);
-						EchelonLevelInfo(Level).SendMusicRequest(1,false,EAIController(NPC.controller).pattern);
+						EchelonLevelInfo(Level).SendMusicRequest(0, true, EAIController(NPC.controller).pattern, true);
+						EchelonLevelInfo(Level).SendMusicRequest(1, false, EAIController(NPC.controller).pattern);
 					}
 
 					if (EAIController(NPC.controller).pattern.GetStateName() == 'attack')
 					{
-						EchelonLevelInfo(Level).SendMusicRequest(0,false,EAIController(NPC.controller).pattern);
-						EchelonLevelInfo(Level).SendMusicRequest(1,true,EAIController(NPC.controller).pattern, true);
+						EchelonLevelInfo(Level).SendMusicRequest(0, false, EAIController(NPC.controller).pattern);
+						EchelonLevelInfo(Level).SendMusicRequest(1, true, EAIController(NPC.controller).pattern, true);
 					}
 				}
 
@@ -106,11 +106,11 @@ function ProcessZoning()
 				if (NPC.controller != None && EAIController(NPC.controller).pattern != None)
 				{
 					//cancel music request for that NPC
-					EchelonLevelInfo(Level).SendMusicRequest(0,false,EAIController(NPC.controller).pattern);
-					EchelonLevelInfo(Level).SendMusicRequest(1,false,EAIController(NPC.controller).pattern);
+					EchelonLevelInfo(Level).SendMusicRequest(0, false, EAIController(NPC.controller).pattern);
+					EchelonLevelInfo(Level).SendMusicRequest(1, false, EAIController(NPC.controller).pattern);
 				}
 
-				//log("NPC "$NPC$" was disabled...");
+				//log("NPC " $ NPC $ " was disabled...");
 				NPC.bDisableAI = true;
 				NPC.bDisableAIforSound = true;
 				NPC.StopAllVoicesActor(true);
@@ -169,7 +169,7 @@ function Touch(actor Other)
 			// make sure not touching through wall
 			//if (FastTrace(Other.Location, Location))
 			//{
-//			log("ProcessZoning pour "@Other);
+//			log("ProcessZoning pour " @ Other);
 				ProcessZoning();
 			//}
 	}

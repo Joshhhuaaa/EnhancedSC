@@ -8,9 +8,9 @@ var()	int				RotationSpeed;
 
 function PostBeginPlay()
 {
-	myWings = spawn(class'EGameplayObject', self, , ToWorld(Vect(0,0,-3)));
+	myWings = spawn(class'EGameplayObject', self, , ToWorld(Vect(0, 0, -3)));
 	if (myWings == None)
-		Log("Couldn't spawn a Ceilling Fan wings for"@self);
+		Log("Couldn't spawn a Ceilling Fan wings for" @ self);
 	myWings.SetStaticMesh(StaticMesh'EMeshIngredient.Object.CeillingFanWings');
 	myWings.SetDrawScale(DrawScale * 0.8f);
 	myWings.bDamageable = false;

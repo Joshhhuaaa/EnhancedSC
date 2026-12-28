@@ -492,7 +492,7 @@ function DrawBox(ECanvas Canvas, bool bHorizontalLifeBar)
     eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.tu_ombre, MIDDLEBOX_WIDTH - 2 * 5, MIDDLEBOX_HEIGHT - 9, 0, 1, 166, 4);
 
     // GREEN BACKGROUND //
-    Canvas.SetDrawColor(64,64,64,255);
+    Canvas.SetDrawColor(64, 64, 64, 255);
     Canvas.Style = ERenderStyle.STY_Modulated;
 
     Canvas.SetPos(xPos + 5, yPos + 5);
@@ -647,7 +647,7 @@ function DrawInfo(ECanvas Canvas, bool bHorizontalLifeBar)
     else
         Canvas.DrawColor = Canvas.TextGreen;
 
-    Canvas.SetPos(xPos + 10 + (TURRET_WIDTH - (TURRET_BORDER_WIDTH * 2) - (MIDDLEBOX_OFFSET_X * 2)) / 2 - xLen / 2 ,
+    Canvas.SetPos(xPos + 10 + (TURRET_WIDTH - (TURRET_BORDER_WIDTH * 2) - (MIDDLEBOX_OFFSET_X * 2)) / 2 - xLen / 2,
 		           yPos + TEXT_DISABLE_Y - 2);
     Canvas.DrawText(Canvas.LocalizeStr("DISABLEIFF"));
 
@@ -665,7 +665,7 @@ function DrawInfo(ECanvas Canvas, bool bHorizontalLifeBar)
 		// Middle part of selector
 		Canvas.SetPos(xPos + (TURRET_WIDTH - (TURRET_BORDER_WIDTH * 2) - (MIDDLEBOX_OFFSET_X * 2)) / 2 - xLen / 2,
 			           yPos + TEXT_EXIT);
-        eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.tu_select_mil, xLen , 16, 0, 0, 8, 15); // Joshua - xLen, 15 -> xLen, 16 for symmetrical selection
+        eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.tu_select_mil, xLen, 16, 0, 0, 8, 15); // Joshua - xLen, 15 -> xLen, 16 for symmetrical selection
 
 		// Right part of selector
         Canvas.SetPos(xPos + (TURRET_WIDTH - (TURRET_BORDER_WIDTH * 2) - (MIDDLEBOX_OFFSET_X * 2)) / 2 + xLen / 2,
@@ -747,13 +747,13 @@ function DrawAnimText(ECanvas Canvas, bool bHorizontalLifeBar)
     {
         // UPDATE BINARY TEXT //
         /*if (rand(10) == 5)
-            szTopBynaryText    = " "$Left(szTopBynaryText, 26);
+            szTopBynaryText    = " " $ Left(szTopBynaryText, 26);
         else*/
-            szTopBynaryText    = Chr(48 + Rand(2))$Left(szTopBynaryText, 26);
+            szTopBynaryText    = Chr(48 + Rand(2)) $ Left(szTopBynaryText, 26);
         /*if (rand(10) == 5)
-            szBottomBynaryText = " "$Left(szBottomBynaryText, 26);
+            szBottomBynaryText = " " $ Left(szBottomBynaryText, 26);
         else*/
-            szBottomBynaryText = Chr(48 + Rand(2))$Left(szBottomBynaryText, 26);
+            szBottomBynaryText = Chr(48 + Rand(2)) $ Left(szBottomBynaryText, 26);
 
         // UPDATE HACKING TURRET SOFTWARE TEXT//
         szHackingText = Canvas.LocalizeStr("HackingTurret");

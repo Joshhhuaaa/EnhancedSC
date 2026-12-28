@@ -32,11 +32,11 @@ function Created()
     // Joshua - Enhanced settings
     m_Enhanced    = EPCTextButton(CreateControl(class'EPCTextButton', m_Sounds.WinLeft + m_iSectionButtonsXOffset, m_iSectionButtonsYPos, m_iSectionButtonsWidth, m_IMainButtonsHeight, self));
 
-    m_Controls.SetButtonText(Caps(Localize("HUD","CONTROLS","Localization\\HUD")) ,TXT_CENTER);
-    m_Graphics.SetButtonText(Caps(Localize("HUD","GRAPHICS","Localization\\HUD")) ,TXT_CENTER);
-    m_Sounds.SetButtonText(Caps(Localize("HUD","SOUNDS","Localization\\HUD")) ,TXT_CENTER);
+    m_Controls.SetButtonText(Caps(Localize("HUD", "CONTROLS", "Localization\\HUD")), TXT_CENTER);
+    m_Graphics.SetButtonText(Caps(Localize("HUD", "GRAPHICS", "Localization\\HUD")), TXT_CENTER);
+    m_Sounds.SetButtonText(Caps(Localize("HUD", "SOUNDS", "Localization\\HUD")), TXT_CENTER);
     // Joshua - Enhanced settings
-    m_Enhanced.SetButtonText(Caps(Localize("HUD","Enhanced","Localization\\Enhanced")) ,TXT_CENTER);
+    m_Enhanced.SetButtonText(Caps(Localize("HUD", "Enhanced", "Localization\\Enhanced")), TXT_CENTER);
 
     m_Controls.Font         = EPCMainMenuRootWindow(Root).TitleFont;
     m_Graphics.Font         = EPCMainMenuRootWindow(Root).TitleFont;

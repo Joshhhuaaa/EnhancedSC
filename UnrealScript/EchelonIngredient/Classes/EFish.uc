@@ -12,7 +12,7 @@ function StoppedMoving()
 {
 	Super.StoppedMoving();
 
-	SetTimer(FRand() * 25.f,false);
+	SetTimer(FRand() * 25.f, false);
 }
 
 function Timer()
@@ -56,7 +56,7 @@ state s_Flying
 		Super.BeginState();
 
 		bFixedRotationDir	= false;
-		SetRotation(Rot(0,0,0));
+		SetRotation(Rot(0, 0, 0));
 	}
 
 	function AnimEnd(int Channel)

@@ -128,11 +128,11 @@ auto state s_Idle
 	{
 		// If shooting mouse, wake me up
 		if (Sender == Mouse && (Event == GOEV_TakeDamage || Event == GOEV_Destructed))
-			GotoState(,'Touch');
+			GotoState(, 'Touch');
 
 		// If interacting or shooting keyboard, wake me up
 		if (Sender == Keyboard)
-			GotoState(,'Touch');
+			GotoState(, 'Touch');
 
 		// Try to pass msg to owner
 		Global.ReceiveMessage(Sender, Event);

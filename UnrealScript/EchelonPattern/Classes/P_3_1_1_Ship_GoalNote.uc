@@ -14,7 +14,7 @@ var int pass2;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -30,12 +30,12 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "BobPass1 =" @ BobPass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BobPass2 =" @ BobPass2 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BobPass3 =" @ BobPass3 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "BobPass4 =" @ BobPass4 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK" ;
-    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK" ;
+    strOutput = strOutput @ "BobPass1 =" @ BobPass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "BobPass2 =" @ BobPass2 $ "LINE_BREAK";
+    strOutput = strOutput @ "BobPass3 =" @ BobPass3 $ "LINE_BREAK";
+    strOutput = strOutput @ "BobPass4 =" @ BobPass4 $ "LINE_BREAK";
+    strOutput = strOutput @ "pass1 =" @ pass1 $ "LINE_BREAK";
+    strOutput = strOutput @ "pass2 =" @ pass2 $ "LINE_BREAK";
 
     return strOutput;
 }

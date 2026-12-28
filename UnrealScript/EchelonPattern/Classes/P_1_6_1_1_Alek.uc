@@ -12,7 +12,7 @@ var int TelDone;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -34,8 +34,8 @@ function String GetVariableValueStrings()
 {
     local String strOutput;
 
-    strOutput = strOutput @ "CinPlayed =" @ CinPlayed $ "LINE_BREAK" ;
-    strOutput = strOutput @ "TelDone =" @ TelDone $ "LINE_BREAK" ;
+    strOutput = strOutput @ "CinPlayed =" @ CinPlayed $ "LINE_BREAK";
+    strOutput = strOutput @ "TelDone =" @ TelDone $ "LINE_BREAK";
 
     return strOutput;
 }

@@ -145,7 +145,7 @@ function PostBeginPlay()
     for (i = 0; i < COLUMN_SIZE; i++)
     {
         aStrLeftStatic[i] = CreateRandomBinaryString(ROW_SIZE_LEFT - 3, ROW_SIZE_LEFT);
-        aStrRightStatic[i] = CreateRandomGeneticString(ROW_SIZE_RIGHT - 9, ROW_SIZE_RIGHT, TRUE);
+        aStrRightStatic[i] = CreateRandomGeneticString(ROW_SIZE_RIGHT - 9, ROW_SIZE_RIGHT, true);
     }
 
     eLevel = EchelonLevelInfo(Level);
@@ -168,9 +168,9 @@ function DrawView(HUD Hud, ECanvas Canvas)
 	oRot.Roll += rrr.Roll;
 
 	oLoc = Location;
-	oLoc += lll.X * (Vect(1,0,0) >> oRot);
-	oLoc += lll.Y * (Vect(0,1,0) >> oRot);
-	oLoc += lll.Z * (Vect(0,0,1) >> oRot);
+	oLoc += lll.X * (Vect(1, 0, 0) >> oRot);
+	oLoc += lll.Y * (Vect(0, 1, 0) >> oRot);
+	oLoc += lll.Z * (Vect(0, 0, 1) >> oRot);
 
     if (eGame.pPlayer.bShowInventory && eGame.pPlayer.bShowHUD) // Joshua - Show Retinal Scanner info only if inventory enabled
 	{
@@ -204,11 +204,11 @@ function DrawSquareLine(int xTopLeft, int yTopLeft, int width, int height, ECanv
 
 	// LEFT BORDER
 	Canvas.SetPos(xTopLeft, yTopLeft);
-	eLevel.TGAME.DrawTileFromManager(Canvas, TexInd,1, height, 0, 0, 1, 1);
+	eLevel.TGAME.DrawTileFromManager(Canvas, TexInd, 1, height, 0, 0, 1, 1);
 
 	// RIGHT BORDER
 	Canvas.SetPos(xTopLeft + width - 1, yTopLeft);
-	eLevel.TGAME.DrawTileFromManager(Canvas, TexInd,1, height, 0, 0, 1, 1);
+	eLevel.TGAME.DrawTileFromManager(Canvas, TexInd, 1, height, 0, 0, 1, 1);
 
 	// TOP BORDER
 	Canvas.SetPos(xTopLeft, yTopLeft);
@@ -219,13 +219,13 @@ function DrawSquareLine(int xTopLeft, int yTopLeft, int width, int height, ECanv
 	eLevel.TGAME.DrawTileFromManager(Canvas, TexInd, width, 1, 0, 0, 1, 1);
 
 
-	Canvas.SetDrawColor(128,128,128,255);
+	Canvas.SetDrawColor(128, 128, 128, 255);
 }
 
 function DrawWhiteSquareCorner(int xTopLeft, int yTopLeft, int width, int height, ECanvas Canvas)
 {
 
-	Canvas.SetDrawColor(128,128,128,255);
+	Canvas.SetDrawColor(128, 128, 128, 255);
 
 	// TOP LEFT CORNER
 	Canvas.SetPos(xTopLeft, yTopLeft);
@@ -245,11 +245,11 @@ function DrawWhiteSquareCorner(int xTopLeft, int yTopLeft, int width, int height
 
 	// LEFT BORDER
 	Canvas.SetPos(xTopLeft, yTopLeft + 8);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.rs_stroke_v,1, height - 16, 0, 0, 1, 8);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.rs_stroke_v, 1, height - 16, 0, 0, 1, 8);
 
 	// RIGHT BORDER
 	Canvas.SetPos(xTopLeft + width - 1, yTopLeft + 8);
-	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.rs_stroke_v,1, height - 16, 0, 0, 1, 8);
+	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.rs_stroke_v, 1, height - 16, 0, 0, 1, 8);
 
 	// TOP BORDER
 	Canvas.SetPos(xTopLeft + 8, yTopLeft);
@@ -259,7 +259,7 @@ function DrawWhiteSquareCorner(int xTopLeft, int yTopLeft, int width, int height
 	Canvas.SetPos(xTopLeft + 8, yTopLeft + height - 1);
 	eLevel.TGAME.DrawTileFromManager(Canvas, eLevel.TGAME.rs_stroke_h, width - 16, 1, 0, 0, 8, 1);
 
-	Canvas.SetDrawColor(128,128,128,255);
+	Canvas.SetDrawColor(128, 128, 128, 255);
 }
 
 /*-----------------------------------------------------------------------------
@@ -341,7 +341,7 @@ function DrawStaticFrame(ECanvas Canvas)
 					 BOX_TOP_TEXT_BLACK_ZONE_HEIGHT,
 					 Black, -1, eLevel.TGAME);
 
-	Canvas.SetDrawColor(128,128,128,255);
+	Canvas.SetDrawColor(128, 128, 128, 255);
 
 	TileTex(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1,
 		     yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_TOP_TEXT_BLACK_ZONE_HEIGHT + BOX_BOTTOM_PALE_HOR_THICK,
@@ -367,16 +367,16 @@ function DrawStaticFrame(ECanvas Canvas)
 			 eLevel.TGAME.rs_fond_stroke);
 
 	// Fill the background
-	Canvas.DrawLine(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK ,
+	Canvas.DrawLine(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK,
 		             yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_BOTTOM_PALE_HOR_THICK + BOX_TOP_TEXT_HEIGHT - 1,
 					 BOX_TOP_TEXT_BLACK_ZONE_WIDTH,
 					 BOX_TOP_TEXT_BLACK_ZONE_HEIGHT,
 					 Black, -1, eLevel.TGAME);
 
-	Canvas.SetDrawColor(128,128,128,255);
+	Canvas.SetDrawColor(128, 128, 128, 255);
 
 	TileTex(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1,
-		     yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_TOP_TEXT_HEIGHT - 1 + BOX_TOP_TEXT_BLACK_ZONE_HEIGHT + BOX_BOTTOM_PALE_HOR_THICK ,
+		     yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_TOP_TEXT_HEIGHT - 1 + BOX_TOP_TEXT_BLACK_ZONE_HEIGHT + BOX_BOTTOM_PALE_HOR_THICK,
 			 BOX_PICTURE_WIDTH - 2,
 			 3,
 			 Canvas,
@@ -490,12 +490,12 @@ function DrawTextOutput(ECanvas Canvas)
         Canvas.DrawColor.B = 101;
 
 
-        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1 ,
+        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1,
 		               yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_BOTTOM_PALE_HOR_THICK);
         Canvas.DrawText(Canvas.LocalizeStr("IDENTITY"));
 
 
-		Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1 ,
+		Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1,
 		               yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_BOTTOM_PALE_HOR_THICK + yLen - 3);
         Canvas.DrawText(Canvas.LocalizeStr("UNKNOWN"));
 
@@ -503,7 +503,7 @@ function DrawTextOutput(ECanvas Canvas)
         Canvas.DrawColor.R = 255;
         Canvas.DrawColor.G = 161;
         Canvas.DrawColor.B = 101;
-        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1 ,
+        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1,
 			           yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_BOTTOM_PALE_HOR_THICK + BOX_TOP_TEXT_HEIGHT - 1);
         Canvas.DrawText(Canvas.LocalizeStr("ACCESS_DENIED"));
 
@@ -514,14 +514,14 @@ function DrawTextOutput(ECanvas Canvas)
         // Write pawn name (no, not Pawn->Name, its real name)
         Canvas.DrawColor.R = 75;
         Canvas.DrawColor.G = 128;
-        Canvas.DrawColor.B= 82;
-        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1 ,
+        Canvas.DrawColor.B = 82;
+        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1,
 		               yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_BOTTOM_PALE_HOR_THICK);
 
         //Canvas.DrawText("KOMBAYN");
 		Canvas.DrawText(Canvas.LocalizeStr("KNOWN"));
 
-        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1 ,
+        Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH + 1 + BOX_BOTTOM_PALE_VER_THICK + 1,
 		               yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + BOX_PICTURE_HEIGHT - 1 + 1 + BOX_BOTTOM_PALE_HOR_THICK + yLen - 3);
 
         Canvas.DrawText(Canvas.LocalizeStr("COLONEL"));
@@ -649,7 +649,7 @@ function DrawRightEffects(ECanvas Canvas, bool bDynamic)
 
         if (bDynamic)
         {
-            Canvas.DrawText(CreateRandomGeneticString(ROW_SIZE_RIGHT - 9, ROW_SIZE_RIGHT, TRUE));
+            Canvas.DrawText(CreateRandomGeneticString(ROW_SIZE_RIGHT - 9, ROW_SIZE_RIGHT, true));
         }
         else
         {
@@ -704,7 +704,7 @@ function DrawScanEffect(ECanvas Canvas)
     {
         Canvas.SetPos(xPos + WHITE_BORDER_WIDTH + GREEN_BORDER_V_WIDTH,
 			           yPos + WHITE_BORDER_WIDTH + GREEN_BORDER_H_WIDTH + (iEffectCounter - SCAN_WIDTH));
-        Canvas.DrawTile(Texture'rs_animvideo', BOX_PICTURE_WIDTH, SCAN_WIDTH - (iEffectCounter - BOX_PICTURE_HEIGHT) , 0, 0, 8, SCAN_WIDTH - (iEffectCounter - BOX_PICTURE_HEIGHT));
+        Canvas.DrawTile(Texture'rs_animvideo', BOX_PICTURE_WIDTH, SCAN_WIDTH - (iEffectCounter - BOX_PICTURE_HEIGHT), 0, 0, 8, SCAN_WIDTH - (iEffectCounter - BOX_PICTURE_HEIGHT));
     }
 }
 
@@ -722,7 +722,7 @@ function ValidateUser(Pawn Scanned)
 		Log("Problem with ValidateUser type");
     }
 
-	GotoState(,'Validate');
+	GotoState(, 'Validate');
 }
 
 /*-----------------------------------------------------------------------------

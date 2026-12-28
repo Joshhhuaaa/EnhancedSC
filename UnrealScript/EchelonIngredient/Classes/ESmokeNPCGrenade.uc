@@ -23,7 +23,7 @@ state s_Flying
 
 		PlaySound(Sound'FisherEquipement.Play_GasGrenadeExplosion', SLOT_SFX);
 		AddSoundRequest(Sound'FisherEquipement.Stop_GasGrenadeExplosion', SLOT_SFX, 4.0f);
-		Smoke = spawn(class'ESmokeCloud', self, , Location + (vect(2,0,0)>>Rotation));
+		Smoke = spawn(class'ESmokeCloud', self, , Location + (vect(2, 0, 0) >> Rotation));
 
 		SetTimer(0.2f, true);
 	}
@@ -39,7 +39,7 @@ state s_Flying
 		ratio = float(Smoke.Emitters[0].LivingParticles) / Smoke.Emitters[0].MaxParticles;
 		ForEach VisibleCollidingActors(class'EPawn', P, ratio * 400.f)
 		{
-			P.TakeDamage(2, Controller.Pawn, P.Location, Vect(0,0,0), Vect(0,0,0), class'ESleepingGas');
+			P.TakeDamage(2, Controller.Pawn, P.Location, Vect(0, 0, 0), Vect(0, 0, 0), class'ESleepingGas');
 		}
 	}
 }

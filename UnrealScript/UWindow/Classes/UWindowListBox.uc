@@ -89,7 +89,7 @@ function Paint(Canvas C, float MouseX, float MouseY)
 		CurItem = CurItem.Next;
 	}
 
-	for (y = m_IFirstItemYOffset; (y + ItemHeight< WinHeight) && (CurItem != None); CurItem = CurItem.Next)
+	for (y = m_IFirstItemYOffset; (y + ItemHeight < WinHeight) && (CurItem != None); CurItem = CurItem.Next)
 	{
 		if (CurItem.ShowThisItem())
 		{
@@ -99,9 +99,9 @@ function Paint(Canvas C, float MouseX, float MouseY)
 				if ((GetItemAt(MouseX, MouseY) == CurItem) && (CurItem != SelectedItem))
 				{
 					TextColor = SelectionColor;
-					TextColor.R = max(0,TextColor.R - 96);
-					TextColor.G = max(0,TextColor.G - 96);
-					TextColor.B = max(0,TextColor.B - 96);
+					TextColor.R = max(0, TextColor.R - 96);
+					TextColor.G = max(0, TextColor.G - 96);
+					TextColor.B = max(0, TextColor.B - 96);
 				}
 			}
 
@@ -263,7 +263,7 @@ function MouseMove(float X, float Y)
 			if (Y < DragY)
 				OverItem.InsertItemBefore(SelectedItem);
 			else
-				OverItem.InsertItemAfter(SelectedItem, True);
+				OverItem.InsertItemAfter(SelectedItem, true);
 
 			Notify(DE_Change);
 
@@ -319,17 +319,17 @@ function bool ExternalDragOver(UWindowDialogControl ExternalControl, float X, fl
 			DragY = Y;
 		}
 
-		return True;
+		return true;
 	}
 
-	return False;
+	return false;
 }
 
 
 function DrawItem(Canvas C, UWindowList Item, float X, float Y, float W, float H)
 {
 
-	local float TX,XL,YL;
+	local float TX, XL, YL;
 
 // @@Joe - Fixed this to use the TextColor and fonts.  Much nicer :)
 //   FIXME: Update to auto-set the item height
@@ -349,7 +349,7 @@ function DrawItem(Canvas C, UWindowList Item, float X, float Y, float W, float H
 
 
 	C.Font = Root.Fonts[Font];
-	C.StrLen(UWindowListBoxItem(Item).Caption,XL,YL);
+	C.StrLen(UWindowListBoxItem(Item).Caption, XL, YL);
 
 	switch (Align)
 	{
@@ -383,24 +383,24 @@ function KeyUp(int Key, float X, float Y)
 	{
 		if ((OwnerWindow != None) && (OwnerWindow.IsA('UWindowDialogClientWindow')))
 		{
-			UWindowDialogClientWindow(OwnerWindow).Notify(self,DE_Change);
+			UWindowDialogClientWindow(OwnerWindow).Notify(self, DE_Change);
 		}
 	}
 
-	Super.KeyUp(key,x,y);
+	Super.KeyUp(key, x, y);
 
 }
 
 function MouseWheelDown(FLOAT X, FLOAT Y)
 {
     if (VertSB != None)
-	    VertSB.MouseWheelDown(X,Y);
+	    VertSB.MouseWheelDown(X, Y);
 }
 
 function MouseWheelUp(FLOAT X, FLOAT Y)
 {
     if (VertSB != None)
-        VertSB.MouseWheelUp(X,Y);
+        VertSB.MouseWheelUp(X, Y);
 
 }
 

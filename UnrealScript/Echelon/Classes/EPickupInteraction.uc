@@ -28,7 +28,7 @@ function InitInteract(Controller Instigator)
 	{
 		Epc = EPlayerController(Instigator);
 		PickupHeight = Owner.Location.Z - Epc.ePawn.Location.Z;
-		//Log("PickupHeight"@PickupHeight@0.3f * -Epc.ePawn.CollisionHeight);
+		//Log("PickupHeight" @ PickupHeight @ 0.3f * -Epc.ePawn.CollisionHeight);
 
 		if (PickupHeight > 0.3f * -Instigator.Pawn.CollisionHeight)
 		{
@@ -83,7 +83,7 @@ function PostInteract(Controller Instigator)
 
 	if (Epc.ePawn.HandItem != Owner)
 	{
-		Log("ERROR: Owner["$Owner$"] was not picked up in PostInteract by "$Instigator);
+		Log("ERROR: Owner[" $ Owner $ "] was not picked up in PostInteract by " $ Instigator);
 		return;
 	}
 
@@ -95,7 +95,7 @@ function PostInteract(Controller Instigator)
 	{
 		if (PreviousItemClass != '')
 		{
-			//Log("PreviousItemClass"@PreviousItemClass);
+			//Log("PreviousItemClass" @ PreviousItemClass);
 			Epc.ePawn.FullInventory.SetSelectedItem(Epc.ePawn.FullInventory.GetItemByClass(PreviousItemClass));
 		}
 		else
@@ -128,7 +128,7 @@ function SetInteractLocation(Pawn InteractPawn)
 	InteractEPawn.m_orientationStart	= InteractEPawn.Rotation;
 	InteractEPawn.m_locationEnd			= MovePos;
 	InteractEPawn.m_orientationEnd.Yaw	= ItemDir.Yaw;
-	InteractEPawn.m_orientationEnd.Pitch= 0;
+	InteractEPawn.m_orientationEnd.Pitch = 0;
 	InteractEPawn.m_orientationEnd.Roll = 0;
 }
 

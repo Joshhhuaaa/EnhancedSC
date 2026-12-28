@@ -13,14 +13,14 @@ function PostBeginPlay()
 
 	Button = spawn(class'EGameplayObject', self, , ToWorld(ButtonOffset));
 	if (Button == None)
-		log("Problem with ELightSwitch"@self@"spawning button");
+		log("Problem with ELightSwitch" @ self @ "spawning button");
 	Button.SetStaticMesh(ButtonMesh);
 	Button.SetCollision(false);
 	Button.bDamageable = false;
 
 	if (TriggeredObjects.Length == 0)
     {
-		Log(self$" should have at least one light attached to");
+		Log(self $ " should have at least one light attached to");
     }
     else // Remove for retail!
     {
@@ -30,7 +30,7 @@ function PostBeginPlay()
             if ((TriggeredObjects[i] != None)
                 && (TriggeredObjects[i].IsA('ELight')))
             {
-                log(self@"links directly to"@TriggeredObjects[i]@". Switches should link to the EGamplayObjectLight instead");
+                log(self @ "links directly to" @ TriggeredObjects[i] @ ". Switches should link to the EGamplayObjectLight instead");
             }
         }
     }
@@ -49,7 +49,7 @@ auto state s_On
 {
 	function BeginState()
 	{
-		Button.SetRotation(Rotation + Rot(8191,0,0));
+		Button.SetRotation(Rotation + Rot(8191, 0, 0));
 
 		Super.BeginState();
 	}
@@ -59,7 +59,7 @@ state s_Off
 {
 	function BeginState()
 	{
-		Button.SetRotation(Rotation - Rot(8191,0,0));
+		Button.SetRotation(Rotation - Rot(8191, 0, 0));
 
 		Super.BeginState();
 	}

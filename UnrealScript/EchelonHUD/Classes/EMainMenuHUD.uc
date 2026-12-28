@@ -317,7 +317,10 @@ event StopRender(bool bSet)
 =============================================================================*/
 state s_StartGame
 {
-    function BeginState() {BeginState_s_StartGame();}
+    function BeginState()
+    {
+        BeginState_s_StartGame();
+    }
 }
 
 
@@ -326,11 +329,20 @@ state s_StartGame
 =============================================================================*/
 state s_RestoreSaveGame
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_RestoreSaveGame(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_RestoreSaveGame(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_RestoreSaveGame(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_RestoreSaveGame(Canvas);
+    }
 
-    function BeginState() {BeginState_s_RestoreSaveGame();}
+    function BeginState()
+    {
+        BeginState_s_RestoreSaveGame();
+    }
 }
 
 /*=============================================================================
@@ -338,13 +350,25 @@ state s_RestoreSaveGame
 =============================================================================*/
 state s_MainMenu
 {
-	function PostRender(ECanvas Canvas) {PostRender_s_MainMenu(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_MainMenu(Canvas);
+	}
 
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_MainMenu(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_MainMenu(Key, Action, Delta);
+    }
 
-    function BeginState() {BeginState_s_MainMenu();}
+    function BeginState()
+    {
+        BeginState_s_MainMenu();
+    }
 
-	function EndState() {EndState_s_MainMenu();}
+	function EndState()
+	{
+		EndState_s_MainMenu();
+	}
 }
 
 /*=============================================================================
@@ -352,11 +376,20 @@ state s_MainMenu
 =============================================================================*/
 state s_KeyBoard
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_KeyBoard(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_KeyBoard(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_KeyBoard(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_KeyBoard(Canvas);
+    }
 
-    function BeginState() {BeginState_s_KeyBoard();}
+    function BeginState()
+    {
+        BeginState_s_KeyBoard();
+    }
 
     function Tick(float DeltaTime)
     {
@@ -388,9 +421,15 @@ state s_KeyBoard
 =============================================================================*/
 state s_SavePlayerInfo
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_SavePlayerInfo(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_SavePlayerInfo(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_SavePlayerInfo(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_SavePlayerInfo(Canvas);
+    }
 
     function Tick(float DeltaTime)
     {
@@ -398,7 +437,10 @@ state s_SavePlayerInfo
         Tick_s_SavePlayerInfo(DeltaTime);
     }
 
-    function BeginState() {BeginState_s_SavePlayerInfo();}
+    function BeginState()
+    {
+        BeginState_s_SavePlayerInfo();
+    }
 }
 
 
@@ -407,11 +449,20 @@ state s_SavePlayerInfo
 =============================================================================*/
 state s_Download
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_Download(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_Download(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_Download(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_Download(Canvas);
+    }
 
-    function BeginState() {BeginState_s_Download();}
+    function BeginState()
+    {
+        BeginState_s_Download();
+    }
 }
 
 /*=============================================================================
@@ -419,11 +470,20 @@ state s_Download
 =============================================================================*/
 state s_Credit
 {
-	function PostRender(ECanvas Canvas) {PostRender_s_Credit(Canvas);}
+	function PostRender(ECanvas Canvas)
+	{
+		PostRender_s_Credit(Canvas);
+	}
 
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_Credit(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_Credit(Key, Action, Delta);
+    }
 
-    function BeginState() {BeginState_s_Credit();}
+    function BeginState()
+    {
+        BeginState_s_Credit();
+    }
 }
 
 /*=============================================================================
@@ -431,11 +491,20 @@ state s_Credit
 =============================================================================*/
 state s_PlayerMenu
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_PlayerMenu(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_PlayerMenu(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_PlayerMenu(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_PlayerMenu(Canvas);
+    }
 
-    function BeginState() {BeginState_s_PlayerMenu();}
+    function BeginState()
+    {
+        BeginState_s_PlayerMenu();
+    }
 
 	function Tick(float DeltaTime)
 	{
@@ -449,13 +518,25 @@ state s_PlayerMenu
 =============================================================================*/
 state s_PlayerSettings
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_PlayerSettings(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_PlayerSettings(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_PlayerSettings(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_PlayerSettings(Canvas);
+    }
 
-    function BeginState() {BeginState_s_PlayerSettings();}
+    function BeginState()
+    {
+        BeginState_s_PlayerSettings();
+    }
 
-	function EndState() {EndState_s_PlayerSettings();}
+	function EndState()
+	{
+		EndState_s_PlayerSettings();
+	}
 }
 
 /*=============================================================================
@@ -463,11 +544,20 @@ state s_PlayerSettings
 =============================================================================*/
 state s_Controller
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_Controller(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_Controller(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_Controller(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_Controller(Canvas);
+    }
 
-    function BeginState() {BeginState_s_Controller();}
+    function BeginState()
+    {
+        BeginState_s_Controller();
+    }
 
     function Tick(float DeltaTime)
     {
@@ -481,13 +571,25 @@ state s_Controller
 =============================================================================*/
 state s_SaveGame
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_SaveGame(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_SaveGame(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_SaveGame(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_SaveGame(Canvas);
+    }
 
-    function BeginState() {BeginState_s_SaveGame();}
+    function BeginState()
+    {
+        BeginState_s_SaveGame();
+    }
 
-	function EndState() {EndState_s_SaveGame();}
+	function EndState()
+	{
+		EndState_s_SaveGame();
+	}
 
 	function Tick(float DeltaTime)
     {
@@ -501,11 +603,20 @@ state s_SaveGame
 =============================================================================*/
 state s_LoadGame
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_LoadGame(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_LoadGame(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_LoadGame(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_LoadGame(Canvas);
+    }
 
-    function BeginState() {BeginState_s_LoadGame();}
+    function BeginState()
+    {
+        BeginState_s_LoadGame();
+    }
 
 	function Tick(float DeltaTime)
     {
@@ -519,11 +630,20 @@ state s_LoadGame
 =============================================================================*/
 state s_SettingsMenu
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_SettingsMenu(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_SettingsMenu(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas){ PostRender_s_SettingsMenu(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_SettingsMenu(Canvas);
+    }
 
-    function BeginState() {BeginState_s_SettingsMenu();}
+    function BeginState()
+    {
+        BeginState_s_SettingsMenu();
+    }
 
 	function Tick(float DeltaTime)
 	{
@@ -537,13 +657,25 @@ state s_SettingsMenu
 =============================================================================*/
 state s_SetHUDPosition
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_SetHUDPosition(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_SetHUDPosition(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_SetHUDPosition(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_SetHUDPosition(Canvas);
+    }
 
-    function BeginState() {BeginState_s_SetHUDPosition();}
+    function BeginState()
+    {
+        BeginState_s_SetHUDPosition();
+    }
 
-    function EndState() {EndState_s_SetHUDPosition();}
+    function EndState()
+    {
+        EndState_s_SetHUDPosition();
+    }
 
 }
 
@@ -552,13 +684,25 @@ state s_SetHUDPosition
 =============================================================================*/
 state s_SetBrightness
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_SetBrightness(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_SetBrightness(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_SetBrightness(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_SetBrightness(Canvas);
+    }
 
-    function BeginState() {BeginState_s_SetBrightness();}
+    function BeginState()
+    {
+        BeginState_s_SetBrightness();
+    }
 
-    function EndState() {EndState_s_SetBrightness();}
+    function EndState()
+    {
+        EndState_s_SetBrightness();
+    }
 }
 
 /*=============================================================================
@@ -566,11 +710,20 @@ state s_SetBrightness
 =============================================================================*/
 state s_PlayDemo
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_PlayDemo(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_PlayDemo(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_PlayDemo(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_PlayDemo(Canvas);
+    }
 
-    function BeginState() {BeginState_s_PlayDemo();}
+    function BeginState()
+    {
+        BeginState_s_PlayDemo();
+    }
 }
 
 /*=============================================================================
@@ -578,11 +731,20 @@ state s_PlayDemo
 =============================================================================*/
 state s_Inactivity
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_Inactivity(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_Inactivity(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_Inactivity(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_Inactivity(Canvas);
+    }
 
-    function BeginState() {BeginState_s_Inactivity();}
+    function BeginState()
+    {
+        BeginState_s_Inactivity();
+    }
 }
 
 /*=============================================================================
@@ -590,11 +752,20 @@ state s_Inactivity
 =============================================================================*/
 state s_BehindTheScene
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_BehindTheScene(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_BehindTheScene(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_BehindTheScene(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_BehindTheScene(Canvas);
+    }
 
-    function BeginState() {BeginState_s_BehindTheScene();}
+    function BeginState()
+    {
+        BeginState_s_BehindTheScene();
+    }
 }
 
 
@@ -603,11 +774,20 @@ state s_BehindTheScene
 =============================================================================*/
 state s_UbiGame
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_UbiGame(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_UbiGame(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_UbiGame(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_UbiGame(Canvas);
+    }
 
-    function BeginState() {BeginState_s_UbiGame();}
+    function BeginState()
+    {
+        BeginState_s_UbiGame();
+    }
 }
 
 /*=============================================================================
@@ -615,10 +795,19 @@ state s_UbiGame
 =============================================================================*/
 state s_RandomFact
 {
-    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta) {return KeyEvent_s_RandomFact(Key, Action, Delta);}
+    function bool KeyEvent(string Key, EInputAction Action, FLOAT Delta)
+    {
+        return KeyEvent_s_RandomFact(Key, Action, Delta);
+    }
 
-    function PostRender(ECanvas Canvas) {PostRender_s_RandomFact(Canvas);}
+    function PostRender(ECanvas Canvas)
+    {
+        PostRender_s_RandomFact(Canvas);
+    }
 
-    function BeginState() {BeginState_s_RandomFact();}
+    function BeginState()
+    {
+        BeginState_s_RandomFact();
+    }
 }
 

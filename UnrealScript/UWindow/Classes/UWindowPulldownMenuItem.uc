@@ -39,7 +39,7 @@ function SetCaption(string C)
 	local string Junk, Junk2;
 
 	Caption = C;
-	HotKey = Owner.ParseAmpersand(C, Junk, Junk2, False);
+	HotKey = Owner.ParseAmpersand(C, Junk, Junk2, false);
 }
 
 function DeSelect()

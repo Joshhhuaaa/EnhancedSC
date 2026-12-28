@@ -156,9 +156,9 @@ function InitSoundOptions()
 
     // Audio virtualization combo
     AddComboBoxItem("AUDIOVIRT", m_AudioVirtCombo);
-    m_AudioVirtCombo.AddItem(Localize("HUD","LOW","Localization\\HUD"));
-    m_AudioVirtCombo.AddItem(Localize("HUD","MEDIUM","Localization\\HUD"));
-    m_AudioVirtCombo.AddItem(Localize("HUD","HIGH","Localization\\HUD"));
+    m_AudioVirtCombo.AddItem(Localize("HUD", "LOW", "Localization\\HUD"));
+    m_AudioVirtCombo.AddItem(Localize("HUD", "MEDIUM", "Localization\\HUD"));
+    m_AudioVirtCombo.AddItem(Localize("HUD", "HIGH", "Localization\\HUD"));
     m_AudioVirtCombo.SetSelectedIndex(0);
     AddLineItem();
 
@@ -235,7 +235,7 @@ function AddComboBoxItem(string LocalizationKey, out EPCComboControl ComboBox)
 
     ComboBox = EPCComboControl(CreateControl(class'EPCComboControl', 0, 0, 150, 18));
     ComboBox.SetFont(F_Normal);
-    ComboBox.SetEditable(False);
+    ComboBox.SetEditable(false);
 
     NewItem = EPCEnhancedListBoxItem(m_ListBox.Items.Append(class'EPCEnhancedListBoxItem'));
     NewItem.Caption = Localize("HUD", LocalizationKey, "Localization\\HUD");
@@ -451,7 +451,7 @@ function Refresh()
     if (m_LSFXSoundValue != None)
         m_LSFXSoundValue.SetLabelText(string(int(m_SFXSoundScroll.Pos)), TXT_LEFT);
 
-    m_AudioVirtCombo.SetSelectedIndex(Clamp(GO.AudioVirt,0,m_AudioVirtCombo.List.Items.Count() -1));
+    m_AudioVirtCombo.SetSelectedIndex(Clamp(GO.AudioVirt, 0, m_AudioVirtCombo.List.Items.Count() - 1));
     m_EaxButton.m_bSelected = GO.EAX;
     m_3DAccButton.m_bSelected = GO.Sound3DAcc;
 

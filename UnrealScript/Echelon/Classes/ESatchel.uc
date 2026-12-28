@@ -9,7 +9,7 @@ function PostBeginPlay()
 
 	Holder = EPawn(Owner);
 	if (Holder == None)
-		Log(self$" ERROR: Satchel owner should be an EPawn.");
+		Log(self $ " ERROR: Satchel owner should be an EPawn.");
 	else
 		Holder.AttachToBone(self, 'SatchelBone');
 }
@@ -67,7 +67,7 @@ function bool NotifyPickup(Controller Instigator)
 		for (i = 0; i < FoundMems.Length; i++)
 		{
 			bFound = true;
-			Log("Adding memory information in "$Instigator.Pawn$"'s Inventory.");
+			Log("Adding memory information in " $ Instigator.Pawn $ "'s Inventory.");
 			FoundMems[i].NotifyPickup(Instigator);
 
 			AchObj = EchelonGameInfo(Level.Game).pPlayer.AchievementObj;
@@ -86,11 +86,11 @@ function bool NotifyPickup(Controller Instigator)
 	}
 
 	if (!bFound)
-		Log(self$" ERROR :  Satchel containing nothing");
+		Log(self $ " ERROR :  Satchel containing nothing");
 
 	// if not empty, assuming already in Flying
 	if (bNotEmpty)
-		Throw(Instigator, Vect(0,0,0));
+		Throw(Instigator, Vect(0, 0, 0));
 	else
 		Destroy();
 

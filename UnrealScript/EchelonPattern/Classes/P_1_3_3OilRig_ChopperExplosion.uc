@@ -12,7 +12,7 @@ var int Regular;
 
 // EVENTS //////////////////////////////////////////////////////////////////////
 
-function EventCallBack(EAIEvent Event,Actor TriggerActor)
+function EventCallBack(EAIEvent Event, Actor TriggerActor)
 {
     if (!bDisableMessages)
     {
@@ -57,11 +57,11 @@ function InitPattern()
 
     if (!bInit)
     {
-    bInit=TRUE;
-    AlreadyFlag=0;
-    Early=0;
-    Ready=0;
-    Regular=0;
+    bInit = true;
+    AlreadyFlag = 0;
+    Early = 0;
+    Ready = 0;
+    Regular = 0;
     }
 
 }

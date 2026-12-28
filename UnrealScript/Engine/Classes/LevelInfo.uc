@@ -284,7 +284,7 @@ function RemoveChange(Actor changedActor)
 //------------------------------------------------------------------------
 event PostBeginPlay()
 {
-	local string			ClassName,temp;
+	local string			ClassName, temp;
 	local class<EVariable>	VarObjectClassName;
 	local class<ELevelInfo>	ELevInfClassName;
 	local int i;
@@ -318,13 +318,13 @@ event PostBeginPlay()
 	if (VarObjectClassName == None)
 		VarObjectClassName = class<EVariable>(DynamicLoadObject("EchelonPattern_" $ temp $ ".V" $ temp, class'Class'));
 
-    //log("Variable ClassName : "$ClassName);
+    //log("Variable ClassName : " $ ClassName);
 
 	//spawn variable class
 	if (VarObjectClassName != None)
-		VarObject = spawn(VarObjectClassName,self);
+		VarObject = spawn(VarObjectClassName, self);
 //	else
-//		Log(self$" Variable class for the level could not be spawned");
+//		Log(self $ " Variable class for the level could not be spawned");
 
 	if (Game.UseRumble)
 	{

@@ -51,7 +51,7 @@ function ResetFatigue()
 {
 	fatigueLevel = 0.0;
 	noiseDamping = 1.0;
-	deltaRot = rot(0,0,0);
+	deltaRot = rot(0, 0, 0);
 	recoilAdd = 0;
 	recoilUp = false;
 	isTired = false;

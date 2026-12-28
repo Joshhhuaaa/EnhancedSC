@@ -5,7 +5,7 @@ function PostBeginPlay()
 	Super.PostBeginPlay();
 
 	if (Owner.IsA('Mover') && (Owner.InitialState != 'TriggerOpenTimed' && Owner.InitialState != 'TriggerToggle'))
-		Log(self$" ERROR: ETriggerInteraction mover owner is not in state TriggerToggle/TriggerOpenTimed."@Owner.InitialState);
+		Log(self $ " ERROR: ETriggerInteraction mover owner is not in state TriggerToggle/TriggerOpenTimed." @ Owner.InitialState);
 }
 
 function string	GetDescription()
@@ -62,7 +62,7 @@ function SetInteractLocation(Pawn InteractPawn)
         }
 		else
 		{
-			if (Trace(HitLocation, HitNormal, MovePos + vect(0,0,-200), MovePos, , , , , true) != None)
+			if (Trace(HitLocation, HitNormal, MovePos + vect(0, 0, -200), MovePos, , , , , true) != None)
         {
 				HitLocation.Z += InteractEPawn.CollisionHeight;
 				MovePos = HitLocation;
@@ -70,7 +70,7 @@ function SetInteractLocation(Pawn InteractPawn)
         }
 
 		InteractEPawn.m_locationStart	= InteractEPawn.Location;
-		InteractEPawn.m_orientationStart= InteractEPawn.Rotation;
+		InteractEPawn.m_orientationStart = InteractEPawn.Rotation;
 		InteractEPawn.m_locationEnd		= MovePos;
 		InteractEPawn.m_orientationEnd	= Rotator(-X);
 	}

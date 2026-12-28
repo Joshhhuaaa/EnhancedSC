@@ -205,7 +205,7 @@ function FrameHitTest FW_HitTest(UWindowFramedWindow W, float X, float Y)
 		return HT_NW;
 	if ((X > W.WinWidth - SIZEBORDER && Y < BRSIZEBORDER) || (X > W.WinWidth - BRSIZEBORDER && Y < SIZEBORDER))
 		return HT_NE;
-	if ((X < BRSIZEBORDER && Y > W.WinHeight - SIZEBORDER)|| (X < SIZEBORDER && Y > W.WinHeight - BRSIZEBORDER))
+	if ((X < BRSIZEBORDER && Y > W.WinHeight - SIZEBORDER) || (X < SIZEBORDER && Y > W.WinHeight - BRSIZEBORDER))
 		return HT_SW;
 	if ((X > W.WinWidth - BRSIZEBORDER) && (Y > W.WinHeight - BRSIZEBORDER))
 		return HT_SE;
@@ -446,7 +446,7 @@ function Tab_DrawTab(UWindowTabControlTabArea Tab, Canvas C, bool bActiveTab, bo
 		if (bShowText)
 		{
 			Tab.TextSize(C, Text, TW, TH);
-			Tab.ClipText(C, X + (W - TW) / 2, Y + 3, Text, True);
+			Tab.ClipText(C, X + (W - TW) / 2, Y + 3, Text, true);
 		}
 	}
 	else
@@ -471,7 +471,7 @@ function Tab_DrawTab(UWindowTabControlTabArea Tab, Canvas C, bool bActiveTab, bo
 		if (bShowText)
 		{
 			Tab.TextSize(C, Text, TW, TH);
-			Tab.ClipText(C, X + (W - TW) / 2, Y + 4, Text, True);
+			Tab.ClipText(C, X + (W - TW) / 2, Y + 4, Text, true);
 		}
 	}
 }
@@ -677,7 +677,7 @@ function Menu_DrawMenuBarItem(UWindowMenuBar B, UWindowMenuBarItem I, float X, f
 	C.DrawColor.G = 0;
 	C.DrawColor.B = 0;
 
-	B.ClipText(C, X + B.Spacing / 2, 2, I.Caption, True);
+	B.ClipText(C, X + B.Spacing / 2, 2, I.Caption, true);
 }
 
 function Menu_DrawPulldownMenuBackground(UWindowPulldownMenu W, Canvas C)
@@ -738,7 +738,7 @@ function Menu_DrawPulldownMenuItem(UWindowPulldownMenu M, UWindowPulldownMenuIte
 	if (Item.SubMenu != None)
 		M.DrawClippedTexture(C, X + W - 9, Y + 3, Texture'MenuSubArrow');
 
-	M.ClipText(C, X + M.TextBorder + 2, Y + 3, Item.Caption, True);
+	M.ClipText(C, X + M.TextBorder + 2, Y + 3, Item.Caption, true);
 }
 
 defaultproperties

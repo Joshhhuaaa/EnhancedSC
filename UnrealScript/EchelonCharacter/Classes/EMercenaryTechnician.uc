@@ -62,14 +62,14 @@ function SwitchAnims()
 	{
 		switch (BaseMoveFlags)
 		{
-			case MOVE_WalkRelaxed :
-			case MOVE_WalkNormal :
-			case MOVE_WalkAlert :
+			case MOVE_WalkRelaxed:
+			case MOVE_WalkNormal:
+			case MOVE_WalkAlert:
 				ABlendMovement.m_forward = 'WalkStNmFdV';
 				break;
 
-			case MOVE_JogAlert :
-			case MOVE_JogNoWeapon :
+			case MOVE_JogAlert:
+			case MOVE_JogNoWeapon:
 				ABlendMovement.m_forward = 'JoggStAlFdV';
 				break;
 		}
@@ -89,7 +89,7 @@ state s_Unconscious
 	{
 		// Briefcase
 		if (Briefcase != None)
-			Briefcase.Throw(Controller, vect(0,0,0));
+			Briefcase.Throw(Controller, vect(0, 0, 0));
 		Briefcase = None;
 
 		Super.BeginState();
@@ -102,7 +102,7 @@ state s_Dying
 	{
 		// Briefcase
 		if (Briefcase != None)
-			Briefcase.Throw(Controller, vect(0,0,0));
+			Briefcase.Throw(Controller, vect(0, 0, 0));
 		Briefcase = None;
 
 		Super.BeginState();

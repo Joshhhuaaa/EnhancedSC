@@ -24,27 +24,27 @@ function Noise()
         // MClarke: August 8th 2002
         // Drown based on surface type
         if ((hitMaterial.SurfaceType == SURFACE_ConcreteHard)        // Resonating
-         ||(hitMaterial.SurfaceType == SURFACE_WoodHard)
-         ||(hitMaterial.SurfaceType == SURFACE_WoodBoomy)
-         ||(hitMaterial.SurfaceType == SURFACE_WaterPuddle)
-         ||(hitMaterial.SurfaceType == SURFACE_MetalHard)
-         ||(hitMaterial.SurfaceType == SURFACE_MetalReverb)
-         ||(hitMaterial.SurfaceType == SURFACE_MetalSheet)
-         ||(hitMaterial.SurfaceType == SURFACE_BreakingGlass)
-         ||(hitMaterial.SurfaceType == SURFACE_FenceMetal))
+         || (hitMaterial.SurfaceType == SURFACE_WoodHard)
+         || (hitMaterial.SurfaceType == SURFACE_WoodBoomy)
+         || (hitMaterial.SurfaceType == SURFACE_WaterPuddle)
+         || (hitMaterial.SurfaceType == SURFACE_MetalHard)
+         || (hitMaterial.SurfaceType == SURFACE_MetalReverb)
+         || (hitMaterial.SurfaceType == SURFACE_MetalSheet)
+         || (hitMaterial.SurfaceType == SURFACE_BreakingGlass)
+         || (hitMaterial.SurfaceType == SURFACE_FenceMetal))
         {
             MakeNoise(RicochetNoiseRadius, NOISE_Ricochet);
         }
         else if ((hitMaterial.SurfaceType == SURFACE_Grass)          // Absorbing
-              ||(hitMaterial.SurfaceType == SURFACE_ConcreteDirt)
-              ||(hitMaterial.SurfaceType == SURFACE_Carpet)
-              ||(hitMaterial.SurfaceType == SURFACE_SnowPowder)
-              ||(hitMaterial.SurfaceType == SURFACE_Snow)
-              ||(hitMaterial.SurfaceType == SURFACE_DeepWater)
-              ||(hitMaterial.SurfaceType == SURFACE_MediumWater)
-              ||(hitMaterial.SurfaceType == SURFACE_Sand)
-              ||(hitMaterial.SurfaceType == SURFACE_Bush)
-              ||(hitMaterial.SurfaceType == SURFACE_FenceVine))
+              || (hitMaterial.SurfaceType == SURFACE_ConcreteDirt)
+              || (hitMaterial.SurfaceType == SURFACE_Carpet)
+              || (hitMaterial.SurfaceType == SURFACE_SnowPowder)
+              || (hitMaterial.SurfaceType == SURFACE_Snow)
+              || (hitMaterial.SurfaceType == SURFACE_DeepWater)
+              || (hitMaterial.SurfaceType == SURFACE_MediumWater)
+              || (hitMaterial.SurfaceType == SURFACE_Sand)
+              || (hitMaterial.SurfaceType == SURFACE_Bush)
+              || (hitMaterial.SurfaceType == SURFACE_FenceVine))
         {
             MakeNoise(RicochetNoiseRadius - 700.f, NOISE_Ricochet);
         }

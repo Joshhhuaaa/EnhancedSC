@@ -26,7 +26,7 @@ function CheckAlarms()
     AI = EAIController(Characters[1]);
 	BestPanel = AI.ePawn.ForceAlarmPanelRun;
 
-	if ((BestPanel!= None) && (VSize(AI.ePawn.Location - BestPanel.Location) < 200))
+	if ((BestPanel != None) && (VSize(AI.ePawn.Location - BestPanel.Location) < 200))
 	{
 		if ((EGroupAI(Owner).CurrentAlarm == None) && (!EGroupAI(Owner).bGroupRunningForAlarm))
 		{
@@ -36,7 +36,7 @@ function CheckAlarms()
 				if (BestPanel.Alarm.bAlreadyTriggered)
 					return;
 
-				OffSet = (vect(50,0,0) >> BestPanel.Rotation);
+				OffSet = (vect(50, 0, 0) >> BestPanel.Rotation);
 				OffSet.Z = 0;
 
 				Pos = BestPanel.Location;
@@ -73,8 +73,8 @@ auto state idle
 
 	function BeginState()
 	{
-		EchelonLevelInfo(Level).SendMusicRequest(0,false,self);
-		EchelonLevelInfo(Level).SendMusicRequest(1,false,self);
+		EchelonLevelInfo(Level).SendMusicRequest(0, false, self);
+		EchelonLevelInfo(Level).SendMusicRequest(1, false, self);
 
         if (Characters[1] != None)
         {
@@ -114,11 +114,11 @@ auto state idle
 					EAIController(Characters[1]).GotoStateSafe('s_alert');
 					break;
 
-			case AI_HEAR_SOMETHING :
+			case AI_HEAR_SOMETHING:
 
 				switch (Event.EventNoiseType)
 				{
-					case NOISE_GrenadeWarning :
+					case NOISE_GrenadeWarning:
 
 						//Goal_Action(...);
 						return;
@@ -135,8 +135,8 @@ auto state idle
                         }
 						return;
 
-					case NOISE_DyingGasp :
-					case NOISE_Explosion :
+					case NOISE_DyingGasp:
+					case NOISE_Explosion:
 
 						Reaction(1, 55, Event.EventLocation, REACT_ImmediateThreat);
 						return;
@@ -162,7 +162,7 @@ auto state idle
 	//
 	//
 	//------------------------------------------------------------------------
-	function EventCallBack(EAIEvent Event,Actor TriggerActor)
+	function EventCallBack(EAIEvent Event, Actor TriggerActor)
 	{
 		if (!bDisableMessages)
 		{
@@ -193,7 +193,7 @@ auto state idle
 					EventJump('SeePlayerInvestigate');
 					break;
 
-                 case AI_SEE_INTERROGATION :
+                 case AI_SEE_INTERROGATION:
                     EventJump('SeeAnotherNPCInterrogated');
 					break;
 
@@ -201,51 +201,51 @@ auto state idle
 
 					switch (Event.EventNoiseType)
 					{
-						case NOISE_LightFootstep :
+						case NOISE_LightFootstep:
 
 							EventJump('HearSomethingQuiet');
 							break;
 
-						case NOISE_Object_Falling :
-						case NOISE_HeavyFootstep :
-						case NOISE_Object_Breaking :
+						case NOISE_Object_Falling:
+						case NOISE_HeavyFootstep:
+						case NOISE_Object_Breaking:
 
 							EventJump('HearSomethingInvestigate');
 							break;
 
-						case NOISE_DoorOpening :
+						case NOISE_DoorOpening:
 
 							EventJump('HearDoorOpening');
 							break;
 
-						case NOISE_Scream :
-						case NOISE_DyingGasp :
+						case NOISE_Scream:
+						case NOISE_DyingGasp:
 
 							EventJump('HearFriendlyScream');
 							break;
 
-						case NOISE_GrenadeWarning :
+						case NOISE_GrenadeWarning:
 
 							EventJump('HearGrenadeWarning');
 							break;
 
 
-						case NOISE_Gunfire :
+						case NOISE_Gunfire:
 
 							EventJump('HearGunshot');
 							break;
 
-						case NOISE_Ricochet :
+						case NOISE_Ricochet:
 
 							EventJump('HearRicochet');
 							break;
 
-						case NOISE_WallMineTick :
+						case NOISE_WallMineTick:
 
 							EventJump('HearWallMineTick');
 							break;
 
-						case NOISE_Explosion :
+						case NOISE_Explosion:
 
 							EventJump('HearExplosion');
 							break;
@@ -274,48 +274,48 @@ auto state idle
 
 					switch (Event.EventTarget.ChangeType)
 					{
-						case CHANGE_Footprints :
-						case CHANGE_DisabledTurret :
-						case CHANGE_DisabledCamera :
+						case CHANGE_Footprints:
+						case CHANGE_DisabledTurret:
+						case CHANGE_DisabledCamera:
 							break;
 
-						case CHANGE_BrokenObject :
+						case CHANGE_BrokenObject:
 							EventJump('BrokenObject');
 							break;
 
-						case CHANGE_BrokenDoor :
+						case CHANGE_BrokenDoor:
 							EventJump('BrokenDoor');
 							break;
 
-						case CHANGE_Object :
+						case CHANGE_Object:
 							EventJump('SeeObject');
 							break;
 
-						case CHANGE_ScorchMark :
-						case CHANGE_BloodStain :
+						case CHANGE_ScorchMark:
+						case CHANGE_BloodStain:
 							break;
 
-						case CHANGE_LightTurnedOff :
+						case CHANGE_LightTurnedOff:
 							EventJump('LightsTurnedOff');
 							break;
 
-						case CHANGE_LightShotOut :
+						case CHANGE_LightShotOut:
 							EventJump('LightsShotOut');
 							break;
 
-						case CHANGE_Unconscious :
+						case CHANGE_Unconscious:
 							EventJump('SeeUnconsciousBody');
 							break;
 
-						case CHANGE_Dead :
+						case CHANGE_Dead:
 							EventJump('SeeDeadBody');
 							break;
 
-						case CHANGE_Grenade :
+						case CHANGE_Grenade:
 							EventJump('SeeLiveGrenade');
 							break;
 
-						case CHANGE_DisabledCamera :
+						case CHANGE_DisabledCamera:
 							EventJump('SeeBrokenMachinery');
 							break;
 
@@ -357,24 +357,24 @@ auto state idle
 
 SeePlayer:
 
-	log("SeePlayer -- Bureaucrat - "$Characters[1], , LPATTERN);
+	log("SeePlayer -- Bureaucrat - " $ Characters[1], , LPATTERN);
 	PlayerIdentified();
     Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeePlayer;
-    Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_Surprised);
 	Jump('FirstTimeAlerted');
 
 
 SeePlayerSurprised:
 
-	log("SeePlayerSurprised -- Bureaucrat - "$Characters[1], , LPATTERN);
+	log("SeePlayerSurprised -- Bureaucrat - " $ Characters[1], , LPATTERN);
 	PlayerIdentified();
     Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SurprisedByPlayer;
-    Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_Surprised);
 	Jump('FirstTimeAlerted');
 
@@ -389,7 +389,7 @@ SeeUnconsciousBody:
 	}
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeUnconscious;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
     Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
 	Broadcast(1, BC_INFO_BARK_AWARE);
 	if (!ePawn(TriggerEvent.EventTarget).bNoUnconsciousRevival)
@@ -403,7 +403,7 @@ SeeLiveGrenade:
 	PlayerIdentified();
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_GroupScatter;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeGrenade);
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	Jump('RunAndHide');
@@ -434,7 +434,7 @@ SeeJustDied:
 	plog("JustDied");
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeCorpse;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
     Broadcast(1, BC_INFO_BARK_ALERT);
 	Jump('FirstTimeAlerted');
@@ -445,7 +445,7 @@ SeeDeadBodyCold:
 	plog("SeeDeadBodyCold");
 	ResetGoals(1);
     ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeCorpse;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
     Broadcast(1, BC_INFO_RADIO_ALERT);
 	Jump('FirstTimeAlerted');
@@ -455,7 +455,7 @@ SeePlayerInvestigate:
 
 	plog("SeePlayerInvestigate");
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeSomethingMove;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeUnknownPerson);
     Broadcast(1, BC_INFO_BARK_AWARE);
 	Jump('Search_Location');
@@ -477,11 +477,11 @@ LightsTurnedOff:
 	        ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
         }
 
-	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
         Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeLightsOut);
 	    Broadcast(1, BC_SELF_DIRECTED);
     }
-	ChangeState(1,'s_Alert');
+	ChangeState(1, 's_Alert');
 	CheckSwitchAlreadyLocked(1, TriggerEvent.EventTarget.owner);
     if ((iSuggestedBehavior & SEARCH_BIT) == SEARCH_BIT)
     {
@@ -498,11 +498,11 @@ LightsShotOut:
     if ((iSuggestedBehavior & BARK_BIT) == BARK_BIT)
     {
 	    ePawn(Characters[1].Pawn).Bark_Type = BARK_LightShot;
-	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	    Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeLightsOut);
 	    Broadcast(1, BC_SELF_DIRECTED);
     }
-	ChangeState(1,'s_Alert');
+	ChangeState(1, 's_Alert');
     if ((iSuggestedBehavior & SEARCH_BIT) == SEARCH_BIT)
     {
         //log("SEARCH_BIT was on jumping to Search_Directional");
@@ -548,9 +548,9 @@ SeeAnotherNPCInterrogated:
 
 	plog("SeeAnotherNPCInterrogated");
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_DropHim;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeInterrogation);
-	SendCommunication(AI_LET_HIM_GO,TriggerEvent.EventTarget,0.8f);
+	SendCommunication(AI_LET_HIM_GO, TriggerEvent.EventTarget, 0.8f);
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	Jump('FirstTimeAlerted');
 
@@ -569,7 +569,7 @@ HearSomethingInvestigate:
 
 	plog("HearSomethingInvestigate");
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_HeardFoot;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_AlarmingNoise);
 	Broadcast(1, BC_INFO_BARK_AWARE);
 	Jump('Search_Location');
@@ -581,7 +581,7 @@ HearDoorOpening:
 	plog("HearDoorOpening");
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_HeardFoot;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_CuriousNoise);
 	Broadcast(1, BC_SELF_DIRECTED);
 	End();
@@ -590,10 +590,10 @@ HearDoorOpening:
 HearGunshot:
 
 	plog("HearGunshot");
-	CheckIfThreatNearby(1,'HearRicochet');	// if gunshot is nearby, treat gunshot as if it were a ricochet
+	CheckIfThreatNearby(1, 'HearRicochet');	// if gunshot is nearby, treat gunshot as if it were a ricochet
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_HeardGunShot;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_DistantThreat);
 	Broadcast(1, BC_BACKUP_RADIO_INVESTIGATE);
 	Jump('FirstTimeAlerted');
@@ -606,20 +606,20 @@ HearRicochet:
 	ResetGoals(1);
 	ForceUpdatePlayerLocation(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_UnderFire;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
     Reaction(1, 52, TriggerEvent.EventLocation, REACT_ImmediateThreat);
-    //WaitForGoal(1,GOAL_Action);
+    //WaitForGoal(1, GOAL_Action);
 	Jump('FirstTimeAlerted');
 
 
 HearExplosion:
 
 	plog("HearExplosion");					// duck and run, search in direction of sound
-	CheckIfThreatNearby(1,'HearRicochet');	// if gunshot is nearby, treat gunshot as if it were a ricochet
+	CheckIfThreatNearby(1, 'HearRicochet');	// if gunshot is nearby, treat gunshot as if it were a ricochet
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_HeardGunShot;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_DistantThreat);
 	Broadcast(1, BC_BACKUP_RADIO_INVESTIGATE);
 	Jump('Search_Location');
@@ -629,7 +629,7 @@ HearGrenadeWarning:
 
 	plog("HearGrenadeWarning");
 	ResetGoals(1);
-	//Goal_Action(1, 15,TriggerEvent.EventLocation, 'ReacStNmCC0');	 // do we take time to react?
+	//Goal_Action(1, 15, TriggerEvent.EventLocation, 'ReacStNmCC0');	 // do we take time to react?
 	Jump('RunAndHide');
 
 
@@ -638,9 +638,9 @@ HearFriendlyScream:
 	plog("HearFriendlyScream");
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
     Reaction(1, 50, TriggerEvent.EventLocation, REACT_ImmediateThreat);
-	Goal_Charge(1,36,None,MOVE_JogAlert,true,TriggerEvent.EventLocation);
+	Goal_Charge(1, 36, None, MOVE_JogAlert, true, TriggerEvent.EventLocation);
 	Goal_Stop(1, 35, 2.0f, TriggerEvent.EventTarget, MOVE_JogAlert);
 	Jump('FirstTimeAlerted');
 
@@ -657,11 +657,11 @@ HearWallMineTick:
 
 TakeDamage:
 
-	log("TakeDamage -- Bureaucrat - "$Characters[1], , LPATTERN);
+	log("TakeDamage -- Bureaucrat - " $ Characters[1], , LPATTERN);
 	PlayerIdentified();
 	ePawn(Characters[1].Pawn).StopAllVoicesActor();
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_HitByBullet;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	Jump('FirstTimeAlerted');
@@ -670,10 +670,10 @@ TakeDamage:
 FirstTimeAlerted:
 	PlayerIdentified();
 	ResetGoals(1);
-	ChangeState(1,'s_alert');
+	ChangeState(1, 's_alert');
     SetFlags(bPlayerSeenOnce, true);
     CheckFlags(int(ePawn(Characters[1].Pawn).bJustHides), true, 'RunAndHide');
-	CheckAlarmProximity(1,'RunToAlarm');
+	CheckAlarmProximity(1, 'RunToAlarm');
 	DisableMessages(true);
 	Sleep(0.0);
 	DisableMessages(false);
@@ -683,11 +683,11 @@ FirstTimeAlerted:
 
 RunToAlarm:
 
-	log("EA1Npc - RunToAlarm"@Characters[1], , LPATTERN);
+	log("EA1Npc - RunToAlarm" @ Characters[1], , LPATTERN);
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
-	WaitForGoal(1,GOAL_InteractWith, 'RunAndHide_EnableMessages');
+	Goal(1, GOAL_InteractWith, 45, TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
+	WaitForGoal(1, GOAL_InteractWith, 'RunAndHide_EnableMessages');
 	bRunningAlarm = false;
 	DisableMessages(false);
 	Jump('RunAndHide');
@@ -728,21 +728,21 @@ ReachArmedNPC:
 InfoBarkAware:
 
 	plog("InfoBarkAware");
-	ChangeState(1,'s_investigate');
+	ChangeState(1, 's_investigate');
 	End();
 
 
 InfoBarkAlert:
 
 	plog("InfoBarkAlert");
-	ChangeState(1,'s_alert');
+	ChangeState(1, 's_alert');
 	End();
 
 
 InvestigateRequestFromGroupMember:
 
 	plog("InvestigateRequestFromGroupMember");
-	ChangeState(1,'s_investigate');
+	ChangeState(1, 's_investigate');
 	End();
 
 
@@ -772,10 +772,10 @@ state Search
 	//------------------------------------------------------------------------
 	function BeginState()
 	{
-		ChangeState(1,'s_investigate');
+		ChangeState(1, 's_investigate');
 
-		EchelonLevelInfo(Level).SendMusicRequest(1,false,self);
-		EchelonLevelInfo(Level).SendMusicRequest(0,true,self);
+		EchelonLevelInfo(Level).SendMusicRequest(1, false, self);
+		EchelonLevelInfo(Level).SendMusicRequest(0, true, self);
 
 	}
 
@@ -810,7 +810,7 @@ state Search
 					EAIController(Characters[1]).GotoStateSafe('s_alert');
 					return;
 
-			case AI_HEAR_SOMETHING :
+			case AI_HEAR_SOMETHING:
 
 				switch (Event.EventNoiseType)
 				{
@@ -819,12 +819,12 @@ state Search
 						EAIController(Characters[1]).GotoStateSafe('s_alert');
 						return;
 
-					case NOISE_GrenadeWarning :
+					case NOISE_GrenadeWarning:
 
 						//Goal_Action(...);
 						return;
 
-					case NOISE_DyingGasp :
+					case NOISE_DyingGasp:
 
 						Goal_Action(1, 50, Event.EventLocation, 'BoomStHu2');
 
@@ -844,7 +844,7 @@ state Search
 	//
 	//------------------------------------------------------------------------
 
-	function EventCallBack(EAIEvent Event,Actor TriggerActor)
+	function EventCallBack(EAIEvent Event, Actor TriggerActor)
 	{
 		if (!bDisableMessages)
 		{
@@ -876,11 +876,11 @@ state Search
 					EventJump('UpdateSearchB');
 					break;
 
-				case AI_SEE_INTERROGATION :
+				case AI_SEE_INTERROGATION:
                     EventJump('SeeAnotherNPCInterrogated');
 					break;
 
-				case AI_SHOT_JUST_MISSED :
+				case AI_SHOT_JUST_MISSED:
 
 					break;
 
@@ -888,38 +888,38 @@ state Search
 
                     switch (Event.EventNoiseType)
 					{
-						case NOISE_LightFootstep :
-						case NOISE_Object_Falling :
-						case NOISE_HeavyFootstep :
-						case NOISE_Object_Breaking :
-						case NOISE_DoorOpening :
+						case NOISE_LightFootstep:
+						case NOISE_Object_Falling:
+						case NOISE_HeavyFootstep:
+						case NOISE_Object_Breaking:
+						case NOISE_DoorOpening:
 
 							EventJump('UpdateSearch');
 							break;
 
-						case NOISE_Scream :
-						case NOISE_DyingGasp :
+						case NOISE_Scream:
+						case NOISE_DyingGasp:
 
 							EventJump('HearFriendlyScream');
 							break;
 
-						case NOISE_GrenadeWarning :
+						case NOISE_GrenadeWarning:
 
 							EventJump('HearGrenadeWarning');
 							break;
 
-						case NOISE_Explosion :
-						case NOISE_Gunfire :
+						case NOISE_Explosion:
+						case NOISE_Gunfire:
 
 							EventJump('HearViolentNoise');
 							break;
 
-						case NOISE_Ricochet :
+						case NOISE_Ricochet:
 
 							EventJump('HearRicochet');
 							break;
 
-						case NOISE_WallMineTick :
+						case NOISE_WallMineTick:
 
 							EventJump('HearWallMineTick');
 							break;
@@ -952,45 +952,45 @@ state Search
 				    Level.RemoveChange(Event.EventTarget);		// !!! Don't forget to remove changed actor after handling it !!!
                     					switch (Event.EventTarget.ChangeType)
 					{
-						/*case CHANGE_Bleeding :
+						/*case CHANGE_Bleeding:
 							EventJump('SeeViolence');
 							break;*/
 
-						case CHANGE_WallMine :
+						case CHANGE_WallMine:
 							EventJump('SeeWallMine');
 							break;
 
-						case CHANGE_Footprints :
-						case CHANGE_Flare :
-						case CHANGE_BrokenObject :
-						case CHANGE_BrokenDoor :
-						case CHANGE_ScorchMark :
-						case CHANGE_BloodStain :
-						case CHANGE_Object :
+						case CHANGE_Footprints:
+						case CHANGE_Flare:
+						case CHANGE_BrokenObject:
+						case CHANGE_BrokenDoor:
+						case CHANGE_ScorchMark:
+						case CHANGE_BloodStain:
+						case CHANGE_Object:
 							EventJump('UpdateSearch');
 							break;
 
-						case CHANGE_AirCamera :
+						case CHANGE_AirCamera:
 							EventJump('SeeAirCamera');
 							break;
 
-						case CHANGE_LightTurnedOff :
+						case CHANGE_LightTurnedOff:
 							EventJump('LightsTurnedOff');
 							break;
 
-						case CHANGE_LightShotOut :
+						case CHANGE_LightShotOut:
 							EventJump('LightsShotOut');
 							break;
 
-						case CHANGE_Unconscious :
+						case CHANGE_Unconscious:
 							EventJump('SeeUnconsciousBody');
 							break;
 
-						case CHANGE_Dead :
+						case CHANGE_Dead:
 							EventJump('SeeDeadBody');
 							break;
 
-						case CHANGE_Grenade :
+						case CHANGE_Grenade:
 							EventJump('SeeLiveGrenade');
 							break;
 					}
@@ -1015,7 +1015,7 @@ state Search
 WaitSearch:
 
 	plog("WaitSearch");
-	WaitForGoal(1,GOAL_Search);
+	WaitForGoal(1, GOAL_Search);
     CheckPlayerSeenOnce(1, 'SearchFailedAfterPlayerSeen');
 	Jump('SearchFailed');
 
@@ -1023,7 +1023,7 @@ WaitSearch:
 UpdateSearch:
 
     plog("UpdateSearch "); // depending on incoming event, might be good to stop the NPC and turn him around?
-    //Goal_Stop(1, 25, 2.0f +  RandBias(0.50, 1.0f),,,,TriggerEvent.EventLocation);
+    //Goal_Stop(1, 25, 2.0f +  RandBias(0.50, 1.0f), , , , TriggerEvent.EventLocation);
     CheckLightSwitchVolumeAndAdd(1, TriggerEvent.EventLocation);
 	Jump('UpdateSearchB');
 
@@ -1047,7 +1047,7 @@ SearchFailed:
 
 	plog("SearchFailed");
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SearchFailedOther;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, , REACT_SearchFailed);
 	GotoPatternState('Idle');
 
@@ -1066,22 +1066,22 @@ SearchFailedAfterPlayerSeen:
 ////////////////////////////////
 SeePlayer:
 
-	log("SeePlayer -- Bureaucrat - "$Characters[1], , LPATTERN);
+	log("SeePlayer -- Bureaucrat - " $ Characters[1], , LPATTERN);
 	PlayerIdentified();
-    ChangeState(1,'s_alert');
+    ChangeState(1, 's_alert');
 	Broadcast(1, BC_BACKUP_RADIO_ATTACK);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeePlayer;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_Surprised);
 	Jump('FirstTimeAlerted');
 
 
 TakeDamage:
 
-	log("TakeDamage -- Bureaucrat - "$Characters[1], , LPATTERN);
+	log("TakeDamage -- Bureaucrat - " $ Characters[1], , LPATTERN);
 	PlayerIdentified();
-    ChangeState(1,'s_alert');
+    ChangeState(1, 's_alert');
 	ePawn(Characters[1].Pawn).StopAllVoicesActor();
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
@@ -1090,13 +1090,13 @@ TakeDamage:
 
 SeePlayerSurprised:
 
-	log("SeePlayerSurprised -- Bureaucrat - "$Characters[1], , LPATTERN);
+	log("SeePlayerSurprised -- Bureaucrat - " $ Characters[1], , LPATTERN);
 	PlayerIdentified();
-    ChangeState(1,'s_alert');
+    ChangeState(1, 's_alert');
 	Broadcast(1, BC_BACKUP_RADIO_ATTACK);
 	CheckFlags(bPlayerSeenOnce, true, 'RunAndHide');
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SurprisedByPlayer;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_Surprised);
 	Jump('FirstTimeAlerted');
 
@@ -1116,7 +1116,7 @@ LightsTurnedOff:
         {
 	        ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
         }
-	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
         Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeLightsOut);
 	    Broadcast(1, BC_SELF_DIRECTED);
     }
@@ -1132,7 +1132,7 @@ LightsShotOut:
     if ((iSuggestedBehavior & BARK_BIT) == BARK_BIT)
     {
 	    ePawn(Characters[1].Pawn).Bark_Type = BARK_LightShot;
-	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	    Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeLightsOut);
 	    Broadcast(1, BC_SELF_DIRECTED);
     }
@@ -1148,7 +1148,7 @@ SeeUnconsciousBody:
 	}
 	ResetGoals(1);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeUnconscious;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
 	Goal(1, GOAL_InteractWith, 35, , , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
     Broadcast(1, BC_INFO_RADIO_AWARE);
@@ -1179,9 +1179,9 @@ SeeJustDied:
 
 	plog("JustDied");
 	ResetGoals(1);
-    ChangeState(1,'s_alert');
+    ChangeState(1, 's_alert');
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeCorpse;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
     Broadcast(1, BC_INFO_BARK_ALERT);
 	Jump('FirstTimeAlerted');
@@ -1191,7 +1191,7 @@ SeeDeadBodyCold:
 	plog("SeeDeadBodyCold");
 	ResetGoals(1);
     ePawn(Characters[1].Pawn).Bark_Type = BARK_SeeCorpse;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_SeeBody);
     Broadcast(1, BC_INFO_RADIO_ALERT);
 	Jump('FirstTimeAlerted');
@@ -1200,9 +1200,9 @@ SeeAnotherNPCInterrogated:
 
 	plog("SeeAnotherNPCInterrogated -- NOT HANDLED YET.");
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_DropHim;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Reaction(1, 50, TriggerEvent.EventTarget.Location, REACT_SeeInterrogation);
-	SendCommunication(AI_LET_HIM_GO,TriggerEvent.EventTarget,0.8f);
+	SendCommunication(AI_LET_HIM_GO, TriggerEvent.EventTarget, 0.8f);
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
 	Jump('FirstTimeAlerted');
 
@@ -1229,7 +1229,7 @@ HearWallMineTick:
 HearViolentNoise:
 
 	plog("HearViolentNoise");
-    CheckIfThreatNearby(1,'HearRicochet');
+    CheckIfThreatNearby(1, 'HearRicochet');
     Jump('Search_Location');
 
 
@@ -1238,13 +1238,13 @@ HearRicochet:
 	plog("HearRicochet");
 	PlayerIdentified();
 	ResetGoals(1);
-    ChangeState(1,'s_alert');
+    ChangeState(1, 's_alert');
     ForceUpdatePlayerLocation(1);
 	Reaction(1, 52, TriggerEvent.EventLocation, REACT_ImmediateThreat);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_UnderFire;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
 	Broadcast(1, BC_BACKUP_BARK_ATTACK);
-    //WaitForGoal(1,GOAL_Action);
+    //WaitForGoal(1, GOAL_Action);
 	Jump('FirstTimeAlerted');
 
 
@@ -1252,11 +1252,11 @@ HearFriendlyScream:
 
 	plog("HearFriendlyScream");
 	ResetGoals(1);
-    ChangeState(1,'s_alert');
+    ChangeState(1, 's_alert');
 	Reaction(1, 50, TriggerEvent.EventLocation, REACT_ImmediateThreat);
 	ePawn(Characters[1].Pawn).Bark_Type = BARK_Mystified;
-	Talk(ePawn(Characters[1].Pawn).Sounds_Barks,1,0,false);
-	Goal_Charge(1,36,None,MOVE_JogAlert,true,TriggerEvent.EventLocation);
+	Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
+	Goal_Charge(1, 36, None, MOVE_JogAlert, true, TriggerEvent.EventLocation);
 	Goal_Stop(1, 35, 2.0f, TriggerEvent.EventTarget, MOVE_JogAlert);
 	Jump('FirstTimeAlerted');
 
@@ -1266,10 +1266,10 @@ HearFriendlyScream:
 FirstTimeAlerted:
 	PlayerIdentified();
 	ResetGoals(1);
-	ChangeState(1,'s_alert');
+	ChangeState(1, 's_alert');
 	SetFlags(bPlayerSeenOnce, true);
     CheckFlags(int(ePawn(Characters[1].Pawn).bJustHides), true, 'RunAndHide');
-	CheckAlarmProximity(1,'RunToAlarm');
+	CheckAlarmProximity(1, 'RunToAlarm');
 	DisableMessages(true);
 	Sleep(0.0);
 	DisableMessages(false);
@@ -1285,12 +1285,12 @@ ReachArmedNPC:
 
 RunToAlarm:
 
-	log("EA1Npc - RunToAlarm"@Characters[1], , LPATTERN);
-	ChangeState(1,'s_alert');
+	log("EA1Npc - RunToAlarm" @ Characters[1], , LPATTERN);
+	ChangeState(1, 's_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
-	WaitForGoal(1,GOAL_InteractWith, 'RunAndHide_EnableMessages');
+	Goal(1, GOAL_InteractWith, 45, TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
+	WaitForGoal(1, GOAL_InteractWith, 'RunAndHide_EnableMessages');
 	bRunningAlarm = false;
 	DisableMessages(false);
 	Jump('RunAndHide');
@@ -1321,7 +1321,7 @@ RunAndHide:
 InfoBarkAware:
 
 	plog("InfoBarkAware");
-	ChangeState(1,'s_investigate');
+	ChangeState(1, 's_investigate');
 	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
@@ -1329,7 +1329,7 @@ InfoBarkAware:
 InfoBarkAlert:
 
 	plog("InfoBarkAlert");
-	ChangeState(1,'s_alert');
+	ChangeState(1, 's_alert');
 	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
@@ -1337,7 +1337,7 @@ InfoBarkAlert:
 InvestigateRequestFromGroupMember:
 
 	plog("InfoBarkAware");
-	ChangeState(1,'s_investigate');
+	ChangeState(1, 's_investigate');
 	Goal_Stop(1, 50, 2.0f +  RandBias(0.50, 2.5f), , , , TriggerEvent.EventLocation);
 	Jump('WaitSearch');
 
@@ -1375,10 +1375,10 @@ state Hide
 	//------------------------------------------------------------------------
 	function BeginState()
 	{
-		EchelonLevelInfo(Level).SendMusicRequest(0,false,self);
-		EchelonLevelInfo(Level).SendMusicRequest(1,false,self);
+		EchelonLevelInfo(Level).SendMusicRequest(0, false, self);
+		EchelonLevelInfo(Level).SendMusicRequest(1, false, self);
 
-		ChangeState(1,'s_alert');
+		ChangeState(1, 's_alert');
 	}
 
 	//----------------------------------------[David Kalina - 12 Oct 2001]-----
@@ -1400,7 +1400,7 @@ state Hide
 	//		Handle incoming AIEvents by jumping to the appropriate label.
 	//
 	//------------------------------------------------------------------------
-	function EventCallBack(EAIEvent Event,Actor TriggerActor)
+	function EventCallBack(EAIEvent Event, Actor TriggerActor)
 	{
 		if (!bDisableMessages)
 		{
@@ -1428,7 +1428,7 @@ PlayerVeryClose:
     if (BegForLife(1))
     {
         ePawn(Characters[1].Pawn).Bark_Type = BARK_BegForLife;
-	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1 , 0, false);
+	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
         Reaction(1, 50, Characters[0].Pawn.Location, REACT_AboutToDie);
         WaitForGoal(1, Goal_Action);
     }
@@ -1438,7 +1438,7 @@ PlayerVeryClose:
 WaitHide:
 
 	plog("WaitHide");
-	WaitForGoal(1,Goal_Wait);
+	WaitForGoal(1, Goal_Wait);
     CheckIfPlayerUnseenWithin(ePawn(Characters[1].Pawn).fHideTime, 'EndHide');
 	Jump('StartHide');
 
@@ -1446,7 +1446,7 @@ StartHide:
 
 	plog("StartHide");
 	SetHideGoal(1);
-	//Goal_Stop(1, 14, 2.0f +  RandBias(0.50, 5.75f),,MOVE_CrouchJog);
+	//Goal_Stop(1, 14, 2.0f +  RandBias(0.50, 5.75f), , MOVE_CrouchJog);
 	Jump('WaitHide');
 
 TakeDamage:
@@ -1467,7 +1467,7 @@ EndHide:
 
     plog("EndHide");        // Reset All Goals + return to Default behavior
 	SetPostAttackBehavior(1);
-    ChangeState(1,'s_Default');
+    ChangeState(1, 's_Default');
     GotoPatternState('Idle');
     End();
 
@@ -1489,7 +1489,7 @@ state RunAway
 	function Timer()
 	{
 		CheckAlarms();
-		SetTimer(0.3f,false);
+		SetTimer(0.3f, false);
 	}
 
     //------------------------------------------------------------------------
@@ -1500,12 +1500,12 @@ state RunAway
 	//------------------------------------------------------------------------
 	function BeginState()
 	{
-		EchelonLevelInfo(Level).SendMusicRequest(1,false,self);
-		EchelonLevelInfo(Level).SendMusicRequest(0,true,self);
+		EchelonLevelInfo(Level).SendMusicRequest(1, false, self);
+		EchelonLevelInfo(Level).SendMusicRequest(0, true, self);
 
-		ChangeState(1,'s_alert');
+		ChangeState(1, 's_alert');
         ResetGoals(1);
-		SetTimer(0.3f,false);
+		SetTimer(0.3f, false);
 	}
 
 	//----------------------------------------[David Kalina - 12 Oct 2001]-----
@@ -1528,7 +1528,7 @@ state RunAway
 	//
 	//------------------------------------------------------------------------
 
-	function EventCallBack(EAIEvent Event,Actor TriggerActor)
+	function EventCallBack(EAIEvent Event, Actor TriggerActor)
 	{
 		if (!bDisableMessages)
 		{
@@ -1558,7 +1558,7 @@ state RunAway
 WaitRun:
 
 	plog("WaitRun");
-	WaitForGoal(1,Goal_MoveTo, 'RunFailed');
+	WaitForGoal(1, Goal_MoveTo, 'RunFailed');
 	GotoPatternState('Hide', 'StartHide');
     End();
 
@@ -1566,9 +1566,9 @@ WaitRun:
 ReachArmedNPC:
 
 	plog("ReachArmedNPC");
-	Goal(1,GOAL_MoveTo, 15, GetNearestArmedNPC().Location, , , , , , , , MOVE_JogAlert);
-	//Goal_Charge(1,15,None,MOVE_JogAlert,true,GetNearestArmedNPC().Location,true);
-	WaitForGoal(1,GOAL_MoveTo,'AlarmBegin');
+	Goal(1, GOAL_MoveTo, 15, GetNearestArmedNPC().Location, , , , , , , , MOVE_JogAlert);
+	//Goal_Charge(1, 15, None, MOVE_JogAlert, true, GetNearestArmedNPC().Location, true);
+	WaitForGoal(1, GOAL_MoveTo, 'AlarmBegin');
 	plog("Ask to another NPC for Help");
 	AlarmNPC(GetNearestArmedNPC());
 	Jump('StartRun');
@@ -1598,12 +1598,12 @@ StartRun:
 
 RunToAlarm:
 
-	log("EA1Npc - RunToAlarm"@Characters[1], , LPATTERN);
-	ChangeState(1,'s_alert');
+	log("EA1Npc - RunToAlarm" @ Characters[1], , LPATTERN);
+	ChangeState(1, 's_alert');
 	DisableMessages(true);
 	bRunningAlarm = true;
-	Goal(1,GOAL_InteractWith, 45,TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
-	WaitForGoal(1,GOAL_InteractWith, 'RunAndHide_EnableMessages');
+	Goal(1, GOAL_InteractWith, 45, TriggerEvent.EventLocation, , TriggerEvent.EventTarget, , , , , , MOVE_JogAlert);
+	WaitForGoal(1, GOAL_InteractWith, 'RunAndHide_EnableMessages');
 	bRunningAlarm = false;
 	DisableMessages(false);
 	Jump('RunAndHide');
@@ -1615,9 +1615,9 @@ RunFailed:
     if (BegForLife(1))
     {
         ePawn(Characters[1].Pawn).Bark_Type = BARK_BegForLife;
-	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1 , 0, false);
+	    Talk(ePawn(Characters[1].Pawn).Sounds_Barks, 1, 0, false);
         Reaction(1, 50, Characters[0].Pawn.Location, REACT_AboutToDie);
-        WaitForGoal(1,Goal_Action);
+        WaitForGoal(1, Goal_Action);
     }
     Sleep(0.0);
     Jump('StartRun');

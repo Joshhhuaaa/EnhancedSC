@@ -239,7 +239,7 @@ function AddTextWithCanvas(Canvas C, FLOAT _fXOffSet, FLOAT _fYOffset, string Ne
 	Out = "";
    	bSentry = true;
     iNbLineTemp = 0;
-    XWordPos= _fXOffSet;		// at the beginning of the window + X
+    XWordPos = _fXOffSet;		// at the beginning of the window + X
 
 	while (bSentry)
 	{
@@ -256,7 +256,7 @@ function AddTextWithCanvas(Canvas C, FLOAT _fXOffSet, FLOAT _fYOffset, string Ne
 
 			i++;
 			Out = szTempTextArea[iNbLineTemp];
-//            log("Out: "$Out);
+//            log("Out: " $ Out);
 		}
 
 		// Find the word boundary.
@@ -269,7 +269,7 @@ function AddTextWithCanvas(Canvas C, FLOAT _fXOffSet, FLOAT _fYOffset, string Ne
             WordPos = Len(Temp);
         }
 		else
-			Temp = Left(Out, WordPos)$" ";
+			Temp = Left(Out, WordPos) $ " ";
 
         // specify this font for this word (in fact, the same font is keep for all the line)
         // if we need to add different font in the same line, a new design is need in this fct
@@ -316,18 +316,18 @@ function AddTextWithCanvas(Canvas C, FLOAT _fXOffSet, FLOAT _fYOffset, string Ne
             {
                 PrevNumLines = NumLines;
 
-//                log("Prev Pos: "$PrevPos);
-//                log("Total line pos: "$TotalLinePos);
+//                log("Prev Pos: " $ PrevPos);
+//                log("Total line pos: " $ TotalLinePos);
                 Temp = Mid(szTempTextArea[iNbLineTemp], PrevPos);//Mid(NewLine, PrevPos);
                 TextArea[Lines] = Left(Temp, TotalLinePos);
 
-//                log("TextArea[] : "$TextArea[Lines]);
+//                log("TextArea[] : " $ TextArea[Lines]);
                 TextColorArea[Lines] = FontColor;
                 TextFontArea[Lines] = C.Font;
                 PrevPos = TotalPos;
                 TotalLinePos = 0;
                 Lines += 1;
-//                log("Lines: "$Lines);
+//                log("Lines: " $ Lines);
 
                 if ((iNbLineTemp < iNbLineTempTotal) && (!bSentry))
                 {
@@ -402,35 +402,35 @@ function Clear(optional bool _bClearArrayOnly, optional bool _bWrapText)
 
 
 /*// String functions.
-native(125) static final function int    Len    (coerce string S);
+native(125) static final function int    Len(coerce string S);
     Length of input buffer.
 
-native(126) static final function int    InStr  (coerce string S, coerce string t);
+native(126) static final function int    InStr(coerce string S, coerce string t);
     Returns a Variant (Long) specifying the position of the first occurrence of one string within another
     ex: InStr([start, ]string1, string2[, compare])
 
-native(127) static final function string Mid    (coerce string S, int i, optional int j);
+native(127) static final function string Mid(coerce string S, int i, optional int j);
     Returns a Variant (String) containing a specified number of characters from a string.
     ex: MyString = "Mid Function Demo"        ' Create text string.
         FirstWord = Mid(MyString, 1, 3)        ' Returns "Mid".
         LastWord = Mid(MyString, 14, 4)        ' Returns "Demo".
         MidWords = Mid(MyString, 5)                ' Returns "Function Demo".
 
-native(128) static final function string Left   (coerce string S, int i);
+native(128) static final function string Left(coerce string S, int i);
     Specifies the number of characters to extract from this CString object
     ex: CString s(_T("abcdef"));
         ASSERT(s.Left(2) == _T("ab"));
 
-native(234) static final function string Right  (coerce string S, int i);
+native(234) static final function string Right(coerce string S, int i);
     Specifies the number of characters to extract from this CString object.
     ex: CString s(_T("abcdef"));
         ASSERT(s.Right(2) == _T("ef"));
 
-native(235) static final function string Caps   (coerce string S);
+native(235) static final function string Caps(coerce string S);
 
-native(236) static final function string Chr    (int i);
+native(236) static final function string Chr(int i);
 
-native(237) static final function int    Asc    (string S);
+native(237) static final function int    Asc(string S);
     Returns an Integer representing the character code corresponding to the first letter in a string
 */
 

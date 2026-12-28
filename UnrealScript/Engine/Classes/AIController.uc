@@ -42,38 +42,38 @@ function DisplayDebug(Canvas Canvas, out float YL, out float YPos)
 	local int i;
 	local string T;
 
-	Super.DisplayDebug(Canvas,YL, YPos);
+	Super.DisplayDebug(Canvas, YL, YPos);
 
 	Canvas.DrawColor.B = 255;
 
 	/*** UBI MODIF : removing unnecessary debug shit
 
-	Canvas.DrawText("      NAVIGATION MoveTarget "$GetItemName(String(MoveTarget))$" PendingMover "$PendingMover$" MoveTimer "$MoveTimer, false);
+	Canvas.DrawText("      NAVIGATION MoveTarget " $ GetItemName(String(MoveTarget)) $ " PendingMover " $ PendingMover $ " MoveTimer " $ MoveTimer, false);
 	YPos += YL;
-	Canvas.SetPos(4,YPos);
+	Canvas.SetPos(4, YPos);
 
-	Canvas.DrawText("      Destination "$Destination$" Focus "$GetItemName(string(Focus)), false);
+	Canvas.DrawText("      Destination " $ Destination $ " Focus " $ GetItemName(string(Focus)), false);
 	YPos += YL;
-	Canvas.SetPos(4,YPos);
+	Canvas.SetPos(4, YPos);
 	******************************************************/
 
-	Canvas.DrawText("      NAVIGATION RouteGoal "$GetItemName(string(RouteGoal))$" RouteDist "$RouteDist, false);
+	Canvas.DrawText("      NAVIGATION RouteGoal " $ GetItemName(string(RouteGoal)) $ " RouteDist " $ RouteDist, false);
 	YPos += YL;
-	Canvas.SetPos(4,YPos);
+	Canvas.SetPos(4, YPos);
 
 	for (i = 0; i < 16; i++)
 	{
 		if (RouteCache[i] == None)
 		{
 			if (i > 5)
-				T = T$"--"$GetItemName(string(RouteCache[i - 1]));
+				T = T $ "--" $ GetItemName(string(RouteCache[i - 1]));
 			break;
 		}
 		else if (i < 5)
-			T = T$GetItemName(string(RouteCache[i]))$"-";
+			T = T $ GetItemName(string(RouteCache[i])) $ "-";
 	}
 
-	Canvas.DrawText("RouteCache: "$T, false);
+	Canvas.DrawText("RouteCache: " $ T, false);
 }
 
 

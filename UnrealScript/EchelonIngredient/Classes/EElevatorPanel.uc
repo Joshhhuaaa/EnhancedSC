@@ -36,7 +36,7 @@ var		int							InterpolatingFloor;		// Current floor displayed while interpolati
 
 function PostBeginPlay()
 {
-	local int i,j;
+	local int i, j;
 
 	CreateKey(StaticMesh'elevatorpanel_buttonopen', "Open");
 	CreateKey(StaticMesh'elevatorpanel_buttondown', "Down");
@@ -44,16 +44,16 @@ function PostBeginPlay()
 
 	// Elevator checks
 	if (Elevator == None)
-		Log("ERROR: problem with owner elevator for "$self);
+		Log("ERROR: problem with owner elevator for " $ self);
 	else if (Elevator.InitialState != 'TriggerControl')
-		Log("ERROR: problem with elevator .. not in TriggerControl state "$Elevator.InitialState);
+		Log("ERROR: problem with elevator .. not in TriggerControl state " $ Elevator.InitialState);
 
 	Elevator.InitialState = 'TriggerControl';
 	Elevator.MoverEncroachType = ME_IgnoreWhenEncroach;
 
 	if (AttachTag == '')
 	{
-		Log(self$" WARNING: AttachTag is '' for panel .. Will be automatically attached to Elevator["$Elevator$"]");
+		Log(self $ " WARNING: AttachTag is '' for panel .. Will be automatically attached to Elevator[" $ Elevator $ "]");
 		SetBase(Elevator);
 	}
 
@@ -62,7 +62,7 @@ function PostBeginPlay()
 	{
 		if (ElevatorDoors[i].AttachTag == '')
 		{
-			Log(self$" WARNING: AttachTag is '' for elevator doors .. Will be automatically attached to Elevator["$Elevator$"]");
+			Log(self $ " WARNING: AttachTag is '' for elevator doors .. Will be automatically attached to Elevator[" $ Elevator $ "]");
 			ElevatorDoors[i].SetBase(Elevator);
 		}
 		ElevatorDoors[i].Locked = true;
@@ -101,7 +101,7 @@ function CreateKey(StaticMesh Mesh, string Val)
 {
 	KeyButtons[KeyButtons.Length] = spawn(class'EKeyButton', self);
 	KeyButtons[KeyButtons.Length - 1].SetStaticMesh(Mesh);
-	KeyButtons[KeyButtons.Length - 1].SetRelativeOffset(Vect(0,0,0));
+	KeyButtons[KeyButtons.Length - 1].SetRelativeOffset(Vect(0, 0, 0));
 	KeyButtons[KeyButtons.Length - 1].value = Val;
 }
 
@@ -112,7 +112,7 @@ function CreateTextMesh()
 
 	for (i = 0; i < 2; i++)
 	{
-		pos = Vect(0.15,-3,8.4);
+		pos = Vect(0.15, -3, 8.4);
 		pos.Y += i * 0.6f * 3; // drawscale
 
 		MeshCode[i] = spawn(class'EGameplayObject', self);
@@ -138,10 +138,10 @@ function RequestElevator(EElevatorButton Button)
 	if (!bPowered)
 		return;
 
-	//Log("RequestElevator SelectedFloor["$SelectedFloor$"] Locked["$bLocked$"] DoorEnd["$DoorEndEvents$"]");
+	//Log("RequestElevator SelectedFloor[" $ SelectedFloor $ "] Locked[" $ bLocked $ "] DoorEnd[" $ DoorEndEvents $ "]");
 
 	if (Button == None)
-		Log(self$" PROBLEM: button not valid");
+		Log(self $ " PROBLEM: button not valid");
 
 	for (i = 0; i < Floors.Length; i++)
 	{
@@ -192,17 +192,17 @@ function KeyPushed()
 
 	switch (KeyButtons[SelectedButton].Value)
 	{
-	case "Up" :
+	case "Up":
 		if (SelectedFloor < Floors.Length - 1)
 			SendElevator(SelectedFloor + 1);
 		break;
 
-	case "Down" :
+	case "Down":
 		if (SelectedFloor > 0)
 			SendElevator(SelectedFloor - 1);
 		break;
 
-	case "Open" :
+	case "Open":
 		SendElevator(SelectedFloor);
 		break;
 	}
@@ -214,7 +214,7 @@ function KeyPushed()
 //------------------------------------------------------------------------
 function SendElevator(int SentFloor, optional bool bAutomatic)
 {
-	//Log("Sending elevator from current["$SelectedFloor$"] to ["$SentFloor$"]");
+	//Log("Sending elevator from current[" $ SelectedFloor $ "] to [" $ SentFloor $ "]");
 	PendingFloor = -1;
 
 	// Try to remove panel when button is pushed
@@ -239,7 +239,7 @@ function SendElevator(int SentFloor, optional bool bAutomatic)
 	}
 	else if (bLocked)
 	{
-		//Log("set pending"@sentfloor);
+		//Log("set pending" @ sentfloor);
 		PendingFloor = SentFloor;
 
 		return;
@@ -253,7 +253,7 @@ function SendElevator(int SentFloor, optional bool bAutomatic)
 	SelectedFloor		= SentFloor;
 	StartTime			= Level.TimeSeconds;
 	TimeBetweenEachFloor = Elevator.MoveTime / Abs(Floors[SelectedFloor].FloorNumber - Floors[PreviousFloor].FloorNumber);
-	//Log("From "$Floors[PreviousFloor].FloorNumber$" to "$Floors[SelectedFloor].FloorNumber$" in["$TimeBetweenEachFloor$"] secs each");
+	//Log("From " $ Floors[PreviousFloor].FloorNumber $ " to " $ Floors[SelectedFloor].FloorNumber $ " in[" $ TimeBetweenEachFloor $ "] secs each");
 
 	// TriggerControl always sends to key 1 .. so take saved pos and put it in key 1
 	Elevator.KeyPos[1] = Floors[SelectedFloor].SavedKeyPosition;
@@ -264,14 +264,14 @@ function SendElevator(int SentFloor, optional bool bAutomatic)
 	Elevator.PlaySound(Sound'Door.Play_ModernLiftRun', SLOT_SFX);
 
 	bLocked = true;
-	//Log("Sent to keynum"@Floors[SelectedFloor].ElevatorKeyNum);
+	//Log("Sent to keynum" @ Floors[SelectedFloor].ElevatorKeyNum);
 }
 
 function Trigger(Actor Other, Pawn EventInstigator, optional name InTag)
 {
 	Super.Trigger(Other, EventInstigator, InTag);
 
-	//Log(self$" Triggered["$!bPowered$"] by ["$Other$"]");
+	//Log(self $ " Triggered[" $ !bPowered $ "] by [" $ Other $ "]");
 
 	bPowered = !bPowered;
 }
@@ -280,7 +280,7 @@ function CheckDoorEndEvents()
 {
 	if (DoorEndEvents == 0)
 	{
-		//Log(self$" gets unlocked after door endEvents()");
+		//Log(self $ " gets unlocked after door endEvents()");
 		DoorEndEvents = -1;
 		bLocked = false;
 	}
@@ -296,7 +296,7 @@ function EndEvent()
 {
 	local int i;
 
-	//Log(self$" Receives a EndEvent() left["$DoorEndEvents$"]");
+	//Log(self $ " Receives a EndEvent() left[" $ DoorEndEvents $ "]");
 
 	// Check Door EndEvent
 	if (DoorEndEvents != -1)
@@ -306,7 +306,7 @@ function EndEvent()
 
 		if (!bLocked && PendingFloor != -1)
 		{
-			//Log("send elevator to pending"@pendingfloor);
+			//Log("send elevator to pending" @ pendingfloor);
 			SendElevator(PendingFloor, true);
 		}
 		return;
@@ -319,7 +319,7 @@ function EndEvent()
 	UpdateDisplays(Floors[SelectedFloor].FloorNumber);
 
 	// Floor Button
-	Floors[SelectedFloor].FloorButton.UnTrigger(self,None);
+	Floors[SelectedFloor].FloorButton.UnTrigger(self, None);
 
 	// Set this value when elevator gets to floor.
 	// Floor doors will now each send an EndEvent to self,
@@ -375,19 +375,19 @@ function UpdateDisplays(int FloorNumber)
 
 	switch (Abs(FloorNumber))
 	{
-	case 0 : NewDigit0 = StaticMesh'keypad_Gdigit'; break;
-	case 1 : NewDigit0 = StaticMesh'keypad_1digit'; break;
-	case 2 : NewDigit0 = StaticMesh'keypad_2digit'; break;
-	case 3 : NewDigit0 = StaticMesh'keypad_3digit'; break;
-	case 4 : NewDigit0 = StaticMesh'keypad_4digit'; break;
-	case 5 : NewDigit0 = StaticMesh'keypad_5digit'; break;
-	case 6 : NewDigit0 = StaticMesh'keypad_6digit'; break;
-	case 7 : NewDigit0 = StaticMesh'keypad_7digit'; break;
-	case 8 : NewDigit0 = StaticMesh'keypad_8digit'; break;
-	case 9 : NewDigit0 = StaticMesh'keypad_9digit'; break;
+	case 0: NewDigit0 = StaticMesh'keypad_Gdigit'; break;
+	case 1: NewDigit0 = StaticMesh'keypad_1digit'; break;
+	case 2: NewDigit0 = StaticMesh'keypad_2digit'; break;
+	case 3: NewDigit0 = StaticMesh'keypad_3digit'; break;
+	case 4: NewDigit0 = StaticMesh'keypad_4digit'; break;
+	case 5: NewDigit0 = StaticMesh'keypad_5digit'; break;
+	case 6: NewDigit0 = StaticMesh'keypad_6digit'; break;
+	case 7: NewDigit0 = StaticMesh'keypad_7digit'; break;
+	case 8: NewDigit0 = StaticMesh'keypad_8digit'; break;
+	case 9: NewDigit0 = StaticMesh'keypad_9digit'; break;
 	}
 
-	//Log("Updating displays to floor["$FloorNumber$"] mesh["$NewDigit$"]");
+	//Log("Updating displays to floor[" $ FloorNumber $ "] mesh[" $ NewDigit $ "]");
 
 	for (i = 0; i < Displays.Length; i++)
 		Displays[i].UpdateDisplays(NewDigit0, NewDigit1);

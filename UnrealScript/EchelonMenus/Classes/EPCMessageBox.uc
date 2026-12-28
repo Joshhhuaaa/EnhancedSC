@@ -46,10 +46,10 @@ function Created()
     m_NoButton          = EPCTextButton(CreateControl(class'EPCTextButton', 0, 0, 0, 0, self));
     m_OKButton          = EPCTextButton(CreateControl(class'EPCTextButton', 0, 0, 0, 0, self));
     m_CancelButton      = EPCTextButton(CreateControl(class'EPCTextButton', 0, 0, 0, 0, self));
-    m_YesButton.Text    = Localize("MESSAGEBOX","YES","Localization\\HUD");
-    m_NoButton.Text     = Localize("MESSAGEBOX","NO","Localization\\HUD");
-    m_OKButton.Text     = Localize("MESSAGEBOX","OK","Localization\\HUD");
-    m_CancelButton.Text = Localize("MESSAGEBOX","CANCEL","Localization\\HUD");
+    m_YesButton.Text    = Localize("MESSAGEBOX", "YES", "Localization\\HUD");
+    m_NoButton.Text     = Localize("MESSAGEBOX", "NO", "Localization\\HUD");
+    m_OKButton.Text     = Localize("MESSAGEBOX", "OK", "Localization\\HUD");
+    m_CancelButton.Text = Localize("MESSAGEBOX", "CANCEL", "Localization\\HUD");
 
     m_MessageArea       = UWindowWrappedTextArea(CreateWindow(class'UWindowWrappedTextArea', 0, 0, 0, 0, self));
 }
@@ -59,16 +59,16 @@ function SetupLabel(INT X, INT Y, INT W, INT H, INT _FONT, ECanvas.ETextAligned 
 {
     m_TitleLabel.Wintop =   Y;
     m_TitleLabel.WinLeft =  X;
-    m_TitleLabel.SetSize(W,H);
+    m_TitleLabel.SetSize(W, H);
     m_TitleLabel.SetFont(_FONT);
     m_TitleLabel.Align = _Align;
 }
 
-function SetupMessageArea(INT X, INT Y, INT W, INT H, INT TextXOffset, INT TextYOffset , INT _FONT, BOOL _SetScrollable, BOOL _HideScrollWhenDisable , Color _TextColor)
+function SetupMessageArea(INT X, INT Y, INT W, INT H, INT TextXOffset, INT TextYOffset, INT _FONT, BOOL _SetScrollable, BOOL _HideScrollWhenDisable, Color _TextColor)
 {
     m_MessageArea.Wintop =   Y;
     m_MessageArea.WinLeft =  X;
-    m_MessageArea.SetSize(W,H);
+    m_MessageArea.SetSize(W, H);
     m_TextAreaFont = Root.Fonts[_FONT];
     m_MessageArea.SBVClass = class'EPCVScrollBar';
     m_MessageArea.SetScrollable(_SetScrollable);
@@ -80,8 +80,8 @@ function SetupMessageArea(INT X, INT Y, INT W, INT H, INT TextXOffset, INT TextY
     m_MessageArea.m_fYOffset = TextYOffset;
 
     m_TextAreaColor = _TextColor;
-    //m_MessageArea.bDrawBorder= true;
-    m_MessageArea.m_BorderColor= m_BorderColor;
+    //m_MessageArea.bDrawBorder = true;
+    m_MessageArea.m_BorderColor = m_BorderColor;
 }
 
 function SetupText(string InMessage)
@@ -456,27 +456,27 @@ function Notify(UWindowDialogControl C, byte E)
 
 function LMouseDown(float X, float Y)
 {
-	OwnerWindow.LMouseDown(X,Y);
+	OwnerWindow.LMouseDown(X, Y);
 }
 
 function MMouseDown(float X, float Y)
 {
-    OwnerWindow.MMouseDown(X,Y);
+    OwnerWindow.MMouseDown(X, Y);
 }
 
 function RMouseDown(float X, float Y)
 {
-	OwnerWindow.RMouseDown(X,Y);
+	OwnerWindow.RMouseDown(X, Y);
 }
 
 function MouseWheelDown(FLOAT X, FLOAT Y)
 {
-	OwnerWindow.MouseWheelDown(X,Y);
+	OwnerWindow.MouseWheelDown(X, Y);
 }
 
 function MouseWheelUp(FLOAT X, FLOAT Y)
 {
-	OwnerWindow.MouseWheelUp(X,Y);
+	OwnerWindow.MouseWheelUp(X, Y);
 }
 
 
@@ -649,7 +649,7 @@ function Tick(float Delta)
 
 function Paint(Canvas C, FLOAT X, FLOAT Y)
 {
-    Render(C,X,Y);
+    Render(C, X, Y);
 }
 
 defaultproperties
