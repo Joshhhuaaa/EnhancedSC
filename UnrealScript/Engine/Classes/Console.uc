@@ -281,7 +281,7 @@ state Typing
             if (BackspaceTimer <= 0)
             {
                 TypedStr = Left(TypedStr, Len(TypedStr) - 1);
-                BackspaceTimer = BackspaceRepeatRate;
+                BackspaceTimer += BackspaceRepeatRate; // Joshua - Keep the leftover time, resetting it made the repeat rate depend on framerate
             }
         }
 
