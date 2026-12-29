@@ -1471,7 +1471,8 @@ state MainHUD
 			switch (Key)
 			{
 			case "QuickInventory":
-				if (Level.Pauser == None && Epc.CanAccessQuick() && !Epc.bStopInput)
+				// Joshua - Input reaches the HUD before the main menu is created, and the inventory's fake mouse window would replace the menu
+				if (Level.Pauser == None && Epc.CanAccessQuick() && !Epc.bStopInput && !Level.bIsStartMenu)
 				{
 					SaveState();
 					GotoState('QuickInventory');
