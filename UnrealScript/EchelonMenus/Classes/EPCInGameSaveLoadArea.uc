@@ -44,13 +44,6 @@ var int  m_navRow;           // 0=tabs, 1=list
 var int  m_selectedTabIndex; // 0=LoadGame, 1=Levels, 2=SaveGame (visual selection)
 var int  m_lastRealTabIndex; // Joshua - The actual tab showing content (0 or 1, not Save)
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
 
@@ -739,10 +732,6 @@ function EnableArea(bool bEnable)
     }
     else
     {
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
         // In controller mode, hide tab selection bar when not in this section
         if (EPCMainMenuRootWindow(Root).m_bControllerModeActive)
         {
@@ -873,9 +862,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             {
                 m_SaveArea.Clear();
             }
-            // Stop any auto-repeat
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
             Root.PlayClickSound();
         }
         else if (m_navRow == 0)
@@ -896,32 +882,8 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         return;
     }
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     if (Msg == WM_KeyDown)
     {
-        // Track repeatable keys (directional keys only)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197 ||
-            Key == 214 || Key == 198 || Key == 215 || Key == 199)
-        {
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         HandleKeyDown(Key);
     }
 }
@@ -931,6 +893,10 @@ function HandleKeyDown(int Key)
     // Joshua - When at navRow 1 on Save tab, forward controller input to save area
     if (m_navRow == 1 && m_selectedTabIndex == 2 && m_SaveArea != None)
     {
+        // Joshua - Held left/right doesn't repeat, it would keep flipping between OK and Cancel
+        if (EPCMainMenuRootWindow(Root).m_bKeyRepeat && (Key == 214 || Key == 198 || Key == 215 || Key == 199))
+            return;
+
         // Only forward A and directional keys, B is handled separately in WindowEvent
         if (Key == 200 || Key == 196 || Key == 197 || Key == 198 || Key == 199 ||
             Key == 212 || Key == 213 || Key == 214 || Key == 215)
@@ -1101,41 +1067,6 @@ function NavigateListDown()
     }
 }
 
-// Joshua - Tick function for auto-repeat scrolling and tab navigation
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    if (!m_bAreaEnabled || m_heldKey == 0)
-        return;
-
-    // Auto-repeat for list scrolling (navRow 1) or tab navigation (navRow 0)
-    if (m_navRow == 1)
-    {
-        // Only repeat up/down for list
-        if (m_heldKey != 212 && m_heldKey != 196 && m_heldKey != 213 && m_heldKey != 197)
-            return;
-    }
-    else if (m_navRow == 0)
-    {
-        // Only repeat left/right for tabs
-        if (m_heldKey != 214 && m_heldKey != 198 && m_heldKey != 215 && m_heldKey != 199)
-            return;
-    }
-    else
-    {
-        return;
-    }
-
-    m_keyHoldTime += Delta;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        HandleKeyDown(m_heldKey);
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 defaultproperties
 {
     m_IFirstButtonsXPos=6
@@ -1157,6 +1088,4 @@ defaultproperties
     m_ILabelHeight=18
     m_NameWidth=210
     m_LDateWidth=128
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

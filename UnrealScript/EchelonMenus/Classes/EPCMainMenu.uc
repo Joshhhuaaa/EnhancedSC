@@ -40,13 +40,6 @@ var INT                 m_IDiscordLogoXPos, m_IDiscordLogoYPos;
 
 var EPCImageButton m_oQRTexture; // Joshua - QR code texture for GitHub/Discord on Steam Deck
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Joshua - Delayed action for controller buttons (prevents fullscreen crash)
 var int m_pendingAction;            // 0=none, 1=select (A button), 2=discord (Y button)
 var float m_pendingActionDelay;     // Countdown timer for delayed action
@@ -111,11 +104,6 @@ function Created()
 
     // Joshua - Initialize first menu item as selected
     m_StarGame.m_bSelected = true;
-
-    // Joshua - Initialize auto-scroll variables
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
 }
 
 // Joshua - Clear button selection when in mouse mode, restore when in controller mode
@@ -271,10 +259,6 @@ function DrawControllerPrompts(Canvas C)
 // Joshua - Select and activate the option at the given index
 function SelectedOption(INT selectedItem_)
 {
-    // Joshua - Clear held key state when navigating to prevent auto-scroll persisting on return
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
-
     switch (selectedItem_)
     {
         case 0:
@@ -456,17 +440,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 
     if (Msg == WM_KeyDown)
     {
-        // Track held key for auto-repeat (only for navigation keys)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197)
-        {
-            if (m_heldKey != Key)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0.0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // Navigate up - DPadUp (212) or AnalogUp (196)
         if (Key == 212 || Key == 196)
         {
@@ -498,8 +471,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         // B button - exit
         else if (Key == 201)
         {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
             Root.PlayClickSound();
             Notify(m_ExitGame, DE_Click);
         }
@@ -511,15 +482,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             m_pendingActionDelay = m_actionDelay;
         }
     }
-    else if (Msg == WM_KeyUp)
-    {
-        // Clear held key on release
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0.0;
-        }
-    }
 }
 
 // Joshua - Clear all input state when tabbing back into game
@@ -527,12 +489,10 @@ function ClearInputState()
 {
     m_pendingAction = 0;
     m_pendingActionDelay = 0.0;
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
+    EPCMainMenuRootWindow(Root).m_heldKey = 0;
 }
 
-// Joshua - Tick function for auto-repeat navigation and delayed actions
+// Joshua - Tick function for delayed actions
 function Tick(float DeltaTime)
 {
     local int actionToExecute;
@@ -548,11 +508,7 @@ function Tick(float DeltaTime)
             actionToExecute = m_pendingAction;
 
             // Clear all input state before executing action to prevent re-triggering when tabbing back
-            m_pendingAction = 0;
-            m_pendingActionDelay = 0.0;
-            m_heldKey = 0;
-            m_keyHoldTime = 0.0;
-            m_nextRepeatTime = 0.0;
+            ClearInputState();
 
             switch (actionToExecute)
             {
@@ -564,32 +520,6 @@ function Tick(float DeltaTime)
                     break;
             }
         }
-        return; // Don't process auto-repeat while action is pending
-    }
-
-    if (m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += DeltaTime;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Navigate up - DPadUp (212) or AnalogUp (196)
-        if (m_heldKey == 212 || m_heldKey == 196)
-        {
-            Root.PlayClickSound();
-            m_selectedItem = (m_selectedItem - 1 + m_totalItems) % m_totalItems;
-            HighlightSelectedItem(m_selectedItem);
-        }
-        // Navigate down - DPadDown (213) or AnalogDown (197)
-        else if (m_heldKey == 213 || m_heldKey == 197)
-        {
-            Root.PlayClickSound();
-            m_selectedItem = (m_selectedItem + 1) % m_totalItems;
-            HighlightSelectedItem(m_selectedItem);
-        }
-
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
     }
 }
 
@@ -612,7 +542,5 @@ defaultproperties
     m_IDiscordLabelYPos=393
     m_IDiscordLogoXPos=60
     m_IDiscordLogoYPos=396
-    m_initialDelay=0.5
-    m_repeatRate=0.1
     m_actionDelay=0.25
 }

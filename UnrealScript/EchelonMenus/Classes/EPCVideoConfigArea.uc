@@ -49,13 +49,6 @@ var bool    m_bSliderFocused;       // True when a slider is focused for adjustm
 var bool    m_bComboFocused;        // True when combo box is focused
 var EPCComboControl m_ActiveCombo;  // Currently focused combo box
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
     SetAcceptsFocus();
@@ -785,10 +778,6 @@ function EnableArea(bool bEnable)
         m_bComboFocused = false;
         m_ActiveCombo = None;
         ClearHighlight();
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
     }
 }
 
@@ -1094,36 +1083,11 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     if (!m_bEnableArea)
         return;
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     // A=200, B=201, X=202, Y=203
     // DPadUp=212, DPadDown=213, DPadLeft=214, DPadRight=215
     // AnalogUp=196, AnalogDown=197 AnalogLeft=198, AnalogRight=199
     if (Msg == WM_KeyDown)
     {
-        // Track repeatable keys (directional keys only)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197 ||
-            Key == 214 || Key == 198 || Key == 215 || Key == 199)
-        {
-            // New key press - reset repeat timing
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // If combo is focused, handle up/down for selection
         if (m_bComboFocused && m_ActiveCombo != None)
         {
@@ -1202,9 +1166,6 @@ function HandleNavigationInput(int Key)
                     m_bComboFocused = true;
                     m_ActiveCombo = CurrentCombo;
                     CurrentCombo.DropDown();
-                    // Joshua - Reset held key state so direction isn't carried into combo
-                    m_heldKey = 0;
-                    m_keyHoldTime = 0;
                 }
             }
             // Sliders: A button does nothing
@@ -1236,27 +1197,6 @@ function HandleNavigationInput(int Key)
         }
 }
 
-// Joshua - Tick function to handle auto-repeat for held keys
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    if (!m_bEnableArea || m_heldKey == 0 || m_bComboFocused)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    // Check if it's time to repeat
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Execute the held key's action
-        HandleNavigationInput(m_heldKey);
-
-        // Schedule next repeat
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 defaultproperties
 {
     m_ILabelXPos=15
@@ -1281,6 +1221,4 @@ defaultproperties
     m_MaxFPSValues(14)=360
     m_MaxFPSValues(15)=-1
     m_MaxFPSValues(16)=0
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

@@ -42,13 +42,6 @@ var bool m_bControllerEnabled;  // True when controller navigation is active
 var int  m_selectedTab;         // 0=SC-20K, 1=Gadgets, 2=Items
 var bool m_bInContent;          // True = navigating items, False = tab selection
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Joshua - If true, prevents gadget video from restarting when the Inventory area is selected
 var bool  m_bSuppressVideoOnSetCurrentItem;
 
@@ -144,10 +137,6 @@ function Notify(UWindowDialogControl C, byte E)
             // Prevents staying in scroll mode when switching to empty tabs
             // Also fixes softlock when controller was in content mode
             m_bInContent = false;
-            // Joshua - Clear held key state to prevent auto-repeat issues
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
             // Joshua - Temporarily disable controller mode so ChangeMenuSection
             // shows video/content normally for mouse clicks
             m_bControllerEnabled = false;
@@ -372,10 +361,6 @@ function EnableArea(bool bEnable)
     }
     else
     {
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
         // In controller mode, hide tab selection bar when not in this section
         if (EPCMainMenuRootWindow(Root).m_bControllerModeActive)
         {
@@ -494,9 +479,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         {
             // Inside content - go back to tab level
             m_bInContent = false;
-            // Stop auto-repeat
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
             // Joshua - Clear item selection and hide video/description (Xbox-style)
             ClearItemContentDisplay();
             Root.PlayClickSound();
@@ -512,32 +494,8 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 
     Super.WindowEvent(Msg, C, X, Y, Key);
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     if (Msg == WM_KeyDown)
     {
-        // Track repeatable keys (directional keys only)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197 ||
-            Key == 214 || Key == 198 || Key == 215 || Key == 199)
-        {
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         HandleKeyAction(Key);
     }
 }
@@ -638,35 +596,6 @@ function HandleKeyAction(int Key)
     }
 }
 
-// Joshua - Tick function for auto-repeat scrolling and tab navigation
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    if (!m_bControllerEnabled || m_heldKey == 0)
-        return;
-
-    // Allow auto-repeat in content or for tab navigation
-    if (m_bInContent)
-    {
-        // All directional keys repeat in content
-    }
-    else
-    {
-        // Only left/right for tabs when not in content
-        if (m_heldKey != 214 && m_heldKey != 198 && m_heldKey != 215 && m_heldKey != 199)
-            return;
-    }
-
-    m_keyHoldTime += Delta;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        HandleKeyAction(m_heldKey);
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 // Update tab selection visually and load items
 function UpdateTabSelection()
 {
@@ -751,6 +680,4 @@ defaultproperties
     m_IYVideoPos=192
     m_IVideoWidth=180
     m_IXVideoHeight=139
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

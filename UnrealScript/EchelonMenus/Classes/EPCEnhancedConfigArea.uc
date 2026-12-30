@@ -112,13 +112,6 @@ var int     m_selectedItemIndex;     // Currently selected item index
 var bool    m_bComboBoxOpen;         // True when a combo box is open for selection
 var EPCComboControl m_ActiveCombo;   // Currently focused combo box
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Tooltip persistence
 var(Enhanced) config array<string> ViewedTooltips;
 
@@ -1615,10 +1608,6 @@ function EnableArea(bool bEnable)
         // Clear selection
         m_selectedItemIndex = -1;
         ClearHighlight();
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
     }
 }
 
@@ -1924,9 +1913,6 @@ function OpenComboBox(EPCComboControl ComboBox)
     m_ActiveCombo = ComboBox;
     ComboBox.DropDown();
     Root.PlayClickSound();
-    // Joshua - Reset held key state so direction isn't carried into combo
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
 }
 
 // Joshua - Handle controller input
@@ -1944,32 +1930,8 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     if (m_bComboBoxOpen)
         return;
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     if (Msg == WM_KeyDown)
     {
-        // Track repeatable keys (directional keys only)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197)
-        {
-            // New key press - reset repeat timing
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         HandleItemNavigationInput(Key);
     }
 }
@@ -2035,18 +1997,13 @@ function ShowSelectedItemTooltip()
     InfoBtn = EPCInfoButton(Item.m_InfoButton);
     if (InfoBtn != None && InfoBtn.InfoText != "")
     {
-        // Stop any auto-scrolling when opening tooltip
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
-
         // Trigger the info button's click to show the tooltip
         InfoBtn.Click(0, 0);
         Root.PlayClickSound();
     }
 }
 
-// Joshua - Tick function to handle auto-repeat for held keys and info button pulse
+// Joshua - Tick function to handle info button pulse
 function Tick(float Delta)
 {
     Super.Tick(Delta);
@@ -2069,25 +2026,8 @@ function Tick(float Delta)
             bInfoButtonPulseIncreasing = true;
         }
     }
-
-    if (!m_bEnableArea || m_heldKey == 0 || m_bComboBoxOpen)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    // Check if it's time to repeat
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Execute the held key's action
-        HandleItemNavigationInput(m_heldKey);
-
-        // Schedule next repeat
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
 }
 
 defaultproperties
 {
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

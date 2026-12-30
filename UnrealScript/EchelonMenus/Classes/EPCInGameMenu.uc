@@ -45,13 +45,6 @@ var bool m_bInSection;       // True when inside a section (controlling tabs/con
 var bool m_bJustExitedSection; // True for one frame after exiting a section (to prevent double B press)
 var bool m_bBottomButtonsHidden; // Joshua - Track if bottom buttons are currently hidden
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
     local string PlayerName;
@@ -133,11 +126,6 @@ function Created()
     m_DifficultyLabel.TextColor.G = 51;
     m_DifficultyLabel.TextColor.B = 51;
     m_DifficultyLabel.TextColor.A = 255;
-
-    // Joshua - Initialize auto-scroll variables
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
 
     ChangeMenuSection(m_BSaveLoad);
 }
@@ -351,15 +339,11 @@ function Notify(UWindowDialogControl C, byte E)
 			if (m_SettingsArea.m_SoundsArea.m_bModified || m_SettingsArea.m_GraphicArea.m_bModified || m_SettingsArea.m_ControlsArea.m_bModified || m_SettingsArea.m_EnhancedArea.m_bModified) // Joshua - Added Enhanced area
 			{
 				m_bAskExitToMenu = true;
-				m_heldKey = 0;
-				m_keyHoldTime = 0;
 				m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
 			}
 			else
 			{
 				m_bAskExitToMenu = false;
-				m_heldKey = 0;
-				m_keyHoldTime = 0;
 	            m_MessageBoxMain = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "QUITCURRENTGAME", "Localization\\HUD")), Localize("OPTIONS", "QUITCURRENTGAMEMESSAGE", "Localization\\HUD"), MB_YesNo, MR_No, MR_No);
 			}
             break;
@@ -370,8 +354,6 @@ function Notify(UWindowDialogControl C, byte E)
 				if (m_SettingsArea.m_SoundsArea.m_bModified || m_SettingsArea.m_GraphicArea.m_bModified || m_SettingsArea.m_ControlsArea.m_bModified || m_SettingsArea.m_EnhancedArea.m_bModified) // Joshua - Added Enhanced area
 				{
 					m_bStartGame = true;    //Return to game after Message box
-					m_heldKey = 0;
-					m_keyHoldTime = 0;
 					m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
 				}
 				else
@@ -387,8 +369,6 @@ function Notify(UWindowDialogControl C, byte E)
             {
                 if (m_SettingsArea.m_SoundsArea.m_bModified || m_SettingsArea.m_GraphicArea.m_bModified || m_SettingsArea.m_ControlsArea.m_bModified || m_SettingsArea.m_EnhancedArea.m_bModified) // Joshua - Added Enhanced area
                 {
-                    m_heldKey = 0;
-                    m_keyHoldTime = 0;
                     m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
                 }
 
@@ -699,17 +679,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     // Only handle input when not in a section (handle on KeyDown for responsiveness)
     if (Msg == WM_KeyDown && !m_bInSection)
     {
-        // Track held key for auto-repeat (only for navigation keys)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197)
-        {
-            if (m_heldKey != Key)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0.0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // Handle section buttons navigation
         switch (Key)
         {
@@ -752,43 +721,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
                 break;
         }
     }
-    else if (Msg == WM_KeyUp)
-    {
-        // Clear held key on release
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0.0;
-        }
-    }
-}
-
-// Joshua - Tick function for auto-repeat section navigation
-function Tick(float DeltaTime)
-{
-    Super.Tick(DeltaTime);
-
-    // Only auto-repeat when not in a section and a key is held
-    if (m_bInSection || m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += DeltaTime;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Navigate up - DPadUp (212) or AnalogUp (196)
-        if (m_heldKey == 212 || m_heldKey == 196)
-        {
-            SelectPreviousSection();
-        }
-        // Navigate down - DPadDown (213) or AnalogDown (197)
-        else if (m_heldKey == 213 || m_heldKey == 197)
-        {
-            SelectNextSection();
-        }
-
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
 }
 
 // Select previous section (up) - wraps around
@@ -804,9 +736,6 @@ function SelectPreviousSection()
     // Check for pending settings changes before switching
     if (HasPendingSettingsChanges() && newSection != 2)  // 2 = Settings
     {
-        // Clear held key state to prevent auto-scroll while message box is shown
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
         m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
     }
 
@@ -828,9 +757,6 @@ function SelectNextSection()
     // Check for pending settings changes before switching
     if (HasPendingSettingsChanges() && newSection != 2)  // 2 = Settings
     {
-        // Clear held key state to prevent auto-scroll while message box is shown
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
         m_MessageBoxSettings = EPCMainMenuRootWindow(Root).m_MessageBoxCW.CreateMessageBox(Self, Caps(Localize("OPTIONS", "SETTINGSCHANGE", "Localization\\HUD")), Caps(Localize("OPTIONS", "SETTINGSCHANGEMESSAGE", "Localization\\HUD")), MB_YesNo, MR_No, MR_No);
     }
 
@@ -864,8 +790,6 @@ function UpdateSectionSelection()
 function EnterSection()
 {
     m_bInSection = true;
-    m_heldKey = 0;  // Joshua - Clear held key when entering section
-    m_keyHoldTime = 0;
     Root.PlayClickSound();
 
     // Enable controller navigation for the selected section
@@ -884,10 +808,6 @@ function SectionExited()
     m_bInSection = false;
     m_bJustExitedSection = true; // Joshua - Flag to ignore next input event (prevents double B press)
 
-    // Joshua - Clear held key to prevent the B press that triggered this from being processed
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
-
     // Disable all section areas
     m_InventoryArea.EnableArea(false);
     m_MissionInfoArea.EnableArea(false);
@@ -904,8 +824,6 @@ function SyncSectionIndex()
     else if (m_BSaveLoad.m_bSelected) m_selectedSection = 3;
 
     m_bInSection = false;
-    m_heldKey = 0;  // Joshua - Clear held key when menu opens
-    m_keyHoldTime = 0;
 
     // Joshua - Disable all areas when syncing (ensure clean state)
     m_InventoryArea.EnableArea(false);
@@ -1014,6 +932,4 @@ defaultproperties
     m_IProfileLabelWidth=220
     m_IDifficultyLabelXPos=375
     m_IDifficultyLabelWidth=206
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

@@ -35,13 +35,6 @@ var bool            m_bRestartPermadeath;
 var bool    m_bEnableArea;       // True when area is active for controller navigation
 var int     m_selectedIndex;     // Index of currently selected profile in the list
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
     SetAcceptsFocus();
@@ -71,11 +64,6 @@ function Created()
     // Joshua - Initialize controller navigation
     m_bEnableArea = false;
     m_selectedIndex = 0;
-
-    // Joshua - Initialize auto-scroll variables
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
 }
 
 // Joshua - Check for mouse mode switch and ensure a profile is selected
@@ -236,8 +224,6 @@ function MessageBoxDone(UWindowWindow W, MessageBoxResult Result)
         Dialog = m_RestartDialog;
         m_RestartDialog = None;
         m_bRestartOpen = false;
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
 
         if (Result == MR_OK)
         {
@@ -399,17 +385,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     {
         ProfileCount = GetProfileCount();
 
-        // Track held key for auto-repeat
-        if (Key == 213 || Key == 197 || Key == 212 || Key == 196)
-        {
-            if (m_heldKey != Key)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0.0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // Navigate down - DPadDown (213) or AnalogDown (197) - NO wrap around
         if (Key == 213 || Key == 197)
         {
@@ -444,9 +419,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         {
             if (m_ListBox.SelectedItem != None)
             {
-                // Clear held key state to stop auto-scroll when message box opens
-                m_heldKey = 0;
-                m_keyHoldTime = 0;
                 Root.PlayClickSound();
                 Notify(m_DeleteButton, DE_Click);
             }
@@ -456,8 +428,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         {
             if (m_ListBox.SelectedItem != None)
             {
-                m_heldKey = 0;
-                m_keyHoldTime = 0;
                 Root.PlayClickSound();
                 OpenRestartMode();
             }
@@ -465,21 +435,9 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         // B button - exit area back to tab selection (201)
         else if (Key == 201)
         {
-            // Clear held key state to stop auto-scroll when exiting
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
             Root.PlayClickSound();
             EnableArea(false);
             EPCPlayerMenu(OwnerWindow).AreaExited();
-        }
-    }
-    else if (Msg == WM_KeyUp)
-    {
-        // Clear held key on release
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0.0;
         }
     }
 }
@@ -526,8 +484,6 @@ function OpenRestartMode()
 
     m_bRestartPermadeath = EPC.eGame.bPermadeathMode;
 
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
     m_bRestartOpen = true;
 
      // MR_Cancel gives the dialog focus and makes Enter harmless.
@@ -546,8 +502,6 @@ function CloseRestartMode()
         return;
 
     m_bRestartOpen = false;
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
 
     if (m_RestartDialog != None)
     {
@@ -609,47 +563,6 @@ function DoRestartProgression()
     }
 }
 
-// Joshua - Tick function for auto-repeat navigation
-function Tick(float DeltaTime)
-{
-    local int ProfileCount;
-
-    Super.Tick(DeltaTime);
-
-    if (!m_bEnableArea || m_bRestartOpen || m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += DeltaTime;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        ProfileCount = GetProfileCount();
-
-        // Navigate down - DPadDown (213) or AnalogDown (197)
-        if (m_heldKey == 213 || m_heldKey == 197)
-        {
-            if (ProfileCount > 0 && m_selectedIndex < ProfileCount - 1)
-            {
-                Root.PlayClickSound();
-                m_selectedIndex = m_selectedIndex + 1;
-                SelectProfileAtIndex(m_selectedIndex);
-            }
-        }
-        // Navigate up - DPadUp (212) or AnalogUp (196)
-        else if (m_heldKey == 212 || m_heldKey == 196)
-        {
-            if (ProfileCount > 0 && m_selectedIndex > 0)
-            {
-                Root.PlayClickSound();
-                m_selectedIndex = m_selectedIndex - 1;
-                SelectProfileAtIndex(m_selectedIndex);
-            }
-        }
-
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 defaultproperties
 {
     m_TextColor=(R=71,G=71,B=71,A=255)
@@ -670,6 +583,4 @@ defaultproperties
     m_IRestartYPos=136 // Joshua - Restart Progression
     m_IRestartWidth=228 // Joshua - Restart Progression
     m_IRestartHeight=18 // Joshua - Restart Progression
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

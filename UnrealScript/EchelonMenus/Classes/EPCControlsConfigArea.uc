@@ -54,13 +54,6 @@ var int m_focusedComboIndex;       // Index of the focused combo box
 var bool m_bNeedsScrollOnEnable;   // True if selected item is not visible and needs scroll
 var int m_scrollTargetRawIndex;    // Raw index to scroll to when m_bNeedsScrollOnEnable is true
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Joshua - Tooltip persistence
 var config array<string> ViewedTooltips;
 
@@ -1324,10 +1317,6 @@ function EnableArea(bool bEnable)
         ClearHighlight();
         m_bSliderFocused = false;
         m_bComboFocused = false;
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
     }
 }
 
@@ -1743,33 +1732,9 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     if (!m_bEnableArea)
         return;
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     // Handle controller input
     if (Msg == WM_KeyDown)
     {
-        // Track repeatable keys (directional keys only)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197 ||
-            Key == 214 || Key == 198 || Key == 215 || Key == 199)
-        {
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // Process the key action
         HandleKeyAction(Key);
     }
@@ -1865,9 +1830,6 @@ function HandleKeyAction(int Key)
                 Root.PlayClickSound();
                 Combo.DropDown();
                 m_bComboFocused = true;
-                // Reset held key state so direction isn't carried into combo
-                m_heldKey = 0;
-                m_keyHoldTime = 0;
             }
         }
         else if (IsCurrentItemCheckbox())
@@ -1892,7 +1854,7 @@ function HandleKeyAction(int Key)
     }
 }
 
-// Joshua - Tick function to handle auto-repeat for held keys and info button pulse
+// Joshua - Tick function to handle info button pulse
 function Tick(float Delta)
 {
     Super.Tick(Delta);
@@ -1915,21 +1877,6 @@ function Tick(float Delta)
             bInfoButtonPulseIncreasing = true;
         }
     }
-
-    if (!m_bEnableArea || m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    // Check if it's time to repeat
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Execute the held key's action
-        HandleKeyAction(m_heldKey);
-
-        // Schedule next repeat
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
 }
 
 // Joshua - Show tooltip for current item if it has an info button
@@ -1944,11 +1891,6 @@ function ShowCurrentItemTooltip()
         InfoButton = EPCInfoButton(Item.m_InfoButton);
         if (InfoButton != None)
         {
-            // Stop any auto-scrolling when opening tooltip
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-
             InfoButton.ShowInfoMessage();
             InfoButton.bStopPulsing = true;
             // Mark as viewed
@@ -2013,7 +1955,7 @@ function UpdateSelectionIfOffscreen()
         return;
 
     // Don't update if using controller navigation (key is being held)
-    if (m_heldKey != 0)
+    if (EPCMainMenuRootWindow(Root).m_heldKey != 0)
         return;
 
     ScrollPos = m_ListBox.VertSB.Pos;
@@ -2083,8 +2025,6 @@ function UpdateSelectionIfOffscreen()
 
 defaultproperties
 {
-    m_initialDelay=0.5
-    m_repeatRate=0.1
     m_BindRoles(0)="Interaction"
     m_BindRoles(1)="Duck"
     m_BindRoles(2)="Jump"

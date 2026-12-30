@@ -97,6 +97,8 @@ function MouseWheelUp(FLOAT X, FLOAT Y)
 
 function EPCMessageBox CreateMessageBox(UWindowWindow _NotifyWindow, string Title, string Message, MessageBoxButtons Buttons, MessageBoxResult ESCResult, optional MessageBoxResult EnterResult, optional BOOL cancelMouseFocus)
 {
+	EPCMainMenuRootWindow(Root).m_heldKey = 0; // Joshua - A held direction doesn't carry over to the message box
+
 	NotifyWindow = _NotifyWindow;
     MessageBox.Setup(Title, Message, Buttons, EnterResult);
 
@@ -120,14 +122,6 @@ function Close(optional bool bByParent)
 {
 	local UWindowWindow tmpNotifyWindow;
 	Super.Close(bByParent);
-
-	// Joshua - Clear held key state in message box to prevent auto-scroll spam when re-opening
-	if (MessageBox != None)
-	{
-		MessageBox.m_heldKey = 0;
-		MessageBox.m_keyHoldTime = 0;
-		MessageBox.m_nextRepeatTime = 0;
-	}
 
 	if (NotifyWindow != None)
 	{

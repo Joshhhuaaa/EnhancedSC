@@ -23,13 +23,6 @@ var int                         m_SelectedButton; // 0 = OK, 1 = Cancel
 var int                         m_SaveNameIndex;  // 1-10 for Save01-Save10
 var bool                        m_bControllerMode; // True if opened via controller
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
     // Joshua - Must accept focus for key events to propagate to us
@@ -55,15 +48,8 @@ function Created()
 
 function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 {
-	// Joshua - Track key releases for auto-repeat
 	if (Msg == WM_KeyUp)
 	{
-		if (Key == m_heldKey)
-		{
-			m_heldKey = 0;
-			m_keyHoldTime = 0;
-			m_nextRepeatTime = 0;
-		}
 		// Check for Enter KeyUp
 		if (Key == GetPlayerOwner().Player.Console.EInputKey.IK_Enter)
 			EPCInGameSaveLoadArea(OwnerWindow).Notify(m_OKButton, DE_Click);
@@ -167,31 +153,6 @@ function SelectButton(int Index)
 	UpdateButtonSelection();
 }
 
-// Joshua - Tick function to handle auto-repeat for held keys
-function Tick(float Delta)
-{
-	Super.Tick(Delta);
-
-	// No key held, nothing to repeat
-	if (m_heldKey == 0)
-		return;
-
-	m_keyHoldTime += Delta;
-
-	// Check if it's time to repeat
-	if (m_keyHoldTime >= m_nextRepeatTime)
-	{
-		// Repeat save name cycling (up/down)
-		if (m_heldKey == 212 || m_heldKey == 196 || m_heldKey == 213 || m_heldKey == 197)
-		{
-			HandleControllerInput(m_heldKey);
-		}
-
-		// Schedule next repeat
-		m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-	}
-}
-
 function UpdateButtonSelection()
 {
 	// Clear all first
@@ -229,10 +190,6 @@ function Clear()
     m_bControllerMode = false;
     m_SaveNameIndex = 1;
     m_SelectedButton = 0; // Joshua - Reset to OK button when dialog closes
-    // Joshua - Clear held key to prevent auto-scroll persisting
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
-    m_nextRepeatTime = 0;
 }
 
 // Call this when opening the dialog via controller to auto-fill Save01
@@ -250,10 +207,6 @@ function EnableControllerMode()
 function DisableControllerMode()
 {
     m_bControllerMode = false;
-    // Clear held key to prevent auto-scroll persisting
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
-    m_nextRepeatTime = 0;
     // Clear button selections when deactivating
     m_OKButton.m_bSelected = false;
     m_CancelButton.m_bSelected = false;
@@ -350,6 +303,4 @@ defaultproperties
     m_SelectedButton=0
     m_SaveNameIndex=1
     m_bControllerMode=False
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

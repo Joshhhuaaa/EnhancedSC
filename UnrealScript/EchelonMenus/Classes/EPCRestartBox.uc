@@ -70,9 +70,6 @@ function SetupRestart(string ProfileName, int Difficulty, bool bPermadeath)
     m_difficulty     = Difficulty;
     m_bPermadeath    = bPermadeath;
     m_row            = 0;
-    m_heldKey        = 0;
-    m_keyHoldTime    = 0;
-    m_nextRepeatTime = 0;
     m_bComboOpen     = false;
     m_ActiveCombo    = None;
 
@@ -96,9 +93,6 @@ function OpenCombo(EPCComboControl ComboBox)
     m_ActiveCombo = ComboBox;
     ComboBox.DropDown();
     Root.PlayClickSound();
-
-    m_heldKey     = 0;
-    m_keyHoldTime = 0;
 }
 
 function MoveRow(int Step)

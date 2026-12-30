@@ -31,13 +31,6 @@ var int     m_totalTabs;         // Total number of tabs (2)
 var bool    m_bInArea;           // True when navigating inside an area
 var bool    m_bJustExitedArea;   // Prevents double B press when exiting area
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Joshua - Track input mode changes
 var bool    m_bPreviousMouseMode; // True if we were in mouse mode last frame
 
@@ -74,11 +67,6 @@ function Created()
     m_totalTabs = 2;
     m_selectedTab = 0;
     m_bInArea = false;
-
-    // Joshua - Initialize auto-scroll variables
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
 }
 
 // Joshua - Detect input mode change and clear profile selection when switching to controller
@@ -419,8 +407,6 @@ function EscapeMenu()
 function ResetAreas()
 {
     m_bInArea = false;
-    m_heldKey = 0;  // Joshua - Clear held key to prevent auto-scroll persisting
-    m_keyHoldTime = 0;
     m_LoadDelArea.EnableArea(false);
     m_CreateArea.EnableArea(false);
 }
@@ -660,16 +646,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 
     Super.WindowEvent(Msg, C, X, Y, Key);
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-        }
-    }
-
     if (Msg == WM_KeyDown)
     {
         // If we were inside an area when this event started, let the area handle input
@@ -684,37 +660,8 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             return;
         }
 
-        // Track repeatable keys for tabs (left/right)
-        if (Key == 214 || Key == 198 || Key == 215 || Key == 199)
-        {
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // Handle tabs row navigation (only row available now)
         HandleTabsRowInput(Key);
-    }
-}
-
-// Joshua - Tick function for auto-repeat tab navigation
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    // Only repeat tabs when not in area
-    if (m_heldKey == 0 || m_bInArea)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        HandleTabsRowInput(m_heldKey);
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
     }
 }
 
@@ -786,6 +733,4 @@ defaultproperties
     m_iCreateYPos=175
     m_iCreateWidth=475
     m_iCreateHeight=155
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

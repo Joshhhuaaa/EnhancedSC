@@ -29,13 +29,6 @@ var INT                 m_totalButton;
 var INT                 m_selectedButton;
 var MessageBoxButtons   m_buttonType;
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
     //Creating All controls
@@ -491,17 +484,9 @@ function KeyDown(int Key, float X, float Y)
     // DPadUp=212, DPadDown=213, DPadLeft=214, DPadRight=215
     // AnalogUp=196, AnalogDown=197 AnalogLeft=198, AnalogRight=199
 
-    // Track repeatable keys (directional keys only)
-    if (Key == 212 || Key == 196 || Key == 213 || Key == 197)
-    {
-        // New key press - reset repeat timing
-        if (Key != m_heldKey)
-        {
-            m_heldKey = Key;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = m_initialDelay;
-        }
-    }
+    // Joshua - Held left/right doesn't repeat, it would keep flipping between the buttons
+    if (EPCMainMenuRootWindow(Root).m_bKeyRepeat && (Key == 214 || Key == 198 || Key == 215 || Key == 199))
+        return;
 
     // Process the key action
     HandleKeyAction(Key);
@@ -609,44 +594,6 @@ function HandleKeyAction(int Key)
     }
 }
 
-// Joshua - WindowEvent to track key releases for auto-repeat
-function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
-{
-    Super.WindowEvent(Msg, C, X, Y, Key);
-
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-    }
-}
-
-// Joshua - Tick function to handle auto-repeat for held keys
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    if (m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    // Check if it's time to repeat
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Execute the held key's action
-        HandleKeyAction(m_heldKey);
-
-        // Schedule next repeat
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 function Paint(Canvas C, FLOAT X, FLOAT Y)
 {
     Render(C, X, Y);
@@ -655,6 +602,4 @@ function Paint(Canvas C, FLOAT X, FLOAT Y)
 defaultproperties
 {
     m_BorderColor=(R=51,G=51,B=51,A=255)
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

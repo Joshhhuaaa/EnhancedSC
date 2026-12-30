@@ -44,13 +44,6 @@ var INT             m_totalTabs;         // Total number of tabs (4)
 var bool            m_bInArea;           // True when navigating inside an area
 var bool            m_bJustExitedArea;   // Prevents double B press when exiting area
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
 	SetAcceptsFocus();
@@ -100,11 +93,6 @@ function Created()
     m_selectedTab = 0;
     m_totalTabs = 4;  // Controls, Graphics, Sounds, Enhanced
     m_bInArea = false;
-
-    // Joshua - Initialize auto-scroll variables
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
 }
 
 // Joshua - Highlight the selected tab
@@ -158,8 +146,6 @@ function SelectTab(INT selectedTab_)
 function ExitArea()
 {
     m_bInArea = false;
-    m_heldKey = 0;  // Joshua - Clear held key to prevent auto-scroll persisting
-    m_keyHoldTime = 0;
     m_ControlsArea.EnableArea(false);
     m_GraphicArea.EnableArea(false);
     m_SoundsArea.EnableArea(false);
@@ -560,16 +546,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 {
     super.WindowEvent(Msg, C, X, Y, Key);
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-        }
-    }
-
     if (Msg == WM_KeyDown)
     {
         // Only handle navigation when not inside an area
@@ -580,17 +556,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             {
                 m_bJustExitedArea = false;
                 return;
-            }
-
-            // Track repeatable keys for tabs (left/right)
-            if (Key == 214 || Key == 198 || Key == 215 || Key == 199)
-            {
-                if (Key != m_heldKey)
-                {
-                    m_heldKey = Key;
-                    m_keyHoldTime = 0;
-                    m_nextRepeatTime = m_initialDelay;
-                }
             }
 
             // Navigate left through tabs - DPadLeft (214) or AnalogLeft (198)
@@ -634,38 +599,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     }
 }
 
-// Joshua - Tick function for auto-repeat tab navigation
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    // Only repeat tabs when not in area
-    if (m_heldKey == 0 || m_bInArea)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Navigate left through tabs
-        if (m_heldKey == 214 || m_heldKey == 198)
-        {
-            Root.PlayClickSound();
-            m_selectedTab = (m_selectedTab - 1 + m_totalTabs) % m_totalTabs;
-            HighlightSelectedTab(m_selectedTab);
-        }
-        // Navigate right through tabs
-        else if (m_heldKey == 215 || m_heldKey == 199)
-        {
-            Root.PlayClickSound();
-            m_selectedTab = (m_selectedTab + 1) % m_totalTabs;
-            HighlightSelectedTab(m_selectedTab);
-        }
-
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 // Joshua - Called by config areas when they want to exit back to tab selection
 function AreaExited()
 {
@@ -688,6 +621,4 @@ defaultproperties
     m_IAreaYPos=175
     m_IAreaWidth=475
     m_IAreaHeight=155
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

@@ -49,14 +49,6 @@ var bool    m_bJustExitedArea;      // Prevents double B press when exiting area
 var int     m_selectedSaveIndex;    // Currently selected save game index
 var int     m_selectedLevelIndex;   // Currently selected level index
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
-
 function Created()
 {
     Super.Created();
@@ -867,8 +859,6 @@ function ResetAreas()
 {
     m_bInArea = false;
     m_bJustExitedArea = false;
-    m_heldKey = 0;  // Joshua - Clear held key to prevent auto-scroll persisting
-    m_keyHoldTime = 0;
 
     // Clear selection - also clear SelectedItem reference for consistency
     if (m_FileListBox.SelectedItem != None)
@@ -894,18 +884,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 
     Super.WindowEvent(Msg, C, X, Y, Key);
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     if (Msg == WM_KeyDown)
     {
         if (m_bJustExitedArea)
@@ -929,31 +907,10 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         // Route based on whether we're in a list or at tabs
         if (!m_bInArea)
         {
-            // Track repeatable keys for tabs (left/right)
-            if (Key == 214 || Key == 198 || Key == 215 || Key == 199)
-            {
-                if (Key != m_heldKey)
-                {
-                    m_heldKey = Key;
-                    m_keyHoldTime = 0;
-                    m_nextRepeatTime = m_initialDelay;
-                }
-            }
             HandleTabsRowInput(Key);
         }
         else
         {
-            // Track repeatable keys when in list navigation
-            if (Key == 212 || Key == 196 || Key == 213 || Key == 197)
-            {
-                // New key press - reset repeat timing
-                if (Key != m_heldKey)
-                {
-                    m_heldKey = Key;
-                    m_keyHoldTime = 0;
-                    m_nextRepeatTime = m_initialDelay;
-                }
-            }
             HandleListNavigation(Key);
         }
     }
@@ -1097,42 +1054,6 @@ function HandleListNavigation(int Key)
     }
 }
 
-// Joshua - Tick function to handle auto-repeat for held keys
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    // No key held, nothing to repeat
-    if (m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    // Check if it's time to repeat
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        if (m_bInArea)
-        {
-            // Repeat list navigation (up/down)
-            if (m_heldKey == 212 || m_heldKey == 196 || m_heldKey == 213 || m_heldKey == 197)
-            {
-                HandleListNavigation(m_heldKey);
-            }
-        }
-        else
-        {
-            // Repeat tab navigation (left/right)
-            if (m_heldKey == 214 || m_heldKey == 198 || m_heldKey == 215 || m_heldKey == 199)
-            {
-                HandleTabsRowInput(m_heldKey);
-            }
-        }
-
-        // Schedule next repeat
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 // Joshua - Sync controller selection index with current mouse selection
 function SyncControllerWithMouseSelection()
 {
@@ -1200,6 +1121,4 @@ defaultproperties
     m_ILabelHeight=18
     m_NameWidth=224
     m_LDateWidth=135
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

@@ -20,13 +20,6 @@ var   BOOL          m_BInitScrollBar;
 
 var INT             m_INbScroll, m_INbLinesDisplayed;
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Joshua - Map coordinate navigation for controller
 var int   m_currentMapCoordIndex;  // Current coordinate index when navigating maps with controller
 var bool  m_bMapCursorInitialized; // Whether we've initialized cursor position for this map view
@@ -252,18 +245,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 {
     Super.WindowEvent(Msg, C, X, Y, Key);
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     if (Msg == WM_KeyDown)
     {
         // B button
@@ -274,18 +255,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
                 Root.PlayClickSound();
             Notify(m_Return, DE_Click);
             return;
-        }
-
-        // Track repeatable keys (directional keys only)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197 ||
-            Key == 214 || Key == 198 || Key == 215 || Key == 199)
-        {
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
         }
 
         HandleKeyAction(Key);
@@ -344,23 +313,6 @@ function HandleKeyAction(int Key)
     }
 }
 
-// Joshua - Tick function for auto-repeat scrolling
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    if (m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        HandleKeyAction(m_heldKey);
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 function Notify(UWindowDialogControl C, byte E)
 {
 	local EPlayerController EPC;
@@ -395,6 +347,4 @@ defaultproperties
     m_IReturnButtonsHeight=18
     m_IReturnButtonsWidth=240 //150 // Joshua - Fixed the "Back" button size/location
     m_IReturnButtonsYPos=353
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

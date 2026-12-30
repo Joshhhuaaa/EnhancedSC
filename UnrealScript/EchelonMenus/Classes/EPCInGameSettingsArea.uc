@@ -17,13 +17,6 @@ class EPCInGameSettingsArea extends EPCOptionsMenu
 //=============================================================================
 var bool m_bAreaEnabled;  // True when this section is active for controller input
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
     m_Controls    = EPCTextButton(CreateControl(class'EPCTextButton', m_iFirstSectionButtonsXPos, m_iSectionButtonsYPos, m_iSectionButtonsWidth, m_IMainButtonsHeight, self));
@@ -57,11 +50,6 @@ function Created()
     m_ControlsArea.HideWindow();
 
     ChangeTopButtonSelection(m_Controls);
-
-    // Joshua - Initialize auto-scroll variables
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
 }
 
 function ChangeTopButtonSelection(EPCTextButton _SelectMe)
@@ -275,11 +263,6 @@ function EnableArea(bool bEnable)
     }
     else
     {
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
-
         // Disable child areas when leaving
         m_ControlsArea.EnableArea(false);
         m_GraphicArea.EnableArea(false);
@@ -329,30 +312,9 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         return;
     }
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-        }
-    }
-
     // Handle controller input on KeyDown
     if (Msg == WM_KeyDown)
     {
-        // Track repeatable keys for tabs (left/right) when at tab level
-        if (!m_bInArea && (Key == 214 || Key == 198 || Key == 215 || Key == 199))
-        {
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // B button - handle specially for in-game menu
         if (Key == 201)
         {
@@ -416,44 +378,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 
     // Let parent handle other input
     Super.WindowEvent(Msg, C, X, Y, Key);
-}
-
-// Joshua - Tick function for auto-repeat tab navigation
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    // Only repeat tabs when at tab level and enabled
-    if (!m_bAreaEnabled || m_heldKey == 0 || m_bInArea)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Left - previous tab
-        if (m_heldKey == 214 || m_heldKey == 198)
-        {
-            Root.PlayClickSound();
-            if (m_selectedTab > 0)
-                m_selectedTab = m_selectedTab - 1;
-            else
-                m_selectedTab = 3;
-            UpdateTabSelection();
-        }
-        // Right - next tab
-        else if (m_heldKey == 215 || m_heldKey == 199)
-        {
-            Root.PlayClickSound();
-            if (m_selectedTab < 3)
-                m_selectedTab = m_selectedTab + 1;
-            else
-                m_selectedTab = 0;
-            UpdateTabSelection();
-        }
-
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
 }
 
 function HandleBButton()
@@ -533,6 +457,4 @@ defaultproperties
     m_IAreaYPos=37
     m_IAreaWidth=434
     m_IAreaHeight=206
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

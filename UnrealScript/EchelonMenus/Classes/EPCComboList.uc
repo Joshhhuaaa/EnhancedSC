@@ -11,13 +11,6 @@ class EPCComboList extends UWindowComboList
 // Joshua - Track selected index for controller navigation
 var int m_SelectedIndex;
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Joshua - Echelon scrollbar, the stock UWindowVScrollBar draws nothing with this look and feel
 function Setup()
 {
@@ -70,11 +63,6 @@ function WindowShown()
     // Initialize selection index to current selected item
     m_SelectedIndex = GetSelectedIndex();
     UpdateSelectedFromIndex();
-
-    // Reset key repeat state
-    m_heldKey = 0;
-    m_keyHoldTime = 0;
-    m_nextRepeatTime = 0;
 }
 
 // Joshua - Get the index of the currently selected item
@@ -145,30 +133,7 @@ function KeyDown(int Key, float X, float Y)
         return;
     }
 
-    // Track repeatable keys (up/down)
-    if (Key == 212 || Key == 196 || Key == 213 || Key == 197)
-    {
-        // New key press - reset repeat timing
-        if (Key != m_heldKey)
-        {
-            m_heldKey = Key;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = m_initialDelay;
-        }
-    }
-
     HandleNavigationInput(Key, ItemCount);
-}
-
-// Joshua - Handle key releases for auto-scrolling
-function KeyUp(int Key, float X, float Y)
-{
-    if (Key == m_heldKey)
-    {
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
-    }
 }
 
 // Joshua - Handle navigation input (for normal mode and auto-repeat)
@@ -204,35 +169,6 @@ function HandleNavigationInput(int Key, int ItemCount)
     }
 }
 
-// Joshua - Tick function to handle auto-scrolling for held keys
-function Tick(float Delta)
-{
-    local int ItemCount;
-
-    Super.Tick(Delta);
-
-    if (m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += Delta;
-
-    // Check if it's time to repeat
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        ItemCount = Items.Count();
-        if (ItemCount > 0)
-        {
-            // Execute the held key's action
-            HandleNavigationInput(m_heldKey, ItemCount);
-
-            // Schedule next repeat
-            m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-        }
-    }
-}
-
 defaultproperties
 {
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

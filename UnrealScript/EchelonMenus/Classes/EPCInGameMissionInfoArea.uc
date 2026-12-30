@@ -21,13 +21,6 @@ var bool m_bAreaEnabled;    // Area is active (we have focus from parent)
 var bool m_bInContent;      // True = navigating within content, False = tab selection
 var int m_selectedTab;      // 0=Goals, 1=Notes, 2=Data
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 function Created()
 {
     SetAcceptsFocus();  // Joshua - Enable controller input
@@ -164,10 +157,6 @@ function EnableArea(bool bEnable)
     }
     else
     {
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
         // In controller mode, hide tab selection bar when not in this section
         if (EPCMainMenuRootWindow(Root).m_bControllerModeActive)
         {
@@ -240,9 +229,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
         {
             // Inside content - go back to tab level
             m_bInContent = false;
-            // Stop auto-repeat
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
             // Clear selection in data area when exiting with B (only if on Data tab)
             if (m_selectedTab == 2)
             {
@@ -264,33 +250,9 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
     // Let parent handle window events
     Super.WindowEvent(Msg, C, X, Y, Key);
 
-    // Track key releases for auto-repeat
-    if (Msg == WM_KeyUp)
-    {
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0;
-            m_nextRepeatTime = 0;
-        }
-        return;
-    }
-
     // Handle other controller input on KeyDown
     if (Msg == WM_KeyDown)
     {
-        // Track repeatable keys (directional keys only)
-        if (Key == 212 || Key == 196 || Key == 213 || Key == 197 ||
-            Key == 214 || Key == 198 || Key == 215 || Key == 199)
-        {
-            if (Key != m_heldKey)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         HandleKeyAction(Key);
     }
 }
@@ -342,10 +304,6 @@ function HandleKeyAction(int Key)
         {
             if (m_selectedTab == 2)
             {
-                // Joshua - Clear held key state so direction isn't carried into details view
-                m_heldKey = 0;
-                m_keyHoldTime = 0;
-                m_nextRepeatTime = 0;
                 m_DataArea.ActivateSelected();
             }
         }
@@ -385,38 +343,6 @@ function HandleKeyAction(int Key)
     }
 }
 
-// Joshua - Tick function for auto-repeat scrolling and tab navigation
-function Tick(float Delta)
-{
-    Super.Tick(Delta);
-
-    if (!m_bAreaEnabled || m_heldKey == 0)
-        return;
-
-    // Skip auto-repeat for content scrolling if not in content
-    // But allow tab navigation auto-repeat when at tab level
-    if (m_bInContent)
-    {
-        // Only repeat up/down for content
-        if (m_heldKey != 212 && m_heldKey != 196 && m_heldKey != 213 && m_heldKey != 197)
-            return;
-    }
-    else
-    {
-        // Only repeat left/right for tabs
-        if (m_heldKey != 214 && m_heldKey != 198 && m_heldKey != 215 && m_heldKey != 199)
-            return;
-    }
-
-    m_keyHoldTime += Delta;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        HandleKeyAction(m_heldKey);
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
-}
-
 function UpdateTabSelection()
 {
     switch (m_selectedTab)
@@ -444,6 +370,4 @@ defaultproperties
     m_IAreaYPos=37
     m_IAreaWidth=434
     m_IAreaHeight=206
-    m_initialDelay=0.5
-    m_repeatRate=0.1
 }

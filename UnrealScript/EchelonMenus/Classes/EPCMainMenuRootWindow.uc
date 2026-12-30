@@ -63,6 +63,13 @@ var config BOOL         ForceSmallFonts;    //To fix localizations problems
 //=============================================================================
 var bool m_bControllerModeActive;  // Joshua - True when using controller, False when using keyboard/mouse
 
+// Joshua - Held direction repeat, shared by every menu
+var int m_heldKey;            // Held direction key code, 0 if none
+var float m_repeatTimer;      // Time left until the next repeat
+var bool m_bKeyRepeat;        // True while a repeat is being sent
+var const float m_initialDelay;
+var const float m_repeatRate;
+
 function PlayClickSound()
 {
 	GetPlayerOwner().PlaySound(Sound'Interface.Play_ActionChoice', SLOT_Interface);
@@ -129,6 +136,7 @@ function ResetMenus()
 function ChangeCurrentWidget(eGameWidgetID widgetID)
 {
 
+    m_heldKey = 0; // Joshua - A held direction doesn't carry over to the next menu
     bSkipLaptopOverlay = false;
 	EPCConsole(Console).bInGameMenuActive = false;
 	EPCConsole(Console).bMainMenuActive = true;
@@ -291,6 +299,18 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 		return; // Block all controller input during keybind popup
 	}
 
+	// Joshua - Any other press or click stops the repeat
+	if (Msg == WM_KeyDown && ((Key >= 196 && Key <= 199) || (Key >= 212 && Key <= 215)))
+	{
+		m_heldKey = Key;
+		m_repeatTimer = m_initialDelay;
+	}
+	else if (Msg == WM_KeyDown || Msg == WM_LMouseDown || Msg == WM_RMouseDown || Msg == WM_MMouseDown ||
+	         (Msg == WM_KeyUp && Key == m_heldKey))
+	{
+		m_heldKey = 0;
+	}
+
 	// Joshua - Auto-detect controller vs keyboard based on input
 	if (Msg == WM_KeyDown || Msg == WM_KeyUp)
 	{
@@ -334,6 +354,26 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 	}
 	else
 		Super.WindowEvent(Msg, C, X, Y, Key);
+}
+
+// Joshua - Re-send the held direction as a key press, so each menu handles it like a real one
+function Tick(float Delta)
+{
+	Super.Tick(Delta);
+
+	if (m_heldKey == 0)
+		return;
+
+	m_repeatTimer -= Delta;
+	if (m_repeatTimer <= 0.0)
+	{
+		m_repeatTimer = m_repeatRate;
+
+		// Joshua - Super skips the controller mode switch, a repeat isn't new input
+		m_bKeyRepeat = true;
+		Super.WindowEvent(WM_KeyDown, None, MouseX, MouseY, m_heldKey);
+		m_bKeyRepeat = false;
+	}
 }
 
 // Joshua - Called when controller mode changes
@@ -508,4 +548,6 @@ defaultproperties
     PdaBackGround=Texture'HUD.HUD.palm_bkg'
     TitleFont=2
     LookAndFeelClass="EchelonMenus.EchelonMenusLookAndFeel"
+    m_initialDelay=0.5
+    m_repeatRate=0.1
 }

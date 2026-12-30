@@ -43,13 +43,6 @@ var int     m_totalItems;            // Total selectable items (5)
 var bool    m_bProfileNameFocused;   // True when editing profile name with controller
 var int     m_profileNumber;         // 1-10 for Profile01-Profile10
 
-// Joshua - Key repeat for auto-scrolling
-var int m_heldKey;                  // Currently held key code
-var float m_keyHoldTime;            // Time the key has been held
-var float m_nextRepeatTime;         // Time for next repeat action
-var const float m_initialDelay;     // Initial delay before repeat starts (0.5s)
-var const float m_repeatRate;       // Time between repeats (0.1s)
-
 // Joshua - Tooltip persistence
 var config array<string>    ViewedTooltips;
 
@@ -150,11 +143,6 @@ function Created()
     m_totalItems = 6; // Player Name, Easy, Normal, Hard, Elite, Permadeath
     m_bEnableArea = false;
     m_selectedItemIndex = 0;
-
-    // Joshua - Initialize auto-scroll variables
-    m_heldKey = 0;
-    m_keyHoldTime = 0.0;
-    m_nextRepeatTime = 0.0;
 }
 
 // Joshua - Update pulse animation for info buttons and position them
@@ -344,10 +332,6 @@ function EnableArea(bool bEnable)
     {
         m_bProfileNameFocused = false;
         ClearHighlight();
-        // Clear held key state to prevent auto-scroll on re-entry
-        m_heldKey = 0;
-        m_keyHoldTime = 0;
-        m_nextRepeatTime = 0;
     }
 }
 
@@ -538,17 +522,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
 
     if (Msg == WM_KeyDown)
     {
-        // Track held key for auto-repeat (only for navigation keys)
-        if (Key == 213 || Key == 197 || Key == 212 || Key == 196)
-        {
-            if (m_heldKey != Key)
-            {
-                m_heldKey = Key;
-                m_keyHoldTime = 0.0;
-                m_nextRepeatTime = m_initialDelay;
-            }
-        }
-
         // If we're in profile name focus, handle differently
         if (m_bProfileNameFocused)
         {
@@ -569,14 +542,12 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             {
                 Root.PlayClickSound();
                 m_bProfileNameFocused = false;
-                m_heldKey = 0;  // Clear held key when exiting focus
             }
             // B button - exit profile name focus
             else if (Key == 201)
             {
                 Root.PlayClickSound();
                 m_bProfileNameFocused = false;
-                m_heldKey = 0;  // Clear held key when exiting focus
             }
             // X button - Create Profile (202)
             else if (Key == 202)
@@ -626,8 +597,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             if (m_selectedItemIndex == 4)
             {
                 // Elite - show tooltip
-                m_heldKey = 0;
-                m_keyHoldTime = 0;
                 Root.PlayClickSound();
                 m_EliteInfoButton.ShowInfoMessage();
                 m_EliteInfoButton.bStopPulsing = true;
@@ -636,8 +605,6 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             else if (m_selectedItemIndex == 5)
             {
                 // Permadeath - show tooltip
-                m_heldKey = 0;
-                m_keyHoldTime = 0;
                 Root.PlayClickSound();
                 m_PermadeathInfoButton.ShowInfoMessage();
                 m_PermadeathInfoButton.bStopPulsing = true;
@@ -652,18 +619,9 @@ function WindowEvent(WinMessage Msg, Canvas C, float X, float Y, int Key)
             EPCPlayerMenu(OwnerWindow).AreaExited();
         }
     }
-    else if (Msg == WM_KeyUp)
-    {
-        // Clear held key on release
-        if (Key == m_heldKey)
-        {
-            m_heldKey = 0;
-            m_keyHoldTime = 0.0;
-        }
-    }
 }
 
-// Joshua - Tick function for auto-repeat navigation and info button pulse
+// Joshua - Tick function for info button pulse
 function Tick(float DeltaTime)
 {
     Super.Tick(DeltaTime);
@@ -686,53 +644,10 @@ function Tick(float DeltaTime)
             bInfoButtonPulseIncreasing = true;
         }
     }
-
-    if (!m_bEnableArea || m_heldKey == 0)
-        return;
-
-    m_keyHoldTime += DeltaTime;
-
-    if (m_keyHoldTime >= m_nextRepeatTime)
-    {
-        // Profile name focus - cycle profile numbers
-        if (m_bProfileNameFocused)
-        {
-            if (m_heldKey == 213 || m_heldKey == 197)
-            {
-                Root.PlayClickSound();
-                CycleProfileDown();
-            }
-            else if (m_heldKey == 212 || m_heldKey == 196)
-            {
-                Root.PlayClickSound();
-                CycleProfileUp();
-            }
-        }
-        // Normal navigation mode
-        else
-        {
-            if (m_heldKey == 213 || m_heldKey == 197)
-            {
-                Root.PlayClickSound();
-                m_selectedItemIndex = (m_selectedItemIndex + 1) % m_totalItems;
-                HighlightSelectedItem(m_selectedItemIndex);
-            }
-            else if (m_heldKey == 212 || m_heldKey == 196)
-            {
-                Root.PlayClickSound();
-                m_selectedItemIndex = (m_selectedItemIndex - 1 + m_totalItems) % m_totalItems;
-                HighlightSelectedItem(m_selectedItemIndex);
-            }
-        }
-
-        m_nextRepeatTime = m_keyHoldTime + m_repeatRate;
-    }
 }
 
 defaultproperties
 {
-    m_initialDelay=0.5
-    m_repeatRate=0.1
     m_IResetAllXPos=150
     m_IResetAllButtonsHeight=18
     m_IResetAllButtonsWidth=200
