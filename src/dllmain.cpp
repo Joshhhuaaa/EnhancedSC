@@ -36,6 +36,7 @@
 #include "raw_input.hpp"
 #include "hohfu_camera.hpp"
 #include "btw_throw.hpp"
+#include "inventory_sort.hpp"
 
 ///Fixes
 #include "restore_eax.hpp"
@@ -112,6 +113,7 @@ void InitEchelon() //g_GameDLLs.Echelon
     AIMoveTick::InitEchelonHooks();
     HOHFUCamera::InitEchelonHooks();
     BTWThrow::InitEchelonHooks();
+    InventorySort::InitEchelonHooks();
     ThrowReticle::InitEchelonHooks();
 }
 void InitEchelonHUD() //g_GameDLLs.EchelonHUD

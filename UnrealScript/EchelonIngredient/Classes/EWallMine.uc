@@ -131,11 +131,9 @@ function bool CheckWallInFront()
 
 function Select(EInventory Inv)
 {
-	Super.Select(Inv);
-
-	// Joshua - Don't play sound during silent restore (sorting)
-	if (GetStateName() != 's_Selected' && !Inv.bSilentRestore)
+	if (GetStateName() != 's_Selected')
 		PlaySound(Sound'Interface.Play_FisherEquipWallMine', SLOT_Interface);
+	Super.Select(Inv);
 }
 
 state s_Inventory

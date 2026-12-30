@@ -191,10 +191,7 @@ function WallAdjust()
 function Select(EInventory Inv)
 {
 	Super.Select(Inv);
-
-	// Joshua - Don't play sound during silent restore (sorting)
-	if (!Inv.bSilentRestore)
-		PlaySound(Sound'Interface.Play_FisherEquipStickyCam', SLOT_Interface);
+	PlaySound(Sound'Interface.Play_FisherEquipStickyCam', SLOT_Interface);
 }
 
 

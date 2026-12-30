@@ -26,10 +26,7 @@ function Destroyed()
 function Select(EInventory Inv)
 {
 	Super.Select(Inv);
-
-	// Joshua - Don't play sound during silent restore (sorting)
-	if (!Inv.bSilentRestore)
-		PlaySound(Sound'Interface.Play_FisherEquipPistol', SLOT_Interface);
+	PlaySound(Sound'Interface.Play_FisherEquipPistol', SLOT_Interface);
 }
 
 function bool CanAddThisItem(EInventoryItem ItemToAdd)

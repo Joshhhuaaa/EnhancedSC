@@ -239,6 +239,9 @@
     <ClCompile Include="src\features\btw_throw.cpp">
       <Filter>Features</Filter>
     </ClCompile>
+    <ClCompile Include="src\features\inventory_sort.cpp">
+      <Filter>Features</Filter>
+    </ClCompile>
     <ClCompile Include="src\fixes\dlc_map_sequence.cpp">
       <Filter>Features</Filter>
     </ClCompile>
@@ -521,6 +524,9 @@
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\btw_throw.hpp">
+      <Filter>Features</Filter>
+    </ClInclude>
+    <ClInclude Include="src\features\inventory_sort.hpp">
       <Filter>Features</Filter>
     </ClInclude>
     <ClInclude Include="src\features\script_enum_reader.hpp">

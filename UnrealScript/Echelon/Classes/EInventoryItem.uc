@@ -188,9 +188,6 @@ function BaseChange();
 //------------------------------------------------------------------------
 function Add(Actor NewOwner, Controller NewController, EInventory Inventory)
 {
-	local EInventoryItem PrevSecondary, PrevPrimary;
-	local EInventoryItem Item;
-
 	// Set its Owner .. not necessary anymore
 	if (NewOwner != None)
 		SetOwner(NewOwner);
@@ -204,39 +201,7 @@ function Add(Actor NewOwner, Controller NewController, EInventory Inventory)
 	if (Inventory == None)
 		Log(self @ "Problem in EInventoryItem::Add inventory == None");
 
-	// Joshua - Save selected items before adding (native code may change selection)
-	PrevSecondary = Inventory.BackPackSecSelectedItem;
-	PrevPrimary = Inventory.BackPackPrimSelectedItem;
-
 	Inventory.AddInventoryItem(self);
-	Inventory.SortInventory();
-
-	// Joshua - Restore selected items by class (object reference may change during add)
-	// Set silent restore flag to prevent equip sounds during sort
-	Inventory.bSilentRestore = true;
-
-	if (PrevPrimary != None)
-	{
-		Item = Inventory.GetItemByClass(PrevPrimary.class.Name);
-		if (Item != None)
-		{
-			Inventory.BackPackPrimSelectedItem = Item;
-			Item.Select(Inventory);
-		}
-	}
-
-	if (PrevSecondary != None)
-	{
-		Item = Inventory.GetItemByClass(PrevSecondary.class.Name);
-		if (Item != None)
-		{
-			Inventory.BackPackSecSelectedItem = Item;
-			Item.Select(Inventory);
-		}
-	}
-
-	// Joshua - Clear silent restore flag
-	Inventory.bSilentRestore = false;
 }
 
 // Joshua - Implemented in EAirCamera, needs to be called by EPlayerController so declared here
